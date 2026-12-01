@@ -1,0 +1,166 @@
+import type { ReactNode } from 'react';
+import {
+  AlertCircle,
+  AlertTriangle,
+  Bookmark,
+  CheckCircle2,
+  FileText,
+  Info,
+} from 'lucide-react';
+import type { QuestionSource } from '@/types/spec';
+
+export type Tone = 'neutral' | 'success' | 'error' | 'warning' | 'info';
+
+interface StatusIndicatorProps {
+  tone?: Tone;
+  label: string;
+  dot?: boolean;
+}
+
+export function StatusIndicator({ tone = 'neutral', label, dot = true }: StatusIndicatorProps) {
+  return (
+    <span className={`ui-status ui-status--${tone}`}>
+      {dot && <span className="ui-status-dot" aria-hidden="true" />}
+      <span>{label}</span>
+    </span>
+  );
+}
+
+interface SourceLabelProps {
+  source: QuestionSource;
+}
+
+export function SourceLabel({ source }: SourceLabelProps) {
+  const parts: string[] = [];
+  if (source.exam) parts.push(source.exam);
+  if (source.year) parts.push(source.year);
+  if (source.shift) parts.push(source.shift);
+  if (source.questionNumber) parts.push(source.questionNumber);
+
+  const isDemo = source.isSynthetic && !source.exam;
+  const text =
+    parts.length > 0
+      ? parts.join(' / ')
+      : isDemo
+        ? 'Mẫu minh họa Phase 1'
+        : source.note ?? 'Chưa rõ nguồn';
+
+  return (
+    <span
+      className={`ui-source-label ${isDemo ? 'ui-source-label--demo' : ''}`.trim()}
+      title={source.note ?? undefined}
+    >
+      <FileText size={13} aria-hidden="true" />
+      <span>{text}</span>
+    </span>
+  );
+}
+
+interface ProgressIndicatorProps {
+  label: string;
+  value: number;
+  max: number;
+}
+
+export function ProgressIndicator({ label, value, max }: ProgressIndicatorProps) {
+  const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
+  return (
+    <div className="ui-progress">
+      <div className="ui-progress-head">
+        <span>{label}</span>
+        <span className="font-mono" style={{ fontSize: 'var(--text-xs)' }}>
+          {value}/{max} ({pct}%)
+        </span>
+      </div>
+      <div className="ui-progress-track" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
+        <div className="ui-progress-fill" style={{ width: `${pct}%` }} />
+      </div>
+    </div>
+  );
+}
+
+interface FeedbackMessageProps {
+  tone: Exclude<Tone, 'neutral'>;
+  children: ReactNode;
+}
+
+export function FeedbackMessage({ tone, children }: FeedbackMessageProps) {
+  const Icon =
+    tone === 'success'
+      ? CheckCircle2
+      : tone === 'error'
+        ? AlertCircle
+        : tone === 'warning'
+          ? AlertTriangle
+          : Info;
+
+  return (
+    <div className={`ui-feedback ui-feedback--${tone}`} role="status">
+      <Icon size={17} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+      <div>{children}</div>
+    </div>
+  );
+}
+
+interface TooltipProps {
+  label: string;
+  children: ReactNode;
+}
+
+export function Tooltip({ label, children }: TooltipProps) {
+  return (
+    <span className="ui-tooltip-wrap">
+      {children}
+      <span className="ui-tooltip-bubble" role="tooltip">
+        {label}
+      </span>
+    </span>
+  );
+}
+
+export interface QuestionNavItem {
+  id: string;
+  shortLabel: string;
+  title: string;
+  status?: 'correct' | 'incorrect' | 'unverified';
+  bookmarked?: boolean;
+}
+
+interface QuestionNavigationProps {
+  items: QuestionNavItem[];
+  activeId: string;
+  onSelect: (id: string) => void;
+}
+
+export function QuestionNavigation({ items, activeId, onSelect }: QuestionNavigationProps) {
+  return (
+    <nav className="q-rail" aria-label="Điều hướng câu hỏi">
+      {items.map((item) => {
+        const isActive = item.id === activeId;
+        const statusClass =
+          item.status === 'correct'
+            ? 'q-rail-item--correct'
+            : item.status === 'incorrect'
+              ? 'q-rail-item--incorrect'
+              : '';
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onSelect(item.id)}
+            aria-current={isActive ? 'step' : undefined}
+            title={item.title}
+            className={`q-rail-item ${isActive ? 'q-rail-item--active' : ''} ${statusClass}`.trim()}
+          >
+            <span>{item.shortLabel}</span>
+            {item.bookmarked && (
+              <span className="q-rail-bookmark" title="Đã đánh dấu ôn lại">
+                <Bookmark size={0} aria-hidden="true" />
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}

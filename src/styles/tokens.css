@@ -1,0 +1,124 @@
+/* ==========================================================================
+   DB Studio Design System — Ivory Studio (Light) & Obsidian Lab (Dark)
+   Centralized CSS custom properties (SPEC-04). No ad-hoc component hex codes.
+   ========================================================================== */
+
+:root,
+[data-theme='ivory'] {
+  color-scheme: light;
+
+  /* Core Surfaces & Ink */
+  --bg-canvas: #F5F4EF;
+  --bg-surface: #FFFEFB;
+  --bg-subtle: #EFECE3;
+  --bg-elevated: #FFFEFB;
+  --bg-code: #F1EFE7;
+
+  --text-primary: #242824;
+  --text-secondary: #6B706A;
+  --text-muted: #828780;
+
+  --border-default: #E2E3DA;
+  --border-strong: #C9CBC0;
+
+  /* Accent */
+  --accent: #37664E;
+  --accent-hover: #2C523F;
+  --accent-fg: #FFFEFB;
+  --accent-tint: #E8F0EB;
+  --accent-border: #B9CEBF;
+
+  /* Semantic Status */
+  --success-fg: #285B3B;
+  --success-bg: #E7F0E6;
+  --success-border: #B7D3B6;
+
+  --error-fg: #963C32;
+  --error-bg: #F9E8E5;
+  --error-border: #E5B9B3;
+
+  --warning-fg: #8A641C;
+  --warning-bg: #F8F0DC;
+  --warning-border: #E1CE9C;
+
+  --info-fg: #495D89;
+  --info-bg: #ECEEF5;
+  --info-border: #C4CCE0;
+
+  /* Focus & Overlays */
+  --focus-ring: #37664E;
+  --backdrop: rgba(36, 40, 36, 0.28);
+  --shadow-overlay: 0 8px 24px rgba(36, 40, 36, 0.08);
+}
+
+[data-theme='obsidian'] {
+  color-scheme: dark;
+
+  /* Core Surfaces & Ink */
+  --bg-canvas: #101114;
+  --bg-surface: #191B20;
+  --bg-subtle: #21242B;
+  --bg-elevated: #1E2127;
+  --bg-code: #14161B;
+
+  --text-primary: #E7E9EF;
+  --text-secondary: #959BA8;
+  --text-muted: #767C89;
+
+  --border-default: #2B2E36;
+  --border-strong: #3E434E;
+
+  /* Accent */
+  --accent: #A49AF5;
+  --accent-hover: #B6AEF7;
+  --accent-fg: #101114;
+  --accent-tint: rgba(164, 154, 245, 0.14);
+  --accent-border: rgba(164, 154, 245, 0.36);
+
+  /* Semantic Status */
+  --success-fg: #7BD49F;
+  --success-bg: rgba(123, 212, 159, 0.12);
+  --success-border: rgba(123, 212, 159, 0.3);
+
+  --error-fg: #F09085;
+  --error-bg: rgba(240, 144, 133, 0.12);
+  --error-border: rgba(240, 144, 133, 0.32);
+
+  --warning-fg: #E6BC65;
+  --warning-bg: rgba(230, 188, 101, 0.12);
+  --warning-border: rgba(230, 188, 101, 0.32);
+
+  --info-fg: #9EB1EA;
+  --info-bg: rgba(158, 177, 234, 0.12);
+  --info-border: rgba(158, 177, 234, 0.32);
+
+  /* Focus & Overlays */
+  --focus-ring: #A49AF5;
+  --backdrop: rgba(6, 7, 9, 0.62);
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+:root {
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.84375rem;   /* 13.5px */
+  --text-base: 0.96875rem; /* 15.5px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+
+  /* Radii & Spacing */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --header-height: 56px;
+  --sidebar-width: 224px;
+  --sidebar-collapsed-width: 60px;
+  --rail-width: 64px;
+}

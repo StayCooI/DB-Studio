@@ -1,0 +1,195 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "demo-sql-q1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": ["sql-join", "sql-aggregation"],
+    "title": "Thống kê số trận thắng sân nhà của từng câu lạc bộ",
+    "prompt": "Sử dụng CSDL minh họa `QLBongDa (demo Phase 1)`: Liệt kê `MaCLB`, `TenCLB` và số trận thắng trên sân nhà (`SoTranThangSanNha`) của các câu lạc bộ có ít nhất 1 trận thắng sân nhà. Sắp xếp giảm dần theo `SoTranThangSanNha`, nếu bằng nhau thì tăng dần theo `TenCLB`.",
+    "datasetId": "demo-qlbd",
+    "datasetName": "QLBongDa (Demo UI Phase 1)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 1\nSELECT c.MaCLB, c.TenCLB, COUNT(*) AS SoTranThangSanNha\nFROM CauLacBo c\nJOIN TranDau t ON t.MaCLB1 = c.MaCLB\nWHERE t.BanThang1 > t.BanThang2\nGROUP BY c.MaCLB, c.TenCLB\nORDER BY SoTranThangSanNha DESC, c.TenCLB ASC;",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "rubric-1",
+        "criterion": "Nối đúng bảng CauLacBo với TranDau qua cột sân nhà MaCLB1."
+      },
+      {
+        "id": "rubric-2",
+        "criterion": "Lọc trận thắng sân nhà bằng điều kiện BanThang1 > BanThang2 trước khi GROUP BY."
+      },
+      {
+        "id": "rubric-3",
+        "criterion": "Đưa cả MaCLB và TenCLB vào GROUP BY để tuân thủ ONLY_FULL_GROUP_BY của MySQL 8.4."
+      },
+      {
+        "id": "rubric-4",
+        "criterion": "Sắp xếp ORDER BY SoTranThangSanNha DESC, TenCLB ASC."
+      }
+    ],
+    "expectedPreview": {
+      "columns": ["MaCLB", "TenCLB", "SoTranThangSanNha"],
+      "rows": [
+        ["HAGL", "Hoàng Anh Gia Lai", 2],
+        ["HNFC", "Hà Nội FC", 1]
+      ],
+      "note": "Kết quả kỳ vọng minh họa trên tập dữ liệu mẫu 4 dòng — không phải đầu ra từ MySQL thật."
+    },
+    "schema": [
+      {
+        "name": "CauLacBo",
+        "description": "Danh sách câu lạc bộ tham dự giải",
+        "columns": [
+          { "name": "MaCLB", "type": "VARCHAR(10)", "key": "PK" },
+          { "name": "TenCLB", "type": "VARCHAR(100)" },
+          { "name": "MaTinh", "type": "VARCHAR(10)", "key": "FK", "references": "Tinh.MaTinh" }
+        ],
+        "sampleRows": [
+          { "MaCLB": "HNFC", "TenCLB": "Hà Nội FC", "MaTinh": "HN" },
+          { "MaCLB": "HAGL", "TenCLB": "Hoàng Anh Gia Lai", "MaTinh": "GL" },
+          { "MaCLB": "SLNA", "TenCLB": "Sông Lam Nghệ An", "MaTinh": "NA" }
+        ]
+      },
+      {
+        "name": "TranDau",
+        "description": "Kết quả từng trận đấu (CLB1 là đội chủ nhà)",
+        "columns": [
+          { "name": "MaTD", "type": "INT", "key": "PK" },
+          { "name": "MaCLB1", "type": "VARCHAR(10)", "key": "FK", "references": "CauLacBo.MaCLB" },
+          { "name": "MaCLB2", "type": "VARCHAR(10)", "key": "FK", "references": "CauLacBo.MaCLB" },
+          { "name": "BanThang1", "type": "INT" },
+          { "name": "BanThang2", "type": "INT" }
+        ],
+        "sampleRows": [
+          { "MaTD": 1, "MaCLB1": "HAGL", "MaCLB2": "SLNA", "BanThang1": 3, "BanThang2": 1 },
+          { "MaTD": 2, "MaCLB1": "HAGL", "MaCLB2": "HNFC", "BanThang1": 2, "BanThang2": 0 },
+          { "MaTD": 3, "MaCLB1": "HNFC", "MaCLB2": "SLNA", "BanThang1": 2, "BanThang2": 1 },
+          { "MaTD": 4, "MaCLB1": "SLNA", "MaCLB2": "HNFC", "BanThang1": 1, "BanThang2": 1 }
+        ]
+      }
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Dữ liệu minh họa Phase 1 — dùng kiểm tra bố cục SQL Lab trước khi kết nối MySQL ở Phase 3",
+      "materialId": null,
+      "page": null,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Đội chủ nhà được lưu ở cột MaCLB1 trong bảng TranDau.",
+      "level2": "Lọc WHERE BanThang1 > BanThang2, gom nhóm theo MaCLB và TenCLB rồi đếm số dòng.",
+      "solution": "Xem mẫu truy vấn đối chiếu ở mục tự kiểm tra (Phase 3 sẽ chấm trực tiếp trên MySQL 8.4)."
+    },
+    "relatedKnowledgeIds": ["k-ch4-closure"],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Fixture UI Phase 1."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "demo-sql-q2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": ["sql-subquery"],
+    "title": "Tìm câu lạc bộ chưa từng thua trên sân nhà",
+    "prompt": "Tìm `MaCLB` và `TenCLB` của các câu lạc bộ đã đá ít nhất một trận sân nhà nhưng chưa từng thua trên sân nhà (`BanThang1 < BanThang2`).",
+    "datasetId": "demo-qlbd",
+    "datasetName": "QLBongDa (Demo UI Phase 1)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 2\nSELECT DISTINCT c.MaCLB, c.TenCLB\nFROM CauLacBo c\nJOIN TranDau t ON t.MaCLB1 = c.MaCLB\nWHERE NOT EXISTS (\n  SELECT 1 FROM TranDau t2\n  WHERE t2.MaCLB1 = c.MaCLB AND t2.BanThang1 < t2.BanThang2\n);",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "rubric-1",
+        "criterion": "Đảm bảo câu lạc bộ có ít nhất một trận sân nhà (JOIN hoặc EXISTS trên MaCLB1)."
+      },
+      {
+        "id": "rubric-2",
+        "criterion": "Loại trừ đội có ít nhất một trận BanThang1 < BanThang2 bằng NOT EXISTS hoặc HAVING SUM(...) = 0."
+      }
+    ],
+    "expectedPreview": {
+      "columns": ["MaCLB", "TenCLB"],
+      "rows": [
+        ["HAGL", "Hoàng Anh Gia Lai"],
+        ["HNFC", "Hà Nội FC"],
+        ["SLNA", "Sông Lam Nghệ An"]
+      ],
+      "note": "Kết quả kỳ vọng minh họa trên 4 trận mẫu."
+    },
+    "schema": [
+      {
+        "name": "CauLacBo",
+        "description": "Danh sách câu lạc bộ tham dự giải",
+        "columns": [
+          { "name": "MaCLB", "type": "VARCHAR(10)", "key": "PK" },
+          { "name": "TenCLB", "type": "VARCHAR(100)" },
+          { "name": "MaTinh", "type": "VARCHAR(10)", "key": "FK", "references": "Tinh.MaTinh" }
+        ],
+        "sampleRows": [
+          { "MaCLB": "HNFC", "TenCLB": "Hà Nội FC", "MaTinh": "HN" },
+          { "MaCLB": "HAGL", "TenCLB": "Hoàng Anh Gia Lai", "MaTinh": "GL" },
+          { "MaCLB": "SLNA", "TenCLB": "Sông Lam Nghệ An", "MaTinh": "NA" }
+        ]
+      },
+      {
+        "name": "TranDau",
+        "description": "Kết quả từng trận đấu (CLB1 là đội chủ nhà)",
+        "columns": [
+          { "name": "MaTD", "type": "INT", "key": "PK" },
+          { "name": "MaCLB1", "type": "VARCHAR(10)", "key": "FK", "references": "CauLacBo.MaCLB" },
+          { "name": "MaCLB2", "type": "VARCHAR(10)", "key": "FK", "references": "CauLacBo.MaCLB" },
+          { "name": "BanThang1", "type": "INT" },
+          { "name": "BanThang2", "type": "INT" }
+        ],
+        "sampleRows": [
+          { "MaTD": 1, "MaCLB1": "HAGL", "MaCLB2": "SLNA", "BanThang1": 3, "BanThang2": 1 },
+          { "MaTD": 2, "MaCLB1": "HAGL", "MaCLB2": "HNFC", "BanThang1": 2, "BanThang2": 0 },
+          { "MaTD": 3, "MaCLB1": "HNFC", "MaCLB2": "SLNA", "BanThang1": 2, "BanThang2": 1 },
+          { "MaTD": 4, "MaCLB1": "SLNA", "MaCLB2": "HNFC", "BanThang1": 1, "BanThang2": 1 }
+        ]
+      }
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Dữ liệu minh họa Phase 1 — dùng kiểm tra bố cục SQL Lab trước khi kết nối MySQL ở Phase 3",
+      "materialId": null,
+      "page": null,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Đừng chỉ lọc `BanThang1 >= BanThang2` vì đội đó vẫn có thể thua ở một trận sân nhà khác.",
+      "level2": "Dùng `NOT EXISTS` để kiểm tra không tồn tại trận sân nhà nào có `BanThang1 < BanThang2`.",
+      "solution": "Xem mẫu truy vấn đối chiếu ở mục tự kiểm tra."
+    },
+    "relatedKnowledgeIds": ["k-ch4-keys"],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Fixture UI Phase 1."
+    }
+  }
+]

@@ -1,0 +1,58 @@
+import type { ExamMilestone, RoadmapDayDemo } from '@/types/spec';
+
+export const EXAM_MILESTONES: ExamMilestone[] = [
+  {
+    id: 'gk2',
+    label: 'Giữa kỳ 2 (Chương 4)',
+    shortLabel: 'GK2 · Ch.4',
+    scope: 'Bao đóng, khóa ứng viên, phủ tối thiểu, chuẩn hóa & Chase',
+    defaultDate: '2026-12-16',
+  },
+  {
+    id: 'lab',
+    label: 'Thực hành SQL (MySQL 8.4)',
+    shortLabel: 'Lab SQL',
+    scope: 'Truy vấn đa bảng, GROUP BY/HAVING, phép chia, trigger & thủ tục',
+    defaultDate: '2026-12-23',
+  },
+  {
+    id: 'final',
+    label: 'Cuối kỳ Lý thuyết (Ch.1–6)',
+    shortLabel: 'CK Lý thuyết',
+    scope: 'Mô hình ER, đại số quan hệ, SQL lý thuyết, chuẩn hóa & tối ưu',
+    defaultDate: '2027-01-04',
+  },
+];
+
+export const ROADMAP_DAYS_DEMO: RoadmapDayDemo[] = [
+  { day: 1, milestoneId: 'gk2', topic: 'Bao đóng tập thuộc tính X⁺', status: 'completed', targetQuestionId: 'demo-ch4-closure', targetRoute: 'practice' },
+  { day: 2, milestoneId: 'gk2', topic: 'Tìm khóa ứng viên (TN / TD / TG)', status: 'in_progress', targetQuestionId: 'demo-ch4-keys', targetRoute: 'practice' },
+  { day: 3, milestoneId: 'gk2', topic: 'Phủ tối thiểu Fc (3 bước chuẩn)', status: 'in_progress', targetQuestionId: 'demo-ch4-minimal-cover', targetRoute: 'practice' },
+  { day: 4, milestoneId: 'gk2', topic: 'Thuật toán 5 (Chase) & bảng a_j/b_ij', status: 'unstarted', targetQuestionId: 'demo-ch4-chase', targetRoute: 'practice' },
+  { day: 5, milestoneId: 'gk2', topic: 'Dạng chuẩn 2NF, 3NF và BCNF', status: 'unstarted', targetQuestionId: 'demo-ch4-mcq', targetRoute: 'practice' },
+  { day: 6, milestoneId: 'gk2', topic: 'Phép tách 3NF bảo toàn phụ thuộc', status: 'unstarted', targetRoute: 'library' },
+  { day: 7, milestoneId: 'gk2', topic: 'Thi thử GK2 (mẫu 7+1 câu)', status: 'unstarted', targetRoute: 'mock-exam' },
+  { day: 8, milestoneId: 'lab', topic: 'JOIN đa bảng & lọc điều kiện', status: 'unstarted', targetRoute: 'sql' },
+  { day: 9, milestoneId: 'lab', topic: 'GROUP BY, HAVING & ONLY_FULL_GROUP_BY', status: 'unstarted', targetRoute: 'sql' },
+  { day: 10, milestoneId: 'lab', topic: 'Truy vấn lồng & NOT EXISTS (phép chia)', status: 'unstarted', targetRoute: 'sql' },
+  { day: 11, milestoneId: 'lab', topic: 'Top-1 / Đồng hạng & Window Function', status: 'unstarted', targetRoute: 'cheat-sheet' },
+  { day: 12, milestoneId: 'lab', topic: 'View, Stored Procedure & Function', status: 'unstarted', targetRoute: 'sql' },
+  { day: 13, milestoneId: 'lab', topic: 'Trigger & ràng buộc toàn vẹn MySQL 8.4', status: 'unstarted', targetRoute: 'cheat-sheet' },
+  { day: 14, milestoneId: 'lab', topic: 'Thi thử Lab 65 phút (-- Question n)', status: 'unstarted', targetRoute: 'mock-exam' },
+  { day: 15, milestoneId: 'final', topic: 'Mô hình ER & ánh xạ sang quan hệ', status: 'unstarted', targetRoute: 'library' },
+  { day: 16, milestoneId: 'final', topic: 'Đại số quan hệ: chọn, chiếu, kết nối', status: 'unstarted', targetRoute: 'library' },
+  { day: 17, milestoneId: 'final', topic: 'Đại số quan hệ: phép chia & gom nhóm', status: 'unstarted', targetRoute: 'library' },
+  { day: 18, milestoneId: 'final', topic: 'Phép tính quan hệ bộ (TRC)', status: 'unstarted', targetRoute: 'library' },
+  { day: 19, milestoneId: 'final', topic: 'Tổng hợp chuẩn hóa & chiếu PTH', status: 'unstarted', targetRoute: 'practice' },
+  { day: 20, milestoneId: 'final', topic: 'Ràng buộc toàn vẹn & khóa ngoại', status: 'unstarted', targetRoute: 'library' },
+  { day: 21, milestoneId: 'final', topic: 'Ôn tập lỗi sai Chương 3–4', status: 'unstarted', targetRoute: 'mistakes' },
+  { day: 22, milestoneId: 'final', topic: 'Giao dịch & thuộc tính ACID', status: 'unstarted', targetRoute: 'library' },
+  { day: 23, milestoneId: 'final', topic: 'Khả tuần tự xung đột (Precedence Graph)', status: 'unstarted', targetRoute: 'library' },
+  { day: 24, milestoneId: 'final', topic: 'Khóa 2 pha (2PL) & deadlock', status: 'unstarted', targetRoute: 'library' },
+  { day: 25, milestoneId: 'final', topic: 'Phục hồi hệ thống & log UNDO/REDO', status: 'unstarted', targetRoute: 'library' },
+  { day: 26, milestoneId: 'final', topic: 'Chỉ mục B+Tree & tối ưu truy vấn', status: 'unstarted', targetRoute: 'library' },
+  { day: 27, milestoneId: 'final', topic: 'Tổng rà soát công thức Cheat Sheet A4', status: 'unstarted', targetRoute: 'cheat-sheet' },
+  { day: 28, milestoneId: 'final', topic: 'Luyện đề tổng hợp số 1', status: 'unstarted', targetRoute: 'mock-exam' },
+  { day: 29, milestoneId: 'final', topic: 'Rà soát Sổ tay lỗi sai trước giờ thi', status: 'unstarted', targetRoute: 'mistakes' },
+  { day: 30, milestoneId: 'final', topic: 'Tổng ôn nhẹ & kiểm tra checklist thi', status: 'unstarted', targetRoute: 'roadmap' },
+];

@@ -1,0 +1,32 @@
+# Raw study materials & extracted intermediates (never commit or ship)
+materials/
+_extracted/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Node / Frontend / Backend builds
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Tool caches
+.serena/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+npm-debug.log*

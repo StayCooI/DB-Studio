@@ -1,0 +1,266 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "demo-ch4-closure",
+    "type": "attribute_closure",
+    "chapterId": "ch4",
+    "topicIds": ["fd-closure"],
+    "title": "Tính bao đóng tập thuộc tính X⁺",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, G)$ cùng tập phụ thuộc hàm $F$ bên dưới. Hãy xác định bao đóng của tập thuộc tính $X = \\{A, B\\}$ trên $F$ và ghi rõ thứ tự kích hoạt các phụ thuộc hàm trong vùng nháp.",
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C", "D", "E", "G"],
+      "fds": [
+        { "lhs": ["A", "B"], "rhs": ["C"] },
+        { "lhs": ["C"], "rhs": ["D", "E"] },
+        { "lhs": ["E"], "rhs": ["G"] },
+        { "lhs": ["B", "D"], "rhs": ["A"] }
+      ]
+    },
+    "targetSet": ["A", "B"],
+    "answer": {
+      "closure": ["A", "B", "C", "D", "E", "G"]
+    },
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Dữ liệu minh họa Phase 1 — không phải câu từ đề thi thật",
+      "materialId": null,
+      "page": null,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Bắt đầu với $X^{(0)} = \\{A, B\\}$, sau đó duyệt lần lượt từng phụ thuộc hàm $Y \\to Z \\in F$ có $Y \\subseteq X^{(i)}$.",
+      "level2": "Áp dụng $AB \\to C$ trước để mở rộng thành $\\{A, B, C\\}$. Từ $C$ suy ra $D, E$, rồi từ $E$ suy ra $G$.",
+      "solution": "Khởi tạo $X^+ = \\{A, B\\}$.\n1. Do $AB \\subseteq X^+$ nên theo $AB \\to C$: $X^+ = \\{A, B, C\\}$.\n2. Do $C \\subseteq X^+$ nên theo $C \\to DE$: $X^+ = \\{A, B, C, D, E\\}$.\n3. Do $E \\subseteq X^+$ nên theo $E \\to G$: $X^+ = \\{A, B, C, D, E, G\\}$.\nVòng lặp dừng vì $X^+$ đã bằng toàn bộ tập thuộc tính $U$."
+    },
+    "relatedKnowledgeIds": ["k-ch4-closure"],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Fixture kiểm tra UI Phase 1 (đáp án đã kiểm tay)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "demo-ch4-keys",
+    "type": "candidate_keys",
+    "chapterId": "ch4",
+    "topicIds": ["candidate-keys"],
+    "title": "Tìm tất cả khóa ứng viên bằng phân hoạch TN / TD / TG",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E)$ với tập phụ thuộc hàm $F$. Hãy phân nhóm $TN, TD, TG$ để tìm tất cả khóa ứng viên tối thiểu của $R$. Nhập danh sách khóa cách nhau bởi dấu phẩy (ví dụ: `AB, AC`).",
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C", "D", "E"],
+      "fds": [
+        { "lhs": ["A", "B"], "rhs": ["C"] },
+        { "lhs": ["C"], "rhs": ["B"] },
+        { "lhs": ["A", "C"], "rhs": ["D"] },
+        { "lhs": ["D"], "rhs": ["E"] }
+      ]
+    },
+    "requireTnTgTd": true,
+    "answer": {
+      "keys": [["A", "B"], ["A", "C"]],
+      "tn": ["A"],
+      "td": ["E"],
+      "tg": ["B", "C", "D"]
+    },
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Dữ liệu minh họa Phase 1 — không phải câu từ đề thi thật",
+      "materialId": null,
+      "page": null,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Xác định tập nguồn $TN$ (không xuất hiện ở vế phải nào) — mọi khóa ứng viên đều bắt buộc chứa $TN$.",
+      "level2": "$TN = \\{A\\}$, $TD = \\{E\\}$ (chỉ ở vế phải), $TG = \\{B, C, D\\}$. Tính $A^+ = \\{A\\} \\neq U$, do đó cần thử kết hợp $A$ với từng tập con của $TG$.",
+      "solution": "1. $TN = \\{A\\}$, $TD = \\{E\\}$, $TG = \\{B, C, D\\}$.\n2. $A^+ = \\{A\\} \\neq U$.\n3. Thử tập con cỡ 1 của $TG$: $(AB)^+ = \\{A, B, C, D, E\\} = U$; $(AC)^+ = \\{A, C, B, D, E\\} = U$; $(AD)^+ = \\{A, D, E\\} \\neq U$.\n4. Tập con chứa $AB$ hoặc $AC$ đều là siêu khóa nên loại. Kết luận: hai khóa ứng viên là $AB$ và $AC$."
+    },
+    "relatedKnowledgeIds": ["k-ch4-keys"],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Fixture kiểm tra UI Phase 1 (đáp án đã kiểm tay)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "demo-ch4-minimal-cover",
+    "type": "minimal_cover",
+    "chapterId": "ch4",
+    "topicIds": ["minimal-cover"],
+    "title": "Tìm phủ tối thiểu Fc của tập phụ thuộc hàm",
+    "prompt": "Cho $U = \\{A, B, C, D\\}$ và tập phụ thuộc hàm $F$ bên dưới. Hãy rút gọn $F$ thành một phủ tối thiểu $F_c$ (vế phải 1 thuộc tính, không dư thuộc tính vế trái, không dư phụ thuộc hàm). Nhập mỗi phụ thuộc hàm trên một dòng hoặc cách nhau bởi `;` (ví dụ: `A -> B; B -> C; C -> D`).",
+    "attributes": ["A", "B", "C", "D"],
+    "fds": [
+      { "lhs": ["A"], "rhs": ["B", "C"] },
+      { "lhs": ["B"], "rhs": ["C"] },
+      { "lhs": ["A", "B"], "rhs": ["D"] },
+      { "lhs": ["C"], "rhs": ["D"] }
+    ],
+    "requireSteps": true,
+    "answer": {
+      "canonicalExamples": [
+        [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["B"], "rhs": ["C"] },
+          { "lhs": ["C"], "rhs": ["D"] }
+        ]
+      ],
+      "steps": [
+        "Bước 1 (Tách vế phải): A → B, A → C, B → C, AB → D, C → D",
+        "Bước 2 (Loại thuộc tính dư ở vế trái): với AB → D, kiểm tra B⁺ = {B, C, D} chứa D nên dư A → còn B → D",
+        "Bước 3 (Loại phụ thuộc hàm dư): A → C suy ra từ A → B và B → C; B → D suy ra từ B → C và C → D"
+      ]
+    },
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Dữ liệu minh họa Phase 1 — không phải câu từ đề thi thật",
+      "materialId": null,
+      "page": null,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Thực hiện đúng 3 bước chuẩn: tách vế phải đơn, rút gọn thuộc tính dư ở vế trái, rồi loại bỏ phụ thuộc hàm dư thừa.",
+      "level2": "Sau Bước 1 có 5 PTH: $A \\to B, A \\to C, B \\to C, AB \\to D, C \\to D$. Kiểm tra xem $A$ có dư trong $AB \\to D$ không bằng cách tính $B^+$ trên $F_1$.",
+      "solution": "Bước 1: $F_1 = \\{A \\to B, A \\to C, B \\to C, AB \\to D, C \\to D\\}$.\nBước 2: Với $AB \\to D$, tính $B^+_{F_1} = \\{B, C, D\\} \\ni D$, nên $A$ dư; thay bằng $B \\to D$.\nBước 3: Loại $A \\to C$ vì $(A)^+_{F_2 \\setminus \\{A \\to C\\}} = \\{A, B, C, D\\} \\ni C$; loại $B \\to D$ vì $(B)^+_{\\{A\\to B, B\\to C, C\\to D\\}} = \\{B, C, D\\} \\ni D$.\nKết quả: $F_c = \\{A \\to B, B \\to C, C \\to D\\}$."
+    },
+    "relatedKnowledgeIds": ["k-ch4-minimal-cover"],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Fixture kiểm tra UI Phase 1 (đáp án đã kiểm tay)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "demo-ch4-chase",
+    "type": "lossless_join",
+    "chapterId": "ch4",
+    "topicIds": ["lossless-join", "chase-algorithm-5"],
+    "title": "Thuật toán 5 (Chase): Kiểm tra phép tách kết nối không mất mát",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E)$ cùng tập phụ thuộc hàm $F = \\{A \\to C, B \\to C, C \\to D, DE \\to C, CE \\to A\\}$ và phép tách thành 3 quan hệ con $R_1(A, D, E), R_2(A, B), R_3(B, C, D, E)$. Sử dụng bảng $a_j / b_{ij}$ của Thuật toán 5 để xác định phép tách có kết nối không mất mát thông tin hay không và chỉ ra dòng toàn $a$ (đánh số từ 1).",
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C", "D", "E"],
+      "fds": [
+        { "lhs": ["A"], "rhs": ["C"] },
+        { "lhs": ["B"], "rhs": ["C"] },
+        { "lhs": ["C"], "rhs": ["D"] },
+        { "lhs": ["D", "E"], "rhs": ["C"] },
+        { "lhs": ["C", "E"], "rhs": ["A"] }
+      ]
+    },
+    "decomposition": [
+      ["A", "D", "E"],
+      ["A", "B"],
+      ["B", "C", "D", "E"]
+    ],
+    "method": "chase_algorithm_5",
+    "sampleTableData": {
+      "caption": "Trạng thái bảng Chase khởi tạo trước khi cân bằng các ký hiệu",
+      "columns": ["Quan hệ", "A", "B", "C", "D", "E"],
+      "rows": [
+        ["R1(A,D,E)", "a1", "b12", "b13", "a4", "a5"],
+        ["R2(A,B)", "a1", "a2", "b23", "b24", "b25"],
+        ["R3(B,C,D,E)", "b31", "a2", "a3", "a4", "a5"]
+      ]
+    },
+    "answer": {
+      "isLossless": true,
+      "allARowNumbers1Based": [3],
+      "chaseTrace": [
+        ["a1", "b12", "a3", "a4", "a5"],
+        ["a1", "a2", "a3", "a4", "b25"],
+        ["a1", "a2", "a3", "a4", "a5"]
+      ]
+    },
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Dữ liệu minh họa Phase 1 — không phải câu từ đề thi thật",
+      "materialId": null,
+      "page": null,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khởi tạo ô $(i, j)$ bằng $a_j$ nếu thuộc tính $A_j \\in R_i$, ngược lại điền $b_{ij}$. Sau đó áp dụng từng PTH để đồng nhất các giá trị ở vế phải.",
+      "level2": "Áp dụng $B \\to C$ trên dòng 2 và 3 để đưa $b_{23}$ thành $a_3$, rồi dùng $A \\to C$ trên dòng 1 và 2 để đưa $b_{13}$ thành $a_3$. Lúc này dòng 1 và 3 trùng nhau trên $(C, E)$.",
+      "solution": "1. Áp dụng $B \\to C$ trên dòng 2 và dòng 3 (cùng có $B = a_2$): biến $b_{23} \\to a_3$.\n2. Áp dụng $A \\to C$ trên dòng 1 và dòng 2 (cùng có $A = a_1$): biến $b_{13} \\to a_3$.\n3. Lúc này dòng 1 và dòng 3 cùng có $(C = a_3, E = a_5)$. Áp dụng $CE \\to A$: biến $b_{31} \\to a_1$.\n4. Dòng 3 trở thành $(a_1, a_2, a_3, a_4, a_5)$ toàn $a$. Kết luận: phép tách kết nối không mất mát, dòng toàn $a$ là dòng 3."
+    },
+    "relatedKnowledgeIds": ["k-ch4-chase"],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Fixture kiểm tra UI bảng Chase Phase 1."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "demo-ch4-mcq",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": ["normal-forms"],
+    "title": "Phân biệt điều kiện dạng chuẩn 3NF và BCNF",
+    "prompt": "Xét lược đồ quan hệ $R(U)$ với tập phụ thuộc hàm $F$. Điều kiện nào sau đây phân biệt chính xác dạng chuẩn Boyce-Codd (BCNF) với dạng chuẩn 3 (3NF) đối với một phụ thuộc hàm không tầm thường $X \\to A \\in F$ (với $A \\notin X$)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "BCNF cho phép $A$ là thuộc tính khóa dù $X$ không phải siêu khóa, còn 3NF thì không."
+      },
+      {
+        "id": "opt-b",
+        "text": "BCNF bắt buộc $X$ phải là siêu khóa với mọi $X \\to A$ không tầm thường, không có ngoại lệ cho $A$ là thuộc tính khóa như 3NF."
+      },
+      {
+        "id": "opt-c",
+        "text": "3NF luôn đảm bảo mọi phép tách đều không có phụ thuộc bắc cầu và luôn bảo toàn phụ thuộc hàm."
+      },
+      {
+        "id": "opt-d",
+        "text": "Một lược đồ đạt BCNF nhưng có thể chưa đạt 2NF nếu khóa chính là khóa tổ hợp."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Dữ liệu minh họa Phase 1 — không phải câu từ đề thi thật",
+      "materialId": null,
+      "page": null,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "So sánh trực tiếp hai điều kiện của $X \\to A$ ($A \\notin X$) trong định nghĩa 3NF và BCNF.",
+      "level2": "Trong 3NF, $X \\to A$ hợp lệ nếu $X$ là siêu khóa HOẶC $A$ là thuộc tính khóa. BCNF bỏ vế thứ hai.",
+      "solution": "Theo định nghĩa, $R$ đạt BCNF khi với mọi phụ thuộc hàm không tầm thường $X \\to A$, $X$ phải là siêu khóa. 3NF nới lỏng hơn ở chỗ cho phép $A$ thuộc một khóa ứng viên nào đó dù $X$ chưa phải siêu khóa. Mọi lược đồ BCNF đều tự động đạt 3NF và 2NF."
+    },
+    "relatedKnowledgeIds": ["k-ch4-nf"],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Fixture kiểm tra UI trắc nghiệm Phase 1."
+    }
+  }
+]
