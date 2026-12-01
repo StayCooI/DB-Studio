@@ -187,6 +187,91 @@ export function refTestDependencyPreservation(
 }
 
 /**
+ * Completely independent string-grid reference implementation of Chase (Algorithm 5).
+ * Uses naive pairwise row scans and lexicographic `a` / `b` symbol comparison without
+ * sharing any code with `src/engine/fd/chase.ts`.
+ */
+export function refChaseAlgorithm5(
+  attributes: readonly string[],
+  fds: readonly FD[],
+  decomposition: readonly (readonly string[])[],
+): {
+  isLossless: boolean;
+  allARowNumbers1Based: number[];
+  finalMatrix: string[][];
+} {
+  const attrIdx = new Map(attributes.map((a, i) => [a, i]));
+  const grid: string[][] = decomposition.map((sub, rIdx) => {
+    const subSet = new Set(sub);
+    return attributes.map((attr, cIdx) =>
+      subSet.has(attr) ? `a:${cIdx + 1}` : `b:${rIdx + 1}:${cIdx + 1}`,
+    );
+  });
+
+  const pickWinner = (sym1: string, sym2: string): string => {
+    const isA1 = sym1.startsWith('a:');
+    const isA2 = sym2.startsWith('a:');
+    if (isA1) return sym1;
+    if (isA2) return sym2;
+    const [, r1, c1] = sym1.split(':').map(Number);
+    const [, r2, c2] = sym2.split(':').map(Number);
+    if (r1 !== r2) return r1 < r2 ? sym1 : sym2;
+    return c1 <= c2 ? sym1 : sym2;
+  };
+
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const fd of fds) {
+      const lhsCols = fd.lhs.map((a) => attrIdx.get(a)!);
+      const rhsCols = fd.rhs.map((a) => attrIdx.get(a)!);
+      for (let i = 0; i < grid.length; i += 1) {
+        for (let j = i + 1; j < grid.length; j += 1) {
+          const agree = lhsCols.every((c) => grid[i][c] === grid[j][c]);
+          if (!agree) continue;
+          for (const c of rhsCols) {
+            if (grid[i][c] !== grid[j][c]) {
+              const sOld1 = grid[i][c];
+              const sOld2 = grid[j][c];
+              const winner = pickWinner(sOld1, sOld2);
+              for (let r = 0; r < grid.length; r += 1) {
+                if (grid[r][c] === sOld1 || grid[r][c] === sOld2) {
+                  if (grid[r][c] !== winner) {
+                    grid[r][c] = winner;
+                    changed = true;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  const normalizedMatrix = grid.map((row) =>
+    row.map((cell) => {
+      if (cell.startsWith('a:')) return `a${cell.slice(2)}`;
+      const [, r, c] = cell.split(':');
+      return grid.length >= 10 || attributes.length >= 10 ? `b_${r}_${c}` : `b${r}${c}`;
+    }),
+  );
+
+  const allARowNumbers1Based: number[] = [];
+  for (let r = 0; r < grid.length; r += 1) {
+    if (grid[r].every((cell) => cell.startsWith('a:'))) {
+      allARowNumbers1Based.push(r + 1);
+    }
+  }
+
+  return {
+    isLossless: allARowNumbers1Based.length > 0,
+    allARowNumbers1Based,
+    finalMatrix: normalizedMatrix,
+  };
+}
+
+/**
  * Semantic verification for lossless join:
  * Builds a concrete relation instance `r` from a Chase final matrix (replacing each distinct symbol
  * with a distinct integer), checks that `r` satisfies ALL FDs in F, computes the natural join

@@ -181,8 +181,19 @@ export function findAllCandidateKeys(
   }
 
   const foundKeyTgMasks: bigint[] = [];
+  let visitedNodes = 0;
 
   const searchLevel = (startIdx: number, remaining: number, currentTgMask: bigint): void => {
+    visitedNodes += 1;
+    if (visitedNodes > limits.maxSearchNodes) {
+      throw new LimitExceededError(
+        'findAllCandidateKeys',
+        'maxSearchNodes',
+        limits.maxSearchNodes,
+        visitedNodes,
+      );
+    }
+
     if (foundKeyTgMasks.some((kMask) => (currentTgMask & kMask) === kMask)) {
       prunedSubsetsCount += 1;
       return;

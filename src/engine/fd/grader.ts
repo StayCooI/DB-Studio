@@ -27,17 +27,19 @@ import { projectFds, validateProjectionAnswer } from './projection';
 import {
   InvalidQuestionError,
   LimitExceededError,
+  type ChaseRowRequirement,
   type EngineWorkedSolutionQuestion,
   type FdCriterionResult,
   type FdEngineOptions,
   type FdGradeResult,
+  type FdGradeStatus,
   type FdParseError,
   type FdQuestion,
   type GradeOptions,
 } from './types';
 
 export interface LegacyDemoGradeResult {
-  status: 'correct' | 'incorrect' | 'unverified';
+  status: FdGradeStatus | 'unverified';
   message: string;
 }
 
@@ -467,11 +469,7 @@ export function gradeFdQuestion(
 
         return {
           status: isPartial ? 'partial' : 'incorrect',
-          scoreRatio: allSubmittedValid
-            ? expectedSigs.size > 0
-              ? validSubmitted.length / expectedSigs.size
-              : 0
-            : 0,
+          scoreRatio: isPartial ? null : 0,
           errorCode: isPartial ? 'PARTIAL_MATCH' : 'MATHEMATICAL_MISMATCH',
           feedback: isPartial
             ? !tnTgTdOk && validSubmitted.length === expectedSigs.size
@@ -685,13 +683,21 @@ export function gradeFdQuestion(
         });
 
         const matched = parsed.value === nf.highestNf;
+        let feedback: string;
+        if (nf.assumed1NF) {
+          feedback = matched
+            ? `Chính xác: dạng chuẩn cao nhất là ${nf.highestNf} (với giả định lược đồ đã ở 1NF).`
+            : 'Chưa chính xác. Hãy tìm toàn bộ khóa ứng viên, phân biệt thuộc tính khóa/không khóa và kiểm tra từng điều kiện 2NF, 3NF, BCNF.';
+        } else {
+          feedback = matched
+            ? 'Chính xác: bài toán không giả định 1NF nên không thể kết luận lược đồ đạt các dạng chuẩn cao hơn từ tập PTH.'
+            : 'Chưa chính xác. Lưu ý bài toán không giả định lược đồ đã đạt 1NF (thiếu thông tin miền giá trị nguyên tố).';
+        }
         return {
           status: matched ? 'correct' : 'incorrect',
           scoreRatio: matched ? 1 : 0,
           errorCode: matched ? null : 'MATHEMATICAL_MISMATCH',
-          feedback: matched
-            ? `Chính xác: dạng chuẩn cao nhất là ${nf.highestNf} (với giả định lược đồ đã ở 1NF).`
-            : 'Chưa chính xác. Hãy tìm toàn bộ khóa ứng viên, phân biệt thuộc tính khóa/không khóa và kiểm tra từng điều kiện 2NF, 3NF, BCNF.',
+          feedback,
           criteria: [
             {
               id: 'highest-nf',
@@ -712,6 +718,32 @@ export function gradeFdQuestion(
         );
         const parsed = parseLosslessJoinInput(rawInput);
         if (!parsed.ok) return parseErrorToGradeResult(parsed.error);
+
+        if (parsed.value.duplicateRowNumbers.length > 0) {
+          return {
+            status: 'invalid_input',
+            scoreRatio: null,
+            errorCode: 'SYNTAX_ERROR',
+            feedback: `Chỉ số dòng bị trùng lặp (${parsed.value.duplicateRowNumbers.join(', ')}). Hãy nhập mỗi dòng một lần.`,
+            criteria: [],
+            trace: null,
+            needsReview: false,
+          };
+        }
+
+        const maxRow = question.decomposition.length;
+        const outOfRangeRows = parsed.value.rowNumbers.filter((r) => r < 1 || r > maxRow);
+        if (outOfRangeRows.length > 0) {
+          return {
+            status: 'invalid_input',
+            scoreRatio: null,
+            errorCode: 'INVALID_OPTION',
+            feedback: `Chỉ số dòng (${outOfRangeRows.join(', ')}) nằm ngoài phạm vi 1..${maxRow} của phép tách.`,
+            criteria: [],
+            trace: null,
+            needsReview: false,
+          };
+        }
 
         if (question.method === 'binary_theorem') {
           if (question.decomposition.length !== 2) {
@@ -781,37 +813,91 @@ export function gradeFdQuestion(
           };
         }
 
-        const requireRows = question.requireRowNumbers ?? true;
-        if (requireRows) {
-          if (parsed.value.rowNumbers.length === 0) {
-            return {
-              status: 'partial',
-              scoreRatio: 0.5,
-              errorCode: 'PARTIAL_MATCH',
-              feedback:
-                'Kết luận không mất mát đúng, nhưng cần ghi rõ chỉ số dòng toàn a (đánh số từ 1).',
-              criteria: [
-                { id: 'lossless-bool', label: 'Kết luận không mất mát thông tin', passed: true },
-                { id: 'all-a-row', label: 'Chỉ ra đúng dòng toàn a', passed: false },
-              ],
-              trace: allowTrace ? chase : null,
-              needsReview: false,
-            };
-          }
+        const requirement: ChaseRowRequirement =
+          question.rowNumberRequirement ??
+          (question.method === 'chase_algorithm_5' ? 'any' : 'none');
 
-          const allRowsValid = parsed.value.rowNumbers.every((r) =>
+        if (requirement === 'none') {
+          const optionalRowsOk = parsed.value.rowNumbers.every((r) =>
             chase.allARowNumbers1Based.includes(r),
           );
           return {
-            status: allRowsValid ? 'correct' : 'incorrect',
-            scoreRatio: allRowsValid ? 1 : 0,
-            errorCode: allRowsValid ? null : 'MATHEMATICAL_MISMATCH',
-            feedback: allRowsValid
-              ? 'Chính xác kết luận không mất mát và chỉ số dòng toàn a.'
-              : 'Kết luận không mất mát đúng nhưng chỉ số dòng toàn a chưa chính xác (lưu ý đánh số dòng từ 1 theo thứ tự phép tách).',
+            status: optionalRowsOk ? 'correct' : 'incorrect',
+            scoreRatio: optionalRowsOk ? 1 : 0,
+            errorCode: optionalRowsOk ? null : 'MATHEMATICAL_MISMATCH',
+            feedback: optionalRowsOk
+              ? 'Chính xác: phép tách không mất mát thông tin.'
+              : 'Kết luận không mất mát đúng nhưng chỉ số dòng toàn a kèm theo chưa chính xác.',
             criteria: [
               { id: 'lossless-bool', label: 'Kết luận không mất mát thông tin', passed: true },
-              { id: 'all-a-row', label: 'Chỉ ra đúng dòng toàn a', passed: allRowsValid },
+              ...(parsed.value.rowNumbers.length > 0
+                ? [{ id: 'all-a-row', label: 'Chỉ số dòng toàn a hợp lệ', passed: optionalRowsOk }]
+                : []),
+            ],
+            trace: allowTrace ? chase : null,
+            needsReview: false,
+          };
+        }
+
+        if (parsed.value.rowNumbers.length === 0) {
+          return {
+            status: 'partial',
+            scoreRatio: null,
+            errorCode: 'PARTIAL_MATCH',
+            feedback:
+              requirement === 'all'
+                ? 'Kết luận không mất mát đúng, nhưng cần liệt kê đầy đủ các chỉ số dòng toàn a (đánh số từ 1).'
+                : 'Kết luận không mất mát đúng, nhưng cần ghi rõ chỉ số dòng toàn a (đánh số từ 1).',
+            criteria: [
+              { id: 'lossless-bool', label: 'Kết luận không mất mát thông tin', passed: true },
+              {
+                id: 'all-a-row',
+                label:
+                  requirement === 'all'
+                    ? 'Chỉ ra đầy đủ tất cả các dòng toàn a'
+                    : 'Chỉ ra ít nhất một dòng toàn a hợp lệ',
+                passed: false,
+              },
+            ],
+            trace: allowTrace ? chase : null,
+            needsReview: false,
+          };
+        }
+
+        const allRowsValid = parsed.value.rowNumbers.every((r) =>
+          chase.allARowNumbers1Based.includes(r),
+        );
+
+        if (!allRowsValid) {
+          return {
+            status: 'incorrect',
+            scoreRatio: 0,
+            errorCode: 'MATHEMATICAL_MISMATCH',
+            feedback:
+              'Kết luận không mất mát đúng nhưng có chỉ số dòng toàn a chưa chính xác (lưu ý đánh số dòng từ 1 theo thứ tự phép tách).',
+            criteria: [
+              { id: 'lossless-bool', label: 'Kết luận không mất mát thông tin', passed: true },
+              { id: 'all-a-row-valid', label: 'Mọi dòng đã nhập đều toàn a', passed: false },
+            ],
+            trace: allowTrace ? chase : null,
+            needsReview: false,
+          };
+        }
+
+        if (
+          requirement === 'all' &&
+          parsed.value.rowNumbers.length < chase.allARowNumbers1Based.length
+        ) {
+          return {
+            status: 'partial',
+            scoreRatio: null,
+            errorCode: 'PARTIAL_MATCH',
+            feedback:
+              'Kết luận không mất mát và dòng đã nêu đều đúng, nhưng chưa liệt kê đủ tất cả các dòng toàn a.',
+            criteria: [
+              { id: 'lossless-bool', label: 'Kết luận không mất mát thông tin', passed: true },
+              { id: 'all-a-row-valid', label: 'Mọi dòng đã nhập đều toàn a', passed: true },
+              { id: 'all-a-row-complete', label: 'Đầy đủ tất cả các dòng toàn a', passed: false },
             ],
             trace: allowTrace ? chase : null,
             needsReview: false,
@@ -822,8 +908,18 @@ export function gradeFdQuestion(
           status: 'correct',
           scoreRatio: 1,
           errorCode: null,
-          feedback: 'Chính xác: phép tách không mất mát thông tin.',
-          criteria: [{ id: 'lossless-bool', label: 'Kết luận không mất mát thông tin', passed: true }],
+          feedback: 'Chính xác kết luận không mất mát và chỉ số dòng toàn a.',
+          criteria: [
+            { id: 'lossless-bool', label: 'Kết luận không mất mát thông tin', passed: true },
+            {
+              id: 'all-a-row',
+              label:
+                requirement === 'all'
+                  ? 'Chỉ ra đầy đủ tất cả các dòng toàn a'
+                  : 'Chỉ ra dòng toàn a hợp lệ',
+              passed: true,
+            },
+          ],
           trace: allowTrace ? chase : null,
           needsReview: false,
         };
@@ -1069,8 +1165,9 @@ export function gradeFdQuestion(
 }
 
 /**
- * Adapter mapping FD Engine's structured result to the Phase 1 UI `DemoGradeResult` contract.
- * Guarantees no solution trace leakage in the message.
+ * Adapter mapping FD Engine's structured result to the UI `DemoGradeResult` contract.
+ * Preserves `invalid_input`, `partial`, `manual_review`, and `unsupported` distinctly
+ * from `incorrect` so syntax errors or ungraded items never count as knowledge mistakes.
  */
 export function toDemoGradeResult(
   result: FdGradeResult,
@@ -1080,11 +1177,8 @@ export function toDemoGradeResult(
   if (result.status === 'correct') {
     return { status: 'correct', message: `${result.feedback}${suffix}` };
   }
-  if (result.status === 'incorrect' || result.status === 'partial') {
-    return { status: 'incorrect', message: result.feedback };
+  if (result.status === 'invalid_input' && result.errorCode === 'EMPTY_INPUT') {
+    return { status: 'unverified', message: result.feedback };
   }
-  if (result.status === 'invalid_input' && result.errorCode !== 'EMPTY_INPUT') {
-    return { status: 'incorrect', message: result.feedback };
-  }
-  return { status: 'unverified', message: result.feedback };
+  return { status: result.status, message: result.feedback };
 }

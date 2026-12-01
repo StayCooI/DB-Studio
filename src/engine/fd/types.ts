@@ -7,8 +7,10 @@ export interface FdEngineLimits {
   maxClosureIterations: number;
   maxKeySearchStates: number;
   maxProjectionStates: number;
+  maxSearchNodes: number;
   maxChaseIterations: number;
   maxChaseCells: number;
+  maxChaseTraceCells: number;
   maxTraceEntries: number;
 }
 
@@ -16,8 +18,10 @@ export const DEFAULT_FD_LIMITS: Readonly<FdEngineLimits> = {
   maxClosureIterations: 10_000,
   maxKeySearchStates: 65_536,
   maxProjectionStates: 65_536,
+  maxSearchNodes: 250_000,
   maxChaseIterations: 5_000,
   maxChaseCells: 25_000,
+  maxChaseTraceCells: 20_000,
   maxTraceEntries: 1_000,
 };
 
@@ -430,17 +434,19 @@ export interface EngineNormalFormQuestion extends BaseQuestion {
   assumed1NF?: boolean;
   mode?: 'highest' | '2nf_given_pk' | 'violation_reason';
   answer?: {
-    highestNf: '1NF' | '2NF' | '3NF' | 'BCNF';
+    highestNf: 'NON_1NF' | '1NF' | '2NF' | '3NF' | 'BCNF';
     candidateKeys?: string[][];
   };
 }
+
+export type ChaseRowRequirement = 'none' | 'any' | 'all';
 
 export interface EngineLosslessJoinQuestion extends BaseQuestion {
   type: 'lossless_join';
   relation: RelationSchema;
   decomposition: string[][];
   method: 'chase_algorithm_5' | 'binary_theorem';
-  requireRowNumbers?: boolean;
+  rowNumberRequirement?: ChaseRowRequirement;
   answer?: {
     isLossless: boolean;
     allARowNumbers1Based?: number[];

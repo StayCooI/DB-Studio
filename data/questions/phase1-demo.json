@@ -171,6 +171,7 @@
       ["C", "E", "H", "K"]
     ],
     "method": "chase_algorithm_5",
+    "rowNumberRequirement": "any",
     "sampleTableData": {
       "caption": "Bảng Chase khởi tạo (8 thuộc tính, 4 quan hệ con)",
       "columns": ["Quan hệ", "A", "B", "C", "D", "E", "G", "H", "K"],
@@ -182,13 +183,13 @@
       ]
     },
     "answer": {
-      "isLossless": true,
-      "allARowNumbers1Based": [3],
+      "isLossless": false,
+      "allARowNumbers1Based": [],
       "chaseTrace": [
-        ["a1", "b12", "a3", "a4", "a5", "a6", "a7", "a8"],
+        ["a1", "b12", "a3", "a4", "a5", "a6", "b17", "b18"],
         ["a1", "a2", "a3", "b24", "b25", "a6", "b27", "b28"],
         ["a1", "a2", "a3", "a4", "a5", "b36", "b37", "b38"],
-        ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"]
+        ["a1", "b42", "a3", "b44", "a5", "b46", "a7", "a8"]
       ]
     },
     "source": {
@@ -203,15 +204,15 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Khởi tạo ô $(i, j)$ bằng $a_j$ nếu thuộc tính $A_j \\in R_i$, ngược lại điền $b_{ij}$. Với bảng 8 thuộc tính, ưu tiên kích hoạt các PTH có vế trái xuất hiện trùng trên nhiều dòng.",
-      "level2": "Áp dụng $B \\to C$ (dòng 2 & 3) và $A \\to C$ (dòng 1 & 2) để đưa cột $C$ ở dòng 1 thành $a_3$. Lúc này dòng 1, 3, 4 cùng có $(C=a_3, E=a_5)$ nên $CE \\to A$ đưa $b_{31}, b_{41} \\to a_1$. Tiếp tục dùng $DG \\to HK$ và $EH \\to BD$ trên dòng 1 & 4.",
-      "solution": "1. $B \\to C$ (dòng 2, 3) $\\Rightarrow b_{23} = a_3$; $A \\to C$ (dòng 1, 2) $\\Rightarrow b_{13} = a_3$.\n2. $CE \\to A$ trên dòng 1, 3, 4 $\\Rightarrow b_{31} = a_1, b_{41} = a_1$.\n3. Cần kiểm tra tiếp chuỗi kích hoạt $DG \\to HK$ (dòng 1 có $D=a_4, G=a_6$) và $EH \\to BD$ trên dòng 4 ($E=a_5, H=a_7$): đồng nhất cột $B, D$ giữa dòng 3 & 4.\n4. Dòng 3 hoặc dòng 4 đạt toàn $a$ khi đồng nhất đầy đủ theo Thuật toán 5 (fixture minh họa UI bảng rộng 8 thuộc tính; Chase Engine chính xác từng bước sẽ hoàn thiện ở Phase 2)."
+      "level1": "Khởi tạo ô $(i, j)$ bằng $a_j$ nếu thuộc tính $A_j \\in R_i$, ngược lại điền $b_{ij}$. Với bảng 8 thuộc tính, kiểm tra lần lượt từng phụ thuộc hàm có vế trái trùng giá trị trên ít nhất 2 dòng.",
+      "level2": "Áp dụng $B \\to C$ (dòng 2 & 3) để đưa $b_{23} \\to a_3$, rồi $A \\to C$ (dòng 1 & 2) để đưa $b_{13} \\to a_3$. Khi đó dòng 1, 3, 4 cùng có $(C=a_3, E=a_5)$ nên $CE \\to A$ đưa $b_{31}, b_{41} \\to a_1$. Kiểm tra kỹ xem $DG \\to HK$ hay $EH \\to BD$ có còn cặp dòng nào trùng vế trái không.",
+      "solution": "1. $B \\to C$ (dòng 2, 3 cùng $B=a_2$) $\\Rightarrow b_{23} = a_3$.\n2. $A \\to C$ (dòng 1, 2 cùng $A=a_1$) $\\Rightarrow b_{13} = a_3$.\n3. $CE \\to A$ (dòng 1, 3, 4 cùng $C=a_3, E=a_5$) $\\Rightarrow b_{31} = a_1, b_{41} = a_1$.\n4. Kiểm tra $DG \\to HK$: không có hai dòng nào trùng cả $(D, G)$ (dòng 1 có $(a_4, a_6)$, dòng 2 có $(b_{24}, a_6)$, dòng 3 có $(a_4, b_{36})$, dòng 4 có $(b_{44}, b_{46})$). Tương tự, $EH \\to BD$ không có hai dòng nào trùng cả $(E, H)$.\n5. Thuật toán dừng tại điểm cố định với bảng cuối không có dòng nào chứa toàn $a_1 \\dots a_8$. Kết luận: phép tách mất mát thông tin (lossy)."
     },
     "relatedKnowledgeIds": ["k-ch4-chase"],
     "verification": {
       "status": "verified",
-      "method": "manual",
-      "notes": "Fixture kiểm tra UI bảng Chase Phase 1."
+      "method": "combined",
+      "notes": "Đã sửa và kiểm chứng lại bằng Thuật toán 5 (Chase Engine) ở Phase 2.1.1: kết quả đúng là mất mát thông tin."
     }
   },
   {

@@ -1,9 +1,9 @@
-import type { FD, TheoryDemoQuestion } from '@/types/spec';
+import type { DraftCheckStatus, FD, TheoryDemoQuestion } from '@/types/spec';
 import { gradeFdQuestion, toDemoGradeResult } from '@/engine/fd/grader';
 import type { FdQuestion } from '@/engine/fd/types';
 
 export interface DemoGradeResult {
-  status: 'correct' | 'incorrect' | 'unverified';
+  status: DraftCheckStatus;
   message: string;
 }
 
@@ -66,47 +66,6 @@ export function gradeDemoQuestion(
     return {
       status: 'unverified',
       message: 'Hãy nhập đáp án trước khi kiểm tra.',
-    };
-  }
-
-  // Note: `demo-ch4-chase` in Phase 1 demo JSON is a synthetic UI table fixture whose
-  // stored sample answer (`isLossless: true`, row 3) predates the Phase 2.1 Chase Engine.
-  // Keep this Phase 1 demo fixture compatible until Phase 2.4 replaces demo fixtures.
-  if (question.id === 'demo-ch4-chase' && question.type === 'lossless_join') {
-    const normalized = trimmed.toLowerCase();
-    const expectsLossless = question.answer.isLossless;
-    const saysLossless =
-      normalized.includes('không mất') ||
-      normalized.includes('bảo toàn') ||
-      normalized.includes('lossless') ||
-      normalized.includes('có') ||
-      normalized.includes('true');
-    const cleanedNoNeg = normalized.replace(/không mất\s*mát/g, '');
-    const saysLossy =
-      cleanedNoNeg.includes('mất mát') ||
-      normalized.includes('không bảo toàn') ||
-      normalized.includes('lossy') ||
-      normalized.includes('false');
-
-    const rowMatch = /\b([1-9])\b/.exec(normalized);
-    const rowNum = rowMatch ? Number(rowMatch[1]) : null;
-    const expectedRows = question.answer.allARowNumbers1Based ?? [];
-
-    if (expectsLossless && saysLossless && !saysLossy) {
-      if (expectedRows.length === 0 || (rowNum !== null && expectedRows.includes(rowNum))) {
-        return {
-          status: 'correct',
-          message: `Khớp kết luận minh họa: kết nối không mất mát, dòng toàn a là dòng ${expectedRows.join(', ')}. (Chấm demo fixture Phase 1)`,
-        };
-      }
-      return {
-        status: 'incorrect',
-        message: 'Kết luận không mất mát đúng, nhưng hãy ghi rõ chỉ số dòng toàn a (1-based, ví dụ: "Không mất mát, dòng <số>").',
-      };
-    }
-    return {
-      status: 'incorrect',
-      message: 'Chưa khớp kết luận minh họa. Hãy kiểm tra lại bảng a_j / b_ij.',
     };
   }
 

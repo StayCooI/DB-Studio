@@ -9,7 +9,7 @@ import {
   Info,
   X,
 } from 'lucide-react';
-import type { QuestionSource } from '@/types/spec';
+import type { DraftCheckStatus, QuestionSource } from '@/types/spec';
 
 export type Tone = 'neutral' | 'success' | 'error' | 'warning' | 'info';
 
@@ -124,7 +124,7 @@ export interface QuestionNavItem {
   id: string;
   shortLabel: string;
   title: string;
-  status?: 'correct' | 'incorrect' | 'unverified';
+  status?: DraftCheckStatus;
   bookmarked?: boolean;
 }
 
@@ -150,7 +150,13 @@ export function QuestionNavigation({ items, activeId, onSelect }: QuestionNaviga
             ? 'Đúng'
             : item.status === 'incorrect'
               ? 'Sai'
-              : 'Chưa làm';
+              : item.status === 'invalid_input'
+                ? 'Lỗi cú pháp'
+                : item.status === 'partial'
+                  ? 'Đúng một phần'
+                  : item.status === 'manual_review'
+                    ? 'Cần tự đối chiếu'
+                    : 'Chưa làm';
         return (
           <button
             key={item.id}

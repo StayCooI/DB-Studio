@@ -198,8 +198,8 @@ Every `Question` is `BaseQuestion & PayloadByType`:
    - `relation`, `declaredPrimaryKey?: string[]`, `mode: "highest" | "2nf_given_pk" | "violation_reason"`
    - `answer: { highestNf: "1NF" | "2NF" | "3NF" | "BCNF"; candidateKeys: string[][] }` | grading: exact NF level match.
 9. `lossless_join`:
-   - `relation`, `decomposition: string[][]`, `method: "chase_algorithm_5" | "binary_theorem"`
-   - `answer: { isLossless: boolean; allARowNumbers1Based?: number[]; chaseTrace?: string[][] }` | grading: boolean + 1-based all-`a` row number(s) when Algorithm 5 is asked (matching Khang Q6!).
+   - `relation`, `decomposition: string[][]`, `method: "chase_algorithm_5" | "binary_theorem"`, `rowNumberRequirement?: "none" | "any" | "all"`
+   - `answer: { isLossless: boolean; allARowNumbers1Based?: number[]; chaseTrace?: string[][] }` | grading: boolean + 1-based all-`a` row number(s) per `rowNumberRequirement` (`none`: conclusion only; `any`: at least one valid all-`a` row; `all`: exact full set of all-`a` rows).
 10. `dependency_preservation`:
     - `relation`, `decomposition: string[][]`
     - `answer: { isPreserving: boolean; missingFds?: FD[] }` | grading: boolean (+ optional missing FDs).

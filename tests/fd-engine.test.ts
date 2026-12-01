@@ -24,6 +24,7 @@ import {
   testBinaryLosslessJoin,
   testDependencyPreservation,
   testLosslessJoinChase,
+  toDemoGradeResult,
   validateDecomposition,
   validateMinimalCover,
   validateProjectionAnswer,
@@ -33,6 +34,7 @@ import {
 import {
   refAllCandidateKeys,
   refAreEquivalent,
+  refChaseAlgorithm5,
   refClosure,
   refHighestNormalForm,
   refIsMinimalCover,
@@ -1252,27 +1254,334 @@ describe('Independent Brute-Force Property Tests (Seeded PRNG)', () => {
       expect(bcnf.isLossless).toBe(true);
       expect(bcnf.allSubSchemasSatisfyTargetNf).toBe(true);
 
-      // 7. Chase vs semantic natural-join check AND binary theorem
+      // 7. Chase vs independent refChaseAlgorithm5, binary theorem & semantic natural-join check
       const splitIdx = 1 + Math.floor(rng() * (n - 1));
       const r1 = attrs.slice(0, Math.min(n, splitIdx + 1));
       const r2 = attrs.slice(Math.max(0, splitIdx - 1));
       const chaseBin = testLosslessJoinChase(attrs, fds, [r1, r2]);
+      const refBin = refChaseAlgorithm5(attrs, fds, [r1, r2]);
       const thmBin = testBinaryLosslessJoin(attrs, fds, r1, r2);
       expect(chaseBin.isLossless).toBe(thmBin.isLossless);
+      expect(chaseBin.isLossless).toBe(refBin.isLossless);
+      expect(chaseBin.allARowNumbers1Based).toEqual(refBin.allARowNumbers1Based);
 
-      const semantic = refSemanticJoinCheck(
+      // Also verify 3-way decomposition against independent refChaseAlgorithm5 + semantic check
+      const r3a = attrs.slice(0, Math.max(1, Math.floor(n / 2)));
+      const r3b = attrs.slice(Math.max(0, Math.floor(n / 2) - 1), n - 1);
+      const r3c = attrs.slice(Math.max(0, n - 2));
+      const chase3 = testLosslessJoinChase(attrs, fds, [r3a, r3b, r3c]);
+      const ref3 = refChaseAlgorithm5(attrs, fds, [r3a, r3b, r3c]);
+      expect(chase3.isLossless).toBe(ref3.isLossless);
+      expect(chase3.allARowNumbers1Based).toEqual(ref3.allARowNumbers1Based);
+
+      const semanticRef = refSemanticJoinCheck(
         attrs,
         fds,
-        [r1, r2],
-        chaseBin.finalMatrix,
+        [r3a, r3b, r3c],
+        ref3.finalMatrix,
       );
-      expect(semantic.relationSatisfiesAllFds).toBe(true);
-      expect(semantic.joinContainsAllATuple).toBe(true);
-      expect(semantic.allATupleInRelation).toBe(chaseBin.isLossless);
+      expect(semanticRef.relationSatisfiesAllFds).toBe(true);
+      expect(semanticRef.joinContainsAllATuple).toBe(true);
+      expect(semanticRef.allATupleInRelation).toBe(ref3.isLossless);
 
       // 8. Determinism check
       const mcAgain = findMinimalCover(attrs, fds).minimalCover;
       expect(mcAgain).toEqual(mc);
     }
+  });
+});
+
+describe('Phase 2.1.1 Correctness Patch Regression Tests', () => {
+  it('distinguishes Chase rowNumberRequirement: none vs any vs all on [1, 3], duplicates, out-of-range, and lossy', () => {
+    const baseChase = {
+      ...makeBaseQuestion('q-chase-req', 'lossless_join'),
+      type: 'lossless_join' as const,
+      relation: {
+        attributes: ['A', 'B', 'C', 'D'],
+        fds: [
+          { lhs: ['A'], rhs: ['C'] },
+          { lhs: ['B'], rhs: ['C'] },
+          { lhs: ['C', 'D'], rhs: ['B'] },
+          { lhs: ['C'], rhs: ['D'] },
+        ],
+      },
+      decomposition: [
+        ['A', 'B'],
+        ['B', 'D'],
+        ['A', 'B', 'C'],
+        ['B', 'C', 'D'],
+      ],
+      method: 'chase_algorithm_5' as const,
+    };
+
+    // mode = 'any': [1], [3], [1,3] valid; [1,2] invalid; no row -> partial with scoreRatio null
+    const qAny: FdQuestion = { ...baseChase, rowNumberRequirement: 'any' };
+    expect(gradeFdQuestion(qAny, 'Không mất mát, dòng 1').status).toBe('correct');
+    expect(gradeFdQuestion(qAny, 'Không mất mát, dòng 3').status).toBe('correct');
+    expect(gradeFdQuestion(qAny, 'Không mất mát, dòng 1, 3').status).toBe('correct');
+    expect(gradeFdQuestion(qAny, 'Không mất mát, dòng 1, 2').status).toBe('incorrect');
+    const partialAny = gradeFdQuestion(qAny, 'Không mất mát');
+    expect(partialAny.status).toBe('partial');
+    expect(partialAny.scoreRatio).toBeNull();
+    expect(gradeFdQuestion(qAny, 'Không mất mát, dòng 1, 1').status).toBe('invalid_input');
+    expect(gradeFdQuestion(qAny, 'Không mất mát, dòng 5').status).toBe('invalid_input');
+
+    // mode = 'all': only [1,3] (or [3,1]) is correct; [1] or [3] is partial (scoreRatio null); [1,2] incorrect
+    const qAll: FdQuestion = { ...baseChase, rowNumberRequirement: 'all' };
+    expect(gradeFdQuestion(qAll, 'Không mất mát, dòng 1, 3').status).toBe('correct');
+    expect(gradeFdQuestion(qAll, 'Không mất mát, dòng 3, 1').status).toBe('correct');
+    const partialAll1 = gradeFdQuestion(qAll, 'Không mất mát, dòng 1');
+    expect(partialAll1.status).toBe('partial');
+    expect(partialAll1.scoreRatio).toBeNull();
+    const partialAll3 = gradeFdQuestion(qAll, 'Không mất mát, dòng 3');
+    expect(partialAll3.status).toBe('partial');
+    expect(partialAll3.scoreRatio).toBeNull();
+    expect(gradeFdQuestion(qAll, 'Không mất mát, dòng 1, 2').status).toBe('incorrect');
+    expect(gradeFdQuestion(qAll, 'Không mất mát, dòng 1, 1').status).toBe('invalid_input');
+    expect(gradeFdQuestion(qAll, 'Không mất mát, dòng 0').status).toBe('invalid_input');
+
+    // mode = 'none': conclusion only is sufficient
+    const qNone: FdQuestion = { ...baseChase, rowNumberRequirement: 'none' };
+    expect(gradeFdQuestion(qNone, 'Không mất mát').status).toBe('correct');
+    expect(gradeFdQuestion(qNone, 'Mất mát').status).toBe('incorrect');
+
+    // lossy decomposition: 'Mất mát' without rows -> correct; with row number -> incorrect
+    const qLossy: FdQuestion = {
+      ...baseChase,
+      relation: {
+        attributes: ['A', 'B', 'C', 'D'],
+        fds: [
+          { lhs: ['A'], rhs: ['B'] },
+          { lhs: ['C'], rhs: ['D'] },
+        ],
+      },
+      decomposition: [
+        ['A', 'B'],
+        ['C', 'D'],
+      ],
+      rowNumberRequirement: 'all',
+    };
+    expect(gradeFdQuestion(qLossy, 'Mất mát').status).toBe('correct');
+    expect(gradeFdQuestion(qLossy, 'Mất mát, dòng 1').status).toBe('incorrect');
+    expect(gradeFdQuestion(qLossy, 'Không mất mát').status).toBe('incorrect');
+  });
+
+  it('handles binary lossless join with empty intersection when allowEmptyLhs is enabled vs empty F', () => {
+    // R(A,B), F = {∅ -> A}, decomp = [A, B], allowEmptyLhs = true -> lossless
+    const attrs = ['A', 'B'];
+    const fdsEmptyLhs: FD[] = [{ lhs: [], rhs: ['A'] }];
+    const binRes = testBinaryLosslessJoin(attrs, fdsEmptyLhs, ['A'], ['B'], {
+      allowEmptyLhs: true,
+    });
+    const chaseRes = testLosslessJoinChase(attrs, fdsEmptyLhs, [['A'], ['B']], {
+      allowEmptyLhs: true,
+    });
+    expect(binRes.intersection).toEqual([]);
+    expect(binRes.intersectionClosure).toEqual(['A']);
+    expect(binRes.isLossless).toBe(true);
+    expect(chaseRes.isLossless).toBe(true);
+    expect(chaseRes.allARowNumbers1Based).toEqual([2]);
+
+    // Empty F with empty intersection -> lossy
+    const binEmptyF = testBinaryLosslessJoin(attrs, [], ['A'], ['B'], {
+      allowEmptyLhs: true,
+    });
+    const chaseEmptyF = testLosslessJoinChase(attrs, [], [['A'], ['B']], {
+      allowEmptyLhs: true,
+    });
+    expect(binEmptyF.isLossless).toBe(false);
+    expect(chaseEmptyF.isLossless).toBe(false);
+  });
+
+  it('checks empty determinant in full_closure_non_trivial projection validation when allowEmptyLhs=true', () => {
+    const attrs = ['A', 'B', 'C'];
+    const fds: FD[] = [
+      { lhs: [], rhs: ['A'] },
+      { lhs: ['A'], rhs: ['B'] },
+    ];
+    const subSchema = ['A', 'B', 'C'];
+
+    // equivalent accepts {∅ -> A, A -> B}; minimal_cover reduces A -> B to ∅ -> B because ∅ -> A
+    expect(
+      validateProjectionAnswer(attrs, fds, subSchema, fds, 'equivalent', {
+        allowEmptyLhs: true,
+      }).isValid,
+    ).toBe(true);
+    expect(
+      validateProjectionAnswer(attrs, fds, subSchema, fds, 'minimal_cover', {
+        allowEmptyLhs: true,
+      }).isValid,
+    ).toBe(false);
+    expect(
+      validateProjectionAnswer(
+        attrs,
+        fds,
+        subSchema,
+        [
+          { lhs: [], rhs: ['A'] },
+          { lhs: [], rhs: ['B'] },
+        ],
+        'minimal_cover',
+        { allowEmptyLhs: true },
+      ).isValid,
+    ).toBe(true);
+
+    // full_closure_non_trivial MUST reject {∅ -> A, A -> B} because ∅ -> B (and others) are missing
+    expect(
+      validateProjectionAnswer(attrs, fds, subSchema, fds, 'full_closure_non_trivial', {
+        allowEmptyLhs: true,
+      }).isValid,
+    ).toBe(false);
+
+    // Even if all non-empty-LHS non-trivial FDs are listed, missing ∅ -> B must still fail!
+    const missingEmptyLhsClosure: FD[] = [
+      { lhs: [], rhs: ['A'] }, // missing ∅ -> B!
+      { lhs: ['A'], rhs: ['B'] },
+      { lhs: ['B'], rhs: ['A'] },
+      { lhs: ['C'], rhs: ['A', 'B'] },
+      { lhs: ['A', 'C'], rhs: ['B'] },
+      { lhs: ['B', 'C'], rhs: ['A'] },
+    ];
+    expect(
+      validateProjectionAnswer(
+        attrs,
+        fds,
+        subSchema,
+        missingEmptyLhsClosure,
+        'full_closure_non_trivial',
+        { allowEmptyLhs: true },
+      ).isValid,
+    ).toBe(false);
+
+    // Including ∅ -> B completes full_closure_non_trivial
+    const completeNonTrivial: FD[] = [
+      { lhs: [], rhs: ['A', 'B'] },
+      { lhs: ['A'], rhs: ['B'] },
+      { lhs: ['B'], rhs: ['A'] },
+      { lhs: ['C'], rhs: ['A', 'B'] },
+      { lhs: ['A', 'C'], rhs: ['B'] },
+      { lhs: ['B', 'C'], rhs: ['A'] },
+    ];
+    expect(
+      validateProjectionAnswer(
+        attrs,
+        fds,
+        subSchema,
+        completeNonTrivial,
+        'full_closure_non_trivial',
+        { allowEmptyLhs: true },
+      ).isValid,
+    ).toBe(true);
+  });
+
+  it('preserves Chase invariance under FD permutations and maps row indices under decomposition permutations', () => {
+    const attrs = ['A', 'B', 'C', 'D', 'E', 'G', 'H', 'K'];
+    const fds: FD[] = [
+      { lhs: ['A', 'B', 'K'], rhs: ['E', 'G', 'H'] },
+      { lhs: ['D', 'G'], rhs: ['C', 'H', 'K'] },
+      { lhs: ['A', 'D'], rhs: ['G', 'H'] },
+      { lhs: ['B', 'K'], rhs: ['E', 'C'] },
+    ];
+    const decomp = [
+      ['A', 'B', 'G', 'H', 'K'],
+      ['C', 'D', 'G', 'H', 'K'],
+      ['A', 'D', 'G'],
+      ['A', 'B', 'D'],
+      ['B', 'C', 'E', 'K'],
+    ];
+
+    const base = testLosslessJoinChase(attrs, fds, decomp);
+    const reversedFds = testLosslessJoinChase(attrs, [...fds].reverse(), decomp);
+    expect(reversedFds.isLossless).toBe(base.isLossless);
+    expect(reversedFds.allARowNumbers1Based).toEqual(base.allARowNumbers1Based);
+
+    // Permute decomposition: [R5, R4, R3, R1, R2] -> old R4 (index 4) moves to index 2
+    const perm = [4, 3, 2, 0, 1];
+    const permutedDecomp = perm.map((idx) => decomp[idx]);
+    const permRes = testLosslessJoinChase(attrs, fds, permutedDecomp);
+    const refPermRes = refChaseAlgorithm5(attrs, fds, permutedDecomp);
+    expect(permRes.isLossless).toBe(true);
+    expect(permRes.allARowNumbers1Based).toEqual([2]);
+    expect(refPermRes.allARowNumbers1Based).toEqual([2]);
+  });
+
+  it('enforces grading contract: no arbitrary scoreRatio, non-1NF feedback, and distinct adapter statuses', () => {
+    // candidate_keys partial must NOT assign arbitrary scoreRatio
+    const qKeys: FdQuestion = {
+      ...makeBaseQuestion('q-keys-partial', 'candidate_keys'),
+      type: 'candidate_keys',
+      relation: {
+        attributes: ['A', 'B', 'C'],
+        fds: [
+          { lhs: ['A', 'B'], rhs: ['C'] },
+          { lhs: ['C'], rhs: ['A'] },
+        ],
+      },
+    };
+    const partialKeys = gradeFdQuestion(qKeys, 'AB');
+    expect(partialKeys.status).toBe('partial');
+    expect(partialKeys.scoreRatio).toBeNull();
+
+    // normal_form with assumed1NF = false must not assert "giả định lược đồ đã ở 1NF"
+    const qNon1Nf: FdQuestion = {
+      ...makeBaseQuestion('q-non1nf', 'normal_form'),
+      type: 'normal_form',
+      relation: {
+        attributes: ['A', 'B'],
+        fds: [{ lhs: ['A'], rhs: ['B'] }],
+      },
+      assumed1NF: false,
+    };
+    const non1Ok = gradeFdQuestion(qNon1Nf, 'NON_1NF');
+    expect(non1Ok.status).toBe('correct');
+    expect(non1Ok.feedback).not.toContain('giả định lược đồ đã ở 1NF');
+    const non1Bad = gradeFdQuestion(qNon1Nf, 'BCNF');
+    expect(non1Bad.status).toBe('incorrect');
+    expect(non1Bad.feedback).toContain('không giả định');
+
+    // Adapter preserves invalid_input, partial, manual_review, unsupported distinctly from incorrect
+    const syntaxErr = gradeFdQuestion(qKeys, 'AB, Z');
+    expect(syntaxErr.status).toBe('invalid_input');
+    expect(toDemoGradeResult(syntaxErr).status).toBe('invalid_input');
+    expect(toDemoGradeResult(partialKeys).status).toBe('partial');
+  });
+
+  it('respects Chase trace cell budget (traceTruncated=true with exact result) and maxChaseCells LimitExceededError', () => {
+    const attrs = ['A', 'B', 'C', 'D'];
+    const fds: FD[] = [
+      { lhs: ['A'], rhs: ['C'] },
+      { lhs: ['B'], rhs: ['C'] },
+      { lhs: ['C', 'D'], rhs: ['B'] },
+      { lhs: ['C'], rhs: ['D'] },
+    ];
+    const decomp = [
+      ['A', 'B'],
+      ['B', 'D'],
+      ['A', 'B', 'C'],
+      ['B', 'C', 'D'],
+    ];
+
+    // Trace cell budget stops snapshot storage while still producing exact mathematical output
+    const boundedTrace = testLosslessJoinChase(attrs, fds, decomp, {
+      limits: { maxChaseTraceCells: 32 },
+    });
+    expect(boundedTrace.traceTruncated).toBe(true);
+    expect(boundedTrace.steps.length).toBeLessThanOrEqual(1);
+    expect(boundedTrace.isLossless).toBe(true);
+    expect(boundedTrace.allARowNumbers1Based).toEqual([1, 3]);
+
+    // Tableau cell budget exceeded -> LimitExceededError -> grader manual_review (not incorrect!)
+    const qChaseLim: FdQuestion = {
+      ...makeBaseQuestion('q-chase-lim', 'lossless_join'),
+      type: 'lossless_join',
+      relation: { attributes: attrs, fds },
+      decomposition: decomp,
+      method: 'chase_algorithm_5',
+    };
+    const limGrade = gradeFdQuestion(qChaseLim, 'Không mất mát, dòng 1', {
+      limits: { maxChaseCells: 8 },
+    });
+    expect(limGrade.status).toBe('manual_review');
+    expect(limGrade.errorCode).toBe('LIMIT_EXCEEDED');
   });
 });

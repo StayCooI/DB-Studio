@@ -44,6 +44,7 @@ export function projectFds(
   const superkeysOfSMasks: bigint[] = [];
   let testedSubsetsCount = 0;
   let prunedSubsetsCount = 0;
+  let visitedNodes = 0;
 
   // Handle empty LHS if explicitly allowed
   if (options?.allowEmptyLhs) {
@@ -64,6 +65,16 @@ export function projectFds(
   }
 
   const visitSubsets = (startIdx: number, remaining: number, curMask: bigint): void => {
+    visitedNodes += 1;
+    if (visitedNodes > limits.maxSearchNodes) {
+      throw new LimitExceededError(
+        'projectFds',
+        'maxSearchNodes',
+        limits.maxSearchNodes,
+        visitedNodes,
+      );
+    }
+
     if (superkeysOfSMasks.some((sk) => (curMask & sk) === sk)) {
       prunedSubsetsCount += 1;
       return;
@@ -289,7 +300,8 @@ export function validateProjectionAnswer(
     }
   };
 
-  for (let size = 1; size < subBits.length && allFullPresent; size += 1) {
+  const startSize = options?.allowEmptyLhs ? 0 : 1;
+  for (let size = startSize; size < subBits.length && allFullPresent; size += 1) {
     checkAllSubsets(0, size, 0n);
   }
 

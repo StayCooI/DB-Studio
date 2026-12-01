@@ -99,6 +99,7 @@ export interface LosslessJoinQuestion extends BaseQuestion {
   relation: RelationSchema;
   decomposition: string[][];
   method: 'chase_algorithm_5' | 'binary_theorem';
+  rowNumberRequirement?: 'none' | 'any' | 'all';
   sampleTableData?: {
     columns: string[];
     rows: string[][];
@@ -214,6 +215,15 @@ export interface ExamDatesConfig {
   final: string;
 }
 
+export type DraftCheckStatus =
+  | 'correct'
+  | 'incorrect'
+  | 'partial'
+  | 'invalid_input'
+  | 'manual_review'
+  | 'unsupported'
+  | 'unverified';
+
 export interface QuestionDraft {
   questionId: string;
   answerInput: string;
@@ -222,7 +232,7 @@ export interface QuestionDraft {
   revealedHintLevel: 0 | 1 | 2 | 3;
   collapsedHints: Record<1 | 2 | 3, boolean>;
   bookmarked: boolean;
-  lastCheckStatus?: 'correct' | 'incorrect' | 'unverified';
+  lastCheckStatus?: DraftCheckStatus;
   lastCheckMessage?: string;
   updatedAt: number;
 }

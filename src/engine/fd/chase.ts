@@ -97,6 +97,7 @@ export function testLosslessJoinChase(
   const initialMatrix = snapshotMatrix(matrix);
   const steps: ChaseStep[] = [];
   let traceTruncated = false;
+  let traceCellsUsed = k * n; // include initialMatrix snapshot footprint
   let iterations = 0;
   let changed = true;
 
@@ -161,7 +162,12 @@ export function testLosslessJoinChase(
 
         if (stepChanges.length > 0) {
           changed = true;
-          if (steps.length < limits.maxTraceEntries) {
+          if (
+            !traceTruncated &&
+            steps.length < limits.maxTraceEntries &&
+            traceCellsUsed + k * n <= limits.maxChaseTraceCells
+          ) {
+            traceCellsUsed += k * n;
             steps.push({
               stepIndex: steps.length + 1,
               pass: iterations,
@@ -229,7 +235,7 @@ export function testBinaryLosslessJoin(
   const leftDiff = normAttrs.filter((a) => set1.has(a) && !set2.has(a));
   const rightDiff = normAttrs.filter((a) => set2.has(a) && !set1.has(a));
 
-  if (!coversAllAttributes || intersection.length === 0) {
+  if (!coversAllAttributes) {
     return {
       coversAllAttributes,
       intersection,
@@ -242,6 +248,7 @@ export function testBinaryLosslessJoin(
     };
   }
 
+  // Compute (U1 ∩ U2)+ even when intersection is empty (supports allowEmptyLhs: true)
   const closureRes = computeClosure(normAttrs, normFds, intersection, options);
   const closureSet = new Set(closureRes.closure);
   const satisfiesLeft = leftDiff.every((a) => closureSet.has(a));

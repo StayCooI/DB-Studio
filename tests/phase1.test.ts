@@ -48,15 +48,17 @@ describe('demoGrader', () => {
 
     const qKeys = questions.find((q) => q.id === 'demo-ch4-keys')!;
     expect(gradeDemoQuestion(qKeys, 'AC, AB').status).toBe('correct');
-    expect(gradeDemoQuestion(qKeys, 'AB').status).toBe('incorrect');
+    expect(gradeDemoQuestion(qKeys, 'AB').status).toBe('partial');
+    expect(gradeDemoQuestion(qKeys, 'AD').status).toBe('incorrect');
 
     const qFc = questions.find((q) => q.id === 'demo-ch4-minimal-cover')!;
     expect(gradeDemoQuestion(qFc, 'A -> B\nB -> C\nC -> D').status).toBe('correct');
     expect(gradeDemoQuestion(qFc, 'A -> BC').status).toBe('incorrect');
+    expect(gradeDemoQuestion(qFc, 'A ->').status).toBe('invalid_input');
 
     const qChase = questions.find((q) => q.id === 'demo-ch4-chase')!;
-    expect(gradeDemoQuestion(qChase, 'Không mất mát, dòng 3').status).toBe('correct');
-    expect(gradeDemoQuestion(qChase, 'Mất mát').status).toBe('incorrect');
+    expect(gradeDemoQuestion(qChase, 'Mất mát').status).toBe('correct');
+    expect(gradeDemoQuestion(qChase, 'Không mất mát, dòng 3').status).toBe('incorrect');
 
     const qMcq = questions.find((q) => q.id === 'demo-ch4-mcq')!;
     expect(gradeDemoQuestion(qMcq, 'opt-b').status).toBe('correct');

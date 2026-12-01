@@ -34,8 +34,10 @@ export function resolveLimits(limits?: Partial<FdEngineLimits>): FdEngineLimits 
     maxClosureIterations: limits?.maxClosureIterations ?? DEFAULT_FD_LIMITS.maxClosureIterations,
     maxKeySearchStates: limits?.maxKeySearchStates ?? DEFAULT_FD_LIMITS.maxKeySearchStates,
     maxProjectionStates: limits?.maxProjectionStates ?? DEFAULT_FD_LIMITS.maxProjectionStates,
+    maxSearchNodes: limits?.maxSearchNodes ?? DEFAULT_FD_LIMITS.maxSearchNodes,
     maxChaseIterations: limits?.maxChaseIterations ?? DEFAULT_FD_LIMITS.maxChaseIterations,
     maxChaseCells: limits?.maxChaseCells ?? DEFAULT_FD_LIMITS.maxChaseCells,
+    maxChaseTraceCells: limits?.maxChaseTraceCells ?? DEFAULT_FD_LIMITS.maxChaseTraceCells,
     maxTraceEntries: limits?.maxTraceEntries ?? DEFAULT_FD_LIMITS.maxTraceEntries,
   };
 }
@@ -869,7 +871,7 @@ export function parseCardinalityOrderInput(
   return { ok: true, value: labels };
 }
 
-export function parseNormalFormInput(input: string): ParseResult<Exclude<NormalFormLevel, 'NON_1NF'>> {
+export function parseNormalFormInput(input: string): ParseResult<NormalFormLevel> {
   const trimmed = input.trim();
   if (!trimmed) {
     return {
@@ -882,6 +884,17 @@ export function parseNormalFormInput(input: string): ParseResult<Exclude<NormalF
   }
 
   const norm = trimmed.toLowerCase().replace(/\s+/g, ' ');
+  if (
+    norm === 'non_1nf' ||
+    norm === 'non-1nf' ||
+    norm === '0nf' ||
+    norm.includes('chưa đạt 1nf') ||
+    norm.includes('chua dat 1nf') ||
+    norm.includes('không đạt 1nf') ||
+    norm.includes('khong dat 1nf')
+  ) {
+    return { ok: true, value: 'NON_1NF' };
+  }
   if (norm === 'bcnf' || norm === 'bc' || norm.includes('boyce')) {
     return { ok: true, value: 'BCNF' };
   }
@@ -907,6 +920,7 @@ export function parseNormalFormInput(input: string): ParseResult<Exclude<NormalF
 export interface ParsedLosslessJoinAnswer {
   isLossless: boolean;
   rowNumbers: number[];
+  duplicateRowNumbers: number[];
 }
 
 export function parseLosslessJoinInput(input: string): ParseResult<ParsedLosslessJoinAnswer> {
@@ -954,8 +968,9 @@ export function parseLosslessJoinInput(input: string): ParseResult<ParsedLossles
     };
   }
 
-  // Extract 1-based row numbers; avoid capturing `a1`/`R1` prefixes by stripping `a\d+`/`b\d+` or `R\d+` unless preceded by row keyword
+  // Extract 1-based row numbers; avoid capturing `a1`/`R1` prefixes by stripping `a\d+`/`b\d+` unless preceded by row keyword
   const rowNumbers: number[] = [];
+  const duplicateRowNumbers: number[] = [];
   const seen = new Set<number>();
   const cleanedForRows = lower
     .replace(/\b[ab]\d+\b/g, ' ')
@@ -965,12 +980,18 @@ export function parseLosslessJoinInput(input: string): ParseResult<ParsedLossles
     ? cleanedForRows.slice(cleanedForRows.indexOf('row'))
     : cleanedForRows;
 
-  const numMatches = rowSection.match(/\b[1-9]\d*\b/g) ?? [];
+  const numMatches = rowSection.match(/\b[0-9]+\b/g) ?? [];
   for (const m of numMatches) {
     const val = Number(m);
-    if (Number.isInteger(val) && val > 0 && !seen.has(val)) {
-      seen.add(val);
-      rowNumbers.push(val);
+    if (Number.isInteger(val)) {
+      if (seen.has(val)) {
+        if (!duplicateRowNumbers.includes(val)) {
+          duplicateRowNumbers.push(val);
+        }
+      } else {
+        seen.add(val);
+        rowNumbers.push(val);
+      }
     }
   }
 
@@ -979,6 +1000,7 @@ export function parseLosslessJoinInput(input: string): ParseResult<ParsedLossles
     value: {
       isLossless: saysLossless && !saysLossy,
       rowNumbers,
+      duplicateRowNumbers,
     },
   };
 }

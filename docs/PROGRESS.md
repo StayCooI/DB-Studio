@@ -1,29 +1,22 @@
 # PROGRESS.md — DB Studio Checkpoint
 
-- **Current phase**: Phase 2.1 — Functional Dependency (FD) Engine (Awaiting Lead Planner review)
-- **Previous commit**: `7152ce2` (Phase 1.2)
+- **Current phase**: Phase 2.1.1 — FD Engine Correctness Patch (Awaiting Lead Planner review)
+- **Previous commit**: `ceff589` (Phase 2.1)
 
-## Completed Tasks (Phase 2.1)
-- **Pure TypeScript FD Engine (`src/engine/fd/`)**: Built pure, deterministic, non-mutating modules independent of React/UI/DB/browser APIs:
-  - `types.ts`, `parser.ts` (schema-aware unambiguous token & FD parser supporting single-char/multi-char attributes, `→`/`->`, empty sets, and error separation),
-  - `closure.ts` (Algorithm 1 closure + trace & closure cardinality ordering with ties),
-  - `keys.ts` (`TN/TĐ/TG` classification matching `Co so du lieu C4.pdf` p.21 including unreferenced attributes in `TN`, Algorithm 2 minimal key, and pruned BFS all-candidate-keys),
-  - `equivalence.ts` (two-way entailment check `F ≡ G`),
-  - `minimalCover.ts` (Algorithm 3 non-redundant cover vs Algorithm 4 minimal cover + 4-condition semantic validator),
-  - `projection.ts` (true `F+`-based `Π_S(F)` projection discovering indirect FDs via external attributes),
-  - `normalForms.ts` (1NF assumption tracking, derived 2NF partial dependency check over `F+`, 3NF, BCNF, and violation details),
-  - `chase.ts` (Algorithm 5 `a_j / b_{ij}` tableau preserving sub-schema order & returning all all-`a` rows + binary theorem),
-  - `decomposition.ts` (polynomial dependency preservation check, 3NF synthesis, BCNF decomposition, and general decomposition validator),
-  - `grader.ts` & `index.ts` (structured grading contract across all 14 theory question types with trace guard + UI `demoGrader` adapter).
-- **UI Adapter Smoke Integration (`src/lib/demoGrader.ts`)**: Routed `attribute_closure`, `candidate_keys`, `minimal_cover`, and `single_choice` through `gradeFdQuestion` + `toDemoGradeResult` while preserving Phase 1 demo labels, saved draft compatibility, and `demo-ch4-chase` synthetic fixture compatibility.
-- **Verification**: Verified against `Co so du lieu C4.pdf` algorithm pages, `Database - giữa kì thầy Khang.pdf` pages 4, 5, 8 (test-only fixtures), independent brute-force reference + semantic relational join checker across 40 seeded randomized schemas (`tests/fd-engine-reference.ts`, `tests/fd-engine.test.ts`), and performance benchmarks across 5, 8, 10, 12 (worst-case 64 keys), and 14 attributes (`tests/fd-benchmark.test.ts`).
+## Completed Tasks (Phase 2.1.1)
+- **P0 — Fixed Invalid `demo-ch4-chase` Fixture**: Corrected `answer` (`isLossless: false`, `allARowNumbers1Based: []`, fixpoint `chaseTrace`), `hints.level2`, `hints.solution`, and `verification` in [data/questions/phase1-demo.json](data/questions/phase1-demo.json) to match Thuật toán 5 Chase (`Mất mát thông tin`); removed the hardcoded `demo-ch4-chase` branch from [src/lib/demoGrader.ts](src/lib/demoGrader.ts) and updated [tests/phase1.test.ts](tests/phase1.test.ts) to verify the mathematically true answer.
+- **P1 — Chase Row Grading Semantics (`none` | `any` | `all`)**: Replaced boolean `requireRowNumbers` with `rowNumberRequirement?: 'none' | 'any' | 'all'` across [docs/SPEC.md](docs/SPEC.md), [src/types/spec.ts](src/types/spec.ts), [src/engine/fd/types.ts](src/engine/fd/types.ts), and [src/engine/fd/grader.ts](src/engine/fd/grader.ts); added duplicate-row (`SYNTAX_ERROR`) and out-of-range row (`INVALID_OPTION`) detection in [src/engine/fd/parser.ts](src/engine/fd/parser.ts) & `grader.ts`.
+- **P1 — Binary Lossless Join & Full Projection Empty-LHS Fixes**: Removed premature `intersection.length === 0` short-circuit in `testBinaryLosslessJoin` ([src/engine/fd/chase.ts](src/engine/fd/chase.ts)); updated `validateProjectionAnswer` (`full_closure_non_trivial`) in [src/engine/fd/projection.ts](src/engine/fd/projection.ts) to evaluate empty determinant `∅` when `allowEmptyLhs` is enabled.
+- **P1 — Grading Contract & UI Separation**: Removed hardcoded/invented `scoreRatio` on `partial` outcomes without rubric (`lossless_join`, `candidate_keys`); preserved `invalid_input`, `partial`, `manual_review`, `unsupported` distinctly in `toDemoGradeResult`, [src/components/ui/FeedbackAndNav.tsx](src/components/ui/FeedbackAndNav.tsx), and Mistake Notebook filtering so syntax errors never record as knowledge mistakes; fixed `normal_form` feedback when `assumed1NF = false` and added `NON_1NF` parsing.
+- **P2 — Computational Resource Limits**: Added `maxChaseTraceCells` (`20_000`) and `maxSearchNodes` (`250_000`) to `FdEngineLimits` so Chase snapshot truncation sets `traceTruncated = true` without corrupting exact mathematical results, and recursive pruning loops enforce node budgets.
+- **Independent Verification & UI Screenshots**: Added independent naive string-grid `refChaseAlgorithm5` in [tests/fd-engine-reference.ts](tests/fd-engine-reference.ts) and full Phase 2.1.1 regression suite in [tests/fd-engine.test.ts](tests/fd-engine.test.ts); captured 3 verification screenshots in [docs/screenshots/phase2.1.1/](docs/screenshots/phase2.1.1/).
 
 ## Tests Executed
 - `npm run typecheck` -> Exit 0.
 - `npm run lint` -> Exit 0.
-- `npm test` -> Exit 0 (`28/28` passed across `tests/phase1.test.ts`, `tests/fd-engine.test.ts`, and `tests/fd-benchmark.test.ts`).
+- `npm test` -> Exit 0 (`34/34` passed across `tests/phase1.test.ts`, `tests/fd-engine.test.ts`, `tests/fd-benchmark.test.ts`).
 - `npm run build` -> Exit 0 (`dist/` built cleanly).
-- Browser UI smoke test (`http://127.0.0.1:4173`) -> Exit 0 (`0` console errors, `0` page errors, no answer/trace leakage on incorrect attempts, Phase 1 labels preserved).
+- Browser smoke test (`http://127.0.0.1:4173`) -> Exit 0 (`0` console errors, `0` page errors; verified corrected Chase fixture, correct feedback, syntax error amber warning without rail `×` or Mistake Notebook entry).
 
 ## Next Task
-- Wait for Lead Planner review of **Phase 2.1** before starting **Phase 2.2 (Verified Chapter 4 Question Bank & Knowledge Content)**.
+- Wait for Lead Planner review of **Phase 2.1.1** before starting **Phase 2.2 (Verified Chapter 4 Question Bank & Knowledge Content)**.
