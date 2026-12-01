@@ -6,21 +6,21 @@ export const EXAM_MILESTONES: ExamMilestone[] = [
     label: 'Giữa kỳ 2 (Chương 4)',
     shortLabel: 'GK2 · Ch.4',
     scope: 'Bao đóng, khóa ứng viên, phủ tối thiểu, chuẩn hóa & Chase',
-    defaultDate: '2026-12-16',
+    defaultDate: '2026-12-09',
   },
   {
     id: 'lab',
     label: 'Thực hành SQL (MySQL 8.4)',
     shortLabel: 'Lab SQL',
     scope: 'Truy vấn đa bảng, GROUP BY/HAVING, phép chia, trigger & thủ tục',
-    defaultDate: '2026-12-23',
+    defaultDate: '2026-12-16',
   },
   {
     id: 'final',
     label: 'Cuối kỳ Lý thuyết (Ch.1–6)',
     shortLabel: 'CK Lý thuyết',
     scope: 'Mô hình ER, đại số quan hệ, SQL lý thuyết, chuẩn hóa & tối ưu',
-    defaultDate: '2027-01-04',
+    defaultDate: '2027-01-01',
   },
 ];
 

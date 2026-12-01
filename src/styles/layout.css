@@ -247,58 +247,75 @@
 }
 
 /* Roadmap Layout */
-.roadmap-milestones {
+.milestone-timeline-bar {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
-  margin-bottom: 1.5rem;
-}
-
-.milestone-strip {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
-  padding: 0.95rem 1.05rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+  overflow: hidden;
 }
 
-.milestone-countdown {
+.milestone-timeline-item {
+  padding: 0.78rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-right: 1px solid var(--border-default);
+}
+
+.milestone-timeline-item:last-child {
+  border-right: none;
+}
+
+.milestone-timeline-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.milestone-timeline-count {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.08rem;
   font-weight: 600;
   color: var(--accent);
+  white-space: nowrap;
+}
+
+.roadmap-today-focus {
+  border-left: 3px solid var(--accent);
 }
 
 .roadmap-main-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
   gap: 1.25rem;
   align-items: start;
 }
 
-.day-grid {
+.day-grid-compact {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.45rem;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.42rem;
 }
 
-.day-cell {
+.day-chip {
   border: 1px solid var(--border-default);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-canvas);
   border-radius: var(--radius-sm);
-  padding: 0.48rem 0.45rem;
-  text-align: left;
-  cursor: pointer;
+  padding: 0.4rem 0.35rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-height: 62px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  min-height: 36px;
   transition: border-color 110ms ease, background-color 110ms ease;
 }
 
-.day-cell:hover {
+.day-chip:hover {
   border-color: var(--border-strong);
 }
 
@@ -371,6 +388,90 @@
 .chase-table th,
 .chase-table td {
   padding: 0.38rem 0.4rem;
+}
+
+.chase-table-sticky .chase-sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: var(--bg-surface);
+  box-shadow: 1px 0 0 var(--border-default);
+}
+
+.chase-table-sticky thead .chase-sticky-col {
+  background-color: var(--bg-subtle);
+  z-index: 3;
+}
+
+/* Highlighted Answer Box & Sticky Workspace Actions */
+.answer-focus-box {
+  border-left: 3px solid var(--accent);
+}
+
+.workspace-right-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.workspace-right-body {
+  padding: 1.25rem 1.4rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.workspace-sticky-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.4rem;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-default);
+}
+
+/* Contextual Non-Modal Knowledge Panel (Wide Desktop) */
+.knowledge-context-panel {
+  width: 360px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.knowledge-context-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.knowledge-context-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+}
+
+.knowledge-context-footer {
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--border-default);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Mobile Theory Workspace 3-Tab Bar */
+.mobile-workspace-tabs {
+  display: none;
 }
 
 .chase-cell-input--a {
@@ -508,12 +609,39 @@
 }
 
 @media (max-width: 960px) {
-  .roadmap-milestones {
+  .milestone-timeline-bar {
     grid-template-columns: 1fr;
+  }
+
+  .milestone-timeline-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .milestone-timeline-item:last-child {
+    border-bottom: none;
   }
 
   .roadmap-main-grid {
     grid-template-columns: 1fr;
+  }
+
+  .day-grid-compact {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .mobile-workspace-tabs {
+    display: block;
+    background-color: var(--bg-surface);
+    padding: 0 0.75rem;
+  }
+
+  .workspace-sticky-actions {
+    padding: 0.75rem 0.95rem;
+  }
+
+  .workspace-right-body {
+    padding: 1rem 0.95rem 1.25rem;
   }
 
   .library-layout {
@@ -588,8 +716,8 @@
     justify-content: space-between;
   }
 
-  .day-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .day-grid-compact {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .cheat-sheet-grid--2 {

@@ -110,6 +110,7 @@ export function AppShell({
                     type="button"
                     onClick={() => handleSelectNav(item.id)}
                     aria-current={isActive ? 'page' : undefined}
+                    aria-label={item.label}
                     title={sidebarCollapsed ? item.label : undefined}
                     className={`sidebar-link ${isActive ? 'sidebar-link--active' : ''}`.trim()}
                   >

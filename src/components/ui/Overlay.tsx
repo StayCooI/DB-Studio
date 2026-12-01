@@ -7,6 +7,7 @@ interface DialogProps {
   onClose: () => void;
   title: string;
   description?: string;
+  wide?: boolean;
   children: ReactNode;
   footer?: ReactNode;
 }
@@ -16,6 +17,7 @@ export function Dialog({
   onClose,
   title,
   description,
+  wide = false,
   children,
   footer,
 }: DialogProps) {
@@ -40,7 +42,7 @@ export function Dialog({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="ui-dialog">
+      <div className={`ui-dialog ${wide ? 'ui-dialog--wide' : ''}`.trim()}>
         <div className="ui-dialog-header">
           <div>
             <h3 id="ui-dialog-title">{title}</h3>

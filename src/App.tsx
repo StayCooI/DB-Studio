@@ -56,7 +56,10 @@ function readRouteFromHash(): AppRoute {
 export function App() {
   const [route, setRoute] = useState<AppRoute>(() => readRouteFromHash());
   const [theme, setTheme] = useState<ThemeMode>(() => readInitialThemeSync());
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarPref, setSidebarPref] = useState<'auto' | 'collapsed' | 'expanded'>('auto');
+  const [isConstrainedViewport, setIsConstrainedViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 1280 : false,
+  );
   const [focusMode, setFocusMode] = useState(false);
   const [examDates, setExamDates] = useState<ExamDatesConfig>(DEFAULT_EXAM_DATES);
   const [activeTheoryId, setActiveTheoryId] = useState<string>(
@@ -73,6 +76,14 @@ export function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const onResize = () => {
+      setIsConstrainedViewport(window.innerWidth <= 1280);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   useEffect(() => {
     const onHashChange = () => setRoute(readRouteFromHash());
@@ -97,7 +108,7 @@ export function App() {
         getPreference<ExamDatesConfig>('examDates', DEFAULT_EXAM_DATES),
         getPreference<string>('activeTheoryId', THEORY_QUESTIONS[0]?.id ?? ''),
         getPreference<string>('activeSqlId', SQL_QUESTIONS[0]?.id ?? ''),
-        getPreference<boolean>('sidebarCollapsed', false),
+        getPreference<'auto' | 'collapsed' | 'expanded'>('sidebarPref', 'auto'),
         getPreference<1 | 2>('cheatColumns', 2),
         getAllTheoryDrafts(),
         getAllSqlDrafts(),
@@ -112,7 +123,7 @@ export function App() {
       if (SQL_QUESTIONS.some((q) => q.id === savedSqlId)) {
         setActiveSqlId(savedSqlId);
       }
-      setSidebarCollapsed(savedSidebar);
+      setSidebarPref(savedSidebar);
       setCheatColumns(savedCols);
       setTheoryDrafts(loadedTheoryDrafts);
       setSqlDrafts(loadedSqlDrafts);
@@ -139,13 +150,18 @@ export function App() {
     handleSetTheme(theme === 'ivory' ? 'obsidian' : 'ivory');
   }, [theme, handleSetTheme]);
 
+  const sidebarCollapsed =
+    sidebarPref === 'collapsed'
+      ? true
+      : sidebarPref === 'expanded'
+        ? false
+        : isConstrainedViewport;
+
   const handleToggleSidebar = useCallback(() => {
-    setSidebarCollapsed((prev) => {
-      const next = !prev;
-      void setPreference('sidebarCollapsed', next);
-      return next;
-    });
-  }, []);
+    const nextPref = sidebarCollapsed ? 'expanded' : 'collapsed';
+    setSidebarPref(nextPref);
+    void setPreference('sidebarPref', nextPref);
+  }, [sidebarCollapsed]);
 
   const handleUpdateExamDates = useCallback((nextDates: ExamDatesConfig) => {
     setExamDates(nextDates);

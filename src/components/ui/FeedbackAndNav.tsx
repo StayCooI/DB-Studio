@@ -3,9 +3,11 @@ import {
   AlertCircle,
   AlertTriangle,
   Bookmark,
+  Check,
   CheckCircle2,
   FileText,
   Info,
+  X,
 } from 'lucide-react';
 import type { QuestionSource } from '@/types/spec';
 
@@ -143,19 +145,32 @@ export function QuestionNavigation({ items, activeId, onSelect }: QuestionNaviga
             : item.status === 'incorrect'
               ? 'q-rail-item--incorrect'
               : '';
+        const statusDesc =
+          item.status === 'correct'
+            ? 'Đúng'
+            : item.status === 'incorrect'
+              ? 'Sai'
+              : 'Chưa làm';
         return (
           <button
             key={item.id}
             type="button"
             onClick={() => onSelect(item.id)}
             aria-current={isActive ? 'step' : undefined}
-            title={item.title}
+            aria-label={`${item.shortLabel}: ${item.title} (${statusDesc}${item.bookmarked ? ', đã đánh dấu ôn lại' : ''})`}
+            title={`${item.title} · ${statusDesc}`}
             className={`q-rail-item ${isActive ? 'q-rail-item--active' : ''} ${statusClass}`.trim()}
           >
             <span>{item.shortLabel}</span>
+            {item.status === 'correct' && (
+              <Check size={10} className="q-rail-status-icon" aria-hidden="true" />
+            )}
+            {item.status === 'incorrect' && (
+              <X size={10} className="q-rail-status-icon" aria-hidden="true" />
+            )}
             {item.bookmarked && (
-              <span className="q-rail-bookmark" title="Đã đánh dấu ôn lại">
-                <Bookmark size={0} aria-hidden="true" />
+              <span className="q-rail-bookmark" title="Đã đánh dấu ôn lại" aria-hidden="true">
+                <Bookmark size={9} fill="currentColor" />
               </span>
             )}
           </button>

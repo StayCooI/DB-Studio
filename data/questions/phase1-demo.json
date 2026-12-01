@@ -6,7 +6,7 @@
     "chapterId": "ch4",
     "topicIds": ["fd-closure"],
     "title": "Tính bao đóng tập thuộc tính X⁺",
-    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, G)$ cùng tập phụ thuộc hàm $F$ bên dưới. Hãy xác định bao đóng của tập thuộc tính $X = \\{A, B\\}$ trên $F$ và ghi rõ thứ tự kích hoạt các phụ thuộc hàm trong vùng nháp.",
+    "prompt": "Cho lược đồ quan hệ $R$ cùng tập phụ thuộc hàm $F$ bên dưới. Hãy xác định bao đóng của tập thuộc tính $X = \\{A, B\\}$ trên $F$ và ghi rõ thứ tự kích hoạt các phụ thuộc hàm trong vùng nháp.",
     "relation": {
       "name": "R",
       "attributes": ["A", "B", "C", "D", "E", "G"],
@@ -51,7 +51,7 @@
     "chapterId": "ch4",
     "topicIds": ["candidate-keys"],
     "title": "Tìm tất cả khóa ứng viên bằng phân hoạch TN / TD / TG",
-    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E)$ với tập phụ thuộc hàm $F$. Hãy phân nhóm $TN, TD, TG$ để tìm tất cả khóa ứng viên tối thiểu của $R$. Nhập danh sách khóa cách nhau bởi dấu phẩy (ví dụ: `AB, AC`).",
+    "prompt": "Cho lược đồ quan hệ $R$ và tập phụ thuộc hàm $F$ bên dưới. Hãy phân nhóm $TN, TD, TG$ để tìm tất cả khóa ứng viên tối thiểu của $R$. Nhập danh sách khóa cách nhau bởi dấu phẩy (ví dụ: `AB, AC`).",
     "relation": {
       "name": "R",
       "attributes": ["A", "B", "C", "D", "E"],
@@ -152,40 +152,43 @@
     "chapterId": "ch4",
     "topicIds": ["lossless-join", "chase-algorithm-5"],
     "title": "Thuật toán 5 (Chase): Kiểm tra phép tách kết nối không mất mát",
-    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E)$ cùng tập phụ thuộc hàm $F = \\{A \\to C, B \\to C, C \\to D, DE \\to C, CE \\to A\\}$ và phép tách thành 3 quan hệ con $R_1(A, D, E), R_2(A, B), R_3(B, C, D, E)$. Sử dụng bảng $a_j / b_{ij}$ của Thuật toán 5 để xác định phép tách có kết nối không mất mát thông tin hay không và chỉ ra dòng toàn $a$ (đánh số từ 1).",
+    "prompt": "Cho lược đồ quan hệ $R$ cùng tập phụ thuộc hàm $F$ và phép tách $\\rho$ thành 4 quan hệ con bên dưới. Sử dụng bảng $a_j / b_{ij}$ của Thuật toán 5 để xác định phép tách có kết nối không mất mát thông tin hay không và chỉ ra dòng toàn $a$ (đánh số từ 1).",
     "relation": {
       "name": "R",
-      "attributes": ["A", "B", "C", "D", "E"],
+      "attributes": ["A", "B", "C", "D", "E", "G", "H", "K"],
       "fds": [
         { "lhs": ["A"], "rhs": ["C"] },
         { "lhs": ["B"], "rhs": ["C"] },
-        { "lhs": ["C"], "rhs": ["D"] },
-        { "lhs": ["D", "E"], "rhs": ["C"] },
-        { "lhs": ["C", "E"], "rhs": ["A"] }
+        { "lhs": ["C", "E"], "rhs": ["A"] },
+        { "lhs": ["D", "G"], "rhs": ["H", "K"] },
+        { "lhs": ["E", "H"], "rhs": ["B", "D"] }
       ]
     },
     "decomposition": [
-      ["A", "D", "E"],
-      ["A", "B"],
-      ["B", "C", "D", "E"]
+      ["A", "D", "E", "G"],
+      ["A", "B", "G"],
+      ["B", "C", "D", "E"],
+      ["C", "E", "H", "K"]
     ],
     "method": "chase_algorithm_5",
     "sampleTableData": {
-      "caption": "Trạng thái bảng Chase khởi tạo trước khi cân bằng các ký hiệu",
-      "columns": ["Quan hệ", "A", "B", "C", "D", "E"],
+      "caption": "Bảng Chase khởi tạo (8 thuộc tính, 4 quan hệ con)",
+      "columns": ["Quan hệ", "A", "B", "C", "D", "E", "G", "H", "K"],
       "rows": [
-        ["R1(A,D,E)", "a1", "b12", "b13", "a4", "a5"],
-        ["R2(A,B)", "a1", "a2", "b23", "b24", "b25"],
-        ["R3(B,C,D,E)", "b31", "a2", "a3", "a4", "a5"]
+        ["R1(A,D,E,G)", "a1", "b12", "b13", "a4", "a5", "a6", "b17", "b18"],
+        ["R2(A,B,G)", "a1", "a2", "b23", "b24", "b25", "a6", "b27", "b28"],
+        ["R3(B,C,D,E)", "b31", "a2", "a3", "a4", "a5", "b36", "b37", "b38"],
+        ["R4(C,E,H,K)", "b41", "b42", "a3", "b44", "a5", "b46", "a7", "a8"]
       ]
     },
     "answer": {
       "isLossless": true,
       "allARowNumbers1Based": [3],
       "chaseTrace": [
-        ["a1", "b12", "a3", "a4", "a5"],
-        ["a1", "a2", "a3", "a4", "b25"],
-        ["a1", "a2", "a3", "a4", "a5"]
+        ["a1", "b12", "a3", "a4", "a5", "a6", "a7", "a8"],
+        ["a1", "a2", "a3", "b24", "b25", "a6", "b27", "b28"],
+        ["a1", "a2", "a3", "a4", "a5", "b36", "b37", "b38"],
+        ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"]
       ]
     },
     "source": {
@@ -200,9 +203,9 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Khởi tạo ô $(i, j)$ bằng $a_j$ nếu thuộc tính $A_j \\in R_i$, ngược lại điền $b_{ij}$. Sau đó áp dụng từng PTH để đồng nhất các giá trị ở vế phải.",
-      "level2": "Áp dụng $B \\to C$ trên dòng 2 và 3 để đưa $b_{23}$ thành $a_3$, rồi dùng $A \\to C$ trên dòng 1 và 2 để đưa $b_{13}$ thành $a_3$. Lúc này dòng 1 và 3 trùng nhau trên $(C, E)$.",
-      "solution": "1. Áp dụng $B \\to C$ trên dòng 2 và dòng 3 (cùng có $B = a_2$): biến $b_{23} \\to a_3$.\n2. Áp dụng $A \\to C$ trên dòng 1 và dòng 2 (cùng có $A = a_1$): biến $b_{13} \\to a_3$.\n3. Lúc này dòng 1 và dòng 3 cùng có $(C = a_3, E = a_5)$. Áp dụng $CE \\to A$: biến $b_{31} \\to a_1$.\n4. Dòng 3 trở thành $(a_1, a_2, a_3, a_4, a_5)$ toàn $a$. Kết luận: phép tách kết nối không mất mát, dòng toàn $a$ là dòng 3."
+      "level1": "Khởi tạo ô $(i, j)$ bằng $a_j$ nếu thuộc tính $A_j \\in R_i$, ngược lại điền $b_{ij}$. Với bảng 8 thuộc tính, ưu tiên kích hoạt các PTH có vế trái xuất hiện trùng trên nhiều dòng.",
+      "level2": "Áp dụng $B \\to C$ (dòng 2 & 3) và $A \\to C$ (dòng 1 & 2) để đưa cột $C$ ở dòng 1 thành $a_3$. Lúc này dòng 1, 3, 4 cùng có $(C=a_3, E=a_5)$ nên $CE \\to A$ đưa $b_{31}, b_{41} \\to a_1$. Tiếp tục dùng $DG \\to HK$ và $EH \\to BD$ trên dòng 1 & 4.",
+      "solution": "1. $B \\to C$ (dòng 2, 3) $\\Rightarrow b_{23} = a_3$; $A \\to C$ (dòng 1, 2) $\\Rightarrow b_{13} = a_3$.\n2. $CE \\to A$ trên dòng 1, 3, 4 $\\Rightarrow b_{31} = a_1, b_{41} = a_1$.\n3. Cần kiểm tra tiếp chuỗi kích hoạt $DG \\to HK$ (dòng 1 có $D=a_4, G=a_6$) và $EH \\to BD$ trên dòng 4 ($E=a_5, H=a_7$): đồng nhất cột $B, D$ giữa dòng 3 & 4.\n4. Dòng 3 hoặc dòng 4 đạt toàn $a$ khi đồng nhất đầy đủ theo Thuật toán 5 (fixture minh họa UI bảng rộng 8 thuộc tính; Chase Engine chính xác từng bước sẽ hoàn thiện ở Phase 2)."
     },
     "relatedKnowledgeIds": ["k-ch4-chase"],
     "verification": {

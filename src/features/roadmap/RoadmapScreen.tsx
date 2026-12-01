@@ -4,6 +4,7 @@ import type {
   AppRoute,
   DayStatus,
   ExamDatesConfig,
+  ExamMilestone,
   RoadmapDayDemo,
 } from '@/types/spec';
 import { EXAM_MILESTONES, ROADMAP_DAYS_DEMO } from '@/data/roadmapDemo';
@@ -37,6 +38,12 @@ const STATUS_META: Record<
   completed: { label: 'Hoàn thành', tone: 'success' },
 };
 
+const PHASE_GROUPS: { id: ExamMilestone['id']; title: string; rangeLabel: string }[] = [
+  { id: 'gk2', title: 'Giai đoạn 1 · Giữa kỳ 2 (Ch.4)', rangeLabel: 'Ngày 1–7' },
+  { id: 'lab', title: 'Giai đoạn 2 · Lab SQL (MySQL 8.4)', rangeLabel: 'Ngày 8–14' },
+  { id: 'final', title: 'Giai đoạn 3 · Cuối kỳ Lý thuyết', rangeLabel: 'Ngày 15–30' },
+];
+
 export function RoadmapScreen({
   examDates,
   onUpdateExamDates,
@@ -59,6 +66,10 @@ export function RoadmapScreen({
   const selectedDay: RoadmapDayDemo =
     ROADMAP_DAYS_DEMO.find((d) => d.day === selectedDayNum) ?? ROADMAP_DAYS_DEMO[1];
 
+  const selectedMilestone = EXAM_MILESTONES.find(
+    (m) => m.id === selectedDay.milestoneId,
+  );
+
   const handleOpenDayTask = (day: RoadmapDayDemo) => {
     if (day.targetQuestionId) {
       onOpenQuestion(day.targetQuestionId);
@@ -73,8 +84,8 @@ export function RoadmapScreen({
         <div>
           <h1>Lộ trình ôn tập 30 ngày</h1>
           <p className="page-subtitle">
-            Kế hoạch ôn thi theo 3 mốc Giữa kỳ 2, Thực hành SQL và Cuối kỳ Lý thuyết. Dữ liệu ngày
-            học bên dưới là mẫu minh họa Phase 1.
+            Kế hoạch theo 3 mốc thi GK2, Lab SQL và Cuối kỳ. Dữ liệu ngày học hiện là mẫu minh
+            họa Phase 1.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -101,9 +112,11 @@ export function RoadmapScreen({
         <section
           className="section-block"
           aria-label="Cấu hình 3 mốc ngày thi"
-          style={{ marginBottom: '1.25rem' }}
+          style={{ marginBottom: '1.1rem' }}
         >
-          <div className="section-label">Cấu hình ngày thi thực tế (lưu tự động vào IndexedDB)</div>
+          <div className="section-label">
+            Cấu hình ngày thi thực tế (lưu tự động vào IndexedDB)
+          </div>
           <div
             style={{
               display: 'grid',
@@ -130,43 +143,82 @@ export function RoadmapScreen({
         </section>
       )}
 
-      {/* Three Exam Milestones Countdown */}
-      <section className="roadmap-milestones" aria-label="Ba mốc thi sắp tới">
+      {/* Compact 3-Exam Timeline Strip */}
+      <section className="milestone-timeline-bar" aria-label="Ba mốc thi sắp tới">
         {EXAM_MILESTONES.map((milestone) => {
           const remaining = daysUntilDate(examDates[milestone.id]);
           return (
-            <div key={milestone.id} className="milestone-strip">
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                }}
-              >
+            <div key={milestone.id} className="milestone-timeline-item">
+              <div className="milestone-timeline-meta">
                 <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
-                  {milestone.label}
+                  {milestone.shortLabel}
                 </span>
-                <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                <span
+                  className="font-mono"
+                  style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}
+                >
                   {formatVietnameseDate(examDates[milestone.id])}
                 </span>
               </div>
-              <div className="milestone-countdown">{formatCountdownLabel(remaining)}</div>
-              <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                {milestone.scope}
-              </p>
+              <div className="milestone-timeline-count">
+                {formatCountdownLabel(remaining)}
+              </div>
             </div>
           );
         })}
       </section>
 
-      {/* Main Planner Split: Today Focus + 30-day Grid */}
+      {/* Primary Focal Section: Today's Task + Phase-Segmented Compact Day Grid */}
       <div className="roadmap-main-grid">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <section
+            className="section-block roadmap-today-focus"
+            aria-label="Nhiệm vụ trọng tâm"
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.5rem',
+                marginBottom: '0.55rem',
+              }}
+            >
+              <span className="section-label" style={{ marginBottom: 0 }}>
+                Nhiệm vụ Ngày {selectedDay.day} · Dữ liệu demo
+              </span>
+              <StatusIndicator
+                tone={STATUS_META[selectedDay.status].tone}
+                label={STATUS_META[selectedDay.status].label}
+              />
+            </div>
+
+            <h2 style={{ marginBottom: '0.5rem' }}>{selectedDay.topic}</h2>
+            <p
+              style={{
+                fontSize: 'var(--text-sm)',
+                color: 'var(--text-secondary)',
+                marginBottom: '1rem',
+              }}
+            >
+              Thuộc <strong>{selectedMilestone?.label}</strong> — {selectedMilestone?.scope}.
+            </p>
+
+            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+              <Button variant="primary" onClick={() => handleOpenDayTask(selectedDay)}>
+                <span>Mở nhiệm vụ Ngày {selectedDay.day}</span>
+                <ArrowRight size={15} />
+              </Button>
+              <Button variant="secondary" onClick={() => onNavigate('practice')}>
+                Vào Luyện tập
+              </Button>
+            </div>
+          </section>
+
           <section className="section-block">
-            <div className="section-label">Tiến độ chung 30 ngày (minh họa)</div>
+            <div className="section-label">Tiến độ 30 ngày (minh họa)</div>
             <ProgressIndicator
-              label={`Đã xong ${completedCount} ngày · Đang học ${inProgressCount} ngày`}
+              label={`Hoàn thành ${completedCount} ngày · Đang học ${inProgressCount} ngày`}
               value={completedCount}
               max={ROADMAP_DAYS_DEMO.length}
             />
@@ -175,7 +227,7 @@ export function RoadmapScreen({
                 display: 'flex',
                 gap: '0.5rem',
                 flexWrap: 'wrap',
-                marginTop: '0.85rem',
+                marginTop: '0.8rem',
               }}
             >
               <StatusIndicator tone="success" label="Hoàn thành" />
@@ -184,113 +236,72 @@ export function RoadmapScreen({
             </div>
           </section>
 
-          <section className="section-block" aria-label="Nhiệm vụ trọng tâm">
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '0.5rem',
-                marginBottom: '0.5rem',
-              }}
-            >
-              <span className="section-label" style={{ marginBottom: 0 }}>
-                Nhiệm vụ Ngày {selectedDay.day} (Dữ liệu demo)
-              </span>
-              <StatusIndicator
-                tone={STATUS_META[selectedDay.status].tone}
-                label={STATUS_META[selectedDay.status].label}
-              />
-            </div>
-
-            <h2 style={{ marginBottom: '0.45rem' }}>{selectedDay.topic}</h2>
-            <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-              Thuộc giai đoạn{' '}
-              <strong>
-                {EXAM_MILESTONES.find((m) => m.id === selectedDay.milestoneId)?.label}
-              </strong>
-              . Bạn có thể mở thẳng bài tập tương ứng hoặc chuyển sang bài đang làm dở.
-            </p>
-
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <Button variant="primary" onClick={() => handleOpenDayTask(selectedDay)}>
-                <span>Mở nhiệm vụ Ngày {selectedDay.day}</span>
-                <ArrowRight size={15} />
-              </Button>
-              <Button variant="secondary" onClick={() => onNavigate('practice')}>
-                Vào không gian Luyện tập
-              </Button>
-            </div>
-          </section>
-
           <FeedbackMessage tone="info">
             Lịch 30 ngày và trạng thái hoàn thành hiện dùng dữ liệu minh họa cho Phase 1; ngân hàng
-            câu hỏi GK2 thật sẽ được nạp ở Phase 2.
+            đề thật sẽ được nạp từ Phase 2.
           </FeedbackMessage>
         </div>
 
-        <section className="section-block" aria-label="Lưới kế hoạch 30 ngày">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '0.75rem',
-              flexWrap: 'wrap',
-              gap: '0.4rem',
-            }}
-          >
-            <div className="section-label" style={{ marginBottom: 0 }}>
-              Lưới 30 ngày học (nhấp chọn để xem chi tiết)
-            </div>
-            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-              Ngày 1–7: GK2 · Ngày 8–14: SQL · Ngày 15–30: Cuối kỳ
-            </span>
+        <section className="section-block" aria-label="Lưới kế hoạch 30 ngày theo 3 giai đoạn">
+          <div className="section-label" style={{ marginBottom: '0.85rem' }}>
+            Lịch 30 ngày theo 3 giai đoạn (chọn ô để xem chi tiết bên trái)
           </div>
 
-          <div className="day-grid">
-            {ROADMAP_DAYS_DEMO.map((day) => {
-              const isSelected = day.day === selectedDay.day;
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            {PHASE_GROUPS.map((group) => {
+              const daysInPhase = ROADMAP_DAYS_DEMO.filter(
+                (d) => d.milestoneId === group.id,
+              );
               return (
-                <button
-                  key={day.day}
-                  type="button"
-                  onClick={() => setSelectedDayNum(day.day)}
-                  className={`day-cell day-cell--${day.status} ${isSelected ? 'day-cell--selected' : ''}`.trim()}
-                >
+                <div key={group.id}>
                   <div
                     style={{
                       display: 'flex',
-                      alignItems: 'center',
                       justifyContent: 'space-between',
-                      width: '100%',
+                      alignItems: 'baseline',
+                      marginBottom: '0.45rem',
                     }}
                   >
-                    <span className="font-mono" style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
-                      N{day.day}
+                    <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+                      {group.title}
                     </span>
-                    {day.status === 'completed' ? (
-                      <CheckCircle2 size={12} style={{ color: 'var(--success-fg)' }} />
-                    ) : day.status === 'in_progress' ? (
-                      <Clock size={12} style={{ color: 'var(--accent)' }} />
-                    ) : (
-                      <Circle size={12} style={{ color: 'var(--text-muted)' }} />
-                    )}
+                    <span
+                      className="font-mono"
+                      style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}
+                    >
+                      {group.rangeLabel}
+                    </span>
                   </div>
-                  <span
-                    style={{
-                      fontSize: '11px',
-                      lineHeight: 1.3,
-                      color: 'var(--text-secondary)',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: 'vertical',
-                      overflow: 'hidden',
-                    }}
-                  >
-                    {day.topic}
-                  </span>
-                </button>
+
+                  <div className="day-grid-compact">
+                    {daysInPhase.map((day) => {
+                      const isSelected = day.day === selectedDay.day;
+                      const statusLabel = STATUS_META[day.status].label;
+                      return (
+                        <button
+                          key={day.day}
+                          type="button"
+                          onClick={() => setSelectedDayNum(day.day)}
+                          aria-label={`Ngày ${day.day}: ${day.topic} (${statusLabel})`}
+                          aria-pressed={isSelected}
+                          title={`Ngày ${day.day}: ${day.topic}`}
+                          className={`day-chip day-cell--${day.status} ${isSelected ? 'day-cell--selected' : ''}`.trim()}
+                        >
+                          <span className="font-mono" style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+                            {day.day}
+                          </span>
+                          {day.status === 'completed' ? (
+                            <CheckCircle2 size={13} style={{ color: 'var(--success-fg)' }} aria-hidden="true" />
+                          ) : day.status === 'in_progress' ? (
+                            <Clock size={13} style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                          ) : (
+                            <Circle size={13} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               );
             })}
           </div>
