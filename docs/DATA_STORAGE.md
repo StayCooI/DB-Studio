@@ -83,26 +83,29 @@ DBStudio/
 
 ---
 
-## 6. Automatic IndexedDB Migration (`http://localhost:5173`)
+## 6. Automatic IndexedDB Migration (`http://localhost:5173`) & Post-Reset Safety
 1. Vite (`vite.config.ts`) and local production server (`scripts/serve-web.mjs`) strictly bind port `5173` (`strictPort` — never silently switch to `5174`).
-2. On startup, `inspectLegacyIndexedDb('dbstudio_phase1')` opens existing `dbstudio_phase1` read-only (aborts creation if absent; supports both Dexie v1 and v2).
-3. Sends snapshot to `POST /api/data/v1/migrate/indexeddb`, which creates a `pre-idb-migration` backup if SQLite is non-empty, executes an idempotent merge inside `BEGIN IMMEDIATE`, verifies committed counts, and stores a receipt in `migration_receipts`.
+2. On startup, `inspectLegacyIndexedDb('dbstudio_phase1')` opens existing `dbstudio_phase1` read-only (aborts creation if absent; supports both Dexie v1 and v2). Automatic migration runs only when `legacy_migration_blocked_since` is unset in SQLite `app_meta`.
+3. Sends snapshot to `POST /api/data/v1/migrate/indexeddb`, which creates a `pre-idb-migration` backup if SQLite is non-empty, executes an idempotent merge inside `BEGIN IMMEDIATE`, verifies committed counts, and stores a receipt in `migration_receipts`. Direct migration calls after a reset or `replace` backup reject un-receipted legacy data with `409 LEGACY_MIGRATION_BLOCKED` and return `alreadyMigrated: true` (0 writes) for receipted data, preventing resurrection of wiped data.
 4. Client writes its local marker in `dbstudio_cache_v5.migrationMarkers` **only** after `verified === true`.
-5. Legacy `dbstudio_phase1` is **never deleted** during migration and remains as fallback.
+5. Legacy `dbstudio_phase1` is **never deleted** during migration and remains as fallback until a destructive reset/replace suppresses automatic re-import.
 6. If SQLite already holds newer records from another browser, older IndexedDB snapshots never overwrite newer records; history entries merge additively without duplication.
 7. If a user opens a brand-new browser before migrating from their old browser, Settings displays guidance to open the new version once in the old browser at `http://localhost:5173` or import a `.dbstudio` backup.
 
 ---
 
-## 7. Concurrency, Conflict Resolution & Mock Exam Safety
-- **Debounced Flush & Offline Outbox**: Continuous typing debounces (`400ms`), discrete actions flush immediately, and `visibilitychange`/`pagehide`/`beforeunload` flush with `keepalive: true`. Offline mutations queue in `dbstudio_cache_v5.pendingOps` with bounded exponential backoff retry (`1s..30s`).
-- **Status Honesty**: Topbar shows `"Đã lưu trên máy"` **only** when `pendingCount === 0`, `conflicts.length === 0`, and SQLite confirmed commit. Offline edits show `"Không thể kết nối dịch vụ lưu trữ · Chờ lưu (N)"`.
-- **Conflict Detection**: Content writes (`theoryDrafts`, `sqlDrafts`, `mistakeMeta`, `lessonProgress`, `mockExam`, `examDates`, `studyStartDate`) carry `expectedRevision`. Stale writes return `409 REVISION_CONFLICT` with the server item; `SyncConflictDialog` lets the learner keep server, overwrite with local, or merge both. History tables (`attempt_history`, `mistake_history_entries`) merge additively via `dedupe_key`.
-- **Mock Exam Safety**:
-  - At most one `in_progress` session enforced at SQLite index level.
-  - Active session tracks `owner_client_id`; secondary browsers are placed in read-only view with remaining countdown and an explicit `"Tiếp tục phiên thi trên trình duyệt này"` (`POST .../claim`) action.
-  - `startedAt`, `deadlineAt`, and submitted `snapshot` are server-immutable once created.
-  - Backup import and data reset are blocked (`409 ACTIVE_EXAM_IN_PROGRESS`) during an active exam.
+## 7. Concurrency, Outbox Sequencing, `datasetEpoch`, & Destructive Safety (Phase 5.0.1.1)
+- **Monotonic Outbox (`opSeq`) & Durable IDB Transactions**: Every queued mutation receives a monotonically increasing `opSeq` (safe within identical milliseconds) and captures the active `datasetEpoch`. In-flight `flushPendingOps()` compares `currentPending.opSeq === sentOpSeq` before deleting an op on success, `409 REVISION_CONFLICT`, `409 STALE_DATASET_EPOCH`, or `ACTIVE_EXAM_*` conflicts—never deleting newer edits queued mid-flight.
+- **Durable Rebase & Transactional Conflict Commit**: When an older op commits while a newer op `B` is queued, `B.baseRevision` and `datasetEpoch` are rebased and persisted immediately into `dbstudio_cache_v5.pendingOps`. Converting an op to `SyncConflict` executes inside a single Dexie `'rw'` transaction (`pendingOps.delete` + `conflicts.put`); interrupted IDB writes abort atomically without dropping the newest payload or emitting `'saved'`.
+- **No Flush/Refresh Deadlock**: `flushPendingOps()` never recursively awaits `refreshFromServer()` while `flushInFlight` is active; server resync runs cleanly after flush release via `syncBootstrapOnly()`.
+- **`datasetEpoch` Fencing**: All SQLite mutations verify `expectedDatasetEpoch` inside `BEGIN IMMEDIATE` transactions (`409 STALE_DATASET_EPOCH` on mismatch, even for `force` preference saves). Offline pending ops from a prior epoch before reset or replace import are quarantined as explicit `stale_dataset_epoch` conflicts in `SyncConflictDialog` instead of silently overwriting or resurrecting records on the new dataset.
+- **Destructive Safety (`resetAllData`, `importBackup`, `exportBackup`)**:
+  - `exportBackup()` flushes pending writes first and refuses if any pending ops, unresolved conflicts, or outbox errors remain.
+  - `resetAllData()` and `importBackup('replace')` never erase local IndexedDB cache, pending outbox, conflicts, or theme mirror before server commit succeeds; `resetAllData()` carries an idempotent `resetToken` and reconciles cleanly via `bootstrap` if the HTTP response is lost after commit. Destructive actions require explicit confirmation before discarding pending changes/conflicts and keep unresolved conflicts intact across `merge` imports.
+- **Hardened Cross-Platform `ProcessLock`**: `server/src/instanceLock.ts` serializes acquisition, stale recovery, and `release()` via a cross-platform directory mutex (`service.lock.json.mutex`), atomic staging `linkSync` publish, per-instance `lockToken` + process metadata verification (`ps` on macOS, `/proc` on Linux), fail-closed preservation of malformed/truncated/unverifiable locks (never deleting after a timeout), and token-checked `release()`.
+- **Conflict Detection & Mock Exam Safety**:
+  - Content writes carry `expectedRevision` + `expectedDatasetEpoch`; history tables merge additively via `dedupe_key`.
+  - At most one `in_progress` mock exam enforced via partial unique SQLite index, with `owner_client_id`, explicit claim, server-immutable timer/snapshots, and `409 ACTIVE_EXAM_IN_PROGRESS` protection during backup/reset.
 
 ---
 

@@ -13,10 +13,16 @@ interface SyncConflictDialogProps {
 }
 
 function summarizePayload(payload: unknown): string {
-  if (!payload || typeof payload !== 'object') {
-    return String(payload ?? '(Trống)');
+  if (payload === null || payload === undefined) {
+    return '(Trống / không tồn tại trên máy)';
+  }
+  if (typeof payload !== 'object') {
+    return String(payload);
   }
   const obj = payload as Record<string, unknown>;
+  if ('answerInput' in obj && 'questionId' in obj && 'status' in obj) {
+    return `Lần chấm câu ${String(obj.questionId)} · ${String(obj.status)}`;
+  }
   if ('answerInput' in obj) {
     const ans = String(obj.answerInput ?? '').trim() || '(Trống)';
     const mark = obj.bookmarked ? ' · Đã đánh dấu' : '';
@@ -33,6 +39,12 @@ function summarizePayload(payload: unknown): string {
   }
   if ('markedReadAt' in obj) {
     return obj.markedReadAt ? 'Đã đánh dấu đọc xong' : 'Chưa đánh dấu đọc xong';
+  }
+  if ('examTitle' in obj) {
+    return `Thi thử "${String(obj.examTitle ?? '')}" · ${String(obj.status ?? '')}`;
+  }
+  if ('value' in obj && 'key' in obj) {
+    return `${String(obj.key)} = ${JSON.stringify(obj.value)}`;
   }
   return JSON.stringify(payload);
 }
@@ -83,8 +95,11 @@ export function SyncConflictDialog({
           </FeedbackMessage>
         ) : (
           conflicts.map((c) => {
+            const isStaleEpoch = c.kind === 'stale_dataset_epoch';
             const supportsMerge =
-              c.entityType === 'theoryDraft' || c.entityType === 'mistakeMeta';
+              !isStaleEpoch &&
+              Boolean(c.serverPayload) &&
+              (c.entityType === 'theoryDraft' || c.entityType === 'mistakeMeta');
             const isBusy = busyId === c.conflictId;
             return (
               <div
@@ -113,20 +128,24 @@ export function SyncConflictDialog({
                   </strong>
                   <StatusIndicator
                     tone="warning"
-                    label={`Revision máy: v${c.actualRevision} (của bạn: v${c.expectedRevision})`}
+                    label={
+                      isStaleEpoch
+                        ? 'Dữ liệu đã đặt lại / thay thế (epoch cũ)'
+                        : `Revision máy: v${c.actualRevision} (của bạn: v${c.expectedRevision})`
+                    }
                     dot={false}
                   />
                 </div>
 
                 <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: '0.3rem' }}>
                   <div>
-                    <strong>Bản đang lưu trên máy (SQLite):</strong>{' '}
+                    <strong>{isStaleEpoch ? 'Trạng thái hiện tại trên máy (SQLite mới):' : 'Bản đang lưu trên máy (SQLite):'}</strong>{' '}
                     <span style={{ color: 'var(--text-secondary)' }}>
                       {summarizePayload(c.serverPayload)}
                     </span>
                   </div>
                   <div>
-                    <strong>Bản bạn vừa sửa trên trình duyệt này:</strong>{' '}
+                    <strong>{isStaleEpoch ? 'Thay đổi cũ chưa lưu trước khi đặt lại:' : 'Bản bạn vừa sửa trên trình duyệt này:'}</strong>{' '}
                     <span style={{ color: 'var(--text-secondary)' }}>
                       {summarizePayload(c.localPayload)}
                     </span>
@@ -140,7 +159,7 @@ export function SyncConflictDialog({
                     disabled={isBusy}
                     onClick={() => handleAction(c.conflictId, 'server')}
                   >
-                    Giữ bản trên máy
+                    {isStaleEpoch ? 'Bỏ thay đổi cũ (giữ DB mới)' : 'Giữ bản trên máy'}
                   </Button>
                   <Button
                     variant="primary"
@@ -148,7 +167,7 @@ export function SyncConflictDialog({
                     disabled={isBusy}
                     onClick={() => handleAction(c.conflictId, 'local')}
                   >
-                    Dùng bản đang sửa
+                    {isStaleEpoch ? 'Áp dụng vào dữ liệu mới' : 'Dùng bản đang sửa'}
                   </Button>
                   {supportsMerge && (
                     <Button

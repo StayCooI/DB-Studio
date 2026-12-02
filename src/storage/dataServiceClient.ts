@@ -13,6 +13,8 @@ import {
   type IndexedDbMigrationResponse,
   type RecordAttemptRequest,
   type RecordMistakeRequest,
+  type ResetDataRequest,
+  type ResetDataResponse,
   type SaveRecordResponse,
 } from '@shared/localDataContract';
 import type {
@@ -177,10 +179,17 @@ export class DataServiceClient {
     value: unknown,
     expectedRevision?: number,
     force = false,
+    options: { expectedDatasetEpoch?: string; forceEpoch?: boolean } = {},
   ): Promise<SaveRecordResponse<{ key: string; value: unknown }>> {
     return await this.authedRequest(`/api/data/v1/preferences/${encodeURIComponent(key)}`, {
       method: 'PUT',
-      body: JSON.stringify({ value, expectedRevision, force }),
+      body: JSON.stringify({
+        value,
+        expectedRevision,
+        force,
+        expectedDatasetEpoch: options.expectedDatasetEpoch,
+        forceEpoch: options.forceEpoch,
+      }),
     });
   }
 
@@ -189,12 +198,19 @@ export class DataServiceClient {
     expectedRevision?: number,
     force = false,
     keepalive = false,
+    options: { expectedDatasetEpoch?: string; forceEpoch?: boolean } = {},
   ): Promise<SaveRecordResponse<QuestionDraft>> {
     return await this.authedRequest(
       `/api/data/v1/drafts/theory/${encodeURIComponent(item.questionId)}`,
       {
         method: 'PUT',
-        body: JSON.stringify({ item, expectedRevision, force }),
+        body: JSON.stringify({
+          item,
+          expectedRevision,
+          force,
+          expectedDatasetEpoch: options.expectedDatasetEpoch,
+          forceEpoch: options.forceEpoch,
+        }),
         keepalive,
       },
     );
@@ -205,12 +221,19 @@ export class DataServiceClient {
     expectedRevision?: number,
     force = false,
     keepalive = false,
+    options: { expectedDatasetEpoch?: string; forceEpoch?: boolean } = {},
   ): Promise<SaveRecordResponse<SqlDraft>> {
     return await this.authedRequest(
       `/api/data/v1/drafts/sql/${encodeURIComponent(item.questionId)}`,
       {
         method: 'PUT',
-        body: JSON.stringify({ item, expectedRevision, force }),
+        body: JSON.stringify({
+          item,
+          expectedRevision,
+          force,
+          expectedDatasetEpoch: options.expectedDatasetEpoch,
+          forceEpoch: options.forceEpoch,
+        }),
         keepalive,
       },
     );
@@ -220,6 +243,7 @@ export class DataServiceClient {
     attemptId: string;
     inserted: boolean;
     savedAt: number;
+    datasetEpoch?: string;
   }> {
     return await this.authedRequest('/api/data/v1/attempts', {
       method: 'POST',
@@ -238,12 +262,19 @@ export class DataServiceClient {
     item: MistakeRecord,
     expectedRevision?: number,
     force = false,
+    options: { expectedDatasetEpoch?: string; forceEpoch?: boolean } = {},
   ): Promise<SaveRecordResponse<MistakeRecord>> {
     return await this.authedRequest(
       `/api/data/v1/mistakes/${encodeURIComponent(item.questionId)}`,
       {
         method: 'PUT',
-        body: JSON.stringify({ item, expectedRevision, force }),
+        body: JSON.stringify({
+          item,
+          expectedRevision,
+          force,
+          expectedDatasetEpoch: options.expectedDatasetEpoch,
+          forceEpoch: options.forceEpoch,
+        }),
       },
     );
   }
@@ -252,12 +283,19 @@ export class DataServiceClient {
     item: LessonProgressRecord,
     expectedRevision?: number,
     force = false,
+    options: { expectedDatasetEpoch?: string; forceEpoch?: boolean } = {},
   ): Promise<SaveRecordResponse<LessonProgressRecord>> {
     return await this.authedRequest(
       `/api/data/v1/lessons/${encodeURIComponent(item.articleId)}`,
       {
         method: 'PUT',
-        body: JSON.stringify({ item, expectedRevision, force }),
+        body: JSON.stringify({
+          item,
+          expectedRevision,
+          force,
+          expectedDatasetEpoch: options.expectedDatasetEpoch,
+          forceEpoch: options.forceEpoch,
+        }),
       },
     );
   }
@@ -268,12 +306,20 @@ export class DataServiceClient {
     expectedRevision?: number,
     force = false,
     keepalive = false,
+    options: { expectedDatasetEpoch?: string; forceEpoch?: boolean } = {},
   ): Promise<SaveRecordResponse<MockExamSession & { ownerClientId?: string }>> {
     return await this.authedRequest(
       `/api/data/v1/mock-exams/${encodeURIComponent(session.sessionId)}`,
       {
         method: 'PUT',
-        body: JSON.stringify({ session, clientId, expectedRevision, force }),
+        body: JSON.stringify({
+          session,
+          clientId,
+          expectedRevision,
+          force,
+          expectedDatasetEpoch: options.expectedDatasetEpoch,
+          forceEpoch: options.forceEpoch,
+        }),
         keepalive,
       },
     );
@@ -283,12 +329,18 @@ export class DataServiceClient {
     sessionId: string,
     clientId: string,
     expectedRevision?: number,
+    options: { expectedDatasetEpoch?: string; forceEpoch?: boolean } = {},
   ): Promise<SaveRecordResponse<MockExamSession & { ownerClientId?: string }>> {
     return await this.authedRequest(
       `/api/data/v1/mock-exams/${encodeURIComponent(sessionId)}/claim`,
       {
         method: 'POST',
-        body: JSON.stringify({ clientId, expectedRevision }),
+        body: JSON.stringify({
+          clientId,
+          expectedRevision,
+          expectedDatasetEpoch: options.expectedDatasetEpoch,
+          forceEpoch: options.forceEpoch,
+        }),
       },
     );
   }
@@ -325,10 +377,10 @@ export class DataServiceClient {
     });
   }
 
-  async resetAllData(): Promise<{ datasetEpoch: string; backupCreated?: string; resetAt: number }> {
+  async resetAllData(payload: ResetDataRequest = {}): Promise<ResetDataResponse> {
     return await this.authedRequest('/api/data/v1/reset', {
       method: 'POST',
-      body: '{}',
+      body: JSON.stringify(payload),
       timeoutMs: 15_000,
     });
   }

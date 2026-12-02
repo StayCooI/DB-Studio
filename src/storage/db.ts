@@ -94,6 +94,8 @@ export const db = new DbStudioDatabase();
 
 export interface PendingOutboxOp {
   opKey: string;
+  opSeq?: number;
+  datasetEpoch?: string;
   entityType:
     | 'preference'
     | 'theoryDraft'
@@ -114,6 +116,8 @@ export interface PendingOutboxOp {
 export interface CacheMetaState {
   key: string;
   datasetEpoch?: string;
+  legacyMigrationBlocked?: boolean;
+  lastOpSeq?: number;
   dataDir?: string;
   lastSavedAt?: number | null;
   lastBackupAt?: number | null;

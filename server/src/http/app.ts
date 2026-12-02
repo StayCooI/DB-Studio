@@ -22,6 +22,7 @@ import {
   validatePreferenceRequest,
   validateRecordAttemptRequest,
   validateRecordMistakeRequest,
+  validateResetRequest,
   validateSaveLessonRequest,
   validateSaveMockExamRequest,
   validateSaveSqlDraftRequest,
@@ -135,7 +136,14 @@ export function buildDataServiceServer(
       sendJson(
         res,
         200,
-        repository.savePreference(key, body.value, body.expectedRevision, body.force),
+        repository.savePreference(
+          key,
+          body.value,
+          body.expectedRevision,
+          body.force,
+          body.expectedDatasetEpoch,
+          body.forceEpoch,
+        ),
       );
       return;
     }
@@ -147,7 +155,13 @@ export function buildDataServiceServer(
       sendJson(
         res,
         200,
-        repository.saveTheoryDraft(body.item, body.expectedRevision, body.force),
+        repository.saveTheoryDraft(
+          body.item,
+          body.expectedRevision,
+          body.force,
+          body.expectedDatasetEpoch,
+          body.forceEpoch,
+        ),
       );
       return;
     }
@@ -156,7 +170,17 @@ export function buildDataServiceServer(
       const questionId = decodeRouteParam(pathname.slice('/api/data/v1/drafts/sql/'.length));
       const raw = await readJsonBody(req, STANDARD_BODY_LIMIT_BYTES);
       const body = validateSaveSqlDraftRequest(raw, questionId);
-      sendJson(res, 200, repository.saveSqlDraft(body.item, body.expectedRevision, body.force));
+      sendJson(
+        res,
+        200,
+        repository.saveSqlDraft(
+          body.item,
+          body.expectedRevision,
+          body.force,
+          body.expectedDatasetEpoch,
+          body.forceEpoch,
+        ),
+      );
       return;
     }
 
@@ -181,7 +205,13 @@ export function buildDataServiceServer(
       sendJson(
         res,
         200,
-        repository.updateMistakeMeta(body.item, body.expectedRevision, body.force),
+        repository.updateMistakeMeta(
+          body.item,
+          body.expectedRevision,
+          body.force,
+          body.expectedDatasetEpoch,
+          body.forceEpoch,
+        ),
       );
       return;
     }
@@ -193,7 +223,13 @@ export function buildDataServiceServer(
       sendJson(
         res,
         200,
-        repository.saveLessonProgress(body.item, body.expectedRevision, body.force),
+        repository.saveLessonProgress(
+          body.item,
+          body.expectedRevision,
+          body.force,
+          body.expectedDatasetEpoch,
+          body.forceEpoch,
+        ),
       );
       return;
     }
@@ -207,7 +243,13 @@ export function buildDataServiceServer(
       sendJson(
         res,
         200,
-        repository.claimMockExamSession(sessionId, body.clientId, body.expectedRevision),
+        repository.claimMockExamSession(
+          sessionId,
+          body.clientId,
+          body.expectedRevision,
+          body.expectedDatasetEpoch,
+          body.forceEpoch,
+        ),
       );
       return;
     }
@@ -224,6 +266,8 @@ export function buildDataServiceServer(
           body.clientId,
           body.expectedRevision,
           body.force,
+          body.expectedDatasetEpoch,
+          body.forceEpoch,
         ),
       );
       return;
@@ -277,12 +321,13 @@ export function buildDataServiceServer(
     }
 
     if (method === 'POST' && pathname === '/api/data/v1/reset') {
-      await readJsonBody(req, STANDARD_BODY_LIMIT_BYTES);
-      const result = await repository.resetAllData();
+      const raw = await readJsonBody(req, STANDARD_BODY_LIMIT_BYTES);
+      const body = validateResetRequest(raw);
+      const result = await repository.resetAllData(body);
       appendServiceLog(
         config.paths.logsDir,
         config.paths.platform,
-        `User data reset (backup=${result.backupCreated ?? 'none'})`,
+        `User data reset (backup=${result.backupCreated ?? 'none'}, idempotent=${Boolean(result.alreadyCommitted)})`,
       );
       sendJson(res, 200, result);
       return;

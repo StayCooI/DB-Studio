@@ -10,6 +10,7 @@ import {
   type IndexedDbMigrationRequest,
   type RecordAttemptRequest,
   type RecordMistakeRequest,
+  type ResetDataRequest,
   type SaveMockExamRequest,
   type SavePreferenceRequest,
   type SaveRecordRequest,
@@ -143,6 +144,14 @@ function asFiniteNumber(val: unknown, label: string): number {
   return val;
 }
 
+function asOptionalEpochOrToken(val: unknown, label: string, maxLen = 128): string | undefined {
+  if (val === undefined || val === null) return undefined;
+  if (typeof val !== 'string' || !val.trim() || val.length > maxLen) {
+    throw new PayloadValidationError(400, 'VALIDATION_ERROR', `${label} phải là chuỗi không rỗng.`);
+  }
+  return val.trim();
+}
+
 export function validatePreferenceRequest(raw: unknown): SavePreferenceRequest {
   const obj = asPlainObject(raw, 'Body');
   if (!('value' in obj)) {
@@ -152,6 +161,8 @@ export function validatePreferenceRequest(raw: unknown): SavePreferenceRequest {
     value: obj.value,
     expectedRevision: asOptionalFiniteNumber(obj.expectedRevision, 'expectedRevision'),
     force: typeof obj.force === 'boolean' ? obj.force : false,
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
+    forceEpoch: typeof obj.forceEpoch === 'boolean' ? obj.forceEpoch : false,
   };
 }
 
@@ -215,6 +226,8 @@ export function validateSaveTheoryDraftRequest(
     item: validateTheoryDraft(obj.item, paramQuestionId),
     expectedRevision: asOptionalFiniteNumber(obj.expectedRevision, 'expectedRevision'),
     force: typeof obj.force === 'boolean' ? obj.force : false,
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
+    forceEpoch: typeof obj.forceEpoch === 'boolean' ? obj.forceEpoch : false,
   };
 }
 
@@ -245,6 +258,8 @@ export function validateSaveSqlDraftRequest(
     item: validateSqlDraft(obj.item, paramQuestionId),
     expectedRevision: asOptionalFiniteNumber(obj.expectedRevision, 'expectedRevision'),
     force: typeof obj.force === 'boolean' ? obj.force : false,
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
+    forceEpoch: typeof obj.forceEpoch === 'boolean' ? obj.forceEpoch : false,
   };
 }
 
@@ -265,6 +280,8 @@ export function validateRecordAttemptRequest(raw: unknown): RecordAttemptRequest
     dependentSourceInput:
       typeof obj.dependentSourceInput === 'string' ? obj.dependentSourceInput : null,
     checkedAt: asFiniteNumber(obj.checkedAt, 'checkedAt'),
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
+    forceEpoch: typeof obj.forceEpoch === 'boolean' ? obj.forceEpoch : false,
   };
 }
 
@@ -287,6 +304,8 @@ export function validateRecordMistakeRequest(raw: unknown): RecordMistakeRequest
     gradingFeedback: asString(obj.gradingFeedback ?? '', 'gradingFeedback', 20_000),
     context,
     timestamp: asFiniteNumber(obj.timestamp, 'timestamp'),
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
+    forceEpoch: typeof obj.forceEpoch === 'boolean' ? obj.forceEpoch : false,
   };
 }
 
@@ -333,6 +352,8 @@ export function validateUpdateMistakeRequest(
     },
     expectedRevision: asOptionalFiniteNumber(obj.expectedRevision, 'expectedRevision'),
     force: typeof obj.force === 'boolean' ? obj.force : false,
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
+    forceEpoch: typeof obj.forceEpoch === 'boolean' ? obj.forceEpoch : false,
   };
 }
 
@@ -354,6 +375,8 @@ export function validateSaveLessonRequest(
     },
     expectedRevision: asOptionalFiniteNumber(obj.expectedRevision, 'expectedRevision'),
     force: typeof obj.force === 'boolean' ? obj.force : false,
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
+    forceEpoch: typeof obj.forceEpoch === 'boolean' ? obj.forceEpoch : false,
   };
 }
 
@@ -412,6 +435,8 @@ export function validateSaveMockExamRequest(
     clientId: asNonEmptyId(obj.clientId, 'clientId', 120),
     expectedRevision: asOptionalFiniteNumber(obj.expectedRevision, 'expectedRevision'),
     force: typeof obj.force === 'boolean' ? obj.force : false,
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
+    forceEpoch: typeof obj.forceEpoch === 'boolean' ? obj.forceEpoch : false,
   };
 }
 
@@ -420,6 +445,19 @@ export function validateClaimMockExamRequest(raw: unknown): ClaimMockExamRequest
   return {
     clientId: asNonEmptyId(obj.clientId, 'clientId', 120),
     expectedRevision: asOptionalFiniteNumber(obj.expectedRevision, 'expectedRevision'),
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
+    forceEpoch: typeof obj.forceEpoch === 'boolean' ? obj.forceEpoch : false,
+  };
+}
+
+export function validateResetRequest(raw: unknown): ResetDataRequest {
+  if (raw === undefined || raw === null) {
+    return {};
+  }
+  const obj = asPlainObject(raw, 'Body');
+  return {
+    resetToken: asOptionalEpochOrToken(obj.resetToken, 'resetToken'),
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
   };
 }
 

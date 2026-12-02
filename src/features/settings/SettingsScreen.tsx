@@ -18,7 +18,7 @@ import {
 import type { ExamDatesConfig, ThemeMode } from '@/types/spec';
 import { EXAM_MILESTONES } from '@/data/roadmapDemo';
 import { DEFAULT_EXAM_DATES } from '@/storage/db';
-import type { PersistentStorageSnapshot } from '@/storage/syncManager';
+import type { DestructiveActionOptions, PersistentStorageSnapshot } from '@/storage/syncManager';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/FormControls';
 import { FeedbackMessage, StatusIndicator } from '@/components/ui/FeedbackAndNav';
@@ -29,7 +29,7 @@ interface SettingsScreenProps {
   onSetTheme: (theme: ThemeMode) => void;
   examDates: ExamDatesConfig;
   onUpdateExamDates: (next: ExamDatesConfig) => void;
-  onResetAllData: () => Promise<void>;
+  onResetAllData: (options?: DestructiveActionOptions) => Promise<void>;
   storageState: PersistentStorageSnapshot;
   onExportBackup: () => Promise<BackupExportResponse>;
   onPreviewBackup: (envelope: unknown) => Promise<BackupPreviewResponse>;
@@ -37,6 +37,7 @@ interface SettingsScreenProps {
     envelope: unknown,
     mode: 'merge' | 'replace',
     confirmReplace: boolean,
+    options?: DestructiveActionOptions,
   ) => Promise<BackupImportResponse>;
   onOpenConflicts?: () => void;
   examLocked?: boolean;
@@ -85,7 +86,7 @@ export function SettingsScreen({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [resetDone, setResetDone] = useState(false);
-  const [busyAction, setBusyAction] = useState<'export' | 'preview' | 'import' | null>(null);
+  const [busyAction, setBusyAction] = useState<'export' | 'preview' | 'import' | 'reset' | null>(null);
   const [storageFeedback, setStorageFeedback] = useState<{
     tone: 'success' | 'error' | 'warning' | 'info';
     text: string;
@@ -98,13 +99,24 @@ export function SettingsScreen({
   } | null>(null);
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
   const [confirmReplaceChecked, setConfirmReplaceChecked] = useState(false);
+  const [confirmDiscardReset, setConfirmDiscardReset] = useState(false);
+  const [confirmDiscardReplace, setConfirmDiscardReplace] = useState(false);
 
+  const hasPendingOrConflicts =
+    storageState.pendingCount > 0 || storageState.conflicts.length > 0;
   const statusUi = getStorageStatusUi(storageState);
 
   const handleConfirmReset = async () => {
+    if (hasPendingOrConflicts && !confirmDiscardReset) return;
+    setBusyAction('reset');
+    setResetDone(false);
+    setStorageFeedback(null);
     try {
-      await onResetAllData();
+      await onResetAllData({
+        discardPending: hasPendingOrConflicts && confirmDiscardReset,
+      });
       setConfirmOpen(false);
+      setConfirmDiscardReset(false);
       setResetDone(true);
       setStorageFeedback({
         tone: 'success',
@@ -116,6 +128,8 @@ export function SettingsScreen({
         tone: 'error',
         text: err instanceof Error ? err.message : 'Không thể đặt lại dữ liệu lúc này.',
       });
+    } finally {
+      setBusyAction(null);
     }
   };
 
@@ -175,6 +189,7 @@ export function SettingsScreen({
       const preview = await onPreviewBackup(parsed);
       setImportMode('merge');
       setConfirmReplaceChecked(false);
+      setConfirmDiscardReplace(false);
       setImportCandidate({
         fileName: file.name,
         envelope: parsed,
@@ -192,7 +207,9 @@ export function SettingsScreen({
 
   const handleConfirmImport = async () => {
     if (!importCandidate) return;
-    if (importMode === 'replace' && !confirmReplaceChecked) return;
+    if (importMode === 'replace' && (!confirmReplaceChecked || (hasPendingOrConflicts && !confirmDiscardReplace))) {
+      return;
+    }
 
     setBusyAction('import');
     setStorageFeedback(null);
@@ -201,6 +218,10 @@ export function SettingsScreen({
         importCandidate.envelope,
         importMode,
         importMode === 'replace' && confirmReplaceChecked,
+        {
+          discardPending:
+            importMode === 'replace' && hasPendingOrConflicts && confirmDiscardReplace,
+        },
       );
       setImportCandidate(null);
       setStorageFeedback({
@@ -488,8 +509,11 @@ export function SettingsScreen({
             <Button
               variant="danger"
               size="sm"
-              disabled={examLocked || storageState.syncStatus === 'schema_unsupported'}
-              onClick={() => setConfirmOpen(true)}
+              disabled={examLocked || storageState.syncStatus === 'schema_unsupported' || busyAction !== null}
+              onClick={() => {
+                setConfirmDiscardReset(false);
+                setConfirmOpen(true);
+              }}
             >
               <RotateCcw size={14} />
               <span>Xóa toàn bộ bài nháp & đặt lại cài đặt</span>
@@ -533,7 +557,8 @@ export function SettingsScreen({
                 !importCandidate ||
                 importCandidate.preview.activeExamBlocked ||
                 busyAction === 'import' ||
-                (importMode === 'replace' && !confirmReplaceChecked)
+                (importMode === 'replace' &&
+                  (!confirmReplaceChecked || (hasPendingOrConflicts && !confirmDiscardReplace)))
               }
               onClick={handleConfirmImport}
             >
@@ -603,28 +628,65 @@ export function SettingsScreen({
                 </span>
               </label>
 
+              {importMode === 'merge' && storageState.conflicts.length > 0 && (
+                <FeedbackMessage tone="warning">
+                  Đang có {storageState.conflicts.length} xung đột dữ liệu chưa giải quyết. Chế độ
+                  Gộp an toàn sẽ giữ nguyên các xung đột này để bạn tự xử lý sau.
+                </FeedbackMessage>
+              )}
+
               {importMode === 'replace' && (
-                <label
-                  style={{
-                    display: 'flex',
-                    gap: '0.5rem',
-                    alignItems: 'center',
-                    padding: '0.5rem 0.65rem',
-                    borderRadius: 'var(--radius-sm)',
-                    border: '1px solid var(--error-border)',
-                    backgroundColor: 'var(--error-bg)',
-                    color: 'var(--error-fg)',
-                    fontSize: 'var(--text-xs)',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <input
-                    type="checkbox"
-                    checked={confirmReplaceChecked}
-                    onChange={(e) => setConfirmReplaceChecked(e.target.checked)}
-                  />
-                  <span>Tôi hiểu thao tác này sẽ thay thế toàn bộ dữ liệu hiện có trên máy.</span>
-                </label>
+                <>
+                  <label
+                    style={{
+                      display: 'flex',
+                      gap: '0.5rem',
+                      alignItems: 'center',
+                      padding: '0.5rem 0.65rem',
+                      borderRadius: 'var(--radius-sm)',
+                      border: '1px solid var(--error-border)',
+                      backgroundColor: 'var(--error-bg)',
+                      color: 'var(--error-fg)',
+                      fontSize: 'var(--text-xs)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={confirmReplaceChecked}
+                      onChange={(e) => setConfirmReplaceChecked(e.target.checked)}
+                    />
+                    <span>Tôi hiểu thao tác này sẽ thay thế toàn bộ dữ liệu hiện có trên máy.</span>
+                  </label>
+
+                  {hasPendingOrConflicts && (
+                    <label
+                      style={{
+                        display: 'flex',
+                        gap: '0.5rem',
+                        alignItems: 'center',
+                        padding: '0.5rem 0.65rem',
+                        borderRadius: 'var(--radius-sm)',
+                        border: '1px solid var(--warning-border)',
+                        backgroundColor: 'var(--warning-bg)',
+                        color: 'var(--warning-fg)',
+                        fontSize: 'var(--text-xs)',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={confirmDiscardReplace}
+                        onChange={(e) => setConfirmDiscardReplace(e.target.checked)}
+                      />
+                      <span>
+                        Hiện có {storageState.pendingCount} thay đổi chưa đồng bộ và{' '}
+                        {storageState.conflicts.length} xung đột. Tôi đồng ý hủy các thay đổi cục
+                        bộ này sau khi thay thế thành công.
+                      </span>
+                    </label>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -633,24 +695,71 @@ export function SettingsScreen({
 
       <Dialog
         open={confirmOpen}
-        onClose={() => setConfirmOpen(false)}
+        onClose={() => {
+          if (busyAction !== 'reset') setConfirmOpen(false);
+        }}
         title="Xác nhận đặt lại dữ liệu học tập"
         description="Hệ thống sẽ tự động sao lưu bản SQLite hiện tại vào thư mục backups/ trước khi xóa."
         footer={
           <>
-            <Button variant="secondary" size="sm" onClick={() => setConfirmOpen(false)}>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={busyAction === 'reset'}
+              onClick={() => setConfirmOpen(false)}
+            >
               Hủy
             </Button>
-            <Button variant="danger" size="sm" onClick={handleConfirmReset}>
-              Xác nhận xóa
+            <Button
+              variant="danger"
+              size="sm"
+              disabled={busyAction === 'reset' || (hasPendingOrConflicts && !confirmDiscardReset)}
+              onClick={handleConfirmReset}
+            >
+              {busyAction === 'reset' ? 'Đang đặt lại...' : 'Xác nhận xóa'}
             </Button>
           </>
         }
       >
-        <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-          Ngân hàng câu hỏi và bài học gốc vẫn được giữ nguyên; chỉ dữ liệu tiến độ, Sổ tay lỗi sai,
-          phiên thi thử và cài đặt cá nhân bị đặt lại.
-        </p>
+        <div style={{ display: 'grid', gap: '0.75rem' }}>
+          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', margin: 0 }}>
+            Ngân hàng câu hỏi và bài học gốc vẫn được giữ nguyên; chỉ dữ liệu tiến độ, Sổ tay lỗi sai,
+            phiên thi thử và cài đặt cá nhân bị đặt lại.
+          </p>
+
+          {hasPendingOrConflicts && (
+            <>
+              <FeedbackMessage tone="warning">
+                Cảnh báo: Hiện đang có {storageState.pendingCount} thay đổi chưa lưu xuống SQLite và{' '}
+                {storageState.conflicts.length} xung đột dữ liệu chưa giải quyết. Chúng chỉ bị xóa
+                sau khi máy chủ xác nhận đặt lại thành công.
+              </FeedbackMessage>
+              <label
+                style={{
+                  display: 'flex',
+                  gap: '0.5rem',
+                  alignItems: 'center',
+                  padding: '0.5rem 0.65rem',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--error-border)',
+                  backgroundColor: 'var(--error-bg)',
+                  color: 'var(--error-fg)',
+                  fontSize: 'var(--text-xs)',
+                  cursor: 'pointer',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={confirmDiscardReset}
+                  onChange={(e) => setConfirmDiscardReset(e.target.checked)}
+                />
+                <span>
+                  Tôi hiểu và đồng ý hủy toàn bộ thay đổi chưa đồng bộ / xung đột hiện có.
+                </span>
+              </label>
+            </>
+          )}
+        </div>
       </Dialog>
     </div>
   );

@@ -542,12 +542,15 @@ export function App() {
     [storage],
   );
 
-  const handleResetAllData = useCallback(async () => {
-    await storage.resetAllData();
-    setPracticeFilters(DEFAULT_PRACTICE_FILTERS);
-    setSelectedTheoryIdOverride(THEORY_QUESTIONS[0]?.id ?? '');
-    setSelectedSqlIdOverride(SQL_QUESTIONS[0]?.id ?? '');
-  }, [storage]);
+  const handleResetAllData = useCallback(
+    async (options?: { discardPending?: boolean }) => {
+      await storage.resetAllData(options);
+      setPracticeFilters(DEFAULT_PRACTICE_FILTERS);
+      setSelectedTheoryIdOverride(THEORY_QUESTIONS[0]?.id ?? '');
+      setSelectedSqlIdOverride(SQL_QUESTIONS[0]?.id ?? '');
+    },
+    [storage],
+  );
 
   const availableTopics = useMemo(
     () => Array.from(new Set(THEORY_QUESTIONS.flatMap((q) => q.topicIds))).sort(),
@@ -755,8 +758,8 @@ export function App() {
               lessonArticleIds: KNOWLEDGE_ARTICLES.map((a) => a.id),
             })
           }
-          onImportBackup={(env, mode, confirmReplace) =>
-            storage.importBackup(env, mode, confirmReplace)
+          onImportBackup={(env, mode, confirmReplace, options) =>
+            storage.importBackup(env, mode, confirmReplace, options)
           }
           onOpenConflicts={() => setConflictDialogOpen(true)}
           examLocked={isExamLocked}

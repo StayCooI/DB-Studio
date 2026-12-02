@@ -22,6 +22,8 @@ import {
   type MigrationReceiptSummary,
   type RecordAttemptRequest,
   type RecordMistakeRequest,
+  type ResetDataRequest,
+  type ResetDataResponse,
   type SaveRecordResponse,
 } from '../../shared/localDataContract.ts';
 import type {
@@ -180,6 +182,10 @@ export class LearningDataRepository {
 
   private touchLastSaved(now = Date.now()): string {
     this.writeMeta('last_saved_at', now, now);
+    if (this.readMeta<string | null>('last_reset_token', null) !== null) {
+      this.writeMeta('last_reset_token', null, now);
+      this.writeMeta('last_reset_result', null, now);
+    }
     return this.readMeta<string>('dataset_epoch', 'initial');
   }
 
@@ -188,6 +194,31 @@ export class LearningDataRepository {
     this.writeMeta('dataset_epoch', epoch, now);
     this.writeMeta('last_saved_at', now, now);
     return epoch;
+  }
+
+  private assertDatasetEpoch(
+    expectedDatasetEpoch?: string,
+    forceEpoch = false,
+    extraDetails?: Record<string, unknown>,
+  ): string {
+    const actualEpoch = this.readMeta<string>('dataset_epoch', 'initial');
+    if (
+      !forceEpoch &&
+      expectedDatasetEpoch !== undefined &&
+      expectedDatasetEpoch !== actualEpoch
+    ) {
+      throw new RepoError(
+        409,
+        'STALE_DATASET_EPOCH',
+        'Dữ liệu trên máy đã được đặt lại hoặc thay thế. Thay đổi cũ không được tự động ghi đè lên tập dữ liệu mới.',
+        {
+          expectedDatasetEpoch,
+          actualDatasetEpoch: actualEpoch,
+          ...(extraDetails ?? {}),
+        },
+      );
+    }
+    return actualEpoch;
   }
 
   private readActiveInProgressSessionRow(): {
@@ -534,6 +565,9 @@ export class LearningDataRepository {
       supportedSchemaVersion: this.supportedSchemaVersion,
       schemaStatus: 'ready',
       datasetEpoch: this.readMeta<string>('dataset_epoch', 'initial'),
+      lastResetToken: this.readMeta<string | null>('last_reset_token', null),
+      legacyMigrationBlocked:
+        this.readMeta<number | null>('legacy_migration_blocked_since', null) !== null,
       dataDir: this.paths.dataDir,
       dbFilePath: this.paths.dbFilePath,
       backupsDir: this.paths.backupsDir,
@@ -551,12 +585,21 @@ export class LearningDataRepository {
     value: unknown,
     expectedRevision?: number,
     force = false,
+    expectedDatasetEpoch?: string,
+    forceEpoch = false,
   ): SaveRecordResponse<{ key: string; value: unknown }> {
     return this.withImmediateTransaction(() => {
       const now = Date.now();
       const existing = this.db
         .prepare('SELECT key, value_json, revision FROM preferences WHERE key = ?')
         .get<{ key: string; value_json: string; revision: number }>(key);
+
+      this.assertDatasetEpoch(expectedDatasetEpoch, forceEpoch, {
+        entityType: 'preference',
+        entityId: key,
+        actualRevision: existing ? existing.revision : 0,
+        serverItem: existing ? { key, value: safeJsonParse(existing.value_json, null) } : null,
+      });
 
       if (existing && !force && expectedRevision !== undefined && existing.revision !== expectedRevision) {
         throw new RepoError(
@@ -605,12 +648,21 @@ export class LearningDataRepository {
     draft: QuestionDraft,
     expectedRevision?: number,
     force = false,
+    expectedDatasetEpoch?: string,
+    forceEpoch = false,
   ): SaveRecordResponse<QuestionDraft> {
     return this.withImmediateTransaction(() => {
       const now = Date.now();
       const existing = this.db
         .prepare('SELECT * FROM theory_drafts WHERE question_id = ?')
         .get(draft.questionId);
+
+      this.assertDatasetEpoch(expectedDatasetEpoch, forceEpoch, {
+        entityType: 'theoryDraft',
+        entityId: draft.questionId,
+        actualRevision: existing ? Number(existing.revision ?? 1) : 0,
+        serverItem: existing ? this.mapTheoryRow(existing).item : null,
+      });
 
       if (existing && !force && expectedRevision !== undefined) {
         const actualRev = Number(existing.revision ?? 1);
@@ -707,12 +759,21 @@ export class LearningDataRepository {
     draft: SqlDraft,
     expectedRevision?: number,
     force = false,
+    expectedDatasetEpoch?: string,
+    forceEpoch = false,
   ): SaveRecordResponse<SqlDraft> {
     return this.withImmediateTransaction(() => {
       const now = Date.now();
       const existing = this.db
         .prepare('SELECT * FROM sql_drafts WHERE question_id = ?')
         .get(draft.questionId);
+
+      this.assertDatasetEpoch(expectedDatasetEpoch, forceEpoch, {
+        entityType: 'sqlDraft',
+        entityId: draft.questionId,
+        actualRevision: existing ? Number(existing.revision ?? 1) : 0,
+        serverItem: existing ? this.mapSqlRow(existing).item : null,
+      });
 
       if (existing && !force && expectedRevision !== undefined) {
         const actualRev = Number(existing.revision ?? 1);
@@ -780,9 +841,14 @@ export class LearningDataRepository {
     attemptId: string;
     inserted: boolean;
     savedAt: number;
+    datasetEpoch: string;
   } {
     return this.withImmediateTransaction(() => {
       const now = Date.now();
+      this.assertDatasetEpoch(req.expectedDatasetEpoch, Boolean(req.forceEpoch), {
+        entityType: 'attempt',
+        entityId: req.attemptId ?? req.questionId,
+      });
       const dedupeKey = buildAttemptDedupeKey(
         req.questionId,
         req.mode,
@@ -811,11 +877,12 @@ export class LearningDataRepository {
           now,
           dedupeKey,
         );
-      this.touchLastSaved(now);
+      const datasetEpoch = this.touchLastSaved(now);
       return {
         attemptId,
         inserted: Number(res.changes) > 0,
         savedAt: now,
+        datasetEpoch,
       };
     });
   }
@@ -826,6 +893,13 @@ export class LearningDataRepository {
       const existing = this.db
         .prepare('SELECT * FROM mistake_records WHERE question_id = ?')
         .get(req.questionId);
+      const existingAll = existing ? this.readAllMistakes().records[req.questionId] : null;
+      this.assertDatasetEpoch(req.expectedDatasetEpoch, Boolean(req.forceEpoch), {
+        entityType: 'mistakeRecord',
+        entityId: req.questionId,
+        actualRevision: existing ? Number(existing.revision ?? 1) : 0,
+        serverItem: existingAll,
+      });
 
       if (!existing) {
         this.db
@@ -927,17 +1001,26 @@ export class LearningDataRepository {
     record: MistakeRecord,
     expectedRevision?: number,
     force = false,
+    expectedDatasetEpoch?: string,
+    forceEpoch = false,
   ): SaveRecordResponse<MistakeRecord> {
     return this.withImmediateTransaction(() => {
       const now = Date.now();
       const existing = this.db
         .prepare('SELECT * FROM mistake_records WHERE question_id = ?')
         .get(record.questionId);
+      const existingAll = existing ? this.readAllMistakes() : null;
+
+      this.assertDatasetEpoch(expectedDatasetEpoch, forceEpoch, {
+        entityType: 'mistakeMeta',
+        entityId: record.questionId,
+        actualRevision: existing ? Number(existing.revision ?? 1) : 0,
+        serverItem: existingAll ? existingAll.records[record.questionId] : null,
+      });
 
       if (existing && !force && expectedRevision !== undefined) {
         const actualRev = Number(existing.revision ?? 1);
         if (actualRev !== expectedRevision) {
-          const all = this.readAllMistakes();
           throw new RepoError(
             409,
             'REVISION_CONFLICT',
@@ -947,10 +1030,24 @@ export class LearningDataRepository {
               entityId: record.questionId,
               expectedRevision,
               actualRevision: actualRev,
-              serverItem: all.records[record.questionId],
+              serverItem: existingAll?.records[record.questionId] ?? null,
             },
           );
         }
+      }
+      if (!existing && !force && expectedRevision !== undefined && expectedRevision > 0) {
+        throw new RepoError(
+          409,
+          'REVISION_CONFLICT',
+          `Sổ tay lỗi sai cho câu "${record.questionId}" đã bị đặt lại ở nơi khác.`,
+          {
+            entityType: 'mistakeMeta',
+            entityId: record.questionId,
+            expectedRevision,
+            actualRevision: 0,
+            serverItem: null,
+          },
+        );
       }
 
       if (!existing) {
@@ -1043,12 +1140,21 @@ export class LearningDataRepository {
     record: LessonProgressRecord,
     expectedRevision?: number,
     force = false,
+    expectedDatasetEpoch?: string,
+    forceEpoch = false,
   ): SaveRecordResponse<LessonProgressRecord> {
     return this.withImmediateTransaction(() => {
       const now = Date.now();
       const existing = this.db
         .prepare('SELECT * FROM lesson_progress WHERE article_id = ?')
         .get(record.articleId);
+
+      this.assertDatasetEpoch(expectedDatasetEpoch, forceEpoch, {
+        entityType: 'lessonProgress',
+        entityId: record.articleId,
+        actualRevision: existing ? Number(existing.revision ?? 1) : 0,
+        serverItem: existing ? this.mapLessonRow(existing).item : null,
+      });
 
       if (existing && !force && expectedRevision !== undefined) {
         const actualRev = Number(existing.revision ?? 1);
@@ -1119,12 +1225,21 @@ export class LearningDataRepository {
     clientId: string,
     expectedRevision?: number,
     force = false,
+    expectedDatasetEpoch?: string,
+    forceEpoch = false,
   ): SaveRecordResponse<MockExamSession> {
     return this.withImmediateTransaction(() => {
       const now = Date.now();
       const existing = this.db
         .prepare('SELECT * FROM mock_exam_sessions WHERE session_id = ?')
         .get(session.sessionId);
+
+      this.assertDatasetEpoch(expectedDatasetEpoch, forceEpoch, {
+        entityType: 'mockExam',
+        entityId: session.sessionId,
+        actualRevision: existing ? Number(existing.revision ?? 1) : 0,
+        serverItem: existing ? this.mapMockExamRow(existing).item : null,
+      });
 
       const activeRow = this.readActiveInProgressSessionRow();
 
@@ -1321,12 +1436,20 @@ export class LearningDataRepository {
     sessionId: string,
     clientId: string,
     expectedRevision?: number,
+    expectedDatasetEpoch?: string,
+    forceEpoch = false,
   ): SaveRecordResponse<MockExamSession> {
     return this.withImmediateTransaction(() => {
       const now = Date.now();
       const existing = this.db
         .prepare('SELECT * FROM mock_exam_sessions WHERE session_id = ?')
         .get(sessionId);
+      this.assertDatasetEpoch(expectedDatasetEpoch, forceEpoch, {
+        entityType: 'mockExam',
+        entityId: sessionId,
+        actualRevision: existing ? Number(existing.revision ?? 1) : 0,
+        serverItem: existing ? this.mapMockExamRow(existing).item : null,
+      });
       if (!existing) {
         throw new RepoError(404, 'EXAM_NOT_FOUND', 'Không tìm thấy phiên thi thử.');
       }
@@ -1400,6 +1523,19 @@ export class LearningDataRepository {
         warnings: [],
         datasetEpoch: this.readMeta<string>('dataset_epoch', 'initial'),
       };
+    }
+
+    const legacyBlockedSince = this.readMeta<number | null>('legacy_migration_blocked_since', null);
+    if (legacyBlockedSince !== null) {
+      throw new RepoError(
+        409,
+        'LEGACY_MIGRATION_BLOCKED',
+        'Kho dữ liệu SQLite đã được đặt lại hoặc khôi phục từ bản sao lưu; dữ liệu IndexedDB cũ sẽ không tự động ghi đè hoặc hồi sinh dữ liệu đã xóa.',
+        {
+          blockedSince: legacyBlockedSince,
+          datasetEpoch: this.readMeta<string>('dataset_epoch', 'initial'),
+        },
+      );
     }
 
     let backupCreated: string | undefined;
@@ -2427,6 +2563,11 @@ export class LearningDataRepository {
 
       const datasetEpoch =
         req.mode === 'replace' ? this.bumpDatasetEpoch(now) : this.touchLastSaved(now);
+      if (req.mode === 'replace') {
+        this.writeMeta('legacy_migration_blocked_since', now, now);
+        this.writeMeta('last_reset_token', null, now);
+        this.writeMeta('last_reset_result', null, now);
+      }
 
       return {
         importedAt: now,
@@ -2444,8 +2585,22 @@ export class LearningDataRepository {
     });
   }
 
-  async resetAllData(): Promise<{ datasetEpoch: string; backupCreated?: string; resetAt: number }> {
+  async resetAllData(req: ResetDataRequest = {}): Promise<ResetDataResponse> {
     this.assertWritable();
+
+    if (req.resetToken) {
+      const lastResetToken = this.readMeta<string | null>('last_reset_token', null);
+      const lastResetResult = this.readMeta<ResetDataResponse | null>('last_reset_result', null);
+      if (lastResetToken === req.resetToken && lastResetResult) {
+        return {
+          ...lastResetResult,
+          alreadyCommitted: true,
+        };
+      }
+    }
+
+    this.assertDatasetEpoch(req.expectedDatasetEpoch, false);
+
     const activeExam = this.readActiveInProgressSessionRow();
     if (activeExam) {
       throw new RepoError(
@@ -2467,6 +2622,18 @@ export class LearningDataRepository {
     }
 
     return this.withImmediateTransaction(() => {
+      if (req.resetToken) {
+        const lastResetToken = this.readMeta<string | null>('last_reset_token', null);
+        const lastResetResult = this.readMeta<ResetDataResponse | null>('last_reset_result', null);
+        if (lastResetToken === req.resetToken && lastResetResult) {
+          return {
+            ...lastResetResult,
+            alreadyCommitted: true,
+          };
+        }
+      }
+      this.assertDatasetEpoch(req.expectedDatasetEpoch, false);
+
       const now = Date.now();
       if (backupCreated) {
         const bakSize = fs.statSync(path.join(this.paths.backupsDir, backupCreated)).size;
@@ -2490,11 +2657,15 @@ export class LearningDataRepository {
       `);
 
       const datasetEpoch = this.bumpDatasetEpoch(now);
-      return {
+      const result: ResetDataResponse = {
         datasetEpoch,
         backupCreated,
         resetAt: now,
       };
+      this.writeMeta('legacy_migration_blocked_since', now, now);
+      this.writeMeta('last_reset_token', req.resetToken ?? null, now);
+      this.writeMeta('last_reset_result', result, now);
+      return result;
     });
   }
 }

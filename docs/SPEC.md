@@ -302,7 +302,8 @@ Knowledge lessons are stored as small per-topic JSON modules indexed by `data/kn
 - **Phase 4**: Final Theory (OCR/visual verification of final exams & remaining chapters, Ch.1–6 knowledge library, full 30-day roadmap & final mock exam).
 - **Phase 5.0**: ~~Cloudflare Pages / Cloud Sync~~ (**CANCELED** by Product Owner).
 - **Phase 5.0.1**: Persistent local SQLite storage, Local Data Service (`127.0.0.1:3101`), automatic IndexedDB migration, cross-browser sync, `.dbstudio` backup/restore, and upgrade safety.
-- **Phase 5.0.2**: Cross-platform GitHub Releases packaging & launchers (next phase after Phase 5.0.1 sign-off).
+- **Phase 5.0.1.1**: Storage Safety Patch — outbox monotonic sequencing (`opSeq`), transactional conflict/outbox persistence, `datasetEpoch` fencing across reset/replace, lost-response reset reconciliation, destructive confirmation guards, and cross-platform `ProcessLock` mutex/token hardening.
+- **Phase 5.0.2**: Cross-platform GitHub Releases packaging & launchers (next phase after Phase 5.0.1.1 sign-off).
 
 ### Phase 1 Implementation Plan (Next)
 1. Initialize Vite + React + TypeScript project (`frontend/` or root workspace — confirm single clean layout with `apps/web` + `apps/sql-runner` + `data/` or root Vite + `server/`). Recommended: `apps/web` (Vite + React + TS), `apps/runner` (Phase 3 Fastify), `packages/shared` (types/contract), `data/` (JSON batches + SQL datasets).

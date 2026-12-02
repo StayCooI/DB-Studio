@@ -4,6 +4,7 @@ import type {
   BackupHistoryEntry,
   BackupImportResponse,
   BackupPreviewResponse,
+  DataBootstrapResponse,
   IndexedDbMigrationResponse,
   LearningDataRevisions,
   LearningDataSnapshot,
@@ -26,6 +27,8 @@ import {
   getOrCreateClientProfileId,
   inspectLegacyIndexedDb,
   writeThemeMirrorSync,
+  type CacheMetaState,
+  type LocalMigrationMarker,
   type PendingOutboxOp,
 } from './db';
 import { DataServiceApiError, DataServiceClient } from './dataServiceClient';
@@ -49,6 +52,198 @@ export interface PersistentStorageSnapshot {
   migrationReceipts: MigrationReceiptSummary[];
   backupHistory: BackupHistoryEntry[];
   data: LearningDataSnapshot;
+}
+
+export interface OutboxPersistence {
+  loadAll(): Promise<{
+    meta: CacheMetaState | undefined;
+    pendingOps: PendingOutboxOp[];
+    conflicts: SyncConflict[];
+  }>;
+  saveMeta(meta: CacheMetaState): Promise<void>;
+  putPendingOp(op: PendingOutboxOp, meta?: CacheMetaState): Promise<void>;
+  deletePendingOp(opKey: string, expectedOpSeq?: number): Promise<void>;
+  commitConflictAndClearPending(
+    opKey: string,
+    expectedOpSeq: number | undefined,
+    conflict: SyncConflict,
+  ): Promise<void>;
+  putConflict(conflict: SyncConflict): Promise<void>;
+  deleteConflict(conflictId: string): Promise<void>;
+  getMigrationMarker(markerKey: string): Promise<LocalMigrationMarker | undefined>;
+  putMigrationMarker(marker: LocalMigrationMarker): Promise<void>;
+  clearAllAfterReset(meta: CacheMetaState): Promise<void>;
+  clearOnReplaceImport(meta: CacheMetaState): Promise<void>;
+}
+
+export interface StorageManagerOptions {
+  clientId?: string;
+  outbox?: OutboxPersistence;
+}
+
+export interface DestructiveActionOptions {
+  discardPending?: boolean;
+}
+
+function isIndexedDbAvailable(): boolean {
+  return typeof globalThis !== 'undefined' && typeof globalThis.indexedDB !== 'undefined';
+}
+
+function sortPendingOps(ops: PendingOutboxOp[]): PendingOutboxOp[] {
+  return ops.sort((a, b) => {
+    const seqDiff = (a.opSeq ?? 0) - (b.opSeq ?? 0);
+    if (seqDiff !== 0) return seqDiff;
+    if (a.createdAt !== b.createdAt) return a.createdAt - b.createdAt;
+    return a.updatedAt - b.updatedAt;
+  });
+}
+
+function generateClientToken(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `tok_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+}
+
+function isSnapshotEmpty(data: LearningDataSnapshot): boolean {
+  return (
+    Object.keys(data.preferences).length === 0 &&
+    Object.keys(data.theoryDrafts).length === 0 &&
+    Object.keys(data.sqlDrafts).length === 0 &&
+    Object.keys(data.mistakeRecords).length === 0 &&
+    data.mockExamSessions.length === 0 &&
+    Object.keys(data.lessonProgress).length === 0 &&
+    data.attemptHistory.length === 0
+  );
+}
+
+class DexieOutboxPersistence implements OutboxPersistence {
+  async loadAll(): Promise<{
+    meta: CacheMetaState | undefined;
+    pendingOps: PendingOutboxOp[];
+    conflicts: SyncConflict[];
+  }> {
+    if (!isIndexedDbAvailable()) {
+      return { meta: undefined, pendingOps: [], conflicts: [] };
+    }
+    const [meta, pendingOps, conflicts] = await Promise.all([
+      cacheDb.cacheMeta.get('state'),
+      cacheDb.pendingOps.orderBy('createdAt').toArray(),
+      cacheDb.conflicts.orderBy('detectedAt').toArray(),
+    ]);
+    return {
+      meta,
+      pendingOps: sortPendingOps(pendingOps),
+      conflicts,
+    };
+  }
+
+  async saveMeta(meta: CacheMetaState): Promise<void> {
+    if (!isIndexedDbAvailable()) return;
+    await cacheDb.cacheMeta.put(meta);
+  }
+
+  async putPendingOp(op: PendingOutboxOp, meta?: CacheMetaState): Promise<void> {
+    if (!isIndexedDbAvailable()) return;
+    await cacheDb.transaction('rw', [cacheDb.pendingOps, cacheDb.cacheMeta], async () => {
+      const existing = await cacheDb.pendingOps.get(op.opKey);
+      if (
+        existing &&
+        existing.opSeq !== undefined &&
+        op.opSeq !== undefined &&
+        existing.opSeq > op.opSeq
+      ) {
+        return;
+      }
+      await cacheDb.pendingOps.put(op);
+      if (meta) {
+        await cacheDb.cacheMeta.put(meta);
+      }
+    });
+  }
+
+  async deletePendingOp(opKey: string, expectedOpSeq?: number): Promise<void> {
+    if (!isIndexedDbAvailable()) return;
+    await cacheDb.transaction('rw', [cacheDb.pendingOps], async () => {
+      const existing = await cacheDb.pendingOps.get(opKey);
+      if (!existing) return;
+      if (
+        expectedOpSeq !== undefined &&
+        existing.opSeq !== undefined &&
+        existing.opSeq !== expectedOpSeq
+      ) {
+        return;
+      }
+      await cacheDb.pendingOps.delete(opKey);
+    });
+  }
+
+  async commitConflictAndClearPending(
+    opKey: string,
+    expectedOpSeq: number | undefined,
+    conflict: SyncConflict,
+  ): Promise<void> {
+    if (!isIndexedDbAvailable()) return;
+    await cacheDb.transaction('rw', [cacheDb.pendingOps, cacheDb.conflicts], async () => {
+      const existing = await cacheDb.pendingOps.get(opKey);
+      if (
+        existing &&
+        expectedOpSeq !== undefined &&
+        existing.opSeq !== undefined &&
+        existing.opSeq !== expectedOpSeq
+      ) {
+        throw new Error('NEWER_OP_QUEUED');
+      }
+      await cacheDb.conflicts.put(conflict);
+      await cacheDb.pendingOps.delete(opKey);
+    });
+  }
+
+  async putConflict(conflict: SyncConflict): Promise<void> {
+    if (!isIndexedDbAvailable()) return;
+    await cacheDb.conflicts.put(conflict);
+  }
+
+  async deleteConflict(conflictId: string): Promise<void> {
+    if (!isIndexedDbAvailable()) return;
+    await cacheDb.conflicts.delete(conflictId);
+  }
+
+  async getMigrationMarker(markerKey: string): Promise<LocalMigrationMarker | undefined> {
+    if (!isIndexedDbAvailable()) return undefined;
+    return await cacheDb.migrationMarkers.get(markerKey);
+  }
+
+  async putMigrationMarker(marker: LocalMigrationMarker): Promise<void> {
+    if (!isIndexedDbAvailable()) return;
+    await cacheDb.migrationMarkers.put(marker);
+  }
+
+  async clearAllAfterReset(meta: CacheMetaState): Promise<void> {
+    if (!isIndexedDbAvailable()) return;
+    await cacheDb.transaction(
+      'rw',
+      [cacheDb.pendingOps, cacheDb.conflicts, cacheDb.cacheMeta],
+      async () => {
+        await cacheDb.pendingOps.clear();
+        await cacheDb.conflicts.clear();
+        await cacheDb.cacheMeta.put(meta);
+      },
+    );
+  }
+
+  async clearOnReplaceImport(meta: CacheMetaState): Promise<void> {
+    if (!isIndexedDbAvailable()) return;
+    await cacheDb.transaction(
+      'rw',
+      [cacheDb.pendingOps, cacheDb.conflicts, cacheDb.cacheMeta],
+      async () => {
+        await cacheDb.pendingOps.clear();
+        await cacheDb.conflicts.clear();
+        await cacheDb.cacheMeta.put(meta);
+      },
+    );
+  }
 }
 
 function createEmptySnapshot(): LearningDataSnapshot {
@@ -80,24 +275,30 @@ const FOCUS_REFRESH_THROTTLE_MS = 800;
 
 export class PersistentStorageManager {
   private readonly client: DataServiceClient;
+  private readonly outbox: OutboxPersistence;
   readonly clientId: string;
 
   private listeners = new Set<(state: PersistentStorageSnapshot) => void>();
   private state: PersistentStorageSnapshot;
   private revisions: LearningDataRevisions = createEmptyRevisions();
   private datasetEpoch: string | undefined;
+  private legacyMigrationBlocked = false;
+  private nextOpSeq = 1;
   private pendingOps = new Map<string, PendingOutboxOp>();
   private debounceTimers = new Map<string, number>();
   private flushInFlight: Promise<void> | null = null;
-  private newOpDuringFlush = false;
+  private refreshInFlightPromise: Promise<void> | null = null;
+  private destructiveInFlight = false;
   private retryTimer: number | null = null;
   private retryAttempt = 0;
   private lastFocusRefreshAt = 0;
-  private refreshInFlight = false;
+  private persistChain: Promise<void> = Promise.resolve();
+  private outboxPersistenceError: string | null = null;
 
-  constructor(client = new DataServiceClient()) {
+  constructor(client = new DataServiceClient(), options: StorageManagerOptions = {}) {
     this.client = client;
-    this.clientId = getOrCreateClientProfileId();
+    this.outbox = options.outbox ?? new DexieOutboxPersistence();
+    this.clientId = options.clientId ?? getOrCreateClientProfileId();
     this.state = {
       initialized: false,
       syncStatus: 'connecting',
@@ -129,11 +330,20 @@ export class PersistentStorageManager {
   }
 
   private emit(patch: Partial<PersistentStorageSnapshot> = {}): void {
-    this.state = {
+    const nextConflicts = patch.conflicts ?? this.state.conflicts;
+    const nextState: PersistentStorageSnapshot = {
       ...this.state,
       ...patch,
+      conflicts: nextConflicts,
       pendingCount: this.pendingOps.size,
     };
+    if (
+      (this.pendingOps.size > 0 || this.debounceTimers.size > 0 || this.outboxPersistenceError) &&
+      nextState.syncStatus === 'saved'
+    ) {
+      nextState.syncStatus = nextConflicts.length > 0 ? 'conflict' : 'pending';
+    }
+    this.state = nextState;
     for (const listener of this.listeners) {
       listener(this.state);
     }
@@ -143,45 +353,71 @@ export class PersistentStorageManager {
     return this.state;
   }
 
-  private computeEffectiveStatus(base?: SyncStatus): SyncStatus {
+  private computeEffectiveStatus(base?: SyncStatus, conflictsOverride?: SyncConflict[]): SyncStatus {
     if (this.state.syncStatus === 'schema_unsupported') return 'schema_unsupported';
-    if (this.state.conflicts.length > 0) return 'conflict';
+    const activeConflicts = conflictsOverride ?? this.state.conflicts;
+    if (activeConflicts.length > 0) return 'conflict';
     if (base === 'offline') return 'offline';
     if (base === 'saving') return 'saving';
     if (this.pendingOps.size > 0 || this.debounceTimers.size > 0) return 'pending';
+    if (this.outboxPersistenceError) return 'pending';
     return base ?? 'saved';
+  }
+
+  private buildCacheMeta(snapshotOverride?: LearningDataSnapshot): CacheMetaState {
+    return {
+      key: 'state',
+      datasetEpoch: this.datasetEpoch,
+      legacyMigrationBlocked: this.legacyMigrationBlocked,
+      lastOpSeq: Math.max(0, this.nextOpSeq - 1),
+      dataDir: this.state.dataDir ?? undefined,
+      lastSavedAt: this.state.lastSavedAt,
+      lastBackupAt: this.state.lastBackupAt,
+      snapshot: snapshotOverride ?? this.state.data,
+      revisions: this.revisions,
+      migrationReceipts: this.state.migrationReceipts,
+      backupHistory: this.state.backupHistory,
+      updatedAt: Date.now(),
+    };
+  }
+
+  private enqueuePersistTask<T>(task: () => Promise<T>): Promise<T> {
+    const run = this.persistChain.then(task, task);
+    this.persistChain = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
   }
 
   private async persistCacheMeta(): Promise<void> {
     try {
-      await cacheDb.cacheMeta.put({
-        key: 'state',
-        datasetEpoch: this.datasetEpoch,
-        dataDir: this.state.dataDir ?? undefined,
-        lastSavedAt: this.state.lastSavedAt,
-        lastBackupAt: this.state.lastBackupAt,
-        snapshot: this.state.data,
-        revisions: this.revisions,
-        migrationReceipts: this.state.migrationReceipts,
-        backupHistory: this.state.backupHistory,
-        updatedAt: Date.now(),
+      await this.enqueuePersistTask(() => this.outbox.saveMeta(this.buildCacheMeta()));
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Lỗi ghi cacheMeta.';
+      this.outboxPersistenceError = msg;
+      this.emit({
+        syncStatus: this.computeEffectiveStatus(this.state.syncStatus),
+        statusMessage: `Cảnh báo bộ nhớ trình duyệt: ${msg}`,
       });
-    } catch {
-      // Ignore IndexedDB errors in test environments
     }
   }
 
   private async loadCacheStateFromIdb(): Promise<void> {
     try {
-      const [meta, ops, conflicts] = await Promise.all([
-        cacheDb.cacheMeta.get('state'),
-        cacheDb.pendingOps.orderBy('createdAt').toArray(),
-        cacheDb.conflicts.orderBy('detectedAt').toArray(),
-      ]);
+      const { meta, pendingOps, conflicts } = await this.outbox.loadAll();
 
       this.pendingOps.clear();
-      for (const op of ops) {
+      let maxSeq = meta?.lastOpSeq ?? 0;
+      for (const op of sortPendingOps(pendingOps)) {
         this.pendingOps.set(op.opKey, op);
+        if (typeof op.opSeq === 'number' && op.opSeq > maxSeq) {
+          maxSeq = op.opSeq;
+        }
+      }
+      this.nextOpSeq = Math.max(this.nextOpSeq, maxSeq + 1);
+      if (meta?.legacyMigrationBlocked) {
+        this.legacyMigrationBlocked = true;
       }
 
       if (meta?.snapshot) {
@@ -197,16 +433,20 @@ export class PersistentStorageManager {
           migrationReceipts: meta.migrationReceipts ?? [],
           backupHistory: meta.backupHistory ?? [],
           conflicts,
-          syncStatus: conflicts.length > 0 ? 'conflict' : ops.length > 0 ? 'pending' : 'connecting',
+          syncStatus: conflicts.length > 0 ? 'conflict' : pendingOps.length > 0 ? 'pending' : 'connecting',
         });
-      } else if (conflicts.length > 0 || ops.length > 0) {
+      } else if (conflicts.length > 0 || pendingOps.length > 0) {
         this.emit({
           conflicts,
           syncStatus: conflicts.length > 0 ? 'conflict' : 'pending',
         });
       }
-    } catch {
-      // Ignore IndexedDB unavailable in Vitest
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Không thể đọc bộ nhớ trình duyệt (IndexedDB).';
+      this.outboxPersistenceError = msg;
+      this.emit({
+        statusMessage: msg,
+      });
     }
   }
 
@@ -254,13 +494,16 @@ export class PersistentStorageManager {
     return next;
   }
 
-  private applyServerBootstrap(bootstrap: Awaited<ReturnType<DataServiceClient['getBootstrap']>>): void {
+  private applyServerBootstrap(bootstrap: DataBootstrapResponse): void {
     const epochChanged =
       Boolean(this.datasetEpoch) &&
       bootstrap.datasetEpoch !== this.datasetEpoch &&
       this.pendingOps.size === 0;
 
     this.datasetEpoch = bootstrap.datasetEpoch;
+    if (bootstrap.legacyMigrationBlocked !== undefined) {
+      this.legacyMigrationBlocked = Boolean(bootstrap.legacyMigrationBlocked);
+    }
     this.revisions = bootstrap.revisions;
 
     const mergedData = epochChanged
@@ -270,6 +513,8 @@ export class PersistentStorageManager {
     const themePref = mergedData.preferences.theme;
     if (themePref === 'ivory' || themePref === 'obsidian') {
       writeThemeMirrorSync(themePref);
+    } else if (epochChanged) {
+      clearThemeMirrorSync();
     }
 
     this.emit({
@@ -310,51 +555,62 @@ export class PersistentStorageManager {
       }
 
       let bootstrap = await this.client.getBootstrap();
+      this.legacyMigrationBlocked = Boolean(bootstrap.legacyMigrationBlocked);
 
-      if (legacySnapshot) {
+      if (legacySnapshot && !bootstrap.legacyMigrationBlocked && !this.legacyMigrationBlocked) {
         const receiptId = `idb:${legacySnapshot.sourceOrigin}:${legacySnapshot.sourceDbName}:${legacySnapshot.payloadHash}`;
-        const localMarker = await cacheDb.migrationMarkers
-          .get(receiptId)
-          .catch(() => undefined);
+        const localMarker = await this.outbox.getMigrationMarker(receiptId).catch(() => undefined);
         const serverHasReceipt = bootstrap.migrationReceipts.some(
           (r) => r.receiptId === receiptId && r.verified,
         );
 
         if (!localMarker || !serverHasReceipt) {
-          const migResult = await this.client.migrateIndexedDb(legacySnapshot);
-          if (migResult.verified) {
-            await cacheDb.migrationMarkers
-              .put({
-                markerKey: receiptId,
-                origin: legacySnapshot.sourceOrigin,
-                dbName: legacySnapshot.sourceDbName,
-                payloadHash: legacySnapshot.payloadHash,
-                receiptId: migResult.receiptId,
-                migratedAt: migResult.migratedAt,
-              })
-              .catch(() => {});
-            this.emit({ lastMigrationResult: migResult });
-            bootstrap = await this.client.getBootstrap();
+          try {
+            const migResult = await this.client.migrateIndexedDb(legacySnapshot);
+            if (migResult.verified) {
+              await this.outbox
+                .putMigrationMarker({
+                  markerKey: receiptId,
+                  origin: legacySnapshot.sourceOrigin,
+                  dbName: legacySnapshot.sourceDbName,
+                  payloadHash: legacySnapshot.payloadHash,
+                  receiptId: migResult.receiptId,
+                  migratedAt: migResult.migratedAt,
+                })
+                .catch(() => {});
+              this.emit({ lastMigrationResult: migResult });
+              bootstrap = await this.client.getBootstrap();
+            }
+          } catch (migErr) {
+            if (migErr instanceof DataServiceApiError && migErr.code === 'LEGACY_MIGRATION_BLOCKED') {
+              this.legacyMigrationBlocked = true;
+            } else {
+              throw migErr;
+            }
           }
         }
       }
 
-      // Check for conflicts on dirty items whose server revision moved ahead while offline
-      this.detectOfflineDirtyConflicts(bootstrap.data, bootstrap.revisions);
+      await this.reconcilePendingOpsWithBootstrap(bootstrap);
       this.applyServerBootstrap(bootstrap);
 
-      if (this.pendingOps.size > 0) {
+      if (this.pendingOps.size > 0 && Array.from(this.pendingOps.keys()).some((k) => !this.debounceTimers.has(k))) {
         await this.flushPendingOps();
       } else {
         this.emit({
-          syncStatus: this.state.conflicts.length > 0 ? 'conflict' : 'saved',
-          statusMessage: null,
+          syncStatus: this.computeEffectiveStatus('saved'),
+          statusMessage: this.outboxPersistenceError,
         });
       }
       this.retryAttempt = 0;
     } catch (err) {
-      // Seed offline UI from legacy IndexedDB if cache had nothing yet
-      if (legacySnapshot && Object.keys(this.state.data.theoryDrafts).length === 0 && Object.keys(this.state.data.preferences).length === 0) {
+      // Seed offline UI from legacy IndexedDB ONLY if not suppressed after a prior reset/replace
+      if (
+        !this.legacyMigrationBlocked &&
+        legacySnapshot &&
+        Object.keys(this.state.data.theoryDrafts).length === 0 &&
+        Object.keys(this.state.data.preferences).length === 0
+      ) {
         const seededData: LearningDataSnapshot = {
           preferences: {
             ...legacySnapshot.preferences,
@@ -392,102 +648,242 @@ export class PersistentStorageManager {
     }
   }
 
-  private detectOfflineDirtyConflicts(
+  private findServerPayloadForEntity(
     serverData: LearningDataSnapshot,
-    serverRevs: LearningDataRevisions,
-  ): void {
-    const newConflicts: SyncConflict[] = [];
-    for (const op of this.pendingOps.values()) {
-      if (op.baseRevision === undefined) continue;
-      if (op.entityType === 'theoryDraft') {
-        const srvRev = serverRevs.theoryDrafts[op.entityKey] ?? 0;
-        const srvItem = serverData.theoryDrafts[op.entityKey];
-        if (srvItem && srvRev > op.baseRevision) {
-          newConflicts.push({
-            conflictId: `conflict:theoryDraft:${op.entityKey}`,
-            entityType: 'theoryDraft',
-            entityKey: op.entityKey,
-            label: `Bài nháp câu ${op.entityKey}`,
-            localPayload: op.payload,
-            serverPayload: srvItem,
-            expectedRevision: op.baseRevision,
-            actualRevision: srvRev,
-            detectedAt: Date.now(),
-          });
-          this.pendingOps.delete(op.opKey);
-          void cacheDb.pendingOps.delete(op.opKey).catch(() => {});
-        }
-      } else if (op.entityType === 'sqlDraft') {
-        const srvRev = serverRevs.sqlDrafts[op.entityKey] ?? 0;
-        const srvItem = serverData.sqlDrafts[op.entityKey];
-        if (srvItem && srvRev > op.baseRevision) {
-          newConflicts.push({
-            conflictId: `conflict:sqlDraft:${op.entityKey}`,
-            entityType: 'sqlDraft',
-            entityKey: op.entityKey,
-            label: `Bài nháp SQL ${op.entityKey}`,
-            localPayload: op.payload,
-            serverPayload: srvItem,
-            expectedRevision: op.baseRevision,
-            actualRevision: srvRev,
-            detectedAt: Date.now(),
-          });
-          this.pendingOps.delete(op.opKey);
-          void cacheDb.pendingOps.delete(op.opKey).catch(() => {});
-        }
-      }
+    entityType: PendingOutboxOp['entityType'],
+    entityKey: string,
+  ): unknown {
+    switch (entityType) {
+      case 'preference':
+        return entityKey in serverData.preferences
+          ? { key: entityKey, value: serverData.preferences[entityKey] }
+          : null;
+      case 'theoryDraft':
+        return serverData.theoryDrafts[entityKey] ?? null;
+      case 'sqlDraft':
+        return serverData.sqlDrafts[entityKey] ?? null;
+      case 'mistakeMeta':
+      case 'mistakeRecord':
+        return serverData.mistakeRecords[entityKey] ?? null;
+      case 'lessonProgress':
+        return serverData.lessonProgress[entityKey] ?? null;
+      case 'mockExam':
+        return serverData.mockExamSessions.find((s) => s.sessionId === entityKey) ?? null;
+      default:
+        return null;
     }
+  }
 
-    if (newConflicts.length > 0) {
-      const merged = [...this.state.conflicts];
-      for (const c of newConflicts) {
-        if (!merged.some((e) => e.conflictId === c.conflictId)) {
-          merged.push(c);
-          void cacheDb.conflicts.put(c).catch(() => {});
+  private getRevisionFromMap(
+    serverRevs: LearningDataRevisions,
+    entityType: PendingOutboxOp['entityType'],
+    entityKey: string,
+  ): number {
+    switch (entityType) {
+      case 'preference':
+        return serverRevs.preferences[entityKey] ?? 0;
+      case 'theoryDraft':
+        return serverRevs.theoryDrafts[entityKey] ?? 0;
+      case 'sqlDraft':
+        return serverRevs.sqlDrafts[entityKey] ?? 0;
+      case 'mistakeMeta':
+      case 'mistakeRecord':
+        return serverRevs.mistakeRecords[entityKey] ?? 0;
+      case 'lessonProgress':
+        return serverRevs.lessonProgress[entityKey] ?? 0;
+      case 'mockExam':
+        return serverRevs.mockExamSessions[entityKey] ?? 0;
+      default:
+        return 0;
+    }
+  }
+
+  private async movePendingOpToConflict(
+    op: PendingOutboxOp,
+    conflict: SyncConflict,
+  ): Promise<boolean> {
+    const expectedSeq = op.opSeq;
+    try {
+      await this.enqueuePersistTask(() =>
+        this.outbox.commitConflictAndClearPending(op.opKey, expectedSeq, conflict),
+      );
+      const currentPending = this.pendingOps.get(op.opKey);
+      if (currentPending && expectedSeq !== undefined && currentPending.opSeq !== expectedSeq) {
+        // Newer edit queued while IDB transaction was running; keep newer op!
+        return false;
+      }
+      this.pendingOps.delete(op.opKey);
+      const nextConflicts = [
+        ...this.state.conflicts.filter((c) => c.conflictId !== conflict.conflictId),
+        conflict,
+      ];
+      this.outboxPersistenceError = null;
+      this.emit({ conflicts: nextConflicts, syncStatus: 'conflict' });
+      return true;
+    } catch (persistErr) {
+      if (persistErr instanceof Error && persistErr.message === 'NEWER_OP_QUEUED') {
+        return false;
+      }
+      // Interrupted conflict persistence: NEVER delete latest payload from pendingOps!
+      const msg = persistErr instanceof Error ? persistErr.message : 'Lỗi lưu xung đột xuống IndexedDB.';
+      this.outboxPersistenceError = msg;
+      const nextConflicts = [
+        ...this.state.conflicts.filter((c) => c.conflictId !== conflict.conflictId),
+        conflict,
+      ];
+      this.emit({
+        conflicts: nextConflicts,
+        syncStatus: 'conflict',
+        statusMessage: `Không thể ghi xung đột xuống IndexedDB (${msg}); bản nháp mới nhất vẫn được giữ an toàn trong hàng đợi.`,
+      });
+      return false;
+    }
+  }
+
+  private async reconcilePendingOpsWithBootstrap(bootstrap: DataBootstrapResponse): Promise<void> {
+    const snapshotOps = sortPendingOps(Array.from(this.pendingOps.values()));
+
+    for (const op of snapshotOps) {
+      const liveOp = this.pendingOps.get(op.opKey);
+      if (!liveOp || liveOp.opSeq !== op.opSeq) continue;
+
+      // 1. Stale dataset epoch check (after reset or replace backup from another tab/browser)
+      if (liveOp.datasetEpoch && liveOp.datasetEpoch !== bootstrap.datasetEpoch) {
+        const timer = this.debounceTimers.get(liveOp.opKey);
+        if (timer !== undefined) {
+          globalThis.clearTimeout(timer);
+          this.debounceTimers.delete(liveOp.opKey);
+        }
+        const srvItem = this.findServerPayloadForEntity(
+          bootstrap.data,
+          liveOp.entityType,
+          liveOp.entityKey,
+        );
+        const srvRev = this.getRevisionFromMap(
+          bootstrap.revisions,
+          liveOp.entityType,
+          liveOp.entityKey,
+        );
+        const conflict: SyncConflict = {
+          conflictId: `conflict:epoch:${liveOp.entityType}:${liveOp.entityKey}`,
+          kind: 'stale_dataset_epoch',
+          entityType: liveOp.entityType,
+          entityKey: liveOp.entityKey,
+          label: this.formatConflictLabel(liveOp.entityType, liveOp.entityKey),
+          localPayload: liveOp.payload,
+          serverPayload: srvItem,
+          expectedRevision: liveOp.baseRevision ?? 0,
+          actualRevision: srvRev,
+          expectedDatasetEpoch: liveOp.datasetEpoch,
+          actualDatasetEpoch: bootstrap.datasetEpoch,
+          detectedAt: Date.now(),
+        };
+        await this.movePendingOpToConflict(liveOp, conflict);
+        continue;
+      }
+
+      // 2. Revision conflict check while offline (same epoch, server moved ahead)
+      if (
+        !liveOp.force &&
+        liveOp.baseRevision !== undefined &&
+        liveOp.entityType !== 'attempt' &&
+        liveOp.entityType !== 'mistakeRecord'
+      ) {
+        const srvRev = this.getRevisionFromMap(
+          bootstrap.revisions,
+          liveOp.entityType,
+          liveOp.entityKey,
+        );
+        const srvItem = this.findServerPayloadForEntity(
+          bootstrap.data,
+          liveOp.entityType,
+          liveOp.entityKey,
+        );
+        const diverged =
+          srvRev > liveOp.baseRevision || (liveOp.baseRevision > 0 && srvRev === 0);
+        if (diverged) {
+          const timer = this.debounceTimers.get(liveOp.opKey);
+          if (timer !== undefined) {
+            globalThis.clearTimeout(timer);
+            this.debounceTimers.delete(liveOp.opKey);
+          }
+          const conflict: SyncConflict = {
+            conflictId: `conflict:${liveOp.entityType}:${liveOp.entityKey}`,
+            kind: 'revision_conflict',
+            entityType: liveOp.entityType,
+            entityKey: liveOp.entityKey,
+            label: this.formatConflictLabel(liveOp.entityType, liveOp.entityKey),
+            localPayload: liveOp.payload,
+            serverPayload: srvItem,
+            expectedRevision: liveOp.baseRevision,
+            actualRevision: srvRev,
+            expectedDatasetEpoch: liveOp.datasetEpoch,
+            actualDatasetEpoch: bootstrap.datasetEpoch,
+            detectedAt: Date.now(),
+          };
+          await this.movePendingOpToConflict(liveOp, conflict);
         }
       }
-      this.emit({ conflicts: merged });
     }
+  }
+
+  private async syncBootstrapOnly(): Promise<DataBootstrapResponse | null> {
+    const bootstrap = await this.client.getBootstrap();
+    if (bootstrap.schemaStatus === 'schema_too_new') {
+      this.emit({
+        syncStatus: 'schema_unsupported',
+        statusMessage: bootstrap.schemaMessage ?? null,
+      });
+      return null;
+    }
+    await this.reconcilePendingOpsWithBootstrap(bootstrap);
+    this.applyServerBootstrap(bootstrap);
+    return bootstrap;
   }
 
   async refreshFromServer(force = false): Promise<void> {
     if (this.state.syncStatus === 'schema_unsupported') return;
+    if (this.refreshInFlightPromise) {
+      return this.refreshInFlightPromise;
+    }
     const now = Date.now();
-    if (!force && (this.refreshInFlight || now - this.lastFocusRefreshAt < FOCUS_REFRESH_THROTTLE_MS)) {
+    if (!force && now - this.lastFocusRefreshAt < FOCUS_REFRESH_THROTTLE_MS) {
       return;
     }
     this.lastFocusRefreshAt = now;
-    this.refreshInFlight = true;
+
+    this.refreshInFlightPromise = (async () => {
+      try {
+        if (this.flushInFlight) {
+          await this.flushInFlight.catch(() => {});
+        }
+        if (this.state.syncStatus === 'offline') {
+          this.client.invalidateSession();
+        }
+        const bootstrap = await this.syncBootstrapOnly();
+        if (!bootstrap) return;
+
+        const hasImmediatePending = Array.from(this.pendingOps.keys()).some(
+          (k) => !this.debounceTimers.has(k),
+        );
+        if (hasImmediatePending) {
+          await this.flushPendingOps();
+        } else {
+          this.emit({
+            syncStatus: this.computeEffectiveStatus('saved'),
+            statusMessage: this.outboxPersistenceError,
+          });
+        }
+        this.retryAttempt = 0;
+      } catch {
+        this.emit({ syncStatus: this.state.conflicts.length > 0 ? 'conflict' : 'offline' });
+      }
+    })();
+
     try {
-      if (this.state.syncStatus === 'offline') {
-        this.client.invalidateSession();
-      }
-      if (this.pendingOps.size > 0 && this.state.syncStatus === 'offline') {
-        await this.flushPendingOps();
-      }
-      const bootstrap = await this.client.getBootstrap();
-      if (bootstrap.schemaStatus === 'schema_too_new') {
-        this.emit({
-          syncStatus: 'schema_unsupported',
-          statusMessage: bootstrap.schemaMessage ?? null,
-        });
-        return;
-      }
-      this.detectOfflineDirtyConflicts(bootstrap.data, bootstrap.revisions);
-      this.applyServerBootstrap(bootstrap);
-      if (this.pendingOps.size > 0) {
-        await this.flushPendingOps();
-      } else {
-        this.emit({
-          syncStatus: this.state.conflicts.length > 0 ? 'conflict' : 'saved',
-          statusMessage: null,
-        });
-      }
-      this.retryAttempt = 0;
-    } catch {
-      this.emit({ syncStatus: this.state.conflicts.length > 0 ? 'conflict' : 'offline' });
+      await this.refreshInFlightPromise;
     } finally {
-      this.refreshInFlight = false;
+      this.refreshInFlightPromise = null;
     }
   }
 
@@ -514,20 +910,38 @@ export class PersistentStorageManager {
   }
 
   private enqueueOp(op: PendingOutboxOp, immediate = false): void {
-    if (this.state.syncStatus === 'schema_unsupported') {
+    if (this.state.syncStatus === 'schema_unsupported' || this.destructiveInFlight) {
       return;
     }
-    this.pendingOps.set(op.opKey, op);
-    if (this.flushInFlight) {
-      this.newOpDuringFlush = true;
-    }
-    void cacheDb.pendingOps.put(op).catch(() => {});
-    void this.persistCacheMeta();
+    const opSeq = this.nextOpSeq;
+    this.nextOpSeq += 1;
+    const assignedOp: PendingOutboxOp = {
+      ...op,
+      opSeq,
+      datasetEpoch: op.datasetEpoch ?? this.datasetEpoch,
+    };
 
-    const existingTimer = this.debounceTimers.get(op.opKey);
+    this.pendingOps.set(assignedOp.opKey, assignedOp);
+
+    const metaSnapshot = this.buildCacheMeta();
+    void this.enqueuePersistTask(async () => {
+      try {
+        await this.outbox.putPendingOp(assignedOp, metaSnapshot);
+        this.outboxPersistenceError = null;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Không thể lưu hàng đợi IndexedDB.';
+        this.outboxPersistenceError = msg;
+        this.emit({
+          syncStatus: this.computeEffectiveStatus(this.state.syncStatus),
+          statusMessage: `Cảnh báo: không thể ghi hàng đợi IndexedDB (${msg}). Dữ liệu vẫn giữ tạm trên bộ nhớ.`,
+        });
+      }
+    });
+
+    const existingTimer = this.debounceTimers.get(assignedOp.opKey);
     if (existingTimer !== undefined) {
       globalThis.clearTimeout(existingTimer);
-      this.debounceTimers.delete(op.opKey);
+      this.debounceTimers.delete(assignedOp.opKey);
     }
 
     if (immediate || typeof window === 'undefined') {
@@ -541,10 +955,10 @@ export class PersistentStorageManager {
     });
 
     const timer = globalThis.setTimeout(() => {
-      this.debounceTimers.delete(op.opKey);
+      this.debounceTimers.delete(assignedOp.opKey);
       void this.flushPendingOps();
     }, DEBOUNCE_DELAY_MS) as unknown as number;
-    this.debounceTimers.set(op.opKey, timer);
+    this.debounceTimers.set(assignedOp.opKey, timer);
   }
 
   async flushNow(options: { keepalive?: boolean } = {}): Promise<void> {
@@ -552,102 +966,239 @@ export class PersistentStorageManager {
       globalThis.clearTimeout(timer);
     }
     this.debounceTimers.clear();
+    await this.persistChain;
     await this.flushPendingOps(options.keepalive ?? false);
+    await this.persistChain;
   }
 
   private async flushPendingOps(keepalive = false): Promise<void> {
     if (this.flushInFlight) {
       return this.flushInFlight;
     }
-    if (this.pendingOps.size === 0) return;
+    if (this.pendingOps.size === 0 || this.destructiveInFlight) return;
 
-    this.newOpDuringFlush = false;
+    let needsServerResyncAfterFlush = false;
+
     this.flushInFlight = (async () => {
       this.clearRetryTimer();
       this.emit({ syncStatus: this.computeEffectiveStatus('saving') });
 
-      const ops = Array.from(this.pendingOps.values()).sort((a, b) => a.createdAt - b.createdAt);
-      for (const op of ops) {
-        try {
-          const sentUpdatedAt = op.updatedAt;
-          await this.dispatchSingleOp(op, keepalive);
-          const currentPending = this.pendingOps.get(op.opKey);
-          if (!currentPending || currentPending.updatedAt === sentUpdatedAt) {
-            this.pendingOps.delete(op.opKey);
-            await cacheDb.pendingOps.delete(op.opKey).catch(() => {});
-          } else {
-            // User continued editing while this op was in flight; carry forward committed revision
-            const latestRev = this.getCurrentRevision(currentPending.entityType, currentPending.entityKey);
-            this.pendingOps.set(op.opKey, {
-              ...currentPending,
-              baseRevision: latestRev,
+      while (true) {
+        const eligibleOps = sortPendingOps(
+          Array.from(this.pendingOps.values()).filter((op) => !this.debounceTimers.has(op.opKey)),
+        );
+        if (eligibleOps.length === 0) {
+          break;
+        }
+
+        let stopLoop = false;
+
+        for (const queuedOp of eligibleOps) {
+          if (this.debounceTimers.has(queuedOp.opKey)) {
+            continue;
+          }
+          const liveOp = this.pendingOps.get(queuedOp.opKey);
+          if (!liveOp || liveOp.opSeq !== queuedOp.opSeq) {
+            continue;
+          }
+
+          const sentOpSeq = liveOp.opSeq;
+          try {
+            const dispatched = await this.dispatchSingleOp(liveOp, keepalive);
+            const currentPending = this.pendingOps.get(liveOp.opKey);
+
+            if (!currentPending) {
+              // No-op
+            } else if (currentPending.opSeq === sentOpSeq) {
+              try {
+                await this.enqueuePersistTask(() =>
+                  this.outbox.deletePendingOp(liveOp.opKey, sentOpSeq),
+                );
+                const afterDelete = this.pendingOps.get(liveOp.opKey);
+                if (afterDelete && afterDelete.opSeq === sentOpSeq) {
+                  this.pendingOps.delete(liveOp.opKey);
+                } else if (afterDelete) {
+                  await this.rebasePendingOpAndPersist(
+                    afterDelete,
+                    dispatched.revision,
+                    dispatched.datasetEpoch,
+                  );
+                }
+              } catch (persistErr) {
+                const msg =
+                  persistErr instanceof Error ? persistErr.message : 'Lỗi xóa hàng đợi IndexedDB.';
+                this.outboxPersistenceError = msg;
+                this.emit({
+                  syncStatus: this.computeEffectiveStatus('pending'),
+                  statusMessage: msg,
+                });
+                stopLoop = true;
+                break;
+              }
+            } else {
+              // User continued editing while op A was in flight: carry forward revision & epoch to B
+              await this.rebasePendingOpAndPersist(
+                currentPending,
+                dispatched.revision,
+                dispatched.datasetEpoch,
+              );
+            }
+          } catch (err) {
+            if (err instanceof DataServiceApiError) {
+              if (err.status === 409 && err.code === 'REVISION_CONFLICT') {
+                const details = err.details ?? {};
+                const currentPending = this.pendingOps.get(liveOp.opKey);
+
+                if (currentPending && currentPending.opSeq !== sentOpSeq) {
+                  // A is obsolete; newer op B is queued — NEVER delete B!
+                  // Let B flush next (preserving B.payload cleanly for save or conflict).
+                  continue;
+                }
+
+                const conflict: SyncConflict = {
+                  conflictId: `conflict:${liveOp.entityType}:${liveOp.entityKey}`,
+                  kind: 'revision_conflict',
+                  entityType:
+                    (details.entityType as SyncConflict['entityType']) ?? liveOp.entityType,
+                  entityKey: liveOp.entityKey,
+                  label: this.formatConflictLabel(liveOp.entityType, liveOp.entityKey),
+                  localPayload: liveOp.payload,
+                  serverPayload: details.serverItem ?? null,
+                  expectedRevision: Number(details.expectedRevision ?? liveOp.baseRevision ?? 0),
+                  actualRevision: Number(details.actualRevision ?? 0),
+                  expectedDatasetEpoch: liveOp.datasetEpoch,
+                  actualDatasetEpoch: this.datasetEpoch,
+                  detectedAt: Date.now(),
+                };
+                const committed = await this.movePendingOpToConflict(liveOp, conflict);
+                if (!committed && this.outboxPersistenceError) {
+                  stopLoop = true;
+                  break;
+                }
+                continue;
+              }
+
+              if (err.status === 409 && err.code === 'STALE_DATASET_EPOCH') {
+                const details = err.details ?? {};
+                const actualEpoch =
+                  typeof details.actualDatasetEpoch === 'string'
+                    ? details.actualDatasetEpoch
+                    : undefined;
+                const currentPending = this.pendingOps.get(liveOp.opKey);
+
+                if (
+                  currentPending &&
+                  currentPending.opSeq !== sentOpSeq &&
+                  actualEpoch &&
+                  currentPending.datasetEpoch === actualEpoch
+                ) {
+                  // Newer op B was already created under the new dataset epoch
+                  continue;
+                }
+
+                const latestStaleOp = currentPending ?? liveOp;
+                const conflict: SyncConflict = {
+                  conflictId: `conflict:epoch:${latestStaleOp.entityType}:${latestStaleOp.entityKey}`,
+                  kind: 'stale_dataset_epoch',
+                  entityType: latestStaleOp.entityType,
+                  entityKey: latestStaleOp.entityKey,
+                  label: this.formatConflictLabel(
+                    latestStaleOp.entityType,
+                    latestStaleOp.entityKey,
+                  ),
+                  localPayload: latestStaleOp.payload,
+                  serverPayload: details.serverItem ?? null,
+                  expectedRevision: latestStaleOp.baseRevision ?? 0,
+                  actualRevision: Number(details.actualRevision ?? 0),
+                  expectedDatasetEpoch:
+                    latestStaleOp.datasetEpoch ?? String(details.expectedDatasetEpoch ?? ''),
+                  actualDatasetEpoch: actualEpoch,
+                  detectedAt: Date.now(),
+                };
+                needsServerResyncAfterFlush = true;
+                const committed = await this.movePendingOpToConflict(latestStaleOp, conflict);
+                if (!committed && this.outboxPersistenceError) {
+                  stopLoop = true;
+                  break;
+                }
+                continue;
+              }
+
+              if (err.status === 409 && err.code === 'SCHEMA_VERSION_UNSUPPORTED') {
+                this.emit({
+                  syncStatus: 'schema_unsupported',
+                  statusMessage: err.message,
+                });
+                stopLoop = true;
+                break;
+              }
+
+              if (
+                err.status === 409 &&
+                (err.code === 'ACTIVE_EXAM_LOCKED_BY_OTHER_BROWSER' ||
+                  err.code === 'ACTIVE_EXAM_CONFLICT' ||
+                  err.code === 'EXAM_ALREADY_SUBMITTED')
+              ) {
+                const currentPending = this.pendingOps.get(liveOp.opKey);
+                if (currentPending && currentPending.opSeq !== sentOpSeq) {
+                  // Never delete a newer queued op when an old request returns an active-exam conflict
+                  continue;
+                }
+                try {
+                  await this.enqueuePersistTask(() =>
+                    this.outbox.deletePendingOp(liveOp.opKey, sentOpSeq),
+                  );
+                  const afterDel = this.pendingOps.get(liveOp.opKey);
+                  if (afterDel && afterDel.opSeq === sentOpSeq) {
+                    this.pendingOps.delete(liveOp.opKey);
+                  }
+                } catch (persistErr) {
+                  const msg =
+                    persistErr instanceof Error ? persistErr.message : 'Lỗi cập nhật hàng đợi IndexedDB.';
+                  this.outboxPersistenceError = msg;
+                  this.emit({
+                    syncStatus: this.computeEffectiveStatus('pending'),
+                    statusMessage: msg,
+                  });
+                  stopLoop = true;
+                  break;
+                }
+                needsServerResyncAfterFlush = true;
+                this.emit({ statusMessage: err.message });
+                continue;
+              }
+
+              if (err.status === 0 || err.status === 503 || err.status === 401 || err.status === 408 || err.status === 429) {
+                this.client.invalidateSession();
+                this.emit({
+                  syncStatus: this.state.conflicts.length > 0 ? 'conflict' : 'offline',
+                  statusMessage: err.message,
+                });
+                this.scheduleRetry();
+                stopLoop = true;
+                break;
+              }
+            }
+
+            this.emit({
+              syncStatus: this.state.conflicts.length > 0 ? 'conflict' : 'offline',
+              statusMessage: err instanceof Error ? err.message : undefined,
             });
-            this.newOpDuringFlush = true;
+            this.scheduleRetry();
+            stopLoop = true;
+            break;
           }
-        } catch (err) {
-          if (err instanceof DataServiceApiError) {
-            if (err.status === 409 && err.code === 'REVISION_CONFLICT') {
-              const details = err.details ?? {};
-              const conflict: SyncConflict = {
-                conflictId: `conflict:${op.entityType}:${op.entityKey}`,
-                entityType:
-                  (details.entityType as SyncConflict['entityType']) ??
-                  (op.entityType as SyncConflict['entityType']),
-                entityKey: op.entityKey,
-                label: this.formatConflictLabel(op.entityType, op.entityKey),
-                localPayload: op.payload,
-                serverPayload: details.serverItem ?? null,
-                expectedRevision: Number(details.expectedRevision ?? op.baseRevision ?? 0),
-                actualRevision: Number(details.actualRevision ?? 0),
-                detectedAt: Date.now(),
-              };
-              this.pendingOps.delete(op.opKey);
-              await cacheDb.pendingOps.delete(op.opKey).catch(() => {});
-              await cacheDb.conflicts.put(conflict).catch(() => {});
-              const nextConflicts = [
-                ...this.state.conflicts.filter((c) => c.conflictId !== conflict.conflictId),
-                conflict,
-              ];
-              this.emit({ conflicts: nextConflicts, syncStatus: 'conflict' });
-              continue;
-            }
+        }
 
-            if (err.status === 409 && err.code === 'SCHEMA_VERSION_UNSUPPORTED') {
-              this.emit({
-                syncStatus: 'schema_unsupported',
-                statusMessage: err.message,
-              });
-              return;
-            }
-
-            if (
-              err.status === 409 &&
-              (err.code === 'ACTIVE_EXAM_LOCKED_BY_OTHER_BROWSER' ||
-                err.code === 'ACTIVE_EXAM_CONFLICT')
-            ) {
-              this.pendingOps.delete(op.opKey);
-              await cacheDb.pendingOps.delete(op.opKey).catch(() => {});
-              this.emit({ statusMessage: err.message });
-              await this.refreshFromServer(true);
-              continue;
-            }
-
-            if (err.status === 0 || err.status === 503) {
-              this.client.invalidateSession();
-              this.emit({
-                syncStatus: this.state.conflicts.length > 0 ? 'conflict' : 'offline',
-                statusMessage: err.message,
-              });
-              this.scheduleRetry();
-              return;
-            }
-          }
-
-          this.emit({
-            syncStatus: this.state.conflicts.length > 0 ? 'conflict' : 'offline',
-          });
-          this.scheduleRetry();
+        if (stopLoop) {
           return;
+        }
+
+        const hasRemainingReady = Array.from(this.pendingOps.keys()).some(
+          (k) => !this.debounceTimers.has(k),
+        );
+        if (!hasRemainingReady) {
+          break;
         }
       }
 
@@ -655,7 +1206,7 @@ export class PersistentStorageManager {
       await this.persistCacheMeta();
       this.emit({
         syncStatus: this.computeEffectiveStatus('saved'),
-        statusMessage: null,
+        statusMessage: this.outboxPersistenceError,
       });
     })();
 
@@ -663,10 +1214,45 @@ export class PersistentStorageManager {
       await this.flushInFlight;
     } finally {
       this.flushInFlight = null;
-      if (this.newOpDuringFlush && this.pendingOps.size > 0 && this.debounceTimers.size === 0) {
-        this.newOpDuringFlush = false;
-        void this.flushPendingOps();
-      }
+    }
+
+    if (needsServerResyncAfterFlush) {
+      await this.syncBootstrapOnly().catch(() => {});
+      this.emit({
+        syncStatus: this.computeEffectiveStatus(
+          this.pendingOps.size > 0 ? 'pending' : 'saved',
+        ),
+      });
+    }
+  }
+
+  private async rebasePendingOpAndPersist(
+    currentPending: PendingOutboxOp,
+    committedRevision?: number,
+    committedEpoch?: string,
+  ): Promise<void> {
+    const nextBaseRev =
+      committedRevision !== undefined
+        ? committedRevision
+        : this.getCurrentRevision(currentPending.entityType, currentPending.entityKey);
+    const rebased: PendingOutboxOp = {
+      ...currentPending,
+      baseRevision: nextBaseRev,
+      datasetEpoch: committedEpoch ?? this.datasetEpoch ?? currentPending.datasetEpoch,
+    };
+    this.pendingOps.set(rebased.opKey, rebased);
+
+    const metaSnapshot = this.buildCacheMeta();
+    try {
+      await this.enqueuePersistTask(() => this.outbox.putPendingOp(rebased, metaSnapshot));
+    } catch (err) {
+      const msg =
+        err instanceof Error ? err.message : 'Không thể cập nhật baseRevision xuống IndexedDB.';
+      this.outboxPersistenceError = msg;
+      this.emit({
+        syncStatus: this.computeEffectiveStatus('pending'),
+        statusMessage: `Không thể ghi bản rebase vào IndexedDB (${msg}); thay đổi mới nhất vẫn giữ trong bộ nhớ.`,
+      });
     }
   }
 
@@ -699,7 +1285,10 @@ export class PersistentStorageManager {
       case 'lessonProgress':
         return `Tiến độ bài học ${entityKey}`;
       case 'mistakeMeta':
+      case 'mistakeRecord':
         return `Sổ tay lỗi sai ${entityKey}`;
+      case 'attempt':
+        return `Lịch sử chấm bài ${entityKey}`;
       case 'preference':
         return `Cài đặt "${entityKey}"`;
       case 'mockExam':
@@ -709,7 +1298,11 @@ export class PersistentStorageManager {
     }
   }
 
-  private async dispatchSingleOp(op: PendingOutboxOp, keepalive: boolean): Promise<void> {
+  private async dispatchSingleOp(
+    op: PendingOutboxOp,
+    keepalive: boolean,
+  ): Promise<{ revision?: number; datasetEpoch?: string }> {
+    const epochOpt = { expectedDatasetEpoch: op.datasetEpoch ?? this.datasetEpoch };
     switch (op.entityType) {
       case 'preference': {
         const res = await this.client.savePreference(
@@ -717,11 +1310,12 @@ export class PersistentStorageManager {
           op.payload,
           op.force ? undefined : op.baseRevision,
           Boolean(op.force),
+          epochOpt,
         );
         this.revisions.preferences[op.entityKey] = res.revision;
         this.datasetEpoch = res.datasetEpoch;
         this.emit({ lastSavedAt: res.savedAt });
-        break;
+        return { revision: res.revision, datasetEpoch: res.datasetEpoch };
       }
       case 'theoryDraft': {
         const res = await this.client.saveTheoryDraft(
@@ -729,11 +1323,12 @@ export class PersistentStorageManager {
           op.baseRevision,
           false,
           keepalive,
+          epochOpt,
         );
         this.revisions.theoryDrafts[op.entityKey] = res.revision;
         this.datasetEpoch = res.datasetEpoch;
         this.emit({ lastSavedAt: res.savedAt });
-        break;
+        return { revision: res.revision, datasetEpoch: res.datasetEpoch };
       }
       case 'sqlDraft': {
         const res = await this.client.saveSqlDraft(
@@ -741,19 +1336,31 @@ export class PersistentStorageManager {
           op.baseRevision,
           false,
           keepalive,
+          epochOpt,
         );
         this.revisions.sqlDrafts[op.entityKey] = res.revision;
         this.datasetEpoch = res.datasetEpoch;
         this.emit({ lastSavedAt: res.savedAt });
-        break;
+        return { revision: res.revision, datasetEpoch: res.datasetEpoch };
       }
       case 'attempt': {
-        const res = await this.client.recordAttempt(op.payload as RecordAttemptRequest);
+        const payload = op.payload as RecordAttemptRequest;
+        const res = await this.client.recordAttempt({
+          ...payload,
+          expectedDatasetEpoch: epochOpt.expectedDatasetEpoch,
+        });
+        if (res.datasetEpoch) {
+          this.datasetEpoch = res.datasetEpoch;
+        }
         this.emit({ lastSavedAt: res.savedAt });
-        break;
+        return { datasetEpoch: res.datasetEpoch };
       }
       case 'mistakeRecord': {
-        const res = await this.client.recordMistake(op.payload as RecordMistakeRequest);
+        const payload = op.payload as RecordMistakeRequest;
+        const res = await this.client.recordMistake({
+          ...payload,
+          expectedDatasetEpoch: epochOpt.expectedDatasetEpoch,
+        });
         this.revisions.mistakeRecords[res.item.questionId] = res.revision;
         this.datasetEpoch = res.datasetEpoch;
         this.emit({
@@ -766,27 +1373,31 @@ export class PersistentStorageManager {
             },
           },
         });
-        break;
+        return { revision: res.revision, datasetEpoch: res.datasetEpoch };
       }
       case 'mistakeMeta': {
         const res = await this.client.updateMistakeMeta(
           op.payload as MistakeRecord,
           op.baseRevision,
+          false,
+          epochOpt,
         );
         this.revisions.mistakeRecords[op.entityKey] = res.revision;
         this.datasetEpoch = res.datasetEpoch;
         this.emit({ lastSavedAt: res.savedAt });
-        break;
+        return { revision: res.revision, datasetEpoch: res.datasetEpoch };
       }
       case 'lessonProgress': {
         const res = await this.client.saveLessonProgress(
           op.payload as LessonProgressRecord,
           op.baseRevision,
+          false,
+          epochOpt,
         );
         this.revisions.lessonProgress[op.entityKey] = res.revision;
         this.datasetEpoch = res.datasetEpoch;
         this.emit({ lastSavedAt: res.savedAt });
-        break;
+        return { revision: res.revision, datasetEpoch: res.datasetEpoch };
       }
       case 'mockExam': {
         const res = await this.client.saveMockExamSession(
@@ -795,6 +1406,7 @@ export class PersistentStorageManager {
           op.baseRevision,
           false,
           keepalive,
+          epochOpt,
         );
         this.revisions.mockExamSessions[op.entityKey] = res.revision;
         this.datasetEpoch = res.datasetEpoch;
@@ -806,12 +1418,13 @@ export class PersistentStorageManager {
           lastSavedAt: res.savedAt,
           data: { ...this.state.data, mockExamSessions: sessions },
         });
-        break;
+        return { revision: res.revision, datasetEpoch: res.datasetEpoch };
       }
     }
   }
 
   savePreference(key: string, value: unknown, options: { force?: boolean } = {}): void {
+    if (this.state.syncStatus === 'schema_unsupported' || this.destructiveInFlight) return;
     if (key === 'theme' && (value === 'ivory' || value === 'obsidian')) {
       writeThemeMirrorSync(value);
     }
@@ -823,6 +1436,7 @@ export class PersistentStorageManager {
     this.enqueueOp(
       {
         opKey,
+        datasetEpoch: existingOp?.datasetEpoch ?? this.datasetEpoch,
         entityType: 'preference',
         entityKey: key,
         payload: value,
@@ -836,6 +1450,7 @@ export class PersistentStorageManager {
   }
 
   saveTheoryDraft(draft: QuestionDraft, options: { immediate?: boolean } = {}): void {
+    if (this.state.syncStatus === 'schema_unsupported' || this.destructiveInFlight) return;
     const nextDrafts = { ...this.state.data.theoryDrafts, [draft.questionId]: draft };
     this.emit({ data: { ...this.state.data, theoryDrafts: nextDrafts } });
     const opKey = `theoryDraft:${draft.questionId}`;
@@ -844,6 +1459,7 @@ export class PersistentStorageManager {
     this.enqueueOp(
       {
         opKey,
+        datasetEpoch: existingOp?.datasetEpoch ?? this.datasetEpoch,
         entityType: 'theoryDraft',
         entityKey: draft.questionId,
         payload: draft,
@@ -857,6 +1473,7 @@ export class PersistentStorageManager {
   }
 
   saveSqlDraft(draft: SqlDraft, options: { immediate?: boolean } = {}): void {
+    if (this.state.syncStatus === 'schema_unsupported' || this.destructiveInFlight) return;
     const nextDrafts = { ...this.state.data.sqlDrafts, [draft.questionId]: draft };
     this.emit({ data: { ...this.state.data, sqlDrafts: nextDrafts } });
     const opKey = `sqlDraft:${draft.questionId}`;
@@ -865,6 +1482,7 @@ export class PersistentStorageManager {
     this.enqueueOp(
       {
         opKey,
+        datasetEpoch: existingOp?.datasetEpoch ?? this.datasetEpoch,
         entityType: 'sqlDraft',
         entityKey: draft.questionId,
         payload: draft,
@@ -877,6 +1495,7 @@ export class PersistentStorageManager {
   }
 
   recordAttempt(attempt: RecordAttemptRequest): void {
+    if (this.state.syncStatus === 'schema_unsupported' || this.destructiveInFlight) return;
     const attemptId =
       attempt.attemptId || `att_${attempt.questionId}_${attempt.checkedAt}_${Math.random().toString(36).slice(2, 8)}`;
     const record: AttemptHistoryRecord = {
@@ -894,6 +1513,7 @@ export class PersistentStorageManager {
     this.enqueueOp(
       {
         opKey: `attempt:${attemptId}`,
+        datasetEpoch: this.datasetEpoch,
         entityType: 'attempt',
         entityKey: attemptId,
         payload: { ...attempt, attemptId },
@@ -905,6 +1525,7 @@ export class PersistentStorageManager {
   }
 
   recordMistake(payload: RecordMistakeRequest, optimisticRecord: MistakeRecord): void {
+    if (this.state.syncStatus === 'schema_unsupported' || this.destructiveInFlight) return;
     this.emit({
       data: {
         ...this.state.data,
@@ -918,6 +1539,7 @@ export class PersistentStorageManager {
     this.enqueueOp(
       {
         opKey: `mistakeRecord:${payload.questionId}:${payload.timestamp}`,
+        datasetEpoch: this.datasetEpoch,
         entityType: 'mistakeRecord',
         entityKey: payload.questionId,
         payload,
@@ -929,6 +1551,7 @@ export class PersistentStorageManager {
   }
 
   updateMistakeMeta(record: MistakeRecord, options: { immediate?: boolean } = {}): void {
+    if (this.state.syncStatus === 'schema_unsupported' || this.destructiveInFlight) return;
     this.emit({
       data: {
         ...this.state.data,
@@ -944,6 +1567,7 @@ export class PersistentStorageManager {
     this.enqueueOp(
       {
         opKey,
+        datasetEpoch: existingOp?.datasetEpoch ?? this.datasetEpoch,
         entityType: 'mistakeMeta',
         entityKey: record.questionId,
         payload: record,
@@ -957,6 +1581,7 @@ export class PersistentStorageManager {
   }
 
   saveLessonProgress(record: LessonProgressRecord): void {
+    if (this.state.syncStatus === 'schema_unsupported' || this.destructiveInFlight) return;
     this.emit({
       data: {
         ...this.state.data,
@@ -972,6 +1597,7 @@ export class PersistentStorageManager {
     this.enqueueOp(
       {
         opKey,
+        datasetEpoch: existingOp?.datasetEpoch ?? this.datasetEpoch,
         entityType: 'lessonProgress',
         entityKey: record.articleId,
         payload: record,
@@ -988,6 +1614,7 @@ export class PersistentStorageManager {
     session: MockExamSession,
     options: { immediate?: boolean } = {},
   ): void {
+    if (this.state.syncStatus === 'schema_unsupported' || this.destructiveInFlight) return;
     const existingList = [...this.state.data.mockExamSessions];
     const idx = existingList.findIndex((s) => s.sessionId === session.sessionId);
     const withOwner =
@@ -1010,6 +1637,7 @@ export class PersistentStorageManager {
     this.enqueueOp(
       {
         opKey,
+        datasetEpoch: existingOp?.datasetEpoch ?? this.datasetEpoch,
         entityType: 'mockExam',
         entityKey: session.sessionId,
         payload: withOwner,
@@ -1024,7 +1652,9 @@ export class PersistentStorageManager {
 
   async claimMockExamSession(sessionId: string): Promise<void> {
     const rev = this.revisions.mockExamSessions[sessionId];
-    const res = await this.client.claimMockExamSession(sessionId, this.clientId, rev);
+    const res = await this.client.claimMockExamSession(sessionId, this.clientId, rev, {
+      expectedDatasetEpoch: this.datasetEpoch,
+    });
     this.revisions.mockExamSessions[sessionId] = res.revision;
     this.datasetEpoch = res.datasetEpoch;
     const nextList = this.state.data.mockExamSessions.map((s) =>
@@ -1048,6 +1678,8 @@ export class PersistentStorageManager {
     if (choice === 'server') {
       if (conflict.serverPayload) {
         this.applySingleServerPayload(conflict, conflict.serverPayload, conflict.actualRevision);
+      } else {
+        this.removeDeletedEntityFromSnapshot(conflict);
       }
       await this.removeConflict(conflictId);
       return;
@@ -1055,6 +1687,8 @@ export class PersistentStorageManager {
 
     const payloadToWrite =
       choice === 'merge' ? this.mergeConflictedPayloads(conflict) : conflict.localPayload;
+    const forceEpoch = conflict.kind === 'stale_dataset_epoch';
+    const writeOpts = { expectedDatasetEpoch: this.datasetEpoch, forceEpoch };
 
     switch (conflict.entityType) {
       case 'theoryDraft': {
@@ -1062,8 +1696,11 @@ export class PersistentStorageManager {
           payloadToWrite as QuestionDraft,
           undefined,
           true,
+          false,
+          writeOpts,
         );
         this.revisions.theoryDrafts[conflict.entityKey] = res.revision;
+        this.datasetEpoch = res.datasetEpoch;
         this.applySingleServerPayload(conflict, res.item, res.revision);
         break;
       }
@@ -1072,8 +1709,11 @@ export class PersistentStorageManager {
           payloadToWrite as SqlDraft,
           undefined,
           true,
+          false,
+          writeOpts,
         );
         this.revisions.sqlDrafts[conflict.entityKey] = res.revision;
+        this.datasetEpoch = res.datasetEpoch;
         this.applySingleServerPayload(conflict, res.item, res.revision);
         break;
       }
@@ -1082,9 +1722,33 @@ export class PersistentStorageManager {
           payloadToWrite as MistakeRecord,
           undefined,
           true,
+          writeOpts,
         );
         this.revisions.mistakeRecords[conflict.entityKey] = res.revision;
+        this.datasetEpoch = res.datasetEpoch;
         this.applySingleServerPayload(conflict, res.item, res.revision);
+        break;
+      }
+      case 'mistakeRecord': {
+        const res = await this.client.recordMistake({
+          ...(payloadToWrite as RecordMistakeRequest),
+          expectedDatasetEpoch: this.datasetEpoch,
+          forceEpoch: true,
+        });
+        this.revisions.mistakeRecords[res.item.questionId] = res.revision;
+        this.datasetEpoch = res.datasetEpoch;
+        this.applySingleServerPayload(conflict, res.item, res.revision);
+        break;
+      }
+      case 'attempt': {
+        const res = await this.client.recordAttempt({
+          ...(payloadToWrite as RecordAttemptRequest),
+          expectedDatasetEpoch: this.datasetEpoch,
+          forceEpoch: true,
+        });
+        if (res.datasetEpoch) this.datasetEpoch = res.datasetEpoch;
+        const bootstrap = await this.client.getBootstrap();
+        this.applyServerBootstrap(bootstrap);
         break;
       }
       case 'lessonProgress': {
@@ -1092,8 +1756,10 @@ export class PersistentStorageManager {
           payloadToWrite as LessonProgressRecord,
           undefined,
           true,
+          writeOpts,
         );
         this.revisions.lessonProgress[conflict.entityKey] = res.revision;
+        this.datasetEpoch = res.datasetEpoch;
         this.applySingleServerPayload(conflict, res.item, res.revision);
         break;
       }
@@ -1103,8 +1769,10 @@ export class PersistentStorageManager {
           payloadToWrite,
           undefined,
           true,
+          writeOpts,
         );
         this.revisions.preferences[conflict.entityKey] = res.revision;
+        this.datasetEpoch = res.datasetEpoch;
         this.applySingleServerPayload(conflict, res.item.value, res.revision);
         break;
       }
@@ -1114,8 +1782,11 @@ export class PersistentStorageManager {
           this.clientId,
           undefined,
           true,
+          false,
+          writeOpts,
         );
         this.revisions.mockExamSessions[conflict.entityKey] = res.revision;
+        this.datasetEpoch = res.datasetEpoch;
         this.applySingleServerPayload(conflict, res.item, res.revision);
         break;
       }
@@ -1162,6 +1833,60 @@ export class PersistentStorageManager {
     return conflict.localPayload;
   }
 
+  private removeDeletedEntityFromSnapshot(conflict: SyncConflict): void {
+    const nextData = { ...this.state.data };
+    switch (conflict.entityType) {
+      case 'theoryDraft': {
+        const next = { ...nextData.theoryDrafts };
+        delete next[conflict.entityKey];
+        nextData.theoryDrafts = next;
+        delete this.revisions.theoryDrafts[conflict.entityKey];
+        break;
+      }
+      case 'sqlDraft': {
+        const next = { ...nextData.sqlDrafts };
+        delete next[conflict.entityKey];
+        nextData.sqlDrafts = next;
+        delete this.revisions.sqlDrafts[conflict.entityKey];
+        break;
+      }
+      case 'mistakeMeta':
+      case 'mistakeRecord': {
+        const next = { ...nextData.mistakeRecords };
+        delete next[conflict.entityKey];
+        nextData.mistakeRecords = next;
+        delete this.revisions.mistakeRecords[conflict.entityKey];
+        break;
+      }
+      case 'lessonProgress': {
+        const next = { ...nextData.lessonProgress };
+        delete next[conflict.entityKey];
+        nextData.lessonProgress = next;
+        delete this.revisions.lessonProgress[conflict.entityKey];
+        break;
+      }
+      case 'preference': {
+        const next = { ...nextData.preferences };
+        delete next[conflict.entityKey];
+        nextData.preferences = next;
+        delete this.revisions.preferences[conflict.entityKey];
+        if (conflict.entityKey === 'theme') {
+          clearThemeMirrorSync();
+        }
+        break;
+      }
+      case 'mockExam': {
+        nextData.mockExamSessions = nextData.mockExamSessions.filter(
+          (s) => s.sessionId !== conflict.entityKey,
+        );
+        delete this.revisions.mockExamSessions[conflict.entityKey];
+        break;
+      }
+    }
+    this.emit({ data: nextData });
+    void this.persistCacheMeta();
+  }
+
   private applySingleServerPayload(
     conflict: SyncConflict,
     item: unknown,
@@ -1181,6 +1906,7 @@ export class PersistentStorageManager {
         this.revisions.sqlDrafts[conflict.entityKey] = revision;
         break;
       case 'mistakeMeta':
+      case 'mistakeRecord':
         nextData.mistakeRecords = {
           ...nextData.mistakeRecords,
           [conflict.entityKey]: item as MistakeRecord,
@@ -1194,15 +1920,28 @@ export class PersistentStorageManager {
         };
         this.revisions.lessonProgress[conflict.entityKey] = revision;
         break;
-      case 'preference':
-        nextData.preferences = { ...nextData.preferences, [conflict.entityKey]: item };
+      case 'preference': {
+        const unwrapped =
+          item && typeof item === 'object' && 'value' in (item as Record<string, unknown>) && 'key' in (item as Record<string, unknown>)
+            ? (item as { value: unknown }).value
+            : item;
+        nextData.preferences = { ...nextData.preferences, [conflict.entityKey]: unwrapped };
         this.revisions.preferences[conflict.entityKey] = revision;
+        if (conflict.entityKey === 'theme' && (unwrapped === 'ivory' || unwrapped === 'obsidian')) {
+          writeThemeMirrorSync(unwrapped);
+        }
         break;
+      }
       case 'mockExam': {
         const s = item as MockExamSession;
-        nextData.mockExamSessions = nextData.mockExamSessions.map((cur) =>
-          cur.sessionId === s.sessionId ? s : cur,
-        );
+        const idx = nextData.mockExamSessions.findIndex((cur) => cur.sessionId === s.sessionId);
+        if (idx >= 0) {
+          nextData.mockExamSessions = nextData.mockExamSessions.map((cur) =>
+            cur.sessionId === s.sessionId ? s : cur,
+          );
+        } else {
+          nextData.mockExamSessions = [s, ...nextData.mockExamSessions];
+        }
         this.revisions.mockExamSessions[conflict.entityKey] = revision;
         break;
       }
@@ -1212,18 +1951,39 @@ export class PersistentStorageManager {
   }
 
   private async removeConflict(conflictId: string): Promise<void> {
-    await cacheDb.conflicts.delete(conflictId).catch(() => {});
+    await this.enqueuePersistTask(() => this.outbox.deleteConflict(conflictId));
     const remaining = this.state.conflicts.filter((c) => c.conflictId !== conflictId);
+    this.outboxPersistenceError = null;
     this.emit({
       conflicts: remaining,
-      syncStatus: remaining.length > 0 ? 'conflict' : this.computeEffectiveStatus('saved'),
+      syncStatus: remaining.length > 0 ? 'conflict' : this.computeEffectiveStatus('saved', remaining),
     });
   }
 
   async exportBackup(): Promise<BackupExportResponse> {
+    if (this.destructiveInFlight) {
+      throw new Error('Đang thực hiện thao tác đặt lại/nhập sao lưu, vui lòng thử lại sau.');
+    }
     await this.flushNow();
+
+    if (this.pendingOps.size > 0 || this.debounceTimers.size > 0) {
+      throw new Error(
+        `Không thể xuất bản sao lưu đầy đủ vì còn ${this.pendingOps.size} thay đổi chưa lưu được xuống SQLite. Hãy kiểm tra kết nối dịch vụ cục bộ và thử lại.`,
+      );
+    }
+    if (this.state.conflicts.length > 0) {
+      throw new Error(
+        `Không thể xuất bản sao lưu đầy đủ vì đang có ${this.state.conflicts.length} xung đột dữ liệu chưa giải quyết.`,
+      );
+    }
+    if (this.outboxPersistenceError) {
+      throw new Error(
+        `Không thể xuất bản sao lưu đầy đủ vì hàng đợi cục bộ đang gặp lỗi: ${this.outboxPersistenceError}`,
+      );
+    }
+
     const res = await this.client.exportBackup();
-    await this.refreshFromServer(true);
+    await this.syncBootstrapOnly().catch(() => {});
     return res;
   }
 
@@ -1242,50 +2002,189 @@ export class PersistentStorageManager {
     envelope: unknown,
     mode: 'merge' | 'replace',
     confirmReplace = false,
+    options: DestructiveActionOptions = {},
   ): Promise<BackupImportResponse> {
-    await this.flushNow();
-    const res = await this.client.importBackup({ envelope, mode, confirmReplace });
-    if (mode === 'replace') {
-      this.pendingOps.clear();
-      await cacheDb.pendingOps.clear().catch(() => {});
-      await cacheDb.conflicts.clear().catch(() => {});
+    if (this.destructiveInFlight) {
+      throw new Error('Đang thực hiện thao tác đặt lại/thay thế dữ liệu khác.');
     }
-    const bootstrap = await this.client.getBootstrap();
-    this.datasetEpoch = bootstrap.datasetEpoch;
-    this.applyServerBootstrap(bootstrap);
-    this.emit({ syncStatus: 'saved', conflicts: [] });
-    return res;
+    this.destructiveInFlight = true;
+    try {
+      if (mode === 'replace') {
+        if (!options.discardPending) {
+          await this.flushNow().catch(() => {});
+        }
+        if (
+          !options.discardPending &&
+          (this.pendingOps.size > 0 ||
+            this.debounceTimers.size > 0 ||
+            this.state.conflicts.length > 0)
+        ) {
+          throw new Error(
+            `Hiện còn ${this.pendingOps.size} thay đổi chưa đồng bộ và ${this.state.conflicts.length} xung đột chưa xử lý. Hãy giải quyết hoặc xác nhận hủy bỏ trước khi thay thế toàn bộ dữ liệu.`,
+          );
+        }
+
+        // Wait for DB confirmation BEFORE modifying any local cache, theme, or outbox!
+        const res = await this.client.importBackup({ envelope, mode, confirmReplace });
+        const bootstrap = await this.client.getBootstrap();
+
+        for (const timer of this.debounceTimers.values()) {
+          globalThis.clearTimeout(timer);
+        }
+        this.debounceTimers.clear();
+        this.pendingOps.clear();
+        this.legacyMigrationBlocked = Boolean(bootstrap.legacyMigrationBlocked ?? true);
+        this.outboxPersistenceError = null;
+        this.datasetEpoch = bootstrap.datasetEpoch;
+        this.revisions = bootstrap.revisions;
+
+        const themePref = bootstrap.data.preferences.theme;
+        if (themePref === 'ivory' || themePref === 'obsidian') {
+          writeThemeMirrorSync(themePref);
+        } else {
+          clearThemeMirrorSync();
+        }
+
+        await this.enqueuePersistTask(() =>
+          this.outbox.clearOnReplaceImport(this.buildCacheMeta(bootstrap.data)),
+        );
+        this.applyServerBootstrap(bootstrap);
+        this.emit({
+          conflicts: [],
+          syncStatus: 'saved',
+          statusMessage: null,
+        });
+        return res;
+      }
+
+      // mode === 'merge'
+      await this.flushNow().catch(() => {});
+      if (this.pendingOps.size > 0 || this.debounceTimers.size > 0) {
+        throw new Error(
+          `Hiện còn ${this.pendingOps.size} thay đổi chưa lưu được xuống SQLite. Hãy kết nối dịch vụ và đồng bộ xong trước khi gộp bản sao lưu.`,
+        );
+      }
+
+      const existingConflicts = [...this.state.conflicts];
+      const res = await this.client.importBackup({ envelope, mode, confirmReplace: false });
+      const bootstrap = await this.client.getBootstrap();
+      this.datasetEpoch = bootstrap.datasetEpoch;
+      this.legacyMigrationBlocked = Boolean(bootstrap.legacyMigrationBlocked);
+
+      // Preserve unresolved conflicts on merge import and refresh their server view cleanly
+      const preservedConflicts = existingConflicts.map((conflict) => {
+        const latestServer = this.findServerPayloadForEntity(
+          bootstrap.data,
+          conflict.entityType,
+          conflict.entityKey,
+        );
+        const latestRev = this.getRevisionFromMap(
+          bootstrap.revisions,
+          conflict.entityType,
+          conflict.entityKey,
+        );
+        return {
+          ...conflict,
+          serverPayload: latestServer,
+          actualRevision: latestRev,
+          actualDatasetEpoch: bootstrap.datasetEpoch,
+        };
+      });
+
+      this.applyServerBootstrap(bootstrap);
+      for (const conflict of preservedConflicts) {
+        await this.enqueuePersistTask(() => this.outbox.putConflict(conflict)).catch(() => {});
+      }
+      this.emit({
+        conflicts: preservedConflicts,
+        syncStatus: preservedConflicts.length > 0 ? 'conflict' : this.computeEffectiveStatus('saved'),
+      });
+      return res;
+    } finally {
+      this.destructiveInFlight = false;
+    }
   }
 
-  async resetAllData(): Promise<void> {
-    for (const timer of this.debounceTimers.values()) {
-      globalThis.clearTimeout(timer);
+  async resetAllData(options: DestructiveActionOptions = {}): Promise<void> {
+    if (this.destructiveInFlight) {
+      throw new Error('Đang thực hiện thao tác đặt lại/thay thế dữ liệu khác.');
     }
-    this.debounceTimers.clear();
-    this.pendingOps.clear();
-    await Promise.all([
-      cacheDb.pendingOps.clear().catch(() => {}),
-      cacheDb.conflicts.clear().catch(() => {}),
-      cacheDb.cacheMeta.clear().catch(() => {}),
-    ]);
-    clearThemeMirrorSync();
-
+    this.destructiveInFlight = true;
     try {
-      const res = await this.client.resetAllData();
-      this.datasetEpoch = res.datasetEpoch;
-      const bootstrap = await this.client.getBootstrap();
-      this.applyServerBootstrap(bootstrap);
-      this.emit({ syncStatus: 'saved', conflicts: [] });
-    } catch (err) {
-      if (err instanceof DataServiceApiError && err.status === 409) {
-        throw err;
+      if (!options.discardPending) {
+        await this.flushNow().catch(() => {});
+        if (
+          this.pendingOps.size > 0 ||
+          this.debounceTimers.size > 0 ||
+          this.state.conflicts.length > 0
+        ) {
+          throw new Error(
+            `Hiện còn ${this.pendingOps.size} thay đổi chưa lưu và ${this.state.conflicts.length} xung đột chưa xử lý. Vui lòng đồng bộ xong hoặc xác nhận hủy bỏ thay đổi trước khi đặt lại dữ liệu.`,
+          );
+        }
       }
-      this.revisions = createEmptyRevisions();
+
+      await this.persistChain;
+      const resetToken = generateClientToken();
+      const beforeResetEpoch = this.datasetEpoch;
+
+      let committedBootstrap: DataBootstrapResponse | null = null;
+      try {
+        const res = await this.client.resetAllData({
+          resetToken,
+          expectedDatasetEpoch: beforeResetEpoch,
+        });
+        this.datasetEpoch = res.datasetEpoch;
+      } catch (err) {
+        // Reconcile lost-response case: server may have committed reset cleanly before HTTP dropped
+        if (err instanceof DataServiceApiError && err.status === 0) {
+          try {
+            const probe = await this.client.getBootstrap();
+            const committedViaToken = probe.lastResetToken === resetToken;
+            const committedViaEmptyEpochChange =
+              Boolean(beforeResetEpoch) &&
+              probe.datasetEpoch !== beforeResetEpoch &&
+              isSnapshotEmpty(probe.data);
+            if (committedViaToken || committedViaEmptyEpochChange) {
+              committedBootstrap = probe;
+            } else {
+              throw err;
+            }
+          } catch {
+            throw err;
+          }
+        } else {
+          throw err;
+        }
+      }
+
+      const bootstrap = committedBootstrap ?? (await this.client.getBootstrap());
+
+      // ONLY wipe local outbox, cache, conflicts, and theme AFTER server reset is confirmed!
+      for (const timer of this.debounceTimers.values()) {
+        globalThis.clearTimeout(timer);
+      }
+      this.debounceTimers.clear();
+      this.pendingOps.clear();
+      this.clearRetryTimer();
+      this.legacyMigrationBlocked = true;
+      this.outboxPersistenceError = null;
+      this.datasetEpoch = bootstrap.datasetEpoch;
+      this.revisions = bootstrap.revisions;
+      clearThemeMirrorSync();
+
+      await this.enqueuePersistTask(() =>
+        this.outbox.clearAllAfterReset(this.buildCacheMeta(bootstrap.data)),
+      );
+      this.applyServerBootstrap(bootstrap);
       this.emit({
-        data: createEmptySnapshot(),
+        data: bootstrap.data,
         conflicts: [],
-        syncStatus: 'offline',
+        syncStatus: 'saved',
+        statusMessage: null,
       });
+    } finally {
+      this.destructiveInFlight = false;
     }
   }
 }

@@ -98,6 +98,8 @@ export interface DataBootstrapResponse {
   schemaStatus: 'ready' | 'schema_too_new';
   schemaMessage?: string;
   datasetEpoch: string;
+  lastResetToken?: string | null;
+  legacyMigrationBlocked?: boolean;
   dataDir: string;
   dbFilePath: string;
   backupsDir: string;
@@ -113,12 +115,16 @@ export interface SaveRecordRequest<T> {
   item: T;
   expectedRevision?: number;
   force?: boolean;
+  expectedDatasetEpoch?: string;
+  forceEpoch?: boolean;
 }
 
 export interface SavePreferenceRequest {
   value: unknown;
   expectedRevision?: number;
   force?: boolean;
+  expectedDatasetEpoch?: string;
+  forceEpoch?: boolean;
 }
 
 export interface SaveRecordResponse<T> {
@@ -139,6 +145,8 @@ export interface RecordAttemptRequest {
   feedback: string;
   dependentSourceInput?: string | null;
   checkedAt: number;
+  expectedDatasetEpoch?: string;
+  forceEpoch?: boolean;
 }
 
 export interface RecordMistakeRequest {
@@ -151,6 +159,8 @@ export interface RecordMistakeRequest {
   gradingFeedback: string;
   context: 'practice' | 'mock_exam';
   timestamp: number;
+  expectedDatasetEpoch?: string;
+  forceEpoch?: boolean;
 }
 
 export interface SaveMockExamRequest {
@@ -158,11 +168,27 @@ export interface SaveMockExamRequest {
   clientId: string;
   expectedRevision?: number;
   force?: boolean;
+  expectedDatasetEpoch?: string;
+  forceEpoch?: boolean;
 }
 
 export interface ClaimMockExamRequest {
   clientId: string;
   expectedRevision?: number;
+  expectedDatasetEpoch?: string;
+  forceEpoch?: boolean;
+}
+
+export interface ResetDataRequest {
+  resetToken?: string;
+  expectedDatasetEpoch?: string;
+}
+
+export interface ResetDataResponse {
+  datasetEpoch: string;
+  backupCreated?: string;
+  resetAt: number;
+  alreadyCommitted?: boolean;
 }
 
 export interface IndexedDbMigrationRequest {
@@ -295,14 +321,27 @@ export type SyncStatus =
   | 'conflict'
   | 'schema_unsupported';
 
+export type SyncConflictKind = 'revision_conflict' | 'stale_dataset_epoch';
+
 export interface SyncConflict {
   conflictId: string;
-  entityType: 'theoryDraft' | 'sqlDraft' | 'lessonProgress' | 'mistakeMeta' | 'preference' | 'mockExam';
+  kind?: SyncConflictKind;
+  entityType:
+    | 'theoryDraft'
+    | 'sqlDraft'
+    | 'lessonProgress'
+    | 'mistakeMeta'
+    | 'preference'
+    | 'mockExam'
+    | 'attempt'
+    | 'mistakeRecord';
   entityKey: string;
   label: string;
   localPayload: unknown;
   serverPayload: unknown;
   expectedRevision: number;
   actualRevision: number;
+  expectedDatasetEpoch?: string;
+  actualDatasetEpoch?: string;
   detectedAt: number;
 }

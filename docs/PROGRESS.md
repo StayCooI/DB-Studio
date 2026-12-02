@@ -117,5 +117,30 @@
 - **Screenshots**: 6 screenshots saved in [docs/screenshots/phase5.0.1/](docs/screenshots/phase5.0.1/).
 - **SQL Lab Worktree (`feature/sql-lab`)**: Verified untouched and clean at `2162f51` (`113/113` prior checkpoint, not merged or modified).
 
+## Completed Tasks (Phase 5.0.1.1 — Storage Safety Patch)
+- **P0.1 — Outbox Race, Monotonic `opSeq`, Rebase Durability & Transactional Conflicts ([db.ts](src/storage/db.ts), [syncManager.ts](src/storage/syncManager.ts))**:
+  - Added monotonic `opSeq` per enqueued operation (persisted via `CacheMetaState.lastOpSeq`) so concurrent same-millisecond updates never collide or lose ordering across restarts.
+  - Hardened `flushPendingOps()` (`REVISION_CONFLICT`, `STALE_DATASET_EPOCH`, `ACTIVE_EXAM_LOCKED_BY_OTHER_BROWSER`, `ACTIVE_EXAM_CONFLICT`, `EXAM_ALREADY_SUBMITTED`, and success/error handlers) to compare `currentPending.opSeq === sentOpSeq` before removing queued ops; newer operations queued mid-flight (`B`) are never deleted when stale request `A` settles.
+  - Persisted carried-forward `baseRevision` and `datasetEpoch` directly into durable outbox storage on rebase before dispatching `B`; wrapped conflict creation + pending-op deletion inside a single Dexie `'rw'` transaction (`commitConflictAndClearPending`) with roll-back preservation on persistence interruption and non-`'saved'` error reporting.
+  - Eliminated the `flushPendingOps()` ↔ `refreshFromServer()` circular deadlock by decoupling server resync into `syncBootstrapOnly()` executed outside `flushInFlight`, and fixed `removeConflict()` passing `remaining` into `computeEffectiveStatus()` so resolving the last conflict transitions cleanly to `'saved'`.
+- **P0.2 — Destructive Operation Guards & Lost-Response Reset Reconciliation ([syncManager.ts](src/storage/syncManager.ts), [SettingsScreen.tsx](src/features/settings/SettingsScreen.tsx), [repository.ts](server/src/repository.ts))**:
+  - Fixed `resetAllData()` and `importBackup('replace')` so local IndexedDB cache, pending outbox, conflicts, and theme mirror are NEVER cleared prior to server confirmation; blocked failed resets/replaces from rendering empty snapshots.
+  - Added `destructiveInFlight` concurrency guard, explicit confirmation checkboxes in [SettingsScreen.tsx](src/features/settings/SettingsScreen.tsx) before discarding pending ops/conflicts, idempotent `resetToken` + lost-response `bootstrap` reconciliation in `resetAllData()`, complete-backup guards in `exportBackup()` (rejects if pending ops, unresolved conflicts, or outbox errors remain), and preserved unresolved conflicts across `merge` imports.
+- **P1.1 — Cross-Platform `ProcessLock` Hardening ([instanceLock.ts](server/src/instanceLock.ts), [node-builtins.d.ts](server/node-builtins.d.ts))**:
+  - Serialized lock inspection, stale recovery, create, and `release()` behind a cross-platform directory mutex (`service.lock.json.mutex` + atomic `owner.json` + `reap.<token>.lock`), atomic staging `linkSync` publishing, unique `lockToken` + process metadata verification (`ps` on macOS, `/proc` on Linux), fail-closed preservation of malformed/truncated/symlink/unverifiable locks (no blind timeout deletion), PID-reuse protection, and token-verified `release()`.
+- **P1.2 — `datasetEpoch` Enforcement & Post-Reset Legacy Migration Suppression ([localDataContract.ts](shared/localDataContract.ts), [validation.ts](server/src/validation.ts), [app.ts](server/src/http/app.ts), [dataServiceClient.ts](src/storage/dataServiceClient.ts), [SyncConflictDialog.tsx](src/components/storage/SyncConflictDialog.tsx))**:
+  - Propagated `expectedDatasetEpoch` through `PendingOutboxOp`, `DataServiceClient`, HTTP validation, and SQLite `BEGIN IMMEDIATE` mutations (`409 STALE_DATASET_EPOCH` on epoch mismatch, even for `force` preference saves).
+  - Reconciled stale-epoch offline pending ops into explicit `stale_dataset_epoch` conflicts in [SyncConflictDialog.tsx](src/components/storage/SyncConflictDialog.tsx) instead of silently applying or resurrecting deleted data after reset/replace.
+  - Recorded `legacy_migration_blocked_since` on `resetAllData()` and `replace` imports so legacy `dbstudio_phase1` cannot resurrect deleted data automatically or via `POST /api/data/v1/migrate/indexeddb` (`409 LEGACY_MIGRATION_BLOCKED`).
+
+## Tests & Evidence Executed (Phase 5.0.1.1)
+- `npm run typecheck` -> Exit 0 (`tsc -b --noEmit`).
+- `npm run lint` -> Exit 0 (`ESLint: No issues found`).
+- `npm test` -> Exit 0 (`8` files, `84/84` passed: `71` baseline + `13` new storage safety tests in [tests/phase5-0-1-storage-safety.test.ts](tests/phase5-0-1-storage-safety.test.ts) covering deferred-barrier outbox cases A–F, reset/export/import safety A–F, multi-process `ProcessLock` cases A–F, and `datasetEpoch` / legacy migration cases A–E).
+- `npm run build` -> Exit 0 (`dist/` clean, zero PDFs/SQLite/secrets/materials).
+- **Real Browser Acceptance (`Scenarios 1–13` across Chrome, Firefox, WebKit)**: `13/13 PASS` (`0` console errors, `0` page errors, `0` `.katex-error`), including concurrent in-flight 409 conflict with newer edit (`B`), offline browser restart outbox recovery, failed reset/active-exam guards, stale-epoch browser reconnect, and legacy IndexedDB non-resurrection.
+- **Screenshots**: 3 new verification screenshots saved in [docs/screenshots/phase5.0.1.1/](docs/screenshots/phase5.0.1.1/).
+- **SQL Lab Worktree (`feature/sql-lab`)**: Verified untouched at `2162f51`.
+
 ## Next Task
-- Stop after **Phase 5.0.1** and await Product Owner + Lead Reviewer sign-off before implementing **Phase 5.0.2 (GitHub Releases packaging & launchers)** or **Phase 3.2**.
+- Stop after **Phase 5.0.1.1** and await Lead Reviewer + Product Owner sign-off before proceeding to **Phase 5.0.2** or merging with `feature/sql-lab`.
