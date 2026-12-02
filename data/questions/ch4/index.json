@@ -81,6 +81,16 @@
       "verifiedCount": 30,
       "pendingCount": 0,
       "rejectedCount": 0
+    },
+    {
+      "batchId": "supplementary-exams-ch4",
+      "file": "supplementary-exams-ch4.json",
+      "title": "Đề cuối kỳ bổ sung — Phần Chương 4 (K53, K55, K56, Moodle)",
+      "category": "supplementary_exam",
+      "questionCount": 10,
+      "verifiedCount": 10,
+      "pendingCount": 0,
+      "rejectedCount": 0
     }
   ],
   "examManifests": [
@@ -113,6 +123,11 @@
       "examId": "exam-synthetic-ch4-gk2",
       "file": "exams/synthetic-ch4-gk2.manifest.json",
       "title": "Đề tổng hợp Chương 4 (Đề tự tạo · 10 câu)"
+    },
+    {
+      "examId": "supplementary-ch4-exams",
+      "file": "exams/supplementary-ch4-exams.manifest.json",
+      "title": "Đề cuối kỳ bổ sung (K53, K55, K56, Moodle CK — 10 câu)"
     }
   ]
 }

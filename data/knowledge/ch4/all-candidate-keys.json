@@ -257,7 +257,8 @@
     "ch4-syn-keys-basic",
     "ch4-syn-keys-exam",
     "ch4-syn-keys-adv",
-    "ch4-syn-key-single"
+    "ch4-syn-key-single",
+    "ch4-k55-ck-b2-1"
   ],
   "interactiveDemo": {
     "kind": "candidate_keys",

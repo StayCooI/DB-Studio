@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "examId": "supplementary-ch4-exams",
+  "title": "Đề cuối kỳ bổ sung (K53, K55, K56, Moodle CK — 10 câu)",
+  "category": "supplementary_exam",
+  "source": {
+    "exam": "Tổng hợp câu Chương 4 từ đề CK bổ sung",
+    "year": null,
+    "shift": null,
+    "materialId": "exam-k53-ck",
+    "pages": [1],
+    "isSynthetic": false,
+    "note": "Gồm các câu Chương 4 đã kiểm chứng bằng FD Engine từ đề K53, K56, K55 và Moodle-CK (03/01/2020); Moodle Câu 27 được chống trùng với ch4-khang-2021-2-q3."
+  },
+  "durationMinutes": null,
+  "totalPoints": null,
+  "orderedQuestionIds": [
+    "ch4-k53-ck-q3",
+    "ch4-k53-ck-q4",
+    "ch4-k56-ck-q4a",
+    "ch4-k56-ck-q4b",
+    "ch4-k55-ck-b2-1",
+    "ch4-k55-ck-b2-2",
+    "ch4-k55-ck-b2-3a",
+    "ch4-k55-ck-b2-3b",
+    "ch4-moodle-ck-2020-q5",
+    "ch4-moodle-ck-2020-q17"
+  ],
+  "grouping": [
+    {
+      "parentId": "ch4-k53-ck-q3",
+      "questionNumber": "K53 Câu 3",
+      "officialPoints": null,
+      "subQuestionIds": ["ch4-k53-ck-q3"],
+      "note": "Đề thi K53 Chính quy — Câu 3."
+    },
+    {
+      "parentId": "ch4-k53-ck-q4",
+      "questionNumber": "K53 Câu 4",
+      "officialPoints": null,
+      "subQuestionIds": ["ch4-k53-ck-q4"],
+      "note": "Đề thi K53 Chính quy — Câu 4."
+    },
+    {
+      "parentId": "ch4-k56-ck-q4",
+      "questionNumber": "K56 Câu 4",
+      "officialPoints": null,
+      "subQuestionIds": ["ch4-k56-ck-q4a", "ch4-k56-ck-q4b"],
+      "note": "Đề KTHP K56 v1 — Câu 4 (2 ý: dạng chuẩn & tách 3NF)."
+    },
+    {
+      "parentId": "ch4-k55-ck-b2-1",
+      "questionNumber": "K55 Bài 2.1",
+      "officialPoints": null,
+      "subQuestionIds": ["ch4-k55-ck-b2-1"],
+      "note": "Đề CK K55 (trang 2) — Bài 2 ý 1."
+    },
+    {
+      "parentId": "ch4-k55-ck-b2-2",
+      "questionNumber": "K55 Bài 2.2",
+      "officialPoints": null,
+      "subQuestionIds": ["ch4-k55-ck-b2-2"],
+      "note": "Đề CK K55 (trang 2) — Bài 2 ý 2."
+    },
+    {
+      "parentId": "ch4-k55-ck-b2-3",
+      "questionNumber": "K55 Bài 2.3",
+      "officialPoints": null,
+      "subQuestionIds": ["ch4-k55-ck-b2-3a", "ch4-k55-ck-b2-3b"],
+      "note": "Đề CK K55 (trang 2) — Bài 2 ý 3 (kiểm tra 3NF & chuẩn hóa 3NF)."
+    },
+    {
+      "parentId": "ch4-moodle-ck-2020-q5",
+      "questionNumber": "Moodle Câu 5",
+      "officialPoints": 1,
+      "subQuestionIds": ["ch4-moodle-ck-2020-q5"],
+      "note": "Đề CK Moodle 03/01/2020 — Câu 5 (1 điểm)."
+    },
+    {
+      "parentId": "ch4-moodle-ck-2020-q17",
+      "questionNumber": "Moodle Câu 17",
+      "officialPoints": 1,
+      "subQuestionIds": ["ch4-moodle-ck-2020-q17"],
+      "note": "Đề CK Moodle 03/01/2020 — Câu 17 (1 điểm)."
+    }
+  ]
+}

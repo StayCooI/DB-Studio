@@ -166,7 +166,7 @@ describe('Phase 2.4 Midterm MVP Acceptance Tests', () => {
     expect(empty).toHaveLength(0);
   });
 
-  it('prevents hint, rubric, and internal phase-term leakage across all 81 verified questions', () => {
+  it('prevents hint, rubric, and internal phase-term leakage across all verified questions', () => {
     for (const q of CH4_VERIFIED_QUESTIONS) {
       expect(q.prompt).not.toMatch(/phase\s*\d/i);
       if (q.manualReviewNote) {

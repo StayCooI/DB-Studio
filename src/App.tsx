@@ -508,7 +508,7 @@ export function App() {
     }
     switch (route) {
       case 'practice':
-        return { label: 'Ngân hàng GK2 · 81 câu xác minh', tone: 'info' as const };
+        return { label: `Ngân hàng GK2 · ${CH4_VERIFIED_QUESTIONS.length} câu xác minh`, tone: 'info' as const };
       case 'mock-exam':
         return { label: 'Thi thử GK2 · Offline IndexedDB', tone: 'info' as const };
       case 'library':

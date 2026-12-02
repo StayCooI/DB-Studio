@@ -1,0 +1,633 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ch4-k53-ck-q3",
+    "type": "minimal_cover",
+    "chapterId": "ch4",
+    "topicIds": [
+      "minimal-cover"
+    ],
+    "title": "Đề CK K53 (Nguyễn Hồng Phương) — Câu 3: Tìm phủ tối thiểu",
+    "prompt": "Cho tập phụ thuộc hàm $F = \\{AC \\to BDE,\\; A \\to C,\\; AB \\to EF,\\; BE \\to AF\\}$ trên tập thuộc tính $U = \\{A, B, C, D, E, F\\}$. Hãy tìm phủ tối thiểu của tập phụ thuộc hàm này.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "attributes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "fds": [
+      { "lhs": ["A", "C"], "rhs": ["B", "D", "E"] },
+      { "lhs": ["A"], "rhs": ["C"] },
+      { "lhs": ["A", "B"], "rhs": ["E", "F"] },
+      { "lhs": ["B", "E"], "rhs": ["A", "F"] }
+    ],
+    "requireSteps": false,
+    "coverVariant": "minimal",
+    "answer": {
+      "canonicalExamples": [
+        [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["A"], "rhs": ["D"] },
+          { "lhs": ["A"], "rhs": ["E"] },
+          { "lhs": ["A"], "rhs": ["C"] },
+          { "lhs": ["B", "E"], "rhs": ["A"] },
+          { "lhs": ["B", "E"], "rhs": ["F"] }
+        ]
+      ],
+      "steps": [
+        "Bước 1 (Tách vế phải đơn): thu được 8 PTH: AC→B, AC→D, AC→E, A→C, AB→E, AB→F, BE→A, BE→F.",
+        "Bước 2 (Loại thuộc tính dư vế trái): vì A→C nên loại C ở AC→B,D,E (còn A→B,D,E); vì A→B nên loại B ở AB→E,F (còn A→E,F); ở BE→A,F thì B⁺={B} và E⁺={E} nên không bỏ được.",
+        "Bước 3 (Loại PTH dư thừa): hợp nhất trùng A→E và loại A→F (suy qua A→B, A→E rồi BE→F).",
+        "Kết luận: Fc = {A→B, A→C, A→D, A→E, BE→A, BE→F}."
+      ]
+    },
+    "source": {
+      "exam": "Đề thi CSDL IT3090 — Lớp K53 Chính quy",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 3",
+      "isSynthetic": false,
+      "note": "Đề ghi rõ 'Lớp K53 Chính quy', giảng viên Nguyễn Hồng Phương, 90 phút.",
+      "materialId": "exam-k53-ck",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "hints": {
+      "level1": "Áp dụng Thuật toán 4 theo đúng 3 bước: tách vế phải thành 1 thuộc tính, rút gọn thuộc tính dư ở vế trái, rồi loại bỏ phụ thuộc hàm dư thừa.",
+      "level2": "Sau Bước 1, để ý $A \\to C$ giúp kiểm tra xem $C$ trong $AC \\to BDE$ có dư không; sau khi thu được $A \\to B$, kiểm tra tiếp $B$ trong $AB \\to EF$, rồi kiểm tra $A \\to F$ có suy được qua $BE \\to F$ không.",
+      "solution": "1. **Bước 1 (Tách vế phải đơn):**\n$$F_1 = \\{AC \\to B,\\ AC \\to D,\\ AC \\to E,\\ A \\to C,\\ AB \\to E,\\ AB \\to F,\\ BE \\to A,\\ BE \\to F\\}$$\n2. **Bước 2 (Loại thuộc tính dư vế trái):**\n   - Vì $A \\to C \\in F_1$, loại $C$ khỏi $AC \\to B, D, E$ $\\implies A \\to B, A \\to D, A \\to E$.\n   - Lúc này có $A \\to B$, nên loại $B$ khỏi $AB \\to E, F$ $\\implies A \\to E, A \\to F$.\n   - Với $BE \\to A, F$: $B^+ = \\{B\\}$ và $E^+ = \\{E\\}$ không chứa thuộc tính còn lại ở vế trái $\\implies$ giữ nguyên.\n3. **Bước 3 (Loại PTH dư thừa):**\n   - Loại bản trùng $A \\to E$.\n   - Kiểm tra $A \\to F$: bỏ $A \\to F$, từ $A \\to B, A \\to E$ ta có $BE \\subseteq A^+$, kết hợp $BE \\to F$ suy ra $F \\in A^+$ $\\implies A \\to F$ dư thừa, loại bỏ.\n   - Các PTH còn lại không suy ra được từ phần còn lại.\n\n**Kết luận**: $F_c = \\{A \\to B,\\; A \\to C,\\; A \\to D,\\; A \\to E,\\; BE \\to A,\\; BE \\to F\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover",
+      "k-ch4-non-redundant"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đối chiếu trực quan đề K53 p.1 và kiểm chứng bằng findMinimalCover & validateMinimalCover."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-k53-ck-q4",
+    "type": "lossless_join",
+    "chapterId": "ch4",
+    "topicIds": [
+      "chase-algorithm",
+      "lossless-join"
+    ],
+    "title": "Đề CK K53 (Nguyễn Hồng Phương) — Câu 4: Kiểm tra bảo toàn thông tin",
+    "prompt": "Cho sơ đồ quan hệ $R(U)$ với $U = \\{A, B, C, D, E\\}$, $F = \\{AD \\to C,\\; BC \\to D,\\; C \\to E\\}$. Hỏi phép tách thành $R_1(ABD)$, $R_2(BCE)$, $R_3(ACD)$ có mất mát thông tin hay không?",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C", "D", "E"],
+      "fds": [
+        { "lhs": ["A", "D"], "rhs": ["C"] },
+        { "lhs": ["B", "C"], "rhs": ["D"] },
+        { "lhs": ["C"], "rhs": ["E"] }
+      ]
+    },
+    "decomposition": [
+      ["A", "B", "D"],
+      ["B", "C", "E"],
+      ["A", "C", "D"]
+    ],
+    "method": "chase_algorithm_5",
+    "rowNumberRequirement": "none",
+    "answer": {
+      "isLossless": true,
+      "allARowNumbers1Based": [1],
+      "chaseTrace": [
+        ["a1", "a2", "a3", "a4", "a5"],
+        ["b21", "a2", "a3", "a4", "a5"],
+        ["a1", "b32", "a3", "a4", "a5"]
+      ]
+    },
+    "source": {
+      "exam": "Đề thi CSDL IT3090 — Lớp K53 Chính quy",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 4",
+      "isSynthetic": false,
+      "note": "Đề ghi rõ 'Lớp K53 Chính quy', giảng viên Nguyễn Hồng Phương, 90 phút.",
+      "materialId": "exam-k53-ck",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "hints": {
+      "level1": "Áp dụng Thuật toán 5 (Chase) trên bảng 3 hàng × 5 cột theo thứ tự $R_1(ABD), R_2(BCE), R_3(ACD)$.",
+      "level2": "Hàng 1 ($ABD$) và hàng 3 ($ACD$) cùng có $(A, D) = (a_1, a_4)$. Hãy áp dụng $AD \\to C$ trước, rồi $C \\to E$.",
+      "solution": "1. **Bảng khởi tạo (3×5):**\n   - Hàng 1 ($ABD$): $(a_1, a_2, b_{13}, a_4, b_{15})$\n   - Hàng 2 ($BCE$): $(b_{21}, a_2, a_3, b_{24}, a_5)$\n   - Hàng 3 ($ACD$): $(a_1, b_{32}, a_3, a_4, b_{35})$\n2. **Áp dụng $F$:**\n   - $AD \\to C$: hàng 1 và hàng 3 cùng có $(A, D) = (a_1, a_4)$, hàng 3 có $C = a_3$ $\\implies$ đổi hàng 1: $b_{13} \\to a_3$.\n   - $BC \\to D$: hàng 1 và hàng 2 cùng có $(B, C) = (a_2, a_3)$, hàng 1 có $D = a_4$ $\\implies$ đổi hàng 2: $b_{24} \\to a_4$.\n   - $C \\to E$: cả 3 hàng đều có $C = a_3$, hàng 2 có $E = a_5$ $\\implies$ đổi hàng 1 ($b_{15} \\to a_5$) và hàng 3 ($b_{35} \\to a_5$).\n3. **Điểm cố định**: Hàng 1 ($R_1 = ABD$) trở thành $(a_1, a_2, a_3, a_4, a_5)$ (toàn $a$).\n\n**Kết luận**: Phép tách **không mất mát thông tin** (bảo toàn thông tin)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đối chiếu trực quan đề K53 p.1 và kiểm chứng bằng testLosslessJoinChase (hàng 1 toàn a)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-k56-ck-q4a",
+    "type": "normal_form",
+    "chapterId": "ch4",
+    "topicIds": [
+      "normal-form-1nf",
+      "normal-form-2nf",
+      "normal-form-3nf",
+      "normal-form-bcnf",
+      "candidate-keys"
+    ],
+    "title": "Đề CK K56 (v1) — Câu 4a: Xác định dạng chuẩn của s(U)",
+    "prompt": "Cho sơ đồ quan hệ $s(U)$ với $U = \\{A, B, C, D, E, F, G, H, I\\}$ và tập phụ thuộc hàm $F = \\{A \\to BC,\\; CD \\to GHI,\\; C \\to EF,\\; E \\to F,\\; I \\to G\\}$. Cho biết sơ đồ $s$ đang ở dạng chuẩn nào (cao nhất)?",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "s",
+      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
+      "fds": [
+        { "lhs": ["A"], "rhs": ["B", "C"] },
+        { "lhs": ["C", "D"], "rhs": ["G", "H", "I"] },
+        { "lhs": ["C"], "rhs": ["E", "F"] },
+        { "lhs": ["E"], "rhs": ["F"] },
+        { "lhs": ["I"], "rhs": ["G"] }
+      ]
+    },
+    "mode": "highest",
+    "assumed1NF": true,
+    "answer": {
+      "highestNf": "1NF",
+      "candidateKeys": [["A", "D"]]
+    },
+    "source": {
+      "exam": "Đề thi KTHP CSDL IT3090 (k56-v1 theo tên file)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 4a",
+      "isSynthetic": false,
+      "note": "Trong PDF không in năm học/khóa; 'k56-v1' ghi ở tên file nguồn.",
+      "materialId": "exam-k56-ck",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "hints": {
+      "level1": "Tìm tất cả khóa ứng viên của $s$ bằng tập nguồn $TN$, sau đó kiểm tra các phụ thuộc hàm riêng phần (từ tập con thực sự của khóa) để xét 2NF.",
+      "level2": "$A$ và $D$ không xuất hiện ở vế phải nào nên $TN = \\{A, D\\}$. Hãy tính $(AD)^+$ và kiểm tra xem $A \\to B, C$ có vi phạm 2NF không.",
+      "solution": "1. **Tìm khóa**: Các thuộc tính xuất hiện ở vế phải là $\\{B, C, E, F, G, H, I\\}$, nên $TN = \\{A, D\\}$. Tính $(AD)^+$: $A \\to BC$, $C \\to EF$, $CD \\to GHI \\implies (AD)^+ = U$. Do đó $AD$ là khóa ứng viên duy nhất.\n2. **Kiểm tra 2NF** (với giả định đã đạt 1NF): Thuộc tính không khóa gồm $\\{B, C, E, F, G, H, I\\}$. Ta có $A \\subset AD$ và $A \\to B$ (cùng $A \\to C, E, F$) nên tồn tại phụ thuộc bộ phận từ tập con thực sự của khóa vào thuộc tính không khóa $\\implies$ vi phạm 2NF.\n\n**Kết luận**: Sơ đồ $s$ ở dạng chuẩn cao nhất là **1NF**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-1nf",
+      "k-ch4-2nf",
+      "k-ch4-3nf",
+      "k-ch4-nf",
+      "k-ch4-candidate-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đối chiếu trực quan đề K56 p.1 và kiểm chứng bằng evaluateNormalForms (candidateKeys=[[A,D]], highestNf='1NF')."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-k56-ck-q4b",
+    "type": "decomposition",
+    "chapterId": "ch4",
+    "topicIds": [
+      "synthesis-3nf",
+      "dependency-preservation",
+      "lossless-join"
+    ],
+    "title": "Đề CK K56 (v1) — Câu 4b: Tách s về 3NF bảo toàn PTH",
+    "prompt": "Với sơ đồ $s(U)$ ($U = \\{A, B, C, D, E, F, G, H, I\\}$) và $F = \\{A \\to BC,\\; CD \\to GHI,\\; C \\to EF,\\; E \\to F,\\; I \\to G\\}$, hãy tách $s$ thành các sơ đồ con ở dạng chuẩn 3 (3NF) bảo toàn tập phụ thuộc hàm (và bảo toàn thông tin).",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "s",
+      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
+      "fds": [
+        { "lhs": ["A"], "rhs": ["B", "C"] },
+        { "lhs": ["C", "D"], "rhs": ["G", "H", "I"] },
+        { "lhs": ["C"], "rhs": ["E", "F"] },
+        { "lhs": ["E"], "rhs": ["F"] },
+        { "lhs": ["I"], "rhs": ["G"] }
+      ]
+    },
+    "targetNf": "3NF",
+    "requireLossless": true,
+    "requireDepPreserving": true,
+    "answer": {
+      "sampleSchemas": [
+        ["A", "B", "C"],
+        ["C", "D", "H", "I"],
+        ["C", "E"],
+        ["E", "F"],
+        ["G", "I"],
+        ["A", "D"]
+      ]
+    },
+    "source": {
+      "exam": "Đề thi KTHP CSDL IT3090 (k56-v1 theo tên file)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 4b",
+      "isSynthetic": false,
+      "note": "Trong PDF không in năm học/khóa; 'k56-v1' ghi ở tên file nguồn.",
+      "materialId": "exam-k56-ck",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "hints": {
+      "level1": "Áp dụng thuật toán tổng hợp 3NF: tìm phủ tối thiểu $F_c$, gom các PTH cùng vế trái thành lược đồ con, rồi bổ sung lược đồ chứa khóa nếu chưa có lược đồ con nào chứa một khóa.",
+      "level2": "Trong $F$, để ý $CD \\to G$ dư (vì $CD \\to I$ và $I \\to G$) và $C \\to F$ dư (vì $C \\to E$ và $E \\to F$). Khóa duy nhất là $AD$ chưa nằm trọn trong các nhóm PTH của $F_c$.",
+      "solution": "1. **Tìm phủ tối thiểu $F_c$:**\n   - Tách vế phải đơn rồi loại dư:\n     - $C \\to F$ dư vì $C \\to E$ và $E \\to F$.\n     - $CD \\to G$ dư vì $CD \\to I$ và $I \\to G$.\n   - Thu được $F_c = \\{A \\to B,\\ A \\to C,\\ CD \\to H,\\ CD \\to I,\\ C \\to E,\\ E \\to F,\\ I \\to G\\}$.\n2. **Gom theo vế trái:**\n   - $s_1(ABC)$, $s_2(CDHI)$, $s_3(CE)$, $s_4(EF)$, $s_5(IG)$.\n3. **Kiểm tra chứa khóa:** Khóa duy nhất là $AD$ chưa là tập con của $s_1..s_5$, nên bổ sung $s_6(AD)$ để bảo toàn thông tin.\n\n**Kết luận**: Phép tách 3NF gồm $\\{ABC,\\; CDHI,\\; CE,\\; EF,\\; GI,\\; AD\\}$ (bảo toàn thông tin và bảo toàn tập phụ thuộc hàm)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-dep-preservation"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition (targetNf='3NF', lossless=true, depPreserving=true)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-k55-ck-b2-1",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "Đề CK K55 (Trang 2) — Bài 2.1: Tìm một khóa tối thiểu của R",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, F, G, H)$ và tập phụ thuộc hàm $F = \\{A \\to CD,\\; AB \\to F,\\; C \\to D,\\; B \\to E,\\; BE \\to A,\\; G \\to H\\}$. Hãy tìm một khóa tối thiểu của $R$.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "fds": [
+        { "lhs": ["A"], "rhs": ["C", "D"] },
+        { "lhs": ["A", "B"], "rhs": ["F"] },
+        { "lhs": ["C"], "rhs": ["D"] },
+        { "lhs": ["B"], "rhs": ["E"] },
+        { "lhs": ["B", "E"], "rhs": ["A"] },
+        { "lhs": ["G"], "rhs": ["H"] }
+      ]
+    },
+    "answer": {
+      "validKeys": [["B", "G"]],
+      "sampleMinimalKey": ["B", "G"]
+    },
+    "source": {
+      "exam": "Đề thi Cuối kỳ CSDL IT3090 (K55 theo tên file)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 2.1",
+      "isSynthetic": false,
+      "note": "Trong ảnh chụp đề thi không in năm học/khóa; 'k55' ghi ở tên file cuoi-ki-k55-(2).jpg.jpg.",
+      "materialId": "exam-k55-ck-p2",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "hints": {
+      "level1": "Xác định tập nguồn $TN$ gồm các thuộc tính không xuất hiện ở vế phải của bất kỳ phụ thuộc hàm nào, sau đó tính $TN^+$.",
+      "level2": "Các thuộc tính xuất hiện ở vế phải là $A, C, D, E, F, H$. Hai thuộc tính còn lại tạo thành $TN$ — hãy tính bao đóng của cặp này.",
+      "solution": "1. Các thuộc tính vế phải: $\\{A, C, D, E, F, H\\}$ $\\implies$ tập nguồn $TN = \\{B, G\\}$.\n2. Tính $(BG)^+$:\n   - $B \\to E \\implies \\{B, G, E\\}$\n   - $BE \\to A \\implies \\{B, G, E, A\\}$\n   - $A \\to CD \\implies \\{B, G, E, A, C, D\\}$\n   - $AB \\to F \\implies \\{B, G, E, A, C, D, F\\}$\n   - $G \\to H \\implies \\{A, B, C, D, E, F, G, H\\} = U$.\n3. Vì mọi khóa đều phải chứa $TN = \\{B, G\\}$, $BG$ là khóa tối thiểu duy nhất của $R$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đọc trực quan ảnh cuoi-ki-k55-(2).jpg.jpg và kiểm chứng bằng findAllCandidateKeys."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-k55-ck-b2-2",
+    "type": "lossless_join",
+    "chapterId": "ch4",
+    "topicIds": [
+      "chase-algorithm",
+      "lossless-join"
+    ],
+    "title": "Đề CK K55 (Trang 2) — Bài 2.2: Kiểm tra bảo toàn thông tin",
+    "prompt": "Giả sử lược đồ $R(A, B, C, D, E, F, G, H)$ với $F = \\{A \\to CD,\\; AB \\to F,\\; C \\to D,\\; B \\to E,\\; BE \\to A,\\; G \\to H\\}$ được tách thành $R_1(ABEF)$, $R_2(BCDE)$, $R_3(GH)$. Phép tách này có bảo toàn thông tin không? Giải thích.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "fds": [
+        { "lhs": ["A"], "rhs": ["C", "D"] },
+        { "lhs": ["A", "B"], "rhs": ["F"] },
+        { "lhs": ["C"], "rhs": ["D"] },
+        { "lhs": ["B"], "rhs": ["E"] },
+        { "lhs": ["B", "E"], "rhs": ["A"] },
+        { "lhs": ["G"], "rhs": ["H"] }
+      ]
+    },
+    "decomposition": [
+      ["A", "B", "E", "F"],
+      ["B", "C", "D", "E"],
+      ["G", "H"]
+    ],
+    "method": "chase_algorithm_5",
+    "rowNumberRequirement": "none",
+    "answer": {
+      "isLossless": false,
+      "allARowNumbers1Based": [],
+      "chaseTrace": [
+        ["a1", "a2", "b13", "b14", "a5", "a6", "b17", "b18"],
+        ["a1", "a2", "a3", "a4", "a5", "a6", "b27", "b28"],
+        ["b31", "b32", "b33", "b34", "b35", "b36", "a7", "a8"]
+      ]
+    },
+    "source": {
+      "exam": "Đề thi Cuối kỳ CSDL IT3090 (K55 theo tên file)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 2.2",
+      "isSynthetic": false,
+      "note": "Trong ảnh chụp đề thi không in năm học/khóa; 'k55' ghi ở tên file cuoi-ki-k55-(2).jpg.jpg.",
+      "materialId": "exam-k55-ck-p2",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "hints": {
+      "level1": "Lập bảng Chase 3 hàng × 8 cột và quan sát riêng 2 cột $G, H$ trên hàng 3 ($R_3(GH)$) so với hàng 1, 2.",
+      "level2": "$R_3(GH)$ không chia sẻ thuộc tính chung nào với $R_1$ và $R_2$, đồng thời không có phụ thuộc hàm nào nối $\\{A,B,C,D,E,F\\}$ sang $\\{G,H\\}$.",
+      "solution": "1. **Khởi tạo bảng Chase (3×8):**\n   - Hàng 1 ($ABEF$): $(a_1, a_2, b_{13}, b_{14}, a_5, a_6, b_{17}, b_{18})$\n   - Hàng 2 ($BCDE$): $(b_{21}, a_2, a_3, a_4, a_5, b_{26}, b_{27}, b_{28})$\n   - Hàng 3 ($GH$): $(b_{31}, b_{32}, b_{33}, b_{34}, b_{35}, b_{36}, a_7, a_8)$\n2. **Chạy Chase tới điểm cố định:**\n   - Giữa hàng 1 và hàng 2: dùng $BE \\to A$ ($b_{21} \\to a_1$), $A \\to CD$ ($b_{13} \\to a_3, b_{14} \\to a_4$), $AB \\to F$ ($b_{26} \\to a_6$).\n   - Tuy nhiên, không có PTH nào có thể biến $b_{17}, b_{18}, b_{27}, b_{28}$ thành $a_7, a_8$, cũng không biến $b_{31}..b_{36}$ thành $a_1..a_6$ vì $R_3(GH)$ tách rời hoàn toàn về thuộc tính.\n3. **Điểm cố định**: Không có hàng nào chứa toàn $a$.\n\n**Kết luận**: Phép tách **làm mất mát thông tin** (không bảo toàn thông tin)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đọc trực quan ảnh cuoi-ki-k55-(2).jpg.jpg và kiểm chứng bằng testLosslessJoinChase (isLossless=false)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-k55-ck-b2-3a",
+    "type": "normal_form",
+    "chapterId": "ch4",
+    "topicIds": [
+      "normal-form-1nf",
+      "normal-form-2nf",
+      "normal-form-3nf"
+    ],
+    "title": "Đề CK K55 (Trang 2) — Bài 2.3 (Ý 1): Kiểm tra dạng chuẩn 3NF của R",
+    "prompt": "Cho lược đồ $R(A, B, C, D, E, F, G, H)$ và $F = \\{A \\to CD,\\; AB \\to F,\\; C \\to D,\\; B \\to E,\\; BE \\to A,\\; G \\to H\\}$. $R$ có nằm ở dạng chuẩn 3 (3NF) không (và đạt dạng chuẩn cao nhất nào)? Giải thích.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "fds": [
+        { "lhs": ["A"], "rhs": ["C", "D"] },
+        { "lhs": ["A", "B"], "rhs": ["F"] },
+        { "lhs": ["C"], "rhs": ["D"] },
+        { "lhs": ["B"], "rhs": ["E"] },
+        { "lhs": ["B", "E"], "rhs": ["A"] },
+        { "lhs": ["G"], "rhs": ["H"] }
+      ]
+    },
+    "mode": "highest",
+    "assumed1NF": true,
+    "answer": {
+      "highestNf": "1NF",
+      "candidateKeys": [["B", "G"]]
+    },
+    "source": {
+      "exam": "Đề thi Cuối kỳ CSDL IT3090 (K55 theo tên file)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 2.3 (Ý 1)",
+      "isSynthetic": false,
+      "note": "Trong đề gốc Bài 2.3 gồm 2 yêu cầu (kiểm tra 3NF và chuẩn hóa về 3NF); tách thành b2-3a và b2-3b để kiểm chứng tự động.",
+      "materialId": "exam-k55-ck-p2",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "hints": {
+      "level1": "Từ khóa duy nhất $BG$ tìm được ở Bài 2.1, kiểm tra ngay $B \\to E$ và $G \\to H$ có phải là phụ thuộc bộ phận hay không.",
+      "level2": "Cả $B \\to E$ và $G \\to H$ đều có vế trái là tập con thực sự của khóa $BG$ và vế phải là thuộc tính không khóa.",
+      "solution": "1. Khóa duy nhất của $R$ là $BG$. Các thuộc tính không khóa là $\\{A, C, D, E, F, H\\}$.\n2. $R$ vi phạm ngay 2NF (do đó không đạt 3NF) vì tồn tại phụ thuộc bộ phận: $B \\subset BG$ mà $B \\to E$ (và gián tiếp $B \\to A, C, D, F$), $G \\subset BG$ mà $G \\to H$.\n3. Ngoài ra còn có phụ thuộc bắc cầu (như $A \\to C \\to D$).\n\n**Kết luận**: $R$ **không** nằm ở dạng chuẩn 3 (dạng chuẩn cao nhất là **1NF**)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-1nf",
+      "k-ch4-2nf",
+      "k-ch4-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng evaluateNormalForms (highestNf='1NF', candidateKeys=[[B,G]])."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-k55-ck-b2-3b",
+    "type": "decomposition",
+    "chapterId": "ch4",
+    "topicIds": [
+      "synthesis-3nf",
+      "lossless-join",
+      "dependency-preservation"
+    ],
+    "title": "Đề CK K55 (Trang 2) — Bài 2.3 (Ý 2): Chuẩn hóa về 3NF",
+    "prompt": "Hãy chuẩn hóa $R(A, B, C, D, E, F, G, H)$ với $F = \\{A \\to CD,\\; AB \\to F,\\; C \\to D,\\; B \\to E,\\; BE \\to A,\\; G \\to H\\}$ về dạng chuẩn 3 (3NF) bảo toàn thông tin và bảo toàn tập phụ thuộc hàm.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "fds": [
+        { "lhs": ["A"], "rhs": ["C", "D"] },
+        { "lhs": ["A", "B"], "rhs": ["F"] },
+        { "lhs": ["C"], "rhs": ["D"] },
+        { "lhs": ["B"], "rhs": ["E"] },
+        { "lhs": ["B", "E"], "rhs": ["A"] },
+        { "lhs": ["G"], "rhs": ["H"] }
+      ]
+    },
+    "targetNf": "3NF",
+    "requireLossless": true,
+    "requireDepPreserving": true,
+    "answer": {
+      "sampleSchemas": [
+        ["A", "C"],
+        ["A", "B", "E", "F"],
+        ["C", "D"],
+        ["G", "H"],
+        ["B", "G"]
+      ]
+    },
+    "source": {
+      "exam": "Đề thi Cuối kỳ CSDL IT3090 (K55 theo tên file)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 2.3 (Ý 2)",
+      "isSynthetic": false,
+      "note": "Trong đề gốc Bài 2.3 gồm 2 yêu cầu (kiểm tra 3NF và chuẩn hóa về 3NF); tách thành b2-3a và b2-3b để kiểm chứng tự động.",
+      "materialId": "exam-k55-ck-p2",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "hints": {
+      "level1": "Tìm phủ tối thiểu $F_c$ trước (lưu ý rút gọn $BE \\to A$ và $AB \\to F$ vì đã có $B \\to E$ và $B \\to A$), rồi dùng thuật toán tổng hợp 3NF.",
+      "level2": "Vì $B \\to E$ và $BE \\to A$, nên $E$ dư ở vế trái $BE \\to A$ (còn $B \\to A$); tiếp tục $B \\to A$ làm $A$ dư ở vế trái $AB \\to F$ (còn $B \\to F$), và $A \\to D$ dư vì $A \\to C, C \\to D$. Cuối cùng nhớ bổ sung lược đồ chứa khóa $BG$.",
+      "solution": "1. **Tìm phủ tối thiểu $F_c$:**\n   - Loại thuộc tính dư vế trái: từ $B \\to E$, rút $BE \\to A$ còn $B \\to A$; từ $B \\to A$, rút $AB \\to F$ còn $B \\to F$.\n   - Loại PTH dư: $A \\to D$ suy qua $A \\to C$ và $C \\to D$.\n   - Thu được $F_c = \\{A \\to C,\\ C \\to D,\\ B \\to E,\\ B \\to A,\\ B \\to F,\\ G \\to H\\}$.\n2. **Gom theo vế trái:** $R_1(AC),\\ R_2(CD),\\ R_3(ABEF),\\ R_4(GH)$.\n3. **Bổ sung khóa:** Chưa có lược đồ nào chứa khóa $BG$, nên thêm $R_5(BG)$.\n\n**Kết luận**: Phép tách 3NF gồm $\\{AC,\\; CD,\\; ABEF,\\; GH,\\; BG\\}$ (bảo toàn thông tin và bảo toàn tập phụ thuộc hàm)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition (targetNf='3NF', lossless=true, depPreserving=true)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-moodle-ck-2020-q5",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "normal-form-2nf",
+      "normal-form-3nf"
+    ],
+    "title": "Đề CK Moodle (03/01/2020) — Câu 5: Dạng chuẩn cao nhất",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C)$ với tập phụ thuộc hàm $F = \\{A \\to B;\\; B \\to C\\}$. $R$ ở dạng chuẩn cao nhất nào trong số các chuẩn sau?",
+    "difficulty": "basic",
+    "officialPoints": 1,
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C"],
+      "fds": [
+        { "lhs": ["A"], "rhs": ["B"] },
+        { "lhs": ["B"], "rhs": ["C"] }
+      ]
+    },
+    "options": [
+      { "id": "opt-a", "text": "3" },
+      { "id": "opt-b", "text": "1" },
+      { "id": "opt-c", "text": "2" }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "source": {
+      "exam": "Đề CK Moodle IT3090",
+      "year": "2020-01-03",
+      "shift": null,
+      "questionNumber": "Câu 5",
+      "isSynthetic": false,
+      "note": "Trong ảnh Moodle-CK.pdf trang 4 có cả khoanh đỏ vào '3' (sai) và dấu X xanh vào '2' (đúng).",
+      "materialId": "exam-moodle-ck-2020",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "sourceMarkedAnswer": "opt-c",
+    "discrepancyNote": "Ảnh gốc có khoanh tròn đỏ ở '3' (sai) và dấu X xanh ở '2' (đúng); kiểm chứng bằng evaluateNormalForms xác nhận 2NF.",
+    "hints": {
+      "level1": "Tìm khóa của $R$ rồi kiểm tra xem trong $F$ có phụ thuộc hàm bắc cầu vào thuộc tính không khóa hay không.",
+      "level2": "Khóa duy nhất là $A$ (1 thuộc tính nên đạt 2NF). Kiểm tra $B \\to C$: $B$ có phải là siêu khóa hay $C$ có phải thuộc tính khóa không?",
+      "solution": "1. Khóa duy nhất của $R(A, B, C)$ là $A$, các thuộc tính không khóa là $B, C$.\n2. Vì khóa chỉ gồm 1 thuộc tính nên không có phụ thuộc bộ phận $\\implies R$ đạt **2NF**.\n3. Xét $B \\to C$: $B$ không phải siêu khóa và $C$ không phải thuộc tính khóa (phụ thuộc bắc cầu $A \\to B \\to C$) $\\implies$ vi phạm **3NF**.\n\n**Kết luận**: Đáp án đúng là **2** (2NF)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-2nf",
+      "k-ch4-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đọc trực quan Moodle-CK.pdf trang 4 và kiểm chứng bằng evaluateNormalForms (highestNf='2NF')."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-moodle-ck-2020-q17",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-closure"
+    ],
+    "title": "Đề CK Moodle (03/01/2020) — Câu 17: Tính bao đóng (AD)⁺",
+    "prompt": "Cho lược đồ quan hệ $R(U, F)$. Với $U = ABCDE$ và $F = \\{AB \\to CD;\\; E \\to C;\\; D \\to CE;\\; A \\to E\\}$. Tìm $(AD)^+$.",
+    "difficulty": "basic",
+    "officialPoints": 1,
+    "relation": {
+      "name": "R",
+      "attributes": ["A", "B", "C", "D", "E"],
+      "fds": [
+        { "lhs": ["A", "B"], "rhs": ["C", "D"] },
+        { "lhs": ["E"], "rhs": ["C"] },
+        { "lhs": ["D"], "rhs": ["C", "E"] },
+        { "lhs": ["A"], "rhs": ["E"] }
+      ]
+    },
+    "options": [
+      { "id": "opt-a", "text": "EC" },
+      { "id": "opt-b", "text": "ABD" },
+      { "id": "opt-c", "text": "ACED" },
+      { "id": "opt-d", "text": "ACE" }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "source": {
+      "exam": "Đề CK Moodle IT3090",
+      "year": "2020-01-03",
+      "shift": null,
+      "questionNumber": "Câu 17",
+      "isSynthetic": false,
+      "note": "Trích xuất từ ảnh Moodle-CK.pdf trang 8.",
+      "materialId": "exam-moodle-ck-2020",
+      "page": 8,
+      "derivedFrom": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "sourceMarkedAnswer": "opt-c",
+    "hints": {
+      "level1": "Áp dụng Thuật toán 1 xuất phát từ $X^{(0)} = \\{A, D\\}$.",
+      "level2": "Từ $A$ và $D$ có sẵn, áp dụng ngay $D \\to CE$ và $A \\to E$; kiểm tra xem có kích hoạt được $AB \\to CD$ không.",
+      "solution": "1. Khởi tạo $X^{(0)} = \\{A, D\\}$.\n2. Áp dụng $D \\to CE \\implies \\{A, D, C, E\\}$; $A \\to E$ không thêm mới.\n3. Vì không có $B$ nên $AB \\to CD$ không được kích hoạt.\n\n**Kết luận**: $(AD)^+ = \\{A, C, D, E\\}$ (**ACED**)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đọc trực quan Moodle-CK.pdf trang 8 và kiểm chứng bằng computeClosure (closure=['A','C','D','E'])."
+    }
+  }
+]

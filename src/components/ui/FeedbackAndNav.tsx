@@ -32,10 +32,20 @@ interface SourceLabelProps {
   source: QuestionSource;
 }
 
+export function formatYearMetadata(year: string | null | undefined): string | null {
+  if (!year) return null;
+  const trimmed = year.trim();
+  if (!trimmed || /^K\d+$/i.test(trimmed)) return null;
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  if (isoMatch) return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
+  return `Năm ${trimmed}`;
+}
+
 export function SourceLabel({ source }: SourceLabelProps) {
   const parts: string[] = [];
   if (source.exam) parts.push(source.exam);
-  if (source.year) parts.push(`Năm ${source.year}`);
+  const yearLabel = formatYearMetadata(source.year);
+  if (yearLabel) parts.push(yearLabel);
   if (source.shift) parts.push(source.shift);
   if (source.page != null) parts.push(`Trang ${source.page}`);
   if (source.questionNumber) parts.push(source.questionNumber);

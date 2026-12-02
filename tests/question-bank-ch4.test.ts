@@ -441,6 +441,16 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
             expect(testDependencyPreservation(q.relation.attributes, q.relation.fds, decomp).isPreserving).toBe(false);
             expect(q.answer.correctOptionId).toBe('opt-b');
             mathematicallyCheckedIds.add(q.id);
+          } else if (q.id === 'ch4-moodle-ck-2020-q5' && q.relation) {
+            const nf = evaluateNormalForms(q.relation.attributes, q.relation.fds);
+            expect(nf.highestNf).toBe('2NF');
+            expect(q.answer.correctOptionId).toBe('opt-c');
+            mathematicallyCheckedIds.add(q.id);
+          } else if (q.id === 'ch4-moodle-ck-2020-q17' && q.relation) {
+            const closure = computeClosure(q.relation.attributes, q.relation.fds, ['A', 'D']).closure;
+            expect([...closure].sort()).toEqual(['A', 'C', 'D', 'E']);
+            expect(q.answer.correctOptionId).toBe('opt-c');
+            mathematicallyCheckedIds.add(q.id);
           }
           break;
         }
@@ -597,5 +607,21 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
       expect(joined).toContain('tiên đề');
       expect(joined).toContain('luật dẫn xuất');
     }
+  });
+
+  it('Phase 2.4.2 regression: verifies 91 GK2 questions (81 baseline + 10 supplementary) and clean cohort metadata', () => {
+    expect(CH4_ALL_QUESTIONS).toHaveLength(91);
+    expect(CH4_VERIFIED_QUESTIONS).toHaveLength(91);
+    const supplementary = CH4_BATCHES['supplementary-exams-ch4'];
+    expect(supplementary).toHaveLength(10);
+    for (const q of supplementary) {
+      expect(q.verification.status).toBe('verified');
+      expect(CH4_BY_ID[q.id]).toBeDefined();
+      // Never fabricate exam year from student cohort like K53/K55/K56
+      if (q.source.year) {
+        expect(q.source.year).not.toMatch(/^K\d+$/i);
+      }
+    }
+    expect(getQuestionsByExamManifest('supplementary-ch4-exams')).toHaveLength(10);
   });
 });

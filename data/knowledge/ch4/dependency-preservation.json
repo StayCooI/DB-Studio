@@ -196,7 +196,9 @@
     "ch4-syn-dep-basic",
     "ch4-syn-dep-exam",
     "ch4-syn-dep-adv",
-    "ch4-syn-mcq-preserve"
+    "ch4-syn-mcq-preserve",
+    "ch4-k56-ck-q4b",
+    "ch4-k55-ck-b2-3b"
   ],
   "verification": {
     "status": "verified",

@@ -1,11 +1,12 @@
 import type { Chapter4Question, MistakeRecord } from '@/types/spec';
+import { formatYearMetadata } from '@/components/ui/FeedbackAndNav';
 
 const MAX_HISTORY_ENTRIES = 20;
 
 export function formatSourceLabelText(q: Chapter4Question): string {
   const parts = [
     q.source.exam,
-    q.source.year ? `Năm ${q.source.year}` : null,
+    formatYearMetadata(q.source.year),
     q.source.page != null ? `Trang ${q.source.page}` : null,
     q.source.questionNumber,
   ].filter(Boolean);

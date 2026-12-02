@@ -242,7 +242,12 @@ export interface ExamManifest {
   schemaVersion: 1;
   examId: string;
   title: string;
-  category: 'khang_gk2' | 'slide_exercises' | 'other_midterm' | 'synthetic_practice';
+  category:
+    | 'khang_gk2'
+    | 'slide_exercises'
+    | 'other_midterm'
+    | 'supplementary_exam'
+    | 'synthetic_practice';
   source: {
     exam: string | null;
     year: string | null;
@@ -262,7 +267,12 @@ export interface QuestionBankBatchMeta {
   batchId: string;
   file: string;
   title: string;
-  category: 'khang_gk2' | 'slide_exercises' | 'other_midterm' | 'synthetic';
+  category:
+    | 'khang_gk2'
+    | 'slide_exercises'
+    | 'other_midterm'
+    | 'supplementary_exam'
+    | 'synthetic';
   questionCount: number;
   verifiedCount: number;
   pendingCount: number;

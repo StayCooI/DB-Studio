@@ -30,7 +30,7 @@ const STUDY_MODES: { id: PracticeStudyMode; label: string }[] = [
   { id: 'unstarted', label: 'Câu chưa làm' },
   { id: 'mistakes', label: 'Câu từng làm sai' },
   { id: 'synthetic', label: 'Bài tập biến thể' },
-  { id: 'all', label: 'Tất cả (81)' },
+  { id: 'all', label: 'Tất cả' },
 ];
 
 export function PracticeFiltersBar({
@@ -89,7 +89,7 @@ export function PracticeFiltersBar({
               className={`library-filter-pill ${filters.studyMode === m.id ? 'library-filter-pill--active' : ''}`.trim()}
               onClick={() => handleSelectMode(m.id)}
             >
-              {m.label}
+              {m.id === 'all' ? `${m.label} (${totalCount})` : m.label}
             </button>
           ))}
         </div>
@@ -209,7 +209,7 @@ export function PracticeFiltersBar({
                 value={filters.sourceOrigin}
                 options={[
                   { value: 'all', label: 'Tất cả nguồn (có nhãn phân biệt)' },
-                  { value: 'real_exam', label: 'Đề thi thật (Khang, Trinh, Phương, Kim Anh)' },
+                  { value: 'real_exam', label: 'Đề thi thật (Khang, Trinh, Phương, Kim Anh, K53–K56, Moodle)' },
                   { value: 'slide', label: 'Bài tập Slide Chương 4' },
                   { value: 'synthetic', label: 'Biến thể tự biên soạn' },
                 ]}

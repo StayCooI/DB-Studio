@@ -237,7 +237,8 @@
     "ch4-khang-p4-q5",
     "ch4-khang-p5-q5",
     "ch4-syn-nf-3nf",
-    "ch4-syn-bcnf-adv"
+    "ch4-syn-bcnf-adv",
+    "ch4-k56-ck-q4a"
   ],
   "verification": {
     "status": "verified",

@@ -236,7 +236,10 @@
     "ch4-syn-chase-binary",
     "ch4-syn-chase-allrows",
     "ch4-syn-chase-adv",
-    "ch4-syn-mcq-preserve"
+    "ch4-syn-mcq-preserve",
+    "ch4-k53-ck-q4",
+    "ch4-k55-ck-b2-2",
+    "ch4-k55-ck-b2-3b"
   ],
   "verification": {
     "status": "verified",
