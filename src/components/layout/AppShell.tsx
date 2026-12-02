@@ -50,8 +50,11 @@ interface AppShellProps {
   supportsFocusMode?: boolean;
   isWorkspaceRoute?: boolean;
   headerMeta?: ReactNode;
+  statusBadge?: { label: string; tone: 'info' | 'warning' | 'neutral' | 'success' };
   children: ReactNode;
 }
+
+const MOBILE_BOTTOM_ROUTES: AppRoute[] = ['roadmap', 'practice', 'library', 'mock-exam', 'mistakes'];
 
 export function AppShell({
   activeRoute,
@@ -65,6 +68,7 @@ export function AppShell({
   supportsFocusMode = false,
   isWorkspaceRoute = false,
   headerMeta,
+  statusBadge,
   children,
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -128,7 +132,7 @@ export function AppShell({
                 IT3090 / IT3290E
               </div>
               <div style={{ marginTop: 2 }}>
-                Phase 1 · Giao diện & dữ liệu mẫu
+                Ôn thi GK2 · Chương 4
               </div>
             </div>
           )}
@@ -178,7 +182,7 @@ export function AppShell({
                 })}
               </nav>
             </div>
-            <div className="sidebar-footer">IT3090 / IT3290E · Phase 1 Demo</div>
+            <div className="sidebar-footer">IT3090 / IT3290E · Ôn thi GK2</div>
           </aside>
         </div>
       )}
@@ -202,9 +206,11 @@ export function AppShell({
           </div>
 
           <div className="topbar-actions">
-            <span className="topbar-demo-badge">
-              <StatusIndicator tone="warning" label="Dữ liệu minh họa Phase 1" dot={false} />
-            </span>
+            {statusBadge && (
+              <span className="topbar-demo-badge">
+                <StatusIndicator tone={statusBadge.tone} label={statusBadge.label} dot={false} />
+              </span>
+            )}
             {supportsFocusMode && onToggleFocusMode && (
               <Button
                 variant={focusMode ? 'primary' : 'secondary'}
@@ -235,6 +241,28 @@ export function AppShell({
         <main className={`app-content ${isWorkspaceRoute ? 'app-content--workspace' : ''}`.trim()}>
           {children}
         </main>
+
+        {!focusMode && (
+          <nav className="mobile-bottom-nav" aria-label="Điều hướng nhanh di động">
+            {MOBILE_BOTTOM_ROUTES.map((rId) => {
+              const item = NAV_ITEMS.find((n) => n.id === rId);
+              if (!item) return null;
+              const isActive = item.id === activeRoute;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelectNav(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`mobile-bottom-nav-item ${isActive ? 'mobile-bottom-nav-item--active' : ''}`.trim()}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
       </div>
     </div>
   );

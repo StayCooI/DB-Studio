@@ -320,7 +320,7 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Tổng hợp 3NF từ phủ tối thiểu $F_c$ và khóa $AC$ đã tìm ở hai ý trước.",
+      "level1": "Tổng hợp 3NF từ phủ tối thiểu $F_c$ và khóa ứng viên của $R$ đã tìm ở hai ý trước.",
       "level2": "Từ $F_c = \\{A \\to B,\\; C \\to D, E, F\\}$ ta tạo 2 lược đồ con $R_1(A, B)$ và $R_2(C, D, E, F)$. Vì chưa có lược đồ nào chứa khóa $AC$, đừng quên bổ sung lược đồ chứa khóa!",
       "solution": "1. Nhóm theo vế trái của $F_c$: $R_1(A, B)$ và $R_2(C, D, E, F)$.\n2. Chưa có lược đồ nào chứa khóa $AC$ của $R$, nên bổ sung $R_3(A, C)$.\n\n**Kết luận**: $\\rho = (AB,\\; CDEF,\\; AC)$ đạt 3NF (và BCNF), bảo toàn thông tin và PTH."
     },

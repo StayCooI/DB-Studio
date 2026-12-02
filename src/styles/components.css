@@ -225,6 +225,9 @@
   color: var(--text-secondary);
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-default);
+  max-width: 100%;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
 }
 
 .ui-source-label--demo {
@@ -493,6 +496,18 @@
   border-color: var(--error-border);
   background-color: var(--error-bg);
   color: var(--error-fg);
+}
+
+.q-rail-item--partial {
+  border-color: var(--warning-border);
+  background-color: var(--warning-bg);
+  color: var(--warning-fg);
+}
+
+.q-rail-item--in-progress {
+  border-color: var(--info-border);
+  background-color: var(--info-bg);
+  color: var(--info-fg);
 }
 
 .q-rail-status-icon {

@@ -99,7 +99,34 @@ function renderInlineSegments(segments: Segment[], lineIdx: number): React.React
   return rendered;
 }
 
-/** Parse **bold** spans safely even when wrapping $math$ or `code`. */
+/** Parse **bold** and *italic* spans safely even when wrapping $math$ or `code`. */
+function renderItalicAndTokens(
+  text: string,
+  restore: (str: string) => string,
+  keyPrefix: string,
+  lineIdx: number,
+): React.ReactNode[] {
+  const italicParts = text.split(/(\*[^*\n]+?\*)/g);
+  return italicParts.map((part, iIdx) => {
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      const inner = restore(part.slice(1, -1));
+      const segs = tokenizeMathAndCode(inner);
+      return (
+        <em key={`${keyPrefix}-i-${iIdx}`}>
+          {renderInlineSegments(segs, lineIdx * 1000 + iIdx)}
+        </em>
+      );
+    }
+    if (!part) return null;
+    const segs = tokenizeMathAndCode(restore(part));
+    return (
+      <Fragment key={`${keyPrefix}-t-${iIdx}`}>
+        {renderInlineSegments(segs, lineIdx * 1000 + iIdx)}
+      </Fragment>
+    );
+  });
+}
+
 function renderLineWithBoldMathAndCode(line: string, lineIdx: number): React.ReactNode[] {
   const protectedTokens: string[] = [];
   const masked = line.replace(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|`[^`\n]+?`)/g, (m) => {
@@ -114,19 +141,16 @@ function renderLineWithBoldMathAndCode(line: string, lineIdx: number): React.Rea
   const boldParts = masked.split(/(\*\*[^*\n]+?\*\*)/g);
   return boldParts.map((part, bIdx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      const inner = restore(part.slice(2, -2));
-      const segs = tokenizeMathAndCode(inner);
       return (
         <strong key={`b-${lineIdx}-${bIdx}`}>
-          {renderInlineSegments(segs, lineIdx * 100 + bIdx)}
+          {renderItalicAndTokens(part.slice(2, -2), restore, `b-${lineIdx}-${bIdx}`, lineIdx)}
         </strong>
       );
     }
     if (!part) return null;
-    const segs = tokenizeMathAndCode(restore(part));
     return (
       <Fragment key={`t-${lineIdx}-${bIdx}`}>
-        {renderInlineSegments(segs, lineIdx * 100 + bIdx)}
+        {renderItalicAndTokens(part, restore, `t-${lineIdx}-${bIdx}`, lineIdx)}
       </Fragment>
     );
   });

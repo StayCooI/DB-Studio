@@ -62,12 +62,12 @@
     "rubric": [
       {
         "id": "tr-q2-four-fds",
-        "description": "Đưa ra đủ 4 phụ thuộc hàm mới khác với 4 PTH liệt kê trong F (ví dụ: $AC \\to D$, $AC \\to BD$, $AC \\to BCD$, $AC \\to ABCD$; hoặc $ABC \\to CD$, $ABC \\to D$, $AC \\to AB$, $AC \\to AD$).",
+        "description": "Đưa ra đủ 4 phụ thuộc hàm mới khác với 4 PTH liệt kê trong F và đều thuộc $F^+$.",
         "points": 2
       },
       {
         "id": "tr-q2-armstrong-rules",
-        "description": "Phân biệt đúng 3 tiên đề Armstrong (Phản xạ, Tăng trưởng/Gia tăng, Bắc cầu) với các luật suy diễn dẫn xuất (Hợp, Phân rã, Tựa bắc cầu); không gộp bước Tăng trưởng $AB \\to D$ thành $ABC \\to D$ khi chưa qua Phân rã từ $ABC \\to CD$.",
+        "description": "Phân biệt đúng 3 tiên đề Armstrong (Phản xạ, Tăng trưởng/Gia tăng, Bắc cầu) với các luật suy diễn dẫn xuất (Hợp, Phân rã, Tựa bắc cầu) trong từng bước giải thích.",
         "points": 2
       }
     ],
@@ -330,7 +330,7 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Kiểm tra xem $F$ đã là phủ tối thiểu chưa, rồi áp dụng thuật toán tổng hợp 3NF (lưu ý xem lược đồ đầu tiên đã chứa khóa $AB$ chưa).",
+      "level1": "Kiểm tra xem $F$ đã ở dạng phủ tối thiểu chưa, rồi áp dụng thuật toán tổng hợp 3NF (lưu ý kiểm tra xem các lược đồ vừa tạo đã chứa ít nhất một khóa ứng viên của $R$ chưa).",
       "level2": "Các PTH trong $F$ đều có vế phải 1 thuộc tính, không có thuộc tính dư vế trái (vì $(AB)^+$ cần cả $A, B$; $(AG)^+$ cần $A$ để đi tiếp; $(BE)^+$ cần $B$ vì $E^+ = \\{E, G\\}$; $(GI)^+$ cần cả $G, I$), và không có PTH dư. Khóa $AB$ đã nằm sẵn trong $R_1(ABE)$!",
       "solution": "1. Kiểm tra $F$: đã ở dạng phủ tối thiểu $F_c = \\{AB \\to E,\\; AG \\to J,\\; BE \\to I,\\; E \\to G,\\; GI \\to H\\}$.\n2. Tổng hợp 5 lược đồ con từ $F_c$:\n   - $R_1(A, B, E)$ (đã chứa khóa $AB$ của $R$)\n   - $R_2(A, G, J)$\n   - $R_3(B, E, I)$\n   - $R_4(E, G)$\n   - $R_5(G, I, H)$\n3. Vì $R_1$ đã chứa khóa $AB$, không cần thêm lược đồ nào nữa.\n\n**Kết luận**: $\\rho = (ABE,\\; AGJ,\\; BEI,\\; EG,\\; GIH)$ đạt 3NF (thậm chí BCNF), bảo toàn thông tin và PTH."
     },
@@ -847,7 +847,7 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Kiểm tra $F$ đã ở dạng phủ tối thiểu chưa, tạo các lược đồ con tương ứng từng vế trái và bổ sung lược đồ chứa khóa $AB$ để bảo toàn thông tin. Sau đó xác định khóa chính từng lược đồ dựa trên PTH nội bộ và các khóa ngoại tham chiếu tới khóa chính bảng đích.",
+      "level1": "Trước tiên hãy xác định khóa ứng viên của $R$ và kiểm tra xem $F$ đã ở dạng phủ tối thiểu chưa. Sau đó tổng hợp các lược đồ con theo $F_c$ (bổ sung lược đồ chứa khóa ứng viên nếu chưa có để đảm bảo bảo toàn thông tin), rồi xác định khóa chính từng lược đồ dựa trên PTH nội bộ và các khóa ngoại tham chiếu tới khóa chính bảng đích.",
       "level2": "$F$ đã tối thiểu với 6 PTH phân biệt ở 6 vế trái khác nhau, cộng thêm bảng chứa khóa $AB$. Khi đặt khóa ngoại giữa hai bảng, thuộc tính được tham chiếu ở bảng đích bắt buộc phải là **khóa chính (hoặc khóa duy nhất)** của bảng đích đó (ví dụ: $D$ là PK của $R_2(D, E)$ nên $R_1.D$ tham chiếu được $R_2.D$, nhưng $E$ không phải khóa của $R_2$).",
       "solution": "1. $F$ đã là phủ tối thiểu.\n2. Tổng hợp 3NF từ $F_c$ và bổ sung khóa $AB$, kèm **khóa chính (gạch chân)**:\n   - $R_1(\\underline{A}, D)$ — PK: $A$\n   - $R_2(\\underline{D}, E)$ — PK: $D$\n   - $R_3(\\underline{B}, C)$ — PK: $B$\n   - $R_4(\\underline{C}, F)$ — PK: $C$\n   - $R_5(\\underline{E, F}, G)$ — PK: $(E, F)$\n   - $R_6(\\underline{G}, H)$ — PK: $G$\n   - $R_7(\\underline{A, B})$ — PK: $(A, B)$\n3. **Khóa ngoại (tham chiếu hợp lý trong phương án mẫu)**:\n   - Lưu ý quan trọng: đề bài chỉ cho tập PTH $F$ (không mô tả quy tắc nghiệp vụ ngoài $F$), nên $F$ không tự động bắt buộc mọi ràng buộc khóa ngoại. Tuy nhiên, xét các tham chiếu hợp lệ tới **khóa chính** của quan hệ đích:\n     - $R_1.D$ tham chiếu $R_2.D$ (PK của $R_2$)\n     - $R_3.C$ tham chiếu $R_4.C$ (PK của $R_4$)\n     - $R_5.G$ tham chiếu $R_6.G$ (PK của $R_6$)\n     - $R_7.A$ tham chiếu $R_1.A$ (PK của $R_1$) và $R_7.B$ tham chiếu $R_3.B$ (PK của $R_3$)\n   - *(Không đặt FK từ $R_5.E$ sang $R_2.E$ hay $R_5.F$ sang $R_4.F$ nếu chiếu đúng chuẩn SQL vì $E$ không phải khóa của $R_2$ và $F$ không phải khóa của $R_4$; trường hợp có mô tả nghiệp vụ bổ sung thì cần định nghĩa thêm bảng/ràng buộc tương ứng.)*\n\n**Kết luận**: $\\rho = (AD,\\; DE,\\; BC,\\; CF,\\; EFG,\\; GH,\\; AB)$ đạt 3NF (và BCNF)."
     },
@@ -871,11 +871,11 @@
       "dependency-preservation"
     ],
     "title": "GK Cô Trinh (Test E, 12/2025) — Q3.3: Đánh giá bảo toàn PTH & lossless-join cho phép tách ở Q3.2",
-    "prompt": "Cho biết phép tách 3NF của lược đồ $R(A, B, C, D, E, F, G, H)$ mà bạn đã thực hiện ở **Question 3.2** có **bảo toàn tập phụ thuộc hàm (dependency-preserving)** và **không mất mát thông tin (lossless-join)** hay không, kèm giải thích ngắn gọn. *(Câu này phụ thuộc vào bài làm Q3.2 của bạn. Hiện hệ thống chưa tự động truyền đáp án từ Q3.2 sang Q3.3 — vui lòng ghi lại phép tách cần đánh giá cùng phần giải thích vào ô trả lời và tự đối chiếu manual review theo rubric; tính năng liên kết câu phụ thuộc sẽ được hoàn thiện ở Phase 2.4)*.",
+    "prompt": "Cho biết phép tách 3NF của lược đồ $R(A, B, C, D, E, F, G, H)$ mà bạn đã thực hiện ở **Question 3.2** có **bảo toàn tập phụ thuộc hàm (dependency-preserving)** và **không mất mát thông tin (lossless-join)** hay không, kèm giải thích ngắn gọn. *(Hệ thống đọc trực tiếp phép tách bạn đã nhập ở Q3.2 để kiểm tra độc lập hai tính chất trên; phần lập luận giải thích cần tự đối chiếu theo rubric — manual review)*.",
     "difficulty": "basic",
     "parentGroupId": "ch4-trinh-2025-teste-q3",
     "officialPoints": null,
-    "manualReviewNote": "câu Q3.3 đánh giá chính phép tách do người học thực hiện ở Q3.2. Do hệ thống Phase 2.3.1 chưa truyền động bài làm giữa hai câu, hãy nhập lại phép tách của bạn kèm lập luận và tự đối chiếu theo rubric (tích hợp liên kết câu phụ thuộc thuộc Phase 2.4).",
+    "manualReviewNote": "Hệ thống kiểm tra độc lập tính bảo toàn thông tin và bảo toàn PTH dựa trên chính phép tách bạn đã nhập ở Q3.2; phần lập luận chứng minh cần tự đối chiếu (manual review) theo rubric.",
     "relation": {
       "name": "R",
       "attributes": [

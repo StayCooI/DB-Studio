@@ -142,8 +142,8 @@ export function SettingsScreen({
         }
       >
         <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-          Các dữ liệu fixture mẫu của Phase 1 vẫn được giữ nguyên, chỉ tiến độ cá nhân trong
-          IndexedDB bị xóa.
+          Ngân hàng câu hỏi và bài học gốc vẫn được giữ nguyên, chỉ lịch sử làm bài, Sổ tay lỗi sai,
+          phiên thi thử và cài đặt cá nhân trong IndexedDB bị xóa.
         </p>
       </Dialog>
     </div>

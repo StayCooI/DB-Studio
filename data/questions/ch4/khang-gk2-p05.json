@@ -1061,12 +1061,12 @@
       },
       {
         "id": "reduce-lhs",
-        "description": "Bước 2: Kiểm tra thuộc tính dư vế trái, loại đúng $G$ khỏi $ABG \\to C$ và $ABG \\to H$ (dùng $AB \\to G$), còn $AB \\to C$ và $AB \\to H$.",
+        "description": "Bước 2: Kiểm tra thuộc tính dư ở từng vế trái có từ 2 thuộc tính trở lên bằng phép tính bao đóng và giải thích việc loại bỏ thuộc tính dư.",
         "points": 2
       },
       {
         "id": "remove-redundant",
-        "description": "Bước 3: Kiểm tra PTH dư và giải thích loại bỏ $BE \\to C$ (suy diễn từ $BE \\to A$ và $AB \\to C$).",
+        "description": "Bước 3: Kiểm tra từng PTH xem có suy diễn được từ các PTH còn lại hay không và giải thích việc loại bỏ PTH dư thừa.",
         "points": 2
       },
       {

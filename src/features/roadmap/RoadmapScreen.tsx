@@ -1,13 +1,29 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Calendar, CheckCircle2, Circle, Clock } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  CheckCircle2,
+  Circle,
+  Clock,
+} from 'lucide-react';
 import type {
   AppRoute,
   DayStatus,
   ExamDatesConfig,
   ExamMilestone,
-  RoadmapDayDemo,
+  LessonProgressRecord,
+  MistakeRecord,
+  MockExamSession,
+  QuestionDraft,
 } from '@/types/spec';
-import { EXAM_MILESTONES, ROADMAP_DAYS_DEMO } from '@/data/roadmapDemo';
+import { EXAM_MILESTONES } from '@/data/roadmapDemo';
+import { KNOWLEDGE_BY_ID } from '@/data/knowledgeLibrary';
+import { CH4_VERIFIED_QUESTIONS } from '@/data/questionBank';
+import {
+  computeGk2RoadmapProgress,
+  computeRecommendedGk2Day,
+} from '@/lib/roadmapPlanner';
 import {
   daysUntilDate,
   formatCountdownLabel,
@@ -20,12 +36,20 @@ import {
   ProgressIndicator,
   StatusIndicator,
 } from '@/components/ui/FeedbackAndNav';
+import { getEffectivePracticeStatus } from '@/lib/demoGrader';
 
 interface RoadmapScreenProps {
   examDates: ExamDatesConfig;
   onUpdateExamDates: (next: ExamDatesConfig) => void;
+  studyStartDate: string;
+  onUpdateStudyStartDate: (next: string) => void;
+  lessonProgress: Record<string, LessonProgressRecord>;
+  drafts: Record<string, QuestionDraft>;
+  mistakeRecords: Record<string, MistakeRecord>;
+  mockExamSessions: MockExamSession[];
   activeTheoryQuestionId: string;
   onOpenQuestion: (questionId: string) => void;
+  onOpenArticle: (articleId: string) => void;
   onNavigate: (route: AppRoute) => void;
 }
 
@@ -38,54 +62,91 @@ const STATUS_META: Record<
   completed: { label: 'Hoàn thành', tone: 'success' },
 };
 
-const PHASE_GROUPS: { id: ExamMilestone['id']; title: string; rangeLabel: string }[] = [
-  { id: 'gk2', title: 'Giai đoạn 1 · Giữa kỳ 2 (Ch.4)', rangeLabel: 'Ngày 1–7' },
-  { id: 'lab', title: 'Giai đoạn 2 · Lab SQL (MySQL 8.4)', rangeLabel: 'Ngày 8–14' },
-  { id: 'final', title: 'Giai đoạn 3 · Cuối kỳ Lý thuyết', rangeLabel: 'Ngày 15–30' },
+const UPCOMING_PHASES: { id: ExamMilestone['id']; title: string; rangeLabel: string; note: string }[] = [
+  {
+    id: 'lab',
+    title: 'Giai đoạn 2 · Lab SQL (MySQL 8.4)',
+    rangeLabel: 'Ngày 8–14',
+    note: 'Chưa khả dụng trong bản ôn thi GK2 (sẽ mở khi triển khai SQL Lab).',
+  },
+  {
+    id: 'final',
+    title: 'Giai đoạn 3 · Cuối kỳ Lý thuyết',
+    rangeLabel: 'Ngày 15–30',
+    note: 'Chưa khả dụng trong bản ôn thi GK2 (sẽ mở ở giai đoạn ôn thi cuối kỳ).',
+  },
 ];
 
 export function RoadmapScreen({
   examDates,
   onUpdateExamDates,
+  studyStartDate,
+  onUpdateStudyStartDate,
+  lessonProgress,
+  drafts,
+  mistakeRecords,
+  mockExamSessions,
   activeTheoryQuestionId,
   onOpenQuestion,
+  onOpenArticle,
   onNavigate,
 }: RoadmapScreenProps) {
-  const [selectedDayNum, setSelectedDayNum] = useState<number>(2);
   const [editingDates, setEditingDates] = useState(false);
 
-  const completedCount = useMemo(
-    () => ROADMAP_DAYS_DEMO.filter((d) => d.status === 'completed').length,
-    [],
-  );
-  const inProgressCount = useMemo(
-    () => ROADMAP_DAYS_DEMO.filter((d) => d.status === 'in_progress').length,
-    [],
-  );
-
-  const selectedDay: RoadmapDayDemo =
-    ROADMAP_DAYS_DEMO.find((d) => d.day === selectedDayNum) ?? ROADMAP_DAYS_DEMO[1];
-
-  const selectedMilestone = EXAM_MILESTONES.find(
-    (m) => m.id === selectedDay.milestoneId,
+  const dayProgressList = useMemo(
+    () =>
+      computeGk2RoadmapProgress({
+        lessonProgress,
+        drafts,
+        mistakeRecords,
+        mockExamSessions,
+      }),
+    [lessonProgress, drafts, mistakeRecords, mockExamSessions],
   );
 
-  const handleOpenDayTask = (day: RoadmapDayDemo) => {
-    if (day.targetQuestionId) {
-      onOpenQuestion(day.targetQuestionId);
-      return;
+  const pacing = useMemo(
+    () => computeRecommendedGk2Day(studyStartDate, examDates.gk2, dayProgressList),
+    [studyStartDate, examDates.gk2, dayProgressList],
+  );
+
+  const [selectedDayNum, setSelectedDayNum] = useState<number>(pacing.currentDay);
+
+  const selectedDay =
+    dayProgressList.find((d) => d.config.day === selectedDayNum) ?? dayProgressList[0];
+
+  const globalStats = useMemo(() => {
+    let attempted = 0;
+    let correct = 0;
+    let partial = 0;
+    let manualReviewed = 0;
+    for (const q of CH4_VERIFIED_QUESTIONS) {
+      const st = getEffectivePracticeStatus(q, drafts[q.id]);
+      if (st !== 'unstarted') attempted += 1;
+      if (st === 'correct') correct += 1;
+      if (st === 'partial') partial += 1;
+      if (drafts[q.id]?.selfAssessmentStatus === 'passed') manualReviewed += 1;
     }
-    onNavigate(day.targetRoute);
-  };
+    const lessonsRead = Object.values(lessonProgress).filter((l) => Boolean(l.markedReadAt)).length;
+    const examsSubmitted = mockExamSessions.filter((s) => s.status === 'submitted').length;
+    return {
+      attempted,
+      correct,
+      partial,
+      manualReviewed,
+      lessonsRead,
+      examsSubmitted,
+      completedDays: dayProgressList.filter((d) => d.status === 'completed').length,
+    };
+  }, [drafts, lessonProgress, mockExamSessions, dayProgressList]);
 
   return (
     <div className="page-container">
       <div className="page-header">
         <div>
-          <h1>Lộ trình ôn tập 30 ngày</h1>
+          <h1>Lộ trình ôn tập GK2 · Chương 4</h1>
           <p className="page-subtitle">
-            Kế hoạch theo 3 mốc thi GK2, Lab SQL và Cuối kỳ. Dữ liệu ngày học hiện là mẫu minh
-            họa Phase 1.
+            Tiến độ tính trực tiếp từ bài học đã đọc, câu hỏi đã làm đúng/tự đối chiếu và đề thi thử
+            đã nộp trong IndexedDB. Các mốc ngày thi bên dưới là mốc kế hoạch có thể điều chỉnh.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -95,7 +156,7 @@ export function RoadmapScreen({
             onClick={() => setEditingDates((v) => !v)}
           >
             <Calendar size={14} />
-            <span>{editingDates ? 'Ẩn chỉnh ngày thi' : 'Chỉnh ngày thi'}</span>
+            <span>{editingDates ? 'Ẩn chỉnh mốc ngày' : 'Chỉnh ngày bắt đầu & ngày thi'}</span>
           </Button>
           <Button
             variant="primary"
@@ -111,25 +172,32 @@ export function RoadmapScreen({
       {editingDates && (
         <section
           className="section-block"
-          aria-label="Cấu hình 3 mốc ngày thi"
+          aria-label="Cấu hình ngày bắt đầu học và 3 mốc ngày thi"
           style={{ marginBottom: '1.1rem' }}
         >
           <div className="section-label">
-            Cấu hình ngày thi thực tế (lưu tự động vào IndexedDB)
+            Cấu hình ngày bắt đầu học & 3 mốc ngày thi kế hoạch (lưu tự động vào IndexedDB)
           </div>
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
               gap: '0.85rem',
             }}
           >
+            <Input
+              id="roadmap-start-date"
+              type="date"
+              label="Ngày bắt đầu ôn GK2"
+              value={studyStartDate}
+              onChange={(e) => onUpdateStudyStartDate(e.target.value)}
+            />
             {EXAM_MILESTONES.map((milestone) => (
               <Input
                 key={milestone.id}
                 id={`roadmap-date-${milestone.id}`}
                 type="date"
-                label={milestone.label}
+                label={`${milestone.label} (có thể chỉnh)`}
                 value={examDates[milestone.id]}
                 onChange={(e) =>
                   onUpdateExamDates({
@@ -143,8 +211,8 @@ export function RoadmapScreen({
         </section>
       )}
 
-      {/* Compact 3-Exam Timeline Strip */}
-      <section className="milestone-timeline-bar" aria-label="Ba mốc thi sắp tới">
+      {/* 3 Exam Milestones Strip */}
+      <section className="milestone-timeline-bar" aria-label="Ba mốc thi kế hoạch">
         {EXAM_MILESTONES.map((milestone) => {
           const remaining = daysUntilDate(examDates[milestone.id]);
           return (
@@ -157,7 +225,7 @@ export function RoadmapScreen({
                   className="font-mono"
                   style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}
                 >
-                  {formatVietnameseDate(examDates[milestone.id])}
+                  {formatVietnameseDate(examDates[milestone.id])} (mốc kế hoạch)
                 </span>
               </div>
               <div className="milestone-timeline-count">
@@ -168,12 +236,12 @@ export function RoadmapScreen({
         })}
       </section>
 
-      {/* Primary Focal Section: Today's Task + Phase-Segmented Compact Day Grid */}
       <div className="roadmap-main-grid">
+        {/* Left: Selected Day Details + Real Progress Summary */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <section
             className="section-block roadmap-today-focus"
-            aria-label="Nhiệm vụ trọng tâm"
+            aria-label="Chi tiết nhiệm vụ ngày đã chọn"
           >
             <div
               style={{
@@ -182,10 +250,11 @@ export function RoadmapScreen({
                 justifyContent: 'space-between',
                 gap: '0.5rem',
                 marginBottom: '0.55rem',
+                flexWrap: 'wrap',
               }}
             >
               <span className="section-label" style={{ marginBottom: 0 }}>
-                Nhiệm vụ Ngày {selectedDay.day} · Dữ liệu demo
+                Nhiệm vụ trọng tâm · Gợi ý hiện tại: Ngày {pacing.currentDay}/7
               </span>
               <StatusIndicator
                 tone={STATUS_META[selectedDay.status].tone}
@@ -193,117 +262,211 @@ export function RoadmapScreen({
               />
             </div>
 
-            <h2 style={{ marginBottom: '0.5rem' }}>{selectedDay.topic}</h2>
+            <h2 style={{ marginBottom: '0.4rem' }}>{selectedDay.config.title}</h2>
             <p
               style={{
                 fontSize: 'var(--text-sm)',
                 color: 'var(--text-secondary)',
-                marginBottom: '1rem',
+                marginBottom: '0.85rem',
               }}
             >
-              Thuộc <strong>{selectedMilestone?.label}</strong> — {selectedMilestone?.scope}.
+              {selectedDay.config.subtitle}
             </p>
 
-            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
-              <Button variant="primary" onClick={() => handleOpenDayTask(selectedDay)}>
-                <span>Mở nhiệm vụ Ngày {selectedDay.day}</span>
-                <ArrowRight size={15} />
-              </Button>
-              <Button variant="secondary" onClick={() => onNavigate('practice')}>
-                Vào Luyện tập
-              </Button>
-            </div>
-          </section>
-
-          <section className="section-block">
-            <div className="section-label">Tiến độ 30 ngày (minh họa)</div>
-            <ProgressIndicator
-              label={`Hoàn thành ${completedCount} ngày · Đang học ${inProgressCount} ngày`}
-              value={completedCount}
-              max={ROADMAP_DAYS_DEMO.length}
-            />
-            <div
-              style={{
-                display: 'flex',
-                gap: '0.5rem',
-                flexWrap: 'wrap',
-                marginTop: '0.8rem',
-              }}
-            >
-              <StatusIndicator tone="success" label="Hoàn thành" />
-              <StatusIndicator tone="info" label="Đang học" />
-              <StatusIndicator tone="neutral" label="Chưa học" />
-            </div>
-          </section>
-
-          <FeedbackMessage tone="info">
-            Lịch 30 ngày và trạng thái hoàn thành hiện dùng dữ liệu minh họa cho Phase 1; ngân hàng
-            đề thật sẽ được nạp từ Phase 2.
-          </FeedbackMessage>
-        </div>
-
-        <section className="section-block" aria-label="Lưới kế hoạch 30 ngày theo 3 giai đoạn">
-          <div className="section-label" style={{ marginBottom: '0.85rem' }}>
-            Lịch 30 ngày theo 3 giai đoạn (chọn ô để xem chi tiết bên trái)
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {PHASE_GROUPS.map((group) => {
-              const daysInPhase = ROADMAP_DAYS_DEMO.filter(
-                (d) => d.milestoneId === group.id,
-              );
-              return (
-                <div key={group.id}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'baseline',
-                      marginBottom: '0.45rem',
-                    }}
-                  >
-                    <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
-                      {group.title}
-                    </span>
-                    <span
-                      className="font-mono"
-                      style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}
-                    >
-                      {group.rangeLabel}
-                    </span>
+            {/* Real day breakdown */}
+            {!selectedDay.config.requiresMockExam ? (
+              <div style={{ display: 'grid', gap: '0.7rem', marginBottom: '1rem' }}>
+                <div>
+                  <div className="section-label" style={{ marginBottom: 4 }}>
+                    Bài học cần đọc ({selectedDay.lessonsReadCount}/{selectedDay.lessonsTotal} đã đánh dấu đọc xong)
                   </div>
-
-                  <div className="day-grid-compact">
-                    {daysInPhase.map((day) => {
-                      const isSelected = day.day === selectedDay.day;
-                      const statusLabel = STATUS_META[day.status].label;
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    {selectedDay.config.knowledgeIds.map((kid) => {
+                      const art = KNOWLEDGE_BY_ID[kid];
+                      const isRead = Boolean(lessonProgress[kid]?.markedReadAt);
+                      if (!art) return null;
                       return (
-                        <button
-                          key={day.day}
-                          type="button"
-                          onClick={() => setSelectedDayNum(day.day)}
-                          aria-label={`Ngày ${day.day}: ${day.topic} (${statusLabel})`}
-                          aria-pressed={isSelected}
-                          title={`Ngày ${day.day}: ${day.topic}`}
-                          className={`day-chip day-cell--${day.status} ${isSelected ? 'day-cell--selected' : ''}`.trim()}
+                        <Button
+                          key={kid}
+                          variant={isRead ? 'primary' : 'secondary'}
+                          size="sm"
+                          onClick={() => onOpenArticle(kid)}
                         >
-                          <span className="font-mono" style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
-                            {day.day}
+                          <BookOpen size={13} />
+                          <span>
+                            {art.title} {isRead ? '✓' : ''}
                           </span>
-                          {day.status === 'completed' ? (
-                            <CheckCircle2 size={13} style={{ color: 'var(--success-fg)' }} aria-hidden="true" />
-                          ) : day.status === 'in_progress' ? (
-                            <Clock size={13} style={{ color: 'var(--accent)' }} aria-hidden="true" />
-                          ) : (
-                            <Circle size={13} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
-                          )}
-                        </button>
+                        </Button>
                       );
                     })}
                   </div>
                 </div>
+
+                <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+                  <strong>Câu hỏi thuộc chủ đề ngày {selectedDay.config.day}:</strong>{' '}
+                  <span className="font-mono">
+                    {selectedDay.questionsCorrectCount}/{selectedDay.questionsTotal}
+                  </span>{' '}
+                  đúng · <span className="font-mono">{selectedDay.questionsAttemptedCount}</span> đã thử
+                  {selectedDay.questionsManualReviewedCount > 0 && (
+                    <span>
+                      {' '}
+                      · <span className="font-mono">{selectedDay.questionsManualReviewedCount}</span> tự đối chiếu đạt
+                    </span>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gap: '0.5rem', marginBottom: '1rem', fontSize: 'var(--text-sm)' }}>
+                <div>
+                  <strong>Đề thi thử đã nộp:</strong>{' '}
+                  <span className="font-mono">{selectedDay.mockExamsSubmittedCount}</span> lần
+                </div>
+                <div>
+                  <strong>Câu trong Sổ tay lỗi sai chưa ôn xong:</strong>{' '}
+                  <span className="font-mono">{selectedDay.unresolvedMistakesCount}</span> câu
+                </div>
+              </div>
+            )}
+
+            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+              <Button
+                variant="primary"
+                onClick={() => {
+                  if (selectedDay.config.requiresMockExam) {
+                    onNavigate('mock-exam');
+                  } else if (selectedDay.recommendedArticleId && selectedDay.lessonsReadCount === 0) {
+                    onOpenArticle(selectedDay.recommendedArticleId);
+                  } else if (selectedDay.recommendedQuestionId) {
+                    onOpenQuestion(selectedDay.recommendedQuestionId);
+                  } else {
+                    onNavigate('practice');
+                  }
+                }}
+              >
+                <span>Bắt đầu học ngay</span>
+                <ArrowRight size={15} />
+              </Button>
+              {selectedDay.config.requiresMockExam ? (
+                <Button variant="secondary" onClick={() => onNavigate('mistakes')}>
+                  Mở Sổ tay lỗi sai
+                </Button>
+              ) : (
+                selectedDay.recommendedQuestionId && (
+                  <Button
+                    variant="secondary"
+                    onClick={() => onOpenQuestion(selectedDay.recommendedQuestionId!)}
+                  >
+                    Luyện câu hỏi Ngày {selectedDay.config.day}
+                  </Button>
+                )
+              )}
+            </div>
+          </section>
+
+          <section className="section-block" style={{ display: 'grid', gap: '0.75rem' }}>
+            <div className="section-label" style={{ marginBottom: 0 }}>
+              Tiến độ thực tế ôn thi GK2 (từ dữ liệu học tập của bạn)
+            </div>
+            <ProgressIndicator
+              label={`Hoàn thành ${globalStats.completedDays}/7 ngày GK2 · Còn ${Math.max(0, pacing.daysRemaining)} ngày đến mốc GK2`}
+              value={globalStats.completedDays}
+              max={7}
+            />
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+              <StatusIndicator tone="info" label={`Bài học đã đọc: ${globalStats.lessonsRead}/19`} dot={false} />
+              <StatusIndicator tone="neutral" label={`Đã thử: ${globalStats.attempted}/${CH4_VERIFIED_QUESTIONS.length}`} dot={false} />
+              <StatusIndicator tone="success" label={`Đúng hoàn toàn: ${globalStats.correct}`} dot={false} />
+              <StatusIndicator tone="warning" label={`Đúng 1 phần / tự đối chiếu: ${globalStats.partial} (${globalStats.manualReviewed} đạt)`} dot={false} />
+              <StatusIndicator tone="info" label={`Đề thi thử đã nộp: ${globalStats.examsSubmitted}`} dot={false} />
+            </div>
+          </section>
+        </div>
+
+        {/* Right: 7-Day GK2 Real Interactive Plan + Unimplemented Phases Notice */}
+        <section className="section-block" aria-label="Kế hoạch 7 ngày GK2 và các giai đoạn sau">
+          <div className="section-label" style={{ marginBottom: '0.85rem' }}>
+            Giai đoạn 1 · Lộ trình GK2 Chương 4 (7 ngày)
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.25rem' }}>
+            {dayProgressList.map((d) => {
+              const isSelected = d.config.day === selectedDay.config.day;
+              return (
+                <button
+                  key={d.config.day}
+                  type="button"
+                  onClick={() => setSelectedDayNum(d.config.day)}
+                  aria-pressed={isSelected}
+                  style={{
+                    textAlign: 'left',
+                    padding: '0.68rem 0.8rem',
+                    borderRadius: 'var(--radius-md)',
+                    border: `1px solid ${isSelected ? 'var(--accent)' : 'var(--border-default)'}`,
+                    backgroundColor: isSelected ? 'var(--accent-tint)' : 'var(--bg-canvas)',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0 }}>
+                    {d.status === 'completed' ? (
+                      <CheckCircle2 size={16} style={{ color: 'var(--success-fg)', flexShrink: 0 }} />
+                    ) : d.status === 'in_progress' ? (
+                      <Clock size={16} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                    ) : (
+                      <Circle size={16} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
+                    )}
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+                        {d.config.title}
+                      </div>
+                      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                        {d.config.requiresMockExam
+                          ? `Đã nộp ${d.mockExamsSubmittedCount} đề · ${d.unresolvedMistakesCount} câu sai chưa ôn`
+                          : `Kiến thức ${d.lessonsReadCount}/${d.lessonsTotal} · Đúng ${d.questionsCorrectCount}/${d.questionsTotal} câu`}
+                      </div>
+                    </div>
+                  </div>
+                  <StatusIndicator
+                    tone={STATUS_META[d.status].tone}
+                    label={STATUS_META[d.status].label}
+                    dot={false}
+                  />
+                </button>
               );
             })}
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', borderTop: '1px solid var(--border-default)', paddingTop: '1rem' }}>
+            {UPCOMING_PHASES.map((up) => (
+              <div
+                key={up.id}
+                style={{
+                  padding: '0.65rem 0.8rem',
+                  borderRadius: 'var(--radius-md)',
+                  border: '1px dashed var(--border-default)',
+                  opacity: 0.85,
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <strong style={{ fontSize: 'var(--text-sm)' }}>{up.title}</strong>
+                  <StatusIndicator tone="neutral" label="Chưa khả dụng" dot={false} />
+                </div>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: 3 }}>
+                  {up.rangeLabel} · {up.note}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ marginTop: '0.85rem' }}>
+            <FeedbackMessage tone="info">
+              Mở lời giải chi tiết không tự động đánh dấu hoàn thành ngày học — tiến độ chỉ tăng khi
+              bạn tự đánh dấu đã đọc bài học, làm đúng/tự đối chiếu bài tập hoặc nộp đề thi thử.
+            </FeedbackMessage>
           </div>
         </section>
       </div>

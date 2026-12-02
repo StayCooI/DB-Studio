@@ -19,6 +19,7 @@ import manifestKhangP05 from '@data/questions/ch4/exams/khang-gk2-p05.manifest.j
 import manifestKhang20212 from '@data/questions/ch4/exams/khang-gk2-2021-2.manifest.json';
 import manifestSlideC4 from '@data/questions/ch4/exams/slide-c4-exercises.manifest.json';
 import manifestOtherMidterms from '@data/questions/ch4/exams/other-midterms-ch4.manifest.json';
+import manifestSyntheticCh4 from '@data/questions/ch4/exams/synthetic-ch4-gk2.manifest.json';
 
 export const CH4_QUESTION_INDEX = ch4Index as QuestionBankIndex;
 
@@ -61,6 +62,7 @@ export const CH4_EXAM_MANIFESTS: ExamManifest[] = [
   manifestKhang20212 as ExamManifest,
   manifestSlideC4 as ExamManifest,
   manifestOtherMidterms as ExamManifest,
+  manifestSyntheticCh4 as ExamManifest,
 ];
 
 export const CH4_EXAM_BY_ID: Record<string, ExamManifest> = Object.fromEntries(

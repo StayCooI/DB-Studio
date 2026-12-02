@@ -1030,12 +1030,12 @@
       },
       {
         "id": "reduce-lhs",
-        "description": "Bước 2: Kiểm tra thuộc tính dư ở vế trái và chứng minh loại bỏ đúng $C$ khỏi $CHK \\to A$ và $CHK \\to G$.",
+        "description": "Bước 2: Kiểm tra thuộc tính dư ở từng vế trái có từ 2 thuộc tính trở lên bằng phép tính bao đóng và giải thích việc loại bỏ thuộc tính dư.",
         "points": 2
       },
       {
         "id": "remove-redundant",
-        "description": "Bước 3: Kiểm tra PTH dư và giải thích loại bỏ phép phụ thuộc dư ($HK \\to A$ hoặc $DK \\to G$ tùy thứ tự duyệt; ở chuẩn tách: $DK \\to G$ suy diễn qua $DK \\to H$ và $HK \\to G$).",
+        "description": "Bước 3: Kiểm tra từng PTH xem có suy diễn được từ các PTH còn lại hay không và giải thích việc loại bỏ PTH dư thừa.",
         "points": 2
       },
       {

@@ -79,17 +79,17 @@
     "rubric": [
       {
         "id": "b3-prove-abe",
-        "description": "Chứng minh được $ab \\to e$ từ $b \\to d$ (tiên đề Tăng trưởng $a$ được $ab \\to ad$, luật dẫn xuất Phân rã được $ab \\to d$), luật dẫn xuất Hợp với $ab \\to c$ được $ab \\to cd$, và tiên đề Bắc cầu với $dc \\to e$.",
+        "description": "Chứng minh được $ab \\to e$ từ $F$ bằng các tiên đề Armstrong và luật suy diễn dẫn xuất, nêu rõ tên từng quy tắc đã áp dụng.",
         "points": 2
       },
       {
         "id": "b3-prove-abg",
-        "description": "Chứng minh được $ab \\to g$ từ $ab \\to c$ và $ab \\to e$ (luật dẫn xuất Hợp thành $ab \\to ce$), tiên đề Bắc cầu với $ce \\to gh$ thành $ab \\to gh$, và luật dẫn xuất Phân rã thành $ab \\to g$.",
+        "description": "Chứng minh được $ab \\to g$ từ $F$ và kết quả trung gian bằng các tiên đề Armstrong và luật suy diễn dẫn xuất.",
         "points": 2
       },
       {
         "id": "b3-closure-check",
-        "description": "Kiểm chứng lại bằng bao đóng $(ab)^+ = \\{a, b, c, d, e, g, h\\}$ (nhập tập bao đóng nếu muốn kiểm tra tự động).",
+        "description": "Kiểm chứng lại bằng bao đóng $(ab)^+$ (nhập tập thuộc tính bao đóng nếu muốn kiểm tra tự động kết quả cuối).",
         "points": 1,
         "autoCheckType": "attribute_closure"
       }
@@ -1557,7 +1557,7 @@
       },
       {
         "id": "b10-3nf-bcnf",
-        "description": "Đưa ra phân rã hợp lý (khuyến nghị chuẩn 3NF/BCNF gồm 4 lược đồ con để loại bỏ dư thừa và dị thường).",
+        "description": "Đưa ra phân rã hợp lý (khuyến nghị đạt chuẩn 3NF/BCNF để loại bỏ dư thừa và dị thường cập nhật).",
         "points": 2
       }
     ],
@@ -1711,7 +1711,7 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Áp dụng Thuật toán 4: tách $ACDF \\to EG$, rút gọn vế trái nhờ $A \\to B$, rồi kiểm tra cẩn thận xem nhóm $ACDF \\to \\dots$ có suy ra được từ phần còn lại không.",
+      "level1": "Áp dụng tuần tự 3 bước Thuật toán 4: tách vế phải đơn, kiểm tra thuộc tính dư ở từng vế trái có nhiều thuộc tính, rồi kiểm tra xem có PTH nào suy diễn được từ các PTH còn lại không.",
       "level2": "Trong $ABCD \\to E$, thử bỏ $B$ bằng cách dùng $A \\to B$. Sau đó với $ACDF \\to E$ và $ACDF \\to G$, thử tính $(ACDF)^+$ trên $\\{A \\to B,\\ ACD \\to E,\\ EF \\to G\\}$.",
       "solution": "1. **Tách vế phải đơn**: $F_1 = \\{A \\to B,\\; ABCD \\to E,\\; EF \\to G,\\; ACDF \\to E,\\; ACDF \\to G\\}$.\n2. **Loại thuộc tính dư vế trái**:\n   - Trong $ABCD \\to E$: vì $A \\to B$ nên $(ACD)^+ = \\{A, C, D, B, E, \\dots\\}$ chứa $E$ $\\implies$ bỏ $B$, còn $ACD \\to E$.\n   - Trong $ACDF \\to E$: $(ACD)^+$ chứa $E$ nên thực chất $F$ thừa (hoặc xử lý ở bước 3 thành trùng $ACD \\to E$).\n3. **Loại PTH dư thừa**:\n   - $ACDF \\to E$ suy ra trực tiếp từ $ACD \\to E$.\n   - $ACDF \\to G$ suy ra từ $ACD \\to E$ và $EF \\to G$ (vì có sẵn $F$).\n   Loại cả hai PTH trên, thu được 3 PTH không dư thừa.\n\n**Kết luận**: $F_c = \\{A \\to B,\\; ACD \\to E,\\; EF \\to G\\}$."
     },

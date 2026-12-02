@@ -1,29 +1,80 @@
 import Dexie, { type Table } from 'dexie';
 import type {
   ExamDatesConfig,
+  LessonProgressRecord,
+  MistakeRecord,
+  MockExamSession,
   QuestionDraft,
   SqlDraft,
   ThemeMode,
 } from '@/types/spec';
 import { EXAM_MILESTONES } from '@/data/roadmapDemo';
+import { CH4_BY_ID } from '@/data/questionBank';
 
 export interface PreferenceRecord {
   key: string;
   value: unknown;
 }
 
-class DbStudioDatabase extends Dexie {
+export class DbStudioDatabase extends Dexie {
   preferences!: Table<PreferenceRecord, string>;
   theoryDrafts!: Table<QuestionDraft, string>;
   sqlDrafts!: Table<SqlDraft, string>;
+  mistakeRecords!: Table<MistakeRecord, string>;
+  mockExamSessions!: Table<MockExamSession, string>;
+  lessonProgress!: Table<LessonProgressRecord, string>;
 
-  constructor() {
-    super('dbstudio_phase1');
+  constructor(dbName = 'dbstudio_phase1') {
+    super(dbName);
     this.version(1).stores({
       preferences: 'key',
       theoryDrafts: 'questionId, updatedAt, bookmarked',
       sqlDrafts: 'questionId, updatedAt',
     });
+    this.version(2)
+      .stores({
+        preferences: 'key',
+        theoryDrafts: 'questionId, updatedAt, bookmarked',
+        sqlDrafts: 'questionId, updatedAt',
+        mistakeRecords: 'questionId, reviewStatus, lastWrongAt, questionType',
+        mockExamSessions: 'sessionId, examId, status, startedAt',
+        lessonProgress: 'articleId, markedReadAt',
+      })
+      .upgrade(async (tx) => {
+        const drafts = await tx.table<QuestionDraft, string>('theoryDrafts').toArray();
+        const mistakesTable = tx.table<MistakeRecord, string>('mistakeRecords');
+        for (const d of drafts) {
+          if (d.lastCheckStatus === 'incorrect' && d.answerInput.trim()) {
+            const q = CH4_BY_ID[d.questionId];
+            if (!q) continue;
+            const existing = await mistakesTable.get(d.questionId);
+            if (!existing) {
+              const sourceParts = [q.source.exam, q.source.year, q.source.questionNumber].filter(Boolean);
+              await mistakesTable.put({
+                questionId: d.questionId,
+                sourceLabel: sourceParts.length > 0 ? sourceParts.join(' · ') : 'Biến thể luyện tập',
+                topicIds: q.topicIds,
+                questionType: q.type,
+                difficulty: q.difficulty ?? 'exam',
+                submittedAnswer: d.answerInput,
+                gradingFeedback: d.lastCheckMessage ?? 'Đáp án chưa chính xác.',
+                wrongCount: 1,
+                lastWrongAt: d.updatedAt,
+                wrongHistory: [
+                  {
+                    answer: d.answerInput,
+                    feedback: d.lastCheckMessage ?? 'Đáp án chưa chính xác.',
+                    timestamp: d.updatedAt,
+                    context: 'practice',
+                  },
+                ],
+                reviewStatus: 'unresolved',
+                personalNote: '',
+              });
+            }
+          }
+        }
+      });
   }
 }
 
@@ -107,12 +158,66 @@ export async function saveSqlDraft(draft: SqlDraft): Promise<void> {
   }
 }
 
+export async function getAllMistakeRecords(): Promise<Record<string, MistakeRecord>> {
+  try {
+    const rows = await db.mistakeRecords.toArray();
+    return Object.fromEntries(rows.map((r) => [r.questionId, r]));
+  } catch {
+    return {};
+  }
+}
+
+export async function saveMistakeRecord(record: MistakeRecord): Promise<void> {
+  try {
+    await db.mistakeRecords.put(record);
+  } catch {
+    // Ignore IndexedDB unavailable errors
+  }
+}
+
+export async function getAllMockExamSessions(): Promise<MockExamSession[]> {
+  try {
+    const rows = await db.mockExamSessions.orderBy('startedAt').reverse().toArray();
+    return rows;
+  } catch {
+    return [];
+  }
+}
+
+export async function saveMockExamSession(session: MockExamSession): Promise<void> {
+  try {
+    await db.mockExamSessions.put(session);
+  } catch {
+    // Ignore IndexedDB unavailable errors
+  }
+}
+
+export async function getAllLessonProgress(): Promise<Record<string, LessonProgressRecord>> {
+  try {
+    const rows = await db.lessonProgress.toArray();
+    return Object.fromEntries(rows.map((r) => [r.articleId, r]));
+  } catch {
+    return {};
+  }
+}
+
+export async function saveLessonProgress(record: LessonProgressRecord): Promise<void> {
+  try {
+    await db.lessonProgress.put(record);
+  } catch {
+    // Ignore IndexedDB unavailable errors
+  }
+}
+
 export async function resetAllLocalData(): Promise<void> {
   try {
     await Promise.all([
       db.preferences.clear(),
       db.theoryDrafts.clear(),
       db.sqlDrafts.clear(),
+      db.mistakeRecords.clear(),
+      db.mockExamSessions.clear(),
+      db.lessonProgress.clear(),
     ]);
     window.localStorage.removeItem(THEME_LS_KEY);
   } catch {

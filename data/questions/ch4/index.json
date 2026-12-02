@@ -108,6 +108,11 @@
       "examId": "other-midterms-ch4",
       "file": "exams/other-midterms-ch4.manifest.json",
       "title": "Đề các lớp khác (Phương, Trinh, Kim Anh)"
+    },
+    {
+      "examId": "exam-synthetic-ch4-gk2",
+      "file": "exams/synthetic-ch4-gk2.manifest.json",
+      "title": "Đề tổng hợp Chương 4 (Đề tự tạo · 10 câu)"
     }
   ]
 }

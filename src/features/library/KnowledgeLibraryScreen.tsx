@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Search,
@@ -11,11 +12,13 @@ import type {
   KnowledgeArticle,
   KnowledgeExamPriority,
   KnowledgeSourceReference,
+  LessonProgressRecord,
 } from '@/types/spec';
 import { KNOWLEDGE_BY_ID, matchesKnowledgeSearch } from '@/data/knowledgeLibrary';
 import { Button } from '@/components/ui/Button';
 import { FeedbackMessage, StatusIndicator } from '@/components/ui/FeedbackAndNav';
 import { KatexFormula, MathText } from '@/components/ui/MathText';
+import { ChaseSubscriptCell } from '@/features/practice/SpecializedAnswerInputs';
 import { KnowledgeInteractivePanel } from './KnowledgeInteractivePanel';
 
 interface KnowledgeLibraryScreenProps {
@@ -23,6 +26,8 @@ interface KnowledgeLibraryScreenProps {
   activeArticleId: string;
   onSelectArticle: (id: string) => void;
   onOpenQuestion: (questionId: string) => void;
+  lessonProgress?: Record<string, LessonProgressRecord>;
+  onToggleMarkRead?: (articleId: string) => void;
   returnToPracticeTitle?: string | null;
   onReturnToPractice?: () => void;
 }
@@ -57,6 +62,8 @@ export function KnowledgeLibraryScreen({
   activeArticleId,
   onSelectArticle,
   onOpenQuestion,
+  lessonProgress,
+  onToggleMarkRead,
   returnToPracticeTitle,
   onReturnToPractice,
 }: KnowledgeLibraryScreenProps) {
@@ -238,29 +245,43 @@ export function KnowledgeLibraryScreen({
               <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                 Bài {activeArticle.order}/{articles.length} · {activeArticle.sectionGroup}
               </span>
-              <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <StatusIndicator tone={priorityMeta.tone} label={priorityMeta.label} dot={false} />
                 {activeArticle.verification.verifiedByEngine && (
                   <StatusIndicator tone="success" label="Đã kiểm chứng FD Engine" dot={false} />
+                )}
+                {onToggleMarkRead && (
+                  <Button
+                    variant={lessonProgress?.[activeArticle.id]?.markedReadAt ? 'primary' : 'secondary'}
+                    size="sm"
+                    onClick={() => onToggleMarkRead(activeArticle.id)}
+                  >
+                    <CheckCircle2 size={14} />
+                    <span>
+                      {lessonProgress?.[activeArticle.id]?.markedReadAt
+                        ? 'Đã đọc bài này'
+                        : 'Đánh dấu đã đọc xong'}
+                    </span>
+                  </Button>
                 )}
               </div>
             </div>
             <h2>{activeArticle.title}</h2>
             <p style={{ color: 'var(--text-secondary)' }}>{activeArticle.summary}</p>
-
-            <nav className="library-toc" aria-label="Mục lục bài học">
-              {tocSections.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="library-toc-chip"
-                  onClick={() => scrollToSection(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </nav>
           </header>
+
+          <nav className="library-toc library-toc--sticky" aria-label="Mục lục bài học">
+            {tocSections.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="library-toc-chip"
+                onClick={() => scrollToSection(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
 
           {/* A. Mục tiêu & B. Cần biết trước */}
           <section id="sec-objectives" className="library-section">
@@ -514,7 +535,7 @@ export function KnowledgeLibraryScreen({
                                                     : undefined,
                                               }}
                                             >
-                                              {cell}
+                                              {cIdx > 0 ? <ChaseSubscriptCell value={cell} /> : cell}
                                             </td>
                                           );
                                         })}
@@ -542,7 +563,7 @@ export function KnowledgeLibraryScreen({
                           marginTop: '0.35rem',
                         }}
                       >
-                        Kiểm chứng: {ex.verificationNote}
+                        <MathText text={`**Kiểm chứng:** ${ex.verificationNote}`} />
                       </div>
                     </div>
                   </div>
@@ -552,9 +573,30 @@ export function KnowledgeLibraryScreen({
           )}
 
           {/* Tương tác đơn giản với FD Engine */}
-          {activeArticle.interactiveDemo && (
+          {(activeArticle.interactiveDemo ||
+            activeArticle.id.startsWith('k-ch4-nf') ||
+            activeArticle.id.includes('1nf') ||
+            activeArticle.id.includes('2nf') ||
+            activeArticle.id.includes('3nf') ||
+            activeArticle.id.includes('bcnf')) && (
             <section id="sec-interactive" className="library-section">
-              <KnowledgeInteractivePanel demo={activeArticle.interactiveDemo} />
+              <KnowledgeInteractivePanel
+                demo={
+                  activeArticle.interactiveDemo ?? {
+                    kind: 'normal_form',
+                    presets: [
+                      {
+                        label: 'Ví dụ phân tích dạng chuẩn',
+                        attributes: ['A', 'B', 'C', 'D'],
+                        fds: [
+                          { lhs: ['A', 'B'], rhs: ['C'] },
+                          { lhs: ['C'], rhs: ['D'] },
+                        ],
+                      },
+                    ],
+                  }
+                }
+              />
             </section>
           )}
 

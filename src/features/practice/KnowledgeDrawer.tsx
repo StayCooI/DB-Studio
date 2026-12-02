@@ -187,11 +187,11 @@ export function KnowledgeDrawer({
   onOpenFullLesson,
 }: KnowledgeDrawerProps) {
   const [isWideDesktop, setIsWideDesktop] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 1180 : true,
+    typeof window !== 'undefined' ? window.innerWidth >= 1480 : false,
   );
 
   useEffect(() => {
-    const onResize = () => setIsWideDesktop(window.innerWidth >= 1180);
+    const onResize = () => setIsWideDesktop(window.innerWidth >= 1480);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);

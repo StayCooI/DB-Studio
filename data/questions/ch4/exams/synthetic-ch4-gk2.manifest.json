@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "examId": "exam-synthetic-ch4-gk2",
+  "title": "Đề tổng hợp Chương 4 (Đề tự tạo · 10 câu)",
+  "category": "synthetic_practice",
+  "source": {
+    "exam": "Đề tổng hợp tự biên soạn (Chương 4)",
+    "year": null,
+    "shift": null,
+    "materialId": null,
+    "pages": [],
+    "isSynthetic": true,
+    "note": "Đề tự tạo kết hợp 10 biến thể luyện tập bao phủ đầy đủ các dạng bài GK2 Chương 4 (không phải đề thi gốc)."
+  },
+  "durationMinutes": null,
+  "totalPoints": null,
+  "orderedQuestionIds": [
+    "ch4-syn-closure-exam",
+    "ch4-syn-keys-exam",
+    "ch4-syn-card-exam",
+    "ch4-syn-fc-exam",
+    "ch4-syn-nf-2nf",
+    "ch4-syn-chase-allrows",
+    "ch4-syn-proj-exam",
+    "ch4-syn-dep-exam",
+    "ch4-syn-bcnf-adv",
+    "ch4-syn-mcq-preserve"
+  ],
+  "grouping": [
+    { "parentId": "ch4-syn-closure-exam", "questionNumber": "Câu 1", "officialPoints": null, "subQuestionIds": ["ch4-syn-closure-exam"], "note": "Bao đóng tập thuộc tính" },
+    { "parentId": "ch4-syn-keys-exam", "questionNumber": "Câu 2", "officialPoints": null, "subQuestionIds": ["ch4-syn-keys-exam"], "note": "Tìm tất cả khóa ứng viên" },
+    { "parentId": "ch4-syn-card-exam", "questionNumber": "Câu 3", "officialPoints": null, "subQuestionIds": ["ch4-syn-card-exam"], "note": "So sánh lực lượng bao đóng" },
+    { "parentId": "ch4-syn-fc-exam", "questionNumber": "Câu 4", "officialPoints": null, "subQuestionIds": ["ch4-syn-fc-exam"], "note": "Phủ tối thiểu" },
+    { "parentId": "ch4-syn-nf-2nf", "questionNumber": "Câu 5", "officialPoints": null, "subQuestionIds": ["ch4-syn-nf-2nf"], "note": "Xác định dạng chuẩn cao nhất" },
+    { "parentId": "ch4-syn-chase-allrows", "questionNumber": "Câu 6", "officialPoints": null, "subQuestionIds": ["ch4-syn-chase-allrows"], "note": "Thuật toán 5 Chase (nhiều dòng toàn a)" },
+    { "parentId": "ch4-syn-proj-exam", "questionNumber": "Câu 7", "officialPoints": null, "subQuestionIds": ["ch4-syn-proj-exam"], "note": "Hình chiếu phụ thuộc hàm" },
+    { "parentId": "ch4-syn-dep-exam", "questionNumber": "Câu 8", "officialPoints": null, "subQuestionIds": ["ch4-syn-dep-exam"], "note": "Bảo toàn tập phụ thuộc hàm" },
+    { "parentId": "ch4-syn-bcnf-adv", "questionNumber": "Câu 9", "officialPoints": null, "subQuestionIds": ["ch4-syn-bcnf-adv"], "note": "Phân rã BCNF bảo toàn thông tin" },
+    { "parentId": "ch4-syn-mcq-preserve", "questionNumber": "Câu 10", "officialPoints": null, "subQuestionIds": ["ch4-syn-mcq-preserve"], "note": "Trắc nghiệm bảo toàn thông tin & PTH" }
+  ]
+}

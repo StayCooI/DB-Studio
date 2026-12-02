@@ -204,6 +204,9 @@
 
 .math-prose-line {
   margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .math-block-wrap {
@@ -710,6 +713,57 @@
   margin-top: 0.35rem;
 }
 
+.library-toc--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background-color: var(--bg-surface);
+  padding: 0.55rem 0;
+  margin-top: -0.35rem;
+  border-bottom: 1px solid var(--border-default);
+}
+
+/* Practice Filters Bar & Long Titles */
+.practice-filter-bar {
+  padding: 0.65rem 1.25rem;
+  border-bottom: 1px solid var(--border-default);
+  background-color: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.practice-filter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.practice-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.practice-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.65rem;
+}
+
+.practice-question-title {
+  font-size: 1.25rem;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
 .library-toc-chip {
   border: 1px solid var(--border-default);
   background-color: var(--bg-canvas);
@@ -959,11 +1013,13 @@
 
   .q-rail {
     width: 100%;
+    max-width: 100%;
     flex-direction: row;
+    flex-wrap: wrap;
     border-right: none;
     border-bottom: 1px solid var(--border-default);
     padding: 0.5rem 0.75rem;
-    overflow-x: auto;
+    overflow-x: visible;
   }
 
   .workspace-mobile-stack {
@@ -1021,6 +1077,21 @@
 
   .workspace-pane {
     padding: 1rem 0.95rem 1.5rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .workspace-right-wrap,
+  .workspace-right-body,
+  .section-block,
+  .workspace-mobile-stack {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ui-status {
+    white-space: normal;
+    max-width: 100%;
   }
 
   .app-topbar {
@@ -1029,6 +1100,47 @@
 
   .topbar-demo-badge {
     display: none;
+  }
+
+  .app-content {
+    padding-bottom: 62px;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-default);
+    height: 56px;
+  }
+
+  .mobile-bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px 2px;
+  }
+
+  .mobile-bottom-nav-item--active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .practice-filter-bar {
+    padding: 0.6rem 0.9rem;
   }
 }
 

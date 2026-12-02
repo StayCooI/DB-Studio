@@ -1,26 +1,45 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Play, RotateCcw } from 'lucide-react';
-import type { KnowledgeInteractiveDemo } from '@/types/spec';
+import { ChevronLeft, ChevronRight, Edit3, Play, RotateCcw } from 'lucide-react';
+import type { FD, KnowledgeInteractiveDemo, KnowledgeInteractivePreset } from '@/types/spec';
 import {
   computeClosure,
+  evaluateNormalForms,
   findAllCandidateKeys,
   findMinimalCover,
   formatFd,
   parseAttributeSetInput,
+  parseDecompositionInput,
+  parseFdListInput,
   testLosslessJoinChase,
+  validateRelationSchema,
 } from '@/engine/fd';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/FormControls';
+import { Input, Textarea } from '@/components/ui/FormControls';
 import { FeedbackMessage, StatusIndicator } from '@/components/ui/FeedbackAndNav';
 import { KatexFormula } from '@/components/ui/MathText';
+import { ChaseSubscriptCell } from '@/features/practice/SpecializedAnswerInputs';
+
+export interface ExtendedInteractiveDemo {
+  kind: KnowledgeInteractiveDemo['kind'] | 'normal_form';
+  presets: KnowledgeInteractivePreset[];
+}
 
 interface KnowledgeInteractivePanelProps {
-  demo: KnowledgeInteractiveDemo;
+  demo: ExtendedInteractiveDemo;
 }
 
 export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelProps) {
   const [presetIdx, setPresetIdx] = useState(0);
   const preset = demo.presets[presetIdx] ?? demo.presets[0];
+
+  const [customMode, setCustomMode] = useState(false);
+  const [customU, setCustomU] = useState(preset?.attributes.join(', ') ?? 'A, B, C, D');
+  const [customF, setCustomF] = useState(
+    preset?.fds.map((f) => `${f.lhs.join('')} -> ${f.rhs.join('')}`).join('\n') ?? 'A -> B',
+  );
+  const [customDecomp, setCustomDecomp] = useState(
+    preset?.decomposition?.map((r) => r.join('')).join('; ') ?? '',
+  );
 
   const [closureInput, setClosureInput] = useState(
     preset?.targetSet?.join(', ') ?? preset?.attributes.slice(0, 2).join(', ') ?? '',
@@ -30,51 +49,183 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
   useEffect(() => {
     const nextPreset = demo.presets[0];
     setPresetIdx(0);
-    setClosureInput(
-      nextPreset?.targetSet?.join(', ') ?? nextPreset?.attributes.slice(0, 2).join(', ') ?? '',
-    );
+    setCustomMode(false);
     setChaseStepIdx(0);
+    if (nextPreset) {
+      setCustomU(nextPreset.attributes.join(', '));
+      setCustomF(nextPreset.fds.map((f) => `${f.lhs.join('')} -> ${f.rhs.join('')}`).join('\n'));
+      setCustomDecomp(nextPreset.decomposition?.map((r) => r.join('')).join('; ') ?? '');
+      setClosureInput(
+        nextPreset.targetSet?.join(', ') ?? nextPreset.attributes.slice(0, 2).join(', '),
+      );
+    }
   }, [demo]);
 
   const handleSelectPreset = (idx: number) => {
     const next = demo.presets[idx];
     setPresetIdx(idx);
+    setCustomMode(false);
     setChaseStepIdx(0);
     if (next) {
+      setCustomU(next.attributes.join(', '));
+      setCustomF(next.fds.map((f) => `${f.lhs.join('')} -> ${f.rhs.join('')}`).join('\n'));
+      setCustomDecomp(next.decomposition?.map((r) => r.join('')).join('; ') ?? '');
       setClosureInput(next.targetSet?.join(', ') ?? next.attributes.slice(0, 2).join(', '));
     }
   };
 
+  const activeSchema = useMemo((): {
+    attributes: string[];
+    fds: FD[];
+    decomposition?: string[][];
+    error: string | null;
+  } => {
+    if (!customMode) {
+      return {
+        attributes: preset?.attributes ?? [],
+        fds: preset?.fds ?? [],
+        decomposition: preset?.decomposition,
+        error: null,
+      };
+    }
+    const rawAttrs = Array.from(
+      new Set(
+        customU
+          .replace(/[{}()]/g, '')
+          .split(/[\s,;]+/)
+          .map((s) => s.trim())
+          .filter(Boolean),
+      ),
+    );
+    if (rawAttrs.length === 0) {
+      return { attributes: [], fds: [], error: 'Tập thuộc tính U phải có ít nhất 1 thuộc tính.' };
+    }
+    if (rawAttrs.length > 14) {
+      return {
+        attributes: [],
+        fds: [],
+        error: 'Giới hạn tối đa 14 thuộc tính cho công cụ thử nghiệm tương tác.',
+      };
+    }
+    const parsedFds = parseFdListInput(customF, rawAttrs, { allowEmptyFdSet: true });
+    if (!parsedFds.ok) {
+      return { attributes: rawAttrs, fds: [], error: parsedFds.error.message };
+    }
+    let parsedDecomp: string[][] | undefined;
+    if (demo.kind === 'chase') {
+      const pd = parseDecompositionInput(customDecomp, rawAttrs);
+      if (!pd.ok) {
+        return { attributes: rawAttrs, fds: parsedFds.value, error: pd.error.message };
+      }
+      parsedDecomp = pd.value;
+    }
+    try {
+      const validated = validateRelationSchema(rawAttrs, parsedFds.value);
+      return {
+        attributes: validated.attributes,
+        fds: validated.fds,
+        decomposition: parsedDecomp,
+        error: null,
+      };
+    } catch (err) {
+      return {
+        attributes: rawAttrs,
+        fds: [],
+        error: err instanceof Error ? err.message : 'Dữ kiện lược đồ không hợp lệ.',
+      };
+    }
+  }, [customMode, preset, customU, customF, customDecomp, demo.kind]);
+
   const closureOutput = useMemo(() => {
-    if (demo.kind !== 'closure' || !preset) return null;
-    const parsed = parseAttributeSetInput(closureInput, preset.attributes, { allowEmpty: false });
+    if (demo.kind !== 'closure' || activeSchema.error || activeSchema.attributes.length === 0) {
+      return null;
+    }
+    const parsed = parseAttributeSetInput(closureInput, activeSchema.attributes, {
+      allowEmpty: false,
+    });
     if (!parsed.ok) {
       return { error: parsed.error.message, result: null };
     }
-    return {
-      error: null,
-      result: computeClosure(preset.attributes, preset.fds, parsed.value),
-    };
-  }, [demo.kind, preset, closureInput]);
+    try {
+      return {
+        error: null,
+        result: computeClosure(activeSchema.attributes, activeSchema.fds, parsed.value),
+      };
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : 'Lỗi tính bao đóng.', result: null };
+    }
+  }, [demo.kind, activeSchema, closureInput]);
 
   const keysOutput = useMemo(() => {
-    if (demo.kind !== 'candidate_keys' || !preset) return null;
-    return findAllCandidateKeys(preset.attributes, preset.fds);
-  }, [demo.kind, preset]);
+    if (demo.kind !== 'candidate_keys' || activeSchema.error || activeSchema.attributes.length === 0) {
+      return null;
+    }
+    try {
+      return {
+        error: null,
+        result: findAllCandidateKeys(activeSchema.attributes, activeSchema.fds),
+      };
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : 'Vượt giới hạn tìm khóa.', result: null };
+    }
+  }, [demo.kind, activeSchema]);
 
   const minimalCoverOutput = useMemo(() => {
-    if (demo.kind !== 'minimal_cover' || !preset) return null;
-    return findMinimalCover(preset.attributes, preset.fds);
-  }, [demo.kind, preset]);
+    if (demo.kind !== 'minimal_cover' || activeSchema.error || activeSchema.attributes.length === 0) {
+      return null;
+    }
+    try {
+      return {
+        error: null,
+        result: findMinimalCover(activeSchema.attributes, activeSchema.fds),
+      };
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : 'Lỗi tính phủ tối thiểu.', result: null };
+    }
+  }, [demo.kind, activeSchema]);
 
   const chaseOutput = useMemo(() => {
-    if (demo.kind !== 'chase' || !preset || !preset.decomposition) return null;
-    return testLosslessJoinChase(preset.attributes, preset.fds, preset.decomposition);
-  }, [demo.kind, preset]);
+    if (
+      demo.kind !== 'chase' ||
+      activeSchema.error ||
+      activeSchema.attributes.length === 0 ||
+      !activeSchema.decomposition
+    ) {
+      return null;
+    }
+    try {
+      return {
+        error: null,
+        result: testLosslessJoinChase(
+          activeSchema.attributes,
+          activeSchema.fds,
+          activeSchema.decomposition,
+        ),
+      };
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : 'Vượt giới hạn Chase.', result: null };
+    }
+  }, [demo.kind, activeSchema]);
+
+  const normalFormOutput = useMemo(() => {
+    if (demo.kind !== 'normal_form' || activeSchema.error || activeSchema.attributes.length === 0) {
+      return null;
+    }
+    try {
+      return {
+        error: null,
+        result: evaluateNormalForms(activeSchema.attributes, activeSchema.fds, {
+          assumed1NF: true,
+        }),
+      };
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : 'Lỗi phân tích dạng chuẩn.', result: null };
+    }
+  }, [demo.kind, activeSchema]);
 
   if (!preset) return null;
 
-  const fdLatex = preset.fds
+  const fdLatex = activeSchema.fds
     .map((f) => `${f.lhs.join('')} \\to ${f.rhs.join('')}`)
     .join(',\\; ');
 
@@ -90,9 +241,19 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
         }}
       >
         <div className="section-label" style={{ marginBottom: 0 }}>
-          Thử nghiệm trực tiếp bằng FD Engine
+          Công cụ tương tác · FD Engine
         </div>
-        <StatusIndicator tone="info" label="Tính toán kiểm chứng" dot={false} />
+        <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <Button
+            variant={customMode ? 'primary' : 'secondary'}
+            size="sm"
+            onClick={() => setCustomMode((v) => !v)}
+          >
+            <Edit3 size={13} />
+            <span>{customMode ? 'Đang tự nhập dữ kiện' : 'Tự nhập U và F'}</span>
+          </Button>
+          <StatusIndicator tone="info" label="Chạy trực tiếp tại trình duyệt" dot={false} />
+        </div>
       </div>
 
       {demo.presets.length > 1 && (
@@ -100,7 +261,7 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
           {demo.presets.map((p, idx) => (
             <Button
               key={p.label}
-              variant={idx === presetIdx ? 'primary' : 'secondary'}
+              variant={!customMode && idx === presetIdx ? 'primary' : 'secondary'}
               size="sm"
               onClick={() => handleSelectPreset(idx)}
             >
@@ -110,33 +271,78 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
         </div>
       )}
 
-      <div
-        style={{
-          padding: '0.65rem 0.85rem',
-          borderRadius: 'var(--radius-sm)',
-          border: '1px solid var(--border-default)',
-          backgroundColor: 'var(--bg-canvas)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.35rem',
-        }}
-      >
-        <div className="math-block-wrap">
-          <KatexFormula latex={`U = \\{${preset.attributes.join(', ')}\\}`} />
-        </div>
-        <div className="math-block-wrap">
-          <KatexFormula latex={`F = \\{${fdLatex}\\}`} />
-        </div>
-        {preset.decomposition && (
-          <div className="math-block-wrap">
-            <KatexFormula
-              latex={`\\rho = (${preset.decomposition.map((r, i) => `R_${i + 1}(${r.join('')})`).join(',\\; ')})`}
+      {customMode && (
+        <div
+          style={{
+            display: 'grid',
+            gap: '0.65rem',
+            padding: '0.75rem',
+            borderRadius: 'var(--radius-sm)',
+            border: '1px solid var(--border-default)',
+            backgroundColor: 'var(--bg-subtle)',
+          }}
+        >
+          <Input
+            label="Tập thuộc tính U (tối đa 14 thuộc tính, cách nhau dấu phẩy)"
+            mono
+            value={customU}
+            onChange={(e) => setCustomU(e.target.value)}
+            placeholder="A, B, C, D"
+          />
+          <Textarea
+            label="Tập phụ thuộc hàm F (mỗi dòng 1 PTH dạng AB -> C)"
+            mono
+            rows={3}
+            value={customF}
+            onChange={(e) => setCustomF(e.target.value)}
+          />
+          {demo.kind === 'chase' && (
+            <Input
+              label="Phép tách ρ (cách nhau dấu ';')"
+              mono
+              value={customDecomp}
+              onChange={(e) => {
+                setCustomDecomp(e.target.value);
+                setChaseStepIdx(0);
+              }}
+              placeholder="AB; BC; CD"
             />
-          </div>
-        )}
-      </div>
+          )}
+          {activeSchema.error && (
+            <FeedbackMessage tone="warning">{activeSchema.error}</FeedbackMessage>
+          )}
+        </div>
+      )}
 
-      {demo.kind === 'closure' && (
+      {!activeSchema.error && (
+        <div
+          style={{
+            padding: '0.65rem 0.85rem',
+            borderRadius: 'var(--radius-sm)',
+            border: '1px solid var(--border-default)',
+            backgroundColor: 'var(--bg-canvas)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.35rem',
+          }}
+        >
+          <div className="math-block-wrap">
+            <KatexFormula latex={`U = \\{${activeSchema.attributes.join(', ')}\\}`} />
+          </div>
+          <div className="math-block-wrap">
+            <KatexFormula latex={`F = \\{${fdLatex || '\\varnothing'}\\}`} />
+          </div>
+          {activeSchema.decomposition && (
+            <div className="math-block-wrap">
+              <KatexFormula
+                latex={`\\rho = (${activeSchema.decomposition.map((r, i) => `R_${i + 1}(${r.join('')})`).join(',\\; ')})`}
+              />
+            </div>
+          )}
+        </div>
+      )}
+
+      {demo.kind === 'closure' && !activeSchema.error && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
             <div style={{ flex: '1 1 220px' }}>
@@ -149,7 +355,7 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
               />
             </div>
             <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-              {preset.attributes.slice(0, 4).map((attr) => (
+              {activeSchema.attributes.slice(0, 4).map((attr) => (
                 <Button
                   key={attr}
                   variant="secondary"
@@ -207,7 +413,7 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
         </div>
       )}
 
-      {demo.kind === 'candidate_keys' && keysOutput && (
+      {demo.kind === 'candidate_keys' && keysOutput?.result && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
           <div
             style={{
@@ -221,7 +427,9 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
                 Tập nguồn (TN)
               </div>
               <div className="font-mono">
-                {keysOutput.partition.tn.length ? `{${keysOutput.partition.tn.join(', ')}}` : '∅'}
+                {keysOutput.result.partition.tn.length
+                  ? `{${keysOutput.result.partition.tn.join(', ')}}`
+                  : '∅'}
               </div>
             </div>
             <div className="section-block" style={{ padding: '0.6rem 0.75rem' }}>
@@ -229,7 +437,9 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
                 Tập đích (TĐ)
               </div>
               <div className="font-mono">
-                {keysOutput.partition.td.length ? `{${keysOutput.partition.td.join(', ')}}` : '∅'}
+                {keysOutput.result.partition.td.length
+                  ? `{${keysOutput.result.partition.td.join(', ')}}`
+                  : '∅'}
               </div>
             </div>
             <div className="section-block" style={{ padding: '0.6rem 0.75rem' }}>
@@ -237,7 +447,9 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
                 Trung gian (TG)
               </div>
               <div className="font-mono">
-                {keysOutput.partition.tg.length ? `{${keysOutput.partition.tg.join(', ')}}` : '∅'}
+                {keysOutput.result.partition.tg.length
+                  ? `{${keysOutput.result.partition.tg.join(', ')}}`
+                  : '∅'}
               </div>
             </div>
           </div>
@@ -245,47 +457,69 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
           <FeedbackMessage tone="success">
             Tất cả khóa ứng viên:{' '}
             <strong className="font-mono">
-              {keysOutput.keys.map((k) => k.join('')).join(', ')}
+              {keysOutput.result.keys.map((k) => k.join('')).join(', ')}
             </strong>{' '}
-            (đã kiểm tra {keysOutput.testedSubsetsCount} tổ hợp từ TG, cắt tỉa{' '}
-            {keysOutput.prunedSubsetsCount} siêu khóa không tối tiểu).
+            (đã kiểm tra {keysOutput.result.testedSubsetsCount} tổ hợp từ TG, cắt tỉa{' '}
+            {keysOutput.result.prunedSubsetsCount} siêu khóa không tối tiểu).
           </FeedbackMessage>
         </div>
       )}
 
-      {demo.kind === 'minimal_cover' && minimalCoverOutput && (
+      {demo.kind === 'minimal_cover' && minimalCoverOutput?.result && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: 'var(--text-sm)' }}>
           <div>
             <strong>Bước 1 (Tách vế phải):</strong>{' '}
             <span className="font-mono">
-              {minimalCoverOutput.splitFds.map((f) => formatFd(f)).join('; ')}
+              {minimalCoverOutput.result.splitFds.map((f) => formatFd(f)).join('; ')}
             </span>
           </div>
           <div>
             <strong>Bước 2 (Sau rút gọn vế trái):</strong>{' '}
             <span className="font-mono">
-              {minimalCoverOutput.afterLhsReduction.map((f) => formatFd(f)).join('; ')}
+              {minimalCoverOutput.result.afterLhsReduction.map((f) => formatFd(f)).join('; ')}
             </span>
           </div>
           <FeedbackMessage tone="success">
             <strong>Bước 3 — Phủ tối thiểu Fc:</strong>{' '}
             <span className="font-mono">
-              {'{' + minimalCoverOutput.minimalCover.map((f) => formatFd(f)).join('; ') + '}'}
+              {'{' + minimalCoverOutput.result.minimalCover.map((f) => formatFd(f)).join('; ') + '}'}
             </span>
           </FeedbackMessage>
         </div>
       )}
 
-      {demo.kind === 'chase' && chaseOutput && (
+      {demo.kind === 'normal_form' && normalFormOutput?.result && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: 'var(--text-sm)' }}>
+          <div>
+            <strong>Các khóa ứng viên:</strong>{' '}
+            <span className="font-mono">
+              {normalFormOutput.result.candidateKeys.map((k) => k.join('')).join(', ')}
+            </span>
+          </div>
+          <div>
+            <strong>Thuộc tính khóa (prime):</strong>{' '}
+            <span className="font-mono">
+              {normalFormOutput.result.primeAttributes.join(', ') || '∅'}
+            </span>
+          </div>
+          <FeedbackMessage tone="success">
+            <strong>Dạng chuẩn cao nhất (giả định 1NF):</strong>{' '}
+            <span className="font-mono">{normalFormOutput.result.highestNf}</span>
+          </FeedbackMessage>
+        </div>
+      )}
+
+      {demo.kind === 'chase' && chaseOutput?.result && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
           {(() => {
-            const totalSteps = chaseOutput.steps.length;
+            const chaseRes = chaseOutput.result;
+            const totalSteps = chaseRes.steps.length;
             const clampedIdx = Math.min(chaseStepIdx, totalSteps);
-            const activeStep = clampedIdx > 0 ? chaseOutput.steps[clampedIdx - 1] : null;
+            const activeStep = clampedIdx > 0 ? chaseRes.steps[clampedIdx - 1] : null;
             const matrix =
               clampedIdx === 0
-                ? chaseOutput.initialMatrix
-                : activeStep?.matrixSnapshot ?? chaseOutput.finalMatrix;
+                ? chaseRes.initialMatrix
+                : activeStep?.matrixSnapshot ?? chaseRes.finalMatrix;
 
             const changedCoords = new Set(
               (activeStep?.changes ?? []).map((c) => `${c.row1Based - 1}:${c.colAttribute}`),
@@ -358,7 +592,7 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
                     <thead>
                       <tr>
                         <th className="chase-sticky-col">Lược đồ</th>
-                        {chaseOutput.attributes.map((attr) => (
+                        {chaseRes.attributes.map((attr) => (
                           <th key={attr}>{attr}</th>
                         ))}
                       </tr>
@@ -377,10 +611,10 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
                                 whiteSpace: 'nowrap',
                               }}
                             >
-                              R{rIdx + 1}({chaseOutput.decomposition[rIdx]?.join('')})
+                              R{rIdx + 1}({chaseRes.decomposition[rIdx]?.join('')})
                             </td>
                             {row.map((val, cIdx) => {
-                              const attr = chaseOutput.attributes[cIdx];
+                              const attr = chaseRes.attributes[cIdx];
                               const changed = changedCoords.has(`${rIdx}:${attr}`);
                               const isA = val.startsWith('a');
                               return (
@@ -403,7 +637,7 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
                                     fontWeight: isA || changed ? 600 : 400,
                                   }}
                                 >
-                                  {val}
+                                  <ChaseSubscriptCell value={val} />
                                 </td>
                               );
                             })}
@@ -415,12 +649,12 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
                 </div>
 
                 {clampedIdx === totalSteps && (
-                  <FeedbackMessage tone={chaseOutput.isLossless ? 'success' : 'warning'}>
-                    {chaseOutput.isLossless ? (
+                  <FeedbackMessage tone={chaseRes.isLossless ? 'success' : 'warning'}>
+                    {chaseRes.isLossless ? (
                       <>
                         Kết luận: <strong>Không mất mát thông tin</strong> — các hàng toàn{' '}
                         <span className="font-mono">a</span>:{' '}
-                        <strong>hàng {chaseOutput.allARowNumbers1Based.join(', ')}</strong>.
+                        <strong>hàng {chaseRes.allARowNumbers1Based.join(', ')}</strong>.
                       </>
                     ) : (
                       <>

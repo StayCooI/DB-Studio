@@ -524,7 +524,10 @@ export interface QuestionDraft {
   answerInput: string;
   scratchpad: string;
   chaseGrid?: string[][];
+  tnTgTd?: { tn: string; td: string; tg: string };
   selfCheckedRubricIds?: string[];
+  selfAssessmentStatus?: 'passed' | 'needs_review';
+  dependentSourceInput?: string;
   revealedHintLevel: 0 | 1 | 2 | 3;
   collapsedHints: Record<1 | 2 | 3, boolean>;
   bookmarked: boolean;
@@ -532,6 +535,102 @@ export interface QuestionDraft {
   lastCheckMessage?: string;
   previousCheck?: DraftPreviousCheck;
   updatedAt: number;
+}
+
+export type MistakeReviewStatus = 'unresolved' | 'reviewing' | 'reviewed';
+
+export interface MistakeHistoryEntry {
+  answer: string;
+  feedback: string;
+  timestamp: number;
+  context: 'practice' | 'mock_exam';
+}
+
+export interface MistakeRecord {
+  questionId: string;
+  sourceLabel: string;
+  topicIds: string[];
+  questionType: Chapter4Question['type'];
+  difficulty: 'basic' | 'exam' | 'advanced';
+  submittedAnswer: string;
+  gradingFeedback: string;
+  wrongCount: number;
+  lastWrongAt: number;
+  wrongHistory: MistakeHistoryEntry[];
+  reviewStatus: MistakeReviewStatus;
+  personalNote: string;
+  lastPracticedCorrectAt?: number;
+}
+
+export interface MockExamQuestionSnapshot {
+  questionId: string;
+  answerInput: string;
+  status: DraftCheckStatus | 'unanswered';
+  feedback: string;
+  isPartialFinalOnly: boolean;
+  isPureManualReview: boolean;
+  dependentSourceInput?: string;
+}
+
+export interface MockExamOfficialGroupScore {
+  parentId: string;
+  questionNumber: string;
+  officialPoints: number | null;
+  earnedPoints: number | null;
+  statusLabel: string;
+}
+
+export interface MockExamTypeBreakdown {
+  total: number;
+  correct: number;
+  incorrect: number;
+  partial: number;
+  manual: number;
+  blank: number;
+  invalid: number;
+}
+
+export interface MockExamSnapshotResult {
+  correctCount: number;
+  incorrectCount: number;
+  blankCount: number;
+  partialCount: number;
+  manualReviewCount: number;
+  invalidInputCount: number;
+  autoGradableTotal: number;
+  elapsedSeconds: number;
+  determinedEarnedPoints: number | null;
+  determinedMaxPoints: number | null;
+  undeterminedNote: string | null;
+  groupScores: MockExamOfficialGroupScore[];
+  byType: Record<string, MockExamTypeBreakdown>;
+  perQuestion: Record<string, MockExamQuestionSnapshot>;
+}
+
+export interface MockExamSession {
+  sessionId: string;
+  examId: string;
+  examTitle: string;
+  isSynthetic: boolean;
+  status: 'in_progress' | 'submitted';
+  durationMinutes: number;
+  startedAt: number;
+  deadlineAt: number;
+  submittedAt?: number;
+  activeQuestionId: string;
+  flaggedQuestionIds: string[];
+  answers: Record<string, string>;
+  chaseGrids: Record<string, string[][]>;
+  scratchpads: Record<string, string>;
+  selfCheckedRubrics: Record<string, string[]>;
+  selfAssessments?: Record<string, 'passed' | 'needs_review'>;
+  snapshot?: MockExamSnapshotResult;
+}
+
+export interface LessonProgressRecord {
+  articleId: string;
+  openedAt: number;
+  markedReadAt?: number;
 }
 
 export interface SqlDraft {

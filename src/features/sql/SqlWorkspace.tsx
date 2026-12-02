@@ -243,10 +243,10 @@ export function SqlWorkspace({
             variant="secondary"
             size="sm"
             disabled
-            title="Cần backend Local MySQL Runner (Phase 3)"
+            title="Chưa khả dụng trong bản ôn thi GK2 Chương 4"
           >
             <Play size={14} />
-            <span>Chạy trên MySQL (Phase 3)</span>
+            <span>Chạy MySQL (Chưa khả dụng)</span>
           </Button>
         </div>
       </div>
@@ -254,7 +254,7 @@ export function SqlWorkspace({
       <div className="sql-editor-shell">
         <div className="sql-editor-bar">
           <span className="font-mono">
-            SQL Editor Placeholder · Phase 1 (Monaco Editor sẽ thay thế ở Phase 3)
+            Trình soạn thảo SQL nháp (MySQL 8.4 — chỉ lưu nháp cục bộ)
           </span>
           {draft.uploadedFileName && (
             <span className="font-mono" style={{ color: 'var(--accent)' }}>
@@ -263,7 +263,7 @@ export function SqlWorkspace({
           )}
         </div>
         <textarea
-          aria-label="Trình soạn thảo SQL placeholder"
+          aria-label="Trình soạn thảo SQL nháp"
           className="sql-editor-textarea"
           spellCheck={false}
           value={draft.code}
@@ -276,17 +276,17 @@ export function SqlWorkspace({
         activeId={rightTab}
         onChange={setRightTab}
         items={[
-          { id: 'execution', label: 'Kết quả thực thi' },
+          { id: 'execution', label: 'Trạng thái' },
           { id: 'expected', label: 'Kết quả mong đợi' },
           { id: 'rubric', label: 'Tự kiểm tra & Mẫu' },
         ]}
       />
 
       {rightTab === 'execution' && (
-        <FeedbackMessage tone="info">
-          <strong>Chưa thực thi SQL trong Phase 1.</strong> Backend Fastify + MySQL 8.4 Sandbox sẽ
-          được kết nối ở Phase 3. Trình soạn thảo phía trên vẫn lưu nháp tự động và đọc được file{' '}
-          <code>.sql</code> cục bộ để bạn thử bố cục làm bài.
+        <FeedbackMessage tone="warning">
+          <strong>SQL Lab chưa khả dụng trong bản ôn thi GK2.</strong> Phiên bản hiện tại tập trung
+          hoàn chỉnh cho kỳ thi Giữa kỳ 2 (Chương 4). Bạn vẫn có thể xem trước cấu trúc bài thực
+          hành và lưu nháp file <code>.sql</code> cục bộ.
         </FeedbackMessage>
       )}
 

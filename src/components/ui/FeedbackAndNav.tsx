@@ -35,23 +35,24 @@ interface SourceLabelProps {
 export function SourceLabel({ source }: SourceLabelProps) {
   const parts: string[] = [];
   if (source.exam) parts.push(source.exam);
-  if (source.year) parts.push(source.year);
+  if (source.year) parts.push(`Năm ${source.year}`);
   if (source.shift) parts.push(source.shift);
+  if (source.page != null) parts.push(`Trang ${source.page}`);
   if (source.questionNumber) parts.push(source.questionNumber);
 
-  const isDemo = source.isSynthetic && !source.exam;
+  const isSynthetic = source.isSynthetic;
   const text =
     parts.length > 0
-      ? parts.join(' / ')
-      : isDemo
+      ? parts.join(' · ')
+      : isSynthetic
         ? source.derivedFrom
-          ? 'Biến thể tự biên soạn'
-          : 'Mẫu minh họa Phase 1'
+          ? `Biến thể tự biên soạn (từ ${source.derivedFrom})`
+          : 'Biến thể tự biên soạn'
         : source.note ?? 'Chưa rõ nguồn';
 
   return (
     <span
-      className={`ui-source-label ${isDemo ? 'ui-source-label--demo' : ''}`.trim()}
+      className={`ui-source-label ${isSynthetic ? 'ui-source-label--demo' : ''}`.trim()}
       title={source.note ?? undefined}
     >
       <FileText size={13} aria-hidden="true" />
@@ -126,7 +127,7 @@ export interface QuestionNavItem {
   id: string;
   shortLabel: string;
   title: string;
-  status?: DraftCheckStatus;
+  status?: DraftCheckStatus | 'in_progress';
   bookmarked?: boolean;
 }
 
@@ -146,7 +147,11 @@ export function QuestionNavigation({ items, activeId, onSelect }: QuestionNaviga
             ? 'q-rail-item--correct'
             : item.status === 'incorrect'
               ? 'q-rail-item--incorrect'
-              : '';
+              : item.status === 'partial' || item.status === 'manual_review'
+                ? 'q-rail-item--partial'
+                : item.status === 'in_progress'
+                  ? 'q-rail-item--in-progress'
+                  : '';
         const statusDesc =
           item.status === 'correct'
             ? 'Đúng'
@@ -158,7 +163,9 @@ export function QuestionNavigation({ items, activeId, onSelect }: QuestionNaviga
                   ? 'Đúng một phần'
                   : item.status === 'manual_review'
                     ? 'Cần tự đối chiếu'
-                    : 'Chưa làm';
+                    : item.status === 'in_progress'
+                      ? 'Đang làm'
+                      : 'Chưa làm';
         return (
           <button
             key={item.id}

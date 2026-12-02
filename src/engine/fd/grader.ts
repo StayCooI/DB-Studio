@@ -112,12 +112,7 @@ function gradeWorkedSolution(
           allowEmptyLhs: options?.allowEmptyLhs,
         });
         if (!parsed.ok) {
-          criteria.push({
-            id: item.id,
-            label: item.description,
-            passed: false,
-            detail: parsed.error.message,
-          });
+          return parseErrorToGradeResult(parsed.error);
         } else {
           const check = validateMinimalCover(attrs, fds, parsed.value, options);
           autoTrace = findMinimalCover(attrs, fds, options);
@@ -134,12 +129,7 @@ function gradeWorkedSolution(
           allowEmpty: Boolean(options?.allowEmptyLhs),
         });
         if (!parsed.ok) {
-          criteria.push({
-            id: item.id,
-            label: item.description,
-            passed: false,
-            detail: parsed.error.message,
-          });
+          return parseErrorToGradeResult(parsed.error);
         } else {
           const ok = isCandidateKey(attrs, fds, parsed.value, options);
           autoTrace = findAllCandidateKeys(attrs, fds, options);
@@ -156,12 +146,7 @@ function gradeWorkedSolution(
           allowEmpty: targetSet.length === 0,
         });
         if (!parsed.ok) {
-          criteria.push({
-            id: item.id,
-            label: item.description,
-            passed: false,
-            detail: parsed.error.message,
-          });
+          return parseErrorToGradeResult(parsed.error);
         } else {
           const closureRes = computeClosure(attrs, fds, targetSet, options);
           autoTrace = closureRes;
@@ -177,12 +162,7 @@ function gradeWorkedSolution(
         const decomp = question.context.decomposition as string[][];
         const parsed = parseLosslessJoinInput(structuredText);
         if (!parsed.ok) {
-          criteria.push({
-            id: item.id,
-            label: item.description,
-            passed: false,
-            detail: parsed.error.message,
-          });
+          return parseErrorToGradeResult(parsed.error);
         } else {
           const chase = testLosslessJoinChase(attrs, fds, decomp, options);
           autoTrace = chase;
@@ -214,14 +194,29 @@ function gradeWorkedSolution(
     return sum + (c?.passed ? r.points : 0);
   }, 0);
 
+  if (autoCheckedTotal > 0 && autoCheckedPassed === 0) {
+    return {
+      status: 'incorrect',
+      scoreRatio: 0,
+      errorCode: 'MATHEMATICAL_MISMATCH',
+      feedback: 'Kết quả cuối chưa chính xác. Hãy kiểm tra lại các bước tính toán và đối chiếu rubric.',
+      criteria,
+      trace: options?.allowSolutionTrace ? autoTrace : null,
+      needsReview: true,
+      reviewReason: 'Kết quả cuối chưa khớp; cần sửa lại đáp án và đối chiếu cách trình bày.',
+    };
+  }
+
   return {
     status: 'manual_review',
     scoreRatio: totalPoints > 0 ? earnedPoints / totalPoints : null,
     errorCode: 'REQUIRES_MANUAL_RUBRIC',
     feedback:
       autoCheckedTotal > 0
-        ? `Kết quả cuối tự động kiểm tra đạt ${autoCheckedPassed}/${autoCheckedTotal} tiêu chí; phần lập luận tự luận cần tự đối chiếu theo rubric.`
-        : 'Câu tự luận dài cần tự đối chiếu từng bước theo rubric hoặc đáp án tham khảo.',
+        ? autoCheckedPassed === autoCheckedTotal
+          ? 'Kết quả cuối chính xác. Phần lập luận cần tự đối chiếu.'
+          : `Kết quả cuối tự động kiểm tra đạt ${autoCheckedPassed}/${autoCheckedTotal} tiêu chí; phần lập luận cần tự đối chiếu.`
+        : 'Câu tự luận dài cần tự đối chiếu từng bước theo rubric hoặc lời giải sau khi mở đáp án.',
     criteria,
     trace: options?.allowSolutionTrace ? autoTrace : null,
     needsReview: true,

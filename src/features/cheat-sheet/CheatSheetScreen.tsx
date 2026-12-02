@@ -76,7 +76,7 @@ export function CheatSheetScreen({ columns, onChangeColumns }: CheatSheetScreenP
             marginBottom: '0.9rem',
           }}
         >
-          <h2 style={{ fontSize: '1.15rem' }}>DB Studio — Phiếu tra cứu nhanh A4 (Mẫu Phase 1)</h2>
+          <h2 style={{ fontSize: '1.15rem' }}>DB Studio — Phiếu tra cứu nhanh A4</h2>
           <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
             IT3090 / IT3290E · MySQL 8.4
           </span>
