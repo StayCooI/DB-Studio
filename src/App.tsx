@@ -119,6 +119,12 @@ export function App() {
   const [mockExamSessions, setMockExamSessions] = useState<MockExamSession[]>([]);
   const [lessonProgress, setLessonProgress] = useState<Record<string, LessonProgressRecord>>({});
 
+  const activeInProgressExam = useMemo(
+    () => mockExamSessions.find((s) => s.status === 'in_progress') ?? null,
+    [mockExamSessions],
+  );
+  const isExamLocked = Boolean(activeInProgressExam);
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
@@ -132,10 +138,30 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => setRoute(readRouteFromHash());
+    if (isExamLocked) {
+      if (route !== 'mock-exam') {
+        setRoute('mock-exam');
+        setFocusMode(false);
+      }
+      if (window.location.hash !== '#/mock-exam') {
+        window.location.hash = '#/mock-exam';
+      }
+    }
+  }, [isExamLocked, route]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = readRouteFromHash();
+      if (isExamLocked && next !== 'mock-exam') {
+        setRoute('mock-exam');
+        window.location.hash = '#/mock-exam';
+        return;
+      }
+      setRoute(next);
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  }, [isExamLocked]);
 
   useEffect(() => {
     let active = true;
@@ -197,16 +223,24 @@ export function App() {
     };
   }, []);
 
-  const navigate = useCallback((nextRoute: AppRoute) => {
-    setRoute(nextRoute);
-    if (nextRoute !== 'practice' && nextRoute !== 'sql') {
-      setFocusMode(false);
-    }
-    if (nextRoute !== 'library') {
-      setReturnToPracticeFromLibrary(false);
-    }
-    window.location.hash = `#/${nextRoute}`;
-  }, []);
+  const navigate = useCallback(
+    (nextRoute: AppRoute) => {
+      if (isExamLocked && nextRoute !== 'mock-exam') {
+        setRoute('mock-exam');
+        window.location.hash = '#/mock-exam';
+        return;
+      }
+      setRoute(nextRoute);
+      if (nextRoute !== 'practice' && nextRoute !== 'sql') {
+        setFocusMode(false);
+      }
+      if (nextRoute !== 'library') {
+        setReturnToPracticeFromLibrary(false);
+      }
+      window.location.hash = `#/${nextRoute}`;
+    },
+    [isExamLocked],
+  );
 
   const handleSetTheme = useCallback((nextTheme: ThemeMode) => {
     setTheme(nextTheme);
@@ -357,6 +391,10 @@ export function App() {
 
   const handleOpenQuestionFromAnywhere = useCallback(
     (questionId: string) => {
+      if (isExamLocked) {
+        navigate('mock-exam');
+        return;
+      }
       const resolvedId = LEGACY_DEMO_REDIRECT[questionId] ?? questionId;
       if (CH4_BY_ID[resolvedId]) {
         // Switch filter pool to include the target question if current filter excludes it
@@ -378,24 +416,38 @@ export function App() {
       }
       navigate('practice');
     },
-    [handleSelectTheoryQuestion, navigate, theoryDrafts, mistakeRecords],
+    [handleSelectTheoryQuestion, isExamLocked, navigate, theoryDrafts, mistakeRecords],
   );
 
-  const handleOpenFullLesson = useCallback((articleId: string) => {
-    setActiveArticleId(articleId);
-    setReturnToPracticeFromLibrary(true);
-    setRoute('library');
-    setFocusMode(false);
-    window.location.hash = '#/library';
-  }, []);
+  const handleOpenFullLesson = useCallback(
+    (articleId: string) => {
+      if (isExamLocked) {
+        navigate('mock-exam');
+        return;
+      }
+      setActiveArticleId(articleId);
+      setReturnToPracticeFromLibrary(true);
+      setRoute('library');
+      setFocusMode(false);
+      window.location.hash = '#/library';
+    },
+    [isExamLocked, navigate],
+  );
 
-  const handleOpenLessonFromAnywhere = useCallback((articleId: string) => {
-    setActiveArticleId(articleId);
-    setReturnToPracticeFromLibrary(false);
-    setRoute('library');
-    setFocusMode(false);
-    window.location.hash = '#/library';
-  }, []);
+  const handleOpenLessonFromAnywhere = useCallback(
+    (articleId: string) => {
+      if (isExamLocked) {
+        navigate('mock-exam');
+        return;
+      }
+      setActiveArticleId(articleId);
+      setReturnToPracticeFromLibrary(false);
+      setRoute('library');
+      setFocusMode(false);
+      window.location.hash = '#/library';
+    },
+    [isExamLocked, navigate],
+  );
 
   const handleChangeCheatColumns = useCallback((cols: 1 | 2) => {
     setCheatColumns(cols);
@@ -451,6 +503,9 @@ export function App() {
   );
 
   const statusBadge = useMemo(() => {
+    if (isExamLocked) {
+      return { label: 'Đang thi thử · Đã khóa điều hướng', tone: 'warning' as const };
+    }
     switch (route) {
       case 'practice':
         return { label: 'Ngân hàng GK2 · 81 câu xác minh', tone: 'info' as const };
@@ -469,7 +524,7 @@ export function App() {
       case 'settings':
         return { label: 'Cấu hình cục bộ · IndexedDB', tone: 'neutral' as const };
     }
-  }, [route]);
+  }, [isExamLocked, route]);
 
   const isWorkspaceRoute = route === 'practice' || route === 'sql' || route === 'mock-exam';
   const supportsFocusMode = route === 'practice' || route === 'sql';
@@ -487,6 +542,7 @@ export function App() {
       supportsFocusMode={supportsFocusMode}
       isWorkspaceRoute={isWorkspaceRoute}
       statusBadge={statusBadge}
+      examLocked={isExamLocked}
     >
       {route === 'roadmap' && (
         <RoadmapScreen

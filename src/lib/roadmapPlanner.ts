@@ -12,7 +12,7 @@ import {
   isPartialFinalOnlyQuestion,
   isPureManualReviewQuestion,
 } from './demoGrader';
-import { daysUntilDate } from './dateUtils';
+import { daysUntilDate, getLocalDateString, parseLocalDate } from './dateUtils';
 
 export interface Gk2RoadmapDayConfig {
   day: number;
@@ -81,8 +81,11 @@ export interface RoadmapDayProgress {
   status: DayStatus;
   lessonsReadCount: number;
   lessonsTotal: number;
-  questionsAttemptedCount: number;
+  questionsInProgressCount: number;
+  questionsGradedCount: number;
   questionsCorrectCount: number;
+  questionsIncorrectCount: number;
+  questionsPartialCount: number;
   questionsManualReviewedCount: number;
   questionsTotal: number;
   mockExamsSubmittedCount: number;
@@ -114,16 +117,28 @@ export function computeGk2RoadmapProgress(params: {
           q.topicIds.some((t) => config.topicIds.includes(t)),
         );
 
-    let attempted = 0;
+    let inProgress = 0;
+    let graded = 0;
     let correct = 0;
+    let incorrect = 0;
+    let partial = 0;
     let selfAssessed = 0;
     let firstUnfinishedId: string | null = null;
 
     for (const q of matchingQuestions) {
       const d = drafts[q.id];
       const eff = getEffectivePracticeStatus(q, d);
-      if (eff !== 'unstarted') attempted += 1;
+      if (eff === 'in_progress') {
+        inProgress += 1;
+      } else if (eff !== 'unstarted') {
+        // Only count actually checked/submitted questions into `graded`, never drafts or bookmarks
+        graded += 1;
+      }
+
       if (eff === 'correct') correct += 1;
+      else if (eff === 'incorrect') incorrect += 1;
+      else if (eff === 'partial') partial += 1;
+
       if (
         (isPartialFinalOnlyQuestion(q) || isPureManualReviewQuestion(q)) &&
         d?.selfAssessmentStatus === 'passed'
@@ -141,7 +156,6 @@ export function computeGk2RoadmapProgress(params: {
         status = 'completed';
       } else if (
         submittedExamsCount > 0 ||
-        mockExamSessions.length > 0 ||
         Object.keys(mistakeRecords).length > 0
       ) {
         status = 'in_progress';
@@ -149,10 +163,11 @@ export function computeGk2RoadmapProgress(params: {
     } else {
       const allLessonsRead =
         config.knowledgeIds.length === 0 || lessonsReadCount >= config.knowledgeIds.length;
-      const enoughPractice = correct >= Math.min(3, matchingQuestions.length);
-      if (allLessonsRead && enoughPractice) {
+      const enoughPassed =
+        correct + selfAssessed >= Math.min(3, matchingQuestions.length);
+      if (allLessonsRead && enoughPassed) {
         status = 'completed';
-      } else if (lessonsReadCount > 0 || attempted > 0) {
+      } else if (lessonsReadCount > 0 || graded > 0) {
         status = 'in_progress';
       }
     }
@@ -162,8 +177,11 @@ export function computeGk2RoadmapProgress(params: {
       status,
       lessonsReadCount,
       lessonsTotal: config.knowledgeIds.length,
-      questionsAttemptedCount: attempted,
+      questionsInProgressCount: inProgress,
+      questionsGradedCount: graded,
       questionsCorrectCount: correct,
+      questionsIncorrectCount: incorrect,
+      questionsPartialCount: partial,
       questionsManualReviewedCount: selfAssessed,
       questionsTotal: matchingQuestions.length,
       mockExamsSubmittedCount: submittedExamsCount,
@@ -178,28 +196,30 @@ export function computeGk2RoadmapProgress(params: {
 }
 
 /**
- * Computes the adaptive recommended GK2 day (1..7) from studyStartDate and configured GK2 exam date.
+ * Computes the adaptive recommended GK2 day (1..7) using local calendar dates
+ * (never UTC ISO strings that can shift day boundaries).
  */
 export function computeRecommendedGk2Day(
   studyStartDate: string,
   gk2ExamDate: string,
   progress: RoadmapDayProgress[],
+  now: Date = new Date(),
 ): { currentDay: number; scheduledDay: number; daysRemaining: number; totalStudyWindowDays: number } {
-  const daysRemaining = daysUntilDate(gk2ExamDate) ?? 0;
-  const startMs = new Date(`${studyStartDate}T00:00:00`).getTime();
-  const examMs = new Date(`${gk2ExamDate}T00:00:00`).getTime();
-  const todayStr = new Date().toISOString().slice(0, 10);
-  const todayMs = new Date(`${todayStr}T00:00:00`).getTime();
+  const daysRemaining = daysUntilDate(gk2ExamDate, now) ?? 0;
+  const startDate = parseLocalDate(studyStartDate);
+  const examDate = parseLocalDate(gk2ExamDate);
+  const todayLocal = parseLocalDate(getLocalDateString(now))!;
 
-  const totalStudyWindowDays = Math.max(
-    1,
-    Math.round((examMs - startMs) / (24 * 60 * 60 * 1000)),
-  );
-  const elapsedDays = Math.max(0, Math.round((todayMs - startMs) / (24 * 60 * 60 * 1000)));
+  const totalStudyWindowDays =
+    startDate && examDate
+      ? Math.max(1, Math.round((examDate.getTime() - startDate.getTime()) / 86_400_000))
+      : 7;
+  const elapsedDays = startDate
+    ? Math.max(0, Math.round((todayLocal.getTime() - startDate.getTime()) / 86_400_000))
+    : 0;
   const ratio = Math.min(1, elapsedDays / totalStudyWindowDays);
   const scheduledDay = Math.min(7, Math.max(1, Math.floor(ratio * 7) + 1));
 
-  // Recommend the next incomplete day (or scheduledDay if ahead)
   const firstIncomplete = progress.find((p) => p.status !== 'completed');
   const currentDay = firstIncomplete ? Math.max(firstIncomplete.config.day, scheduledDay) : 7;
 

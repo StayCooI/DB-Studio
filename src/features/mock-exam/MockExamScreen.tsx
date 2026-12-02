@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   Clock,
+  LogOut,
   Play,
   Plus,
   Send,
@@ -15,8 +16,12 @@ import type {
   QuestionDraft,
 } from '@/types/spec';
 import { CH4_BY_ID, CH4_EXAM_MANIFESTS } from '@/data/questionBank';
-import { evaluateMockExamSubmission } from '@/lib/mockExamScoring';
-import { formatVietnameseDate } from '@/lib/dateUtils';
+import {
+  OFFICIAL_SCORING_POLICY_VERSION,
+  computeOfficialScoringSummary,
+  evaluateMockExamSubmission,
+} from '@/lib/mockExamScoring';
+import { formatVietnameseDate, getLocalDateString } from '@/lib/dateUtils';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/FormControls';
 import {
@@ -80,6 +85,7 @@ export function MockExamScreen({
     return inProg?.sessionId ?? null;
   });
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
+  const [confirmExitOpen, setConfirmExitOpen] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [reviewQuestionId, setReviewQuestionId] = useState<string | null>(null);
   const [addedMistakeIds, setAddedMistakeIds] = useState<Record<string, boolean>>({});
@@ -159,6 +165,11 @@ export function MockExamScreen({
   }, [nowMs, activeSession?.sessionId, activeSession?.status]);
 
   const handleStartExam = (manifest: ExamManifest) => {
+    const existingInProgress = sessions.find((s) => s.status === 'in_progress');
+    if (existingInProgress) {
+      setActiveSessionId(existingInProgress.sessionId);
+      return;
+    }
     const durationMin = manifest.durationMinutes ?? chosenDurationMin;
     const now = Date.now();
     const session: MockExamSession = {
@@ -181,6 +192,33 @@ export function MockExamScreen({
     onSaveSession(session);
     setActiveSessionId(session.sessionId);
   };
+
+  if (activeSession && activeSession.status === 'in_progress' && (!activeManifest || activeQuestions.length === 0)) {
+    return (
+      <div className="page-container">
+        <FeedbackMessage tone="warning">
+          Không tìm thấy dữ liệu đề thi cho phiên hiện tại ({activeSession.examId}). Bấm nút dưới để
+          kết thúc phiên lỗi và khôi phục điều hướng bình thường.
+        </FeedbackMessage>
+        <div style={{ marginTop: '0.85rem' }}>
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => {
+              onSaveSession({
+                ...activeSession,
+                status: 'submitted',
+                submittedAt: Date.now(),
+              });
+              setActiveSessionId(null);
+            }}
+          >
+            Khôi phục điều hướng
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   /* ---------- VIEW 1: BEFORE EXAM (Selection + History) ---------- */
   if (!activeSession) {
@@ -483,6 +521,15 @@ export function MockExamScreen({
             </span>
 
             <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setConfirmExitOpen(true)}
+            >
+              <LogOut size={14} />
+              <span>Kết thúc phiên thi</span>
+            </Button>
+
+            <Button
               variant="primary"
               size="sm"
               onClick={() => setConfirmSubmitOpen(true)}
@@ -514,7 +561,7 @@ export function MockExamScreen({
           open={confirmSubmitOpen}
           onClose={() => setConfirmSubmitOpen(false)}
           title="Xác nhận nộp bài thi thử"
-          description={`Bạn đã nhập đáp án cho ${answeredCount}/${activeQuestions.length} câu. Sau khi nộp, kết quả snapshot sẽ được khóa và hiển thị lời giải chi tiết.`}
+          description={`Bạn đã nhập đáp án cho ${answeredCount}/${activeQuestions.length} câu. Sau khi nộp, kết quả snapshot sẽ được khóa, hiển thị lời giải chi tiết và mở lại điều hướng bình thường.`}
           footer={
             <>
               <Button variant="secondary" size="sm" onClick={() => setConfirmSubmitOpen(false)}>
@@ -535,12 +582,60 @@ export function MockExamScreen({
             <strong className="font-mono">{formatTimer(secondsLeft)}</strong>.
           </p>
         </Dialog>
+
+        <Dialog
+          open={confirmExitOpen}
+          onClose={() => setConfirmExitOpen(false)}
+          title="Xác nhận kết thúc phiên thi thử"
+          description="Khi kết thúc phiên thi, toàn bộ bài nháp hiện tại của bạn vẫn được giữ nguyên trong bản lưu kết quả và thanh điều hướng sẽ mở lại bình thường."
+          footer={
+            <>
+              <Button variant="secondary" size="sm" onClick={() => setConfirmExitOpen(false)}>
+                Quay lại làm bài
+              </Button>
+              <Button
+                variant="danger"
+                size="sm"
+                onClick={() => {
+                  setConfirmExitOpen(false);
+                  submitSessionNow(activeSession, activeManifest);
+                }}
+              >
+                Kết thúc & lưu bài hiện tại
+              </Button>
+            </>
+          }
+        >
+          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+            Bạn đã trả lời {answeredCount}/{activeQuestions.length} câu.
+          </p>
+        </Dialog>
       </div>
     );
   }
 
   /* ---------- VIEW 3: AFTER EXAM (Results Snapshot & Review) ---------- */
   const snapshot = activeSession.snapshot;
+  const officialDisplay = (() => {
+    if (!snapshot || !activeManifest) return null;
+    if (snapshot.scoringPolicyVersion === OFFICIAL_SCORING_POLICY_VERSION) {
+      return {
+        determinedEarnedPoints: snapshot.determinedEarnedPoints,
+        determinedMaxPoints: snapshot.determinedMaxPoints,
+        recordedOfficialMaxPoints: snapshot.recordedOfficialMaxPoints ?? null,
+        undeterminedMaxPoints: snapshot.undeterminedMaxPoints ?? null,
+        undeterminedNote: snapshot.undeterminedNote,
+        groupScores: snapshot.groupScores,
+        isMigratedPolicyView: false,
+      };
+    }
+    const recomputed = computeOfficialScoringSummary(activeManifest, snapshot.perQuestion);
+    return {
+      ...recomputed,
+      isMigratedPolicyView: true,
+    };
+  })();
+
   const activeReviewQ =
     activeQuestions.find((q) => q.id === reviewQuestionId) ?? activeQuestions[0];
   const activeReviewSnap = activeReviewQ ? snapshot?.perQuestion[activeReviewQ.id] : undefined;
@@ -573,7 +668,7 @@ export function MockExamScreen({
           </div>
           <h1>Kết quả thi thử · {activeSession.examTitle}</h1>
           <p className="page-subtitle">
-            Snapshot đã khóa lúc {formatVietnameseDate(new Date(activeSession.submittedAt ?? activeSession.startedAt).toISOString().slice(0, 10))} ·
+            Snapshot đã khóa lúc {formatVietnameseDate(getLocalDateString(new Date(activeSession.submittedAt ?? activeSession.startedAt)))} ·
             Thời gian làm bài: {formatDurationHuman(snapshot?.elapsedSeconds ?? 0)}.
           </p>
         </div>
@@ -597,12 +692,34 @@ export function MockExamScreen({
               )}
             </div>
 
-            {snapshot.determinedMaxPoints != null && snapshot.determinedEarnedPoints != null && (
-              <div style={{ fontSize: 'var(--text-sm)' }}>
-                <strong>Điểm phần có thang điểm gốc xác định:</strong>{' '}
-                <span className="font-mono">
-                  {snapshot.determinedEarnedPoints}/{snapshot.determinedMaxPoints} điểm
-                </span>
+            {officialDisplay && officialDisplay.recordedOfficialMaxPoints != null && (
+              <div style={{ display: 'grid', gap: '0.35rem', fontSize: 'var(--text-sm)' }}>
+                <div>
+                  <strong>Tổng điểm xác nhận được (máy chấm các nhóm đủ căn cứ):</strong>{' '}
+                  <span className="font-mono" style={{ fontWeight: 700, color: 'var(--accent)' }}>
+                    {officialDisplay.determinedEarnedPoints ?? 0} điểm
+                  </span>
+                  {officialDisplay.determinedMaxPoints != null &&
+                    officialDisplay.determinedMaxPoints > 0 && (
+                      <span style={{ color: 'var(--text-secondary)' }}>
+                        {' '}
+                        (trên {officialDisplay.determinedMaxPoints} điểm đã xác định)
+                      </span>
+                    )}
+                </div>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                  Tổng điểm có ghi trên đề gốc: {officialDisplay.recordedOfficialMaxPoints} điểm · Phần
+                  điểm còn lại:{' '}
+                  <strong>
+                    {officialDisplay.undeterminedNote ? 'chưa xác định' : 'đã xác định đầy đủ'}
+                  </strong>
+                </div>
+                {officialDisplay.isMigratedPolicyView && (
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                    Đáp án snapshot cũ được giữ nguyên; phần điểm hiển thị theo chính sách Phase{' '}
+                    {OFFICIAL_SCORING_POLICY_VERSION}.
+                  </div>
+                )}
               </div>
             )}
 
@@ -614,16 +731,16 @@ export function MockExamScreen({
               câu tự động đạt toàn phần.
             </div>
 
-            {snapshot.undeterminedNote && (
-              <FeedbackMessage tone="info">{snapshot.undeterminedNote}</FeedbackMessage>
+            {officialDisplay?.undeterminedNote && (
+              <FeedbackMessage tone="info">{officialDisplay.undeterminedNote}</FeedbackMessage>
             )}
 
-            {snapshot.groupScores.some((g) => g.officialPoints != null) && (
+            {officialDisplay && officialDisplay.groupScores.length > 0 && (
               <div style={{ display: 'grid', gap: '0.35rem', paddingTop: '0.45rem', borderTop: '1px solid var(--border-default)' }}>
                 <div className="section-label" style={{ marginBottom: 0 }}>
                   Đối chiếu thang điểm đề gốc
                 </div>
-                {snapshot.groupScores.map((g) => (
+                {officialDisplay.groupScores.map((g) => (
                   <div
                     key={g.parentId}
                     style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', fontSize: 'var(--text-xs)', flexWrap: 'wrap' }}

@@ -20,7 +20,12 @@ import {
   DEFAULT_PRACTICE_FILTERS,
   filterPracticeQuestions,
 } from '@/lib/practiceFilters';
-import { evaluateMockExamSubmission } from '@/lib/mockExamScoring';
+import {
+  computeOfficialScoringSummary,
+  evaluateMockExamSubmission,
+  OFFICIAL_SCORING_POLICY_VERSION,
+} from '@/lib/mockExamScoring';
+import { getLocalDateString } from '@/lib/dateUtils';
 import {
   markMistakePracticedCorrect,
   recordMistakeAttempt,
@@ -266,9 +271,9 @@ describe('Phase 2.4 Midterm MVP Acceptance Tests', () => {
     expect(invalidated!.previousCheck?.status).toBe('manual_review');
   });
 
-  it('implements official scoring policy on Khang 2021.2 without fabricating point splits or /10 totals', () => {
+  it('implements official scoring policy on Khang 2021.2 without assigning 0 to partially correct multi-part groups or fabricating /10 totals', () => {
     const m2021 = CH4_EXAM_BY_ID['exam-khang-gk2-2021-2'];
-    // Only q1a correct, q1b wrong, q2 correct, q3 correct -> C1 gets 0/5 (no half-split!), C2 gets 4/4, C3 null
+    // q1a correct, q1b wrong, q2 correct, q3 correct -> C1 earnedPoints = null (NOT 0!), C2 = 4/4, C3 = null
     const snap = evaluateMockExamSubmission(
       m2021,
       {
@@ -280,16 +285,42 @@ describe('Phase 2.4 Midterm MVP Acceptance Tests', () => {
       600,
     );
 
+    expect(snap.scoringPolicyVersion).toBe(OFFICIAL_SCORING_POLICY_VERSION);
     expect(snap.correctCount).toBe(3);
     expect(snap.incorrectCount).toBe(1);
     expect(snap.determinedEarnedPoints).toBe(4);
-    expect(snap.determinedMaxPoints).toBe(9);
+    expect(snap.determinedMaxPoints).toBe(4);
+    expect(snap.recordedOfficialMaxPoints).toBe(9);
+    expect(snap.undeterminedMaxPoints).toBe(5);
+    expect(snap.undeterminedNote).toContain('chưa xác định');
     expect(snap.undeterminedNote).toContain('Câu 3');
     expect(snap.groupScores[0].officialPoints).toBe(5);
-    expect(snap.groupScores[0].earnedPoints).toBe(0);
-    expect(snap.groupScores[0].statusLabel).toContain('không tự chia điểm lẻ');
+    expect(snap.groupScores[0].earnedPoints).toBeNull();
+    expect(snap.groupScores[0].statusLabel).toContain('chưa xác định điểm đạt được');
+    expect(snap.groupScores[1].earnedPoints).toBe(4);
     expect(snap.groupScores[2].officialPoints).toBeNull();
     expect(snap.groupScores[2].earnedPoints).toBeNull();
+
+    // When both q1a and q1b are completely correct, C1 confirms full 5 points
+    const fullC1 = evaluateMockExamSubmission(
+      m2021,
+      {
+        'ch4-khang-2021-2-q1a': 'ADE',
+        'ch4-khang-2021-2-q1b': 'AB -> G\nAB -> H\nAD -> B\nBG -> C\nBG -> K\nDG -> C\nDG -> H',
+        'ch4-khang-2021-2-q2': 'Không mất mát, dòng 4',
+        'ch4-khang-2021-2-q3': 'opt-d',
+      },
+      600,
+    );
+    expect(fullC1.groupScores[0].earnedPoints).toBe(5);
+    expect(fullC1.determinedEarnedPoints).toBe(9);
+    expect(fullC1.determinedMaxPoints).toBe(9);
+
+    // Re-evaluating an old snapshot's perQuestion keeps answers untouched while correcting groupScores
+    const recomputed = computeOfficialScoringSummary(m2021, snap.perQuestion);
+    expect(recomputed.groupScores[0].earnedPoints).toBeNull();
+    expect(recomputed.determinedEarnedPoints).toBe(4);
+    expect(recomputed.recordedOfficialMaxPoints).toBe(9);
 
     // Synthetic exam has no official points and is labeled synthetic
     const mSyn = CH4_EXAM_BY_ID['exam-synthetic-ch4-gk2'];
@@ -332,18 +363,29 @@ describe('Phase 2.4 Midterm MVP Acceptance Tests', () => {
     });
     expect(emptyProgress.every((d) => d.status === 'unstarted')).toBe(true);
 
-    // Opening a lesson without marking it read does NOT mark it read
+    // Opening a lesson without marking it read does NOT mark it read,
+    // and ungraded drafts / bookmarks NEVER count as graded or completed practice
     const openedOnly: Record<string, LessonProgressRecord> = {
       'k-ch4-fd': { articleId: 'k-ch4-fd', openedAt: 1000 },
     };
+    const ungradedDrafts: Record<string, QuestionDraft> = {
+      'ch4-khang-p4-q1': { ...makeDraft('ch4-khang-p4-q1', 'B, D'), bookmarked: true },
+      'ch4-khang-p5-q1': { ...makeDraft('ch4-khang-p5-q1', ''), scratchpad: 'nhap', bookmarked: true },
+    };
     const stillUnstarted = computeGk2RoadmapProgress({
       lessonProgress: openedOnly,
-      drafts: {},
+      drafts: ungradedDrafts,
       mistakeRecords: {},
       mockExamSessions: [],
     });
     expect(stillUnstarted[0].lessonsReadCount).toBe(0);
+    expect(stillUnstarted[0].questionsInProgressCount).toBe(2);
+    expect(stillUnstarted[0].questionsGradedCount).toBe(0);
     expect(stillUnstarted[0].status).toBe('unstarted');
+
+    // Local date string formatting uses local calendar day, not UTC shift
+    const lateLocalNight = new Date(2026, 11, 2, 23, 45, 0); // Dec 2, 2026 23:45 local
+    expect(getLocalDateString(lateLocalNight)).toBe('2026-12-02');
 
     // Reading all Day 1 lessons + getting >= 3 Day 1 topic questions right completes Day 1
     const day1Read: Record<string, LessonProgressRecord> = {

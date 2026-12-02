@@ -51,6 +51,7 @@ interface AppShellProps {
   isWorkspaceRoute?: boolean;
   headerMeta?: ReactNode;
   statusBadge?: { label: string; tone: 'info' | 'warning' | 'neutral' | 'success' };
+  examLocked?: boolean;
   children: ReactNode;
 }
 
@@ -69,12 +70,14 @@ export function AppShell({
   isWorkspaceRoute = false,
   headerMeta,
   statusBadge,
+  examLocked = false,
   children,
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const currentNav = NAV_ITEMS.find((n) => n.id === activeRoute);
 
   const handleSelectNav = (route: AppRoute) => {
+    if (examLocked && route !== 'mock-exam') return;
     onNavigate(route);
     setMobileMenuOpen(false);
   };
@@ -108,15 +111,24 @@ export function AppShell({
             <nav className="sidebar-nav">
               {NAV_ITEMS.map((item) => {
                 const isActive = item.id === activeRoute;
+                const isDisabled = examLocked && item.id !== 'mock-exam';
                 return (
                   <button
                     key={item.id}
                     type="button"
+                    disabled={isDisabled}
                     onClick={() => handleSelectNav(item.id)}
                     aria-current={isActive ? 'page' : undefined}
-                    aria-label={item.label}
-                    title={sidebarCollapsed ? item.label : undefined}
+                    aria-label={isDisabled ? `${item.label} (đã khóa trong khi thi thử)` : item.label}
+                    title={
+                      isDisabled
+                        ? `${item.label} — đã khóa trong khi làm bài thi thử`
+                        : sidebarCollapsed
+                          ? item.label
+                          : undefined
+                    }
                     className={`sidebar-link ${isActive ? 'sidebar-link--active' : ''}`.trim()}
+                    style={isDisabled ? { opacity: 0.42, cursor: 'not-allowed' } : undefined}
                   >
                     {item.icon}
                     {!sidebarCollapsed && <span>{item.label}</span>}
@@ -132,7 +144,7 @@ export function AppShell({
                 IT3090 / IT3290E
               </div>
               <div style={{ marginTop: 2 }}>
-                Ôn thi GK2 · Chương 4
+                {examLocked ? 'Đang thi thử · Đã khóa điều hướng' : 'Ôn thi GK2 · Chương 4'}
               </div>
             </div>
           )}
@@ -167,13 +179,16 @@ export function AppShell({
               <nav className="sidebar-nav">
                 {NAV_ITEMS.map((item) => {
                   const isActive = item.id === activeRoute;
+                  const isDisabled = examLocked && item.id !== 'mock-exam';
                   return (
                     <button
                       key={item.id}
                       type="button"
+                      disabled={isDisabled}
                       onClick={() => handleSelectNav(item.id)}
                       aria-current={isActive ? 'page' : undefined}
                       className={`sidebar-link ${isActive ? 'sidebar-link--active' : ''}`.trim()}
+                      style={isDisabled ? { opacity: 0.42, cursor: 'not-allowed' } : undefined}
                     >
                       {item.icon}
                       <span>{item.label}</span>
@@ -242,7 +257,7 @@ export function AppShell({
           {children}
         </main>
 
-        {!focusMode && (
+        {!focusMode && !examLocked && (
           <nav className="mobile-bottom-nav" aria-label="Điều hướng nhanh di động">
             {MOBILE_BOTTOM_ROUTES.map((rId) => {
               const item = NAV_ITEMS.find((n) => n.id === rId);

@@ -591,6 +591,7 @@ export interface MockExamTypeBreakdown {
 }
 
 export interface MockExamSnapshotResult {
+  scoringPolicyVersion?: string;
   correctCount: number;
   incorrectCount: number;
   blankCount: number;
@@ -601,6 +602,8 @@ export interface MockExamSnapshotResult {
   elapsedSeconds: number;
   determinedEarnedPoints: number | null;
   determinedMaxPoints: number | null;
+  recordedOfficialMaxPoints?: number | null;
+  undeterminedMaxPoints?: number | null;
   undeterminedNote: string | null;
   groupScores: MockExamOfficialGroupScore[];
   byType: Record<string, MockExamTypeBreakdown>;

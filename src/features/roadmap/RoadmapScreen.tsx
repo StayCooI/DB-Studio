@@ -115,22 +115,31 @@ export function RoadmapScreen({
     dayProgressList.find((d) => d.config.day === selectedDayNum) ?? dayProgressList[0];
 
   const globalStats = useMemo(() => {
-    let attempted = 0;
+    let inProgress = 0;
+    let graded = 0;
     let correct = 0;
+    let incorrect = 0;
     let partial = 0;
     let manualReviewed = 0;
     for (const q of CH4_VERIFIED_QUESTIONS) {
       const st = getEffectivePracticeStatus(q, drafts[q.id]);
-      if (st !== 'unstarted') attempted += 1;
+      if (st === 'in_progress') {
+        inProgress += 1;
+      } else if (st !== 'unstarted') {
+        graded += 1;
+      }
       if (st === 'correct') correct += 1;
+      if (st === 'incorrect') incorrect += 1;
       if (st === 'partial') partial += 1;
       if (drafts[q.id]?.selfAssessmentStatus === 'passed') manualReviewed += 1;
     }
     const lessonsRead = Object.values(lessonProgress).filter((l) => Boolean(l.markedReadAt)).length;
     const examsSubmitted = mockExamSessions.filter((s) => s.status === 'submitted').length;
     return {
-      attempted,
+      inProgress,
+      graded,
       correct,
+      incorrect,
       partial,
       manualReviewed,
       lessonsRead,
@@ -307,7 +316,13 @@ export function RoadmapScreen({
                   <span className="font-mono">
                     {selectedDay.questionsCorrectCount}/{selectedDay.questionsTotal}
                   </span>{' '}
-                  đúng · <span className="font-mono">{selectedDay.questionsAttemptedCount}</span> đã thử
+                  đúng · <span className="font-mono">{selectedDay.questionsGradedCount}</span> đã chấm
+                  {selectedDay.questionsInProgressCount > 0 && (
+                    <span>
+                      {' '}
+                      · <span className="font-mono">{selectedDay.questionsInProgressCount}</span> đang làm (chưa chấm)
+                    </span>
+                  )}
                   {selectedDay.questionsManualReviewedCount > 0 && (
                     <span>
                       {' '}
@@ -375,8 +390,10 @@ export function RoadmapScreen({
             />
             <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
               <StatusIndicator tone="info" label={`Bài học đã đọc: ${globalStats.lessonsRead}/19`} dot={false} />
-              <StatusIndicator tone="neutral" label={`Đã thử: ${globalStats.attempted}/${CH4_VERIFIED_QUESTIONS.length}`} dot={false} />
+              <StatusIndicator tone="neutral" label={`Đang làm (chưa chấm): ${globalStats.inProgress}`} dot={false} />
+              <StatusIndicator tone="info" label={`Đã chấm/nộp: ${globalStats.graded}/${CH4_VERIFIED_QUESTIONS.length}`} dot={false} />
               <StatusIndicator tone="success" label={`Đúng hoàn toàn: ${globalStats.correct}`} dot={false} />
+              <StatusIndicator tone="error" label={`Sai: ${globalStats.incorrect}`} dot={false} />
               <StatusIndicator tone="warning" label={`Đúng 1 phần / tự đối chiếu: ${globalStats.partial} (${globalStats.manualReviewed} đạt)`} dot={false} />
               <StatusIndicator tone="info" label={`Đề thi thử đã nộp: ${globalStats.examsSubmitted}`} dot={false} />
             </div>
@@ -426,7 +443,7 @@ export function RoadmapScreen({
                       <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                         {d.config.requiresMockExam
                           ? `Đã nộp ${d.mockExamsSubmittedCount} đề · ${d.unresolvedMistakesCount} câu sai chưa ôn`
-                          : `Kiến thức ${d.lessonsReadCount}/${d.lessonsTotal} · Đúng ${d.questionsCorrectCount}/${d.questionsTotal} câu`}
+                          : `Kiến thức ${d.lessonsReadCount}/${d.lessonsTotal} · Đã chấm ${d.questionsGradedCount} · Đúng ${d.questionsCorrectCount}/${d.questionsTotal}`}
                       </div>
                     </div>
                   </div>

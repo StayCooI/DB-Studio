@@ -1,7 +1,7 @@
 # PROGRESS.md — DB Studio Checkpoint
 
-- **Current phase**: Phase 2.4 — Midterm MVP (Completed, awaiting Lead Planner review)
-- **Previous commit**: `2f357b6` (Phase 2.3.1)
+- **Current phase**: Phase 2.4.1 — Final GK2 Correctness Patch (Completed, awaiting Lead Planner final sign-off)
+- **Previous commit**: `5ab3149` (Phase 2.4)
 
 ## Completed Tasks (Phase 2.4)
 - **P0 — Practice Workspace & Multi-Filtering**:
@@ -42,5 +42,26 @@
 - Real browser acceptance flows (`Flows A–G` via Playwright Chromium against `vite preview`): `PASS`, `0` console errors, `0` page errors, `0` `.katex-error`, `0` horizontal overflow at `1440px`, `1280px`, `1024px`, and `390px`.
 - 12 screenshots saved in [docs/screenshots/phase2.4/](docs/screenshots/phase2.4/).
 
+## Completed Tasks (Phase 2.4.1 — Final GK2 Correctness Patch)
+- **P0 — Mock Exam Isolation ([App.tsx](src/App.tsx), [AppShell.tsx](src/components/layout/AppShell.tsx), [MockExamScreen.tsx](src/features/mock-exam/MockExamScreen.tsx))**:
+  - Detected active `in_progress` mock exam session at `App` level (`isExamLocked`), locking desktop sidebar links, mobile drawer links, mobile bottom bar, hash navigation, browser back/forward, and cross-screen jump handlers to `#/mock-exam`.
+  - Preserves active timer and drafts across page reload without resetting timer; allows ending via explicit `"Kết thúc phiên thi"` confirmation without losing entered answers, prevents starting a second concurrent session, and provides recovery unlock if manifest data fails to load.
+- **P1 — Official Scoring Correctness ([mockExamScoring.ts](src/lib/mockExamScoring.ts), [MockExamScreen.tsx](src/features/mock-exam/MockExamScreen.tsx), [spec.ts](src/types/spec.ts))**:
+  - Updated shared-point group policy (`OFFICIAL_SCORING_POLICY_VERSION = '2.4.1'`): partially correct or manual-review groups without official sub-point splits now keep `earnedPoints = null` (never coerced to `0`), and `determinedMaxPoints` sums only determinable groups while distinguishing `recordedOfficialMaxPoints`.
+  - Eliminated misleading fractions like `4/9`; UI now reports confirmed score (`4 điểm`) alongside remaining undetermined points (`chưa xác định`) and renders older snapshots under the corrected policy without mutating stored snapshot answers.
+- **P1 — IndexedDB Migration Runtime Test**:
+  - Executed real Chromium IndexedDB `v1 → v2` migration test against an isolated temporary DB (`dbstudio_migration_test_v1_*`, never touching user `dbstudio_phase1`) verifying preservation of preferences, custom exam dates, theme, correct/incorrect/ungraded drafts, SQL drafts, bookmarks, single selective backfill of valid incorrect records into `mistakeRecords`, zero duplicates on reopen, and operational `lessonProgress` & `mockExamSessions` stores.
+- **P2 — Roadmap Progress Accuracy ([roadmapPlanner.ts](src/lib/roadmapPlanner.ts), [RoadmapScreen.tsx](src/features/roadmap/RoadmapScreen.tsx), [dateUtils.ts](src/lib/dateUtils.ts))**:
+  - Separated `in_progress` (drafts/bookmarks without grading) from graded/completed counts across per-day and global KPI strips (`Đang làm (chưa chấm)` vs `Đã chấm/nộp`).
+  - Added local timezone calendar helper `getLocalDateString` so day pacing no longer shifts across UTC midnight.
+
+## Tests & Evidence Executed (Phase 2.4.1)
+- `npm run typecheck` -> Exit 0 (`tsc -b --noEmit`).
+- `npm run lint` -> Exit 0 (`ESLint: No issues found`).
+- `npm test` -> Exit 0 (`6` files, `59/59` tests passed).
+- `npm run build` -> Exit 0 (`dist/` built cleanly).
+- Real Chromium browser acceptance (`Flows A–F` + runtime `v1 → v2` IndexedDB migration via Playwright): `PASS`, `0` console errors, `0` page errors, `0` `.katex-error`, `0` horizontal overflow.
+- 3 verification screenshots saved in [docs/screenshots/phase2.4.1/](docs/screenshots/phase2.4.1/).
+
 ## Next Task
-- Wait for Lead Planner review of **Phase 2.4** before starting **Phase 3 (SQL Lab & Cheat Sheet)**.
+- Wait for Lead Planner sign-off on **Phase 2.4.1** before starting **Phase 3 (SQL Lab & Cheat Sheet)**.
