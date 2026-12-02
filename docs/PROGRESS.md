@@ -1,7 +1,7 @@
 # PROGRESS.md — DB Studio Checkpoint
 
-- **Current phase**: Phase 2.4.1 — Final GK2 Correctness Patch (Completed, awaiting Lead Planner final sign-off)
-- **Previous commit**: `5ab3149` (Phase 2.4)
+- **Current phase**: Phase 2.4.2 — Scroll Architecture, Study UX Patch & 91 GK2 Integration (Completed, awaiting Lead Planner sign-off)
+- **Previous commit**: `00d6c97` (Phase 2.4.1, tag `gk2-mvp-v1.0`)
 
 ## Completed Tasks (Phase 2.4)
 - **P0 — Practice Workspace & Multi-Filtering**:
@@ -63,5 +63,34 @@
 - Real Chromium browser acceptance (`Flows A–F` + runtime `v1 → v2` IndexedDB migration via Playwright): `PASS`, `0` console errors, `0` page errors, `0` `.katex-error`, `0` horizontal overflow.
 - 3 verification screenshots saved in [docs/screenshots/phase2.4.1/](docs/screenshots/phase2.4.1/).
 
+## Completed Tasks (Phase 2.4.2 — Scroll Architecture & Study UX Patch)
+- **Root Cause & Scroll Architecture Before → After**:
+  - **Before**: Non-workspace routes (including `/library`) omitted `.app-shell--workspace` (`height: 100dvh; overflow: hidden`), causing `.app-shell` and `.app-content` to expand to full article height (`8859px` on Chase lesson) while `document.documentElement` (`window`) scrolled. Because `.app-content` declared `overflow-y: auto`, it acted as a non-scrolling sticky ancestor for `.library-sidebar` and `.library-toc--sticky`, pulling main sidebar, topbar, page header, TOC, and section chips off-screen (`top: -5780px` at `windowScrollY = 6000`).
+  - **After (Desktop `> 960px`)**: `.app-shell` locks to `100dvh` (`overflow: hidden`) across all routes; `.app-sidebar` (`overflow-y: auto; overscroll-behavior-y: contain`) and `.app-topbar` (`flex-shrink: 0`) stay pinned. Simple routes (`roadmap`, `mistakes`, `cheat-sheet`, `settings`) scroll inside a single `.app-content` container (`overscroll-behavior-y: contain`). Workspace routes (`library`, `practice`, `sql`, `mock-exam`) use `.app-content--workspace` (`overflow: hidden`) with explicit scroll ownership:
+    - **Knowledge Library**: `.library-header-bar` pinned above `.library-layout`; left `.library-sidebar` pins search + priority pills above `.library-toc-scroll` (`overflow-y: auto; overscroll-behavior-y: contain`); right `.library-article-card` pins `.library-article-topbar` (active lesson title, mark-read action, section quick-jump chips) above `.library-article-scroll` (`overflow-y: auto; overscroll-behavior-y: contain`).
+    - **Practice & Mock Exam**: `.q-rail`, `.split-left-pane`, `.workspace-right-body`, `.knowledge-context-body`, and `.ui-drawer-body` each own independent `overflow-y: auto` + `overscroll-behavior-y: contain`. `.workspace-sticky-actions` sits as a `flex-shrink: 0` footer outside `.workspace-right-body` on desktop so it never obscures scrolled content. `.workspace-scroll-page` wraps Mock Exam View 1 & View 3 so pre/post exam pages scroll cleanly inside `.app-content--workspace`.
+- **Scroll Restoration & Sticky Policy**:
+  - Switching lessons resets `.library-article-scroll` to `scrollTop = 0` while preserving `.library-toc-scroll` position (only calling `scrollIntoView({ block: 'nearest' })` if the active item is outside the TOC viewport). Returning to the *same* active lesson from another screen restores the session reading position.
+  - Switching Practice questions resets `.split-left-pane` and `.workspace-right-body` to `0`, whereas typing drafts, checking answers, opening hints/feedback, or opening/closing Knowledge Drawer preserves scroll position and drafts (`preventScroll: true` focus restoration in [Overlay.tsx](src/components/ui/Overlay.tsx)).
+- **Mobile (`<= 960px` / `<= 768px`)**:
+  - Reverts `.app-shell` and `.app-content` to a single main document scroll (`height: auto; overflow: visible`); `.library-sidebar` hides in favor of a slide-over TOC `Drawer` (`Mục lục (X/19)`); `.q-rail` becomes a compact single-row horizontal rail (`flex-wrap: nowrap; overflow-x: auto`); `.workspace-sticky-actions` clears `.mobile-bottom-nav` using `bottom: calc(56px + env(safe-area-inset-bottom, 0px))` and reverts to `position: static` on ultra-short viewports (`max-height: 620px`) so `320×568` never traps or crowds content.
+- **Supplementary GK2 Integration (`81 → 91` verified questions) & Minor UI Backlog**:
+  - Selectively integrated 10 verified Chapter 4 questions (`ch4-k53-ck-*`, `ch4-k56-ck-*`, `ch4-k55-ck-*`, `ch4-moodle-ck-2020-*`) from Phase 0.1 (`d1c7754`) via [supplementary-exams-ch4.json](data/questions/ch4/supplementary-exams-ch4.json), [supplementary-ch4-exams.manifest.json](data/questions/ch4/exams/supplementary-ch4-exams.manifest.json), updated [index.json](data/questions/ch4/index.json), [audit-manifest.json](data/questions/ch4/audit-manifest.json), and bidirectional `relatedQuestionIds` across 13 knowledge articles without pulling staging/final banks or MySQL backend into `main`.
+  - Fixed `"year": "K53"` metadata issue (set `year: null` on K53 items and guarded cohort/ISO-date formatting in `formatYearMetadata` across [FeedbackAndNav.tsx](src/components/ui/FeedbackAndNav.tsx) and [mistakeService.ts](src/lib/mistakeService.ts)), and eliminated duplicate `Câu X:` prefix in [TheoryWorkspace.tsx](src/features/practice/TheoryWorkspace.tsx).
+
+## Tests & Evidence Executed (Phase 2.4.2)
+- **`main` (`phase-2.4.2` merged)**: `npm run typecheck`, `npm run lint`, `npm test` (`6` files, `60/60` passed), `npm run build` (clean `dist/`, zero PDFs/secrets).
+- **`feature/sql-lab` (`e733873`)**: `npm run typecheck`, `npm run lint`, `npm test` (`9` files, `90/90` passed: `89` baseline + Phase 2.4.2 regression), `npm run build`, plus browser sanity on `sql`, `library`, `practice` (`1440×900`, `390×844`).
+- **Playwright Chromium Acceptance (`Flows A–J` & Viewport Matrix)**: Reproduced Flow A (`windowScrollY = 6000`, `libSidebar.top = -5780`); verified Flows B–J and `36` viewport×route checks (`1920×1080`, `1440×900`, `1280×800`, `1024×768`, `390×844`, `320×568`) with `0` console errors, `0` page errors, `0` `.katex-error`, `0` horizontal overflow, and `0` scroll traps.
+- **Screenshots**: 9 screenshots saved in [docs/screenshots/phase2.4.2/](docs/screenshots/phase2.4.2/).
+- **Git Integration Strategy**: Two clean commits on `main` (`Phase 2.4.2a` for 10 GK2 questions, `Phase 2.4.2b` for scroll & UX patch); cherry-picked `Phase 2.4.2b` cleanly onto `feature/sql-lab` plus synced K53 metadata & regression check without duplicate IDs or touching Phase 3.1.1 backend / 448 staging records.
+
+## Known Limitations & Backend Phase 3.1.2 Backlog (Do Not Implement Yet)
+- **Known Limitations**: Session lesson scroll restoration is in-memory per browser tab session; `print.css` overrides height/overflow back to `visible` for A4 printing.
+- **Phase 3.1.2 Backend Backlog (recorded for `feature/sql-lab` next phase)**:
+  - Atomic `READY`-to-operation transition in sandbox lifecycle.
+  - Stale instance lock recovery race condition.
+  - Quarantine recovery must confirm prior connection termination and synchronize recovery state.
+
 ## Next Task
-- Wait for Lead Planner sign-off on **Phase 2.4.1** before starting **Phase 3 (SQL Lab & Cheat Sheet)**.
+- Wait for Lead Planner sign-off on **Phase 2.4.2** before starting **Phase 3.1.2 (Backend Concurrency Hardening)** or **Phase 3.2 (UI/UX & Staging)**.
