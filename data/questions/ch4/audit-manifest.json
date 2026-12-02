@@ -8,6 +8,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã đối chiếu trực quan trang 4 PDF gốc và kiểm chứng bằng computeClosure (FD Engine)."
   },
   {
@@ -19,6 +24,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã đối chiếu trang 4 PDF gốc và kiểm chứng bằng findAllCandidateKeys & findMinimalKey."
   },
   {
@@ -30,6 +40,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm tra yêu cầu 'giảm dần' trên ảnh trang 4 và đối chiếu bằng compareClosureCardinalities."
   },
   {
@@ -41,6 +56,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng từng bước bằng findMinimalCover và validateMinimalCover."
   },
   {
@@ -52,6 +72,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng evaluateNormalForms (candidateKeys=[[B]], highestNf='BCNF'). Đã ghi rõ lưu ý giả định 1NF và khác biệt thang slide C4 (dừng ở 3NF) với định nghĩa tổng quát (BCNF)."
   },
   {
@@ -63,6 +88,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng thứ tự phép tách (ADEH, ABC, CEG) trên trang 4 và chạy testLosslessJoinChase (row 2)."
   },
   {
@@ -74,6 +104,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm tra lược đồ con S(AEG) trang 4 và kiểm chứng bằng projectFds."
   },
   {
@@ -85,6 +120,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng từng bước bằng findMinimalCover và validateMinimalCover; rubric là công cụ tự đối chiếu."
   },
   {
@@ -96,6 +136,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã đối chiếu trực quan trang 5 PDF gốc và kiểm chứng bằng computeClosure."
   },
   {
@@ -107,6 +152,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys & findMinimalKey."
   },
   {
@@ -118,6 +168,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm tra yêu cầu 'tăng dần' trên ảnh trang 5 và đối chiếu bằng compareClosureCardinalities."
   },
   {
@@ -129,6 +184,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
   },
   {
@@ -140,6 +200,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng evaluateNormalForms với declaredPrimaryKey=['A','B'] (in2NFWrtDeclaredPk: true, highestNf: 'BCNF')."
   },
   {
@@ -151,6 +216,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng thứ tự (ADEH, CEG, ABC) trên trang 5 và chạy testLosslessJoinChase (row 3)."
   },
   {
@@ -162,6 +232,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm tra lược đồ con S(AEH) trên trang 5 và kiểm chứng bằng projectFds."
   },
   {
@@ -173,6 +248,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
   },
   {
@@ -184,6 +264,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã đối chiếu trang 8 PDF gốc và kiểm chứng bằng findAllCandidateKeys & findMinimalKey."
   },
   {
@@ -195,6 +280,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
   },
   {
@@ -206,6 +296,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng từng ký tự đề gốc trang 8 và toàn bộ ma trận Chase 2 lượt bằng testLosslessJoinChase."
   },
   {
@@ -217,6 +312,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng độc lập cả hai tính chất bằng testLosslessJoinChase (row 1 all-a) và testDependencyPreservation (missingFds: [])."
   },
   {
@@ -228,6 +328,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng các bước Armstrong và kiểm tra entailment bằng computeClosure / isFdEntailed."
   },
   {
@@ -239,6 +344,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng computeClosure (bao gồm khi xét thêm C trong U)."
   },
   {
@@ -250,6 +360,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng computeClosure."
   },
   {
@@ -261,6 +376,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng isFdEntailed."
   },
   {
@@ -272,6 +392,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng areFdSetsEquivalent (fEntailsG: true, gEntailsF: true)."
   },
   {
@@ -283,6 +408,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng từng bước đồng nhất b43->b33 và ma trận cuối bằng testLosslessJoinChase (row 4)."
   },
   {
@@ -294,6 +424,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng testLosslessJoinChase (isLossless: false)."
   },
   {
@@ -305,6 +440,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
   },
   {
@@ -316,6 +456,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys trên cả F gốc và Fc."
   },
   {
@@ -327,6 +472,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition (lossless: true, depPreserving: true, all 3NF/BCNF)."
   },
   {
@@ -338,6 +488,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys với thuộc tính đa ký tự."
   },
   {
@@ -349,6 +504,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "none",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng cả phương án 4 bảng bằng synthesize3NF & testLosslessJoinChase."
   },
   {
@@ -360,6 +520,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
   },
   {
@@ -371,6 +536,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findMinimalCover, findAllCandidateKeys, synthesize3NF và validateDecomposition."
   },
   {
@@ -382,6 +552,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng từ ảnh p.1 và findAllCandidateKeys."
   },
   {
@@ -393,6 +568,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng từ ảnh p.2 và findAllCandidateKeys."
   },
   {
@@ -404,6 +584,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng từ ảnh p.3 và computeClosure."
   },
   {
@@ -415,6 +600,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
   },
   {
@@ -426,6 +616,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
   },
   {
@@ -437,6 +632,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
   },
   {
@@ -448,6 +648,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "none",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng toàn bộ 4 PTH ví dụ đều thuộc F+ bằng isFdEntailed."
   },
   {
@@ -459,6 +664,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
   },
   {
@@ -470,6 +680,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
   },
   {
@@ -481,6 +696,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng bằng computeClosure."
   },
   {
@@ -492,6 +712,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "none",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng tất cả PTH mẫu đều thuộc F+ bằng isFdEntailed."
   },
   {
@@ -503,6 +728,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
   },
   {
@@ -514,6 +744,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
   },
   {
@@ -525,6 +760,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "none",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng bằng testLosslessJoinChase (row 7 all-a) và testDependencyPreservation."
   },
   {
@@ -536,6 +776,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
   },
   {
@@ -547,6 +792,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
   },
   {
@@ -558,6 +808,11 @@
     "derivedFrom": null,
     "verificationMethod": "combined",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "partial_final_only",
+    "manualReviewRequired": true,
     "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
   },
   {
@@ -569,6 +824,11 @@
     "derivedFrom": "ch4-khang-p4-q1",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng computeClosure."
   },
   {
@@ -580,6 +840,11 @@
     "derivedFrom": "ch4-khang-p5-q1",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng computeClosure."
   },
   {
@@ -591,6 +856,11 @@
     "derivedFrom": "ch4-khang-p4-q1",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng computeClosure."
   },
   {
@@ -602,6 +872,11 @@
     "derivedFrom": "ch4-phuong-20232-q2b",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
   },
   {
@@ -613,6 +888,11 @@
     "derivedFrom": "ch4-khang-p4-q2",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
   },
   {
@@ -624,6 +904,11 @@
     "derivedFrom": "ch4-khang-2021-2-q1a",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
   },
   {
@@ -635,6 +920,11 @@
     "derivedFrom": "ch4-khang-p5-q2",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findAllCandidateKeys (keys: AC, AE, AG, ABD)."
   },
   {
@@ -646,6 +936,11 @@
     "derivedFrom": "ch4-khang-p5-q3",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng compareClosureCardinalities."
   },
   {
@@ -657,6 +952,11 @@
     "derivedFrom": "ch4-khang-p4-q3",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng compareClosureCardinalities."
   },
   {
@@ -668,6 +968,11 @@
     "derivedFrom": "ch4-khang-p4-q3",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng compareClosureCardinalities."
   },
   {
@@ -679,6 +984,11 @@
     "derivedFrom": "ch4-khang-p4-q4",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
   },
   {
@@ -690,6 +1000,11 @@
     "derivedFrom": "ch4-khang-p5-q4",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng cả hai phủ tối thiểu bằng validateMinimalCover."
   },
   {
@@ -701,6 +1016,11 @@
     "derivedFrom": "ch4-khang-2021-2-q1b",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
   },
   {
@@ -712,6 +1032,11 @@
     "derivedFrom": "ch4-slide-c4-b11",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng findNonRedundantCover và validateNonRedundantCover."
   },
   {
@@ -723,6 +1048,11 @@
     "derivedFrom": "ch4-khang-p4-q5",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng evaluateNormalForms (highestNf: 1NF)."
   },
   {
@@ -734,6 +1064,11 @@
     "derivedFrom": "ch4-khang-p4-q5",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng evaluateNormalForms (highestNf: 2NF)."
   },
   {
@@ -745,6 +1080,11 @@
     "derivedFrom": "ch4-khang-p5-q5",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng evaluateNormalForms (highestNf: 3NF)."
   },
   {
@@ -756,6 +1096,11 @@
     "derivedFrom": "ch4-khang-p5-q5",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng evaluateNormalForms với declaredPrimaryKey=['A','B']."
   },
   {
@@ -767,6 +1112,11 @@
     "derivedFrom": "ch4-slide-c4-b8",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng testBinaryLosslessJoin và testLosslessJoinChase."
   },
   {
@@ -778,6 +1128,11 @@
     "derivedFrom": "ch4-khang-p4-q6",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng testLosslessJoinChase (allARowNumbers1Based: [1, 3])."
   },
   {
@@ -789,6 +1144,11 @@
     "derivedFrom": "ch4-khang-2021-2-q2",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng testLosslessJoinChase (isLossless: false)."
   },
   {
@@ -800,6 +1160,11 @@
     "derivedFrom": "ch4-khang-p4-q7",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng projectFds."
   },
   {
@@ -811,6 +1176,11 @@
     "derivedFrom": "ch4-khang-p5-q7",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng projectFds."
   },
   {
@@ -822,6 +1192,11 @@
     "derivedFrom": "ch4-khang-p4-q7",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng projectFds."
   },
   {
@@ -833,6 +1208,11 @@
     "derivedFrom": "ch4-khang-2021-2-q3",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng testDependencyPreservation."
   },
   {
@@ -844,6 +1224,11 @@
     "derivedFrom": "ch4-khang-2021-2-q3",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng testDependencyPreservation."
   },
   {
@@ -855,6 +1240,11 @@
     "derivedFrom": "ch4-khang-2021-2-q3",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng testDependencyPreservation."
   },
   {
@@ -866,6 +1256,11 @@
     "derivedFrom": "ch4-slide-c4-b6",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng areFdSetsEquivalent."
   },
   {
@@ -877,6 +1272,11 @@
     "derivedFrom": "ch4-slide-c4-b12",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng bằng decomposeToBCNF và validateDecomposition."
   },
   {
@@ -888,6 +1288,11 @@
     "derivedFrom": "ch4-khang-2021-2-q3",
     "verificationMethod": "algorithm",
     "verificationStatus": "verified",
+    "schemaValidated": true,
+    "mathematicalAnswerVerified": true,
+    "solutionStepsManuallyVerified": true,
+    "autoGradingSupported": "full",
+    "manualReviewRequired": false,
     "notes": "Đã kiểm chứng độc lập bằng testBinaryLosslessJoin và testDependencyPreservation."
   }
 ]

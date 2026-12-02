@@ -7,11 +7,19 @@
     "topicIds": [
       "candidate-keys"
     ],
-    "title": "CK IT3094 2024.1 (File Cô Kim Anh, Trang 6) — Câu 5a: Tìm một khóa tối thiểu",
-    "prompt": "Cho sơ đồ quan hệ $R(ABCDEF)$ với tập phụ thuộc hàm $F = \\{A \\to B,\\; C \\to DEF,\\; AC \\to E\\}$. Hãy tìm một khóa tối thiểu của sơ đồ trên.",
+    "title": "CK IT3094 2024.1 (File Cô Kim Anh, Trang 6) — Câu 5a: Trình bày cách tìm khóa tối thiểu",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCDEF)$ với tập phụ thuộc hàm $F = \\{A \\to B,\\; C \\to DEF,\\; AC \\to E\\}$. Hãy trình bày chi tiết cách để tìm một khóa tối thiểu của sơ đồ trên *(kết quả khóa cuối được chấm tự động; phần trình bày chi tiết tự đối chiếu — manual review)*.",
     "difficulty": "basic",
     "parentGroupId": "ch4-kimanh-2024-1-q5",
     "officialPoints": null,
+    "manualReviewNote": "Khóa tối thiểu cuối cùng được chấm tự động; yêu cầu trình bày chi tiết cách làm trong đề gốc tự đối chiếu theo rubric (manual review).",
+    "rubric": [
+      {
+        "id": "ka-q5a-steps",
+        "description": "Trình bày rõ cách xác định tập nguồn $TN$ và kiểm tra bao đóng $TN^+ = U$ (kết quả khóa cuối được chấm tự động).",
+        "points": 1
+      }
+    ],
     "relation": {
       "name": "R",
       "attributes": [
@@ -98,11 +106,19 @@
     "topicIds": [
       "minimal-cover"
     ],
-    "title": "CK IT3094 2024.1 (File Cô Kim Anh, Trang 6) — Câu 5b: Tìm phủ tối thiểu",
-    "prompt": "Với $R(ABCDEF)$ và $F = \\{A \\to B,\\; C \\to DEF,\\; AC \\to E\\}$. Hãy tìm phủ tối thiểu của tập phụ thuộc hàm $F$.",
+    "title": "CK IT3094 2024.1 (File Cô Kim Anh, Trang 6) — Câu 5b: Trình bày cách tìm phủ tối thiểu",
+    "prompt": "Với $R(ABCDEF)$ và $F = \\{A \\to B,\\; C \\to DEF,\\; AC \\to E\\}$. Hãy trình bày chi tiết cách để tìm phủ tối thiểu của tập phụ thuộc hàm $F$ *(kết quả phủ tối thiểu cuối được chấm tự động; phần trình bày các bước tự đối chiếu — manual review)*.",
     "difficulty": "basic",
     "parentGroupId": "ch4-kimanh-2024-1-q5",
     "officialPoints": null,
+    "manualReviewNote": "Tập phủ tối thiểu cuối cùng được chấm tự động; các bước tách vế phải và loại thuộc tính dư vế trái tự đối chiếu theo rubric (manual review).",
+    "rubric": [
+      {
+        "id": "ka-q5b-steps",
+        "description": "Trình bày đủ 3 bước Thuật toán 4 (tách vế phải, kiểm tra/loại thuộc tính dư vế trái, kiểm tra PTH dư) và kết luận $F_c$ (được chấm tự động).",
+        "points": 1
+      }
+    ],
     "attributes": [
       "A",
       "B",
@@ -218,11 +234,19 @@
     "topicIds": [
       "synthesis-3nf"
     ],
-    "title": "CK IT3094 2024.1 (File Cô Kim Anh, Trang 6) — Câu 5c: Chuẩn hóa R về 3NF",
-    "prompt": "Với $R(ABCDEF)$ và $F = \\{A \\to B,\\; C \\to DEF,\\; AC \\to E\\}$. Hãy chuẩn hóa $R$ về dạng chuẩn 3 (3NF) bảo toàn thông tin và tập phụ thuộc hàm.",
+    "title": "CK IT3094 2024.1 (File Cô Kim Anh, Trang 6) — Câu 5c: Trình bày chuẩn hóa R về 3NF",
+    "prompt": "Với $R(ABCDEF)$ và $F = \\{A \\to B,\\; C \\to DEF,\\; AC \\to E\\}$. Hãy trình bày chi tiết cách để chuẩn hóa $R$ về dạng chuẩn 3 (3NF) bảo toàn thông tin và tập phụ thuộc hàm *(kết quả phép tách được chấm tự động; phần trình bày từng bước tự đối chiếu — manual review)*.",
     "difficulty": "basic",
     "parentGroupId": "ch4-kimanh-2024-1-q5",
     "officialPoints": null,
+    "manualReviewNote": "Phép tách 3NF được chấm tự động; phần trình bày chi tiết từng bước gom nhóm và bổ sung lược đồ chứa khóa tự đối chiếu theo rubric (manual review).",
+    "rubric": [
+      {
+        "id": "ka-q5c-steps",
+        "description": "Trình bày rõ việc nhóm theo vế trái của $F_c$ và kiểm tra bổ sung lược đồ chứa khóa tối thiểu (phép tách cuối được chấm tự động).",
+        "points": 1
+      }
+    ],
     "relation": {
       "name": "R",
       "attributes": [

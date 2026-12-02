@@ -476,6 +476,14 @@ export function TheoryWorkspace({
 
   const selectedClosureTokens = parseSelectedAttrTokens(draft.answerInput);
 
+  const hasAutoCheckRubric =
+    question.type === 'worked_solution' &&
+    question.rubric.some((r) => Boolean(r.autoCheckType));
+  const isPureManualReview =
+    question.type === 'worked_solution' && !hasAutoCheckRubric;
+  const hasHybridManualReview =
+    Boolean(question.manualReviewNote) || hasAutoCheckRubric;
+
   const rightPane = (
     <section className="workspace-right-wrap" aria-label="Khu vực làm bài">
       <div className="workspace-right-body">
@@ -493,11 +501,15 @@ export function TheoryWorkspace({
               Không gian trả lời
             </span>
             <StatusIndicator
-              tone="info"
+              tone={isPureManualReview || hasHybridManualReview ? 'warning' : 'info'}
               label={
-                question.source.isSynthetic && !question.source.derivedFrom
-                  ? 'Mẫu minh họa — FD Engine'
-                  : 'Chấm tự động — FD Engine'
+                isPureManualReview
+                  ? 'Tự luận — Manual review'
+                  : hasHybridManualReview
+                    ? 'Chấm kết quả cuối + Manual review'
+                    : question.source.isSynthetic && !question.source.derivedFrom
+                      ? 'Mẫu minh họa — FD Engine'
+                      : 'Chấm tự động — FD Engine'
               }
               dot={false}
             />
@@ -791,42 +803,54 @@ export function TheoryWorkspace({
               hint={
                 question.rubric.some((r) => Boolean(r.autoCheckType))
                   ? 'Nếu nhập kết quả cuối chuẩn (VD các PTH dạng HK -> A trên từng dòng), hệ thống sẽ tự kiểm tra tiêu chí kết quả và đối chiếu cùng rubric.'
-                  : 'Nhập phần trình bày hoặc tóm tắt lời giải rồi đối chiếu theo các tiêu chí rubric bên dưới.'
+                  : 'Nhập phần trình bày hoặc phép tách/lập luận cần đánh giá, sau đó bấm Kiểm tra và tự đối chiếu theo rubric bên dưới (manual review).'
               }
               placeholder="Nhập kết quả cuối hoặc các bước trình bày..."
               value={draft.answerInput}
               onChange={(e) => handleAnswerChange(e.target.value)}
             />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-              <div className="section-label" style={{ marginBottom: 0 }}>
-                Rubric tự đối chiếu cách trình bày (không phải thang điểm chính thức)
-              </div>
-              {question.rubric.map((item) => {
-                const checked = (draft.selfCheckedRubricIds ?? []).includes(item.id);
-                return (
-                  <label
-                    key={item.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '0.55rem',
-                      fontSize: 'var(--text-sm)',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => handleToggleRubricItem(item.id)}
-                      style={{ marginTop: 4 }}
-                    />
-                    <span style={{ flex: 1 }}>
-                      <MathText text={item.description} />
-                    </span>
-                  </label>
-                );
-              })}
+          </div>
+        )}
+
+        {question.manualReviewNote && (
+          <FeedbackMessage tone="warning">
+            <strong>Manual review:</strong> {question.manualReviewNote}
+          </FeedbackMessage>
+        )}
+
+        {question.rubric && question.rubric.length > 0 && (
+          <div
+            className="section-block"
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}
+          >
+            <div className="section-label" style={{ marginBottom: 0 }}>
+              Rubric tự đối chiếu cách trình bày (manual review — không phải thang điểm chính thức)
             </div>
+            {question.rubric.map((item) => {
+              const checked = (draft.selfCheckedRubricIds ?? []).includes(item.id);
+              return (
+                <label
+                  key={item.id}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '0.55rem',
+                    fontSize: 'var(--text-sm)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => handleToggleRubricItem(item.id)}
+                    style={{ marginTop: 4 }}
+                  />
+                  <span style={{ flex: 1 }}>
+                    <MathText text={item.description} />
+                  </span>
+                </label>
+              );
+            })}
           </div>
         )}
 

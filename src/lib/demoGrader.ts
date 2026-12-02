@@ -80,7 +80,18 @@ export function gradeDemoQuestion(
     allowSolutionTrace: false,
     selfCheckedRubricIds: options?.selfCheckedRubricIds,
   });
-  return toDemoGradeResult(engineResult);
+  const baseResult = toDemoGradeResult(engineResult);
+  if (
+    question.manualReviewNote &&
+    question.type !== 'worked_solution' &&
+    baseResult.status === 'correct'
+  ) {
+    return {
+      status: baseResult.status,
+      message: `${baseResult.message} (Lưu ý manual review: ${question.manualReviewNote})`,
+    };
+  }
+  return baseResult;
 }
 
 /**

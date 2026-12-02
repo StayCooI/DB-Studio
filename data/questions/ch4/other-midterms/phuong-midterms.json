@@ -547,9 +547,27 @@
       "minimal-cover"
     ],
     "title": "GK Thầy Phương 2020.2 — Câu 2: Chuẩn hóa về 3NF bảo toàn thông tin & PTH",
-    "prompt": "Cho lược đồ quan hệ $R(U)$, $U = \\{A, B, C, D, E\\}$, với tập phụ thuộc hàm $F = \\{AE \\to D,\\; A \\to E,\\; D \\to C\\}$. Hãy trình bày chi tiết các bước chuẩn hóa $R$ về dạng chuẩn 3 (3NF) bảo toàn thông tin và tập phụ thuộc hàm.",
+    "prompt": "Cho lược đồ quan hệ $R(U)$, $U = \\{A, B, C, D, E\\}$, với tập phụ thuộc hàm $F = \\{AE \\to D,\\; A \\to E,\\; D \\to C\\}$. Hãy trình bày chi tiết các bước chuẩn hóa $R$ về dạng chuẩn 3 (3NF) bảo toàn thông tin và tập phụ thuộc hàm *(phần phép tách cuối được chấm tự động; phần trình bày các bước chi tiết tự đối chiếu — manual review)*.",
     "difficulty": "basic",
     "officialPoints": null,
+    "manualReviewNote": "Phép tách 3NF cuối cùng được chấm tự động bởi FD Engine; phần trình bày chi tiết từng bước chuẩn hóa theo đề gốc cần tự đối chiếu (manual review).",
+    "rubric": [
+      {
+        "id": "ph-20202-q2-fc",
+        "description": "Bước 1: Chứng minh và loại thuộc tính dư ở vế trái (nếu có) để thu được phủ tối thiểu $F_c$.",
+        "points": 1
+      },
+      {
+        "id": "ph-20202-q2-key",
+        "description": "Bước 2: Xác định đúng khóa ứng viên của $R$ (không bỏ sót thuộc tính đứng ngoài $F$).",
+        "points": 1
+      },
+      {
+        "id": "ph-20202-q2-3nf",
+        "description": "Bước 3: Tổng hợp đúng các lược đồ con 3NF bảo toàn thông tin & PTH (được chấm tự động qua ô đáp án).",
+        "points": 2
+      }
+    ],
     "relation": {
       "name": "R",
       "attributes": [

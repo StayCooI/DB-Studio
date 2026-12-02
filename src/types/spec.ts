@@ -50,6 +50,13 @@ export type QuestionType =
   | 'multiple_choice'
   | 'sql';
 
+export interface WorkedSolutionRubricItem {
+  id: string;
+  description: string;
+  points: number;
+  autoCheckType?: 'minimal_cover' | 'candidate_key' | 'attribute_closure' | 'lossless_join';
+}
+
 export interface BaseQuestion {
   schemaVersion: 1;
   id: string;
@@ -61,6 +68,8 @@ export interface BaseQuestion {
   parentGroupId?: string;
   difficulty?: 'basic' | 'exam' | 'advanced';
   officialPoints?: number | null;
+  manualReviewNote?: string;
+  rubric?: WorkedSolutionRubricItem[];
   source: QuestionSource;
   hints: QuestionHints;
   relatedKnowledgeIds: string[];
@@ -174,13 +183,6 @@ export interface DecompositionQuestion extends BaseQuestion {
   answer: { sampleSchemas: string[][] };
 }
 
-export interface WorkedSolutionRubricItem {
-  id: string;
-  description: string;
-  points: number;
-  autoCheckType?: 'minimal_cover' | 'candidate_key' | 'attribute_closure' | 'lossless_join';
-}
-
 export interface WorkedSolutionQuestion extends BaseQuestion {
   type: 'worked_solution';
   relation?: RelationSchema;
@@ -279,8 +281,15 @@ export interface SourceAuditEntry {
   materialId: string | null;
   page: number | null;
   originalQuestionNumber: string | null;
+  isSynthetic: boolean;
+  derivedFrom: string | null;
   verificationMethod: QuestionVerification['method'];
   verificationStatus: QuestionVerification['status'];
+  schemaValidated: boolean;
+  mathematicalAnswerVerified: boolean;
+  solutionStepsManuallyVerified: boolean;
+  autoGradingSupported: 'full' | 'partial_final_only' | 'none';
+  manualReviewRequired: boolean;
   notes: string | null;
 }
 

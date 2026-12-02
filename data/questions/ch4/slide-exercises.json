@@ -79,12 +79,12 @@
     "rubric": [
       {
         "id": "b3-prove-abe",
-        "description": "Chứng minh được $ab \\to e$ từ $ab \\to c$, $b \\to d$ (gia tăng thành $ab \\to dc$) và bắc cầu $dc \\to e$.",
+        "description": "Chứng minh được $ab \\to e$ từ $b \\to d$ (tiên đề Tăng trưởng $a$ được $ab \\to ad$, luật dẫn xuất Phân rã được $ab \\to d$), luật dẫn xuất Hợp với $ab \\to c$ được $ab \\to cd$, và tiên đề Bắc cầu với $dc \\to e$.",
         "points": 2
       },
       {
         "id": "b3-prove-abg",
-        "description": "Chứng minh được $ab \\to g$ từ $ab \\to c$, $ab \\to e$ (hợp thành $ab \\to ce$), bắc cầu $ce \\to gh$ và phân rã $gh \\to g$.",
+        "description": "Chứng minh được $ab \\to g$ từ $ab \\to c$ và $ab \\to e$ (luật dẫn xuất Hợp thành $ab \\to ce$), tiên đề Bắc cầu với $ce \\to gh$ thành $ab \\to gh$, và luật dẫn xuất Phân rã thành $ab \\to g$.",
         "points": 2
       },
       {
@@ -96,11 +96,11 @@
     ],
     "answer": {
       "referenceSteps": [
-        "1. Có b -> d, áp dụng luật gia tăng với a được ab -> ad (hoặc ab -> d nhờ tách/phản xạ).",
-        "2. Kết hợp ab -> c và ab -> d theo luật hợp được ab -> cd.",
-        "3. Dùng luật bắc cầu với cd -> e thu được ab -> e.",
-        "4. Kết hợp ab -> c và ab -> e theo luật hợp được ab -> ce.",
-        "5. Dùng luật bắc cầu với ce -> gh thu được ab -> gh, sau đó dùng luật tách thu được ab -> g."
+        "1. Từ b -> d, áp dụng tiên đề Armstrong Tăng trưởng với a thu được ab -> ad; sau đó áp dụng luật dẫn xuất Phân rã thu được ab -> d.",
+        "2. Kết hợp ab -> c và ab -> d theo luật dẫn xuất Hợp thu được ab -> cd.",
+        "3. Áp dụng tiên đề Armstrong Bắc cầu với dc -> e thu được ab -> e.",
+        "4. Kết hợp ab -> c và ab -> e theo luật dẫn xuất Hợp thu được ab -> ce.",
+        "5. Áp dụng tiên đề Armstrong Bắc cầu với ce -> gh thu được ab -> gh, sau đó áp dụng luật dẫn xuất Phân rã thu được ab -> g."
       ],
       "finalSummary": "Chứng minh xong ab -> e và ab -> g; bao đóng tương ứng (ab)+ = {a, b, c, d, e, g, h}."
     },
@@ -116,9 +116,9 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Có thể dùng hệ tiên đề Armstrong (gia tăng, bắc cầu, hợp, phân rã) hoặc bổ đề bao đóng $X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F$.",
-      "level2": "Từ $ab$, dùng $ab \\to c$ và $b \\to d$ để suy ra $cd$, rồi bắc cầu qua $dc \\to e$ để chứng minh $ab \\to e$. Khi đã có cả $c$ và $e$, kết hợp $ce \\to gh$ để suy ra $g$.",
-      "solution": "**Cách 1 (Dùng hệ tiên đề Armstrong và các quy tắc suy diễn):**\n1. Từ $b \\to d$, gia tăng thêm $a$ ta có $ab \\to ad$; phân rã thu được $ab \\to d$.\n2. Kết hợp $ab \\to c$ và $ab \\to d$ (luật hợp) $\\implies ab \\to dc$.\n3. Bắc cầu với $dc \\to e$ $\\implies \\mathbf{ab \\to e}$ (đpcm 1).\n4. Kết hợp $ab \\to c$ và $ab \\to e$ (luật hợp) $\\implies ab \\to ce$.\n5. Bắc cầu với $ce \\to gh$ $\\implies ab \\to gh$, rồi dùng luật tách $\\implies \\mathbf{ab \\to g}$ (đpcm 2).\n\n**Cách 2 (Kiểm tra bằng bổ đề bao đóng):**\n$(ab)^+ = \\{a, b\\} \\xrightarrow{ab \\to c} \\{a,b,c\\} \\xrightarrow{b \\to d} \\{a,b,c,d\\} \\xrightarrow{dc \\to e} \\{a,b,c,d,e\\} \\xrightarrow{ce \\to gh} \\{a,b,c,d,e,g,h\\}$. Vì $e, g \\in (ab)^+$ nên $ab \\to e$ và $ab \\to g$ đều thuộc $F^+$."
+      "level1": "Phân biệt rõ 3 tiên đề Armstrong (Phản xạ, Tăng trưởng, Bắc cầu) và các luật dẫn xuất (Hợp, Phân rã, Tựa bắc cầu), hoặc kiểm chứng nhanh bằng bổ đề bao đóng $X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F$.",
+      "level2": "Từ $b \\to d$, dùng tiên đề Tăng trưởng với $a$ rồi luật dẫn xuất Phân rã để lấy $ab \\to d$; ghép với $ab \\to c$ bằng luật Hợp thành $ab \\to cd$ rồi dùng tiên đề Bắc cầu với $dc \\to e$ để suy $ab \\to e$. Khi đã có $c$ và $e$, tiếp tục qua $ce \\to gh$.",
+      "solution": "**Cách 1 (Dùng Hệ tiên đề Armstrong và các luật dẫn xuất):**\n1. Từ $b \\to d$, áp dụng **tiên đề Tăng trưởng** với $a$ có $ab \\to ad$; sau đó áp dụng **luật dẫn xuất Phân rã** thu được $ab \\to d$.\n2. Kết hợp $ab \\to c$ và $ab \\to d$ (**luật dẫn xuất Hợp**) $\\implies ab \\to cd$.\n3. Áp dụng **tiên đề Bắc cầu** với $dc \\to e$ $\\implies \\mathbf{ab \\to e}$ (đpcm 1).\n4. Kết hợp $ab \\to c$ và $ab \\to e$ (**luật dẫn xuất Hợp**) $\\implies ab \\to ce$.\n5. Áp dụng **tiên đề Bắc cầu** với $ce \\to gh$ $\\implies ab \\to gh$, rồi dùng **luật dẫn xuất Phân rã** $\\implies \\mathbf{ab \\to g}$ (đpcm 2).\n\n**Cách 2 (Kiểm chứng bằng bổ đề bao đóng):**\n$(ab)^+ = \\{a, b\\} \\xrightarrow{ab \\to c} \\{a,b,c\\} \\xrightarrow{b \\to d} \\{a,b,c,d\\} \\xrightarrow{dc \\to e} \\{a,b,c,d,e\\} \\xrightarrow{ce \\to gh} \\{a,b,c,d,e,g,h\\}$. Vì $e, g \\in (ab)^+$ nên $ab \\to e$ và $ab \\to g$ đều thuộc $F^+$."
     },
     "relatedKnowledgeIds": [
       "k-ch4-armstrong",

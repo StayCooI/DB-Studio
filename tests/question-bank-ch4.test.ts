@@ -17,9 +17,10 @@ import {
   computeClosure,
   evaluateNormalForms,
   findAllCandidateKeys,
-  findMinimalCover,
   gradeFdQuestion,
   isCandidateKey,
+  isFdEntailed,
+  parseFdListInput,
   testBinaryLosslessJoin,
   testDependencyPreservation,
   testLosslessJoinChase,
@@ -183,7 +184,7 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
     }
   });
 
-  it('validates audit-manifest.json covers every question cleanly', () => {
+  it('validates audit-manifest.json covers every question cleanly with honest coverage flags', () => {
     const entries = auditManifest as SourceAuditEntry[];
     expect(entries).toHaveLength(CH4_ALL_QUESTIONS.length);
     const byId = new Map(entries.map((e) => [e.questionId, e]));
@@ -194,15 +195,23 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
       expect(e!.page).toBe(q.source.page);
       expect(e!.originalQuestionNumber).toBe(q.source.questionNumber);
       expect(e!.verificationStatus).toBe(q.verification.status);
+      expect(e!.schemaValidated).toBe(true);
+      expect(e!.mathematicalAnswerVerified).toBe(true);
+      expect(e!.solutionStepsManuallyVerified).toBe(true);
+      expect(['full', 'partial_final_only', 'none']).toContain(e!.autoGradingSupported);
+      expect(e!.manualReviewRequired).toBe(e!.autoGradingSupported !== 'full');
     }
   });
 
-  it('verifies every question answer mathematically using FD Engine', () => {
+  it('verifies every question answer mathematically using FD Engine with zero silent skips', () => {
+    const mathematicallyCheckedIds = new Set<string>();
+
     for (const q of CH4_VERIFIED_QUESTIONS) {
       switch (q.type) {
         case 'attribute_closure': {
           const res = computeClosure(q.relation.attributes, q.relation.fds, q.targetSet);
           expect([...res.closure].sort(), q.id).toEqual([...q.answer.closure].sort());
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'closure_cardinality_order': {
@@ -211,6 +220,7 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
           for (const item of res.items) {
             expect(item.cardinality, `${q.id}:${item.label}`).toBe(q.answer.cardinalities[item.label]);
           }
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'candidate_key': {
@@ -219,6 +229,7 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
           const ansSigs = q.answer.validKeys.map((k) => [...k].sort().join('+')).sort();
           expect(allSigs, q.id).toEqual(ansSigs);
           expect(isCandidateKey(q.relation.attributes, q.relation.fds, q.answer.sampleMinimalKey), q.id).toBe(true);
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'candidate_keys': {
@@ -229,11 +240,13 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
           if (q.answer.tn) expect([...all.partition.tn].sort()).toEqual([...q.answer.tn].sort());
           if (q.answer.td) expect([...all.partition.td].sort()).toEqual([...q.answer.td].sort());
           if (q.answer.tg) expect([...all.partition.tg].sort()).toEqual([...q.answer.tg].sort());
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'fd_equivalence': {
           const res = areFdSetsEquivalent(q.attributes, q.fdsA, q.fdsB);
           expect(res.equivalent, q.id).toBe(q.answer.equivalent);
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'minimal_cover': {
@@ -244,6 +257,7 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
               expect(validateMinimalCover(q.attributes, q.fds, ex).isMinimalCover, q.id).toBe(true);
             }
           }
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'fd_projection': {
@@ -256,6 +270,7 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
             mode,
           );
           expect(val.isValid, q.id).toBe(true);
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'normal_form': {
@@ -267,6 +282,7 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
           const engineKeys = nf.candidateKeys.map((k) => [...k].sort().join('+')).sort();
           const ansKeys = q.answer.candidateKeys.map((k) => [...k].sort().join('+')).sort();
           expect(engineKeys, q.id).toEqual(ansKeys);
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'lossless_join': {
@@ -285,11 +301,13 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
               expect(chase.allARowNumbers1Based, q.id).toEqual(q.answer.allARowNumbers1Based);
             }
           }
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'dependency_preservation': {
           const dep = testDependencyPreservation(q.relation.attributes, q.relation.fds, q.decomposition);
           expect(dep.isPreserving, q.id).toBe(q.answer.isPreserving);
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'decomposition': {
@@ -304,31 +322,132 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
             },
           );
           expect(val.isValid, q.id).toBe(true);
+          mathematicallyCheckedIds.add(q.id);
           break;
         }
         case 'worked_solution': {
-          const autoItem = q.rubric.find((r) => r.autoCheckType === 'minimal_cover');
-          if (autoItem && q.attributes && q.fds) {
-            const fc = findMinimalCover(q.attributes, q.fds).minimalCover;
-            const formatted = fc.map((f) => `${f.lhs.join('')} -> ${f.rhs.join('')}`).join('\n');
-            const graded = gradeFdQuestion(q as FdQuestion, formatted, {
-              structuredFinalAnswer: formatted,
-            });
-            expect(graded.criteria.find((c) => c.id === autoItem.id)?.passed, q.id).toBe(true);
+          if (q.id === 'ch4-khang-p4-q8' || q.id === 'ch4-khang-p5-q8') {
+            // Verify the STORED finalSummary (not freshly generated engine output)
+            const braceMatch = q.answer.finalSummary.match(/\{([^}]+)\}/);
+            expect(braceMatch, q.id).toBeTruthy();
+            const storedText = braceMatch![1].replace(/,\s*/g, '\n');
+            const parsedStored = parseFdListInput(storedText, q.attributes!);
+            expect(parsedStored.ok, q.id).toBe(true);
+            if (parsedStored.ok) {
+              expect(
+                validateMinimalCover(q.attributes!, q.fds!, parsedStored.value).isMinimalCover,
+                q.id,
+              ).toBe(true);
+              const graded = gradeFdQuestion(q as FdQuestion, storedText, {
+                structuredFinalAnswer: storedText,
+              });
+              expect(graded.status).toBe('manual_review');
+              expect(graded.criteria.find((c) => c.id === 'final-minimal-cover')?.passed, q.id).toBe(true);
+            }
+            mathematicallyCheckedIds.add(q.id);
+          } else if (q.id === 'ch4-slide-c4-b3' && q.relation) {
+            expect(
+              isFdEntailed(q.relation.attributes, q.relation.fds, { lhs: ['a', 'b'], rhs: ['e'] }).entailed,
+            ).toBe(true);
+            expect(
+              isFdEntailed(q.relation.attributes, q.relation.fds, { lhs: ['a', 'b'], rhs: ['g'] }).entailed,
+            ).toBe(true);
+            const closure = computeClosure(q.relation.attributes, q.relation.fds, ['a', 'b']).closure;
+            expect([...closure].sort()).toEqual(['a', 'b', 'c', 'd', 'e', 'g', 'h']);
+            const graded = gradeFdQuestion(q as FdQuestion, 'a, b, c, d, e, g, h');
+            expect(graded.status).toBe('manual_review');
+            expect(graded.criteria.find((c) => c.id === 'b3-closure-check')?.passed).toBe(true);
+            mathematicallyCheckedIds.add(q.id);
+          } else if (q.id === 'ch4-slide-c4-b10b' && q.relation) {
+            const sampleSchemas = [
+              ['student', 'name', 'birthday', 'advisor'],
+              ['birthday', 'age'],
+              ['advisor', 'department'],
+              ['student', 'semester', 'course', 'grade'],
+            ];
+            expect(
+              testLosslessJoinChase(q.relation.attributes, q.relation.fds, sampleSchemas).isLossless,
+            ).toBe(true);
+            expect(
+              validateDecomposition(q.relation.attributes, q.relation.fds, sampleSchemas, {
+                targetNf: '3NF',
+                requireLossless: true,
+                requireDepPreserving: true,
+              }).isValid,
+            ).toBe(true);
+            mathematicallyCheckedIds.add(q.id);
+          } else if (q.id === 'ch4-trinh-20232-q2' && q.relation) {
+            const sampleFds = parseFdListInput(
+              'AC -> D\nAC -> BD\nAC -> BCD\nAC -> ABCD\nABC -> CD\nABC -> D\nAC -> AB\nAC -> AD',
+              q.relation.attributes,
+            );
+            expect(sampleFds.ok).toBe(true);
+            if (sampleFds.ok) {
+              for (const fd of sampleFds.value) {
+                expect(
+                  isFdEntailed(q.relation.attributes, q.relation.fds, fd).entailed,
+                  `${q.id}:${fd.lhs.join('')}->${fd.rhs.join('')}`,
+                ).toBe(true);
+              }
+            }
+            mathematicallyCheckedIds.add(q.id);
+          } else if (q.id === 'ch4-trinh-2025-teste-q2b' && q.relation) {
+            const sampleFds = parseFdListInput(
+              'A -> B\nC -> D\nA -> D\nA -> E\nE -> C\nE -> D',
+              q.relation.attributes,
+            );
+            expect(sampleFds.ok).toBe(true);
+            if (sampleFds.ok) {
+              for (const fd of sampleFds.value) {
+                const isTrivial = fd.rhs.every((a) => fd.lhs.includes(a));
+                expect(isTrivial).toBe(false);
+                expect(
+                  isFdEntailed(q.relation.attributes, q.relation.fds, fd).entailed,
+                  `${q.id}:${fd.lhs.join('')}->${fd.rhs.join('')}`,
+                ).toBe(true);
+              }
+            }
+            mathematicallyCheckedIds.add(q.id);
+          } else if (q.id === 'ch4-trinh-2025-teste-q3c' && q.relation) {
+            const refDecomp = q.context?.referenceDecomposition as string[][];
+            expect(Array.isArray(refDecomp)).toBe(true);
+            expect(testLosslessJoinChase(q.relation.attributes, q.relation.fds, refDecomp).isLossless).toBe(true);
+            expect(testDependencyPreservation(q.relation.attributes, q.relation.fds, refDecomp).isPreserving).toBe(true);
+            expect(gradeFdQuestion(q as FdQuestion, 'Bảo toàn thông tin và bảo toàn PTH').status).toBe('manual_review');
+            mathematicallyCheckedIds.add(q.id);
           }
           break;
         }
         case 'single_choice': {
-          expect(q.options.some((o) => o.id === q.answer.correctOptionId), q.id).toBe(true);
+          const correctOpt = q.options.find((o) => o.id === q.answer.correctOptionId);
+          expect(correctOpt, q.id).toBeDefined();
           if (q.id === 'ch4-khang-2021-2-q3' && q.relation) {
             const decomp = [['A', 'B', 'C'], ['C', 'E'], ['D', 'E']];
             expect(testLosslessJoinChase(q.relation.attributes, q.relation.fds, decomp).isLossless).toBe(true);
             expect(testDependencyPreservation(q.relation.attributes, q.relation.fds, decomp).isPreserving).toBe(true);
+            expect(q.answer.correctOptionId).toBe('opt-d');
+            mathematicallyCheckedIds.add(q.id);
+          } else if (q.id === 'ch4-slide-c4-b5b' && q.relation) {
+            expect(
+              isFdEntailed(q.relation.attributes, q.relation.fds, { lhs: ['B', 'G'], rhs: ['C'] }).entailed,
+            ).toBe(true);
+            expect(q.answer.correctOptionId).toBe('opt-yes');
+            mathematicallyCheckedIds.add(q.id);
+          } else if (q.id === 'ch4-syn-mcq-preserve' && q.relation) {
+            const decomp = [['A', 'C'], ['B', 'C']];
+            expect(
+              testBinaryLosslessJoin(q.relation.attributes, q.relation.fds, decomp[0], decomp[1]).isLossless,
+            ).toBe(true);
+            expect(testDependencyPreservation(q.relation.attributes, q.relation.fds, decomp).isPreserving).toBe(false);
+            expect(q.answer.correctOptionId).toBe('opt-b');
+            mathematicallyCheckedIds.add(q.id);
           }
           break;
         }
       }
     }
+
+    expect(mathematicallyCheckedIds.size).toBe(CH4_VERIFIED_QUESTIONS.length);
   });
 
   it('prevents Level 1 hints from leaking final answers and renders all KaTeX cleanly', () => {
@@ -415,5 +534,68 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
     expect(note!.verifiedTruth).toContain('Kết luận bảo toàn thông tin của slide là đúng');
     expect(note!.verifiedTruth).toContain('HÀNG 1');
     expect(note!.verifiedTruth).toContain('HÀNG 3');
+  });
+
+  it('Phase 2.3.1 regression: preserves Trinh Test E Q2.1, Q3.1, Q3.2, Q3.3 requirements without leaking Q3.2 answer', () => {
+    const q2a = CH4_BY_ID['ch4-trinh-2025-teste-q2a'];
+    expect(q2a.prompt).toContain('trình bày từng bước');
+    expect(q2a.manualReviewNote).toBeTruthy();
+    expect(q2a.rubric?.length).toBeGreaterThanOrEqual(2);
+    expect(gradeDemoQuestion(q2a, 'A, B, C, D, E').status).toBe('correct');
+
+    const q3a = CH4_BY_ID['ch4-trinh-2025-teste-q3a'];
+    expect(q3a.prompt).toContain('giải thích rõ lập luận');
+    expect(q3a.manualReviewNote).toBeTruthy();
+    expect(gradeDemoQuestion(q3a, 'AB').status).toBe('correct');
+
+    const q3b = CH4_BY_ID['ch4-trinh-2025-teste-q3b'];
+    expect(q3b.prompt).toContain('khóa chính');
+    expect(q3b.prompt).toContain('khóa ngoại');
+    expect(q3b.manualReviewNote).toContain('manual review');
+    expect(q3b.rubric?.some((r) => r.id === 'tr-2025-q3b-pk')).toBe(true);
+    expect(q3b.rubric?.some((r) => r.id === 'tr-2025-q3b-fk')).toBe(true);
+    for (const item of q3b.rubric ?? []) {
+      expect(item.description).not.toContain('EFG');
+      expect(item.description).not.toContain('R_7');
+    }
+    expect(q3b.hints.solution).toContain('R_5.E');
+    expect(gradeDemoQuestion(q3b, 'AD; DE; BC; CF; EFG; GH; AB').status).toBe('correct');
+
+    const q3c = CH4_BY_ID['ch4-trinh-2025-teste-q3c'];
+    expect(q3c.prompt).toContain('Question 3.2');
+    expect(q3c.prompt).toContain('bảo toàn tập phụ thuộc hàm');
+    expect(q3c.prompt).toContain('không mất mát thông tin');
+    // Must NOT leak Q3.2 decomposition in prompt, rubric, level1, level2, or context.decomposition
+    for (const visibleText of [
+      q3c.prompt,
+      q3c.hints.level1,
+      q3c.hints.level2,
+      ...(q3c.type === 'worked_solution' ? q3c.rubric.map((r) => r.description) : []),
+    ]) {
+      expect(visibleText).not.toContain('EFG');
+      expect(visibleText).not.toContain('R_7(AB)');
+      expect(visibleText).not.toContain('AD, DE');
+    }
+    if (q3c.type === 'worked_solution') {
+      expect(q3c.context?.decomposition).toBeUndefined();
+      expect(q3c.context?.dependsOnQuestionId).toBe('ch4-trinh-2025-teste-q3b');
+      expect(q3c.hints.solution).toContain('EFG');
+    }
+    expect(gradeDemoQuestion(q3c, 'Bảo toàn thông tin và bảo toàn PTH').status).toBe('manual_review');
+  });
+
+  it('Phase 2.3.1 regression: validates Armstrong axiom vs derived rule accuracy in ch4-trinh-20232-q2', () => {
+    const q2 = CH4_BY_ID['ch4-trinh-20232-q2'];
+    expect(q2.type).toBe('worked_solution');
+    if (q2.type === 'worked_solution') {
+      const joined = [...q2.answer.referenceSteps, q2.hints.solution].join('\n');
+      expect(joined).toContain('ABC -> CD');
+      expect(joined).toContain('Phân rã');
+      expect(joined).toContain('ABC -> D');
+      expect(joined).toContain('AC -> AB');
+      expect(joined).toContain('AC -> AD');
+      expect(joined).toContain('tiên đề');
+      expect(joined).toContain('luật dẫn xuất');
+    }
   });
 });

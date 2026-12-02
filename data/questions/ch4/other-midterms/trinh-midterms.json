@@ -62,22 +62,22 @@
     "rubric": [
       {
         "id": "tr-q2-four-fds",
-        "description": "Đưa ra đủ 4 phụ thuộc hàm mới khác với 4 PTH liệt kê trong F (nên chọn các PTH không tầm thường như $AC \\to D$, $AC \\to BD$, $AC \\to BCD$, $AC \\to ABCD$ hoặc gia tăng từ $AB \\to D$).",
+        "description": "Đưa ra đủ 4 phụ thuộc hàm mới khác với 4 PTH liệt kê trong F (ví dụ: $AC \\to D$, $AC \\to BD$, $AC \\to BCD$, $AC \\to ABCD$; hoặc $ABC \\to CD$, $ABC \\to D$, $AC \\to AB$, $AC \\to AD$).",
         "points": 2
       },
       {
         "id": "tr-q2-armstrong-rules",
-        "description": "Chỉ rõ tên tiên đề/luật suy diễn (Phản xạ, Gia tăng, Bắc cầu, Hợp, Phân rã, Tựa bắc cầu) cho từng PTH.",
+        "description": "Phân biệt đúng 3 tiên đề Armstrong (Phản xạ, Tăng trưởng/Gia tăng, Bắc cầu) với các luật suy diễn dẫn xuất (Hợp, Phân rã, Tựa bắc cầu); không gộp bước Tăng trưởng $AB \\to D$ thành $ABC \\to D$ khi chưa qua Phân rã từ $ABC \\to CD$.",
         "points": 2
       }
     ],
     "answer": {
       "referenceSteps": [
-        "1. AC -> D (Áp dụng luật Phân rã lên AC -> CD).",
-        "2. AC -> BD (Áp dụng luật Hợp lên AC -> B và AC -> D).",
-        "3. AC -> BCD (Áp dụng luật Hợp lên AC -> B và AC -> CD).",
-        "4. AC -> ABCD (Áp dụng luật Gia tăng với A lên AC -> BCD, hoặc phản xạ AC -> A rồi Hợp).",
-        "(Các lựa chọn hợp lệ khác: ABC -> D từ AB -> D gia tăng C; AC -> AB từ AC -> B gia tăng A; AC -> AD từ AC -> D gia tăng A)."
+        "1. AC -> D: Áp dụng luật dẫn xuất Phân rã lên AC -> CD.",
+        "2. AC -> BD: Áp dụng luật dẫn xuất Hợp lên AC -> B và AC -> D.",
+        "3. AC -> BCD: Áp dụng luật dẫn xuất Hợp lên AC -> B và AC -> CD.",
+        "4. AC -> ABCD: Áp dụng tiên đề Armstrong Tăng trưởng (gia tăng A vào cả hai vế của AC -> BCD, vì A ∪ AC = AC).",
+        "(Các lựa chọn suy diễn hợp lệ khác: Từ AB -> D, áp dụng tiên đề Tăng trưởng với C thu được ABC -> CD, sau đó áp dụng luật dẫn xuất Phân rã thu được ABC -> D; từ AC -> B, áp dụng tiên đề Tăng trưởng với A thu được AC -> AB; từ AC -> D, áp dụng tiên đề Tăng trưởng với A thu được AC -> AD)."
       ],
       "finalSummary": "Ví dụ 4 PTH suy diễn hợp lệ: AC -> D, AC -> BD, AC -> BCD, AC -> ABCD"
     },
@@ -93,9 +93,9 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Dùng các luật suy diễn cơ bản của Armstrong: Phân rã ($X \\to YZ \\implies X \\to Y$), Hợp ($X \\to Y, X \\to Z \\implies X \\to YZ$), Gia tăng ($X \\to Y \\implies XZ \\to YZ$), Bắc cầu ($X \\to Y, Y \\to Z \\implies X \\to Z$).",
-      "level2": "Từ $AC \\to B$ và $AC \\to CD$ có cùng vế trái $AC$: có thể tách $AC \\to D$ (phân rã), ghép thành $AC \\to BD$ hoặc $AC \\to BCD$ (luật hợp), rồi gia tăng thêm $A$ hoặc dùng $AB \\to D$ gia tăng thêm $C$.",
-      "solution": "Một bộ 4 PTH suy diễn hợp lệ từ $F = \\{AB \\to D;\\; BC \\to C;\\; AC \\to B;\\; AC \\to CD\\}$:\n1. $AC \\to D$: áp dụng **luật Phân rã** (Decomposition) từ $AC \\to CD$.\n2. $AC \\to BD$: áp dụng **luật Hợp** (Union) từ $AC \\to B$ và $AC \\to D$.\n3. $AC \\to BCD$: áp dụng **luật Hợp** từ $AC \\to B$ và $AC \\to CD$.\n4. $ABC \\to CD$ (hoặc $ABC \\to D$): áp dụng **luật Gia tăng** (Augmentation) thêm $C$ vào $AB \\to D$ (hoặc thêm $A$ vào $AC \\to BCD$ để được $AC \\to ABCD$)."
+      "level1": "Phân biệt 3 tiên đề Armstrong gốc (Phản xạ: $Y \\subseteq X \\implies X \\to Y$; Tăng trưởng/Gia tăng: $X \\to Y \\implies XZ \\to YZ$; Bắc cầu: $X \\to Y, Y \\to Z \\implies X \\to Z$) và các luật dẫn xuất (Hợp, Phân rã, Tựa bắc cầu).",
+      "level2": "Từ $AC \\to B$ và $AC \\to CD$: có thể dùng luật dẫn xuất Phân rã để tách $AC \\to D$, rồi luật dẫn xuất Hợp để tạo $AC \\to BD$ hoặc $AC \\to BCD$. Lưu ý khi dùng tiên đề Tăng trưởng trên $AB \\to D$ với $C$, ta phải thêm $C$ vào CẢ HAI vế ($ABC \\to CD$) trước rồi mới Phân rã nếu muốn bỏ $C$ ở vế phải.",
+      "solution": "Một bộ 4 PTH suy diễn hợp lệ từ $F = \\{AB \\to D;\\; BC \\to C;\\; AC \\to B;\\; AC \\to CD\\}$ (phân biệt rõ tiên đề Armstrong và luật dẫn xuất):\n1. $AC \\to D$: áp dụng **luật dẫn xuất Phân rã** (Decomposition) từ $AC \\to CD$.\n2. $AC \\to BD$: áp dụng **luật dẫn xuất Hợp** (Union) từ $AC \\to B$ và $AC \\to D$.\n3. $AC \\to BCD$: áp dụng **luật dẫn xuất Hợp** từ $AC \\to B$ và $AC \\to CD$.\n4. $AC \\to ABCD$: áp dụng **tiên đề Armstrong Tăng trưởng** (Augmentation) với $A$ lên $AC \\to BCD$ (do $A \\cup AC = AC$).\n\n*Các suy diễn hợp lệ thay thế khác:*\n- Từ $AB \\to D$, áp dụng **tiên đề Tăng trưởng** với $C$ thu được $ABC \\to CD$; sau đó áp dụng **luật dẫn xuất Phân rã** thu được $ABC \\to D$.\n- Từ $AC \\to B$, áp dụng **tiên đề Tăng trưởng** với $A$ thu được $AC \\to AB$.\n- Từ $AC \\to D$, áp dụng **tiên đề Tăng trưởng** với $A$ thu được $AC \\to AD$."
     },
     "relatedKnowledgeIds": [
       "k-ch4-armstrong",
@@ -352,11 +352,25 @@
     "topicIds": [
       "fd-closure"
     ],
-    "title": "GK Cô Trinh (Test E, 12/2025) — Q2.1: Tính bao đóng (AD)⁺",
-    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E)$ và tập phụ thuộc hàm $F = \\{A \\to C,\\; C \\to B,\\; B \\to D,\\; AD \\to E,\\; E \\to A\\}$. Hãy tính $(AD)^+$ trên $F$.",
+    "title": "GK Cô Trinh (Test E, 12/2025) — Q2.1: Tính bao đóng (AD)⁺ và trình bày từng bước",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E)$ và tập phụ thuộc hàm $F = \\{A \\to C,\\; C \\to B,\\; B \\to D,\\; AD \\to E,\\; E \\to A\\}$. Hãy tính $(AD)^+$ trên $F$ và **trình bày từng bước** của quá trình tính bao đóng *(kết quả tập thuộc tính cuối được chấm tự động; phần trình bày các bước trung gian trong vùng nháp cần tự đối chiếu — manual review)*.",
     "difficulty": "basic",
     "parentGroupId": "ch4-trinh-2025-teste-q2",
     "officialPoints": null,
+    "manualReviewNote": "Kết quả tập bao đóng (AD)+ cuối cùng được chấm tự động bởi FD Engine; yêu cầu trình bày từng bước tính bao đóng trong đề gốc cần tự đối chiếu (manual review) theo rubric.",
+    "rubric": [
+      {
+        "id": "tr-2025-q2a-steps",
+        "description": "Ghi rõ tập khởi tạo $X^{(0)} = \\{A, D\\}$ và nêu rõ từng PTH kích hoạt cùng tập bao đóng sau mỗi bước cho tới điểm cố định.",
+        "points": 2
+      },
+      {
+        "id": "tr-2025-q2a-final",
+        "description": "Kết luận đúng tập bao đóng $(AD)^+$ cuối cùng (được chấm tự động qua ô đáp án).",
+        "points": 1,
+        "autoCheckType": "attribute_closure"
+      }
+    ],
     "relation": {
       "name": "R",
       "attributes": [
@@ -522,16 +536,16 @@
       },
       {
         "id": "tr-2025-q2b-justify",
-        "description": "Giải thích đúng phép suy diễn Armstrong (Bắc cầu, Hợp, Tựa bắc cầu) cho từng PTH.",
+        "description": "Giải thích đúng phép suy diễn, phân biệt rõ tiên đề Armstrong (Phản xạ, Tăng trưởng, Bắc cầu) và luật dẫn xuất (Hợp, Phân rã, Tựa bắc cầu) cho từng PTH.",
         "points": 2
       }
     ],
     "answer": {
       "referenceSteps": [
-        "1. A -> B (Bắc cầu từ A -> C và C -> B).",
-        "2. C -> D (Bắc cầu từ C -> B và B -> D).",
-        "3. A -> D (Bắc cầu từ A -> B và B -> D).",
-        "4. A -> E (Tựa bắc cầu / Hợp từ A -> D với A -> A thành A -> AD, rồi bắc cầu AD -> E)."
+        "1. A -> B: Áp dụng tiên đề Armstrong Bắc cầu từ A -> C và C -> B.",
+        "2. C -> D: Áp dụng tiên đề Armstrong Bắc cầu từ C -> B và B -> D.",
+        "3. A -> D: Áp dụng tiên đề Armstrong Bắc cầu từ A -> B (đã chứng minh) và B -> D.",
+        "4. A -> E: Áp dụng tiên đề Armstrong Tăng trưởng với A lên A -> D thu được A -> AD, rồi áp dụng tiên đề Bắc cầu với AD -> E (hoặc áp dụng trực tiếp luật dẫn xuất Tựa bắc cầu từ A -> D và AD -> E)."
       ],
       "finalSummary": "Ví dụ 4 PTH không tầm thường: A -> B, C -> D, A -> D, A -> E (hoặc E -> C, E -> D)"
     },
@@ -547,9 +561,9 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Áp dụng luật Bắc cầu dọc theo chuỗi $A \\to C \\to B \\to D$ và $E \\to A \\to C \\dots$ để tạo nhanh các PTH không tầm thường mới.",
-      "level2": "Từ $A \\to C \\to B \\to D$ ta rút được $A \\to B$, $C \\to D$, $A \\to D$; kết hợp $A \\to D$ với $AD \\to E$ thu được $A \\to E$!",
-      "solution": "Một bộ 4 PTH không tầm thường suy diễn từ $F$:\n1. $A \\to B$: Bắc cầu từ $A \\to C$ và $C \\to B$.\n2. $C \\to D$: Bắc cầu từ $C \\to B$ và $B \\to D$.\n3. $A \\to D$: Bắc cầu từ $A \\to B$ và $B \\to D$.\n4. $A \\to E$: Từ $A \\to D$ (gia tăng $A$ được $A \\to AD$) và bắc cầu với $AD \\to E$ (tương tự suy thêm $E \\to C$, $E \\to D$)."
+      "level1": "Áp dụng tiên đề Armstrong Bắc cầu dọc theo chuỗi $A \\to C \\to B \\to D$ và $E \\to A \\to C \\dots$, kết hợp tiên đề Tăng trưởng hoặc luật dẫn xuất Tựa bắc cầu để tạo nhanh các PTH không tầm thường mới.",
+      "level2": "Từ $A \\to C \\to B \\to D$ ta rút được $A \\to B$, $C \\to D$, $A \\to D$; kết hợp $A \\to D$ với $AD \\to E$ qua Tăng trưởng ($A \\to AD$) + Bắc cầu (hoặc luật dẫn xuất Tựa bắc cầu) thu được $A \\to E$.",
+      "solution": "Một bộ 4 PTH không tầm thường suy diễn từ $F$ (phân biệt rõ tiên đề Armstrong và luật dẫn xuất):\n1. $A \\to B$: **Tiên đề Armstrong Bắc cầu** từ $A \\to C$ và $C \\to B$.\n2. $C \\to D$: **Tiên đề Armstrong Bắc cầu** từ $C \\to B$ và $B \\to D$.\n3. $A \\to D$: **Tiên đề Armstrong Bắc cầu** từ $A \\to B$ và $B \\to D$.\n4. $A \\to E$: **Tiên đề Armstrong Tăng trưởng** thêm $A$ lên $A \\to D$ thu được $A \\to AD$, sau đó dùng **tiên đề Bắc cầu** với $AD \\to E$ (hoặc viết gọn bằng **luật dẫn xuất Tựa bắc cầu** từ $A \\to D$ và $AD \\to E$). Tương tự có thể suy $E \\to C$, $E \\to D$ bằng Bắc cầu."
     },
     "relatedKnowledgeIds": [
       "k-ch4-armstrong",
@@ -569,11 +583,25 @@
     "topicIds": [
       "candidate-keys"
     ],
-    "title": "GK Cô Trinh (Test E, 12/2025) — Q3.1: Tìm một khóa ứng viên của R",
-    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, F, G, H)$ và tập phụ thuộc hàm $F = \\{A \\to D,\\; D \\to E,\\; B \\to C,\\; C \\to F,\\; EF \\to G,\\; G \\to H\\}$. Hãy tìm một khóa ứng viên của $R$ và giải thích.",
+    "title": "GK Cô Trinh (Test E, 12/2025) — Q3.1: Tìm khóa ứng viên của R và giải thích lập luận",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, F, G, H)$ và tập phụ thuộc hàm $F = \\{A \\to D,\\; D \\to E,\\; B \\to C,\\; C \\to F,\\; EF \\to G,\\; G \\to H\\}$. Hãy tìm một khóa ứng viên của $R$ và **giải thích rõ lập luận** *(kết quả khóa cuối được chấm tự động; phần lập luận trong vùng nháp cần tự đối chiếu — manual review)*.",
     "difficulty": "basic",
     "parentGroupId": "ch4-trinh-2025-teste-q3",
     "officialPoints": null,
+    "manualReviewNote": "Khóa ứng viên cuối cùng được chấm tự động; phần giải thích lập luận (chỉ ra TN, tính bao đóng TN+ = U và tính tối thiểu) cần tự đối chiếu (manual review).",
+    "rubric": [
+      {
+        "id": "tr-2025-q3a-reasoning",
+        "description": "Chỉ rõ tập nguồn $TN$ (các thuộc tính không xuất hiện ở vế phải của $F$) và chứng minh $TN^+ = U$ cùng tính tối thiểu của khóa.",
+        "points": 2
+      },
+      {
+        "id": "tr-2025-q3a-key",
+        "description": "Kết luận đúng khóa ứng viên tối thiểu (được chấm tự động qua ô đáp án).",
+        "points": 1,
+        "autoCheckType": "candidate_key"
+      }
+    ],
     "relation": {
       "name": "R",
       "attributes": [
@@ -684,11 +712,29 @@
     "topicIds": [
       "synthesis-3nf"
     ],
-    "title": "GK Cô Trinh (Test E, 12/2025) — Q3.2: Tách R về dạng chuẩn 3 (3NF)",
-    "prompt": "Tiếp theo Q3 với $R(A, B, C, D, E, F, G, H)$ và $F = \\{A \\to D,\\; D \\to E,\\; B \\to C,\\; C \\to F,\\; EF \\to G,\\; G \\to H\\}$. Hãy phân rã $R$ về dạng chuẩn 3 (3NF).",
+    "title": "GK Cô Trinh (Test E, 12/2025) — Q3.2: Tách R về 3NF kèm khóa chính & khóa ngoại",
+    "prompt": "Tiếp theo Q3 với $R(A, B, C, D, E, F, G, H)$ và $F = \\{A \\to D,\\; D \\to E,\\; B \\to C,\\; C \\to F,\\; EF \\to G,\\; G \\to H\\}$. Hãy phân rã $R$ về dạng chuẩn 3 (3NF), và **liệt kê các quan hệ kết quả kèm khóa chính (PRIMARY KEY) và khóa ngoại (FOREIGN KEY)** của chúng *(hệ thống chấm tự động tập lược đồ con 3NF ở ô đáp án; phần chỉ định khóa chính và khóa ngoại cần ghi vào vùng nháp và tự đối chiếu thủ công — manual review)*.",
     "difficulty": "exam",
     "parentGroupId": "ch4-trinh-2025-teste-q3",
     "officialPoints": null,
+    "manualReviewNote": "FD Engine chấm tự động danh sách các lược đồ con 3NF; phần chỉ định khóa chính (PK) và khóa ngoại (FK) không chấm tự động và phải đối chiếu thủ công (manual review) theo rubric. Lưu ý: tập PTH chỉ xác định khóa chính/siêu khóa của từng quan hệ con, không tự động quy định mọi ràng buộc khóa ngoại.",
+    "rubric": [
+      {
+        "id": "tr-2025-q3b-schemas",
+        "description": "Phân rã đúng tập các quan hệ con đạt 3NF, bảo toàn thông tin và PTH (được kiểm tra tự động qua ô đáp án).",
+        "points": 2
+      },
+      {
+        "id": "tr-2025-q3b-pk",
+        "description": "Chỉ định đúng khóa chính cho từng quan hệ kết quả dựa trên phụ thuộc hàm nội bộ của mỗi bảng (đối chiếu với Lời giải chi tiết).",
+        "points": 1
+      },
+      {
+        "id": "tr-2025-q3b-fk",
+        "description": "Đề xuất các khóa ngoại hợp lệ tham chiếu tới khóa chính của quan hệ đích, phân biệt rõ đây là tham chiếu hợp lý theo sơ đồ chuẩn hóa (không đặt FK tới thuộc tính không phải khóa của bảng đích; đối chiếu với Lời giải chi tiết).",
+        "points": 1
+      }
+    ],
     "relation": {
       "name": "R",
       "attributes": [
@@ -801,9 +847,9 @@
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Kiểm tra $F$ đã ở dạng phủ tối thiểu chưa, tạo các lược đồ con tương ứng từng vế trái và đừng quên bổ sung lược đồ chứa khóa $AB$ để bảo toàn thông tin.",
-      "level2": "$F$ đã tối thiểu với 6 PTH phân biệt ở 6 vế trái khác nhau: $(AD), (DE), (BC), (CF), (EFG), (GH)$. Không có lược đồ nào trong số đó chứa khóa $AB$, nên cần thêm một bảng nữa.",
-      "solution": "1. $F$ đã là phủ tối thiểu.\n2. Tổng hợp từ $F_c$: $R_1(A, D)$, $R_2(D, E)$, $R_3(B, C)$, $R_4(C, F)$, $R_5(E, F, G)$, $R_6(G, H)$.\n3. Vì chưa có lược đồ nào chứa khóa $AB$, bổ sung $R_7(A, B)$.\n\n**Kết luận**: $\\rho = (AD,\\; DE,\\; BC,\\; CF,\\; EFG,\\; GH,\\; AB)$ đạt 3NF (và BCNF)."
+      "level1": "Kiểm tra $F$ đã ở dạng phủ tối thiểu chưa, tạo các lược đồ con tương ứng từng vế trái và bổ sung lược đồ chứa khóa $AB$ để bảo toàn thông tin. Sau đó xác định khóa chính từng lược đồ dựa trên PTH nội bộ và các khóa ngoại tham chiếu tới khóa chính bảng đích.",
+      "level2": "$F$ đã tối thiểu với 6 PTH phân biệt ở 6 vế trái khác nhau, cộng thêm bảng chứa khóa $AB$. Khi đặt khóa ngoại giữa hai bảng, thuộc tính được tham chiếu ở bảng đích bắt buộc phải là **khóa chính (hoặc khóa duy nhất)** của bảng đích đó (ví dụ: $D$ là PK của $R_2(D, E)$ nên $R_1.D$ tham chiếu được $R_2.D$, nhưng $E$ không phải khóa của $R_2$).",
+      "solution": "1. $F$ đã là phủ tối thiểu.\n2. Tổng hợp 3NF từ $F_c$ và bổ sung khóa $AB$, kèm **khóa chính (gạch chân)**:\n   - $R_1(\\underline{A}, D)$ — PK: $A$\n   - $R_2(\\underline{D}, E)$ — PK: $D$\n   - $R_3(\\underline{B}, C)$ — PK: $B$\n   - $R_4(\\underline{C}, F)$ — PK: $C$\n   - $R_5(\\underline{E, F}, G)$ — PK: $(E, F)$\n   - $R_6(\\underline{G}, H)$ — PK: $G$\n   - $R_7(\\underline{A, B})$ — PK: $(A, B)$\n3. **Khóa ngoại (tham chiếu hợp lý trong phương án mẫu)**:\n   - Lưu ý quan trọng: đề bài chỉ cho tập PTH $F$ (không mô tả quy tắc nghiệp vụ ngoài $F$), nên $F$ không tự động bắt buộc mọi ràng buộc khóa ngoại. Tuy nhiên, xét các tham chiếu hợp lệ tới **khóa chính** của quan hệ đích:\n     - $R_1.D$ tham chiếu $R_2.D$ (PK của $R_2$)\n     - $R_3.C$ tham chiếu $R_4.C$ (PK của $R_4$)\n     - $R_5.G$ tham chiếu $R_6.G$ (PK của $R_6$)\n     - $R_7.A$ tham chiếu $R_1.A$ (PK của $R_1$) và $R_7.B$ tham chiếu $R_3.B$ (PK của $R_3$)\n   - *(Không đặt FK từ $R_5.E$ sang $R_2.E$ hay $R_5.F$ sang $R_4.F$ nếu chiếu đúng chuẩn SQL vì $E$ không phải khóa của $R_2$ và $F$ không phải khóa của $R_4$; trường hợp có mô tả nghiệp vụ bổ sung thì cần định nghĩa thêm bảng/ràng buộc tương ứng.)*\n\n**Kết luận**: $\\rho = (AD,\\; DE,\\; BC,\\; CF,\\; EFG,\\; GH,\\; AB)$ đạt 3NF (và BCNF)."
     },
     "relatedKnowledgeIds": [
       "k-ch4-synthesis-3nf",
@@ -824,11 +870,12 @@
       "lossless-join",
       "dependency-preservation"
     ],
-    "title": "GK Cô Trinh (Test E, 12/2025) — Q3.3: Giải thích bảo toàn thông tin & PTH",
-    "prompt": "Dựa trên phép tách 3NF $\\rho = (AD,\\; DE,\\; BC,\\; CF,\\; EFG,\\; GH,\\; AB)$ của $R(ABCDEFGH)$ ở Q3.2, hãy nêu rõ phép tách có bảo toàn tập phụ thuộc hàm và bảo toàn thông tin hay không (giải thích ngắn gọn).",
+    "title": "GK Cô Trinh (Test E, 12/2025) — Q3.3: Đánh giá bảo toàn PTH & lossless-join cho phép tách ở Q3.2",
+    "prompt": "Cho biết phép tách 3NF của lược đồ $R(A, B, C, D, E, F, G, H)$ mà bạn đã thực hiện ở **Question 3.2** có **bảo toàn tập phụ thuộc hàm (dependency-preserving)** và **không mất mát thông tin (lossless-join)** hay không, kèm giải thích ngắn gọn. *(Câu này phụ thuộc vào bài làm Q3.2 của bạn. Hiện hệ thống chưa tự động truyền đáp án từ Q3.2 sang Q3.3 — vui lòng ghi lại phép tách cần đánh giá cùng phần giải thích vào ô trả lời và tự đối chiếu manual review theo rubric; tính năng liên kết câu phụ thuộc sẽ được hoàn thiện ở Phase 2.4)*.",
     "difficulty": "basic",
     "parentGroupId": "ch4-trinh-2025-teste-q3",
     "officialPoints": null,
+    "manualReviewNote": "câu Q3.3 đánh giá chính phép tách do người học thực hiện ở Q3.2. Do hệ thống Phase 2.3.1 chưa truyền động bài làm giữa hai câu, hãy nhập lại phép tách của bạn kèm lập luận và tự đối chiếu theo rubric (tích hợp liên kết câu phụ thuộc thuộc Phase 2.4).",
     "relation": {
       "name": "R",
       "attributes": [
@@ -894,7 +941,8 @@
       ]
     },
     "context": {
-      "decomposition": [
+      "dependsOnQuestionId": "ch4-trinh-2025-teste-q3b",
+      "referenceDecomposition": [
         [
           "A",
           "D"
@@ -929,22 +977,22 @@
     "rubric": [
       {
         "id": "tr-q3c-dep",
-        "description": "Khẳng định bảo toàn PTH và chỉ ra mọi PTH trong F (hoặc Fc) đều nằm trọn trong ít nhất một lược đồ con của phép tách.",
+        "description": "Khẳng định đúng tính chất bảo toàn PTH cho phép tách ở Q3.2 và chứng minh mọi PTH trong $F$ (hoặc $F_c$) đều suy diễn được từ hợp các hình chiếu trên từng lược đồ con.",
         "points": 2
       },
       {
         "id": "tr-q3c-lossless",
-        "description": "Khẳng định bảo toàn thông tin và giải thích (tồn tại lược đồ $R_7(AB)$ chứa khóa của $R$, hoặc chứng minh bằng Chase/tách đôi).",
-        "points": 2,
-        "autoCheckType": "lossless_join"
+        "description": "Khẳng định đúng tính chất không mất mát thông tin cho phép tách ở Q3.2 và giải thích (ví dụ: phép tách tổng hợp 3NF chứa một lược đồ mang khóa ứng viên của $R$, hoặc chứng minh bằng Thuật toán 5 Chase / tách đôi).",
+        "points": 2
       }
     ],
     "answer": {
       "referenceSteps": [
-        "1. Bảo toàn PTH: Mỗi PTH trong F đều nằm trọn trong đúng một lược đồ con (A->D trong AD, D->E trong DE, B->C trong BC, C->F trong CF, EF->G trong EFG, G->H trong GH).",
-        "2. Bảo toàn thông tin: Thuật toán tổng hợp 3NF luôn tạo phép tách bảo toàn thông tin vì đã bổ sung lược đồ R7(AB) chứa khóa ứng viên của R (có thể kiểm chứng bằng bảng Chase cho hàng R7(AB) trở thành toàn a)."
+        "1. Với phương án phân rã 3NF chuẩn ở Q3.2 (AD, DE, BC, CF, EFG, GH, AB):",
+        "2. Bảo toàn PTH: Mỗi PTH trong F đều nằm trọn trong đúng một lược đồ con (A->D trong AD, D->E trong DE, B->C trong BC, C->F trong CF, EF->G trong EFG, G->H trong GH), nên hợp hình chiếu tương đương F.",
+        "3. Bảo toàn thông tin: Phép tách chứa lược đồ mang khóa ứng viên AB của R (kiểm tra bằng Chase cho hàng AB trở thành toàn a), nên phép tách không mất mát thông tin."
       ],
-      "finalSummary": "Phép tách vừa bảo toàn thông tin, vừa bảo toàn tập phụ thuộc hàm."
+      "finalSummary": "Với phép tách tổng hợp 3NF chuẩn ở Q3.2, phép tách vừa bảo toàn thông tin (lossless-join) vừa bảo toàn tập phụ thuộc hàm (dependency-preserving)."
     },
     "source": {
       "exam": "GK Cô Trinh (Midterm Test E)",
@@ -952,15 +1000,15 @@
       "shift": "Dec 23, 2025 (70 min)",
       "questionNumber": "Question 3.3",
       "isSynthetic": false,
-      "note": "Trang 7 của Database - giữa kì cô Trinh.pdf.",
+      "note": "Trang 7 của Database - giữa kì cô Trinh.pdf; câu hỏi phụ thuộc trực tiếp vào kết quả Q3.2 của người làm bài.",
       "materialId": "exam-trinh-gk",
       "page": 7,
       "derivedFrom": null
     },
     "hints": {
-      "level1": "Kiểm tra tính chất tổng hợp 3NF: (1) từng PTH trong phủ tối thiểu có nằm trọn trong các lược đồ con không; (2) phép tách có chứa một lược đồ mang khóa ứng viên của $R$ không (hoặc kiểm tra Chase).",
-      "level2": "Mỗi PTH trong $F$ ứng với đúng 1 lược đồ con trong $\\rho$, đồng thời $R_7(AB)$ là khóa của $R$.",
-      "solution": "1. **Bảo toàn tập phụ thuộc hàm**: Có — mọi PTH của $F$ đều thuộc trực tiếp vào một lược đồ con ($A \\to D \\in AD$, $D \\to E \\in DE$, $B \\to C \\in BC$, $C \\to F \\in CF$, $EF \\to G \\in EFG$, $G \\to H \\in GH$), nên hợp các hình chiếu bằng chính $F$.\n2. **Bảo toàn thông tin**: Có — thuật toán tổng hợp 3NF đã bổ sung lược đồ $R_7(A, B)$ chứa khóa ứng viên của $R$ (khi chạy Chase, hàng $R_7(AB)$ lần lượt nhận $D, E, C, F, G, H$ và trở thành toàn $a$)."
+      "level1": "Kiểm tra độc lập hai tính chất trên chính phép tách bạn đã tạo ở Q3.2: (1) mọi PTH trong $F$ hoặc $F_c$ có suy diễn được từ hợp hình chiếu trên các lược đồ con không; (2) phép tách có chứa lược đồ mang một khóa/siêu khóa của $R$ (hoặc chạy Chase ra hàng toàn $a$) không.",
+      "level2": "Nếu ở Q3.2 bạn dùng đúng thuật toán tổng hợp 3NF từ phủ tối thiểu $F_c$ và có bổ sung bảng chứa khóa ứng viên của $R$, hãy chỉ ra từng PTH của $F$ nằm ở lược đồ nào và bảng nào chứa khóa ứng viên của $R$.",
+      "solution": "Đánh giá trên **phương án phân rã 3NF chuẩn của Q3.2**: $\\rho = (AD,\\; DE,\\; BC,\\; CF,\\; EFG,\\; GH,\\; AB)$:\n1. **Bảo toàn tập phụ thuộc hàm (Dependency-preserving)**: Có — mọi PTH của $F$ đều thuộc trực tiếp vào một lược đồ con ($A \\to D \\in AD$, $D \\to E \\in DE$, $B \\to C \\in BC$, $C \\to F \\in CF$, $EF \\to G \\in EFG$, $G \\to H \\in GH$), nên $\\bigcup \\Pi_{R_i}(F) \\equiv F$.\n2. **Bảo toàn thông tin (Lossless-join)**: Có — thuật toán tổng hợp 3NF đã bổ sung lược đồ $R_7(A, B)$ chứa khóa ứng viên $AB$ của $R$ (khi chạy Thuật toán 5 Chase trên $\\rho$, hàng $R_7(AB)$ lần lượt nhận $D, E, C, F, G, H$ và trở thành toàn $a$)."
     },
     "relatedKnowledgeIds": [
       "k-ch4-synthesis-3nf",
