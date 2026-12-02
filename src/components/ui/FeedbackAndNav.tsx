@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -148,8 +148,24 @@ interface QuestionNavigationProps {
 }
 
 export function QuestionNavigation({ items, activeId, onSelect }: QuestionNavigationProps) {
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const container = navRef.current;
+    if (!container) return;
+    const activeBtn = container.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!activeBtn) return;
+    const cRect = container.getBoundingClientRect();
+    const bRect = activeBtn.getBoundingClientRect();
+    const outOfViewVert = bRect.top < cRect.top || bRect.bottom > cRect.bottom;
+    const outOfViewHoriz = bRect.left < cRect.left || bRect.right > cRect.right;
+    if (outOfViewVert || outOfViewHoriz) {
+      activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }, [activeId]);
+
   return (
-    <nav className="q-rail" aria-label="Điều hướng câu hỏi">
+    <nav ref={navRef} className="q-rail" aria-label="Điều hướng câu hỏi">
       {items.map((item) => {
         const isActive = item.id === activeId;
         const statusClass =

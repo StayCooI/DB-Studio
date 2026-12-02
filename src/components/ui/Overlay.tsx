@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { Button } from './Button';
 
@@ -80,13 +80,20 @@ export function Drawer({
   children,
   footer,
 }: DrawerProps) {
+  const drawerRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     if (!open) return;
+    const prevFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    drawerRef.current?.focus({ preventScroll: true });
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      prevFocused?.focus({ preventScroll: true });
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -101,7 +108,7 @@ export function Drawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <aside className="ui-drawer">
+      <aside ref={drawerRef} tabIndex={-1} className="ui-drawer">
         <div className="ui-drawer-header">
           <div>
             {subtitle && (

@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  List,
   Search,
   X,
 } from 'lucide-react';
@@ -18,6 +19,7 @@ import { KNOWLEDGE_BY_ID, matchesKnowledgeSearch } from '@/data/knowledgeLibrary
 import { Button } from '@/components/ui/Button';
 import { FeedbackMessage, StatusIndicator } from '@/components/ui/FeedbackAndNav';
 import { KatexFormula, MathText } from '@/components/ui/MathText';
+import { Drawer } from '@/components/ui/Overlay';
 import { ChaseSubscriptCell } from '@/features/practice/SpecializedAnswerInputs';
 import { KnowledgeInteractivePanel } from './KnowledgeInteractivePanel';
 
@@ -50,12 +52,9 @@ const SOURCE_TYPE_META: Record<
   supplementary: { label: 'Kiến thức bổ sung', tone: 'warning' },
 };
 
-function scrollToSection(sectionId: string) {
-  const el = document.getElementById(sectionId);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
+const sessionArticleScrollPositions = new Map<string, number>();
+let sessionLastArticleId: string | null = null;
+let sessionTocScrollTop = 0;
 
 export function KnowledgeLibraryScreen({
   articles,
@@ -69,6 +68,11 @@ export function KnowledgeLibraryScreen({
 }: KnowledgeLibraryScreenProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [priorityFilter, setPriorityFilter] = useState<'all' | KnowledgeExamPriority>('all');
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
+
+  const tocScrollRef = useRef<HTMLDivElement>(null);
+  const articleScrollRef = useRef<HTMLDivElement>(null);
+  const prevArticleIdRef = useRef<string | null>(null);
 
   const activeArticle =
     articles.find((a) => a.id === activeArticleId) ?? articles[0];
@@ -94,6 +98,75 @@ export function KnowledgeLibraryScreen({
     }
     return groups;
   }, [filteredArticles]);
+
+  // Restore TOC scroll position on mount
+  useEffect(() => {
+    if (tocScrollRef.current && sessionTocScrollTop > 0) {
+      tocScrollRef.current.scrollTop = sessionTocScrollTop;
+    }
+  }, []);
+
+  // Scroll lesson to top when switching lessons; restore reading position only when returning to same lesson
+  useEffect(() => {
+    if (!activeArticle) return;
+    const isInitialMount = prevArticleIdRef.current === null;
+    const switchedLesson = prevArticleIdRef.current !== null && prevArticleIdRef.current !== activeArticle.id;
+    prevArticleIdRef.current = activeArticle.id;
+
+    const container = articleScrollRef.current;
+    if (isInitialMount) {
+      if (container) {
+        const canRestore = sessionLastArticleId === activeArticle.id;
+        container.scrollTop = canRestore
+          ? (sessionArticleScrollPositions.get(activeArticle.id) ?? 0)
+          : 0;
+      }
+    } else if (switchedLesson) {
+      sessionArticleScrollPositions.set(activeArticle.id, 0);
+      if (container) {
+        container.scrollTop = 0;
+      }
+      if (typeof window !== 'undefined' && window.innerWidth <= 960) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    }
+    sessionLastArticleId = activeArticle.id;
+
+    // Keep active lesson visible in TOC only if it scrolled outside TOC viewport
+    const tocEl = tocScrollRef.current;
+    if (tocEl) {
+      const activeBtn = tocEl.querySelector<HTMLElement>(
+        `[data-article-id="${activeArticle.id}"]`,
+      );
+      if (activeBtn) {
+        const cRect = tocEl.getBoundingClientRect();
+        const bRect = activeBtn.getBoundingClientRect();
+        if (bRect.top < cRect.top || bRect.bottom > cRect.bottom) {
+          activeBtn.scrollIntoView({ block: 'nearest' });
+          sessionTocScrollTop = tocEl.scrollTop;
+        }
+      }
+    }
+  }, [activeArticle]);
+
+  const scrollToSection = (sectionId: string) => {
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+    const container = articleScrollRef.current;
+    if (container && container.scrollHeight > container.clientHeight + 2) {
+      const cRect = container.getBoundingClientRect();
+      const tRect = target.getBoundingClientRect();
+      const nextTop = container.scrollTop + (tRect.top - cRect.top) - 12;
+      container.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
+      return;
+    }
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleSelectLesson = (id: string) => {
+    setMobileTocOpen(false);
+    onSelectArticle(id);
+  };
 
   const activeIndex = articles.findIndex((a) => a.id === activeArticle?.id);
   const prevArticle = activeIndex > 0 ? articles[activeIndex - 1] : null;
@@ -123,116 +196,146 @@ export function KnowledgeLibraryScreen({
     { id: 'sec-sources', label: 'Nguồn & Liên kết' },
   ];
 
+  const renderTocFilterControls = () => (
+    <div className="library-sidebar-controls">
+      <div className="library-search-wrap">
+        <Search size={15} className="library-search-icon" aria-hidden="true" />
+        <input
+          type="search"
+          className="ui-input library-search-input"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Tìm bài học (có/không dấu)..."
+          aria-label="Tìm kiếm bài học Chương 4"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            className="library-search-clear"
+            onClick={() => setSearchQuery('')}
+            aria-label="Xóa từ khóa tìm kiếm"
+          >
+            <X size={13} />
+          </button>
+        )}
+      </div>
+
+      <div className="library-priority-pills" role="group" aria-label="Lọc theo mức độ ưu tiên">
+        {(
+          [
+            { id: 'all', label: `Tất cả (${articles.length})` },
+            { id: 'core_exam', label: 'Trọng tâm GK2' },
+            { id: 'supporting_knowledge', label: 'Kiến thức nền' },
+            { id: 'supplementary', label: 'Bổ sung' },
+          ] as const
+        ).map((opt) => (
+          <button
+            key={opt.id}
+            type="button"
+            className={`library-filter-pill ${priorityFilter === opt.id ? 'library-filter-pill--active' : ''}`.trim()}
+            onClick={() => setPriorityFilter(opt.id)}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderTocList = (isMobile = false) =>
+    groupedArticles.length === 0 ? (
+      <div style={{ padding: '0.6rem 0.35rem', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+        Không tìm thấy bài học phù hợp với "{searchQuery}".
+      </div>
+    ) : (
+      <nav className="library-nav-groups" aria-label={isMobile ? 'Danh sách bài học di động' : 'Danh sách bài học'}>
+        {groupedArticles.map((group) => (
+          <div key={group.groupName} className="library-nav-group">
+            <div className="section-label" style={{ paddingLeft: '0.4rem', marginBottom: '0.3rem' }}>
+              {group.groupName}
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+              {group.items.map((article) => {
+                const active = article.id === activeArticle.id;
+                const pMeta = PRIORITY_META[article.examPriority];
+                return (
+                  <button
+                    key={article.id}
+                    type="button"
+                    data-article-id={article.id}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => handleSelectLesson(article.id)}
+                    className={`sidebar-link library-topic-btn ${active ? 'sidebar-link--active' : ''}`.trim()}
+                  >
+                    <span className="font-mono library-topic-num">
+                      {String(article.order).padStart(2, '0')}
+                    </span>
+                    <span className="library-topic-text">
+                      <span>{article.title}</span>
+                      <span className="library-topic-sub">{pMeta.shortLabel}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </nav>
+    );
+
   return (
-    <div className="page-container">
-      <div className="page-header">
-        <div>
-          <h1>Thư viện kiến thức · Chương 4</h1>
-          <p className="page-subtitle">
-            Hệ thống lý thuyết, thuật toán 1–5, ví dụ kiểm chứng bằng FD Engine và mẫu trình bày thi
-            GK2 (IT3090 / IT3290E).
-          </p>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {onReturnToPractice && (
-            <Button variant="secondary" size="sm" onClick={onReturnToPractice}>
-              <ArrowLeft size={14} />
+    <div className="library-workspace">
+      <div className="library-header-bar">
+        <div className="library-header-inner">
+          <div style={{ minWidth: 0 }}>
+            <h1 style={{ fontSize: '1.35rem' }}>Thư viện kiến thức · Chương 4</h1>
+            <p className="library-header-subtitle">
+              Hệ thống lý thuyết, thuật toán 1–5, ví dụ kiểm chứng bằng FD Engine và mẫu trình bày thi GK2.
+            </p>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <Button
+              variant="secondary"
+              size="sm"
+              className="library-mobile-toc-btn"
+              onClick={() => setMobileTocOpen(true)}
+            >
+              <List size={14} />
               <span>
-                {returnToPracticeTitle
-                  ? `Quay lại bài: ${returnToPracticeTitle}`
-                  : 'Quay lại bài đang làm'}
+                Mục lục ({activeArticle.order}/{articles.length})
               </span>
             </Button>
-          )}
-          <StatusIndicator tone="info" label={`${articles.length} chủ đề · Chương 4`} dot={false} />
+            {onReturnToPractice && (
+              <Button variant="secondary" size="sm" onClick={onReturnToPractice}>
+                <ArrowLeft size={14} />
+                <span>
+                  {returnToPracticeTitle
+                    ? `Quay lại bài: ${returnToPracticeTitle}`
+                    : 'Quay lại bài đang làm'}
+                </span>
+              </Button>
+            )}
+            <StatusIndicator tone="info" label={`${articles.length} chủ đề · Chương 4`} dot={false} />
+          </div>
         </div>
       </div>
 
       <div className="library-layout">
         <aside className="section-block library-sidebar" aria-label="Mục lục chủ đề Chương 4">
-          <div className="library-search-wrap">
-            <Search size={15} className="library-search-icon" aria-hidden="true" />
-            <input
-              type="search"
-              className="ui-input library-search-input"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm bài học (có/không dấu)..."
-              aria-label="Tìm kiếm bài học Chương 4"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                className="library-search-clear"
-                onClick={() => setSearchQuery('')}
-                aria-label="Xóa từ khóa tìm kiếm"
-              >
-                <X size={13} />
-              </button>
-            )}
+          {renderTocFilterControls()}
+          <div
+            ref={tocScrollRef}
+            className="library-toc-scroll"
+            onScroll={(e) => {
+              sessionTocScrollTop = e.currentTarget.scrollTop;
+            }}
+          >
+            {renderTocList()}
           </div>
-
-          <div className="library-priority-pills" role="group" aria-label="Lọc theo mức độ ưu tiên">
-            {(
-              [
-                { id: 'all', label: `Tất cả (${articles.length})` },
-                { id: 'core_exam', label: 'Trọng tâm GK2' },
-                { id: 'supporting_knowledge', label: 'Kiến thức nền' },
-                { id: 'supplementary', label: 'Bổ sung' },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                className={`library-filter-pill ${priorityFilter === opt.id ? 'library-filter-pill--active' : ''}`.trim()}
-                onClick={() => setPriorityFilter(opt.id)}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-
-          {groupedArticles.length === 0 ? (
-            <div style={{ padding: '0.6rem 0.35rem', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-              Không tìm thấy bài học phù hợp với "{searchQuery}".
-            </div>
-          ) : (
-            <nav className="library-nav-groups">
-              {groupedArticles.map((group) => (
-                <div key={group.groupName} className="library-nav-group">
-                  <div className="section-label" style={{ paddingLeft: '0.4rem', marginBottom: '0.3rem' }}>
-                    {group.groupName}
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-                    {group.items.map((article) => {
-                      const active = article.id === activeArticle.id;
-                      const pMeta = PRIORITY_META[article.examPriority];
-                      return (
-                        <button
-                          key={article.id}
-                          type="button"
-                          onClick={() => onSelectArticle(article.id)}
-                          className={`sidebar-link library-topic-btn ${active ? 'sidebar-link--active' : ''}`.trim()}
-                        >
-                          <span className="font-mono library-topic-num">
-                            {String(article.order).padStart(2, '0')}
-                          </span>
-                          <span className="library-topic-text">
-                            <span>{article.title}</span>
-                            <span className="library-topic-sub">{pMeta.shortLabel}</span>
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </nav>
-          )}
         </aside>
 
         <article className="section-block library-article-card">
-          <header className="library-article-header">
+          <header className="library-article-topbar">
             <div
               style={{
                 display: 'flex',
@@ -266,22 +369,29 @@ export function KnowledgeLibraryScreen({
                 )}
               </div>
             </div>
-            <h2>{activeArticle.title}</h2>
-            <p style={{ color: 'var(--text-secondary)' }}>{activeArticle.summary}</p>
+            <h2 className="library-article-title">{activeArticle.title}</h2>
+            <nav className="library-toc" aria-label="Mục lục bài học">
+              {tocSections.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="library-toc-chip"
+                  onClick={() => scrollToSection(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
           </header>
 
-          <nav className="library-toc library-toc--sticky" aria-label="Mục lục bài học">
-            {tocSections.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="library-toc-chip"
-                onClick={() => scrollToSection(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
+          <div
+            ref={articleScrollRef}
+            className="library-article-scroll"
+            onScroll={(e) => {
+              sessionArticleScrollPositions.set(activeArticle.id, e.currentTarget.scrollTop);
+            }}
+          >
+            <p style={{ color: 'var(--text-secondary)' }}>{activeArticle.summary}</p>
 
           {/* A. Mục tiêu & B. Cần biết trước */}
           <section id="sec-objectives" className="library-section">
@@ -754,7 +864,7 @@ export function KnowledgeLibraryScreen({
               <Button
                 variant="secondary"
                 size="sm"
-                onClick={() => onSelectArticle(prevArticle.id)}
+                onClick={() => handleSelectLesson(prevArticle.id)}
               >
                 <ChevronLeft size={15} />
                 <span>
@@ -769,7 +879,7 @@ export function KnowledgeLibraryScreen({
               <Button
                 variant="secondary"
                 size="sm"
-                onClick={() => onSelectArticle(nextArticle.id)}
+                onClick={() => handleSelectLesson(nextArticle.id)}
               >
                 <span>
                   Bài tiếp: {String(nextArticle.order).padStart(2, '0')}. {nextArticle.title}
@@ -778,8 +888,21 @@ export function KnowledgeLibraryScreen({
               </Button>
             )}
           </footer>
+          </div>
         </article>
       </div>
+
+      <Drawer
+        open={mobileTocOpen}
+        onClose={() => setMobileTocOpen(false)}
+        title="Mục lục Chương 4"
+        subtitle={`${articles.length} chủ đề · Chọn bài học`}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+          {renderTocFilterControls()}
+          {renderTocList(true)}
+        </div>
+      </Drawer>
     </div>
   );
 }

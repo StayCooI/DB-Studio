@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Bookmark,
   BookOpen,
@@ -162,12 +162,38 @@ export function TheoryWorkspace({
   const [isMobileStack, setIsMobileStack] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth <= 960 : false,
   );
+  const leftPaneRef = useRef<HTMLDivElement>(null);
+  const rightBodyRef = useRef<HTMLDivElement>(null);
+  const workspaceStackRef = useRef<HTMLDivElement>(null);
+  const prevQuestionIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     const onResize = () => setIsMobileStack(window.innerWidth <= 960);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  const currentActiveIndex =
+    questions.length === 0
+      ? -1
+      : Math.max(
+          0,
+          questions.findIndex((q) => q.id === activeQuestionId),
+        );
+  const currentQuestionId =
+    currentActiveIndex >= 0 ? questions[currentActiveIndex]?.id ?? null : null;
+
+  useEffect(() => {
+    if (!currentQuestionId) return;
+    if (prevQuestionIdRef.current !== null && prevQuestionIdRef.current !== currentQuestionId) {
+      if (leftPaneRef.current) leftPaneRef.current.scrollTop = 0;
+      if (rightBodyRef.current) rightBodyRef.current.scrollTop = 0;
+      if (isMobileStack && workspaceStackRef.current) {
+        workspaceStackRef.current.scrollIntoView({ block: 'start', behavior: 'auto' });
+      }
+    }
+    prevQuestionIdRef.current = currentQuestionId;
+  }, [currentQuestionId, isMobileStack]);
 
   if (questions.length === 0) {
     return (
@@ -409,6 +435,7 @@ export function TheoryWorkspace({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+          <StatusIndicator tone="neutral" label={`Câu ${activeIndex + 1}/${questions.length}`} dot={false} />
           <SourceLabel source={question.source} />
           <StatusIndicator tone="info" label={CH4_TYPE_LABELS[question.type]} dot={false} />
           <StatusIndicator tone={diffMeta.tone} label={diffMeta.label} dot={false} />
@@ -429,9 +456,7 @@ export function TheoryWorkspace({
       </div>
 
       <div>
-        <h2 className="practice-question-title">
-          Câu {activeIndex + 1}: {question.title}
-        </h2>
+        <h2 className="practice-question-title">{question.title}</h2>
       </div>
 
       <MathText text={question.prompt} />
@@ -503,7 +528,7 @@ export function TheoryWorkspace({
 
   const rightPane = (
     <section className="workspace-right-wrap" aria-label="Khu vực làm bài">
-      <div className="workspace-right-body">
+      <div ref={rightBodyRef} className="workspace-right-body">
         <div
           style={{
             display: 'flex',
@@ -870,6 +895,7 @@ export function TheoryWorkspace({
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, width: '100%' }}>
       {!examMode && filtersHeader}
       <div
+        ref={workspaceStackRef}
         className="workspace-mobile-stack"
         style={{ display: 'flex', flex: 1, minHeight: 0, width: '100%' }}
       >
@@ -904,7 +930,12 @@ export function TheoryWorkspace({
         ) : (
           <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex' }}>
             <div style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
-              <ResizablePanels left={leftPane} right={rightPane} initialLeftPercent={45} />
+              <ResizablePanels
+                left={leftPane}
+                right={rightPane}
+                initialLeftPercent={45}
+                leftPaneRef={leftPaneRef}
+              />
             </div>
             {!examMode && (
               <KnowledgeDrawer

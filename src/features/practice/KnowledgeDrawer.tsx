@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { KnowledgeArticle, KnowledgeExamPriority } from '@/types/spec';
 import { Button } from '@/components/ui/Button';
@@ -186,6 +186,7 @@ export function KnowledgeDrawer({
   article,
   onOpenFullLesson,
 }: KnowledgeDrawerProps) {
+  const contextBodyRef = useRef<HTMLDivElement>(null);
   const [isWideDesktop, setIsWideDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1480 : false,
   );
@@ -195,6 +196,12 @@ export function KnowledgeDrawer({
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  useEffect(() => {
+    if (contextBodyRef.current) {
+      contextBodyRef.current.scrollTop = 0;
+    }
+  }, [article?.id]);
 
   useEffect(() => {
     if (!open || !isWideDesktop) return;
@@ -231,7 +238,7 @@ export function KnowledgeDrawer({
           </Button>
         </div>
 
-        <div className="knowledge-context-body">
+        <div ref={contextBodyRef} className="knowledge-context-body">
           <KnowledgeBody article={article} />
         </div>
 

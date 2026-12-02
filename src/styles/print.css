@@ -15,6 +15,7 @@
   .app-sidebar,
   .app-topbar,
   .mobile-nav-bar,
+  .mobile-bottom-nav,
   .no-print {
     display: none !important;
   }

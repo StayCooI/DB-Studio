@@ -6,6 +6,8 @@ interface ResizablePanelsProps {
   initialLeftPercent?: number;
   minLeftPercent?: number;
   maxLeftPercent?: number;
+  leftPaneRef?: React.RefObject<HTMLDivElement | null>;
+  rightPaneRef?: React.RefObject<HTMLDivElement | null>;
 }
 
 export function ResizablePanels({
@@ -14,6 +16,8 @@ export function ResizablePanels({
   initialLeftPercent = 45,
   minLeftPercent = 28,
   maxLeftPercent = 72,
+  leftPaneRef,
+  rightPaneRef,
 }: ResizablePanelsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [leftPercent, setLeftPercent] = useState(initialLeftPercent);
@@ -63,6 +67,7 @@ export function ResizablePanels({
   return (
     <div ref={containerRef} className="ui-split split-responsive">
       <div
+        ref={leftPaneRef}
         className="ui-split-pane split-left-pane"
         style={{ width: `${leftPercent}%` }}
       >
@@ -82,6 +87,7 @@ export function ResizablePanels({
         title="Kéo hoặc nhấn mũi tên Trái/Phải để chỉnh tỷ lệ"
       />
       <div
+        ref={rightPaneRef}
         className="ui-split-pane split-right-pane"
         style={{ width: `${100 - leftPercent}%` }}
       >

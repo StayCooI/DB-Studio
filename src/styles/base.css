@@ -13,11 +13,13 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.68;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
+  min-height: 100vh;
   min-height: 100dvh;
 }
 
@@ -105,8 +107,10 @@ textarea {
 
 .katex-display {
   margin: 0.75rem 0;
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
   padding: 0.25rem 0;
 }
 

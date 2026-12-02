@@ -526,7 +526,11 @@ export function App() {
     }
   }, [isExamLocked, route]);
 
-  const isWorkspaceRoute = route === 'practice' || route === 'sql' || route === 'mock-exam';
+  const isWorkspaceRoute =
+    route === 'practice' ||
+    route === 'sql' ||
+    route === 'mock-exam' ||
+    route === 'library';
   const supportsFocusMode = route === 'practice' || route === 'sql';
 
   return (

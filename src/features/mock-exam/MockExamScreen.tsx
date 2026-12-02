@@ -195,26 +195,28 @@ export function MockExamScreen({
 
   if (activeSession && activeSession.status === 'in_progress' && (!activeManifest || activeQuestions.length === 0)) {
     return (
-      <div className="page-container">
-        <FeedbackMessage tone="warning">
-          Không tìm thấy dữ liệu đề thi cho phiên hiện tại ({activeSession.examId}). Bấm nút dưới để
-          kết thúc phiên lỗi và khôi phục điều hướng bình thường.
-        </FeedbackMessage>
-        <div style={{ marginTop: '0.85rem' }}>
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => {
-              onSaveSession({
-                ...activeSession,
-                status: 'submitted',
-                submittedAt: Date.now(),
-              });
-              setActiveSessionId(null);
-            }}
-          >
-            Khôi phục điều hướng
-          </Button>
+      <div className="workspace-scroll-page">
+        <div className="page-container">
+          <FeedbackMessage tone="warning">
+            Không tìm thấy dữ liệu đề thi cho phiên hiện tại ({activeSession.examId}). Bấm nút dưới để
+            kết thúc phiên lỗi và khôi phục điều hướng bình thường.
+          </FeedbackMessage>
+          <div style={{ marginTop: '0.85rem' }}>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                onSaveSession({
+                  ...activeSession,
+                  status: 'submitted',
+                  submittedAt: Date.now(),
+                });
+                setActiveSessionId(null);
+              }}
+            >
+              Khôi phục điều hướng
+            </Button>
+          </div>
         </div>
       </div>
     );
@@ -237,7 +239,8 @@ export function MockExamScreen({
     const submittedHistory = sessions.filter((s) => s.status === 'submitted');
 
     return (
-      <div className="page-container">
+      <div className="workspace-scroll-page">
+        <div className="page-container">
         <div className="page-header">
           <div>
             <h1>Thi thử GK2 · Chương 4</h1>
@@ -418,6 +421,7 @@ export function MockExamScreen({
             ))}
           </section>
         )}
+        </div>
       </div>
     );
   }
@@ -476,6 +480,7 @@ export function MockExamScreen({
     return (
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, width: '100%' }}>
         <div
+          className="mock-exam-live-bar"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -485,6 +490,7 @@ export function MockExamScreen({
             borderBottom: '1px solid var(--border-default)',
             backgroundColor: 'var(--bg-subtle)',
             flexWrap: 'wrap',
+            flexShrink: 0,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
@@ -654,8 +660,9 @@ export function MockExamScreen({
   };
 
   return (
-    <div className="page-container">
-      <div className="page-header">
+    <div className="workspace-scroll-page">
+      <div className="page-container">
+        <div className="page-header">
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.35rem' }}>
             <Button variant="secondary" size="sm" onClick={() => setActiveSessionId(null)}>
@@ -960,6 +967,7 @@ export function MockExamScreen({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
