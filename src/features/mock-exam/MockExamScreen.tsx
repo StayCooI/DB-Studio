@@ -39,8 +39,10 @@ import {
 
 interface MockExamScreenProps {
   sessions: MockExamSession[];
-  onSaveSession: (session: MockExamSession) => void;
+  onSaveSession: (session: MockExamSession, options?: { immediate?: boolean }) => void;
   onAddMistakeFromExam: (question: Chapter4Question, answer: string, feedback: string) => void;
+  clientId?: string;
+  onClaimSession?: (sessionId: string) => Promise<void>;
 }
 
 const FEATURED_EXAM_IDS = [
@@ -68,6 +70,8 @@ export function MockExamScreen({
   sessions,
   onSaveSession,
   onAddMistakeFromExam,
+  clientId,
+  onClaimSession,
 }: MockExamScreenProps) {
   const orderedManifests = useMemo(() => {
     const byId = new Map(CH4_EXAM_MANIFESTS.map((m) => [m.examId, m]));
@@ -141,7 +145,7 @@ export function MockExamScreen({
       submittedAt,
       snapshot,
     };
-    onSaveSession(nextSession);
+    onSaveSession(nextSession, { immediate: true });
     setConfirmSubmitOpen(false);
     setReviewQuestionId(manifest.orderedQuestionIds[0] ?? null);
 
@@ -155,14 +159,33 @@ export function MockExamScreen({
     }
   };
 
-  // Auto-submit on deadline expiration
+  const sessionOwnerClientId =
+    activeSession && 'ownerClientId' in activeSession
+      ? (activeSession as MockExamSession & { ownerClientId?: string }).ownerClientId
+      : undefined;
+  const isForeignActiveExam = Boolean(
+    activeSession &&
+      activeSession.status === 'in_progress' &&
+      clientId &&
+      sessionOwnerClientId &&
+      sessionOwnerClientId !== clientId,
+  );
+
+  // Auto-submit on deadline expiration (only by active owner browser to avoid race conditions)
   useEffect(() => {
-    if (!activeSession || activeSession.status !== 'in_progress' || !activeManifest) return;
+    if (
+      !activeSession ||
+      activeSession.status !== 'in_progress' ||
+      !activeManifest ||
+      isForeignActiveExam
+    ) {
+      return;
+    }
     if (nowMs >= activeSession.deadlineAt) {
       submitSessionNow(activeSession, activeManifest);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nowMs, activeSession?.sessionId, activeSession?.status]);
+  }, [nowMs, activeSession?.sessionId, activeSession?.status, isForeignActiveExam]);
 
   const handleStartExam = (manifest: ExamManifest) => {
     const existingInProgress = sessions.find((s) => s.status === 'in_progress');
@@ -172,7 +195,7 @@ export function MockExamScreen({
     }
     const durationMin = manifest.durationMinutes ?? chosenDurationMin;
     const now = Date.now();
-    const session: MockExamSession = {
+    const session: MockExamSession & { ownerClientId?: string } = {
       sessionId: `exam-${manifest.examId}-${now}`,
       examId: manifest.examId,
       examTitle: manifest.title,
@@ -188,8 +211,9 @@ export function MockExamScreen({
       scratchpads: {},
       selfCheckedRubrics: {},
       selfAssessments: {},
+      ...(clientId ? { ownerClientId: clientId } : {}),
     };
-    onSaveSession(session);
+    onSaveSession(session, { immediate: true });
     setActiveSessionId(session.sessionId);
   };
 
@@ -433,6 +457,40 @@ export function MockExamScreen({
       (q) => (activeSession.answers[q.id] ?? '').trim().length > 0,
     ).length;
 
+    if (isForeignActiveExam) {
+      return (
+        <div className="workspace-scroll-page">
+          <div className="page-container" style={{ maxWidth: 680 }}>
+            <section className="section-block" style={{ display: 'grid', gap: '0.85rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <StatusIndicator tone="warning" label="Phiên thi đang mở ở trình duyệt khác" />
+                <span className="font-mono" style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+                  Còn lại: {formatTimer(secondsLeft)}
+                </span>
+              </div>
+              <h2>{activeSession.examTitle}</h2>
+              <FeedbackMessage tone="warning">
+                Phiên thi thử này đang được làm trên một trình duyệt khác cùng máy (đã nhập{' '}
+                {answeredCount}/{activeQuestions.length} câu). Để bảo vệ đồng hồ đếm ngược và không
+                ghi đè bài làm đồng thời, trình duyệt này tạm ở chế độ chỉ xem.
+              </FeedbackMessage>
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                {onClaimSession && (
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => void onClaimSession(activeSession.sessionId)}
+                  >
+                    Tiếp tục phiên thi trên trình duyệt này
+                  </Button>
+                )}
+              </div>
+            </section>
+          </div>
+        </div>
+      );
+    }
+
     const sessionDrafts: Record<string, QuestionDraft> = Object.fromEntries(
       activeQuestions.map((q) => {
         const base = createDefaultQuestionDraft(q);
@@ -463,7 +521,7 @@ export function MockExamScreen({
           [updated.questionId]: updated.scratchpad,
         },
       };
-      onSaveSession(nextSession);
+      onSaveSession(nextSession, { immediate: false });
     };
 
     const handleToggleFlag = (qId: string) => {
@@ -471,10 +529,13 @@ export function MockExamScreen({
       const nextFlags = exists
         ? activeSession.flaggedQuestionIds.filter((id) => id !== qId)
         : [...activeSession.flaggedQuestionIds, qId];
-      onSaveSession({
-        ...activeSession,
-        flaggedQuestionIds: nextFlags,
-      });
+      onSaveSession(
+        {
+          ...activeSession,
+          flaggedQuestionIds: nextFlags,
+        },
+        { immediate: true },
+      );
     };
 
     return (
@@ -552,7 +613,7 @@ export function MockExamScreen({
             knowledgeArticles={[]}
             activeQuestionId={activeSession.activeQuestionId || activeQuestions[0]?.id || ''}
             onSelectQuestion={(qId) =>
-              onSaveSession({ ...activeSession, activeQuestionId: qId })
+              onSaveSession({ ...activeSession, activeQuestionId: qId }, { immediate: true })
             }
             drafts={sessionDrafts}
             onUpdateDraft={handleSessionDraftUpdate}
@@ -650,13 +711,16 @@ export function MockExamScreen({
     questionId: string,
     val: 'passed' | 'needs_review',
   ) => {
-    onSaveSession({
-      ...activeSession,
-      selfAssessments: {
-        ...(activeSession.selfAssessments ?? {}),
-        [questionId]: val,
+    onSaveSession(
+      {
+        ...activeSession,
+        selfAssessments: {
+          ...(activeSession.selfAssessments ?? {}),
+          [questionId]: val,
+        },
       },
-    });
+      { immediate: true },
+    );
   };
 
   return (

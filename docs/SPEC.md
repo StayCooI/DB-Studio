@@ -14,9 +14,14 @@ Dates must be stored in editable user settings (`IndexedDB`), defaulting relativ
 2. **Final Lab (+14 days, default `2026-12-16`)**: MySQL Workbench Practical Exam, open paper materials (`được mang tài liệu giấy`), includes A4 printable Cheat Sheet support.
 3. **Final Theory (+30 days, default `2027-01-01`)**: Full-course written/MCQ final exam covering all chapters.
 
-### Dual Usage Modes (Single Codebase)
-1. **Static Web (Shareable Link)**: Zero-backend browser app deployable to static hosting so classmates can open a single URL and practice all theory, Chapter 4 algorithmic grading, SQL authoring with self-check rubrics, mock exams, mistake notebook, and A4 Cheat Sheet.
-2. **Local MySQL Mode**: Same frontend paired with a local Node.js backend executing and grading SQL submissions against an isolated real **MySQL 8.x** sandbox.
+### Distribution & Persistence Strategy (Updated in Phase 5.0.1)
+- **Cloudflare Pages / Hosted Web / Cloud Sync / Auth (`CANCELED`)**: Officially canceled by Product Owner decision in Phase 5.0.1. Do not deploy hosted web variants, Supabase, Firebase, Cloud Sync, or user accounts.
+- **Local Distribution via GitHub Releases (Active)**: Cross-platform local distribution (macOS, Windows, Linux) with zero operational cost, serving the UI at `http://localhost:5173` (`strictPort`) paired with a loopback-only Local Data Service (`127.0.0.1:3101`) persisting user learning data in an OS-independent persistent SQLite database (`DBStudio/learning-data.sqlite`). IndexedDB (`dbstudio_cache_v5` + preserved legacy `dbstudio_phase1`) provides offline cache, outbox recovery, and automatic idempotent migration. See [docs/DATA_STORAGE.md](DATA_STORAGE.md).
+- **Local MySQL Mode (SQL Lab)**: Same frontend paired with the dedicated local MySQL Runner (`127.0.0.1:3100`) executing and grading SQL submissions against an isolated real **MySQL 8.x** sandbox (never replaced by SQLite).
+
+### Legacy Dual Usage Modes (Historical Reference — Static Hosted Web CANCELED)
+1. ~~Static Web (Shareable Link)~~ *(CANCELED — replaced by local offline GitHub Releases).*
+2. **Local MySQL Mode**: Retained for SQL Lab (`feature/sql-lab`).
 
 ---
 
@@ -270,7 +275,10 @@ Knowledge lessons are stored as small per-topic JSON modules indexed by `data/kn
 - **Phase 2**: FD Engine unit & property tests passing (`100%` match on `C4.pdf` examples + Khang GK2 pages 4, 5, 8); verified Chapter 4 question batches; interactive GK2 practice & mock exam working fully offline in Static Web.
 - **Phase 3**: Normalized MySQL 8.4 datasets & Lab exams (`20202`–`20252`, `QL*`) tested on real MySQL 8.4.11; Local Fastify runner with sandbox isolation & timeout tests; Static SQL editor + self-check rubric; A4 Cheat Sheet print test.
 - **Phase 4**: Full Final Theory notes & verified question bank across Ch.1–6; 30-day roadmap & full mock exam complete.
-- **Phase 5**: Production static build (`vite build`), link-share smoke test, security audit (no `materials/` PDFs in `dist/`, no root DB creds), documentation sync.
+- **Phase 5.0 (Cloudflare Pages / Cloud Sync)**: **CANCELED** by Product Owner decision (no hosted web, no Supabase/Firebase, no Cloud Sync, no Auth).
+- **Phase 5.0.1 (Persistent Local Storage & Upgrade Safety — Active)**: OS-independent persistent `DBStudio/` data directory, `node:sqlite` (`learning-data.sqlite`) + Local Data Service (`127.0.0.1:3101`), automatic idempotent IndexedDB migration (`http://localhost:5173`), cross-browser sync, revision conflict detection, `.dbstudio` backup/restore, mock exam cross-browser safety, and upgrade folder-deletion safety.
+- **Phase 5.0.2 (Planned, Do Not Implement Yet)**: GitHub Releases cross-platform packaging & launchers for macOS, Windows, and Linux.
+- **Phase 5 (Original)**: ~~static deployment config~~ *(CANCELED)* -> Replaced by Phase 5.0.1 + 5.0.2 local distribution QA & verification.
 
 ---
 
@@ -292,7 +300,9 @@ Knowledge lessons are stored as small per-topic JSON modules indexed by `data/kn
 - **Phase 2**: Midterm 2 MVP (Chapter 4 FD Engine + tests + verified Khang GK2 & C4 question bank + interactive solver/grader + GK2 mock exam + mistake notebook).
 - **Phase 3**: SQL Lab & Cheat Sheet (MySQL 8.4 dataset normalization, Fastify + `mysql2` isolated runner, Monaco SQL workspace with `-- Question n`, static rubric mode, A4 Cheat Sheet).
 - **Phase 4**: Final Theory (OCR/visual verification of final exams & remaining chapters, Ch.1–6 knowledge library, full 30-day roadmap & final mock exam).
-- **Phase 5**: Product Polish & Distribution (static deployment config, local launcher scripts + Docker Compose template, end-to-end QA & verification).
+- **Phase 5.0**: ~~Cloudflare Pages / Cloud Sync~~ (**CANCELED** by Product Owner).
+- **Phase 5.0.1**: Persistent local SQLite storage, Local Data Service (`127.0.0.1:3101`), automatic IndexedDB migration, cross-browser sync, `.dbstudio` backup/restore, and upgrade safety.
+- **Phase 5.0.2**: Cross-platform GitHub Releases packaging & launchers (next phase after Phase 5.0.1 sign-off).
 
 ### Phase 1 Implementation Plan (Next)
 1. Initialize Vite + React + TypeScript project (`frontend/` or root workspace — confirm single clean layout with `apps/web` + `apps/sql-runner` + `data/` or root Vite + `server/`). Recommended: `apps/web` (Vite + React + TS), `apps/runner` (Phase 3 Fastify), `packages/shared` (types/contract), `data/` (JSON batches + SQL datasets).

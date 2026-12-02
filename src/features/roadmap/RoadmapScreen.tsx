@@ -155,7 +155,7 @@ export function RoadmapScreen({
           <h1>Lộ trình ôn tập GK2 · Chương 4</h1>
           <p className="page-subtitle">
             Tiến độ tính trực tiếp từ bài học đã đọc, câu hỏi đã làm đúng/tự đối chiếu và đề thi thử
-            đã nộp trong IndexedDB. Các mốc ngày thi bên dưới là mốc kế hoạch có thể điều chỉnh.
+            đã nộp trong kho dữ liệu cục bộ. Các mốc ngày thi bên dưới là mốc kế hoạch có thể điều chỉnh.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -185,7 +185,7 @@ export function RoadmapScreen({
           style={{ marginBottom: '1.1rem' }}
         >
           <div className="section-label">
-            Cấu hình ngày bắt đầu học & 3 mốc ngày thi kế hoạch (lưu tự động vào IndexedDB)
+            Cấu hình ngày bắt đầu học & 3 mốc ngày thi kế hoạch (lưu tự động trên máy)
           </div>
           <div
             style={{

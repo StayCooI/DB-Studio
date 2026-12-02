@@ -92,5 +92,30 @@
   - Stale instance lock recovery race condition.
   - Quarantine recovery must confirm prior connection termination and synchronize recovery state.
 
+## Completed Tasks (Phase 5.0.1 — Persistent Local Storage & Upgrade Safety)
+- **Strategic Decision & Cloudflare Inventory**:
+  - Marked Cloudflare Pages, Supabase, Firebase, Cloud Sync, Authentication, and hosted web deployment as **CANCELED** in [SPEC.md](docs/SPEC.md) per Product Owner directive.
+  - Audited both `main` (`aeb34b1`) and `feature/sql-lab` (`2162f51`): `0` partial Cloudflare/Wrangler/Supabase/Firebase implementation files existed in code (`rg` confirmed 0 matches), so no source removal was required.
+- **OS-Independent Persistent Storage & `node:sqlite` Decision ([paths.ts](server/src/paths.ts), [migrations.ts](server/src/db/migrations.ts))**:
+  - Evaluated and selected built-in `node:sqlite` (`DatabaseSync` + `backup()`) on Node `v24.22.3` (SQLite `3.54.1`): zero native `node-gyp` compilation across macOS/Windows/Linux, incremental ACID transactions (`WAL`, `FULL`, `FOREIGN KEY`, `busy_timeout = 5000`), and non-blocking consistent hot backups without external dependencies. Compatibility requirement: Node.js `>= 22.13.0` (recommended `>= 24.0`).
+  - Implemented cross-platform OS data directory resolution (`~/Library/Application Support/DBStudio/`, `%LOCALAPPDATA%\DBStudio\`, `$XDG_DATA_HOME/DBStudio/` fallback `~/.local/share/DBStudio/`) with `DBSTUDIO_DATA_DIR` override and a Vitest safety guard refusing real user data directories during automated tests.
+- **SQLite Schema, Migration Policy & Local Data Service ([repository.ts](server/src/repository.ts), [app.ts](server/src/http/app.ts), [security.ts](server/src/http/security.ts))**:
+  - Implemented `schema_version = 1` across 12 tables (`schema_migrations`, `app_meta`, `preferences`, `theory_drafts`, `sql_drafts`, `attempt_history`, `mistake_records`, `mistake_history_entries` with FK cascade, `lesson_progress`, `mock_exam_sessions` with partial unique single-active-exam index, `migration_receipts`, `backup_history`).
+  - Implemented transactional versioned migrations with automatic `pre-migration` online SQLite backups, clean rollback on failure, and write-refusal (`409 SCHEMA_VERSION_UNSUPPORTED`) when opening a DB newer than app support.
+  - Built zero-dependency Local Data Service (`127.0.0.1:3101`, strictly decoupled from `feature/sql-lab` MySQL Runner on `3100`) with atomic `ProcessLock` (`service.lock.json`), loopback `Host`/`Origin` allowlist, `Sec-Fetch-Site` check, timing-safe `X-DBStudio-Session` token, runtime payload validation, body size caps, and sanitized error responses.
+- **Automatic IndexedDB Migration, Cross-Browser Sync, Mock Exam Safety & Backup `.dbstudio` ([db.ts](src/storage/db.ts), [syncManager.ts](src/storage/syncManager.ts), [SettingsScreen.tsx](src/features/settings/SettingsScreen.tsx), [MockExamScreen.tsx](src/features/mock-exam/MockExamScreen.tsx))**:
+  - Preserved legacy `dbstudio_phase1` (v1/v2) untouched as fallback and introduced `dbstudio_cache_v5` cache/outbox with idempotent receipt-verified migration on `http://localhost:5173` (`strictPort: true`).
+  - Added debounced flushing, bounded exponential backoff recovery, focus/visibility cross-browser sync, revision conflict detection & resolution ([SyncConflictDialog.tsx](src/components/storage/SyncConflictDialog.tsx)), cross-browser active mock exam ownership (`owner_client_id` + explicit claim without resetting `startedAt`/`deadlineAt`), and `.dbstudio` export/preview/import (SHA-256 integrity, unknown ID preservation, merge/replace with automatic backup, retention = 5).
+  - Updated compact topbar sync indicator (`Đã lưu trên máy`, `Đang lưu`, `Đang chờ lưu`, `Không thể kết nối dịch vụ lưu trữ`, `Có xung đột cần xử lý`) and Settings `"Dữ liệu học tập"` panel while keeping Ivory Studio & Obsidian Lab intact.
+
+## Tests & Evidence Executed (Phase 5.0.1)
+- `npm run typecheck` -> Exit 0 (`tsc -b --noEmit`).
+- `npm run lint` -> Exit 0 (`ESLint: No issues found`).
+- `npm test` -> Exit 0 (`7` files, `71/71` passed: `60` baseline GK2 tests + `11` Phase 5.0.1 unit/integration test suites covering A–P).
+- `npm run build` -> Exit 0 (`dist/` clean, `0` PDFs/SQLite/secrets/materials).
+- **Real Browser Acceptance (`Scenarios 1–9` across Google Chrome, Firefox, WebKit)**: `9/9 PASS` (`0` console errors, `0` page errors, `0` `.katex-error`), including legacy `aeb34b1` migration, Chrome/Firefox/WebKit sync, release folder upgrade + deletion, service restart, browser site data removal, `.dbstudio` portability, offline pending recovery, evil-origin rejection, and mock exam timer/lock/snapshot.
+- **Screenshots**: 6 screenshots saved in [docs/screenshots/phase5.0.1/](docs/screenshots/phase5.0.1/).
+- **SQL Lab Worktree (`feature/sql-lab`)**: Verified untouched and clean at `2162f51` (`113/113` prior checkpoint, not merged or modified).
+
 ## Next Task
-- Wait for Lead Planner sign-off on **Phase 2.4.2** before starting **Phase 3.1.2 (Backend Concurrency Hardening)** or **Phase 3.2 (UI/UX & Staging)**.
+- Stop after **Phase 5.0.1** and await Product Owner + Lead Reviewer sign-off before implementing **Phase 5.0.2 (GitHub Releases packaging & launchers)** or **Phase 3.2**.

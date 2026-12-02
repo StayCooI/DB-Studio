@@ -18,8 +18,9 @@ import {
   X,
 } from 'lucide-react';
 import type { AppRoute, ThemeMode } from '@/types/spec';
+import type { SyncStatus } from '@shared/localDataContract';
 import { Button } from '@/components/ui/Button';
-import { StatusIndicator } from '@/components/ui/FeedbackAndNav';
+import { StatusIndicator, type Tone } from '@/components/ui/FeedbackAndNav';
 
 export interface NavItemConfig {
   id: AppRoute;
@@ -51,11 +52,57 @@ interface AppShellProps {
   isWorkspaceRoute?: boolean;
   headerMeta?: ReactNode;
   statusBadge?: { label: string; tone: 'info' | 'warning' | 'neutral' | 'success' };
+  storageSync?: {
+    status: SyncStatus;
+    pendingCount: number;
+    conflictCount: number;
+    onOpenConflictDialog?: () => void;
+    onOpenStorageSettings?: () => void;
+  };
   examLocked?: boolean;
   children: ReactNode;
 }
 
 const MOBILE_BOTTOM_ROUTES: AppRoute[] = ['roadmap', 'practice', 'library', 'mock-exam', 'mistakes'];
+
+function getStorageIndicatorMeta(
+  status: SyncStatus,
+  pendingCount: number,
+  conflictCount: number,
+): { label: string; tone: Tone } {
+  switch (status) {
+    case 'saved':
+      return { label: 'Đã lưu trên máy', tone: 'success' };
+    case 'saving':
+      return { label: 'Đang lưu', tone: 'info' };
+    case 'pending':
+      return {
+        label: pendingCount > 1 ? `Đang chờ lưu (${pendingCount})` : 'Đang chờ lưu',
+        tone: 'warning',
+      };
+    case 'offline':
+      return {
+        label:
+          pendingCount > 0
+            ? `Không thể kết nối dịch vụ lưu trữ · Chờ lưu (${pendingCount})`
+            : 'Không thể kết nối dịch vụ lưu trữ',
+        tone: 'error',
+      };
+    case 'conflict':
+      return {
+        label:
+          conflictCount > 0
+            ? `Có xung đột cần xử lý (${conflictCount})`
+            : 'Có xung đột cần xử lý',
+        tone: 'warning',
+      };
+    case 'schema_unsupported':
+      return { label: 'Cần mở bản DB Studio mới hơn', tone: 'error' };
+    case 'connecting':
+    default:
+      return { label: 'Đang kiểm tra kho dữ liệu...', tone: 'neutral' };
+  }
+}
 
 export function AppShell({
   activeRoute,
@@ -70,6 +117,7 @@ export function AppShell({
   isWorkspaceRoute = false,
   headerMeta,
   statusBadge,
+  storageSync,
   examLocked = false,
   children,
 }: AppShellProps) {
@@ -221,6 +269,45 @@ export function AppShell({
           </div>
 
           <div className="topbar-actions">
+            {storageSync && (() => {
+              const meta = getStorageIndicatorMeta(
+                storageSync.status,
+                storageSync.pendingCount,
+                storageSync.conflictCount,
+              );
+              if (storageSync.status === 'conflict' && storageSync.onOpenConflictDialog) {
+                return (
+                  <button
+                    type="button"
+                    data-testid="storage-sync-status"
+                    onClick={storageSync.onOpenConflictDialog}
+                    style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'pointer' }}
+                    title="Bấm để xem và xử lý xung đột dữ liệu"
+                  >
+                    <StatusIndicator tone={meta.tone} label={meta.label} dot />
+                  </button>
+                );
+              }
+              return (
+                <span
+                  data-testid="storage-sync-status"
+                  className="topbar-storage-badge"
+                  onClick={
+                    !examLocked && storageSync.onOpenStorageSettings
+                      ? storageSync.onOpenStorageSettings
+                      : undefined
+                  }
+                  style={
+                    !examLocked && storageSync.onOpenStorageSettings
+                      ? { cursor: 'pointer' }
+                      : undefined
+                  }
+                  title="Trạng thái lưu dữ liệu học tập cục bộ trên máy"
+                >
+                  <StatusIndicator tone={meta.tone} label={meta.label} dot />
+                </span>
+              );
+            })()}
             {statusBadge && (
               <span className="topbar-demo-badge">
                 <StatusIndicator tone={statusBadge.tone} label={statusBadge.label} dot={false} />
