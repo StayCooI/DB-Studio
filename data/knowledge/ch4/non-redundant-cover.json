@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-non-redundant",
+  "topicId": "k-ch4-non-redundant",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Khóa & Phủ tối thiểu",
+  "order": 7,
+  "examPriority": "supporting_knowledge",
+  "title": "Phủ không dư thừa — Thuật toán 3",
+  "summary": "Khái niệm tập PTH không dư thừa, Thuật toán 3 loại bỏ các phụ thuộc hàm dư và điểm khác biệt cốt lõi so với phủ tối thiểu.",
+  "keywords": [
+    "phu khong du thua",
+    "thuat toan 3",
+    "non-redundant cover",
+    "loai bo pth du"
+  ],
+  "learningObjectives": [
+    "Phát biểu định nghĩa tập PTH không dư thừa: không tồn tại $f \\in F$ sao cho $F \\setminus \\{f\\} \\cong F$.",
+    "Thực hiện Thuật toán 3 theo đúng thứ tự cập nhật tập hiện hành $F_{i-1}$ để thu được phủ không dư thừa $F'$.",
+    "Phân biệt rõ **phủ không dư thừa** (chỉ bỏ PTH thừa nguyên vẹn) với **phủ tối thiểu** (phải tách vế phải đơn và rút gọn cả thuộc tính thừa ở vế trái)."
+  ],
+  "prerequisites": ["k-ch4-equivalence"],
+  "intuitiveExplanation": "Trong một tập $F$, có những phụ thuộc hàm có thể suy ra từ phần còn lại của chính $F$ — ta gọi chúng là **phụ thuộc hàm dư**. Xóa đi một PTH dư không làm thay đổi bao đóng $F^+$.\n\n**Thuật toán 3** duyệt qua từng PTH trong $F$, hễ xóa đi mà tập còn lại vẫn tương đương với tập hiện tại thì xóa luôn. Tuy nhiên, Thuật toán 3 chỉ bỏ nguyên cả PTH thừa chứ **không** tách vế phải và **không** cắt bớt thuộc tính thừa ở vế trái. Do đó, phủ không dư thừa là bước đệm lý thuyết dẫn sang Thuật toán 4 (phủ tối thiểu).",
+  "formalDefinition": {
+    "text": "Tập phụ thuộc hàm $F$ được gọi là **không dư thừa** (non-redundant) nếu không tồn tại phụ thuộc hàm $(X \\to Y) \\in F$ nào sao cho:\n$$(F \\setminus \\{X \\to Y\\}) \\cong F$$\nTương đương, với mọi $(X \\to Y) \\in F$, ta đều có $Y \\not\\subseteq X^+_{F \\setminus \\{X \\to Y\\}}$.\n\nMột tập $F'$ là **phủ không dư thừa** của $F$ nếu $F' \\cong F$ và $F'$ là không dư thừa.",
+    "formulas": [
+      {
+        "label": "Điều kiện PTH f = (X → Y) bị dư trong tập hiện hành H",
+        "latex": "(H \\setminus \\{X \\to Y\\}) \\cong H \\iff Y \\subseteq X^+_{H \\setminus \\{X \\to Y\\}}"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Thuật toán 3: Tìm phủ không dư thừa của tập phụ thuộc hàm F",
+    "input": "Tập thuộc tính U và tập phụ thuộc hàm F = {Lᵢ → Rᵢ | i = 1..n}.",
+    "output": "Phủ không dư thừa F' của F.",
+    "stoppingCondition": "Sau khi duyệt hết cả n phụ thuộc hàm từ i = 1 đến n (tại Bước n+1).",
+    "steps": [
+      {
+        "step": "Bước 0: Khởi tạo $F_0 = F$.",
+        "explanation": "Giữ nguyên toàn bộ tập PTH ban đầu."
+      },
+      {
+        "step": "Bước i (i = 1..n): Kiểm tra xem $F_{i-1} \\setminus \\{L_i \\to R_i\\} \\cong F_{i-1}$ có đúng không (tức $R_i \\subseteq (L_i)^+_{F_{i-1} \\setminus \\{L_i \\to R_i\\}}$).",
+        "explanation": "Nếu đúng, $L_i \\to R_i$ là dư nên gán $F_i = F_{i-1} \\setminus \\{L_i \\to R_i\\}$; ngược lại giữ $F_i = F_{i-1}$."
+      },
+      {
+        "step": "Bước n+1: Kết luận $F' = F_n$.",
+        "explanation": "Lưu ý: luôn kiểm tra trên tập hiện hành $F_{i-1}$ (đã bỏ các PTH dư ở các bước trước), KHÔNG kiểm tra trên $F_0$ cố định!"
+      }
+    ],
+    "pseudocode": "F_curr := F\nfor each (L -> R) in F:\n  candidate := F_curr \\ {L -> R}\n  if R ⊆ closure(L, candidate):\n    F_curr := candidate\nreturn F_curr",
+    "conventionNote": "Cũng như phủ tối thiểu, kết quả phủ không dư thừa phụ thuộc vào thứ tự xét các PTH và nói chung không duy nhất."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-nrc-custom-diff",
+      "title": "Ví dụ (Tự biên soạn): Phân biệt Phủ không dư thừa và Phủ tối thiểu",
+      "origin": "custom_example",
+      "difficulty": "basic",
+      "problem": "Cho $U = \\{A, B, C\\}$ và $F = \\{A \\to BC,\\ AB \\to C,\\ B \\to C\\}$. Hãy tìm một phủ không dư thừa của $F$ theo Thuật toán 3 và so sánh với phủ tối thiểu của $F$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B", "C"] },
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["B"], "rhs": ["C"] }
+        ]
+      },
+      "steps": [
+        "- $F_0 = \\{A \\to BC,\\ AB \\to C,\\ B \\to C\\}$.",
+        "- $i = 1$ (xét $A \\to BC$): trong $F_0 \\setminus \\{A \\to BC\\} = \\{AB \\to C, B \\to C\\}$, tính $(A)^+ = \\{A\\} \\not\\supseteq \\{B, C\\}$. Không dư $\\implies F_1 = F_0$.",
+        "- $i = 2$ (xét $AB \\to C$): trong $F_1 \\setminus \\{AB \\to C\\} = \\{A \\to BC, B \\to C\\}$, tính $(AB)^+ = \\{A, B, C\\} \\ni C$. Dư! Xóa $AB \\to C \\implies F_2 = \\{A \\to BC, B \\to C\\}$.",
+        "- $i = 3$ (xét $B \\to C$): trong $F_2 \\setminus \\{B \\to C\\} = \\{A \\to BC\\}$, tính $(B)^+ = \\{B\\} \\not\\ni C$. Không dư $\\implies F_3 = \\{A \\to BC, B \\to C\\}$.",
+        "- **So sánh với phủ tối thiểu**: $F' = \\{A \\to BC, B \\to C\\}$ là **phủ không dư thừa**, nhưng **chưa phải phủ tối thiểu** vì $A \\to BC$ có 2 thuộc tính ở vế phải; nếu tách ra thành $A \\to B, A \\to C$ thì $A \\to C$ lại suy ra được từ $A \\to B$ và $B \\to C$, nên phủ tối thiểu là $F_c = \\{A \\to B, B \\to C\\}$."
+      ],
+      "conclusion": "Phủ không dư thừa thu được là $F' = \\{A \\to BC,\\ B \\to C\\}$ (chứa PTH vế phải kép và còn chứa gián tiếp $A \\to C$).",
+      "verificationNote": "Đã kiểm chứng bằng `findNonRedundantCover` và `findMinimalCover` trong FD Engine."
+    }
+  ],
+  "commonMistakes": [
+    "**Nhầm phủ không dư thừa với phủ tối thiểu**: Thuật toán 3 không tách vế phải đơn và không rút gọn thuộc tính dư ở vế trái; nếu đề thi hỏi **phủ tối thiểu $F_c$**, bắt buộc phải dùng **Thuật toán 4**!",
+    "**Xóa song song cùng lúc**: Kiểm tra trên $F_0$ thay vì tập hiện hành $F_{i-1}$ sẽ xóa nhầm cả hai PTH tương đương lẫn nhau (ví dụ hai PTH $A \\to B$ và $B \\to A$ cùng $A \\to C$ và $B \\to C$: xóa nhầm cả $A \\to C$ lẫn $B \\to C$!)."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi cần trình bày Thuật toán 3 tìm phủ không dư thừa:",
+    "templateLines": [
+      "- Khởi tạo $F_0 = F$.",
+      "- Ở từng bước $i$, tính bao đóng vế trái $L_i$ trên $F_{i-1} \\setminus \\{L_i \\to R_i\\}$.",
+      "- Nếu $R_i$ nằm trong bao đóng vừa tính thì loại $L_i \\to R_i$; ngược lại giữ nguyên.",
+      "- Kết luận $F' = F_n$."
+    ],
+    "note": "Trong đề thi GK2 thầy Khang, dạng phổ biến là tìm phủ tối thiểu (Thuật toán 4), hãy đọc kỹ đề để phân biệt."
+  },
+  "quickRevision": {
+    "definition": "Tập $F$ không dư thừa khi $\\forall (X \\to Y) \\in F:\\ Y \\not\\subseteq X^+_{F \\setminus \\{X \\to Y\\}}$.",
+    "formulas": [
+      {
+        "label": "Kiểm tra dư thừa f = (X → Y)",
+        "latex": "Y \\subseteq X^+_{F_{\\text{hiện hành}} \\setminus \\{f\\}}"
+      }
+    ],
+    "algorithmSteps": [
+      "Khởi tạo $F_0 = F$.",
+      "Duyệt tuần tự từng $f_i \\in F$: nếu $f_i$ suy được từ $F_{i-1} \\setminus \\{f_i\\}$ thì xóa $f_i$ khỏi tập hiện hành."
+    ],
+    "keyTips": [
+      "Phủ không dư thừa chưa chắc là phủ tối thiểu (vì chưa tách vế phải đơn và chưa rút gọn vế trái)."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [27],
+      "contentType": "slide_course",
+      "note": "Định nghĩa và Thuật toán 3 trang 27."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-equivalence", "k-ch4-minimal-cover"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng sự khác biệt giữa `findNonRedundantCover` và `findMinimalCover` trong FD Engine."
+  }
+}

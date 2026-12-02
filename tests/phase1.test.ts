@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import theoryFixtures from '@data/questions/phase1-demo.json';
-import knowledgeFixtures from '@data/knowledge/phase1-demo.json';
 import sqlFixtures from '@data/sql/phase1-demo.json';
-import type { KnowledgeArticle, SqlDemoQuestion, TheoryDemoQuestion } from '@/types/spec';
+import { KNOWLEDGE_ARTICLES } from '@/data/knowledgeLibrary';
+import type { SqlDemoQuestion, TheoryDemoQuestion } from '@/types/spec';
 import {
   daysUntilDate,
   formatCountdownLabel,
@@ -70,7 +70,7 @@ describe('Phase 1 fixture integrity', () => {
   it('ensures no fabricated exam metadata and valid knowledge references', () => {
     const theory = theoryFixtures as TheoryDemoQuestion[];
     const sql = sqlFixtures as SqlDemoQuestion[];
-    const knowledge = knowledgeFixtures as KnowledgeArticle[];
+    const knowledge = KNOWLEDGE_ARTICLES;
     const knowledgeIds = new Set(knowledge.map((k) => k.id));
 
     for (const q of [...theory, ...sql]) {

@@ -51,6 +51,87 @@ function renderKatexHtml(latex: string, displayMode: boolean): string {
   }
 }
 
+function renderInlineSegments(segments: Segment[], lineIdx: number): React.ReactNode[] {
+  const rendered: React.ReactNode[] = [];
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i];
+    if (seg.kind === 'inline-math') {
+      const next = segments[i + 1];
+      const punctMatch = next?.kind === 'text' ? /^([.,;:?!])/.exec(next.value) : null;
+      const punct = punctMatch ? punctMatch[1] : '';
+      if (punct && next?.kind === 'text') {
+        next.value = next.value.slice(1);
+      }
+      rendered.push(
+        <span key={`${lineIdx}-${i}`} style={punct ? { whiteSpace: 'nowrap' } : undefined}>
+          <span
+            dangerouslySetInnerHTML={{
+              __html: renderKatexHtml(seg.value, false),
+            }}
+          />
+          {punct}
+        </span>,
+      );
+      continue;
+    }
+    if (seg.kind === 'text') {
+      if (seg.value) {
+        rendered.push(<Fragment key={`${lineIdx}-${i}`}>{seg.value}</Fragment>);
+      }
+    } else if (seg.kind === 'code') {
+      rendered.push(
+        <code key={`${lineIdx}-${i}`} className="inline-code">
+          {seg.value}
+        </code>,
+      );
+    } else {
+      rendered.push(
+        <span
+          key={`${lineIdx}-${i}`}
+          className="math-block-wrap"
+          dangerouslySetInnerHTML={{
+            __html: renderKatexHtml(seg.value, true),
+          }}
+        />,
+      );
+    }
+  }
+  return rendered;
+}
+
+/** Parse **bold** spans safely even when wrapping $math$ or `code`. */
+function renderLineWithBoldMathAndCode(line: string, lineIdx: number): React.ReactNode[] {
+  const protectedTokens: string[] = [];
+  const masked = line.replace(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|`[^`\n]+?`)/g, (m) => {
+    const id = protectedTokens.length;
+    protectedTokens.push(m);
+    return `\uE000${id}\uE001`;
+  });
+
+  const restore = (str: string) =>
+    str.replace(/\uE000(\d+)\uE001/g, (_, idxStr: string) => protectedTokens[Number(idxStr)] ?? '');
+
+  const boldParts = masked.split(/(\*\*[^*\n]+?\*\*)/g);
+  return boldParts.map((part, bIdx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      const inner = restore(part.slice(2, -2));
+      const segs = tokenizeMathAndCode(inner);
+      return (
+        <strong key={`b-${lineIdx}-${bIdx}`}>
+          {renderInlineSegments(segs, lineIdx * 100 + bIdx)}
+        </strong>
+      );
+    }
+    if (!part) return null;
+    const segs = tokenizeMathAndCode(restore(part));
+    return (
+      <Fragment key={`t-${lineIdx}-${bIdx}`}>
+        {renderInlineSegments(segs, lineIdx * 100 + bIdx)}
+      </Fragment>
+    );
+  });
+}
+
 export function MathText({ text, className = '' }: MathTextProps) {
   const lines = useMemo(() => text.split('\n'), [text]);
 
@@ -60,54 +141,9 @@ export function MathText({ text, className = '' }: MathTextProps) {
         if (!line.trim()) {
           return <div key={lineIdx} style={{ height: '0.45rem' }} aria-hidden="true" />;
         }
-        const segments = tokenizeMathAndCode(line);
-        const rendered: React.ReactNode[] = [];
-        for (let i = 0; i < segments.length; i++) {
-          const seg = segments[i];
-          if (seg.kind === 'inline-math') {
-            const next = segments[i + 1];
-            const punctMatch = next?.kind === 'text' ? /^([.,;:?!])/.exec(next.value) : null;
-            const punct = punctMatch ? punctMatch[1] : '';
-            if (punct && next?.kind === 'text') {
-              next.value = next.value.slice(1);
-            }
-            rendered.push(
-              <span key={i} style={punct ? { whiteSpace: 'nowrap' } : undefined}>
-                <span
-                  dangerouslySetInnerHTML={{
-                    __html: renderKatexHtml(seg.value, false),
-                  }}
-                />
-                {punct}
-              </span>,
-            );
-            continue;
-          }
-          if (seg.kind === 'text') {
-            if (seg.value) {
-              rendered.push(<Fragment key={i}>{seg.value}</Fragment>);
-            }
-          } else if (seg.kind === 'code') {
-            rendered.push(
-              <code key={i} className="inline-code">
-                {seg.value}
-              </code>,
-            );
-          } else {
-            rendered.push(
-              <span
-                key={i}
-                className="math-block-wrap"
-                dangerouslySetInnerHTML={{
-                  __html: renderKatexHtml(seg.value, true),
-                }}
-              />,
-            );
-          }
-        }
         return (
           <p key={lineIdx} className="math-prose-line">
-            {rendered}
+            {renderLineWithBoldMathAndCode(line, lineIdx)}
           </p>
         );
       })}

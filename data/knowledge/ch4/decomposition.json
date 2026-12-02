@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-decomposition",
+  "topicId": "k-ch4-decomposition",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Phép tách & Kết nối",
+  "order": 9,
+  "examPriority": "supporting_knowledge",
+  "title": "Phép tách lược đồ quan hệ",
+  "summary": "Khái niệm phép tách ρ = {R₁, ..., Rₖ} và 3 tiêu chí đánh giá một phép tách tốt: bảo toàn thuộc tính, bảo toàn thông tin (lossless join) và bảo toàn phụ thuộc hàm.",
+  "keywords": [
+    "phep tach",
+    "decomposition",
+    "bao toan thuoc tinh",
+    "luoc do con",
+    "chuan hoa"
+  ],
+  "learningObjectives": [
+    "Phát biểu được định nghĩa phép tách một lược đồ quan hệ $R(U)$ thành tập các lược đồ con $\\rho = \\{R_1(U_1), \\dots, R_k(U_k)\\}$.",
+    "Nêu đủ 3 tính chất mong muốn của một phép tách chuẩn: bảo toàn thuộc tính, bảo toàn thông tin (không mất mát) và bảo toàn phụ thuộc hàm.",
+    "Nhận biết được khi nào một phép tách làm mất thuộc tính hoặc không thể khôi phục lại dữ liệu ban đầu bằng phép kết nối tự nhiên."
+  ],
+  "prerequisites": ["k-ch4-fd"],
+  "intuitiveExplanation": "Để hết dư thừa và hết dị thường dữ liệu ở một bảng lớn, ta phải **tách** bảng đó thành nhiều bảng nhỏ hơn (giống như tách bảng `Suppliers` thành `Supp` và `Supply`).\n\nNhưng tách bừa bãi sẽ gây ra thảm họa: hoặc rơi rụng mất cột dữ liệu, hoặc khi `JOIN` các bảng con lại thì sinh ra hàng triệu dòng \"ma\" sai lệch, hoặc làm mất đi các ràng buộc kiểm tra tính đúng đắn của dữ liệu. Vì thế mọi phép tách đều phải được kiểm định qua 3 tiêu chí vàng: **đủ cột (bảo toàn thuộc tính)**, **nối lại không sai lệch (không mất mát thông tin)** và **giữ nguyên ràng buộc (bảo toàn PTH)**.",
+  "formalDefinition": {
+    "text": "Cho lược đồ quan hệ $R(U)$ với tập thuộc tính $U = \\{A_1, A_2, \\dots, A_n\\}$. Một **phép tách** của $R(U)$ là tập các lược đồ quan hệ con $\\rho = \\{R_1(U_1), R_2(U_2), \\dots, R_k(U_k)\\}$ thỏa mãn:\n1. Mỗi $U_i \\subseteq U$ và $U_i \\neq \\emptyset$.\n2. **Bảo toàn thuộc tính (Attribute preservation)**:\n$$U = U_1 \\cup U_2 \\cup \\dots \\cup U_k$$\n\nHai yêu cầu chất lượng bổ sung trên tập phụ thuộc hàm $F$:\n- **Không mất mát thông tin (Lossless join)**: mọi quan hệ hợp lệ $r$ trên $R$ đều khôi phục chính xác qua kết nối tự nhiên các hình chiếu.\n- **Bảo toàn phụ thuộc hàm (Dependency preservation)**: hợp hình chiếu các PTH trên từng $R_i$ vẫn suy diễn đủ $F^+$.",
+    "formulas": [
+      {
+        "label": "Điều kiện bảo toàn thuộc tính",
+        "latex": "\\bigcup_{i=1}^{k} U_i = U \\quad (U_i \\subseteq U,\\ U_i \\neq \\emptyset)"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Checklist 3 bước đánh giá một phép tách ρ = {R₁, ..., Rₖ}",
+    "input": "Lược đồ R(U), tập F, và phép tách ρ = {R₁(U₁), ..., Rₖ(Uₖ)}.",
+    "output": "Đánh giá phép tách trên 3 tiêu chí: Thuộc tính, Thông tin (Lossless), Phụ thuộc hàm.",
+    "stoppingCondition": "Hoàn thành kiểm tra cả 3 tiêu chí.",
+    "steps": [
+      {
+        "step": "Tiêu chí 1 (Bảo toàn thuộc tính): Kiểm tra $\\bigcup_{i=1}^k U_i = U$. Nếu thiếu bất kỳ thuộc tính nào của $U$ thì phép tách không hợp lệ ngay.",
+        "explanation": "Không được bỏ quên thuộc tính cô lập ngoài $F$."
+      },
+      {
+        "step": "Tiêu chí 2 (Không mất mát thông tin): Nếu $k = 2$ dùng Định lý tách đôi; nếu $k \\ge 2$ tổng quát dùng Thuật toán 5 (Chase).",
+        "explanation": "Đây là tiêu chí BẮT BUỘC trong mọi thiết kế CSDL — mất mát thông tin là lỗi không thể chấp nhận."
+      },
+      {
+        "step": "Tiêu chí 3 (Bảo toàn phụ thuộc hàm): Tính hình chiếu $F_i = \\Pi_{U_i}(F)$ và kiểm tra $(F_1 \\cup \\dots \\cup F_k)^+ = F^+$.",
+        "explanation": "Giúp hệ thống kiểm tra ràng buộc trên từng bảng đơn lẻ mà không phải tốn chi phí JOIN nhiều bảng."
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-decomp-slide-norm21",
+      "title": "Ví dụ (Slide 08_Normalization p.21 & C4 p.5): Phép tách mất thuộc tính vs hợp lệ",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Xét quan hệ `Learn(student_id, full_name, dob, subject_id, name, result)` với khóa `(student_id, subject_id)`. Nếu tách thành `Student(student_id, full_name, dob)` và `Subject(subject_id, name)`, phép tách này vi phạm những tiêu chí nào?",
+      "steps": [
+        "1. **Vi phạm bảo toàn thuộc tính**: thuộc tính `result` không xuất hiện trong `Student` lẫn `Subject` $\\implies$ mất dữ liệu điểm thi!",
+        "2. **Vi phạm bảo toàn thông tin (lossless join)**: hai bảng con không có thuộc tính chung nào (`Student ∩ Subject = ∅`), nên khi kết nối tự nhiên sẽ tạo ra tích Đề-các (mọi sinh viên ghép với mọi môn học — sinh vô số bộ giả).",
+        "3. **Vi phạm bảo toàn PTH**: phụ thuộc `(student_id, subject_id) -> result` bị mất.",
+        "4. Cách sửa đúng: phải giữ thêm bảng cầu nối `Enroll(student_id, subject_id, result)`."
+      ],
+      "conclusion": "Phép tách `{Student, Subject}` thất bại cả 3 tiêu chí; bổ sung `Enroll(student_id, subject_id, result)` khắc phục hoàn toàn.",
+      "verificationNote": "Đối chiếu slide 08_Normalization.pdf trang 20–21 và Co so du lieu C4.pdf trang 32."
+    }
+  ],
+  "commonMistakes": [
+    "Quên kiểm tra $\\bigcup U_i = U$ khi tự viết phép tách trong bài thi (hay bỏ sót thuộc tính đứng lẻ như $H$ không nằm trong $F$).",
+    "Tưởng rằng tách cho các bảng rời nhau ($U_i \\cap U_j = \\emptyset$) cho gọn thì tốt — thực chất giao bằng rỗng luôn gây tích Đề-các mất mát thông tin!"
+  ],
+  "quickRevision": {
+    "definition": "Phép tách $\\rho = \\{R_1(U_1), \\dots, R_k(U_k)\\}$ cần $\\bigcup U_i = U$, đồng thời đánh giá theo 2 tính chất: Lossless Join và Dependency Preservation.",
+    "formulas": [
+      {
+        "label": "Bảo toàn thuộc tính",
+        "latex": "\\bigcup_{i=1}^k U_i = U"
+      }
+    ],
+    "algorithmSteps": [
+      "Kiểm tra đủ thuộc tính ($\\bigcup U_i = U$).",
+      "Kiểm tra không mất mát thông tin (Định lý tách đôi hoặc Chase).",
+      "Kiểm tra bảo toàn phụ thuộc hàm ($(\\bigcup F_i)^+ = F^+$)."
+    ],
+    "keyTips": [
+      "Hai bảng tách rời nhau hoàn toàn ($U_1 \\cap U_2 = \\emptyset$) chắc chắn mất mát thông tin (trừ trường hợp bảng chỉ có tối đa 1 dòng)."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [32],
+      "contentType": "slide_course",
+      "note": "Mục đích và yêu cầu phép tách."
+    },
+    {
+      "materialId": "slide-hust-08-norm",
+      "title": "08_Normalization.pdf (Slide it3090(e))",
+      "pages": [19, 20, 21],
+      "contentType": "supplementary",
+      "note": "3 tính chất phép tách và ví dụ Learn(student_id, ..., result)."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-lossless-join", "k-ch4-chase", "k-ch4-dep-preservation"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đã đối chiếu Co so du lieu C4.pdf p.32 và 08_Normalization.pdf p.19–21."
+  }
+}

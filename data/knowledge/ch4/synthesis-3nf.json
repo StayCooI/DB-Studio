@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-synthesis-3nf",
+  "topicId": "k-ch4-synthesis-3nf",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Các dạng chuẩn & Chuẩn hóa",
+  "order": 18,
+  "examPriority": "core_exam",
+  "title": "Tổng hợp 3NF bảo toàn PTH & không mất mát thông tin",
+  "summary": "Thuật toán tổng hợp lược đồ về 3NF đảm bảo đồng thời cả 3 tính chất: đạt 3NF, bảo toàn tập phụ thuộc hàm và kết nối không mất mát thông tin.",
+  "keywords": [
+    "tong hop 3NF",
+    "chuan hoa 3NF",
+    "tach ve 3NF",
+    "bao toan thong tin",
+    "bao toan phu thuoc ham",
+    "Bernstein"
+  ],
+  "learningObjectives": [
+    "Trình bày đúng thuật toán tách về 3NF **bảo toàn tập PTH** (dựa trên phủ tối thiểu $F_c$ và gom nhóm cùng vế trái).",
+    "Giải thích được bước bổ sung **lược đồ chứa một khóa tối thiểu $K$** để nâng cấp phép tách từ \"chỉ bảo toàn PTH\" thành \"vừa bảo toàn PTH vừa **không mất mát thông tin**\".",
+    "Xử lý chính xác các lược đồ có thuộc tính cô lập (như thuộc tính $H$ trong Bài 12 slide C4 trang 50/55) và loại bỏ lược đồ dư thừa bị bao hàm."
+  ],
+  "prerequisites": ["k-ch4-minimal-cover", "k-ch4-candidate-keys", "k-ch4-lossless-join", "k-ch4-dep-preservation", "k-ch4-3nf"],
+  "intuitiveExplanation": "Làm thế nào để tách một bảng lớn lộn xộn thành nhiều bảng con sao cho **mọi bảng con đều đạt 3NF**, **không mất mát thông tin** và **bảo toàn 100% tập phụ thuộc hàm**? Điều tuyệt vời là với **3NF**, ta **luôn luôn** đạt được đồng thời cả 3 mục tiêu này!\n\nÝ tưởng cực kỳ thanh lịch (thuật toán tổng hợp từ phủ tối thiểu):\n1. Rút $F$ về **phủ tối thiểu** $F_c$ để mọi ràng buộc đều gọn gàng.\n2. Mỗi nhóm các quy tắc cùng vế trái $X \\to A_1, X \\to A_2, \\dots$ đóng thành một bảng con $R_i(X A_1 A_2 \\dots)$ — vì đã là phủ tối thiểu nên mọi bảng tạo ra đều tự động đạt 3NF và giữ nguyên $F_c$.\n3. Để đảm bảo khi `JOIN` không mất mát thông tin, chỉ cần chắc chắn rằng **có ít nhất một bảng con đã chứa trọn một khóa tối thiểu $K$ của $R$**. Nếu chưa có bảng nào chứa $K$, ta tạo thêm đúng một bảng $R_{\\text{key}}(K)$ nữa là hoàn hảo!",
+  "formalDefinition": {
+    "text": "Cho lược đồ $R(U)$ và tập phụ thuộc hàm $F$. Thuật toán tổng hợp 3NF (slide C4 trang 46–48 và `08_Normalization.pdf` trang 22–23) biến đổi $(U, F)$ thành phép tách $\\rho = \\{R_1, R_2, \\dots, R_m\\}$ thỏa mãn đồng thời 3 tính chất:\n1. Mọi $R_i \\in \\rho$ đều đạt **3NF**.\n2. $\\rho$ **bảo toàn tập phụ thuộc hàm** $F$.\n3. $\\rho$ **không mất mát thông tin** đối với $F$.",
+    "formulas": [
+      {
+        "label": "Tạo lược đồ từ phủ tối thiểu Fc",
+        "latex": "\\forall X \\text{ là vế trái trong } F_c:\\quad R_X = X \\cup \\{A \\mid (X \\to A) \\in F_c\\}"
+      },
+      {
+        "label": "Bổ sung khóa nếu chưa chứa trong Rᵢ nào",
+        "latex": "\\text{Nếu } \\nexists R_i:\\ K \\subseteq R_i \\implies \\rho := \\rho \\cup \\{K\\}"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Thuật toán tổng hợp 3NF không mất mát thông tin & bảo toàn PTH",
+    "input": "Sơ đồ quan hệ R(U) và tập phụ thuộc hàm F.",
+    "output": "Phép tách ρ = {R₁, ..., Rₘ} đạt 3NF, bảo toàn thông tin và bảo toàn PTH.",
+    "stoppingCondition": "Mọi PTH của Fc đã được gom vào các lược đồ con, đã loại bỏ lược đồ bị bao hàm (nếu có), và đã đảm bảo có ít nhất một lược đồ chứa một khóa tối thiểu của R.",
+    "steps": [
+      {
+        "step": "Bước 1 (Tìm phủ tối thiểu $F_c$ và một khóa tối thiểu $K$): Dùng Thuật toán 4 tìm $F_c$ từ $F$; dùng Thuật toán 2 (hoặc $TN/TĐ/TG$) tìm một khóa tối thiểu $K$ của $R$.",
+        "explanation": "Cần tính $F_c$ trước khi lập các lược đồ con (nếu dùng $F$ chưa tối thiểu, các bảng con có thể chưa đạt 3NF!)."
+      },
+      {
+        "step": "Bước 2 (Tách bảo toàn PTH từ $F_c$): Với mỗi vế trái $X$ khác nhau xuất hiện trong $F_c$, gom toàn bộ các PTH $X \\to A_1, X \\to A_2, \\dots, X \\to A_m \\in F_c$ thành một lược đồ con $R_i(X A_1 A_2 \\dots A_m)$.",
+        "explanation": "Nếu tồn tại một $R_i$ bằng toàn bộ $U$ (tức $f$ chứa hết mọi thuộc tính), giữ nguyên $R$."
+      },
+      {
+        "step": "Bước 3 (Loại bỏ lược đồ con dư thừa bị bao hàm — theo chuẩn 08_Normalization p.23): Nếu $R_i \\subseteq R_j$ ($i \\neq j$) thì loại bỏ $R_i$ khỏi $\\rho$.",
+        "explanation": "Ví dụ nếu $R_1 = (AB)$ và $R_2 = (ABC)$ thì bỏ $R_1$ vì các cột và ràng buộc của $R_1$ đã nằm gọn trong $R_2$."
+      },
+      {
+        "step": "Bước 4 (Đảm bảo không mất mát thông tin): Kiểm tra xem có lược đồ con $R_i$ nào hiện tại đã chứa trọn khóa $K$ (hoặc bất kỳ khóa ứng viên nào của $R$) chưa. Nếu chưa có, thêm lược đồ $R_{\\text{key}}(K)$ vào $\\rho$.",
+        "explanation": "Chú ý: Mọi thuộc tính không xuất hiện trong $F$ đều thuộc $TN \\subseteq K$, nên chắc chắn sẽ được đặt vào $R_{\\text{key}}(K)$ (khi đó $\\bigcup R_i = U$ luôn tự động thỏa!)."
+      }
+    ],
+    "pseudocode": "Fc := minimal_cover(U, F)\nK := find_minimal_key(U, Fc)\nschemas := []\nfor each distinct LHS X in Fc:\n  S := X ∪ { A | (X -> A) in Fc }\n  schemas.append(S)\nremove any S_i that is subset of another S_j in schemas\nif not exists S in schemas where K ⊆ S:\n  schemas.append(K)\nreturn schemas",
+    "conventionNote": "Trên slide C4 trang 46 (khi chưa yêu cầu lossless) có Bước 1 tách riêng các thuộc tính $A_i \\notin F$ thành bảng riêng; nhưng khi kết hợp với yêu cầu **không mất mát thông tin** ở trang 48, không tách riêng $A_i \\notin F$ thành bảng lẻ rời rạc mà để $A_i$ đi cùng khóa $K$ trong bảng $R_{\\text{key}}(K)$ (như Bài 12 trang 50/55 và `08_Normalization.pdf` trang 24)."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-3nf-synth-slide-p49",
+      "title": "Ví dụ 1 (Slide C4 trang 49 & 08_Normalization p.24): Bổ sung lược đồ khóa ACDF",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho $R(A, B, C, D, E, F, G)$ và $F = \\{A \\to B,\\ ACD \\to E,\\ EF \\to G\\}$ (đã là phủ tối thiểu). Hãy chuẩn hóa $R$ về 3NF không mất mát thông tin và bảo toàn PTH.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E", "F", "G"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["A", "C", "D"], "rhs": ["E"] },
+          { "lhs": ["E", "F"], "rhs": ["G"] }
+        ]
+      },
+      "steps": [
+        "1. Kiểm tra $F$: đã ở dạng phủ tối thiểu ($F_c = F$).",
+        "2. Tìm một khóa tối thiểu của $R$: $TN = \\{A, C, D, F\\}$ (không nằm ở vế phải nào). Kiểm tra $(ACDF)^+ = \\{A,C,D,F,B,E,G\\} = U \\implies$ khóa duy nhất là $K = ACDF$.",
+        "3. Lập các lược đồ con theo $F_c$:",
+        "   - $A \\to B \\implies R_1(AB)$.",
+        "   - $ACD \\to E \\implies R_2(ACDE)$.",
+        "   - $EF \\to G \\implies R_3(EFG)$.",
+        "4. Không có lược đồ nào bị bao hàm bởi lược đồ khác.",
+        "5. Kiểm tra khóa $K = ACDF$: không nằm trọn trong $R_1, R_2$ hay $R_3$ nào $\\implies$ bổ sung $R_4(ACDF)$!"
+      ],
+      "conclusion": "Phép tách $\\rho = \\{R_1(AB),\\ R_2(ACDE),\\ R_3(EFG),\\ R_4(ACDF)\\}$ đạt 3NF, bảo toàn thông tin và bảo toàn PTH.",
+      "verificationNote": "Đã kiểm chứng bằng `synthesize3NF` trong FD Engine (`isLossless: true`, `isDepPreserving: true`, mọi $R_i$ đạt 3NF/BCNF)."
+    },
+    {
+      "id": "ex-3nf-synth-slide-p50-b12",
+      "title": "Ví dụ 2 (Bài tập Slide C4 trang 50 / 55 - Bài 12): Xử lý thuộc tính cô lập H",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Cho sơ đồ $S(U)$ với $U = \\{A, B, C, D, E, F, G, H\\}$ và $F = \\{AB \\to CDE,\\ CD \\to E,\\ ABC \\to FG\\}$. Hãy chuẩn hóa $S$ về dạng chuẩn 3 với phép tách bảo toàn thông tin và phụ thuộc hàm.",
+      "relation": {
+        "name": "S",
+        "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C", "D", "E"] },
+          { "lhs": ["C", "D"], "rhs": ["E"] },
+          { "lhs": ["A", "B", "C"], "rhs": ["F", "G"] }
+        ]
+      },
+      "steps": [
+        "1. **Tìm phủ tối thiểu $F_c$ của $F$**:",
+        "   - Tách vế phải: $F_1 = \\{AB \\to C, AB \\to D, AB \\to E, CD \\to E, ABC \\to F, ABC \\to G\\}$.",
+        "   - Rút gọn vế trái: trong $ABC \\to F$ và $ABC \\to G$, vì $(AB)^+_{F_1} = ABCDEFG$ chứa $C$ nên $C$ dư $\\implies$ rút thành $AB \\to F, AB \\to G$.",
+        "   - Loại PTH dư: xét $AB \\to E$, trên phần còn lại có $AB \\to C, AB \\to D, CD \\to E$ suy ra $E \\in (AB)^+$ $\\implies$ xóa $AB \\to E$.",
+        "   - Thu được $F_c = \\{AB \\to C,\\ AB \\to D,\\ AB \\to F,\\ AB \\to G,\\ CD \\to E\\}$.",
+        "2. **Tìm khóa tối thiểu của $S$**:",
+        "   - Nhận thấy $A, B$ không ở vế phải và $H$ không xuất hiện trong $F \\implies TN = \\{A, B, H\\}$.",
+        "   - Tính $(ABH)^+ = \\{A, B, C, D, E, F, G, H\\} = U \\implies$ khóa duy nhất là $K = ABH$.",
+        "3. **Gom nhóm từ $F_c$**:",
+        "   - Nhóm vế trái $AB$: $R_1(ABCDFG)$.",
+        "   - Nhóm vế trái $CD$: $R_2(CDE)$.",
+        "4. **Kiểm tra khóa $ABH$**: Chưa có lược đồ nào chứa $ABH$ (vì thiếu $H$), nên bổ sung $R_3(ABH)$!"
+      ],
+      "conclusion": "Phép tách $\\rho = \\{R_1(ABCDFG),\\ R_2(CDE),\\ R_3(ABH)\\}$ đạt 3NF, bảo toàn thông tin và bảo toàn PTH.",
+      "verificationNote": "Đã kiểm chứng toàn bộ $F_c$, khóa `ABH` và 3 lược đồ con bằng `synthesize3NF`."
+    }
+  ],
+  "commonMistakes": [
+    "**Lập lược đồ con trực tiếp từ $F$ ban đầu mà chưa tìm phủ tối thiểu $F_c$**: Nếu dùng thẳng $F = \\{AB \\to CDE, CD \\to E, \\dots\\}$ trong Bài 12 mà không rút $AB \\to E$ và $ABC \\to FG$, bạn có thể tạo ra lược đồ chứa phụ thuộc bắc cầu (không đạt 3NF) hoặc dư thừa cột!",
+    "**Quên bước bổ sung lược đồ chứa khóa $K$**: Làm phép tách mất mát thông tin (hoặc mất luôn thuộc tính cô lập $H$).",
+    "**Không gộp các PTH có cùng vế trái** (như tách $AB \\to C, AB \\to D$ thành 2 bảng `ABC` và `ABD` rời nhau thay vì gộp `ABCD`)."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Mẫu trình bày bài toán chuẩn hóa về 3NF (lossless + bảo toàn PTH):",
+    "templateLines": [
+      "**Bước 1**: Tìm phủ tối thiểu $F_c$ của $F$ (ghi rõ kết quả $F_c$).",
+      "**Bước 2**: Tìm một khóa tối thiểu $K$ của $R$ (tốt nhất kiểm tra $TN$ trước).",
+      "**Bước 3**: Với mỗi vế trái $X$ trong $F_c$, tạo lược đồ con $R_i = X \\cup \\{A \\mid (X \\to A) \\in F_c\\}$; bỏ lược đồ nào là tập con của lược đồ khác.",
+      "**Bước 4**: Nếu chưa có $R_i$ nào chứa $K$, bổ sung $R_{\\text{key}} = K$.",
+      "**Kết luận**: Phép tách $\\rho = \\{\\dots\\}$ đạt 3NF, bảo toàn thông tin và bảo toàn tập phụ thuộc hàm."
+    ],
+    "note": "Luôn kiểm tra lại nhanh $\\bigcup R_i = U$ sau khi kết luận."
+  },
+  "quickRevision": {
+    "definition": "Thuật toán tổng hợp 3NF luôn tạo được phép tách vừa **đạt 3NF**, vừa **không mất mát thông tin**, vừa **bảo toàn PTH**.",
+    "formulas": [
+      {
+        "label": "4 bước chuẩn tổng hợp 3NF",
+        "latex": "F \\xrightarrow{\\text{TT4}} F_c \\xrightarrow{\\text{gom } X} \\{R_i\\} \\xrightarrow{\\text{bổ sung } K\\text{ nếu thiếu}} \\rho_{\\text{3NF}}"
+      }
+    ],
+    "algorithmSteps": [
+      "Tìm phủ tối thiểu $F_c$ và một khóa tối thiểu $K$ của $R$.",
+      "Gom các PTH cùng vế trái trong $F_c$ thành các $R_i(X A_1 \\dots A_m)$; xóa $R_i$ bị bao hàm.",
+      "Nếu chưa có $R_i \\supseteq K$, thêm $R_{\\text{key}}(K)$."
+    ],
+    "keyTips": [
+      "Thuộc tính đứng ngoài $F$ (như $H$) luôn thuộc $K$, nên bước bổ sung khóa tự động giữ lại nó và bảo toàn thông tin."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [46, 47, 48, 49, 50, 54, 55],
+      "contentType": "slide_course",
+      "note": "Thuật toán tách bảo toàn PTH (p.46–47), kết hợp không mất mát thông tin (p.48–49), Bài 9 & 12 (p.50, 54, 55)."
+    },
+    {
+      "materialId": "slide-hust-08-norm",
+      "title": "08_Normalization.pdf (Slide it3090(e))",
+      "pages": [22, 23, 24, 25],
+      "contentType": "supplementary",
+      "note": "Bổ sung quy tắc loại lược đồ bị subsumed (p.23) và ví dụ p.24–25."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-minimal-cover", "k-ch4-3nf", "k-ch4-decomposition-bcnf"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 (slide p.49) và Ví dụ 2 (Bài 12 p.50/55) bằng `synthesize3NF`."
+  }
+}

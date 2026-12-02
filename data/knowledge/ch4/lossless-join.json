@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-lossless-join",
+  "topicId": "k-ch4-lossless-join",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Phép tách & Kết nối",
+  "order": 10,
+  "examPriority": "core_exam",
+  "title": "Phép tách không mất mát thông tin & Định lý tách đôi",
+  "summary": "Bản chất phép tách không mất mát thông tin (lossless join), hiện tượng sinh bộ giả và Định lý tách đôi kèm hệ quả tách XY / XZ.",
+  "keywords": [
+    "khong mat mat thong tin",
+    "lossless join",
+    "dinh ly tach doi",
+    "bo gia",
+    "spurious tuples",
+    "bao toan thong tin"
+  ],
+  "learningObjectives": [
+    "Hiểu chính xác thế nào là mất mát thông tin: kết nối tự nhiên các bảng con sinh ra **thừa bộ giả** (spurious tuples) chứ không phải bị mất dòng.",
+    "Phát biểu và áp dụng đúng **Định lý tách đôi** cho phép tách 2 lược đồ $R_1(U_1), R_2(U_2)$.",
+    "Vận dụng **Hệ quả tách đôi** ($U_1 = XY,\\ U_2 = XZ$ với $Z = U \\setminus XY$) làm bước cơ sở cho phép tách về BCNF."
+  ],
+  "prerequisites": ["k-ch4-decomposition", "k-ch4-closure"],
+  "intuitiveExplanation": "Nhiều bạn mới học hay hiểu nhầm \"mất mát thông tin\" là khi nối lại các bảng con thì bị hụt mất dòng. Thực ra, phép chiếu rồi kết nối tự nhiên **luôn giữ đủ** mọi dòng ban đầu ($r \\subseteq \\Pi_{U_1}(r) \\bowtie \\dots \\bowtie \\Pi_{U_k}(r)$) — nhưng nếu tách sai, khi nối lại sẽ **đẻ thêm những dòng giả** không hề có thật trong bảng gốc, làm ta không thể biết chắc dòng nào là dữ liệu thật!\n\nVới phép tách làm **đúng 2 bảng con** $R_1(U_1), R_2(U_2)$, điều kiện để không sinh dòng giả cực kỳ đơn giản: **phần chung $U_1 \\cap U_2$ phải làm khóa** (tức xác định hàm phần còn lại) của ít nhất một trong hai bảng con!",
+  "formalDefinition": {
+    "text": "Cho lược đồ quan hệ $R(U)$ và tập phụ thuộc hàm $F$. Phép tách $\\rho = \\{R_1(U_1), R_2(U_2), \\dots, R_k(U_k)\\}$ (với $\\bigcup U_i = U$) được gọi là **không mất mát thông tin** (lossless join / bảo toàn thông tin) đối với $F$ nếu với mọi quan hệ $r$ trên $R(U)$ thỏa mãn $F$, ta luôn có:\n$$r = \\Pi_{U_1}(r) \\bowtie \\Pi_{U_2}(r) \\bowtie \\dots \\bowtie \\Pi_{U_k}(r)$$\n\n**Định lý tách đôi** (cho phép tách $k = 2$: $R_1(U_1), R_2(U_2)$ với $U_1 \\cup U_2 = U$):\nPhép tách là không mất mát thông tin đối với $F$ **khi và chỉ khi** ít nhất một trong hai điều kiện sau thỏa mãn trên $F^+$:\n- $(U_1 \\cap U_2) \\to (U_1 \\setminus U_2) \\in F^+$ (tương đương $U_1 \\subseteq (U_1 \\cap U_2)^+_F$)\n- $(U_1 \\cap U_2) \\to (U_2 \\setminus U_1) \\in F^+$ (tương đương $U_2 \\subseteq (U_1 \\cap U_2)^+_F$)\n\n**Hệ quả**: Nếu $X \\to Y$ thỏa trên $R(U)$, phép tách $R$ thành $U_1 = XY$ và $U_2 = XZ$ (với $Z = U \\setminus XY$, tức $U_2 = U \\setminus (Y \\setminus X)$) luôn là phép tách không mất mát thông tin (vì $U_1 \\cap U_2 \\supseteq X \\to Y \\supseteq U_1 \\setminus U_2$).",
+    "formulas": [
+      {
+        "label": "Định nghĩa Lossless Join",
+        "latex": "r = \\Pi_{U_1}(r) \\bowtie \\Pi_{U_2}(r) \\bowtie \\dots \\bowtie \\Pi_{U_k}(r)"
+      },
+      {
+        "label": "Định lý tách đôi (k = 2)",
+        "latex": "(U_1 \\cap U_2)^+_F \\supseteq U_1 \\quad \\lor \\quad (U_1 \\cap U_2)^+_F \\supseteq U_2"
+      },
+      {
+        "label": "Hệ quả tách theo X → Y",
+        "latex": "U_1 = XY,\\quad U_2 = X \\cup (U \\setminus XY)"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Kiểm tra Lossless Join bằng Định lý tách đôi (chỉ áp dụng khi k = 2)",
+    "input": "Lược đồ R(U), tập F, và phép tách 2 lược đồ con R₁(U₁), R₂(U₂).",
+    "output": "Kết luận phép tách không mất mát hay mất mát thông tin.",
+    "stoppingCondition": "Sau khi tính bao đóng (U₁ ∩ U₂)⁺_F và kiểm tra bao hàm U₁ hoặc U₂.",
+    "steps": [
+      {
+        "step": "Bước 1: Kiểm tra $U_1 \\cup U_2 = U$. Nếu chưa đủ thuộc tính của $U$ thì kết luận mất mát ngay.",
+        "explanation": "Thiếu thuộc tính đương nhiên không khôi phục được $r$."
+      },
+      {
+        "step": "Bước 2: Tìm phần giao $I = U_1 \\cap U_2$. Nếu $I = \\emptyset$ thì kết luận mất mát thông tin (trừ khi toàn bảng không có PTH phi tầm thường nào cần ghép, tức với $U_1, U_2 \\neq \\emptyset$ mà $I = \\emptyset$ luôn mất mát).",
+        "explanation": "Phần giao chính là cột cầu nối để `JOIN` hai bảng."
+      },
+      {
+        "step": "Bước 3: Tính $I^+_F$ bằng Thuật toán 1.",
+        "explanation": "Kiểm tra xem $U_1 \\setminus U_2 \\subseteq I^+_F$ (tức $U_1 \\subseteq I^+_F$) **hoặc** $U_2 \\setminus U_1 \\subseteq I^+_F$ (tức $U_2 \\subseteq I^+_F$) hay không."
+      },
+      {
+        "step": "Bước 4: Nếu ít nhất 1 trong 2 bao hàm đúng $\\implies$ Không mất mát thông tin; nếu cả 2 đều sai $\\implies$ Mất mát thông tin.",
+        "explanation": "Nhớ: nếu $k \\ge 3$ lược đồ con, KHÔNG dùng công thức giao này cho từng cặp tùy ý mà phải dùng Thuật toán 5 (Chase)."
+      }
+    ],
+    "conventionNote": "Trên slide C4 trang 34 viết điều kiện là `nếu một trong hai...` (đây là điều kiện cần và đủ khi chỉ có $F$ là các PTH). Lưu ý ở hệ quả: nếu $X \\cap Y = \\emptyset$ thì $U_2 = X \\cup (U \\setminus XY) = U \\setminus Y$."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-lossless-binary-custom",
+      "title": "Ví dụ 1 (Tự biên soạn): Áp dụng Định lý tách đôi khi giao khác rỗng và giao bằng rỗng",
+      "origin": "custom_example",
+      "difficulty": "basic",
+      "problem": "Cho $R(A, B, C, D)$ và $F = \\{A \\to C,\\ B \\to D\\}$. Kiểm tra hai phép tách sau có không mất mát thông tin không:\n(a) $\\rho_1 = (AC,\\ ABD)$;\n(b) $\\rho_2 = (AC,\\ BD)$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["C"] },
+          { "lhs": ["B"], "rhs": ["D"] }
+        ]
+      },
+      "steps": [
+        "**Câu (a)**: $U_1 = \\{A, C\\}$, $U_2 = \\{A, B, D\\}$.",
+        "- $U_1 \\cup U_2 = \\{A, B, C, D\\} = U$.",
+        "- Phần giao $I = U_1 \\cap U_2 = \\{A\\}$.",
+        "- Tính $I^+_F = (A)^+_F = \\{A, C\\}$, suy ra $U_1 \\setminus U_2 = \\{C\\} \\subseteq (A)^+_F$ (tức $A \\to C \\in F^+$).",
+        "- Vậy $\\rho_1$ **không mất mát thông tin**.",
+        "**Câu (b)**: $U_1 = \\{A, C\\}$, $U_2 = \\{B, D\\}$.",
+        "- $U_1 \\cup U_2 = U$, nhưng phần giao $I = U_1 \\cap U_2 = \\emptyset$.",
+        "- Tính $I^+_F = \\emptyset^+ = \\emptyset$, không chứa $U_1$ lẫn $U_2$.",
+        "- Vậy $\\rho_2$ **mất mát thông tin**."
+      ],
+      "conclusion": "$\\rho_1 = (AC, ABD)$ không mất mát thông tin; $\\rho_2 = (AC, BD)$ mất mát thông tin.",
+      "verificationNote": "Đã kiểm chứng cả hai phép tách bằng `testBinaryLosslessJoin` trong FD Engine."
+    },
+    {
+      "id": "ex-lossless-slide-p38-ex2",
+      "title": "Ví dụ 2 (Slide C4 trang 38 - Ví dụ 2): Dùng bao đóng thay vì nhìn bề mặt",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $R = \\{A, B, C\\}$, $F = \\{AB \\to C,\\ B \\to A\\}$ và phép tách $R_1 = AB,\\ R_2 = BC$. Phép tách này có không mất mát thông tin không?",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["B"], "rhs": ["A"] }
+        ]
+      },
+      "steps": [
+        "- $U_1 = AB$, $U_2 = BC \\implies U_1 \\cup U_2 = ABC = U$.",
+        "- Phần giao $I = U_1 \\cap U_2 = \\{B\\}$.",
+        "- Tính $(B)^+_F$: từ $B \\to A$ có $A$, kết hợp $AB \\to C$ có $C$. Vậy $(B)^+_F = \\{A, B, C\\}$.",
+        "- Do $U_1 \\setminus U_2 = \\{A\\} \\subseteq (B)^+_F$ (và $U_2 \\setminus U_1 = \\{C\\}$ cũng nằm trong $(B)^+_F$), điều kiện Định lý tách đôi thỏa mãn!"
+      ],
+      "conclusion": "Phép tách $(AB, BC)$ là **không mất mát thông tin**.",
+      "verificationNote": "Đã kiểm chứng bằng `testBinaryLosslessJoin` (`isLossless: true`, `intersectionClosure: [A, B, C]`)."
+    }
+  ],
+  "commonMistakes": [
+    "**Áp dụng nhầm Định lý tách đôi cho phép tách $k \\ge 3$ bảng**: Định lý tách đôi chỉ đúng trực tiếp khi tách thành 2 bảng. Với $k \\ge 3$, bắt buộc dùng Thuật toán 5 (Chase).",
+    "**Chỉ nhìn PTH có sẵn trong $F$ thay vì tính bao đóng $(U_1 \\cap U_2)^+_F$**: Ví dụ $U_1 \\cap U_2 = B$ và $F = \\{B \\to A, AB \\to C\\}$, nếu không tính $(B)^+_F$ sẽ không thấy $B \\to C \\in F^+$!",
+    "Viết điều kiện là \"cần cả hai $U_1 \\cap U_2 \\to U_1 - U_2$ VÀ $U_1 \\cap U_2 \\to U_2 - U_1$\" — thực tế chỉ cần **MỘT TRONG HAI** (HOẶC) là đủ!"
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi chứng minh phép tách 2 lược đồ (R₁, R₂) không mất mát thông tin:",
+    "templateLines": [
+      "- Ta có $U_1 \\cup U_2 = U$.",
+      "- Tính phần giao $I = U_1 \\cap U_2 = \\dots$",
+      "- Tính $I^+_F = \\dots$",
+      "- Nhận xét $U_1 \\subseteq I^+_F$ (hoặc $U_2 \\subseteq I^+_F$), suy ra $I \\to U_1 - U_2 \\in F^+$ (hoặc $I \\to U_2 - U_1 \\in F^+$).",
+      "- Theo Định lý tách đôi, phép tách không mất mát thông tin (hoặc ngược lại nếu cả hai đều không thỏa)."
+    ],
+    "note": "Ngắn gọn, chặt chẽ theo đúng định lý trên slide C4 trang 34."
+  },
+  "quickRevision": {
+    "definition": "Phép tách 2 lược đồ $R_1(U_1), R_2(U_2)$ ($U_1 \\cup U_2 = U$) không mất mát thông tin $\\iff (U_1 \\cap U_2)^+_F \\supseteq U_1$ hoặc $(U_1 \\cap U_2)^+_F \\supseteq U_2$.",
+    "formulas": [
+      {
+        "label": "Định lý tách đôi",
+        "latex": "(U_1 \\cap U_2 \\to U_1 \\setminus U_2 \\in F^+) \\;\\lor\\; (U_1 \\cap U_2 \\to U_2 \\setminus U_1 \\in F^+)"
+      },
+      {
+        "label": "Hệ quả tách theo X → Y",
+        "latex": "U_1 = XY,\\quad U_2 = X(U \\setminus XY)"
+      }
+    ],
+    "algorithmSteps": [
+      "Kiểm tra $U_1 \\cup U_2 = U$.",
+      "Tìm $I = U_1 \\cap U_2$ và tính $I^+_F$.",
+      "Kiểm tra $U_1 \\subseteq I^+_F$ hoặc $U_2 \\subseteq I^+_F$."
+    ],
+    "keyTips": [
+      "Chỉ dùng cho $k = 2$; khi $k \\ge 3$ phải dùng Thuật toán 5 (Chase)."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [33, 34, 38],
+      "contentType": "slide_course",
+      "note": "Định nghĩa lossless join (p.33), Định lý tách đôi & hệ quả (p.34), Ví dụ 2 (p.38)."
+    },
+    {
+      "materialId": "slide-hust-08-norm",
+      "title": "08_Normalization.pdf (Slide it3090(e))",
+      "pages": [20],
+      "contentType": "supplementary",
+      "note": "Biểu diễn phép kết nối tự nhiên."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-decomposition", "k-ch4-chase", "k-ch4-decomposition-bcnf"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 và Ví dụ 2 (slide p.38) bằng `testBinaryLosslessJoin`."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "topics": [
+    {
+      "topicId": "k-ch4-fd",
+      "file": "functional-dependencies.json",
+      "order": 1,
+      "title": "Phụ thuộc hàm, tầm thường & không tầm thường",
+      "examPriority": "supporting_knowledge",
+      "sectionGroup": "Cơ sở & Suy diễn"
+    },
+    {
+      "topicId": "k-ch4-armstrong",
+      "file": "armstrong.json",
+      "order": 2,
+      "title": "Hệ tiên đề Armstrong & Bao đóng F⁺",
+      "examPriority": "supporting_knowledge",
+      "sectionGroup": "Cơ sở & Suy diễn"
+    },
+    {
+      "topicId": "k-ch4-closure",
+      "file": "attribute-closure.json",
+      "order": 3,
+      "title": "Bao đóng tập thuộc tính X⁺ — Thuật toán 1",
+      "examPriority": "core_exam",
+      "sectionGroup": "Cơ sở & Suy diễn"
+    },
+    {
+      "topicId": "k-ch4-candidate-keys",
+      "file": "candidate-keys.json",
+      "order": 4,
+      "title": "Siêu khóa, Khóa tối thiểu & Thuật toán 2",
+      "examPriority": "core_exam",
+      "sectionGroup": "Khóa & Phủ tối thiểu"
+    },
+    {
+      "topicId": "k-ch4-keys",
+      "file": "all-candidate-keys.json",
+      "order": 5,
+      "title": "Tìm tất cả khóa ứng viên (TN / TĐ / TG)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Khóa & Phủ tối thiểu"
+    },
+    {
+      "topicId": "k-ch4-equivalence",
+      "file": "fd-equivalence.json",
+      "order": 6,
+      "title": "Tương đương hai tập phụ thuộc hàm (F ≅ G)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Khóa & Phủ tối thiểu"
+    },
+    {
+      "topicId": "k-ch4-non-redundant",
+      "file": "non-redundant-cover.json",
+      "order": 7,
+      "title": "Phủ không dư thừa — Thuật toán 3",
+      "examPriority": "supporting_knowledge",
+      "sectionGroup": "Khóa & Phủ tối thiểu"
+    },
+    {
+      "topicId": "k-ch4-minimal-cover",
+      "file": "minimal-cover.json",
+      "order": 8,
+      "title": "Phủ tối thiểu F_c — Thuật toán 4",
+      "examPriority": "core_exam",
+      "sectionGroup": "Khóa & Phủ tối thiểu"
+    },
+    {
+      "topicId": "k-ch4-decomposition",
+      "file": "decomposition.json",
+      "order": 9,
+      "title": "Phép tách lược đồ quan hệ",
+      "examPriority": "supporting_knowledge",
+      "sectionGroup": "Phép tách & Kết nối"
+    },
+    {
+      "topicId": "k-ch4-lossless-join",
+      "file": "lossless-join.json",
+      "order": 10,
+      "title": "Phép tách không mất mát thông tin & Định lý tách đôi",
+      "examPriority": "core_exam",
+      "sectionGroup": "Phép tách & Kết nối"
+    },
+    {
+      "topicId": "k-ch4-chase",
+      "file": "chase.json",
+      "order": 11,
+      "title": "Thuật toán 5 (Chase) kiểm tra kết nối không mất mát",
+      "examPriority": "core_exam",
+      "sectionGroup": "Phép tách & Kết nối"
+    },
+    {
+      "topicId": "k-ch4-projection",
+      "file": "fd-projection.json",
+      "order": 12,
+      "title": "Hình chiếu phụ thuộc hàm lên lược đồ con Π_S(F)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Phép tách & Kết nối"
+    },
+    {
+      "topicId": "k-ch4-dep-preservation",
+      "file": "dependency-preservation.json",
+      "order": 13,
+      "title": "Bảo toàn phụ thuộc hàm & Phân biệt với Lossless Join",
+      "examPriority": "core_exam",
+      "sectionGroup": "Phép tách & Kết nối"
+    },
+    {
+      "topicId": "k-ch4-1nf",
+      "file": "normal-form-1nf.json",
+      "order": 14,
+      "title": "Dạng chuẩn 1 (1NF) — Tính nguyên tố của thuộc tính",
+      "examPriority": "supporting_knowledge",
+      "sectionGroup": "Các dạng chuẩn & Chuẩn hóa"
+    },
+    {
+      "topicId": "k-ch4-2nf",
+      "file": "normal-form-2nf.json",
+      "order": 15,
+      "title": "Dạng chuẩn 2 (2NF) & Phụ thuộc hàm đầy đủ",
+      "examPriority": "core_exam",
+      "sectionGroup": "Các dạng chuẩn & Chuẩn hóa"
+    },
+    {
+      "topicId": "k-ch4-3nf",
+      "file": "normal-form-3nf.json",
+      "order": 16,
+      "title": "Dạng chuẩn 3 (3NF) & Phụ thuộc bắc cầu",
+      "examPriority": "core_exam",
+      "sectionGroup": "Các dạng chuẩn & Chuẩn hóa"
+    },
+    {
+      "topicId": "k-ch4-nf",
+      "file": "normal-form-bcnf.json",
+      "order": 17,
+      "title": "Dạng chuẩn BCNF & Xác định dạng chuẩn cao nhất",
+      "examPriority": "core_exam",
+      "sectionGroup": "Các dạng chuẩn & Chuẩn hóa"
+    },
+    {
+      "topicId": "k-ch4-synthesis-3nf",
+      "file": "synthesis-3nf.json",
+      "order": 18,
+      "title": "Tổng hợp 3NF bảo toàn PTH & không mất mát thông tin",
+      "examPriority": "core_exam",
+      "sectionGroup": "Các dạng chuẩn & Chuẩn hóa"
+    },
+    {
+      "topicId": "k-ch4-decomposition-bcnf",
+      "file": "decomposition-bcnf.json",
+      "order": 19,
+      "title": "Tách lược đồ về dạng chuẩn BCNF (Bổ sung)",
+      "examPriority": "supplementary",
+      "sectionGroup": "Các dạng chuẩn & Chuẩn hóa"
+    }
+  ]
+}

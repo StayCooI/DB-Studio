@@ -228,6 +228,12 @@ Every `Question` is `BaseQuestion & PayloadByType`:
     - `selfCheckRubric: { id: string; criterion: string }[]`
     - `answer?: never` (solution lives in `referenceSolution`; grading runs against MySQL test cases in Local mode or self-check rubric in Static mode).
 
+### Knowledge Library Data Contract (`data/knowledge/<chapter>/`)
+Knowledge lessons are stored as small per-topic JSON modules indexed by `data/knowledge/<chapter>/index.json`:
+- Common fields: `schemaVersion: 1`, `id` (stable, matches `topicId`), `topicId`, `chapterId`, `chapterTitle`, `sectionGroup`, `order`, `title`, `summary`, `examPriority` (`"core_exam" | "supporting_knowledge" | "supplementary"`).
+- Pedagogical sections: `learningObjectives`, `prerequisites`, `intuitiveExplanation`, `formalDefinition` (`text`, `formulas`), optional `methodOrAlgorithm` (`name`, `input`, `output`, `stoppingCondition`, `steps`, `pseudocode`, `conventionNote`), `workedExamples` (tagged `"slide_example" | "custom_example"` and `"basic" | "exam_level"` with optional Chase/data tables and verification notes), `commonMistakes`, optional `examAnswerTemplate`, and concise `quickRevision` (consumed by the contextual Knowledge Drawer without dumping the full article or leaking question solutions).
+- Provenance & integrity: `sourceReferences` (`materialId`, `title`, `pages`, `contentType`: `"slide_course" | "supplementary" | "exam_scope"`), optional `discrepancyNotes` (documenting slide errors/omissions transparently), `relatedTopicIds`, `relatedQuestionIds` (only real verified IDs), optional `interactiveDemo` preset configs, and `verification` (`status`, `method`, `verifiedByEngine`, `notes`).
+
 ---
 
 ## SPEC-07: Grading Engine

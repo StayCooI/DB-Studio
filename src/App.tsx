@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import rawTheoryQuestions from '@data/questions/phase1-demo.json';
-import rawKnowledgeArticles from '@data/knowledge/phase1-demo.json';
 import rawSqlQuestions from '@data/sql/phase1-demo.json';
+import { KNOWLEDGE_ARTICLES } from '@/data/knowledgeLibrary';
 import type {
   AppRoute,
   ExamDatesConfig,
-  KnowledgeArticle,
   QuestionDraft,
   SqlDemoQuestion,
   SqlDraft,
@@ -34,7 +33,6 @@ import { CheatSheetScreen } from '@/features/cheat-sheet/CheatSheetScreen';
 import { SettingsScreen } from '@/features/settings/SettingsScreen';
 
 const THEORY_QUESTIONS = rawTheoryQuestions as TheoryDemoQuestion[];
-const KNOWLEDGE_ARTICLES = rawKnowledgeArticles as KnowledgeArticle[];
 const SQL_QUESTIONS = rawSqlQuestions as SqlDemoQuestion[];
 
 const VALID_ROUTES: AppRoute[] = [
@@ -69,6 +67,7 @@ export function App() {
   const [activeArticleId, setActiveArticleId] = useState<string>(
     KNOWLEDGE_ARTICLES[0]?.id ?? '',
   );
+  const [returnToPracticeFromLibrary, setReturnToPracticeFromLibrary] = useState(false);
   const [cheatColumns, setCheatColumns] = useState<1 | 2>(2);
   const [theoryDrafts, setTheoryDrafts] = useState<Record<string, QuestionDraft>>({});
   const [sqlDrafts, setSqlDrafts] = useState<Record<string, SqlDraft>>({});
@@ -138,6 +137,9 @@ export function App() {
     if (nextRoute !== 'practice' && nextRoute !== 'sql') {
       setFocusMode(false);
     }
+    if (nextRoute !== 'library') {
+      setReturnToPracticeFromLibrary(false);
+    }
     window.location.hash = `#/${nextRoute}`;
   }, []);
 
@@ -201,9 +203,12 @@ export function App() {
   const handleOpenFullLesson = useCallback(
     (articleId: string) => {
       setActiveArticleId(articleId);
-      navigate('library');
+      setReturnToPracticeFromLibrary(true);
+      setRoute('library');
+      setFocusMode(false);
+      window.location.hash = '#/library';
     },
-    [navigate],
+    [],
   );
 
   const handleChangeCheatColumns = useCallback((cols: 1 | 2) => {
@@ -275,6 +280,19 @@ export function App() {
           activeArticleId={activeArticleId}
           onSelectArticle={setActiveArticleId}
           onOpenQuestion={handleOpenQuestionFromAnywhere}
+          returnToPracticeTitle={
+            returnToPracticeFromLibrary
+              ? THEORY_QUESTIONS.find((q) => q.id === activeTheoryId)?.title ?? null
+              : null
+          }
+          onReturnToPractice={
+            returnToPracticeFromLibrary
+              ? () => {
+                  setReturnToPracticeFromLibrary(false);
+                  navigate('practice');
+                }
+              : undefined
+          }
         />
       )}
 

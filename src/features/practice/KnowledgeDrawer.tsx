@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
-import type { KnowledgeArticle } from '@/types/spec';
+import type { KnowledgeArticle, KnowledgeExamPriority } from '@/types/spec';
 import { Button } from '@/components/ui/Button';
+import { StatusIndicator } from '@/components/ui/FeedbackAndNav';
 import { KatexFormula, MathText } from '@/components/ui/MathText';
 import { Drawer } from '@/components/ui/Overlay';
 
@@ -12,6 +13,15 @@ interface KnowledgeDrawerProps {
   onOpenFullLesson: (articleId: string) => void;
 }
 
+const PRIORITY_META: Record<
+  KnowledgeExamPriority,
+  { label: string; tone: 'info' | 'neutral' | 'warning' }
+> = {
+  core_exam: { label: 'Trọng tâm GK2', tone: 'info' },
+  supporting_knowledge: { label: 'Kiến thức nền', tone: 'neutral' },
+  supplementary: { label: 'Bổ sung', tone: 'warning' },
+};
+
 function KnowledgeBody({ article }: { article: KnowledgeArticle | null }) {
   if (!article) {
     return (
@@ -21,22 +31,32 @@ function KnowledgeBody({ article }: { article: KnowledgeArticle | null }) {
     );
   }
 
+  const priority = PRIORITY_META[article.examPriority];
+  const { quickRevision } = article;
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.05rem' }}>
-      <div>
-        <div className="section-label">Định nghĩa</div>
-        <MathText text={article.definition} />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+        <StatusIndicator tone={priority.tone} label={priority.label} dot={false} />
+        <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+          Ôn nhanh · {article.sectionGroup}
+        </span>
       </div>
 
-      {article.formulas.length > 0 && (
+      <div>
+        <div className="section-label">Định nghĩa & điều kiện</div>
+        <MathText text={quickRevision.definition} />
+      </div>
+
+      {quickRevision.formulas.length > 0 && (
         <div>
           <div className="section-label">Công thức trọng tâm</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-            {article.formulas.map((f) => (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            {quickRevision.formulas.map((f) => (
               <div
                 key={f.label}
                 style={{
-                  padding: '0.6rem 0.8rem',
+                  padding: '0.55rem 0.75rem',
                   borderRadius: 'var(--radius-md)',
                   border: '1px solid var(--border-default)',
                   backgroundColor: 'var(--bg-canvas)',
@@ -51,70 +71,111 @@ function KnowledgeBody({ article }: { article: KnowledgeArticle | null }) {
                 >
                   {f.label}
                 </div>
-                <KatexFormula latex={f.latex} display />
+                <div className="math-block-wrap">
+                  <KatexFormula latex={f.latex} display />
+                </div>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      <div>
-        <div className="section-label">Các bước thuật toán</div>
-        <ol
-          style={{
-            margin: 0,
-            paddingLeft: '1.2rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.35rem',
-            fontSize: 'var(--text-sm)',
-          }}
-        >
-          {article.algorithmSteps.map((step, i) => (
-            <li key={i}>{step}</li>
-          ))}
-        </ol>
-      </div>
-
-      <div
-        style={{
-          padding: '0.7rem 0.85rem',
-          borderRadius: 'var(--radius-md)',
-          border: '1px solid var(--border-default)',
-          backgroundColor: 'var(--bg-subtle)',
-        }}
-      >
-        <div className="section-label" style={{ marginBottom: 4 }}>
-          {article.example.title}
+      {quickRevision.algorithmSteps.length > 0 && (
+        <div>
+          <div className="section-label">Các bước ngắn gọn</div>
+          <ol
+            style={{
+              margin: 0,
+              paddingLeft: '1.2rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.35rem',
+              fontSize: 'var(--text-sm)',
+            }}
+          >
+            {quickRevision.algorithmSteps.map((step, i) => (
+              <li key={i}>
+                <MathText text={step} />
+              </li>
+            ))}
+          </ol>
         </div>
-        <MathText text={article.example.body} />
-        {article.example.latex && (
-          <div style={{ marginTop: 6 }}>
-            <KatexFormula latex={article.example.latex} display />
-          </div>
-        )}
-      </div>
+      )}
 
-      <div>
-        <div className="section-label">Lỗi thường gặp khi đi thi</div>
-        <ul
+      {quickRevision.keyTips.length > 0 && (
+        <div
           style={{
-            margin: 0,
-            paddingLeft: '1.2rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.35rem',
-            fontSize: 'var(--text-sm)',
-            color: 'var(--text-secondary)',
+            padding: '0.65rem 0.85rem',
+            borderRadius: 'var(--radius-md)',
+            border: '1px solid var(--border-default)',
+            backgroundColor: 'var(--bg-subtle)',
           }}
         >
-          {article.commonMistakes.map((m, i) => (
-            <li key={i}>
-              <MathText text={m} />
-            </li>
+          <div className="section-label" style={{ marginBottom: 4 }}>
+            Lưu ý nhanh khi làm bài
+          </div>
+          <ul
+            style={{
+              margin: 0,
+              paddingLeft: '1.15rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.3rem',
+              fontSize: 'var(--text-sm)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {quickRevision.keyTips.map((tip, i) => (
+              <li key={i}>
+                <MathText text={tip} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {article.commonMistakes.length > 0 && (
+        <div>
+          <div className="section-label">Lỗi cần tránh</div>
+          <ul
+            style={{
+              margin: 0,
+              paddingLeft: '1.2rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.32rem',
+              fontSize: 'var(--text-sm)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {article.commonMistakes.slice(0, 2).map((m, i) => (
+              <li key={i}>
+                <MathText text={m} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {article.sourceReferences.length > 0 && (
+        <div
+          style={{
+            borderTop: '1px solid var(--border-default)',
+            paddingTop: '0.65rem',
+            fontSize: 'var(--text-xs)',
+            color: 'var(--text-secondary)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.25rem',
+          }}
+        >
+          {article.sourceReferences.map((ref) => (
+            <div key={ref.materialId}>
+              <strong>{ref.title}</strong> · trang {ref.pages.join(', ')}
+            </div>
           ))}
-        </ul>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

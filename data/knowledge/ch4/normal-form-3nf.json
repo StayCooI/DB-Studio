@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-3nf",
+  "topicId": "k-ch4-3nf",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Các dạng chuẩn & Chuẩn hóa",
+  "order": 16,
+  "examPriority": "core_exam",
+  "title": "Dạng chuẩn 3 (3NF) & Phụ thuộc bắc cầu",
+  "summary": "Định nghĩa phụ thuộc bắc cầu (slide) và điều kiện tương đương chuẩn xác của 3NF: với mọi X → A không tầm thường, X là siêu khóa HOẶC A là thuộc tính khóa.",
+  "keywords": [
+    "3NF",
+    "dang chuan 3",
+    "phu thuoc bac cau",
+    "transitive dependency",
+    "sieu khoa",
+    "thuoc tinh khoa"
+  ],
+  "learningObjectives": [
+    "Phát biểu được định nghĩa 3NF theo slide (không có thuộc tính không khóa phụ thuộc bắc cầu vào khóa) và theo điều kiện đại số ($X$ là siêu khóa hoặc $A$ là thuộc tính khóa).",
+    "Kiểm tra chính xác một lược đồ $R(U, F)$ có đạt 3NF hay dừng ở 2NF.",
+    "Không mắc bẫy kết luận vi phạm 3NF khi vế phải $A$ là **thuộc tính khóa**."
+  ],
+  "prerequisites": ["k-ch4-2nf"],
+  "intuitiveExplanation": "Bảng đã qua ải 2NF (không phụ thuộc một mảnh khóa) vẫn có thể bị dư thừa dữ liệu kiểu dây chuyền! Ví dụ trong `ItemInfo(item, price, discount)`: khóa là `item`, `item -> price` và `price -> discount`. Thuộc tính không khóa `discount` đi qua cầu nối `price` (không phải khóa!) để phụ thuộc gián tiếp vào `item`. Vì thế hễ nhiều mặt hàng có cùng `price`, giá trị `discount` lặp đi lặp lại.\n\n**Dạng chuẩn 3 (3NF)** cấm các phụ thuộc bắc cầu tới thuộc tính không khóa: với mọi PTH không tầm thường $X \\to A$, vế trái $X$ phải đủ mạnh làm **siêu khóa**, **HOẶC** vế phải $A$ phải được \"bảo vệ\" bởi tư cách **thuộc tính khóa**.",
+  "formalDefinition": {
+    "text": "**Theo slide C4 trang 44**: Lược đồ quan hệ $R$ đạt **dạng chuẩn 3 (3NF)** nếu:\n1. $R$ đạt 2NF.\n2. Mọi thuộc tính không khóa đều **không phụ thuộc bắc cầu** vào khóa chính (khóa ứng viên). Trong đó, $Z$ phụ thuộc bắc cầu vào $X$ nếu tồn tại $Y$ sao cho $X \\to Y \\in F^+$, $Y \\to Z \\in F^+$ (với $Y$ không suy ra lại $X$, và $Z$ không thuộc $X \\cup Y$).\n\n**Điều kiện tương đương chuẩn xác (Codd / Ullman — dùng kiểm tra trực tiếp mọi PTH không tầm thường)**:\n$R(U, F)$ đạt 3NF $\\iff$ với mọi phụ thuộc hàm không tầm thường $X \\to A$ ($A \\notin X$) thuộc $F^+$ (đủ kiểm tra trên phủ $F$ đã tách vế phải đơn), ít nhất một trong hai điều kiện sau đúng:\n1. $X$ là **siêu khóa** ($X^+_F = U$); **HOẶC**\n2. $A$ là **thuộc tính khóa** (thuộc ít nhất một khóa ứng viên của $R$).",
+    "formulas": [
+      {
+        "label": "Điều kiện kiểm tra 3NF cho mọi (X → A) ∈ F, A ∉ X",
+        "latex": "X^+_F = U \\quad \\lor \\quad A \\in \\text{Prime}(R)"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Quy trình kiểm tra nhanh 3NF từ tập PTH F",
+    "input": "Lược đồ R(U, F) (giả định đạt 1NF) và tập tất cả khóa ứng viên Keys(R).",
+    "output": "Kết luận R đạt 3NF hay không (và chỉ ra PTH vi phạm).",
+    "stoppingCondition": "Tìm được 1 PTH không tầm thường X → A (sau khi tách vế phải đơn) có X không là siêu khóa VÀ A không là thuộc tính khóa, hoặc duyệt hết F.",
+    "steps": [
+      {
+        "step": "Bước 1: Tìm tất cả khóa ứng viên $\\text{Keys}(R)$ để có tập thuộc tính khóa $\\text{Prime}(R)$.",
+        "explanation": "Cần đủ tất cả khóa để không phân loại nhầm thuộc tính khóa thành không khóa."
+      },
+      {
+        "step": "Bước 2: Tách mọi PTH trong $F$ về dạng vế phải đơn $X \\to A$ (bỏ PTH tầm thường $A \\in X$).",
+        "explanation": "Không bỏ sót từng thuộc tính vế phải."
+      },
+      {
+        "step": "Bước 3: Với mỗi $X \\to A$ ($A \\notin X$): kiểm tra xem $X^+_F = U$ (siêu khóa) hay không. Nếu chưa phải siêu khóa, kiểm tra tiếp $A \\in \\text{Prime}(R)$ hay không.",
+        "explanation": "Nếu $X$ không là siêu khóa **VÀ** $A$ không là thuộc tính khóa $\\implies$ vi phạm 3NF ngay! (Lưu ý: chính điều kiện này tự động bao hàm cả kiểm tra vi phạm 2NF, nên muốn phân biệt dừng ở 1NF hay 2NF thì kiểm tra 2NF riêng trước)."
+      }
+    ],
+    "conventionNote": "Điều kiện $X^+ = U \\lor A \\in \\text{Prime}(R)$ khi kiểm tra trên $F$ (hoặc $F_c$) tương đương với định nghĩa không phụ thuộc bộ phận + không phụ thuộc bắc cầu của 2NF + 3NF!"
+  },
+  "workedExamples": [
+    {
+      "id": "ex-3nf-slide-p45",
+      "title": "Ví dụ 1 (Slide C4 trang 45): ItemInfo vi phạm 3NF do phụ thuộc bắc cầu",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho `ItemInfo(item, price, discount)` với $F = \\{item \\to price,\\ price \\to discount\\}$. Xác định dạng chuẩn cao nhất và cách tách về 3NF.",
+      "relation": {
+        "name": "ItemInfo",
+        "attributes": ["item", "price", "discount"],
+        "fds": [
+          { "lhs": ["item"], "rhs": ["price"] },
+          { "lhs": ["price"], "rhs": ["discount"] }
+        ]
+      },
+      "steps": [
+        "1. Khóa duy nhất là `item` (đơn nên đạt 2NF). Thuộc tính khóa: `{item}`; không khóa: `{price, discount}`.",
+        "2. Xét `price -> discount`: vế trái `price` có `(price)+ = {price, discount} ≠ U` (không phải siêu khóa), và vế phải `discount` là thuộc tính không khóa.",
+        "3. `discount` phụ thuộc bắc cầu vào khóa `item` qua `price` $\\implies$ `ItemInfo` **không đạt 3NF** (dạng chuẩn cao nhất là **2NF**).",
+        "4. Tách thành `ItemPrice(item, price)` và `Discount(price, discount)` — cả hai bảng mới đều đạt 3NF (và BCNF)."
+      ],
+      "conclusion": "`ItemInfo` dừng ở **2NF**; tách thành `{item, price}` và `{price, discount}` đưa về 3NF.",
+      "verificationNote": "Đã kiểm chứng bằng `evaluateNormalForms` và đối chiếu slide C4 trang 45."
+    },
+    {
+      "id": "ex-3nf-custom-prime-rhs",
+      "title": "Ví dụ 2 (Tự biên soạn mức GK2): Phân biệt 2NF vs 3NF khi vế phải là thuộc tính khóa",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "So sánh hai lược đồ cùng có $U = \\{A, B, C, D\\}$:\n- $R_1$: $F_1 = \\{AB \\to C,\\ C \\to D,\\ AB \\to D\\}$;\n- $R_2$: $F_2 = \\{AB \\to CD,\\ C \\to B\\}$.\nHãy xác định dạng chuẩn cao nhất của $R_1$ và $R_2$ (giả định đã đạt 1NF).",
+      "relation": {
+        "name": "R1",
+        "attributes": ["A", "B", "C", "D"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["C"], "rhs": ["D"] },
+          { "lhs": ["A", "B"], "rhs": ["D"] }
+        ]
+      },
+      "steps": [
+        "- **Xét $R_1$** ($F_1 = \\{AB \\to C, C \\to D, AB \\to D\\}$):",
+        "  + Khóa duy nhất là $AB$ ($TN = AB$). Thuộc tính không khóa: $C, D$.",
+        "  + Không có phụ thuộc bộ phận vào $A$ hay $B$ $\\implies$ đạt **2NF**.",
+        "  + Xét $C \\to D$: $C$ không là siêu khóa và $D$ không là thuộc tính khóa $\\implies$ vi phạm 3NF! Vậy $R_1$ dừng ở **2NF**.",
+        "- **Xét $R_2$** ($F_2 = \\{AB \\to CD,\\ C \\to B\\}$):",
+        "  + Phân hoạch $TN = \\{A\\}$, $TĐ = \\{D\\}$, $TG = \\{B, C\\}$. Tính $(AB)^+ = ABCD = U$ và $(AC)^+ = ABCD = U$ (nhờ $C \\to B$). Vậy $R_2$ có **2 khóa ứng viên** là $AB$ và $AC$.",
+        "  + Thuộc tính khóa: $\\{A, B, C\\}$; thuộc tính không khóa duy nhất: $\\{D\\}$.",
+        "  + Kiểm tra 2NF: tập con của $AB$ ($A, B$) và tập con của $AC$ ($A, C$) đều không xác định được $D$ (thuộc tính không khóa duy nhất) $\\implies$ đạt 2NF.",
+        "  + Kiểm tra 3NF: $AB \\to C, AB \\to D$ có $AB$ là siêu khóa; còn $C \\to B$ tuy $C$ không là siêu khóa nhưng **$B$ là thuộc tính khóa** (nằm trong khóa $AB$)! Vậy $R_2$ **đạt 3NF** (nhưng không đạt BCNF)."
+      ],
+      "conclusion": "$R_1$ đạt **2NF**; $R_2$ đạt **3NF** (nhờ $B$ là thuộc tính khóa trong $C \\to B$).",
+      "verificationNote": "Đã kiểm chứng cả $R_1$ (`highestNf: '2NF'`) và $R_2$ (`highestNf: '3NF'`) bằng `evaluateNormalForms`."
+    }
+  ],
+  "commonMistakes": [
+    "**Kết luận vội vi phạm 3NF khi thấy $C \\to B$**: Nhiều thí sinh chỉ kiểm tra $C$ không phải siêu khóa rồi đánh trượt 3NF, quên mất điều kiện thứ hai \"HOẶC $B$ là thuộc tính khóa\"!",
+    "**Nhầm chiều kiểm tra vế phải của 3NF**: 3NF chỉ miễn trừ khi **thuộc tính vế phải** là thuộc tính khóa, KHÔNG miễn trừ nếu chỉ có vế trái chứa thuộc tính khóa."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi xét 3NF cho lược đồ R(U, F):",
+    "templateLines": [
+      "1. Tìm tất cả các khóa ứng viên và tập thuộc tính khóa $\\text{Prime}(R)$.",
+      "2. Kiểm tra 2NF trước (có phụ thuộc bộ phận vào khóa tới thuộc tính không khóa hay không).",
+      "3. Tách các PTH không tầm thường về dạng $X \\to A$. Nếu tồn tại $X \\to A$ mà $X$ không phải siêu khóa VÀ $A$ không là thuộc tính khóa $\\Rightarrow$ không đạt 3NF (dừng ở 2NF).",
+      "4. Nếu mọi $X \\to A$ đều có $X$ là siêu khóa hoặc $A \\in \\text{Prime}(R)$ $\\Rightarrow$ đạt 3NF."
+    ],
+    "note": "Nếu đề hỏi dạng chuẩn cao nhất, cần kiểm tra tiếp BCNF trước khi kết luận 3NF là cao nhất."
+  },
+  "quickRevision": {
+    "definition": "$R$ đạt **3NF** khi $R$ ở 2NF và mọi PTH không tầm thường $X \\to A$ đều thỏa: $X$ là siêu khóa **hoặc** $A$ là thuộc tính khóa.",
+    "formulas": [
+      {
+        "label": "Điều kiện 3NF",
+        "latex": "\\forall (X \\to A) \\in F,\\ A \\notin X:\\quad X^+_F = U \\;\\lor\\; A \\in \\text{Prime}(R)"
+      }
+    ],
+    "algorithmSteps": [
+      "Tìm đủ mọi khóa ứng viên.",
+      "Kiểm tra mọi PTH không tầm thường $X \\to A$: nếu $X$ chưa phải siêu khóa thì $A$ bắt buộc phải là thuộc tính khóa."
+    ],
+    "keyTips": [
+      "Mỗi khi định đánh trượt 3NF vì $X \\to A$, nhớ hỏi lại: \"Liệu $A$ có nằm trong khóa ứng viên nào khác không?\""
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [44, 45],
+      "contentType": "slide_course",
+      "note": "Định nghĩa 3NF, phụ thuộc bắc cầu và ví dụ ItemInfo."
+    },
+    {
+      "materialId": "slide-hust-08-norm",
+      "title": "08_Normalization.pdf (Slide it3090(e))",
+      "pages": [12, 17],
+      "contentType": "supplementary",
+      "note": "Transitive dependency & 3NF."
+    },
+    {
+      "materialId": "exam-khang-gk",
+      "title": "Database - giữa kì thầy Khang.pdf",
+      "pages": [4],
+      "contentType": "exam_scope",
+      "note": "Câu 5 hỏi dạng chuẩn cao nhất của lược đồ R(ABCD)."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-2nf", "k-ch4-nf", "k-ch4-synthesis-3nf"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 (ItemInfo) và Ví dụ 2 (R1=2NF, R2=3NF) bằng `evaluateNormalForms`."
+  }
+}

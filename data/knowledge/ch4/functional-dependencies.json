@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-fd",
+  "topicId": "k-ch4-fd",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Cơ sở & Suy diễn",
+  "order": 1,
+  "examPriority": "supporting_knowledge",
+  "title": "Phụ thuộc hàm, tầm thường & không tầm thường",
+  "summary": "Khái niệm phụ thuộc hàm (PTH), phân biệt PTH tầm thường / không tầm thường và vai trò phát hiện dư thừa, dị thường dữ liệu.",
+  "keywords": [
+    "phu thuoc ham",
+    "tam thuong",
+    "khong tam thuong",
+    "di thuong du lieu",
+    "functional dependency"
+  ],
+  "learningObjectives": [
+    "Giải thích được vì sao gộp mọi thuộc tính vào một bảng lớn gây dư thừa dữ liệu và 3 loại dị thường (thêm, xóa, sửa).",
+    "Phát biểu chính xác định nghĩa phụ thuộc hàm $X \\to Y$ trên lược đồ quan hệ $R(U)$.",
+    "Phân biệt được phụ thuộc hàm tầm thường ($Y \\subseteq X$), không tầm thường ($Y \\not\\subseteq X$) và hoàn toàn không tầm thường ($X \\cap Y = \\emptyset$).",
+    "Kiểm tra được một phụ thuộc hàm có thỏa mãn hay bị vi phạm trên một bảng dữ liệu cụ thể."
+  ],
+  "prerequisites": [],
+  "intuitiveExplanation": "Khi thiết kế CSDL, nếu dồn toàn bộ thông tin (như mã hãng, tên hãng, thành phố, mặt hàng, số lượng) vào một bảng duy nhất `Suppliers`, thông tin của một hãng cung ứng nhiều mặt hàng sẽ bị lặp lại nhiều lần. Sự lặp lại đó gây ra **dư thừa dữ liệu** và **dị thường khi thêm, xóa, sửa**.\n\n**Phụ thuộc hàm (PTH)** $X \\to Y$ mô tả ràng buộc ngữ nghĩa: hễ hai dòng (bộ) trong bảng giống nhau ở giá trị nhóm thuộc tính $X$ thì **bắt buộc** phải giống nhau ở giá trị nhóm thuộc tính $Y$. Nói cách khác, biết giá trị của $X$ sẽ xác định duy nhất giá trị của $Y$. Khái niệm PTH tổng quát hóa khái niệm khóa của quan hệ.",
+  "formalDefinition": {
+    "text": "Cho lược đồ quan hệ $R(U)$ với tập thuộc tính $U = \\{A_1, A_2, \\dots, A_n\\}$ và $X, Y \\subseteq U$ là các tập thuộc tính khác rỗng. Ta nói $X$ **xác định hàm** $Y$ (hay $Y$ **phụ thuộc hàm** vào $X$), ký hiệu $X \\to Y$, nếu với mọi quan hệ $r$ hợp lệ trên $R(U)$ và mọi cặp bộ $t_1, t_2 \\in r$:\n$$t_1[X] = t_2[X] \\implies t_1[Y] = t_2[Y]$$\n\nPhân loại theo quan hệ tập hợp giữa $X$ và $Y$:\n- **PTH tầm thường (trivial)**: $Y \\subseteq X$ (luôn đúng trên mọi quan hệ $r$, ví dụ $AB \\to A$).\n- **PTH không tầm thường (non-trivial)**: $Y \\not\\subseteq X$ (tức $Y \\setminus X \\neq \\emptyset$, ví dụ $AB \\to BC$ vẫn không tầm thường vì $C \\notin AB$).\n- **PTH hoàn toàn không tầm thường (completely non-trivial)** *(bổ sung chuẩn lý thuyết)*: $X \\cap Y = \\emptyset$.",
+    "formulas": [
+      {
+        "label": "Định nghĩa phụ thuộc hàm X → Y",
+        "latex": "\\forall r(R),\\ \\forall t_1, t_2 \\in r:\\quad t_1[X] = t_2[X] \\implies t_1[Y] = t_2[Y]"
+      },
+      {
+        "label": "Điều kiện PTH tầm thường vs không tầm thường",
+        "latex": "X \\to Y \\text{ tầm thường} \\iff Y \\subseteq X;\\qquad \\text{không tầm thường} \\iff Y \\not\\subseteq X"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Cách kiểm tra một PTH X → Y trên thể hiện bảng r và phân loại",
+    "input": "Thể hiện quan hệ r trên R(U) và biểu thức X → Y.",
+    "output": "Kết luận r có thỏa mãn X → Y hay không; phân loại tầm thường / không tầm thường.",
+    "stoppingCondition": "Tìm thấy ít nhất một cặp bộ vi phạm (t₁[X] = t₂[X] nhưng t₁[Y] ≠ t₂[Y]) hoặc duyệt hết tất cả cặp bộ.",
+    "steps": [
+      {
+        "step": "Bước 1: Kiểm tra tầm thường trước — nếu $Y \\subseteq X$ thì $X \\to Y$ luôn đúng trên mọi bảng dữ liệu.",
+        "explanation": "Đây là tính phản xạ: biết $X$ đương nhiên biết mọi tập con của $X$."
+      },
+      {
+        "step": "Bước 2: Nhóm các dòng trong bảng $r$ có cùng giá trị trên tập cột $X$.",
+        "explanation": "Nếu mọi dòng đều khác nhau trên $X$ (không có nhóm nào từ 2 dòng trở lên) thì $X \\to Y$ thỏa mãn trên bảng $r$ hiện tại."
+      },
+      {
+        "step": "Bước 3: Với mỗi nhóm có từ 2 dòng trở lên cùng $X$, đối chiếu giá trị trên mọi cột thuộc $Y$.",
+        "explanation": "Chỉ cần một cặp dòng trùng $X$ mà khác nhau tại ít nhất một thuộc tính của $Y$ là đủ kết luận bảng $r$ vi phạm $X \\to Y$."
+      }
+    ],
+    "conventionNote": "Một PTH không phải là tính chất của một bảng ví dụ đơn lẻ, mà là ràng buộc ngữ nghĩa đúng trên mọi thể hiện hợp lệ. Bảng dữ liệu chỉ có thể bác bỏ một PTH (bằng phản ví dụ), không thể chứng minh tuyệt đối một PTH đúng cho mọi tương lai."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-fd-slide-p8",
+      "title": "Ví dụ 1 (Slide): Kiểm tra các PTH trên bảng dữ liệu 4 thuộc tính",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho bảng quan hệ $r(A, B, C, D)$ bên dưới. Hãy kiểm tra các phụ thuộc hàm $A \\to B$, $AB \\to C$, $D \\to C$ có thỏa mãn trên thể hiện $r$ hay không, đồng thời phân loại $AB \\to A$ và $AB \\to C$.",
+      "relation": {
+        "name": "r",
+        "attributes": ["A", "B", "C", "D"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] }
+        ]
+      },
+      "tables": [
+        {
+          "caption": "Thể hiện quan hệ r(A, B, C, D) (Slide C4, trang 8)",
+          "columns": ["Dòng", "A", "B", "C", "D"],
+          "rows": [
+            ["t1", "a1", "b1", "c1", "d1"],
+            ["t2", "a1", "b1", "c1", "d2"],
+            ["t3", "a1", "b2", "c2", "d1"],
+            ["t4", "a2", "b1", "c3", "d1"]
+          ]
+        }
+      ],
+      "steps": [
+        "1. Kiểm tra $A \\to B$: dòng $t_1$ và $t_3$ cùng có $A = a_1$ nhưng $t_1[B] = b_1 \\neq t_3[B] = b_2$. Vậy $r$ **không thỏa** $A \\to B$.",
+        "2. Kiểm tra $AB \\to C$: chỉ có cặp $(t_1, t_2)$ trùng nhau ở cả $(A, B) = (a_1, b_1)$, và cả hai đều có $C = c_1$. Các dòng $t_3(a_1, b_2)$ và $t_4(a_2, b_1)$ đều có cặp $(A,B)$ duy nhất. Vậy $r$ **thỏa** $AB \\to C$.",
+        "3. Kiểm tra $D \\to C$: các dòng $t_1, t_3, t_4$ cùng có $D = d_1$ nhưng giá trị $C$ lần lượt là $c_1, c_2, c_3$ khác nhau. Vậy $r$ **không thỏa** $D \\to C$.",
+        "4. Phân loại: $AB \\to A$ có $\\{A\\} \\subseteq \\{A, B\\}$ nên là **PTH tầm thường**; $AB \\to C$ có $C \\notin \\{A, B\\}$ nên là **PTH không tầm thường**."
+      ],
+      "conclusion": "Trên bảng $r$: $AB \\to C$ thỏa mãn; $A \\to B$ và $D \\to C$ bị vi phạm. $AB \\to A$ là tầm thường, $AB \\to C$ là không tầm thường.",
+      "verificationNote": "Đối chiếu trực tiếp bảng dữ liệu trên Co so du lieu C4.pdf trang 8 và kiểm tra cặp bộ từng dòng."
+    },
+    {
+      "id": "ex-fd-custom-anomalies",
+      "title": "Ví dụ 2 (Tự biên soạn): Nhận diện PTH tầm thường và dị thường trên bảng nhà cung cấp",
+      "origin": "custom_example",
+      "difficulty": "basic",
+      "problem": "Xét lược đồ `Suppliers(sid, sname, city, NOE, product, quantity)` với ràng buộc ngữ nghĩa: mỗi mã hãng `sid` xác định duy nhất `sname, city, NOE`, còn cặp `(sid, product)` xác định `quantity`. Hãy viết tập PTH và chỉ ra $PTH$ nào tầm thường nếu xét thêm `(sid, product) -> sid, quantity`.",
+      "steps": [
+        "1. Tập PTH ngữ nghĩa: `sid -> sname, city, NOE` và `(sid, product) -> quantity`. Cả hai đều là PTH hoàn toàn không tầm thường vì vế phải không giao với vế trái.",
+        "2. Xét `sid, product -> sid, quantity`: đây là PTH **không tầm thường** (vì `quantity` không nằm trong `{sid, product}`), nhưng **không hoàn toàn không tầm thường** vì `sid` nằm ở cả hai vế (thành phần `sid -> sid` là tầm thường).",
+        "3. Dị thường dữ liệu: vì `sid` không phải khóa của cả bảng (khóa là `(sid, product)`), `sid -> sname, city, NOE` gây lặp lại `sname, city, NOE` ở mỗi mặt hàng của cùng hãng; nếu tách thành `Supp(sid, sname, city, NOE)` và `Supply(sid, product, quantity)` thì hết lặp."
+      ],
+      "conclusion": "PTH có vế trái không phải siêu khóa (như `sid -> sname, city, NOE` trong bảng gộp) là nguyên nhân gốc rễ của dư thừa dữ liệu.",
+      "verificationNote": "Kiểm tra logic định nghĩa trên slide C4 trang 3–5 và trang 7."
+    }
+  ],
+  "commonMistakes": [
+    "Nhầm $X \\to Y$ với $Y \\to X$: ví dụ `sid -> sname` không suy ra `sname -> sid` (hai hãng khác mã vẫn có thể trùng tên).",
+    "Cho rằng $AB \\to BC$ là tầm thường chỉ vì có $B$ ở cả hai vế: thực tế $BC \\not\\subseteq AB$ (còn $C$), nên $AB \\to BC$ vẫn là **không tầm thường**.",
+    "Nhìn một bảng dữ liệu nhỏ thỏa $X \\to Y$ rồi khẳng định $X \\to Y$ luôn đúng về mặt thiết kế: chỉ có ngữ nghĩa bài toán mới khẳng định PTH, còn bảng mẫu chỉ dùng để loại trừ PTH sai."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi cần bác bỏ hoặc kiểm tra một PTH trên bảng thể hiện r:",
+    "templateLines": [
+      "- Xét tập thuộc tính vế trái $X$ và vế phải $Y$.",
+      "- Nếu $Y \\subseteq X$: kết luận ngay $X \\to Y$ là phụ thuộc hàm tầm thường (luôn thỏa).",
+      "- Nếu $Y \\not\\subseteq X$: kiểm tra các cặp dòng có $t_i[X] = t_j[X]$; chỉ ra cặp dòng cụ thể có $t_i[Y] \\neq t_j[Y]$ để kết luận vi phạm (hoặc nêu mọi cặp trùng $X$ đều trùng $Y$ nên thỏa trên bảng $r$)."
+    ],
+    "note": "Mẫu trình bày gợi ý theo định nghĩa trên slide, không phải biểu điểm chính thức."
+  },
+  "quickRevision": {
+    "definition": "$X \\to Y$ đúng trên $R(U)$ nếu $\\forall t_1, t_2 \\in r:\\ t_1[X] = t_2[X] \\implies t_1[Y] = t_2[Y]$. Tầm thường khi $Y \\subseteq X$; không tầm thường khi $Y \\not\\subseteq X$.",
+    "formulas": [
+      {
+        "label": "Định nghĩa PTH",
+        "latex": "t_1[X] = t_2[X] \\implies t_1[Y] = t_2[Y]"
+      },
+      {
+        "label": "Phân loại",
+        "latex": "Y \\subseteq X \\text{ (tầm thường)} \\quad | \\quad Y \\not\\subseteq X \\text{ (không tầm thường)}"
+      }
+    ],
+    "algorithmSteps": [
+      "Kiểm tra $Y \\subseteq X$ (tầm thường luôn đúng).",
+      "Với $Y \\not\\subseteq X$, nhóm các bộ trùng $X$ và đối chiếu $Y$.",
+      "Chỉ cần 1 cặp bộ trùng $X$ khác $Y$ là bác bỏ $X \\to Y$."
+    ],
+    "keyTips": [
+      "PTH là ràng buộc một chiều: $X \\to Y$ không suy ra $Y \\to X$.",
+      "Trong định nghĩa các dạng chuẩn (2NF/3NF/BCNF), ta chỉ xét các PTH không tầm thường."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [3, 4, 5, 6, 7, 8],
+      "contentType": "slide_course",
+      "note": "Tổng quan dư thừa/dị thường, định nghĩa PTH và bảng ví dụ trang 8."
+    },
+    {
+      "materialId": "slide-hust-07-fd",
+      "title": "07_Functional_Dependency.pdf (Slide it3090(e))",
+      "pages": [5, 6, 7, 8, 9, 10, 11, 12, 13],
+      "contentType": "supplementary",
+      "note": "Đối chiếu thuật ngữ tiếng Anh (trivial / non-trivial / completely non-trivial FD)."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-armstrong", "k-ch4-closure", "k-ch4-1nf"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đã đối chiếu trực quan slide Co so du lieu C4.pdf p.3–8 và bảng trang 8."
+  }
+}

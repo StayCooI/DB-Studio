@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-1nf",
+  "topicId": "k-ch4-1nf",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Các dạng chuẩn & Chuẩn hóa",
+  "order": 14,
+  "examPriority": "supporting_knowledge",
+  "title": "Dạng chuẩn 1 (1NF) — Tính nguyên tố của thuộc tính",
+  "summary": "Định nghĩa 1NF (mọi miền giá trị chỉ chứa giá trị nguyên tố), cách chuẩn hóa bảng chưa 1NF và lưu ý quan trọng: 1NF không thể suy ra chỉ từ tập PTH.",
+  "keywords": [
+    "1NF",
+    "dang chuan 1",
+    "gia tri nguyen to",
+    "atomic",
+    "da tri",
+    "nhom lap"
+  ],
+  "learningObjectives": [
+    "Phát biểu định nghĩa dạng chuẩn 1 (1NF) và thế nào là giá trị nguyên tố (atomic value).",
+    "Nhận diện bảng vi phạm 1NF (chứa thuộc tính đa trị, thuộc tính phức hợp hoặc bảng lồng nhau) và biết cách đưa về 1NF.",
+    "Hiểu rõ: **Không thể suy ra một lược đồ có đạt 1NF hay không chỉ từ tập phụ thuộc hàm $F$**."
+  ],
+  "prerequisites": ["k-ch4-fd"],
+  "intuitiveExplanation": "Hãy hình dung một bảng điểm danh sinh viên mà trong **một ô duy nhất** ở cột `Môn học` lại nhét cả danh sách `\"IT3090, IT4868\"`, hoặc cột `Sản phẩm` bị chia nhỏ thành 2 cột con `Tên` và `Giá` với nhiều dòng con gộp chung một ô của `Hãng`.\n\n**Dạng chuẩn 1 (1NF)** yêu cầu bảng phải \"phẳng\" hoàn toàn: mỗi ô tại giao của một dòng và một cột chỉ được chứa **đúng một giá trị đơn lẻ** (không chia nhỏ được nữa — gọi là **nguyên tố**). Lưu ý đặc biệt: 1NF phụ thuộc vào **miền giá trị và cấu trúc ô của bảng**, chứ tập phụ thuộc hàm $F$ (dạng $A \\to B$) không chứa thông tin miền giá trị!",
+  "formalDefinition": {
+    "text": "Một lược đồ quan hệ $R(U)$ được gọi là ở **dạng chuẩn 1 (1NF)** nếu tất cả các miền giá trị của các thuộc tính trong $R$ đều chỉ chứa **giá trị nguyên tố** (atomic values — giá trị không thể chia nhỏ hơn nữa, không chứa nhóm lặp, thuộc tính đa trị hay quan hệ lồng nhau).\n\nMột quan hệ $r$ xác định trên lược đồ đạt 1NF thì quan hệ $r$ cũng ở 1NF.",
+    "formulas": [
+      {
+        "label": "Điều kiện 1NF",
+        "latex": "\\forall A \\in U:\\ \\text{dom}(A) \\text{ chỉ chứa giá trị nguyên tố (không đa trị, không phức hợp)}"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Cách kiểm tra và chuẩn hóa bảng từ UNF về 1NF",
+    "input": "Mô tả lược đồ hoặc bảng dữ liệu mẫu.",
+    "output": "Kết luận đạt 1NF hay chưa; bảng phẳng đạt 1NF.",
+    "stoppingCondition": "Mọi thuộc tính đều mang giá trị đơn lẻ, không còn nhóm lặp hoặc cột lồng.",
+    "steps": [
+      {
+        "step": "Bước 1: Kiểm tra cấu trúc bảng/thuộc tính xem có ô chứa nhiều giá trị (ví dụ `\"Nut 100; Bolt 120\"`) hoặc thuộc tính phức hợp (`product(name, price)`) hay không.",
+        "explanation": "Nếu đề bài chỉ cho $R(A,B,C,D)$ và tập $F$ mà không nói gì về miền giá trị, mặc định trong các bài toán chuẩn hóa lý thuyết là giả định $R$ đã đạt 1NF (nhưng cần hiểu rõ giả định này)."
+      },
+      {
+        "step": "Bước 2 (Cách 1 — Làm phẳng bảng): Nhân bản phần thông tin khóa của dòng sang mỗi giá trị đơn lẻ của nhóm lặp (như ví dụ `Blake | London | Nut | 100` và `Blake | London | Bolt | 120`).",
+        "explanation": "Cần mở rộng khóa chính của bảng sau khi làm phẳng (ví dụ từ `(sname)` thành `(sname, item)`)."
+      },
+      {
+        "step": "Bước 3 (Cách 2 — Tách bảng chuẩn mực): Tách thuộc tính đa trị/nhóm lặp sang một bảng riêng kèm khóa chính của bảng gốc.",
+        "explanation": "Tránh tạo dư thừa ngay từ bước chuyển sang 1NF."
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-1nf-slide-p40",
+      "title": "Ví dụ (Slide C4 trang 40): Chuyển bảng có thuộc tính phức hợp lồng về 1NF",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Bảng dữ liệu chứa thông tin hãng `sname, city` và cột phức hợp `product(name, price)` với nhiều dòng con lồng bên trong một hãng. Hãy đưa về 1NF.",
+      "tables": [
+        {
+          "caption": "Bảng chưa đạt 1NF (Blake có 2 mặt hàng gộp chung)",
+          "columns": ["sname", "city", "product.name", "product.price"],
+          "rows": [
+            ["Blake", "London", "Nut / Bolt", "100 / 120"],
+            ["Smith", "Paris", "Screw", "75"]
+          ]
+        },
+        {
+          "caption": "Bảng đã chuẩn hóa về 1NF (Slide C4, trang 40)",
+          "columns": ["sname", "city", "item", "price"],
+          "rows": [
+            ["Blake", "London", "Nut", "100"],
+            ["Blake", "London", "Bolt", "120"],
+            ["Smith", "Paris", "Screw", "75"]
+          ]
+        }
+      ],
+      "steps": [
+        "1. Bảng ban đầu có nhóm lặp ở `product(name, price)` tại dòng của `Blake` (2 sản phẩm trên 1 dòng hãng) nên vi phạm 1NF.",
+        "2. Tách `product` thành hai cột đơn `item`, `price` và tách mỗi mặt hàng thành một bộ độc lập, điền đầy đủ `Blake | London` cho cả hai dòng."
+      ],
+      "conclusion": "Bảng sau khi làm phẳng chỉ chứa giá trị đơn ở mọi ô, đạt chuẩn 1NF (nhưng xuất hiện lặp `Blake, London` — sẽ được xử lý tiếp ở 2NF).",
+      "verificationNote": "Đối chiếu trực quan Co so du lieu C4.pdf trang 40 và 08_Normalization.pdf trang 14–15."
+    }
+  ],
+  "commonMistakes": [
+    "**Tưởng rằng có thể suy ra 1NF chỉ từ tập PTH $F$**: Sai! Tập PTH chỉ nói về quan hệ hàm giữa các cột, hoàn toàn không biết cột đó có chứa danh sách đa trị hay không. Khi đề bài GK2 cho `R(ABCD)` và `F`, đề mặc nhiên giả định $R$ đã ở 1NF và hỏi dạng chuẩn cao nhất (1NF, 2NF, 3NF hay BCNF).",
+    "**Làm phẳng về 1NF mà quên cập nhật khóa**: Sau khi tách thành nhiều dòng cho `Blake`, `sname` không còn duy nhất nữa mà khóa phải là `(sname, item)`."
+  ],
+  "quickRevision": {
+    "definition": "$R$ đạt **1NF** khi mọi miền giá trị của mọi thuộc tính đều chỉ chứa giá trị nguyên tố (không đa trị, không phức hợp, không bảng lồng).",
+    "formulas": [
+      {
+        "label": "Lưu ý phạm vi PTH",
+        "latex": "\\text{1NF} \\leftarrow \\text{Kiểm tra miền giá trị (không suy ra được chỉ từ } F\\text{)}"
+      }
+    ],
+    "algorithmSteps": [
+      "Kiểm tra xem mỗi ô có chứa đúng 1 giá trị đơn hay không.",
+      "Nếu có thuộc tính đa trị/nhóm lặp: làm phẳng thành nhiều dòng (cập nhật lại khóa) hoặc tách bảng."
+    ],
+    "keyTips": [
+      "Nếu đề bài chuẩn hóa chỉ cho U và F (không có dữ liệu đa trị), luôn bắt đầu giả định bảng đã đạt ít nhất 1NF rồi mới xét tiếp 2NF."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [39, 40],
+      "contentType": "slide_course",
+      "note": "Định nghĩa 1NF và ví dụ chuẩn hóa bảng trang 40."
+    },
+    {
+      "materialId": "slide-hust-08-norm",
+      "title": "08_Normalization.pdf (Slide it3090(e))",
+      "pages": [14, 15],
+      "contentType": "supplementary",
+      "note": "UNF vs 1NF với bảng ví dụ sinh viên - môn học."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-fd", "k-ch4-2nf", "k-ch4-nf"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đã đối chiếu Co so du lieu C4.pdf p.40 và 08_Normalization.pdf p.14–15."
+  }
+}

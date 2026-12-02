@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-2nf",
+  "topicId": "k-ch4-2nf",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Các dạng chuẩn & Chuẩn hóa",
+  "order": 15,
+  "examPriority": "core_exam",
+  "title": "Dạng chuẩn 2 (2NF) & Phụ thuộc hàm đầy đủ",
+  "summary": "Khái niệm thuộc tính khóa / không khóa, phụ thuộc hàm đầy đủ vs bộ phận, và điều kiện kiểm tra 2NF dựa trên toàn bộ các khóa ứng viên.",
+  "keywords": [
+    "2NF",
+    "dang chuan 2",
+    "phu thuoc ham day du",
+    "phu thuoc bo phan",
+    "thuoc tinh khoa",
+    "thuoc tinh khong khoa"
+  ],
+  "learningObjectives": [
+    "Phân biệt chính xác **thuộc tính khóa** (thuộc ít nhất một khóa tối thiểu bất kỳ) và **thuộc tính không khóa**.",
+    "Phát biểu định nghĩa **phụ thuộc hàm đầy đủ** và **phụ thuộc bộ phận**.",
+    "Kiểm tra chính xác một lược đồ $R(U, F)$ có đạt 2NF hay chỉ dừng ở 1NF — cả trường hợp xét theo **tất cả khóa ứng viên** lẫn trường hợp đề bài cho trước **khóa chính cụ thể**."
+  ],
+  "prerequisites": ["k-ch4-1nf", "k-ch4-keys"],
+  "intuitiveExplanation": "Dạng chuẩn 2 sinh ra để diệt **phụ thuộc bộ phận vào khóa** — lỗi chỉ xuất hiện khi khóa có từ **2 thuộc tính trở lên**.\n\nVí dụ trong bảng `Sales(sid, sname, city, item, price)`, khóa là cặp `(sid, item)`. Nhưng tên hãng `sname` và thành phố `city` đâu cần đến `item` mới biết — chỉ cần một mảnh `sid` của khóa là xác định xong `sname, city` rồi! Chính vì bám vào một phần của khóa nên hễ hãng bán 100 mặt hàng, tên và thành phố hãng phải lặp lại 100 lần.\n\n**2NF** yêu cầu: đã đạt 1NF và **không có thuộc tính không khóa nào** lại phụ thuộc chỉ vào **một bộ phận thực sự** của một khóa ứng viên.",
+  "formalDefinition": {
+    "text": "Cho $R(U)$ và tập phụ thuộc hàm $F$.\n- **Thuộc tính khóa (Prime attribute)**: $A \\in U$ là thuộc tính khóa nếu $A$ thuộc ít nhất **một** khóa tối thiểu (khóa ứng viên) nào đó của $R$. Ngược lại, $A$ là **thuộc tính không khóa (Non-prime attribute)**.\n- **Phụ thuộc hàm đầy đủ (Full FD)**: Với $X, Y \\subseteq U$, $Y$ phụ thuộc hàm đầy đủ vào $X$ nếu $X \\to Y \\in F^+$ và không tồn tại $X' \\subset X\\ (X' \\neq X)$ sao cho $X' \\to Y \\in F^+$. Ngược lại gọi là **phụ thuộc bộ phận**.\n- **Dạng chuẩn 2 (2NF)**: Lược đồ $R$ đạt 2NF nếu:\n  1. $R$ đạt 1NF.\n  2. Mọi thuộc tính không khóa của $R$ đều **phụ thuộc hàm đầy đủ vào mọi khóa ứng viên** (tức không tồn tại khóa $K$, tập con thực sự $X \\subset K\\ (X \\neq \\emptyset)$, và thuộc tính không khóa $A$ nào sao cho $X \\to A \\in F^+$).",
+    "formulas": [
+      {
+        "label": "Điều kiện vi phạm 2NF",
+        "latex": "\\exists K \\in \\text{Keys}(R),\\ \\exists X \\subsetneq K\\ (X \\neq \\emptyset),\\ \\exists A \\notin \\text{Prime}(R):\\quad A \\in X^+_F"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Quy trình kiểm tra R có đạt 2NF hay không",
+    "input": "Sơ đồ quan hệ R(U, F) (giả định 1NF; hoặc kèm khóa chính K₀ nếu đề chỉ định trước).",
+    "output": "Kết luận R đạt 2NF hay vi phạm 2NF (chỉ rõ cặp phụ thuộc bộ phận vi phạm).",
+    "stoppingCondition": "Tìm thấy 1 phụ thuộc bộ phận từ tập con thực sự của một khóa tới 1 thuộc tính không khóa (vi phạm) hoặc kiểm tra hết (đạt 2NF).",
+    "steps": [
+      {
+        "step": "Bước 1: Tìm **tất cả** các khóa ứng viên của $R$ bằng $TN / TĐ / TG$ (trừ khi đề bài GK2 cố định rõ một khóa chính duy nhất để xét riêng).",
+        "explanation": "Không được chỉ tìm 1 khóa rồi bỏ qua khóa khác!"
+      },
+      {
+        "step": "Bước 2: Xác định tập thuộc tính khóa $\\text{Prime} = \\bigcup K_i$ và tập thuộc tính không khóa $\\text{NonPrime} = U \\setminus \\text{Prime}$.",
+        "explanation": "Mẹo nhanh: Nếu $\\text{NonPrime} = \\emptyset$ (mọi thuộc tính đều nằm trong khóa nào đó) hoặc mọi khóa chỉ có đúng 1 thuộc tính ($|K_i| = 1$) thì $R$ **tự động đạt 2NF**!"
+      },
+      {
+        "step": "Bước 3: Với mỗi khóa $K$ có $|K| \\ge 2$, kiểm tra mọi tập con thực sự khác rỗng $X \\subsetneq K$. Tính $X^+_F$.",
+        "explanation": "Nếu $X^+_F$ chứa bất kỳ thuộc tính không khóa $A \\in \\text{NonPrime}$ nào thì $A$ phụ thuộc bộ phận vào $K$ $\\implies$ $R$ **không đạt 2NF** (chỉ ở 1NF)."
+      },
+      {
+        "step": "Bước 4: Nếu không có bất kỳ $X \\subsetneq K$ nào xác định được thuộc tính không khóa $\\implies$ $R$ **đạt 2NF**.",
+        "explanation": "Nếu phát hiện $X \\to A$ vi phạm nhưng $A$ lại là **thuộc tính khóa** (thuộc một khóa ứng viên khác) thì đó **không** phải vi phạm 2NF!"
+      }
+    ],
+    "conventionNote": "Trên slide C4 trang 41, thầy Khang viết \"phụ thuộc hàm đầy đủ vào khoá chính\" rồi giải thích ngay bên dưới: \"(Lưu ý, A là một thuộc tính khoá nếu A thuộc một khoá tối thiểu nào đó của R)\". Cần phân biệt: theo lý thuyết chuẩn, 2NF kiểm tra trên mọi khóa ứng viên; còn khi đề thi (như GK2 p.5 Câu 5) ghi rõ \"với khóa chính AB ở dạng chuẩn nào\" thì phải kiểm tra phụ thuộc bộ phận vào đúng khóa $AB$ và xét thuộc tính không thuộc $AB$ (hoặc theo tập thuộc tính khóa)."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-2nf-slide-p43",
+      "title": "Ví dụ 1 (Slide C4 trang 43): Bảng Sales vi phạm 2NF",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho $Sales(sid, sname, city, item, price)$ với $F = \\{sid \\to (sname, city),\\ (sid, item) \\to price\\}$. Kiểm tra dạng chuẩn 2NF và cách khắc phục.",
+      "relation": {
+        "name": "Sales",
+        "attributes": ["sid", "sname", "city", "item", "price"],
+        "fds": [
+          { "lhs": ["sid"], "rhs": ["sname", "city"] },
+          { "lhs": ["sid", "item"], "rhs": ["price"] }
+        ]
+      },
+      "steps": [
+        "1. Phân hoạch $TN/TĐ/TG$: `sid` và `item` không nằm ở vế phải nào $\\implies TN = \\{sid, item\\}$. Kiểm tra $(sid, item)^+ = U$, nên khóa duy nhất là $K = (sid, item)$.",
+        "2. Thuộc tính khóa: `sid, item`. Thuộc tính không khóa: `sname, city, price`.",
+        "3. Xét tập con thực sự `{sid} ⊂ K`: từ `sid -> sname, city`, ta thấy `sname` và `city` (là thuộc tính không khóa) phụ thuộc bộ phận vào `K`!",
+        "4. Vậy `Sales` **không đạt 2NF** (chỉ đạt 1NF).",
+        "5. Tách bảng: `S(sid, sname, city)` (khóa `sid`) và `Sales2(sid, item, price)` (khóa `(sid, item)`). Cả hai bảng mới đều đạt 2NF (và 3NF)."
+      ],
+      "conclusion": "`Sales` không đạt 2NF do `sid → sname, city`; sau khi tách thành `S` và `Sales2` thì đạt 2NF.",
+      "verificationNote": "Đã kiểm chứng bằng `evaluateNormalForms` trên slide C4 trang 43."
+    },
+    {
+      "id": "ex-2nf-custom-1nf-only",
+      "title": "Ví dụ 2 (Tự biên soạn mức GK2): Lược đồ R(A, B, C, D) dừng ở 1NF",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $R(A, B, C, D)$ (giả định đạt 1NF) và $F = \\{AB \\to CD,\\ B \\to C\\}$. Hãy xác định $R$ có đạt 2NF hay không.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C", "D"] },
+          { "lhs": ["B"], "rhs": ["C"] }
+        ]
+      },
+      "steps": [
+        "1. Tìm tất cả khóa ứng viên: $TN = \\{A, B\\}$, $(AB)^+ = \\{A, B, C, D\\} = U \\implies$ khóa duy nhất là $K = AB$.",
+        "2. Thuộc tính khóa: $\\{A, B\\}$; thuộc tính không khóa: $\\{C, D\\}$.",
+        "3. Xét tập con thực sự $\\{B\\} \\subsetneq AB$: $(B)^+_F = \\{B, C\\}$ chứa thuộc tính không khóa $C$!",
+        "4. Suy ra $C$ phụ thuộc bộ phận vào khóa $AB$, nên $R$ vi phạm 2NF."
+      ],
+      "conclusion": "$R$ **không đạt 2NF** (dạng chuẩn cao nhất là **1NF**).",
+      "verificationNote": "Đã kiểm chứng bằng `evaluateNormalForms` (`highestNf: '1NF'`, `in2NF: false`, `partialDependencies: [B -> C]`)."
+    }
+  ],
+  "commonMistakes": [
+    "**Chỉ xét một khóa** thay vì tìm tất cả khóa ứng viên: Có trường hợp $B \\to C$ có $B$ là tập con của khóa $AB$, nhưng $C$ lại nằm trong một khóa khác (ví dụ $AC$), khi đó $C$ là **thuộc tính khóa** nên $R$ KHÔNG vi phạm 2NF!",
+    "**Quên trường hợp khóa đơn**: Nếu mọi khóa của $R$ đều chỉ có 1 thuộc tính (như $A$ hay $B$), không có tập con thực sự khác rỗng nào của khóa nên 1NF tự động đạt 2NF!",
+    "**Nhầm phụ thuộc bắc cầu với phụ thuộc bộ phận**: Nếu $AB$ là khóa, $C, D$ không khóa và có $C \\to D$, thì $C$ KHÔNG phải tập con của $AB$ nên $R$ vẫn đạt 2NF (nhưng vi phạm 3NF!)."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi chứng minh R đạt hay không đạt 2NF:",
+    "templateLines": [
+      "1. Giả sử $R$ đạt 1NF. Tìm tất cả các khóa ứng viên của $R$: $K = \\{\\dots\\}$.",
+      "2. Suy ra tập thuộc tính khóa và tập thuộc tính không khóa.",
+      "3. Kiểm tra các tập con thực sự khác rỗng $X \\subsetneq K$:",
+      "   - Nếu tồn tại $X \\to A$ với $A$ không khóa: kết luận $R$ **không đạt 2NF** (vì $A$ phụ thuộc bộ phận vào khóa $K$).",
+      "   - Nếu mọi khóa đều đơn hoặc không có phụ thuộc bộ phận nào tới thuộc tính không khóa: kết luận $R$ **đạt 2NF**."
+    ],
+    "note": "Nếu đề ghi rõ \"với khóa chính X\", vẫn trình bày bước kiểm tra phụ thuộc bộ phận vào X theo đúng yêu cầu đề."
+  },
+  "quickRevision": {
+    "definition": "$R$ đạt **2NF** $\\iff$ $R$ ở 1NF và mọi thuộc tính không khóa đều phụ thuộc đầy đủ vào mọi khóa ứng viên.",
+    "formulas": [
+      {
+        "label": "Vi phạm 2NF",
+        "latex": "\\exists K,\\ \\exists X \\subsetneq K\\ (X\\neq\\emptyset),\\ \\exists A \\notin \\text{Prime}:\\quad A \\in X^+_F"
+      }
+    ],
+    "algorithmSteps": [
+      "Tìm tất cả khóa ứng viên, xác định thuộc tính khóa / không khóa.",
+      "Nếu mọi khóa đều có 1 thuộc tính hoặc mọi thuộc tính đều là thuộc tính khóa $\\implies$ chắc chắn đạt 2NF.",
+      "Ngược lại, thử $X^+_F$ với các tập con $X \\subsetneq K$; nếu chứa thuộc tính không khóa $\\implies$ trượt 2NF."
+    ],
+    "keyTips": [
+      "Khóa đơn ($|K|=1$) $\\implies$ 1NF tự động lên 2NF.",
+      "Phụ thuộc bộ phận vào thuộc tính **khóa** (RHS là thuộc tính khóa) KHÔNG làm rớt 2NF."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [41, 42, 43],
+      "contentType": "slide_course",
+      "note": "Định nghĩa 2NF, thuộc tính khóa, PTH đầy đủ/bộ phận và ví dụ Sales."
+    },
+    {
+      "materialId": "slide-hust-08-norm",
+      "title": "08_Normalization.pdf (Slide it3090(e))",
+      "pages": [11, 16],
+      "contentType": "supplementary",
+      "note": "Minh họa Full vs Partial Dependency."
+    },
+    {
+      "materialId": "exam-khang-gk",
+      "title": "Database - giữa kì thầy Khang.pdf",
+      "pages": [4, 5],
+      "contentType": "exam_scope",
+      "note": "Trọng tâm Câu 5 (kiểm tra dạng chuẩn cao nhất / dạng chuẩn với khóa chính cho trước)."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-1nf", "k-ch4-3nf", "k-ch4-keys"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 (slide p.43) và Ví dụ 2 (1NF-only) bằng `evaluateNormalForms`."
+  }
+}

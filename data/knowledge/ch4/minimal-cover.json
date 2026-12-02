@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-minimal-cover",
+  "topicId": "k-ch4-minimal-cover",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Khóa & Phủ tối thiểu",
+  "order": 8,
+  "examPriority": "core_exam",
+  "title": "Phủ tối thiểu F_c — Thuật toán 4",
+  "summary": "Định nghĩa 3 điều kiện của phủ tối thiểu F_c và Thuật toán 4 gồm 3 bước chuẩn — dạng bài chiếm điểm cao nhất trong đề GK2 thầy Khang.",
+  "keywords": [
+    "phu toi thieu",
+    "Fc",
+    "thuat toan 4",
+    "minimal cover",
+    "canonical cover",
+    "rut gon ve trai",
+    "loai bo thuoc tinh thua"
+  ],
+  "learningObjectives": [
+    "Phát biểu đủ 3 điều kiện của phủ tối thiểu $F_c$: (Đk1) vế phải đơn, (Đk2) không dư thuộc tính vế trái, (Đk3) không dư phụ thuộc hàm.",
+    "Thực hiện chính xác Thuật toán 4 theo đúng trình tự 3 bước: Tách vế phải $\\to$ Rút gọn vế trái $\\to$ Loại bỏ PTH dư.",
+    "Hiểu vì sao phủ tối thiểu **có thể không duy nhất** và trình bày được lời giải đầy đủ cho Câu 8 (tự luận) trên đề GK2."
+  ],
+  "prerequisites": ["k-ch4-equivalence", "k-ch4-non-redundant"],
+  "intuitiveExplanation": "Một tập phụ thuộc hàm ban đầu $F$ thường cồng kềnh: vế phải chứa nhiều thuộc tính gộp chung, vế trái cõng theo những thuộc tính ăn theo không cần thiết, và cả tập lại chứa những quy tắc có thể suy bắc cầu từ quy tắc khác.\n\n**Phủ tối thiểu** $F_c$ là phiên bản \"tinh giản triệt để\" nhưng vẫn giữ nguyên 100% sức mạnh suy diễn của $F$ ($F_c^+ = F^+$). Để làm sạch triệt để mà không bị sót, **Thuật toán 4** bắt buộc phải đi qua đúng 3 chặng theo thứ tự:\n1. **Chẻ nhỏ** mọi vế phải thành từng thuộc tính đơn.\n2. **Gọt bớt** thuộc tính thừa ở từng vế trái.\n3. **Xóa bỏ** những PTH thừa toàn phần.",
+  "formalDefinition": {
+    "text": "Tập phụ thuộc hàm $F_c$ được gọi là **phủ tối thiểu** của $F$ nếu $F_c \\cong F$ ($F_c^+ = F^+$) và thỏa mãn đồng thời 3 điều kiện:\n- **(Đk1 — Vế phải đơn)**: $\\forall f \\in F_c$, $f$ có dạng $X \\to A$ với $A \\in U$ là **một** thuộc tính đơn.\n- **(Đk2 — Không dư thuộc tính vế trái)**: $\\forall f = (X \\to A) \\in F_c$, không tồn tại thuộc tính $B \\in X$ sao cho $(F_c \\setminus \\{f\\}) \\cup \\{(X \\setminus \\{B\\}) \\to A\\} \\cong F_c$.\n- **(Đk3 — Không dư phụ thuộc hàm)**: Không tồn tại $(X \\to A) \\in F_c$ sao cho $F_c \\setminus \\{X \\to A\\} \\cong F_c$.",
+    "formulas": [
+      {
+        "label": "Kiểm tra thuộc tính B ∈ X dư ở Bước 2 (trên tập hiện hành H)",
+        "latex": "A \\in (X \\setminus \\{B\\})^+_H"
+      },
+      {
+        "label": "Kiểm tra PTH f = (X → A) dư ở Bước 3 (trên tập hiện hành H)",
+        "latex": "A \\in X^+_{H \\setminus \\{X \\to A\\}}"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Thuật toán 4: Tìm phủ tối thiểu Fc của tập F",
+    "input": "Tập thuộc tính U và tập phụ thuộc hàm F = {Lᵢ → Rᵢ | i = 1..n}.",
+    "output": "Phủ tối thiểu Fc của F.",
+    "stoppingCondition": "Kết thúc Bước 3 khi không còn PTH nào có thể loại bỏ.",
+    "steps": [
+      {
+        "step": "Bước 1 (Thỏa Đk1): Tách mọi phụ thuộc hàm $X \\to A_1 A_2 \\dots A_k \\in F$ thành $k$ phụ thuộc hàm vế phải đơn $X \\to A_1, X \\to A_2, \\dots, X \\to A_k$ để thu được $F_1$ (loại bỏ các PTH tầm thường dạng $X \\to A$ với $A \\in X$ và bỏ trùng lặp).",
+        "explanation": "Tách vế phải đơn giúp mỗi PTH kiểm tra độc lập từng thuộc tính ở vế trái."
+      },
+      {
+        "step": "Bước 2 (Thỏa Đk2): Duyệt từng PTH $X \\to A$ trong tập hiện hành (khởi đầu từ $F_1$) có $|X| > 1$. Với từng $B \\in X$, tính $(X \\setminus \\{B\\})^+$ trên tập hiện hành $H$. Nếu $A \\in (X \\setminus \\{B\\})^+_H$ thì thay $X \\to A$ bằng $(X \\setminus \\{B\\}) \\to A$ (nếu trùng lặp thì gộp lại).",
+        "explanation": "Lặp lại việc rút gọn cho tới khi không còn thuộc tính vế trái nào rút gọn được nữa, thu được $F_2$."
+      },
+      {
+        "step": "Bước 3 (Thỏa Đk3): Duyệt từng PTH $f = (X \\to A)$ trong tập hiện hành (khởi đầu từ $F_2$). Tính $X^+_{H \\setminus \\{f\\}}$; nếu chứa $A$ thì xóa $f$ khỏi tập hiện hành.",
+        "explanation": "Khi không còn PTH nào xóa được nữa, thu được $F_3 = F_c$."
+      }
+    ],
+    "pseudocode": "F1 := split_rhs_and_remove_trivial(F)\nF2 := F1\nfor each (X -> A) in F2 with |X| > 1:\n  for each B in X:\n    if A ∈ closure(X \\ {B}, F2):   // tương đương (F2 \\ {X->A}) ∪ {(X\\{B})->A} ≅ F2\n      replace (X -> A) with ((X \\ {B}) -> A) in F2\nF3 := deduplicate(F2)\nfor each (X -> A) in list(F3):\n  if A ∈ closure(X, F3 \\ {X -> A}):\n    remove (X -> A) from F3\nreturn F3",
+    "conventionNote": "Một câu hỏi có thể có **nhiều phủ tối thiểu khác nhau** tùy thứ tự kiểm tra ở Bước 2 và Bước 3 (ví dụ trong đồ thị vòng $A \\leftrightarrow B$). Mọi kết quả thỏa đủ 3 điều kiện và tương đương $F$ đều đúng."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-mc-slide-p30",
+      "title": "Ví dụ 1 (Slide C4 trang 30): Phủ tối thiểu cơ bản trên 3 thuộc tính",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho $U = \\{A, B, C\\}$ và $F = \\{A \\to BC,\\ B \\to C,\\ A \\to B,\\ AB \\to C\\}$. Tìm phủ tối thiểu $F_c$ của $F$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B", "C"] },
+          { "lhs": ["B"], "rhs": ["C"] },
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["A", "B"], "rhs": ["C"] }
+        ]
+      },
+      "steps": [
+        "- **Bước 1 (Tách vế phải & bỏ trùng)**: $F_1 = \\{A \\to B,\\ A \\to C,\\ B \\to C,\\ AB \\to C\\}$.",
+        "- **Bước 2 (Loại thuộc tính thừa ở vế trái)**: chỉ có $AB \\to C$ có $|X| > 1$.",
+        "  + Thử bỏ $A$: tính $(B)^+_{F_1} = \\{B, C\\} \\ni C \\implies A$ dư! Rút gọn $AB \\to C$ thành $B \\to C$ (trùng với $B \\to C$ đã có trong $F_1$).",
+        "  + Thu được $F_2 = \\{A \\to B,\\ A \\to C,\\ B \\to C\\}$.",
+        "- **Bước 3 (Loại PTH dư)**:",
+        "  + Xét $A \\to C$: tính $(A)^+_{\\{A \\to B,\\ B \\to C\\}} = \\{A, B, C\\} \\ni C \\implies A \\to C$ dư, xóa $A \\to C$.",
+        "  + Hai PTH còn lại $A \\to B$ và $B \\to C$ không thể suy từ nhau."
+      ],
+      "conclusion": "$F_c = \\{A \\to B,\\ B \\to C\\}$.",
+      "verificationNote": "Đã kiểm chứng từng bước và tính hợp lệ của $F_c$ bằng `findMinimalCover` và `validateMinimalCover`."
+    },
+    {
+      "id": "ex-mc-slide-p31",
+      "title": "Ví dụ 2 (Slide C4 trang 31): Tại sao Bước 3 vẫn cần thiết sau Bước 2?",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Tìm phủ tối thiểu của $F = \\{A \\to B,\\ ABCD \\to E,\\ EF \\to G,\\ ACDF \\to EG\\}$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E", "F", "G"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["A", "B", "C", "D"], "rhs": ["E"] },
+          { "lhs": ["E", "F"], "rhs": ["G"] },
+          { "lhs": ["A", "C", "D", "F"], "rhs": ["E", "G"] }
+        ]
+      },
+      "steps": [
+        "- **Bước 1 (Tách vế phải)**: $F_1 = \\{A \\to B,\\ ABCD \\to E,\\ EF \\to G,\\ ACDF \\to E,\\ ACDF \\to G\\}$.",
+        "- **Bước 2 (Rút gọn vế trái)** trên tập hiện hành $F_2$ (khởi tạo $= F_1$):",
+        "  + Xét $ABCD \\to E$: thử bỏ $B$, tính $(ACD)^+_{F_2} = \\{A, C, D, B, E\\} \\ni E \\implies B$ dư, còn $ACD \\to E$. Không bỏ thêm được $A, C, D$.",
+        "  + Xét $EF \\to G$: $(E)^+ = E$, $(F)^+ = F \\implies$ không dư.",
+        "  + Xét $ACDF \\to E$: thử bỏ $F$, tính $(ACD)^+ = \\{A, B, C, D, E\\} \\ni E \\implies F$ dư, còn $ACD \\to E$ (trùng với PTH ở trên nên gộp lại).",
+        "  + Xét $ACDF \\to G$: thử bỏ từng thuộc tính $A, C, D, F$: $(CDF)^+=CDF$, $(ADF)^+=ADF$, $(ACF)^+=ACFB$, $(ACD)^+=ACDBE$ — không bao đóng nào chứa $G$! Vậy $ACDF \\to G$ **không bỏ được thuộc tính vế trái nào ở Bước 2**.",
+        "  + Sau Bước 2 thu được $F_2 = \\{A \\to B,\\ ACD \\to E,\\ EF \\to G,\\ ACDF \\to G\\}$.",
+        "- **Bước 3 (Loại PTH dư)**:",
+        "  + Xét $ACDF \\to G$: trên $F_2 \\setminus \\{ACDF \\to G\\} = \\{A \\to B,\\ ACD \\to E,\\ EF \\to G\\}$, tính $(ACDF)^+ = \\{A, C, D, F, B, E, G\\} \\ni G$! Vì vậy $ACDF \\to G$ là PTH dư và bị xóa."
+      ],
+      "conclusion": "$F_c = \\{A \\to B,\\ ACD \\to E,\\ EF \\to G\\}$.",
+      "verificationNote": "Đã kiểm chứng kết quả và giải thích Bước 2 vs Bước 3 trên `ACDF -> G` bằng `findMinimalCover`."
+    },
+    {
+      "id": "ex-mc-custom-nonunique",
+      "title": "Ví dụ 3 (Tự biên soạn): Tính không duy nhất của phủ tối thiểu",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $U = \\{A, B, C\\}$ và $F = \\{A \\to B,\\ B \\to C,\\ C \\to A,\\ A \\to C,\\ B \\to A,\\ C \\to B\\}$. Hãy chỉ ra hai phủ tối thiểu hợp lệ khác nhau của $F$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["B"], "rhs": ["C"] },
+          { "lhs": ["C"], "rhs": ["A"] },
+          { "lhs": ["A"], "rhs": ["C"] },
+          { "lhs": ["B"], "rhs": ["A"] },
+          { "lhs": ["C"], "rhs": ["B"] }
+        ]
+      },
+      "steps": [
+        "- Bước 1 và Bước 2: Mọi PTH đã có vế phải 1 thuộc tính và vế trái 1 thuộc tính.",
+        "- Bước 3 — **Thứ tự giữ vòng thuận** ($A \\to B \\to C \\to A$): xóa $A \\to C$ (vì $A \\to B \\to C$), xóa $B \\to A$ (vì $B \\to C \\to A$), xóa $C \\to B$ (vì $C \\to A \\to B$). Thu được $F_{c1} = \\{A \\to B,\\ B \\to C,\\ C \\to A\\}$.",
+        "- Bước 3 — **Thứ tự giữ vòng nghịch** (nếu duyệt xóa $A \\to B, B \\to C, C \\to A$ trước): giữ lại $F_{c2} = \\{A \\to C,\\ C \\to B,\\ B \\to A\\}$.",
+        "- Cả $F_{c1}$ và $F_{c2}$ đều tương đương $F$ và đều tối thiểu!"
+      ],
+      "conclusion": "$F_{c1} = \\{A \\to B,\\ B \\to C,\\ C \\to A\\}$ và $F_{c2} = \\{A \\to C,\\ C \\to B,\\ B \\to A\\}$ đều là phủ tối thiểu đúng của $F$.",
+      "verificationNote": "Đã kiểm chứng cả $F_{c1}$ và $F_{c2}$ bằng `validateMinimalCover` (`isMinimalCover: true`)."
+    }
+  ],
+  "commonMistakes": [
+    "**Làm ngược thứ tự Bước 3 trước Bước 2**: Nếu xóa PTH dư trước khi rút gọn vế trái, có thể giữ lại thuộc tính thừa ở vế trái hoặc làm biến đổi sai tập tối thiểu.",
+    "**Thay thế song song ở Bước 2 hoặc Bước 3**: Sau khi rút gọn một thuộc tính hoặc xóa một PTH, phải cập nhật ngay vào tập hiện hành rồi mới xét các PTH tiếp theo.",
+    "**Quên loại PTH tầm thường** sinh ra sau Bước 1 hoặc Bước 2 (ví dụ $AB \\to B$)."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Mẫu trình bày Câu 8 (tự luận tính phủ tối thiểu) trên đề GK2:",
+    "templateLines": [
+      "**Bước 1 (Tách vế phải thành 1 thuộc tính)**:",
+      "$F_1 = \\{\\dots\\}$",
+      "**Bước 2 (Loại thuộc tính dư ở vế trái)**:",
+      "Xét từng $X \\to A \\in F_1$ có $|X| \\ge 2$:",
+      "- Với $X \\to A$: thử bỏ $B$, tính $(X \\setminus \\{B\\})^+_{F_{\\text{hiện hành}}} = \\dots$ (chứa $A \\implies$ bỏ $B$; không chứa $A \\implies$ giữ $B$).",
+      "Thu được $F_2 = \\{\\dots\\}$.",
+      "**Bước 3 (Loại phụ thuộc hàm dư)**:",
+      "Xét từng $f = (X \\to A) \\in F_2$: tính $X^+_{F_{\\text{hiện hành}} \\setminus \\{f\\}} = \\dots$ (chứa $A \\implies$ loại $f$).",
+      "**Kết luận**: Phủ tối thiểu là $F_c = \\{\\dots\\}$."
+    ],
+    "note": "Trình bày đủ bao đóng chứng minh ở mỗi lần loại bỏ giúp bài làm Câu 8 không bị mất điểm lập luận."
+  },
+  "quickRevision": {
+    "definition": "$F_c \\cong F$ thỏa 3 ĐK: (1) Vế phải 1 thuộc tính; (2) Không dư thuộc tính vế trái; (3) Không dư PTH.",
+    "formulas": [
+      {
+        "label": "Bước 2 (dư B ∈ X)",
+        "latex": "A \\in (X \\setminus \\{B\\})^+_H \\implies \\text{thay } X \\to A \\text{ bằng } (X \\setminus \\{B\\}) \\to A"
+      },
+      {
+        "label": "Bước 3 (dư f = X → A)",
+        "latex": "A \\in X^+_{H \\setminus \\{f\\}} \\implies \\text{xóa } f"
+      }
+    ],
+    "algorithmSteps": [
+      "Bước 1: Tách vế phải đơn ($X \\to A_1 \\dots A_k$ thành $k$ PTH), bỏ tầm thường & trùng.",
+      "Bước 2: Rút gọn thuộc tính thừa ở vế trái (khi $|X| > 1$).",
+      "Bước 3: Xóa PTH suy ra được từ phần còn lại hiện hành."
+    ],
+    "keyTips": [
+      "Luôn làm đúng thứ tự 1 → 2 → 3.",
+      "Phủ tối thiểu có thể không duy nhất khi đổi thứ tự duyệt ở Bước 2–3."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [28, 29, 30, 31, 55],
+      "contentType": "slide_course",
+      "note": "Định nghĩa 3 ĐK, Thuật toán 4, Ví dụ 1–2 (p.30–31), Bài 11 (p.55)."
+    },
+    {
+      "materialId": "exam-khang-gk",
+      "title": "Database - giữa kì thầy Khang.pdf",
+      "pages": [4, 5, 8],
+      "contentType": "exam_scope",
+      "note": "Trọng tâm Câu 4 & Câu 8 tự luận (p.4–5) và Câu 1 (p.8)."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-non-redundant", "k-ch4-synthesis-3nf", "k-ch4-equivalence"],
+  "relatedQuestionIds": ["demo-ch4-minimal-cover"],
+  "interactiveDemo": {
+    "kind": "minimal_cover",
+    "presets": [
+      {
+        "label": "Slide C4 p.30: F={A→BC, B→C, A→B, AB→C}",
+        "attributes": ["A", "B", "C"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B", "C"] },
+          { "lhs": ["B"], "rhs": ["C"] },
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["A", "B"], "rhs": ["C"] }
+        ]
+      },
+      {
+        "label": "Slide C4 p.31: F={A→B, ABCD→E, EF→G, ACDF→EG}",
+        "attributes": ["A", "B", "C", "D", "E", "F", "G"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["A", "B", "C", "D"], "rhs": ["E"] },
+          { "lhs": ["E", "F"], "rhs": ["G"] },
+          { "lhs": ["A", "C", "D", "F"], "rhs": ["E", "G"] }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 (p.30), Ví dụ 2 (p.31) và Ví dụ 3 (tính không duy nhất) bằng `findMinimalCover` và `validateMinimalCover`."
+  }
+}

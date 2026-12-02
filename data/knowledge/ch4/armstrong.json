@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-armstrong",
+  "topicId": "k-ch4-armstrong",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Cơ sở & Suy diễn",
+  "order": 2,
+  "examPriority": "supporting_knowledge",
+  "title": "Hệ tiên đề Armstrong & Bao đóng F⁺",
+  "summary": "3 tiên đề gốc (Phản xạ, Tăng trưởng, Bắc cầu), 3 quy tắc hệ quả (Hợp, Tựa bắc cầu, Tách) và khái niệm bao đóng F⁺ của tập phụ thuộc hàm.",
+  "keywords": [
+    "armstrong",
+    "tien de",
+    "phan xa",
+    "tang truong",
+    "bac cau",
+    "luat hop",
+    "luat tach",
+    "tua bac cau",
+    "bao dong F+"
+  ],
+  "learningObjectives": [
+    "Phát biểu đúng 3 tiên đề Armstrong (F1 Phản xạ, F2 Tăng trưởng, F3 Bắc cầu) và 3 quy tắc hệ quả (Hợp, Tựa bắc cầu, Tách).",
+    "Chứng minh được một phụ thuộc hàm $X \\to Y$ được suy diễn từ $F$ bằng cách áp dụng từng bước hệ tiên đề Armstrong.",
+    "Hiểu được định nghĩa bao đóng tập phụ thuộc hàm $F^+$ và lý do trên thực tế ta dùng bao đóng tập thuộc tính $X^+_F$ thay vì liệt kê toàn bộ $F^+$."
+  ],
+  "prerequisites": ["k-ch4-fd"],
+  "intuitiveExplanation": "Từ một vài phụ thuộc hàm ban đầu trong $F$ (ví dụ `AB -> C` và `C -> D`), hiển nhiên có thêm những ràng buộc khác luôn đúng theo logic (như `AB -> D` hay `AB -> CD`). **Hệ tiên đề Armstrong** là bộ 3 quy tắc suy diễn tối giản, đúng đắn và đầy đủ: mọi PTH có thể suy ra về mặt ngữ nghĩa đều chứng minh được bằng 3 tiên đề này.\n\nTập tất cả các PTH có thể suy ra từ $F$ gọi là **bao đóng của $F$**, ký hiệu $F^+$. Vì số lượng phần tử của $F^+$ có thể bùng nổ theo cấp số mũ khi số thuộc tính $n$ lớn, trong bài thi ta chỉ dùng Armstrong để chứng minh các câu ngắn, còn bài toán kiểm tra $X \\to Y \\in F^+$ tổng quát sẽ quy về Thuật toán 1 tính $X^+_F$.",
+  "formalDefinition": {
+    "text": "Cho lược đồ quan hệ $R(U)$ với $X, Y, Z, W \\subseteq U$ (viết tắt $XY = X \\cup Y$). Hệ tiên đề Armstrong gồm 3 tiên đề gốc:\n1. **Phản xạ (Reflexivity)**: Nếu $Y \\subseteq X$ thì $X \\to Y$.\n2. **Tăng trưởng (Augmentation)**: Nếu $X \\to Y$ thì $XZ \\to YZ$.\n3. **Bắc cầu (Transitivity)**: Nếu $X \\to Y$ và $Y \\to Z$ thì $X \\to Z$.\n\nBa quy tắc suy diễn hệ quả thường dùng:\n4. **Luật hợp (Union)**: Nếu $X \\to Y$ và $X \\to Z$ thì $X \\to YZ$.\n5. **Luật tựa bắc cầu (Pseudo-transitivity)**: Nếu $X \\to Y$ và $WY \\to Z$ thì $XW \\to Z$.\n6. **Luật tách (Decomposition)**: Nếu $X \\to Y$ và $Z \\subseteq Y$ thì $X \\to Z$.\n\n**Bao đóng của tập PTH $F$**, ký hiệu $F^+$, là tập tất cả các phụ thuộc hàm có thể suy diễn từ $F$ bằng hệ tiên đề Armstrong: $F^+ \\subseteq \\mathcal{P}(U) \\times \\mathcal{P}(U)$.",
+    "formulas": [
+      {
+        "label": "3 Tiên đề Armstrong",
+        "latex": "\\begin{aligned} Y \\subseteq X &\\implies X \\to Y \\quad (\\text{Phản xạ}) \\\\ X \\to Y &\\implies XZ \\to YZ \\quad (\\text{Tăng trưởng}) \\\\ X \\to Y \\land Y \\to Z &\\implies X \\to Z \\quad (\\text{Bắc cầu}) \\end{aligned}"
+      },
+      {
+        "label": "3 Luật hệ quả",
+        "latex": "\\begin{aligned} X \\to Y \\land X \\to Z &\\implies X \\to YZ \\quad (\\text{Hợp}) \\\\ X \\to Y \\land WY \\to Z &\\implies XW \\to Z \\quad (\\text{Tựa bắc cầu}) \\\\ X \\to Y \\land Z \\subseteq Y &\\implies X \\to Z \\quad (\\text{Tách}) \\end{aligned}"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Quy trình chứng minh X → Y ∈ F⁺ bằng Hệ tiên đề Armstrong",
+    "input": "Tập phụ thuộc hàm F và phụ thuộc hàm cần chứng minh X → Y.",
+    "output": "Chuỗi các bước áp dụng tiên đề / luật hệ quả dẫn từ F tới X → Y.",
+    "stoppingCondition": "Thu được đúng phụ thuộc hàm X → Y.",
+    "steps": [
+      {
+        "step": "Bước 1: Kiểm tra xem có thể tách $Y$ thành các thuộc tính đơn $A_i$ để chứng minh từng $X \\to A_i$ rồi dùng luật Hợp hay không.",
+        "explanation": "Thường chứng minh từng thuộc tính đơn ở vế phải dễ theo dõi hơn nhiều."
+      },
+      {
+        "step": "Bước 2: Xuất phát từ $X \\to X$ (Phản xạ) hoặc các PTH trong $F$ có vế trái nằm trong $X$.",
+        "explanation": "Dùng Tăng trưởng để thêm các thuộc tính sẵn có ở vế trái ($X \\to A$ kéo theo $XB \\to AB$), hoặc dùng Luật tựa bắc cầu ghép $X \\to Y$ với $WY \\to Z$ thành $XW \\to Z$."
+      },
+      {
+        "step": "Bước 3: Ghép nối liên tiếp qua Bắc cầu và Hợp để thu được $X \\to Y$.",
+        "explanation": "Ghi rõ tên tiên đề/quy tắc áp dụng bên cạnh mỗi bước để tránh trừ điểm."
+      }
+    ],
+    "conventionNote": "Trong slide C4 trang 10, phép tăng trưởng thường viết gộp kiểu $C \\to A \\implies BC \\to AB$ (với $B \\subseteq B$ đã nằm sẵn trong vế trái), bản chất là tăng trưởng với $B$ tạo $BC \\to AB$."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-armstrong-slide-p10-1",
+      "title": "Ví dụ 1 (Slide): Chứng minh BC → ABC từ {AB → C, C → A}",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho tập phụ thuộc hàm $F = \\{AB \\to C,\\ C \\to A\\}$. Dùng hệ tiên đề Armstrong chứng minh $BC \\to ABC$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["C"], "rhs": ["A"] }
+        ]
+      },
+      "steps": [
+        "1. Từ $C \\to A \\in F$, áp dụng luật **Tăng trưởng** với $B$: suy ra $BC \\to AB$.",
+        "2. Từ $AB \\to C \\in F$, áp dụng luật **Tăng trưởng** với $AB$ (hoặc giữ $AB$ và dùng Phản xạ $AB \\to AB$ rồi Hợp): suy ra $AB \\to ABC$.",
+        "3. Từ $BC \\to AB$ và $AB \\to ABC$, áp dụng luật **Bắc cầu**: suy ra $BC \\to ABC$."
+      ],
+      "conclusion": "$BC \\to ABC$ được chứng minh từ $F$ bằng Tăng trưởng và Bắc cầu.",
+      "verificationNote": "Đối chiếu slide C4 trang 10 và kiểm tra $(BC)^+_F = \\{A, B, C\\}$ bằng FD Engine."
+    },
+    {
+      "id": "ex-armstrong-slide-p53-b3",
+      "title": "Ví dụ 2 (Bài tập Slide trang 53 - Bài 3): Chứng minh AB → E và AB → G",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $F = \\{AB \\to C,\\ B \\to D,\\ DC \\to E,\\ CE \\to GH,\\ G \\to A\\}$. Hãy chứng minh $AB \\to E$ và $AB \\to G$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E", "G", "H"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["B"], "rhs": ["D"] },
+          { "lhs": ["D", "C"], "rhs": ["E"] },
+          { "lhs": ["C", "E"], "rhs": ["G", "H"] },
+          { "lhs": ["G"], "rhs": ["A"] }
+        ]
+      },
+      "steps": [
+        "1. Ta có $AB \\to C$ (giả thiết) và $B \\to D$ (giả thiết). Áp dụng **Tăng trưởng** với $A$ lên $B \\to D$ được $AB \\to AD$; dùng **Luật tách** được $AB \\to D$.",
+        "2. Từ $AB \\to D$ và $AB \\to C$, áp dụng **Luật hợp**: suy ra $AB \\to CD$.",
+        "3. Kết hợp $AB \\to CD$ và $DC \\to E$ (tức $CD \\to E$), áp dụng **Bắc cầu**: suy ra $AB \\to E$ (đpcm 1).",
+        "4. Từ $AB \\to C$ và $AB \\to E$, áp dụng **Luật hợp**: suy ra $AB \\to CE$.",
+        "5. Kết hợp $AB \\to CE$ và $CE \\to GH$, áp dụng **Bắc cầu**: suy ra $AB \\to GH$.",
+        "6. Áp dụng **Luật tách** với $\\{G\\} \\subseteq \\{G, H\\}$: suy ra $AB \\to G$ (đpcm 2)."
+      ],
+      "conclusion": "Suy ra được cả $AB \\to E$ và $AB \\to G$ từ $F$.",
+      "verificationNote": "Đã kiểm chứng tính suy diễn $AB \\to E$ và $AB \\to G$ bằng `isFdEntailed` trong FD Engine."
+    }
+  ],
+  "commonMistakes": [
+    "**Nhầm chiều Luật tách và Luật gộp vế trái**: Có thể tách **vế phải** ($X \\to YZ \\implies X \\to Y$ và $X \\to Z$), nhưng **TUYỆT ĐỐI KHÔNG** được tách **vế trái** ($XY \\to Z \\not\\implies X \\to Z$).",
+    "Áp dụng nhầm Tăng trưởng chỉ một vế: nếu $X \\to Y$ thì chỉ có $XZ \\to YZ$, không thể tự ý viết $XZ \\to Y$ nếu không kèm thêm Luật tách sau đó.",
+    "Quên ghi tên quy tắc suy diễn ở từng bước khi làm bài tự luận chứng minh."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi đề bài yêu cầu dùng hệ tiên đề Armstrong chứng minh $X \\to Y$:",
+    "templateLines": [
+      "1. $(1)\\ \\dots \\implies \\dots$ (Áp dụng Phản xạ / Tăng trưởng / Tách)",
+      "2. $(2)\\ \\dots \\implies \\dots$ (Áp dụng Hợp / Bắc cầu / Tựa bắc cầu)",
+      "...",
+      "Vậy $X \\to Y$ được suy diễn từ $F$ (đpcm)."
+    ],
+    "note": "Nếu đề không bắt buộc chứng minh bằng Armstrong mà chỉ hỏi $X \\to Y$ có thuộc $F^+$ hay không, hãy dùng Thuật toán 1 tính $X^+_F$ (nhanh và ít nhầm lẫn hơn nhiều)."
+  },
+  "quickRevision": {
+    "definition": "Hệ tiên đề Armstrong gồm Phản xạ ($Y \\subseteq X \\implies X \\to Y$), Tăng trưởng ($X \\to Y \\implies XZ \\to YZ$), Bắc cầu ($X \\to Y, Y \\to Z \\implies X \\to Z$). $F^+$ là tập mọi PTH suy ra được từ $F$.",
+    "formulas": [
+      {
+        "label": "Quy tắc cấm tách vế trái",
+        "latex": "XY \\to Z \\not\\implies X \\to Z\\quad (\\text{Chỉ được tách vế phải!})"
+      },
+      {
+        "label": "Luật tựa bắc cầu",
+        "latex": "X \\to Y \\land WY \\to Z \\implies XW \\to Z"
+      }
+    ],
+    "algorithmSteps": [
+      "Chỉ tách vế phải, không bao giờ tách vế trái.",
+      "Dùng Hợp để gom các vế phải cùng vế trái.",
+      "Dùng Tăng trưởng / Tựa bắc cầu để khớp vế trái của PTH tiếp theo."
+    ],
+    "keyTips": [
+      "Không liệt kê trực tiếp $F^+$ bằng tay khi $n \\ge 4$ vì $|F^+|$ quá lớn — hãy dùng bao đóng $X^+_F$."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [9, 10, 11, 53],
+      "contentType": "slide_course",
+      "note": "Hệ tiên đề Armstrong, ví dụ trang 10, bao đóng F+ trang 11, Bài 3 trang 53."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-fd", "k-ch4-closure", "k-ch4-equivalence"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng tính suy diễn của Ví dụ 1 (p.10) và Bài 3 (p.53) bằng `isFdEntailed` trong FD Engine."
+  }
+}

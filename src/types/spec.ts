@@ -160,22 +160,143 @@ export interface SqlDemoQuestion extends BaseQuestion {
   schema: SqlTableSchema[];
 }
 
-export interface KnowledgeArticle {
+export type KnowledgeExamPriority = 'core_exam' | 'supporting_knowledge' | 'supplementary';
+
+export interface KnowledgeFormula {
+  label: string;
+  latex: string;
+}
+
+export interface KnowledgeAlgorithmStep {
+  step: string;
+  explanation?: string;
+}
+
+export interface KnowledgeMethodOrAlgorithm {
+  name: string;
+  input?: string;
+  output?: string;
+  stoppingCondition?: string;
+  steps: KnowledgeAlgorithmStep[];
+  pseudocode?: string;
+  conventionNote?: string;
+}
+
+export interface KnowledgeExampleTable {
+  caption?: string;
+  columns: string[];
+  rows: string[][];
+}
+
+export interface KnowledgeWorkedExample {
   id: string;
+  title: string;
+  origin: 'slide_example' | 'custom_example';
+  difficulty: 'basic' | 'exam_level';
+  problem: string;
+  relation?: RelationSchema;
+  targetSet?: string[];
+  decomposition?: string[][];
+  subSchema?: string[];
+  steps: string[];
+  tables?: KnowledgeExampleTable[];
+  conclusion: string;
+  verificationNote: string;
+}
+
+export interface KnowledgeExamTemplate {
+  scenario: string;
+  templateLines: string[];
+  note: string;
+}
+
+export interface KnowledgeQuickRevision {
+  definition: string;
+  formulas: KnowledgeFormula[];
+  algorithmSteps: string[];
+  keyTips: string[];
+}
+
+export interface KnowledgeSourceReference {
+  materialId: string;
+  title: string;
+  pages: number[];
+  contentType: 'slide_course' | 'supplementary' | 'exam_scope';
+  note?: string;
+}
+
+export interface KnowledgeDiscrepancyNote {
+  title: string;
+  slidePage: number;
+  slideClaim: string;
+  verifiedTruth: string;
+  explanation: string;
+}
+
+export interface KnowledgeInteractivePreset {
+  label: string;
+  attributes: string[];
+  fds: FD[];
+  targetSet?: string[];
+  decomposition?: string[][];
+}
+
+export interface KnowledgeInteractiveDemo {
+  kind: 'closure' | 'candidate_keys' | 'minimal_cover' | 'chase';
+  presets: KnowledgeInteractivePreset[];
+}
+
+export interface KnowledgeVerification {
+  status: 'verified' | 'pending' | 'rejected';
+  method: 'algorithm' | 'manual' | 'combined';
+  verifiedByEngine: boolean;
+  notes: string;
+}
+
+export interface KnowledgeArticle {
+  schemaVersion: 1;
+  id: string;
+  topicId: string;
   chapterId: string;
   chapterTitle: string;
+  sectionGroup: string;
+  order: number;
+  examPriority: KnowledgeExamPriority;
   title: string;
   summary: string;
-  definition: string;
-  formulas: { label: string; latex: string }[];
-  algorithmSteps: string[];
-  example: {
-    title: string;
-    body: string;
-    latex?: string;
+  keywords?: string[];
+  learningObjectives: string[];
+  prerequisites: string[];
+  intuitiveExplanation: string;
+  formalDefinition: {
+    text: string;
+    formulas: KnowledgeFormula[];
   };
+  methodOrAlgorithm?: KnowledgeMethodOrAlgorithm;
+  workedExamples: KnowledgeWorkedExample[];
   commonMistakes: string[];
-  linkedQuestionIds: string[];
+  examAnswerTemplate?: KnowledgeExamTemplate;
+  quickRevision: KnowledgeQuickRevision;
+  sourceReferences: KnowledgeSourceReference[];
+  discrepancyNotes?: KnowledgeDiscrepancyNote[];
+  relatedTopicIds: string[];
+  relatedQuestionIds: string[];
+  interactiveDemo?: KnowledgeInteractiveDemo;
+  verification: KnowledgeVerification;
+}
+
+export interface KnowledgeChapterIndex {
+  schemaVersion: 1;
+  chapterId: string;
+  chapterTitle: string;
+  topics: {
+    topicId: string;
+    file: string;
+    order: number;
+    title: string;
+    examPriority: KnowledgeExamPriority;
+    sectionGroup: string;
+  }[];
 }
 
 export interface ExamMilestone {

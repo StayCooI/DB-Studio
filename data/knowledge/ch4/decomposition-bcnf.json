@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-decomposition-bcnf",
+  "topicId": "k-ch4-decomposition-bcnf",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Các dạng chuẩn & Chuẩn hóa",
+  "order": 19,
+  "examPriority": "supplementary",
+  "title": "Tách lược đồ về dạng chuẩn BCNF (Bổ sung)",
+  "summary": "Thuật toán tách nhị phân đệ quy về BCNF dựa trên hệ quả Định lý tách đôi (XY và XZ), đảm bảo không mất mát thông tin nhưng có thể không bảo toàn PTH.",
+  "keywords": [
+    "tach BCNF",
+    "chuan hoa BCNF",
+    "BCNF decomposition",
+    "mat phu thuoc ham",
+    "he qua tach doi"
+  ],
+  "learningObjectives": [
+    "Thực hiện được thuật toán tách nhị phân đệ quy về BCNF dựa trên một PTH vi phạm $X \\to Y$ ($X$ không phải siêu khóa).",
+    "Hiểu rõ sự đánh đổi cốt lõi: phép tách BCNF **luôn đảm bảo không mất mát thông tin**, nhưng **không phải lúc nào cũng bảo toàn được tập phụ thuộc hàm**.",
+    "Biết khi nào cần chọn 3NF (giữ nguyên toàn bộ ràng buộc PTH) và khi nào tách tiếp lên BCNF."
+  ],
+  "prerequisites": ["k-ch4-lossless-join", "k-ch4-nf", "k-ch4-projection", "k-ch4-synthesis-3nf"],
+  "intuitiveExplanation": "Nếu một lược đồ đã đạt 3NF mà vẫn chưa đạt BCNF (do tồn tại PTH vi phạm dạng $X \\to Y$ với $X$ không phải siêu khóa), ta có thể tách đôi lược đồ đó bằng **Hệ quả Định lý tách đôi** (đã học ở Bài 10): đưa phần vi phạm $XY$ ra một bảng riêng $R_1 = XY$, phần còn lại $R_2 = X \\cup (U \\setminus XY)$ giữ lại $X$ làm cầu nối.\n\nLặp lại thao tác này cho tới khi **mọi bảng con đều đạt BCNF**. Nhờ mỗi bước đều tách theo hệ quả tách đôi nên kết quả cuối **chắc chắn không mất mát thông tin**. Tuy nhiên, cái giá phải trả là đôi khi một số ràng buộc ban đầu (bắc cầu hoặc đa khóa) bị cắt ngang qua hai bảng và **không còn bảo toàn PTH** nữa!\n\n*Lưu ý phạm vi*: Nội dung tách BCNF là **kiến thức bổ sung chuẩn lý thuyết** (slide `Co so du lieu C4.pdf` có hệ quả tách đôi ở trang 34 nhưng không trình bày thuật toán tách BCNF; `08_Normalization.pdf` dừng ở 3NF).",
+  "formalDefinition": {
+    "text": "*(Kiến thức bổ sung chuẩn lý thuyết)* Cho lược đồ $R(U)$ và tập phụ thuộc hàm $F$. Thuật toán tách về BCNF xuất phát từ $\\rho = \\{U\\}$, mỗi lần chọn một lược đồ con $S \\in \\rho$ chưa đạt BCNF theo hình chiếu $\\Pi_S(F)$, tìm một PTH không tầm thường $X \\to Y \\in \\Pi_S(F)$ (thường lấy $Y = X^+_F \\cap S \\setminus X$, hoặc một $X \\to Y$ vi phạm với $X \\cap Y = \\emptyset$) mà $X$ không phải siêu khóa của $S$, rồi tách $S$ thành:\n$$S_1 = X \\cup Y, \\qquad S_2 = S \\setminus Y = X \\cup (S \\setminus (X \\cup Y))$$\ncho tới khi mọi $S \\in \\rho$ đều đạt BCNF.",
+    "formulas": [
+      {
+        "label": "Công thức tách nhị phân tại bước vi phạm X → Y (X ∩ Y = ∅)",
+        "latex": "S_1 = XY, \\qquad S_2 = S \\setminus Y"
+      },
+      {
+        "label": "Tính chất đảm bảo của phép tách BCNF",
+        "latex": "\\text{Đạt BCNF} \\;\\land\\; \\text{Lossless Join} \\quad (\\text{nhưng KHÔNG nhất thiết bảo toàn PTH})"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Thuật toán tách lược đồ về BCNF (Bổ sung chuẩn lý thuyết)",
+    "input": "Lược đồ R(U) và tập phụ thuộc hàm F.",
+    "output": "Phép tách ρ = {S₁, S₂, ..., Sₖ} với mọi Sᵢ đạt BCNF và phép tách không mất mát thông tin.",
+    "stoppingCondition": "Mọi lược đồ con Sᵢ trong ρ đều đạt BCNF đối với hình chiếu Π_{Sᵢ}(F) (đặc biệt mọi bảng con chỉ còn 2 thuộc tính chắc chắn đạt BCNF).",
+    "steps": [
+      {
+        "step": "Bước 0: Khởi tạo $\\rho = \\{U\\}$.",
+        "explanation": "Bắt đầu từ toàn bộ lược đồ ban đầu."
+      },
+      {
+        "step": "Bước 1: Chọn một lược đồ $S \\in \\rho$ chưa đạt BCNF theo hình chiếu $F_S = \\Pi_S(F)$.",
+        "explanation": "Cẩn thận: phải kiểm tra vi phạm BCNF trên **hình chiếu $\\Pi_S(F)$** của lược đồ con $S$, không quên các PTH ẩn suy diễn từ $F^+$!"
+      },
+      {
+        "step": "Bước 2: Tìm một PTH không tầm thường $X \\to Y \\in F_S$ ($X \\cap Y = \\emptyset$) mà $X$ **không** phải siêu khóa của $S$ (tức $X^+_F \\cap S \\neq S$).",
+        "explanation": "Có thể lấy $Y = (X^+_F \\cap S) \\setminus X$ để gom hết các thuộc tính phụ thuộc vào $X$ trong một lần tách."
+      },
+      {
+        "step": "Bước 3: Thay $S$ trong $\\rho$ bằng hai lược đồ $S_1 = X \\cup Y$ và $S_2 = S \\setminus Y$.",
+        "explanation": "Vì $S_1 \\cap S_2 = X$ và $X \\to Y$ suy ra $S_1 \\subseteq (S_1 \\cap S_2)^+$, theo Hệ quả Định lý tách đôi (slide C4 trang 34), phép tách này luôn không mất mát thông tin."
+      },
+      {
+        "step": "Bước 4: Lặp lại từ Bước 1 cho tới khi không còn lược đồ nào vi phạm BCNF.",
+        "explanation": "Thứ tự chọn PTH vi phạm có thể cho ra các phép tách BCNF hợp lệ khác nhau."
+      }
+    ],
+    "pseudocode": "rho := { U }\nwhile exists S in rho that violates BCNF wrt projection(F, S):\n  pick non-trivial (X -> Y) in projection(F, S) with X ∩ Y = ∅ and X not superkey of S\n  S1 := X ∪ Y\n  S2 := S \\ Y\n  rho := (rho \\ {S}) ∪ {S1, S2}\nreturn rho"
+  },
+  "workedExamples": [
+    {
+      "id": "ex-bcnf-decomp-custom-lose-fd",
+      "title": "Ví dụ 1 (Tự biên soạn): Tách R(A, B, C) về BCNF làm mất PTH",
+      "origin": "custom_example",
+      "difficulty": "basic",
+      "problem": "Cho $R(A, B, C)$ với $F = \\{AB \\to C,\\ C \\to B\\}$ (đã biết ở Bài 17 rằng $R$ đạt 3NF nhưng chưa đạt BCNF). Hãy tách $R$ về BCNF và nhận xét về tính bảo toàn PTH.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["C"], "rhs": ["B"] }
+        ]
+      },
+      "steps": [
+        "1. Bắt đầu với $S = \\{A, B, C\\}$. Các khóa là $AB$ và $AC$.",
+        "2. PTH vi phạm BCNF duy nhất là $C \\to B$ (vì $C^+ = \\{B, C\\} \\neq \\{A, B, C\\}$).",
+        "3. Tách theo $C \\to B$: $S_1 = \\{B, C\\}$ (khóa $C$, đạt BCNF) và $S_2 = \\{A, B, C\\} \\setminus \\{B\\} = \\{A, C\\}$ (chỉ có 2 thuộc tính, không có PTH không tầm thường trên $\\{A, C\\}$, đạt BCNF).",
+        "4. Kiểm tra kết nối không mất mát: $S_1 \\cap S_2 = \\{C\\} \\to \\{B\\} = S_1 \\setminus S_2$ $\\implies$ **Lossless**.",
+        "5. Kiểm tra bảo toàn PTH: $\\Pi_{BC}(F) = \\{C \\to B\\}$, $\\Pi_{AC}(F) = \\emptyset$. Từ $\\{C \\to B\\}$ không suy ra được $AB \\to C$ $\\implies$ **Không bảo toàn PTH**!"
+      ],
+      "conclusion": "Phép tách BCNF là $\\rho = \\{BC,\\ AC\\}$ (đạt BCNF, không mất mát thông tin, nhưng mất $AB \\to C$).",
+      "verificationNote": "Đã kiểm chứng bằng `decomposeToBCNF` (`isLossless: true`, `isDepPreserving: false`, `allSubSchemasSatisfyTargetNf: true`)."
+    },
+    {
+      "id": "ex-bcnf-decomp-custom-2step",
+      "title": "Ví dụ 2 (Tự biên soạn): Tách BCNF 2 bước trên R(A, B, C, D)",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $R(A, B, C, D)$ với $F = \\{A \\to B,\\ B \\to C\\}$. Hãy tách $R$ về BCNF.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["B"], "rhs": ["C"] }
+        ]
+      },
+      "steps": [
+        "1. Tìm khóa của $R$: $TN = \\{A, D\\}$ (vì $D$ đứng ngoài $F$, $A$ chỉ ở vế trái). $(AD)^+ = \\{A, B, C, D\\} = U \\implies$ khóa duy nhất là $AD$.",
+        "2. PTH $A \\to B$ vi phạm BCNF (vì $(A)^+ = \\{A, B, C\\} \\neq U$, thiếu $D$).",
+        "3. **Bước tách 1**: Xét bao đóng vế trái vi phạm $A^+_F = \\{A, B, C\\}$, tách $R$ theo $A \\to BC$ thành $R_1(ABC)$ và $R_2(AD)$ (khóa của $R_2$ là $AD$, không còn PTH không tầm thường trên $AD$ nên $R_2$ đạt BCNF).",
+        "4. **Bước tách 2**: Xét $R_1(ABC)$ với hình chiếu $\\Pi_{ABC}(F) = \\{A \\to B,\\ B \\to C\\}$. Khóa của $R_1$ là $A$, nên $B \\to C$ vi phạm BCNF. Tách $R_1$ theo $B \\to C$ thành $R_{11}(BC)$ và $R_{12}(AB)$ — cả hai đều có 2 thuộc tính nên đạt BCNF. (Lưu ý: nếu ở Bước 1 chỉ tách theo $A \\to B$ thành $AB$ và $ACD$, thì trên $ACD$ vẫn còn PTH ẩn $A \\to C \\in \\Pi_{ACD}(F)$, cần tách tiếp $ACD$ thành $AC$ và $AD$)."
+      ],
+      "conclusion": "Các phép tách BCNF hợp lệ gồm $\\{AD, BC, AB\\}$ (nếu tách theo $A \\to BC$ rồi $B \\to C$, vừa lossless vừa bảo toàn $F$) hoặc $\\{AB, AC, AD\\}$ (nếu tách $A \\to B$ trước, lossless nhưng mất $B \\to C$).",
+      "verificationNote": "Đã kiểm chứng nhánh `{AD, BC, AB}` qua `decomposeToBCNF` (`isLossless: true`, `isDepPreserving: true`, `allSubSchemasSatisfyTargetNf: true`)."
+    }
+  ],
+  "commonMistakes": [
+    "**Quên tính hình chiếu $\\Pi_S(F)$ trên lược đồ con $S$ ở Bước 1**: Như thấy ở Ví dụ 2, nếu tách $A \\to B$ ra khỏi $R(ABCD)$ còn lại $S_2(ACD)$ mà không tính $\\Pi_{ACD}(F)$, ta sẽ bỏ sót $A \\to C \\in \\Pi_{ACD}(F)$ và để lọt một bảng chưa đạt BCNF!",
+    "**Nhầm rằng BCNF luôn bảo toàn PTH như 3NF**: Thực tế không thể luôn đạt đồng thời BCNF và bảo toàn PTH (Ví dụ 1 là minh chứng kinh điển)."
+  ],
+  "quickRevision": {
+    "definition": "Tách nhị phân đệ quy theo PTH vi phạm $X \\to Y$ ($X \\cap Y = \\emptyset$, $X$ không là siêu khóa của $S$) thành $S_1 = XY$ và $S_2 = S \\setminus Y$.",
+    "formulas": [
+      {
+        "label": "Bước tách BCNF bảo toàn thông tin",
+        "latex": "S \\longrightarrow S_1(XY),\\quad S_2(S \\setminus Y)"
+      }
+    ],
+    "algorithmSteps": [
+      "Chọn bảng con $S$ có $X \\to Y \\in \\Pi_S(F)$ vi phạm BCNF.",
+      "Tách $S$ thành $XY$ và $S \\setminus Y$.",
+      "Lặp tới khi mọi bảng con đạt BCNF."
+    ],
+    "keyTips": [
+      "Luôn kiểm tra vi phạm trên hình chiếu $\\Pi_S(F)$, không chỉ nhìn $F$ gốc.",
+      "Trong thiết kế thực tế: nếu bắt buộc bảo toàn mọi PTH không cần JOIN, hãy dùng Tổng hợp 3NF; nếu ưu tiên triệt tiêu hoàn toàn dư thừa từ PTH, dùng BCNF."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [34, 39],
+      "contentType": "slide_course",
+      "note": "Trang 34 cung cấp hệ quả Định lý tách đôi (nền tảng tách nhị phân); trang 39 liệt kê BCNF; thuật toán tách BCNF là kiến thức bổ sung."
+    },
+    {
+      "materialId": "slide-hust-08-norm",
+      "title": "08_Normalization.pdf (Slide it3090(e))",
+      "pages": [20, 22],
+      "contentType": "supplementary",
+      "note": "Đối chiếu phạm vi: 08_Normalization dừng ở 3NF."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-nf", "k-ch4-lossless-join", "k-ch4-synthesis-3nf"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 và Ví dụ 2 bằng `decomposeToBCNF` trong FD Engine; gắn nhãn supplementary đúng phạm vi slide."
+  }
+}

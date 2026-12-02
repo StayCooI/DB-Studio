@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-chase",
+  "topicId": "k-ch4-chase",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Phép tách & Kết nối",
+  "order": 11,
+  "examPriority": "core_exam",
+  "title": "Thuật toán 5 (Chase) kiểm tra kết nối không mất mát",
+  "summary": "Lập bảng ký hiệu aⱼ / bᵢⱼ, quy tắc đồng nhất ưu tiên aⱼ (và b có chỉ số dòng nhỏ hơn), xử lý nhiều dòng toàn a — trọng tâm Câu 6 & Câu 2 đề GK2.",
+  "keywords": [
+    "thuat toan 5",
+    "chase",
+    "bang a b",
+    "aj bij",
+    "ket noi khong mat mat",
+    "hang toan a"
+  ],
+  "learningObjectives": [
+    "Khởi tạo chính xác bảng Chase $k$ hàng (ứng với $R_1, \\dots, R_k$) và $n$ cột (ứng với $A_1, \\dots, A_n$) bằng $a_j$ và $b_{ij}$.",
+    "Thực hiện đúng bước đồng nhất khi có ít nhất 2 dòng trùng giá trị trên vế trái $X$ của một $X \\to Y \\in F$, bao gồm quy tắc ưu tiên $a_j$ và quy tắc đồng nhất các ký hiệu $b_{ij}$ cùng cột.",
+    "Nhận diện đầy đủ **tất cả các dòng toàn $a$** (1-based) khi thuật toán kết thúc và phát hiện trường hợp mất mát thông tin khi đạt điểm cố định mà không có dòng nào toàn $a$."
+  ],
+  "prerequisites": ["k-ch4-lossless-join"],
+  "intuitiveExplanation": "Khi tách một bảng thành 3, 4 hoặc 5 bảng con, ta không thể dùng Định lý tách đôi được nữa. **Thuật toán 5 (Chase)** kiểm tra bằng một bảng mô phỏng thông minh.\n\nMỗi hàng $i$ đại diện cho lược đồ con $R_i$. Cột nào thuộc $R_i$ ta điền giá trị chuẩn $a_j$ (biết chắc giá trị đúng), cột nào vắng mặt ta điền ẩn $b_{ij}$ (giá trị chưa biết riêng của hàng $i$). Mỗi khi hai hàng giống hệt nhau ở vế trái $X$ của một quy tắc $X \\to Y$, quy luật hàm ép hai hàng đó phải giống nhau ở cột $Y$: nếu một bên đã là chuẩn $a_j$, bên kia được nâng cấp thành $a_j$; nếu cả hai đều là $b$, ta hợp nhất chúng về cùng một ký hiệu $b$ có chỉ số hàng nhỏ hơn để truyền tiếp cho các bước sau.\n\nNếu cuối cùng có ít nhất một hàng toàn $a_1, a_2, \\dots, a_n$, điều đó chứng minh được phép tách **không mất mát thông tin**!",
+  "formalDefinition": {
+    "text": "Cho lược đồ quan hệ $R(A_1, A_2, \\dots, A_n)$, tập phụ thuộc hàm $F$, và phép tách $\\rho = \\{R_1, R_2, \\dots, R_k\\}$ với $\\bigcup_{i=1}^k R_i = \\{A_1, \\dots, A_n\\}$.\n\nBảng Chase $T$ kích thước $k \\times n$ được khởi tạo tại mỗi ô $(i, j)$ (hàng $i \\in \\{1..k\\}$, cột $j \\in \\{1..n\\}$):\n$$T[i, j] = \\begin{cases} a_j & \\text{nếu } A_j \\in R_i \\\\ b_{ij} & \\text{nếu } A_j \\notin R_i \\end{cases}$$\n\nSau khi lặp đóng với mọi $X \\to Y \\in F$, phép tách $\\rho$ **không mất mát thông tin** khi và chỉ khi tồn tại ít nhất một hàng $i$ sao cho $\\forall j \\in \\{1..n\\},\\ T[i, j] = a_j$.",
+    "formulas": [
+      {
+        "label": "Khởi tạo ô (i, j) của bảng Chase",
+        "latex": "T[i, j] = \\begin{cases} a_j & \\text{nếu } A_j \\in R_i \\\\ b_{ij} & \\text{nếu } A_j \\notin R_i \\end{cases}"
+      },
+      {
+        "label": "Điều kiện kết luận không mất mát",
+        "latex": "\\exists i \\in \\{1..k\\},\\ \\forall j \\in \\{1..n\\}:\\ T[i, j] = a_j"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Thuật toán 5 (Chase): Kiểm tra tính không mất mát thông tin của phép tách",
+    "input": "Lược đồ R(A₁, ..., Aₙ), tập F, và phép tách ρ = {R₁, ..., Rₖ}.",
+    "output": "Kết luận không mất mát thông tin (kèm các chỉ số hàng toàn a) hay mất mát thông tin.",
+    "stoppingCondition": "Khi duyệt hết toàn bộ F mà bảng không còn ô nào thay đổi giá trị (điểm cố định), hoặc khi có thể dừng sớm nếu đề chỉ hỏi kết luận có/không mà đã xuất hiện một hàng toàn aⱼ.",
+    "steps": [
+      {
+        "step": "Bước 1 (Khởi tạo bảng): Lập bảng $k$ hàng (ứng với $R_1 \\dots R_k$) và $n$ cột (ứng với $A_1 \\dots A_n$). Điền $a_j$ nếu $A_j \\in R_i$, ngược lại điền $b_{ij}$.",
+        "explanation": "Giữ đúng thứ tự $R_1, R_2, \\dots, R_k$ đề cho để đánh số dòng 1-based chính xác."
+      },
+      {
+        "step": "Bước lặp (Xét $f = X \\to Y \\in F$): Tìm tất cả các nhóm hàng có giá trị giống hệt nhau trên mọi cột thuộc $X$ ($t_1[X] = t_2[X] = \\dots$).",
+        "explanation": "Hai hàng có $b_{12}$ và $b_{32}$ khác nhau thì KHÔNG khớp; chỉ khớp khi cả hai cùng có $a_j$ hoặc cùng có một ký hiệu $b$ đã đồng nhất trước đó."
+      },
+      {
+        "step": "Đồng nhất trên cột thuộc $Y$: Với mỗi cột $A_m \\in Y$ của nhóm hàng vừa khớp, chọn giá trị đại diện chung theo thứ tự ưu tiên: (1) nếu có ít nhất một ô chứa $a_m$ thì đổi tất cả thành $a_m$; (2) ngược lại (đều là các $b_{pm}$) thì đổi tất cả thành $b$ có chỉ số hàng nhỏ nhất.",
+        "explanation": "Không được bỏ qua trường hợp đồng nhất các $b_{ij}$ với nhau — đôi khi chính bước đổi $b_{22} \\to b_{12}$ lại mở khóa cho một PTH ở bước kế tiếp!"
+      },
+      {
+        "step": "Bước cuối: Khi bảng ổn định (không đổi thêm được nữa), kiểm tra xem có hàng nào gồm toàn $a_1, a_2, \\dots, a_n$ hay không. Nếu có $\\implies$ Không mất mát thông tin (ghi rõ các hàng toàn $a$); ngược lại $\\implies$ Mất mát thông tin.",
+        "explanation": "Lưu ý: Khi chạy đến điểm cố định, có thể xuất hiện **nhiều hơn một hàng toàn $a$**."
+      }
+    ],
+    "pseudocode": "T := init_chase_matrix(U, decomposition)\nrepeat\n  changed := false\n  for each (X -> Y) in F:\n    group rows having identical tuple on X\n    for each group with size >= 2:\n      for each attr A_m in Y:\n        target := 'a_m' if any row in group has 'a_m' else min_row_b_symbol\n        update all rows in group at A_m to target\nuntil not changed\nreturn all row indices i where row i == [a_1..a_n]",
+    "conventionNote": "Trên đề thi GK2 thầy Khang (trang 4–5 Câu 6) thường hỏi cụ thể: \"thì có hàng số mấy toàn giá trị $a$?\". Nếu đề yêu cầu chỉ ra hàng toàn $a$, nên chạy đủ đến khi bảng ổn định (hoặc kiểm tra cẩn thận) để không bỏ sót hàng nào nếu có nhiều hàng toàn $a$."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-chase-slide-p36",
+      "title": "Ví dụ 1 (Slide C4 trang 36): Phép tách 4 lược đồ có tới 2 hàng toàn a",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho $R(A, B, C, D)$, $F = \\{A \\to C,\\ B \\to C,\\ CD \\to B,\\ C \\to D\\}$ và phép tách $\\rho = (AB,\\ BD,\\ ABC,\\ BCD)$. Kiểm tra bằng Thuật toán 5.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["C"] },
+          { "lhs": ["B"], "rhs": ["C"] },
+          { "lhs": ["C", "D"], "rhs": ["B"] },
+          { "lhs": ["C"], "rhs": ["D"] }
+        ]
+      },
+      "decomposition": [
+        ["A", "B"],
+        ["B", "D"],
+        ["A", "B", "C"],
+        ["B", "C", "D"]
+      ],
+      "tables": [
+        {
+          "caption": "Bảng 1: Khởi tạo (4 hàng, 4 cột)",
+          "columns": ["Lược đồ", "A", "B", "C", "D"],
+          "rows": [
+            ["R1(AB)", "a1", "a2", "b13", "b14"],
+            ["R2(BD)", "b21", "a2", "b23", "a4"],
+            ["R3(ABC)", "a1", "a2", "a3", "b34"],
+            ["R4(BCD)", "b41", "a2", "a3", "a4"]
+          ]
+        },
+        {
+          "caption": "Bảng 2: Sau A → C (hàng 1, 3) và B → C (cả 4 hàng đều có a2)",
+          "columns": ["Lược đồ", "A", "B", "C", "D"],
+          "rows": [
+            ["R1(AB)", "a1", "a2", "a3", "b14"],
+            ["R2(BD)", "b21", "a2", "a3", "a4"],
+            ["R3(ABC)", "a1", "a2", "a3", "b34"],
+            ["R4(BCD)", "b41", "a2", "a3", "a4"]
+          ]
+        },
+        {
+          "caption": "Bảng 3 (Điểm cố định): Sau C → D (cả 4 hàng đều có C = a3)",
+          "columns": ["Lược đồ", "A", "B", "C", "D"],
+          "rows": [
+            ["R1(AB)", "a1", "a2", "a3", "a4"],
+            ["R2(BD)", "b21", "a2", "a3", "a4"],
+            ["R3(ABC)", "a1", "a2", "a3", "a4"],
+            ["R4(BCD)", "b41", "a2", "a3", "a4"]
+          ]
+        }
+      ],
+      "steps": [
+        "1. Khởi tạo bảng 4×4 như Bảng 1.",
+        "2. Xét $A \\to C$: hàng 1 và hàng 3 cùng có $A = a_1$, đồng nhất cột $C$ thành $a_3$ (thay $b_{13} \\to a_3$).",
+        "3. Xét $B \\to C$: cả 4 hàng cùng có $B = a_2$, đồng nhất cột $C$ thành $a_3$ (thay $b_{23} \\to a_3$). Thu được Bảng 2.",
+        "4. Xét $C \\to D$: lúc này cả 4 hàng đều có $C = a_3$, mà hàng 2 và hàng 4 có $D = a_4$, nên thay $b_{14} \\to a_4$ và $b_{34} \\to a_4$. Thu được Bảng 3.",
+        "5. Quan sát Bảng 3: **Cả hàng 1 ($R_1$) và hàng 3 ($R_3$)** đều chứa toàn $a_1, a_2, a_3, a_4$!"
+      ],
+      "conclusion": "Phép tách không mất mát thông tin; các hàng toàn $a$ là **hàng 1 và hàng 3**.",
+      "verificationNote": "Đã kiểm chứng bằng `testLosslessJoinChase` trong FD Engine (`isLossless: true`, `allARowNumbers1Based: [1, 3]`)."
+    },
+    {
+      "id": "ex-chase-custom-bunify",
+      "title": "Ví dụ 2 (Tự biên soạn mức đề thi): Đồng nhất ký hiệu bᵢⱼ mở khóa hàng toàn a",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $R(A, B, C, D, E)$, $F = \\{A \\to B,\\ B \\to E,\\ E \\to D,\\ D \\to C,\\ CD \\to B\\}$ và phép tách $\\rho = (AC,\\ AE,\\ ED,\\ BD)$. Kiểm tra tính không mất mát thông tin bằng Thuật toán 5.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["B"], "rhs": ["E"] },
+          { "lhs": ["E"], "rhs": ["D"] },
+          { "lhs": ["D"], "rhs": ["C"] },
+          { "lhs": ["C", "D"], "rhs": ["B"] }
+        ]
+      },
+      "decomposition": [
+        ["A", "C"],
+        ["A", "E"],
+        ["E", "D"],
+        ["B", "D"]
+      ],
+      "tables": [
+        {
+          "caption": "Bảng khởi tạo (5 thuộc tính, 4 lược đồ)",
+          "columns": ["Lược đồ", "A", "B", "C", "D", "E"],
+          "rows": [
+            ["R1(AC)", "a1", "b12", "a3", "b14", "b15"],
+            ["R2(AE)", "a1", "b22", "b23", "b24", "a5"],
+            ["R3(ED)", "b31", "b32", "b33", "a4", "a5"],
+            ["R4(BD)", "b41", "a2", "b43", "a4", "b45"]
+          ]
+        },
+        {
+          "caption": "Bảng sau vòng lặp Chase (điểm cố định)",
+          "columns": ["Lược đồ", "A", "B", "C", "D", "E"],
+          "rows": [
+            ["R1(AC)", "a1", "a2", "a3", "a4", "a5"],
+            ["R2(AE)", "a1", "a2", "a3", "a4", "a5"],
+            ["R3(ED)", "b31", "a2", "a3", "a4", "a5"],
+            ["R4(BD)", "b41", "a2", "a3", "a4", "a5"]
+          ]
+        }
+      ],
+      "steps": [
+        "1. Khởi tạo bảng 4×5.",
+        "2. Xét $A \\to B$: hàng 1 và hàng 2 cùng có $A = a_1$. Chưa có $a_2$ ở cột $B$, nhưng phải đồng nhất $b_{22} \\to b_{12}$ (giữ chỉ số hàng nhỏ hơn 1).",
+        "3. Xét $B \\to E$: nhờ bước trên, hàng 1 và hàng 2 cùng có $B = b_{12}$! Mà hàng 2 có $E = a_5$, nên thay $b_{15} \\to a_5$.",
+        "4. Xét $E \\to D$: hàng 1, 2, 3 cùng có $E = a_5$ (hàng 3 có $D = a_4$) $\\implies$ thay $b_{14}, b_{24} \\to a_4$.",
+        "5. Xét $D \\to C$: cả 4 hàng cùng có $D = a_4$ (hàng 1 có $C = a_3$) $\\implies$ thay $b_{23}, b_{33}, b_{43} \\to a_3$.",
+        "6. Xét $CD \\to B$: cả 4 hàng cùng có $(C, D) = (a_3, a_4)$ (hàng 4 có $B = a_2$) $\\implies$ thay $b_{12}$ (ở hàng 1, 2) và $b_{32} \\to a_2$.",
+        "7. Lặp lại $B \\to E$: hàng 4 có $B = a_2$ nên $b_{45} \\to a_5$. Bảng đạt điểm cố định."
+      ],
+      "conclusion": "Phép tách không mất mát thông tin; **hàng 1 và hàng 2** đều trở thành toàn $a$.",
+      "verificationNote": "Đã kiểm chứng từng bước 1..6 và ma trận cuối bằng `testLosslessJoinChase` (`allARowNumbers1Based: [1, 2]`)."
+    },
+    {
+      "id": "ex-chase-slide-p54-b8",
+      "title": "Ví dụ 3 (Bài tập Slide trang 54 - Bài 8): Phép tách mất mát thông tin",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho $R = ABCDE$, $F = \\{AB \\to C,\\ C \\to E,\\ C \\to D,\\ AB \\to E\\}$ và phép tách $r_1 = ABC,\\ r_2 = AD,\\ r_3 = DE$. Phép tách này có bảo toàn thông tin không?",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["C"], "rhs": ["E"] },
+          { "lhs": ["C"], "rhs": ["D"] },
+          { "lhs": ["A", "B"], "rhs": ["E"] }
+        ]
+      },
+      "decomposition": [
+        ["A", "B", "C"],
+        ["A", "D"],
+        ["D", "E"]
+      ],
+      "tables": [
+        {
+          "caption": "Bảng Chase khởi tạo (cũng là điểm cố định)",
+          "columns": ["Lược đồ", "A", "B", "C", "D", "E"],
+          "rows": [
+            ["r1(ABC)", "a1", "a2", "a3", "b14", "b15"],
+            ["r2(AD)", "a1", "b22", "b23", "a4", "b25"],
+            ["r3(DE)", "b31", "b32", "b33", "a4", "a5"]
+          ]
+        }
+      ],
+      "steps": [
+        "1. Lập bảng 3×5 như trên.",
+        "2. Kiểm tra $AB \\to C$: không có 2 hàng nào cùng khớp cả $(A, B)$ (chỉ hàng 1 có $a_1, a_2$).",
+        "3. Kiểm tra $C \\to E$ và $C \\to D$: cột $C$ là $a_3, b_{23}, b_{33}$ đôi một khác nhau.",
+        "4. Kiểm tra $AB \\to E$: không khớp cặp hàng nào.",
+        "5. Thuật toán dừng ngay tại điểm cố định: không có hàng nào toàn $a$."
+      ],
+      "conclusion": "Phép tách **mất mát thông tin** (lossy).",
+      "verificationNote": "Đã kiểm chứng bằng `testLosslessJoinChase` (`isLossless: false`, `allARowNumbers1Based: []`)."
+    }
+  ],
+  "commonMistakes": [
+    "**Quên đồng nhất các ký hiệu $b_{ij}$ với nhau**: Nghĩ rằng chỉ đổi $b \\to a$ mới quan trọng; thực tế không đổi $b_{22} \\to b_{12}$ sẽ làm hỏng phép suy diễn dây chuyền như Ví dụ 2.",
+    "**Chỉ nhìn cặp hàng chưa có đủ cột vế trái**: Ví dụ thấy 2 hàng cùng $A$ rồi áp dụng $AB \\to C$ dù cột $B$ ở hai hàng khác nhau.",
+    "**Nhầm lẫn giữa các hàng toàn $a$**: Dừng sớm ngay khi thấy hàng 3 toàn $a$ nên bỏ sót hàng 1 cũng toàn $a$."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi làm Câu 6 (hoặc Câu 2 đề 2021.2) dùng Thuật toán 5:",
+    "templateLines": [
+      "1. Lập bảng Chase gồm $k$ hàng ($R_1 \\dots R_k$) và $n$ cột ($A_1 \\dots A_n$), điền $a_j$ nếu $A_j \\in R_i$, ngược lại điền $b_{ij}$.",
+      "2. Ghi rõ từng bước cập nhật: Áp dụng PTH $X \\to Y$ cho các hàng $\\dots$ (cùng $X = \\dots$) $\\Rightarrow$ thay ô $(\\dots)$ bằng $\\dots$",
+      "3. Khi không biến đổi thêm được nữa (hoặc kiểm tra đủ mọi hàng): kết luận có hàng số $\\dots$ toàn $a_j$ $\\Rightarrow$ không mất mát thông tin (hoặc không có hàng nào toàn $a_j$ $\\Rightarrow$ mất mát thông tin)."
+    ],
+    "note": "Nếu đề chỉ hỏi \"hàng số mấy toàn giá trị a?\", kiểm tra đánh số hàng từ 1 đúng theo thứ tự phép tách trong đề."
+  },
+  "quickRevision": {
+    "definition": "Khởi tạo $T[i,j] = a_j$ nếu $A_j \\in R_i$, ngược lại $b_{ij}$. Lặp đồng nhất trên $Y$ cho các hàng trùng $X$ (ưu tiên $a_j$, nếu đều là $b$ chọn chỉ số hàng nhỏ hơn). Không mất mát $\\iff \\exists$ hàng toàn $a_j$.",
+    "formulas": [
+      {
+        "label": "Khởi tạo bảng Chase",
+        "latex": "T[i,j] = \\begin{cases} a_j & A_j \\in R_i \\\\ b_{ij} & A_j \\notin R_i \\end{cases}"
+      }
+    ],
+    "algorithmSteps": [
+      "Lập bảng $k$ hàng $\\times$ $n$ cột.",
+      "Với mỗi $X \\to Y \\in F$, gộp các hàng trùng toàn bộ $X$ và đồng nhất cột $Y$ (ưu tiên $a_j$, sau đó tới $b$ có chỉ số dòng nhỏ nhất).",
+      "Lặp tới điểm cố định; kết luận không mất mát nếu có ít nhất 1 hàng toàn $a_j$."
+    ],
+    "keyTips": [
+      "Đừng quên đồng nhất hai ký hiệu $b$ khác nhau trên cột $Y$ khi không có $a_j$.",
+      "Một bảng có thể có nhiều hơn một hàng toàn $a_j$."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [35, 36, 54],
+      "contentType": "slide_course",
+      "note": "Thuật toán 5 (p.35), Ví dụ bảng 4×4 (p.36), Bài 7–8 (p.54)."
+    },
+    {
+      "materialId": "exam-khang-gk",
+      "title": "Database - giữa kì thầy Khang.pdf",
+      "pages": [4, 5, 8],
+      "contentType": "exam_scope",
+      "note": "Trọng tâm Câu 6 (p.4–5) và Câu 2 (p.8)."
+    }
+  ],
+  "discrepancyNotes": [
+    {
+      "title": "Slide C4 trang 36 thiếu hàng 1 trong câu kết luận",
+      "slidePage": 36,
+      "slideClaim": "Slide viết \"Vậy, có hàng 3 có toàn các giá trị aⱼ\" dù ở Bảng 3 ngay bên dưới chính slide cũng tô đỏ ô (1,4) thành a₄.",
+      "verifiedTruth": "Tại điểm cố định trên Bảng 3, CẢ HÀNG 1 (R₁ = AB) VÀ HÀNG 3 (R₃ = ABC) đều gồm toàn [a₁, a₂, a₃, a₄].",
+      "explanation": "Vì ở Bảng 2 hàng 1 đã có C = a₃, khi áp dụng C → D thì cả hàng 1 và hàng 3 đều được đổi cột D thành a₄. Đáp án chính xác cho tất cả các hàng toàn a là {1, 3}."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-lossless-join", "k-ch4-dep-preservation", "k-ch4-synthesis-3nf"],
+  "relatedQuestionIds": ["demo-ch4-chase"],
+  "interactiveDemo": {
+    "kind": "chase",
+    "presets": [
+      {
+        "label": "Slide C4 p.36: R(ABCD), ρ=(AB, BD, ABC, BCD)",
+        "attributes": ["A", "B", "C", "D"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["C"] },
+          { "lhs": ["B"], "rhs": ["C"] },
+          { "lhs": ["C", "D"], "rhs": ["B"] },
+          { "lhs": ["C"], "rhs": ["D"] }
+        ],
+        "decomposition": [
+          ["A", "B"],
+          ["B", "D"],
+          ["A", "B", "C"],
+          ["B", "C", "D"]
+        ]
+      },
+      {
+        "label": "Ví dụ đồng nhất bᵢⱼ: R(ABCDE), ρ=(AC, AE, ED, BD)",
+        "attributes": ["A", "B", "C", "D", "E"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["B"], "rhs": ["E"] },
+          { "lhs": ["E"], "rhs": ["D"] },
+          { "lhs": ["D"], "rhs": ["C"] },
+          { "lhs": ["C", "D"], "rhs": ["B"] }
+        ],
+        "decomposition": [
+          ["A", "C"],
+          ["A", "E"],
+          ["E", "D"],
+          ["B", "D"]
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng cả 3 ví dụ bằng `testLosslessJoinChase` và ghi nhận discrepancy slide p.36."
+  }
+}

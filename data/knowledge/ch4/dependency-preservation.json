@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-dep-preservation",
+  "topicId": "k-ch4-dep-preservation",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Phép tách & Kết nối",
+  "order": 13,
+  "examPriority": "core_exam",
+  "title": "Bảo toàn phụ thuộc hàm & Phân biệt với Lossless Join",
+  "summary": "Kiểm tra phép tách có bảo toàn tập PTH ((F₁ ∪ ... ∪ Fₖ)⁺ = F⁺) hay không và chứng minh hai tính chất lossless vs bảo toàn PTH độc lập với nhau.",
+  "keywords": [
+    "bao toan phu thuoc ham",
+    "dependency preservation",
+    "hinh chieu",
+    "mat mat thong tin",
+    "trac nghiem GK2"
+  ],
+  "learningObjectives": [
+    "Phát biểu điều kiện phép tách $\\rho = \\{R_1, \\dots, R_k\\}$ bảo toàn tập phụ thuộc hàm $F$: $(F_1 \\cup F_2 \\cup \\dots \\cup F_k)^+ = F^+$.",
+    "Kiểm tra nhanh từng $X \\to Y \\in F$ xem có suy ra được từ hợp các hình chiếu $\\bigcup F_i$ hay không (không cần tính toàn bộ hình chiếu nếu dùng thuật toán kiểm tra trực tiếp).",
+    "Phân biệt rạch ròi 4 tình huống kết hợp giữa **Bảo toàn thông tin** và **Bảo toàn PTH** (giải quyết Câu 3 đề GK2 2021.2)."
+  ],
+  "prerequisites": ["k-ch4-lossless-join", "k-ch4-projection"],
+  "intuitiveExplanation": "Nếu một ràng buộc ban đầu (như `AB -> C`) bị xé lẻ qua nhiều bảng khác nhau mà không thể suy diễn lại từ các ràng buộc nằm gọn trong từng bảng con, mỗi lần người dùng `INSERT/UPDATE` hệ thống buộc phải `JOIN` nhiều bảng mới kiểm tra được ràng buộc — cực kỳ chậm.\n\nPhép tách gọi là **bảo toàn phụ thuộc hàm** nếu gom tất cả các ràng buộc trên từng bảng con lại ($G = F_1 \\cup \\dots \\cup F_k$), ta vẫn suy diễn lại được **100% tập $F$ ban đầu**.\n\nĐiểm hay bị nhầm nhất trong đề thi: **Bảo toàn thông tin (lossless)** và **Bảo toàn PTH (dependency-preserving)** là hai tính chất **độc lập nhau** — có cái này không suy ra cái kia!",
+  "formalDefinition": {
+    "text": "Cho lược đồ $R(U)$, tập phụ thuộc hàm $F$, và phép tách $\\rho = \\{R_1(U_1), \\dots, R_k(U_k)\\}$. Gọi $F_i = \\Pi_{U_i}(F)$ là hình chiếu của $F$ lên $R_i$.\nPhép tách $\\rho$ gọi là **bảo toàn tập phụ thuộc hàm $F$** nếu:\n$$(F_1 \\cup F_2 \\cup \\dots \\cup F_k)^+ = F^+$$\n(Vì mọi $F_i \\subseteq F^+$ nên hiển nhiên $(F_1 \\cup \\dots \\cup F_k)^+ \\subseteq F^+$; do đó chỉ cần kiểm tra chiều ngược lại: mọi $X \\to Y \\in F$ đều thuộc $(F_1 \\cup \\dots \\cup F_k)^+$).",
+    "formulas": [
+      {
+        "label": "Điều kiện bảo toàn phụ thuộc hàm",
+        "latex": "\\left(\\bigcup_{i=1}^{k} \\Pi_{U_i}(F)\\right)^+ = F^+"
+      },
+      {
+        "label": "Kiểm tra trực tiếp không cần liệt kê hết Fᵢ",
+        "latex": "\\forall (X \\to Y) \\in F:\\quad Y \\subseteq \\text{Closure}_{\\rho}(X, F)"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Hai cách kiểm tra phép tách bảo toàn phụ thuộc hàm",
+    "input": "R(U), tập F, và phép tách ρ = {R₁(U₁), ..., Rₖ(Uₖ)}.",
+    "output": "Kết luận bảo toàn PTH hay không (kèm các PTH của F bị mất nếu không bảo toàn).",
+    "stoppingCondition": "Mọi PTH trong F đều kiểm tra đạt (bảo toàn) hoặc tìm được 1 PTH trong F không suy diễn được từ hợp các hình chiếu (không bảo toàn).",
+    "steps": [
+      {
+        "step": "Cách 1 (Theo định nghĩa hình chiếu): Tính từng hình chiếu $F_i = \\Pi_{U_i}(F)$, lập $G = F_1 \\cup \\dots \\cup F_k$. Với mỗi $(X \\to Y) \\in F$, kiểm tra $Y \\subseteq X^+_G$.",
+        "explanation": "Rất rõ ràng khi $k$ nhỏ và mỗi $R_i$ có 2–3 thuộc tính (như câu trắc nghiệm đề GK2)."
+      },
+      {
+        "step": "Cách 2 (Thuật toán tính nhanh $Z = \\text{Closure}_\\rho(X, F)$ không cần liệt kê hết $\\Pi_{U_i}(F)$): Để kiểm tra một $X \\to Y \\in F$, khởi tạo $Z = X$; lặp: với mỗi $R_i$, tính $T = ((Z \\cap R_i)^+_F \\cap R_i)$ và gán $Z = Z \\cup T$ cho tới khi $Z$ không tăng. Nếu $Y \\subseteq Z$ thì $X \\to Y$ được bảo toàn!",
+        "explanation": "Cách 2 cực kỳ hữu ích khi một $R_i$ có 4–5 thuộc tính mà tính toàn bộ $\\Pi_{R_i}(F)$ quá dài."
+      }
+    ],
+    "pseudocode": "// Cách 2: Kiểm tra một f = (X -> Y) ∈ F\nZ := X\nrepeat\n  prev := Z\n  for each R_i in decomposition:\n    T := closure(Z ∩ R_i, F) ∩ R_i\n    Z := Z ∪ T\nuntil Z == prev\nreturn Y ⊆ Z"
+  },
+  "workedExamples": [
+    {
+      "id": "ex-deppres-slide-p38",
+      "title": "Ví dụ 1 (Slide C4 trang 38): So sánh 3 cặp ví dụ kinh điển",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Kiểm tra tính **bảo toàn PTH** và **không mất mát thông tin** cho 3 phép tách trên slide:\n1. $R(A,B,C),\\ F = \\{A \\to B, B \\to C, C \\to A\\}$, tách $(AB, BC)$.\n2. $R(A,B,C),\\ F = \\{AB \\to C, B \\to A\\}$, tách $(AB, BC)$.\n3. $R(A,B,C,D),\\ F = \\{A \\to B, C \\to D\\}$, tách $(AB, CD)$.",
+      "steps": [
+        "**Trường hợp 1**: $F_1 = \\Pi_{AB}(F) = \\{A \\to B, B \\to A\\}$ (vì $B \\to C \\to A$); $F_2 = \\Pi_{BC}(F) = \\{B \\to C, C \\to B\\}$ (vì $C \\to A \\to B$). Hợp $G = \\{A \\to B, B \\to A, B \\to C, C \\to B\\}$ suy được $C \\to B \\to A$. Giao $AB \\cap BC = B$ và $(B)^+ = ABC$. $\\implies$ **Bảo toàn thông tin VÀ Bảo toàn PTH**.",
+        "**Trường hợp 2**: $F_1 = \\Pi_{AB}(F) = \\{B \\to A\\}$; $F_2 = \\Pi_{BC}(F) = \\{B \\to C\\}$ (vì $B \\to A$ và $AB \\to C \\implies B \\to C$). Từ $G = \\{B \\to A, B \\to C\\}$: $(AB)^+_G = \\{A, B, C\\} \\ni C$ nên suy ra được $AB \\to C$! Và giao $B$ có $(B)^+ = ABC$. $\\implies$ **Bảo toàn thông tin VÀ Bảo toàn PTH**.",
+        "**Trường hợp 3**: $F_1 = \\{A \\to B\\}$, $F_2 = \\{C \\to D\\} \\implies$ **Bảo toàn PTH**, nhưng $AB \\cap CD = \\emptyset \\implies$ **Mất mát thông tin**!"
+      ],
+      "conclusion": "Bảo toàn PTH không đảm bảo không mất mát thông tin (Trường hợp 3), và ngược lại (như ví dụ tách $R(A,B,C)$ với $F = \\{AB \\to C, C \\to B\\}$ thành $AC, BC$: lossless nhưng mất $AB \\to C$).",
+      "verificationNote": "Đã kiểm chứng cả 3 trường hợp bằng `testDependencyPreservation` và `testBinaryLosslessJoin`."
+    },
+    {
+      "id": "ex-deppres-custom-lose-fd",
+      "title": "Ví dụ 2 (Tự biên soạn mức GK2): Phép tách lossless nhưng mất PTH",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $R(A, B, C)$ và $F = \\{AB \\to C,\\ C \\to B\\}$. Tách $R$ thành $R_1(AC)$ và $R_2(BC)$. Phép tách này có bảo toàn thông tin và bảo toàn PTH không?",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["C"], "rhs": ["B"] }
+        ]
+      },
+      "decomposition": [
+        ["A", "C"],
+        ["B", "C"]
+      ],
+      "steps": [
+        "1. **Kiểm tra bảo toàn thông tin (Định lý tách đôi)**: $R_1 \\cap R_2 = \\{C\\}$. Có $C \\to B \\in F$, tức $R_1 \\cap R_2 \\to R_2 \\setminus R_1$. Vậy phép tách **không mất mát thông tin**.",
+        "2. **Kiểm tra bảo toàn PTH**:",
+        "   - $\\Pi_{AC}(F)$: $(A)^+_F = A$, $(C)^+_F = CB \\implies \\Pi_{AC}(F) = \\emptyset$.",
+        "   - $\\Pi_{BC}(F)$: $(B)^+_F = B$, $(C)^+_F = CB \\implies \\Pi_{BC}(F) = \\{C \\to B\\}$.",
+        "   - Hợp $G = \\{C \\to B\\}$. Kiểm tra $AB \\to C$: $(AB)^+_G = \\{A, B\\} \\not\\ni C$!",
+        "   - Vậy $AB \\to C$ không thể suy diễn từ $G$."
+      ],
+      "conclusion": "Phép tách **Bảo toàn thông tin, nhưng KHÔNG bảo toàn tập phụ thuộc hàm** (mất $AB \\to C$).",
+      "verificationNote": "Đã kiểm chứng bằng `testBinaryLosslessJoin` (`true`) và `testDependencyPreservation` (`false`, `missingFds: [AB -> C]`)."
+    }
+  ],
+  "commonMistakes": [
+    "**Nhầm lẫn 2 tính chất**: Tưởng rằng cứ không mất mát thông tin thì đương nhiên bảo toàn PTH, hoặc cứ thấy từng PTH gốc nằm rải rác ở các bảng con thì không mất mát thông tin.",
+    "**Quên tính hình chiếu qua $F^+$** (Ví dụ trong Trường hợp 2 slide p.38, $B \\to C$ không nằm sẵn trong $F$ nhưng vẫn nằm trong $\\Pi_{BC}(F)$ nhờ $B \\to A$ và $AB \\to C$)."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi giải Câu 3 trắc nghiệm (đề 2021.2 p.8) hỏi cả Bảo toàn thông tin & Bảo toàn PTH:",
+    "templateLines": [
+      "1. Kiểm tra Bảo toàn thông tin trước (dùng Định lý tách đôi nếu $k=2$, hoặc Chase nếu $k \\ge 3$).",
+      "2. Kiểm tra Bảo toàn PTH: tìm hình chiếu $F_i$ trên từng $R_i$ (hoặc dùng vòng lặp $Z$) rồi kiểm tra mọi $f \\in F$ có suy được từ $\\bigcup F_i$ không.",
+      "3. Đối chiếu tổ hợp đúng trong 4 phương án A/B/C/D."
+    ],
+    "note": "Lưu ý kỹ các trường hợp mất bắc cầu khi $C \\to B$ hay $B \\to A$ tạo thành PTH ẩn trên một $R_i$."
+  },
+  "quickRevision": {
+    "definition": "Phép tách bảo toàn PTH khi $(\\bigcup \\Pi_{R_i}(F))^+ = F^+$. Lossless Join và Dependency Preservation là hai tính chất độc lập.",
+    "formulas": [
+      {
+        "label": "Bảo toàn PTH",
+        "latex": "(F_1 \\cup F_2 \\cup \\dots \\cup F_k)^+ = F^+"
+      }
+    ],
+    "algorithmSteps": [
+      "Tính các hình chiếu $F_i = \\Pi_{R_i}(F)$ (hoặc chạy kiểm tra $Z = X$ với $(Z \\cap R_i)^+_F \\cap R_i$).",
+      "Kiểm tra mọi $X \\to Y \\in F$ có thỏa $Y \\subseteq X^+_{\\bigcup F_i}$."
+    ],
+    "keyTips": [
+      "3NF luôn đạt được ĐỒNG THỜI lossless + bảo toàn PTH; BCNF luôn đạt được lossless nhưng KHÔNG phải lúc nào cũng bảo toàn được PTH."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [37, 38],
+      "contentType": "slide_course",
+      "note": "Định nghĩa bảo toàn PTH và 3 ví dụ đối chứng trang 38."
+    },
+    {
+      "materialId": "exam-khang-gk",
+      "title": "Database - giữa kì thầy Khang.pdf",
+      "pages": [8],
+      "contentType": "exam_scope",
+      "note": "Câu 3 đề IT3090 2021.2 kiểm tra tổ hợp lossless & bảo toàn PTH."
+    },
+    {
+      "materialId": "slide-hust-08-norm",
+      "title": "08_Normalization.pdf (Slide it3090(e))",
+      "pages": [20],
+      "contentType": "supplementary",
+      "note": "Phát biểu Dependency Preservation."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-projection", "k-ch4-lossless-join", "k-ch4-synthesis-3nf"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng 3 ví dụ trên slide p.38 và Ví dụ 2 mất AB→C bằng `testDependencyPreservation` và `testBinaryLosslessJoin`."
+  }
+}

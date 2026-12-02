@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-closure",
+  "topicId": "k-ch4-closure",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Cơ sở & Suy diễn",
+  "order": 3,
+  "examPriority": "core_exam",
+  "title": "Bao đóng tập thuộc tính X⁺ — Thuật toán 1",
+  "summary": "Thuật toán 1 tính bao đóng X⁺_F, bổ đề kiểm tra X → Y ∈ F⁺ và dạng bài so sánh lực lượng bao đóng |Vᵢ| trong đề GK2.",
+  "keywords": [
+    "bao dong",
+    "thuat toan 1",
+    "X+",
+    "luc luong bao dong",
+    "so luong thuoc tinh",
+    "suy dien"
+  ],
+  "learningObjectives": [
+    "Tính chính xác bao đóng $X^+_F$ của một tập thuộc tính $X$ bằng Thuật toán 1 theo từng bước lặp.",
+    "Vận dụng Bổ đề $X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F$ để kiểm tra nhanh một PTH có suy diễn được từ $F$ hay không.",
+    "Giải thành thạo dạng bài GK2 sắp xếp các tập bao đóng $V_1, V_2, V_3, V_4$ theo số lượng thuộc tính tăng dần hoặc giảm dần."
+  ],
+  "prerequisites": ["k-ch4-fd", "k-ch4-armstrong"],
+  "intuitiveExplanation": "Hãy hình dung bạn xuất phát với một túi thuộc tính ban đầu $X$. Tập phụ thuộc hàm $F$ giống như các \"quy tắc mở khóa\": hễ trong túi của bạn đã có đủ toàn bộ vế trái $Y$ của một quy tắc $Y \\to Z \\in F$, bạn được phép bỏ thêm toàn bộ vế phải $Z$ vào túi.\n\nBạn cứ duyệt qua lại các quy tắc trong $F$ cho đến khi không còn nhặt thêm được thuộc tính mới nào nữa (hoặc túi đã đầy toàn bộ tập $U$). Tập cuối cùng trong túi chính là **bao đóng** $X^+_F$. Nhờ bao đóng, ta không bao giờ phải tính $F^+$ khổng lồ mà vẫn kiểm tra được $X \\to Y \\in F^+$ chỉ trong vài giây.",
+  "formalDefinition": {
+    "text": "Cho lược đồ quan hệ $R(U)$, $F$ là tập phụ thuộc hàm trên $U$ và $X \\subseteq U$. **Bao đóng của tập thuộc tính $X$ đối với $F$**, ký hiệu $X^+_F$ (hay viết gọn $X^+$), là tập tất cả các thuộc tính trong $U$ được xác định hàm bởi $X$ thông qua $F$:\n$$X^+_F = \\{A \\in U \\mid X \\to A \\in F^+\\}$$\n\n**Bổ đề cơ bản**:\n$$X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F$$",
+    "formulas": [
+      {
+        "label": "Định nghĩa bao đóng X⁺_F",
+        "latex": "X^+_F = \\{A \\in U \\mid X \\to A \\in F^+\\}"
+      },
+      {
+        "label": "Bổ đề kiểm tra suy diễn PTH",
+        "latex": "X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F"
+      },
+      {
+        "label": "Điều kiện siêu khóa",
+        "latex": "X \\text{ là siêu khóa của } R(U) \\iff X^+_F = U"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Thuật toán 1: Tìm bao đóng của tập thuộc tính X đối với F",
+    "input": "Tập hữu hạn các thuộc tính U, tập phụ thuộc hàm F trên U, và tập con X ⊆ U.",
+    "output": "Bao đóng X⁺_F.",
+    "stoppingCondition": "Khi X^(i) = X^(i-1) (một vòng lặp không bổ sung thêm thuộc tính mới nào) hoặc X^(i) = U.",
+    "steps": [
+      {
+        "step": "Bước 0: Khởi tạo $X^{(0)} = X$.",
+        "explanation": "Do tính phản xạ, mọi thuộc tính trong $X$ đương nhiên thuộc $X^+$."
+      },
+      {
+        "step": "Bước i: Xét các phụ thuộc hàm $Y \\to Z \\in F$. Nếu tồn tại $Y \\subseteq X^{(i-1)}$ và $A \\in Z$ mà $A \\notin X^{(i-1)}$ thì gán $X^{(i)} = X^{(i-1)} \\cup Z$ (hoặc thêm từng thuộc tính $A$).",
+        "explanation": "Chỉ kích hoạt $Y \\to Z$ khi TOÀN BỘ tập vế trái $Y$ đã nằm trong bao đóng hiện tại."
+      },
+      {
+        "step": "Kiểm tra điều kiện lặp: Nếu $X^{(i)} \\neq X^{(i-1)}$ thì tiếp tục lặp bước tiếp theo; ngược lại dừng.",
+        "explanation": "Phải quay lại kiểm tra các PTH ở đầu danh sách sau khi vừa thêm thuộc tính mới, vì thuộc tính mới có thể mở khóa lại các PTH đã bỏ qua trước đó."
+      },
+      {
+        "step": "Bước cuối: Khi không tăng thêm, kết luận $X^+_F = X^{(i)}$.",
+        "explanation": "Mẹo tiết kiệm thời gian đi thi: ngay khi $X^{(i)} = U$, có thể kết luận dừng luôn."
+      }
+    ],
+    "pseudocode": "X_plus := X\nrepeat\n  prev := X_plus\n  for each (Y -> Z) in F:\n    if Y ⊆ X_plus:\n      X_plus := X_plus ∪ Z\nuntil X_plus == prev or X_plus == U\nreturn X_plus",
+    "conventionNote": "Trên giấy thi GK2 thầy Khang (trang 4–5 Câu 1), thí sinh viết tập kết quả dạng chuỗi chữ cái in hoa (ví dụ `ABCDEG`) hoặc dạng tập hợp `{A, B, C, D, E, G}`."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-closure-slide-p15",
+      "title": "Ví dụ 1 (Slide C4 trang 15): Tính (AB)⁺ và (CD)⁺",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho $R(U)$ với $U = \\{A, B, C, D, E, F\\}$ và $F = \\{AB \\to C,\\ BC \\to AD,\\ D \\to E,\\ CF \\to B\\}$. Hãy tính $(AB)^+$ và $(CD)^+$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E", "F"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["B", "C"], "rhs": ["A", "D"] },
+          { "lhs": ["D"], "rhs": ["E"] },
+          { "lhs": ["C", "F"], "rhs": ["B"] }
+        ]
+      },
+      "targetSet": ["A", "B"],
+      "steps": [
+        "**Tính $(AB)^+$**:",
+        "- $X^{(0)} = \\{A, B\\}$.",
+        "- Dùng $AB \\to C$ (vì $AB \\subseteq \\{A, B\\}$): $X^{(1)} = \\{A, B, C\\}$.",
+        "- Dùng $BC \\to AD$ (vì $BC \\subseteq \\{A, B, C\\}$): $X^{(2)} = \\{A, B, C, D\\}$.",
+        "- Dùng $D \\to E$ (vì $D \\in \\{A, B, C, D\\}$): $X^{(3)} = \\{A, B, C, D, E\\}$.",
+        "- Kiểm tra $CF \\to B$: thiếu $F$ nên không kích hoạt. Dừng: $(AB)^+ = \\{A, B, C, D, E\\}$.",
+        "**Tính $(CD)^+$**:",
+        "- $X^{(0)} = \\{C, D\\}$.",
+        "- Dùng $D \\to E$: $X^{(1)} = \\{C, D, E\\}$.",
+        "- Các PTH còn lại ($AB \\to C$, $BC \\to AD$, $CF \\to B$) đều thiếu ít nhất một thuộc tính ở vế trái. Dừng: $(CD)^+ = \\{C, D, E\\}$."
+      ],
+      "conclusion": "$(AB)^+ = \\{A, B, C, D, E\\}$ và $(CD)^+ = \\{C, D, E\\}$.",
+      "verificationNote": "Đã kiểm chứng từng bước và kết quả bằng `computeClosure` trong FD Engine."
+    },
+    {
+      "id": "ex-closure-custom-gk2-order",
+      "title": "Ví dụ 2 (Tự biên soạn mức đề thi GK2): So sánh số lượng thuộc tính các bao đóng",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $R(A, B, C, D, E, G, H)$ và $F = \\{A \\to C,\\ BC \\to D,\\ D \\to E,\\ AE \\to GH\\}$. Đặt $V_1 = (D)^+$, $V_2 = (B)^+$, $V_3 = (AB)^+$, $V_4 = (AD)^+$. Hãy sắp xếp $V_1, V_2, V_3, V_4$ theo số lượng thuộc tính **giảm dần**.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E", "G", "H"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["C"] },
+          { "lhs": ["B", "C"], "rhs": ["D"] },
+          { "lhs": ["D"], "rhs": ["E"] },
+          { "lhs": ["A", "E"], "rhs": ["G", "H"] }
+        ]
+      },
+      "steps": [
+        "1. Tính $V_1 = (D)^+$: $D \\to E \\implies V_1 = \\{D, E\\}$, suy ra $|V_1| = 2$.",
+        "2. Tính $V_2 = (B)^+$: không có PTH nào có vế trái là tập con của $\\{B\\} \\implies V_2 = \\{B\\}$, suy ra $|V_2| = 1$.",
+        "3. Tính $V_3 = (AB)^+$: $A \\to C$ cho $\\{A,B,C\\}$; $BC \\to D$ cho $\\{A,B,C,D\\}$; $D \\to E$ cho $\\{A,B,C,D,E\\}$; $AE \\to GH$ cho $\\{A,B,C,D,E,G,H\\}$. Suy ra $|V_3| = 7$.",
+        "4. Tính $V_4 = (AD)^+$: $A \\to C$ cho $\\{A,C,D\\}$; $D \\to E$ cho $\\{A,C,D,E\\}$; $AE \\to GH$ cho $\\{A,C,D,E,G,H\\}$. Suy ra $|V_4| = 6$.",
+        "5. Đối chiếu lực lượng: $|V_3| = 7 > |V_4| = 6 > |V_1| = 2 > |V_2| = 1$."
+      ],
+      "conclusion": "Thứ tự giảm dần số lượng thuộc tính: $V_3, V_4, V_1, V_2$.",
+      "verificationNote": "Đã kiểm chứng bằng `compareClosureCardinalities` trong FD Engine."
+    }
+  ],
+  "commonMistakes": [
+    "Kích hoạt nhầm PTH khi vế trái chỉ mới có mặt một phần (ví dụ thấy có $C$ trong $X^+$ liền áp dụng $CF \\to B$ dù chưa có $F$).",
+    "Chỉ duyệt danh sách $F$ đúng 1 lượt từ trái sang phải rồi dừng, làm sót các PTH đứng ở đầu danh sách mà chỉ kích hoạt được sau khi có thêm thuộc tính từ các PTH phía sau.",
+    "Nhầm thứ tự **tăng dần** và **giảm dần** ở dạng Câu 3 đề GK2 (cần đọc kỹ chữ `tăng dần` hay `giảm dần` trước khi ghi đáp án)."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi giải Câu 1 (Tính X⁺) hoặc Câu 3 (Sắp xếp V₁..V₄) trên đề GK2:",
+    "templateLines": [
+      "- Nếu đề chỉ hỏi kết quả ngắn (`Viết kết quả vào đây`): viết rõ kết quả tập thuộc tính (ví dụ `ABCDEG`) hoặc dãy nhãn (`V3, V4, V1, V2`).",
+      "- Nếu trình bày từng bước trên giấy nháp/tự luận:",
+      "  + $X^{(0)} = X$",
+      "  + $X^{(1)} = X^{(0)} \\cup \\dots$ (do $\\dots \\to \\dots$)",
+      "  + ...",
+      "  + Dừng khi không tăng thêm: $X^+ = \\dots$"
+    ],
+    "note": "Mẫu trình bày gợi ý dựa trên cấu trúc slide C4 trang 15 và dạng câu hỏi GK2 thầy Khang trang 4–5."
+  },
+  "quickRevision": {
+    "definition": "Bao đóng $X^+_F = \\{A \\in U \\mid X \\to A \\in F^+\\}$. Bổ đề vàng: $X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F$.",
+    "formulas": [
+      {
+        "label": "Bổ đề suy diễn",
+        "latex": "X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F"
+      },
+      {
+        "label": "Quy tắc cập nhật Thuật toán 1",
+        "latex": "Y \\subseteq X^{(i-1)} \\implies X^{(i)} = X^{(i-1)} \\cup Z"
+      }
+    ],
+    "algorithmSteps": [
+      "Khởi tạo $X^+ := X$.",
+      "Lặp: với mỗi $Y \\to Z \\in F$, nếu $Y \\subseteq X^+$ thì gán $X^+ := X^+ \\cup Z$.",
+      "Dừng khi hết vòng lặp mà $X^+$ không đổi hoặc $X^+ = U$."
+    ],
+    "keyTips": [
+      "Phải quay lại đầu danh sách $F$ mỗi khi $X^+$ vừa nhận thêm thuộc tính mới.",
+      "Đọc kỹ đề Câu 3 hỏi sắp xếp tăng dần hay giảm dần."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [12, 13, 14, 15, 16, 53],
+      "contentType": "slide_course",
+      "note": "Định nghĩa X⁺, Thuật toán 1, Ví dụ p.15, Bổ đề p.16, Bài 4–5 p.53."
+    },
+    {
+      "materialId": "exam-khang-gk",
+      "title": "Database - giữa kì thầy Khang.pdf",
+      "pages": [4, 5],
+      "contentType": "exam_scope",
+      "note": "Trọng tâm Câu 1 (tính X⁺) và Câu 3 (so sánh lực lượng bao đóng)."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-armstrong", "k-ch4-candidate-keys", "k-ch4-equivalence"],
+  "relatedQuestionIds": ["demo-ch4-closure"],
+  "interactiveDemo": {
+    "kind": "closure",
+    "presets": [
+      {
+        "label": "Slide C4 trang 15: R(ABCDEF), tính (AB)+",
+        "attributes": ["A", "B", "C", "D", "E", "F"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["B", "C"], "rhs": ["A", "D"] },
+          { "lhs": ["D"], "rhs": ["E"] },
+          { "lhs": ["C", "F"], "rhs": ["B"] }
+        ],
+        "targetSet": ["A", "B"]
+      },
+      {
+        "label": "Ví dụ mở rộng: R(ABCDEGH), tính (AD)+",
+        "attributes": ["A", "B", "C", "D", "E", "G", "H"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["C"] },
+          { "lhs": ["B", "C"], "rhs": ["D"] },
+          { "lhs": ["D"], "rhs": ["E"] },
+          { "lhs": ["A", "E"], "rhs": ["G", "H"] }
+        ],
+        "targetSet": ["A", "D"]
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 (slide p.15) và Ví dụ 2 (so sánh lực lượng) qua `computeClosure` và `compareClosureCardinalities`."
+  }
+}

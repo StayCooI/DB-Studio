@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-equivalence",
+  "topicId": "k-ch4-equivalence",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Khóa & Phủ tối thiểu",
+  "order": 6,
+  "examPriority": "core_exam",
+  "title": "Tương đương hai tập phụ thuộc hàm (F ≅ G)",
+  "summary": "Định nghĩa F phủ G, hai tập PTH tương đương (F⁺ = G⁺) và quy trình 3 bước kiểm tra nhanh bằng bao đóng thuộc tính.",
+  "keywords": [
+    "tuong duong",
+    "phu",
+    "cover",
+    "equivalence",
+    "F+ = G+",
+    "tap phu thuoc ham"
+  ],
+  "learningObjectives": [
+    "Hiểu chính xác khái niệm $F$ là phủ của $G$ ($G \\subseteq F^+$) và $F \\cong G$ ($F^+ = G^+$).",
+    "Kiểm tra được $F \\cong G$ bằng cách tính bao đóng từng vế trái của $F$ trên $G$ và ngược lại.",
+    "Chỉ ra được phản ví dụ (một PTH cụ thể thuộc $F$ nhưng không thuộc $G^+$, hoặc ngược lại) khi hai tập không tương đương."
+  ],
+  "prerequisites": ["k-ch4-closure"],
+  "intuitiveExplanation": "Hai tập phụ thuộc hàm $F$ và $G$ nhìn bề ngoài có thể khác hẳn nhau về số lượng hay cách viết (ví dụ tập này viết gộp $A \\to BC$, tập kia tách $A \\to B, A \\to C$), nhưng lại áp đặt đúng một tập ràng buộc dữ liệu như nhau.\n\nĐể biết $F$ và $G$ có \"nói cùng một điều\" hay không ($F^+ = G^+$), ta không cần liệt kê cả hai bao đóng khổng lồ $F^+$ và $G^+$. Ta chỉ cần kiểm tra hai chiều: mọi quy tắc trong $F$ đều suy được từ $G$ (tức $Y \\subseteq X^+_G$ với mọi $X \\to Y \\in F$), và mọi quy tắc trong $G$ đều suy được từ $F$.",
+  "formalDefinition": {
+    "text": "Cho hai tập phụ thuộc hàm $F$ và $G$ xác định trên cùng lược đồ quan hệ $R(U)$:\n- $F$ được gọi là **phủ** (cover) của $G$ nếu $G \\subseteq F^+$ (mọi PTH trong $G$ đều suy diễn được từ $F$).\n- $G$ được gọi là **phủ** của $F$ nếu $F \\subseteq G^+$.\n- $F$ và $G$ gọi là **tương đương**, ký hiệu $F \\cong G$ (hoặc $F \\equiv G$), nếu cả hai cùng là phủ của nhau, tức là $F^+ = G^+$.",
+    "formulas": [
+      {
+        "label": "Điều kiện tương đương F ≅ G",
+        "latex": "F \\cong G \\iff F^+ = G^+ \\iff (F \\subseteq G^+ \\land G \\subseteq F^+)"
+      },
+      {
+        "label": "Kiểm tra F ⊆ G⁺ bằng bao đóng",
+        "latex": "F \\subseteq G^+ \\iff \\forall (X \\to Y) \\in F:\\quad Y \\subseteq X^+_G"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Quy trình 3 bước kiểm tra F ≅ G",
+    "input": "Tập thuộc tính U và hai tập phụ thuộc hàm F, G trên U.",
+    "output": "Kết luận F ≅ G hoặc F ≇ G kèm phụ thuộc hàm phản ví dụ.",
+    "stoppingCondition": "Phát hiện một PTH không suy diễn được ở một chiều (dừng ngay, kết luận F ≇ G) hoặc kiểm tra xong cả hai chiều đều đạt.",
+    "steps": [
+      {
+        "step": "Bước 1 (Kiểm tra $F \\subseteq G^+$): Với mọi $f_i = (X_{f_i} \\to Y_{f_i}) \\in F$, tính $(X_{f_i})^+_G$ theo Thuật toán 1 và kiểm tra $Y_{f_i} \\subseteq (X_{f_i})^+_G$.",
+        "explanation": "Chỉ cần có một $f_i \\in F$ mà $Y_{f_i} \\not\\subseteq (X_{f_i})^+_G$ thì $f_i \\notin G^+$, kết luận ngay $F \\not\\cong G$ mà không cần làm Bước 2."
+      },
+      {
+        "step": "Bước 2 (Kiểm tra $G \\subseteq F^+$): Với mọi $g_j = (X_{g_j} \\to Y_{g_j}) \\in G$, tính $(X_{g_j})^+_F$ và kiểm tra $Y_{g_j} \\subseteq (X_{g_j})^+_F$.",
+        "explanation": "Nếu có một $g_j \\in G$ mà $Y_{g_j} \\not\\subseteq (X_{g_j})^+_F$ thì kết luận $F \\not\\cong G$."
+      },
+      {
+        "step": "Bước 3: Nếu cả $F \\subseteq G^+$ và $G \\subseteq F^+$ đều đúng thì kết luận $F \\cong G$.",
+        "explanation": "Bỏ qua nhanh các PTH xuất hiện giống hệt nhau ở cả hai tập để tiết kiệm thời gian."
+      }
+    ],
+    "conventionNote": "Trong slide C4 trang 25, ký hiệu tương đương là $F \\cong G$ (trang 27 viết $F \\approx G$, trang 28 viết $F \\cong G$ — các ký hiệu này đều mang cùng nghĩa $F^+ = G^+$)."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-equiv-slide-p26",
+      "title": "Ví dụ 1 (Slide C4 trang 26): Hai tập không tương đương F ≇ G",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho $R(U)$ với $U = \\{A, B, C, D, E, F\\}$, $F = \\{AB \\to C,\\ D \\to EF,\\ C \\to BD\\}$ và $G = \\{AC \\to B,\\ D \\to EF,\\ B \\to CD\\}$. Hỏi $F$ và $G$ có tương đương không?",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E", "F"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["D"], "rhs": ["E", "F"] },
+          { "lhs": ["C"], "rhs": ["B", "D"] }
+        ]
+      },
+      "steps": [
+        "1. Kiểm tra chiều $F \\subseteq G^+$ (tính bao đóng theo $G = \\{AC \\to B,\\ D \\to EF,\\ B \\to CD\\}$):",
+        "   - Với $f_1 = AB \\to C$: $(AB)^+_G = \\{A, B, C, D, E, F\\} = U$ (vì $B \\to CD$ và $D \\to EF$), chứa $C$ nên $f_1 \\in G^+$.",
+        "   - Với $f_2 = D \\to EF$: có mặt trực tiếp trong $G$ nên chắc chắn $f_2 \\in G^+$.",
+        "   - Với $f_3 = C \\to BD$: $(C)^+_G = \\{C\\}$ (không có PTH nào trong $G$ có vế trái nằm trong $\\{C\\}$), không chứa $BD$. Suy ra $C \\to BD \\notin G^+$."
+      ],
+      "conclusion": "$F \\not\\cong G$ (do $C \\to BD \\in F$ nhưng $C \\to BD \\notin G^+$).",
+      "verificationNote": "Đã kiểm chứng bằng `areFdSetsEquivalent` trong FD Engine (`equivalent: false`, `notEntailedByG: [C -> BD]`)."
+    },
+    {
+      "id": "ex-equiv-slide-p53-b6",
+      "title": "Ví dụ 2 (Bài tập Slide trang 53 - Bài 6): Chứng minh F ≅ G",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Cho lược đồ $R = ABCDE$ và hai tập phụ thuộc hàm $F = \\{A \\to BC,\\ A \\to D,\\ CD \\to E\\}$ và $G = \\{A \\to BCE,\\ A \\to ABD,\\ CD \\to E\\}$. Chứng minh $F \\cong G$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B", "C"] },
+          { "lhs": ["A"], "rhs": ["D"] },
+          { "lhs": ["C", "D"], "rhs": ["E"] }
+        ]
+      },
+      "steps": [
+        "1. **Kiểm tra $F \\subseteq G^+$**:",
+        "   - $A \\to BC$: trong $G$ có $A \\to BCE$, nên $(A)^+_G = \\{A, B, C, D, E\\} \\supseteq \\{B, C\\} \\implies A \\to BC \\in G^+$.",
+        "   - $A \\to D$: trong $G$ có $A \\to ABD \\implies D \\in (A)^+_G \\implies A \\to D \\in G^+$.",
+        "   - $CD \\to E$: thuộc trực tiếp $G \\implies CD \\to E \\in G^+$. Vậy $F \\subseteq G^+$.",
+        "2. **Kiểm tra $G \\subseteq F^+$**:",
+        "   - Tính $(A)^+_F$: từ $A \\to BC$ có $B, C$; từ $A \\to D$ có $D$; từ $CD \\to E$ có $E$. Vậy $(A)^+_F = \\{A, B, C, D, E\\}$.",
+        "   - Do $\\{B, C, E\\} \\subseteq (A)^+_F$ và $\\{A, B, D\\} \\subseteq (A)^+_F$ nên $A \\to BCE \\in F^+$ và $A \\to ABD \\in F^+$.",
+        "   - $CD \\to E$ thuộc trực tiếp $F \\implies CD \\to E \\in F^+$. Vậy $G \\subseteq F^+$."
+      ],
+      "conclusion": "Vì $F \\subseteq G^+$ và $G \\subseteq F^+$ nên $F \\cong G$.",
+      "verificationNote": "Đã kiểm chứng bằng `areFdSetsEquivalent` trong FD Engine (`equivalent: true`)."
+    }
+  ],
+  "commonMistakes": [
+    "**Chỉ kiểm tra một chiều**: Chứng minh được $F \\subseteq G^+$ rồi kết luận ngay $F \\cong G$ mà quên kiểm tra chiều ngược lại $G \\subseteq F^+$! (Ví dụ $F = \\{A \\to B\\}$ và $G = \\{A \\to B, B \\to C\\}$: $F \\subseteq G^+$ đúng nhưng $F \\not\\cong G$).",
+    "**Nhầm chiều tập tính bao đóng**: Để kiểm tra $f \\in G^+$ thì phải tính bao đóng vế trái của $f$ **dựa trên tập $G$**, không phải dựa trên tập $F$!",
+    "**So sánh cú pháp thay vì ngữ nghĩa**: Thấy số lượng PTH hoặc vế phải khác nhau liền kết luận không tương đương."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi chứng minh hoặc kiểm tra F ≅ G:",
+    "templateLines": [
+      "1. Kiểm tra $F \\subseteq G^+$: với từng $X \\to Y \\in F$, tính $X^+_G$ và đối chiếu $Y \\subseteq X^+_G$.",
+      "2. Nếu có ít nhất một PTH không thỏa: dừng ngay và kết luận $F \\not\\cong G$ (chỉ rõ PTH đó).",
+      "3. Ngược lại, kiểm tra tiếp $G \\subseteq F^+$ bằng cách tính $X^+_F$ cho từng $X \\to Y \\in G$.",
+      "4. Nếu cả hai chiều đều thỏa: kết luận $F \\cong G$."
+    ],
+    "note": "Mẫu trình bày theo đúng 3 bước trên slide C4 trang 25."
+  },
+  "quickRevision": {
+    "definition": "$F \\cong G \\iff F^+ = G^+ \\iff (F \\subseteq G^+ \\land G \\subseteq F^+)$.",
+    "formulas": [
+      {
+        "label": "Kiểm tra hai chiều",
+        "latex": "\\bigl(\\forall (X\\to Y)\\in F:\\ Y \\subseteq X^+_G\\bigr) \\land \\bigl(\\forall (Z\\to W)\\in G:\\ W \\subseteq Z^+_F\\bigr)"
+      }
+    ],
+    "algorithmSteps": [
+      "Bước 1: Kiểm tra mọi $X \\to Y \\in F$ có thỏa $Y \\subseteq X^+_G$.",
+      "Bước 2: Kiểm tra mọi $Z \\to W \\in G$ có thỏa $W \\subseteq Z^+_F$.",
+      "Bước 3: Đạt cả hai chiều thì $F \\cong G$; trượt bất kỳ một PTH nào thì $F \\not\\cong G$."
+    ],
+    "keyTips": [
+      "Kiểm tra $f \\in G^+$ thì tính bao đóng theo $G$; kiểm tra $g \\in F^+$ thì tính bao đóng theo $F$."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [24, 25, 26, 53],
+      "contentType": "slide_course",
+      "note": "Định nghĩa, quy trình 3 bước trang 25, ví dụ trang 26 và Bài 6 trang 53."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-closure", "k-ch4-non-redundant", "k-ch4-minimal-cover"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 (p.26) và Bài 6 (p.53) bằng `areFdSetsEquivalent`."
+  }
+}

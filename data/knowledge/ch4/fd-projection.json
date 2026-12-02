@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-projection",
+  "topicId": "k-ch4-projection",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Phép tách & Kết nối",
+  "order": 12,
+  "examPriority": "core_exam",
+  "title": "Hình chiếu phụ thuộc hàm lên lược đồ con Π_S(F)",
+  "summary": "Định nghĩa hình chiếu của tập PTH F lên tập con S ⊆ U và thuật toán tính bao đóng từng tập con khác rỗng của S để không bỏ sót PTH suy diễn bắc cầu.",
+  "keywords": [
+    "hinh chieu",
+    "projection",
+    "luoc do con",
+    "S(AEG)",
+    "bao dong",
+    "F+"
+  ],
+  "learningObjectives": [
+    "Phát biểu định nghĩa chính xác hình chiếu của $F$ lên lược đồ con $S \\subseteq U$: $\\Pi_S(F) = \\{X \\to Y \\in F^+ \\mid X \\cup Y \\subseteq S\\}$.",
+    "Giải thích được vì sao **chỉ lọc trực tiếp các PTH trong $F$** nằm trong $S$ là **SAI**.",
+    "Tính đúng một tập cơ sở tối giản đại diện cho hình chiếu $\\Pi_S(F)$ (đặc biệt cho lược đồ con 3–4 thuộc tính ở Câu 7 đề GK2)."
+  ],
+  "prerequisites": ["k-ch4-closure", "k-ch4-equivalence"],
+  "intuitiveExplanation": "Khi bạn cắt một bảng lớn $U$ giữ lại một bảng con $S$ (ví dụ chỉ giữ 3 cột $A, E, G$), những ràng buộc nào còn hiệu lực trên bảng con $S$?\n\nChú ý cái bẫy lớn nhất: một ràng buộc như $A \\to G$ có thể **không viết thẳng** trong $F$, mà lại hình thành qua cầu nối $A \\to C \\to E \\to G$ (trong đó các cột trung gian $C$ không nằm trong $S$). Dù $C$ bị cắt bỏ, sự thật là hễ giống $A$ thì vẫn luôn giống $G$! Do đó, **hình chiếu $\\Pi_S(F)$** phải lấy trên **bao đóng $F^+$** (mọi PTH suy diễn được có cả hai vế đều lọt vào $S$), chứ tuyệt đối không được chỉ nhặt vài dòng có sẵn trong $F$.",
+  "formalDefinition": {
+    "text": "Cho lược đồ quan hệ $R(U)$, tập phụ thuộc hàm $F$ trên $U$, và lược đồ con $R_i(S)$ với $S \\subseteq U$.\n**Hình chiếu của $F$ lên $S$** (ký hiệu $F_i$ hay $\\Pi_S(F)$) là tập tất cả các phụ thuộc hàm thuộc bao đóng $F^+$ mà toàn bộ thuộc tính ở cả hai vế đều thuộc $S$:\n$$\\Pi_S(F) = \\{X \\to Y \\in F^+ \\mid X \\cup Y \\subseteq S\\}$$\n\nTrong bài tập và bài thi, ta biểu diễn $\\Pi_S(F)$ bằng một tập PTH không tầm thường gọn nhất (phủ tối thiểu của $\\Pi_S(F)$) tương đương với $\\Pi_S(F)$ trên $S$.",
+    "formulas": [
+      {
+        "label": "Định nghĩa hình chiếu Π_S(F)",
+        "latex": "\\Pi_S(F) = \\{X \\to Y \\in F^+ \\mid X \\cup Y \\subseteq S\\}"
+      },
+      {
+        "label": "Tính phần vế phải chiếu lên S của tập X ⊂ S",
+        "latex": "Y = (X^+_F \\cap S) \\setminus X"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Thuật toán tính hình chiếu Π_S(F) lên lược đồ con S",
+    "input": "Tập U, tập F, và tập con thuộc tính S ⊆ U.",
+    "output": "Tập PTH không tầm thường tương đương với Π_S(F) (rút gọn về phủ tối thiểu nếu cần).",
+    "stoppingCondition": "Đã xét hết các tập con thực sự khác rỗng X ⊂ S (hoặc cắt tỉa các siêu khóa cục bộ trên S).",
+    "steps": [
+      {
+        "step": "Bước 1: Khởi tạo $G = \\emptyset$. Liệt kê các tập con thực sự khác rỗng $X \\subset S$ theo kích thước tăng dần ($|X| = 1, 2, \\dots, |S|-1$).",
+        "explanation": "Nếu $|S| = 3$ (như $S = AEG$), chỉ có $2^3 - 2 = 6$ tập con cần xét: $A, E, G, AE, AG, EG$ — rất nhanh khi làm tay!"
+      },
+      {
+        "step": "Bước 2: Với mỗi $X$, tính bao đóng $X^+_F$ (dựa trên toàn bộ tập $F$ gốc!), rồi giao với $S$: $Z = (X^+_F \\cap S) \\setminus X$.",
+        "explanation": "Mẹo cắt tỉa: nếu $X^+_F \\cap S = S$ ($X$ đã là siêu khóa trên $S$) thì mọi tập cha $X' \\supset X$ trong $S$ đều không thể sinh thêm PTH mới tối tiểu nào — có thể bỏ qua $X'$."
+      },
+      {
+        "step": "Bước 3: Nếu $Z \\neq \\emptyset$, bổ sung $X \\to Z$ vào $G$.",
+        "explanation": "Lúc này $G$ đã sinh đúng $(\\Pi_S(F))^+$ trên $S$."
+      },
+      {
+        "step": "Bước 4: Dùng Thuật toán 4 rút gọn $G$ thành phủ tối thiểu trên $S$ để có kết quả đẹp và gọn nhất.",
+        "explanation": "Giúp loại các PTH suy bắc cầu hoặc thừa vế trái bên trong $S$."
+      }
+    ],
+    "pseudocode": "G := ∅\nfor each non-empty proper subset X ⊂ S (increasing |X|):\n  if X is superset of an already-found local key of S: continue\n  Z := (closure(X, F) ∩ S) \\ X\n  if Z ≠ ∅:\n    add (X -> Z) to G\nreturn minimal_cover(S, G)",
+    "conventionNote": "Với Câu 7 đề GK2 (thường cho $S$ có 3 thuộc tính như $S(AEG)$ hoặc $S(AEH)$), chỉ có 6 tập con cỡ 1 và 2 nên tính tay chưa đầy 1 phút. Nếu không có PTH không tầm thường nào có $Z \\neq \\emptyset$, hình chiếu là $\\emptyset$."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-proj-slide-p37",
+      "title": "Ví dụ 1 (Slide C4 trang 37): Bẫy \"lọc F\" trên U = ABCD",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho $U = \\{A, B, C, D\\}$, $F = \\{A \\to C,\\ C \\to B\\}$. Hãy tính hình chiếu của $F$ lên $R_1(AB)$ và $R_2(ACD)$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["C"] },
+          { "lhs": ["C"], "rhs": ["B"] }
+        ]
+      },
+      "subSchema": ["A", "B"],
+      "steps": [
+        "- **Chiếu lên $R_1 = \\{A, B\\}$**:",
+        "  + Nếu chỉ lọc trực tiếp các PTH của $F$ nằm trong $\\{A, B\\}$, ta sẽ ra $\\emptyset$ — **SAI!**",
+        "  + Xét đúng theo bao đóng: $(A)^+_F = \\{A, C, B\\} \\implies (A)^+_F \\cap AB = \\{A, B\\}$, suy ra $A \\to B \\in \\Pi_{AB}(F)$!",
+        "  + Xét $B$: $(B)^+_F = \\{B\\} \\implies$ không sinh thêm PTH nào.",
+        "  + Vậy $\\Pi_{AB}(F) = \\{A \\to B\\}$.",
+        "- **Chiếu lên $R_2 = \\{A, C, D\\}$**:",
+        "  + $(A)^+_F = \\{A, C, B\\} \\implies (A)^+_F \\cap ACD = \\{A, C\\} \\implies A \\to C$.",
+        "  + $(C)^+_F = \\{C, B\\} \\implies \\{C\\}$; $(D)^+_F = \\{D\\}$; $(AC)^+_F \\cap ACD = \\{A, C\\}$; $(AD)^+_F \\cap ACD = \\{A, C, D\\}$ (suy từ $A \\to C$); $(CD)^+_F = \\{C, B, D\\}$.",
+        "  + Vậy $\\Pi_{ACD}(F) = \\{A \\to C\\}$."
+      ],
+      "conclusion": "$\\Pi_{AB}(F) = \\{A \\to B\\}$ và $\\Pi_{ACD}(F) = \\{A \\to C\\}$.",
+      "verificationNote": "Đã kiểm chứng cả hai hình chiếu bằng `projectFds` trong FD Engine."
+    },
+    {
+      "id": "ex-proj-custom-exam",
+      "title": "Ví dụ 2 (Tự biên soạn mức GK2): Chiếu lên lược đồ con S(ACEG)",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $U = \\{A, B, C, D, E, G\\}$ và $F = \\{A \\to B,\\ BC \\to D,\\ D \\to E,\\ BE \\to G\\}$. Hãy tính hình chiếu của $F$ lên lược đồ con $S = \\{A, C, E, G\\}$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D", "E", "G"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B"] },
+          { "lhs": ["B", "C"], "rhs": ["D"] },
+          { "lhs": ["D"], "rhs": ["E"] },
+          { "lhs": ["B", "E"], "rhs": ["G"] }
+        ]
+      },
+      "subSchema": ["A", "C", "E", "G"],
+      "steps": [
+        "- **Xét các tập con cỡ 1 của $S = \\{A, C, E, G\\}$**:",
+        "  + $(A)^+_F = \\{A, B\\}$, giao $S$ chỉ là $\\{A\\}$ (không sinh PTH mới).",
+        "  + $(C)^+_F = \\{C\\}$; $(E)^+_F = \\{E\\}$; $(G)^+_F = \\{G\\}$.",
+        "- **Xét các tập con cỡ 2 của $S$**:",
+        "  + $(AC)^+_F$: $A \\to B$, $BC \\to D$, $D \\to E$, $BE \\to G \\implies (AC)^+_F = \\{A, B, C, D, E, G\\} = U$! Giao $S$ được $\\{A, C, E, G\\} \\implies AC \\to EG$ (tức $AC \\to E,\\ AC \\to G$). Lưu ý $AC$ là khóa của $S$ nên mọi tập cỡ 3 chứa $AC$ đều bỏ qua!",
+        "  + $(AE)^+_F$: $A \\to B$, kết hợp $E$ dùng $BE \\to G \\implies (AE)^+_F = \\{A, B, E, G\\}$. Giao $S$ được $\\{A, E, G\\} \\implies AE \\to G$.",
+        "  + $(AG)^+_F = \\{A, B, G\\} \\implies$ không mới; $(CE)^+_F = \\{C, E\\}$; $(CG)^+_F = \\{C, G\\}$; $(EG)^+_F = \\{E, G\\}$.",
+        "- **Xét tập cỡ 3 không chứa $AC$**: chỉ còn $\\{C, E, G\\}$: $(CEG)^+_F = \\{C, E, G\\} \\implies$ không mới.",
+        "- **Rút gọn về phủ tối thiểu trên $S$**: trong $\\{AC \\to E,\\ AC \\to G,\\ AE \\to G\\}$, vì $AC \\to E$ và $AE \\to G$ suy ra $AC \\to G$ nên $AC \\to G$ là dư."
+      ],
+      "conclusion": "Hình chiếu $\\Pi_S(F) = \\{AC \\to E,\\ AE \\to G\\}$ (tương đương $\\{AC \\to EG,\\ AE \\to G\\}$).",
+      "verificationNote": "Đã kiểm chứng bằng `projectFds` (`minimalBasis: [AC -> E, AE -> G]`)."
+    }
+  ],
+  "commonMistakes": [
+    "**Lỗi phổ biến nhất — Chỉ lọc $F$ mà không xét $F^+$**: Thấy không có PTH nào trong $F$ có tất cả thuộc tính nằm trong $S$ liền kết luận $\\Pi_S(F) = \\emptyset$ (như Ví dụ 1 và 2 ở trên đều có các PTH bắc cầu mới xuất hiện trong $\\Pi_S(F)$!).",
+    "**Lấy nhầm các thuộc tính ngoài $S$ vào kết quả**: Mọi thuộc tính ở cả vế trái và vế phải của $\\Pi_S(F)$ BẮT BUỘC phải nằm trong $S$ (phải thực hiện phép giao $X^+_F \\cap S$).",
+    "**Tính bao đóng chỉ dựa trên những PTH nằm trong $S$**: Sai! Phải tính $X^+_F$ trên **toàn bộ $F$ ban đầu** (dùng cả các thuộc tính trung gian ngoài $S$ làm cầu nối), rồi mới giao kết quả với $S$."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi làm Câu 7 đề GK2 (tính hình chiếu của F lên S):",
+    "templateLines": [
+      "- Với mỗi tập con $X \\subset S$ ($X \\neq \\emptyset$), tính bao đóng $X^+_F$ trên toàn bộ $F$ và lấy $(X^+_F \\cap S) \\setminus X$:",
+      "  + Liệt kê các tập cỡ 1: $\\dots$",
+      "  + Liệt kê các tập cỡ 2: $\\dots$ (nếu có tập nào đã phủ hết $S$ thì cắt tỉa các tập cha).",
+      "- Gom các PTH thu được và rút gọn các PTH thừa / tầm thường.",
+      "- Kết luận: Hình chiếu của $F$ lên $S$ là $\\Pi_S(F) = \\{\\dots\\}$ (hoặc $\\emptyset$ nếu không có PTH không tầm thường nào)."
+    ],
+    "note": "Trên đề GK2, $S$ thường có 3 thuộc tính nên chỉ cần kiểm tra nhanh 6 tập con cỡ 1 và cỡ 2."
+  },
+  "quickRevision": {
+    "definition": "$\\Pi_S(F) = \\{X \\to Y \\in F^+ \\mid X \\cup Y \\subseteq S\\}$. Phải tính từ $F^+$ (qua bao đóng $X^+_F$), không được chỉ lọc trực tiếp từ $F$.",
+    "formulas": [
+      {
+        "label": "Công thức chiếu từng tập con X ⊂ S",
+        "latex": "X \\to (X^+_F \\cap S) \\setminus X"
+      }
+    ],
+    "algorithmSteps": [
+      "Duyệt các tập con $X \\subset S$ khác rỗng theo cỡ tăng dần.",
+      "Tính $X^+_F$ trên **toàn bộ $F$**, lấy $Z = (X^+_F \\cap S) \\setminus X$.",
+      "Nếu $Z \\neq \\emptyset$, thêm $X \\to Z$ và rút gọn về phủ tối thiểu trên $S$."
+    ],
+    "keyTips": [
+      "Luôn tính $X^+_F$ bằng tất cả các PTH trong $F$, kể cả những PTH dùng thuộc tính nằm ngoài $S$."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [37],
+      "contentType": "slide_course",
+      "note": "Định nghĩa hình chiếu và ví dụ đầu trang 37."
+    },
+    {
+      "materialId": "exam-khang-gk",
+      "title": "Database - giữa kì thầy Khang.pdf",
+      "pages": [4, 5],
+      "contentType": "exam_scope",
+      "note": "Trọng tâm Câu 7 (tính hình chiếu của F vào S(AEG) / S(AEH))."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-closure", "k-ch4-dep-preservation", "k-ch4-minimal-cover"],
+  "relatedQuestionIds": [],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 (slide p.37) và Ví dụ 2 (4 thuộc tính S=ACEG) bằng `projectFds`."
+  }
+}

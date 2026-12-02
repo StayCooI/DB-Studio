@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch4-nf",
+  "topicId": "k-ch4-nf",
+  "chapterId": "ch4",
+  "chapterTitle": "Chương 4: Phụ thuộc hàm & Chuẩn hóa",
+  "sectionGroup": "Các dạng chuẩn & Chuẩn hóa",
+  "order": 17,
+  "examPriority": "core_exam",
+  "title": "Dạng chuẩn BCNF & Xác định dạng chuẩn cao nhất",
+  "summary": "Định nghĩa dạng chuẩn Boyce-Codd (BCNF), điểm khác biệt duy nhất giữa BCNF và 3NF, cùng quy trình xác định dạng chuẩn cao nhất từ 1NF đến BCNF.",
+  "keywords": [
+    "BCNF",
+    "Boyce Codd",
+    "dang chuan cao nhat",
+    "3NF vs BCNF",
+    "phan biet dang chuan",
+    "sieu khoa"
+  ],
+  "learningObjectives": [
+    "Phát biểu chính xác điều kiện của dạng chuẩn **BCNF**: mọi PTH không tầm thường $X \\to A$ đều phải có $X$ là **siêu khóa**.",
+    "Chỉ ra chính xác trường hợp hiếm hoi mà một lược đồ **đạt 3NF nhưng chưa đạt BCNF** (có $X \\to A$ với $X$ không là siêu khóa và $A$ là thuộc tính khóa).",
+    "Áp dụng trôi chảy quy trình từ trên xuống hoặc từ dưới lên để trả lời Câu 5 đề GK2: \"R(U) ở dạng chuẩn nào là cao nhất?\"."
+  ],
+  "prerequisites": ["k-ch4-1nf", "k-ch4-2nf", "k-ch4-3nf"],
+  "intuitiveExplanation": "**BCNF (Boyce–Codd Normal Form)** là phiên bản khắt khe hơn của 3NF. Trong 3NF, ta vẫn \"châm chước\" cho phép một PTH không tầm thường $X \\to A$ có vế trái $X$ không phải siêu khóa, miễn sao $A$ là thuộc tính khóa. Nhưng sự châm chước đó vẫn có thể để lại chút dư thừa khi bảng có nhiều khóa chồng chéo nhau.\n\n**BCNF thẳng tay bỏ luôn ngoại lệ đó**: muốn đạt BCNF, **mọi** quy tắc $X \\to A$ không tầm thường bắt buộc phải có vế trái $X$ là **siêu khóa** ($X^+ = U$). Vì nghiêm ngặt hơn nên mọi lược đồ đạt BCNF chắc chắn đạt 3NF, 2NF và 1NF.\n\n*Lưu ý nguồn tài liệu*: Slide `Co so du lieu C4.pdf` trang 39 có liệt kê tên \"Dạng chuẩn Boyce-Codd (BCNF)\" nhưng không có trang định nghĩa chi tiết; slide `08_Normalization.pdf` cũng dừng ở 3NF. Định nghĩa BCNF dưới đây là **kiến thức bổ sung chuẩn lý thuyết** để bạn làm trọn vẹn các câu phân biệt 3NF vs BCNF và xác định dạng chuẩn cao nhất.",
+  "formalDefinition": {
+    "text": "*(Kiến thức bổ sung chuẩn lý thuyết)* Cho lược đồ quan hệ $R(U)$ (đạt 1NF) và tập phụ thuộc hàm $F$. $R$ được gọi là ở **dạng chuẩn Boyce–Codd (BCNF)** nếu với **mọi** phụ thuộc hàm không tầm thường $X \\to Y$ ($Y \\not\\subseteq X$) thuộc $F^+$ (đủ kiểm tra trên tập $F$ ban đầu hoặc $F$ tách vế phải đơn), thì **$X$ bắt buộc phải là siêu khóa của $R$**:\n$$\\forall (X \\to A) \\in F,\\ A \\notin X:\\quad X^+_F = U$$\n\n**Hệ phân cấp bao hàm nghiêm ngặt**:\n$$\\text{BCNF} \\subset \\text{3NF} \\subset \\text{2NF} \\subset \\text{1NF}$$",
+    "formulas": [
+      {
+        "label": "Điều kiện BCNF (bỏ ngoại lệ thuộc tính khóa của 3NF)",
+        "latex": "\\forall (X \\to A) \\in F,\\ A \\notin X:\\quad X^+_F = U"
+      },
+      {
+        "label": "So sánh 3NF vs BCNF",
+        "latex": "\\begin{aligned} \\text{3NF}:&\\quad X^+_F = U \\;\\lor\\; A \\in \\text{Prime}(R) \\\\ \\text{BCNF}:&\\quad X^+_F = U \\end{aligned}"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Quy trình xác định dạng chuẩn cao nhất (1NF / 2NF / 3NF / BCNF)",
+    "input": "Lược đồ R(U, F) (giả định 1NF nếu đề chỉ cho U và F).",
+    "output": "Dạng chuẩn cao nhất mà R đạt được (1NF, 2NF, 3NF hoặc BCNF) và lý do vi phạm mức kế tiếp.",
+    "stoppingCondition": "Kiểm tra từ BCNF xuống hoặc từ 1NF lên và chốt mức cao nhất thỏa mãn.",
+    "steps": [
+      {
+        "step": "Bước 1: Tìm **tất cả** các khóa ứng viên của $R$ bằng $TN / TĐ / TG$, lập tập thuộc tính khóa $\\text{Prime}(R)$ và không khóa $\\text{NonPrime}(R)$.",
+        "explanation": "Nếu không tìm đủ khóa, bước kiểm tra 2NF và 3NF có thể sai."
+      },
+      {
+        "step": "Bước 2 (Kiểm tra nhanh BCNF trước): Tách $F$ thành các PTH không tầm thường $X \\to A$ ($A \\notin X$). Nếu mọi $X$ đều có $X^+_F = U$ $\\implies$ kết luận ngay **BCNF**!",
+        "explanation": "Nếu R có từ 2 thuộc tính trở lên và tất cả các khóa đều đơn đồng thời không có khóa chéo, kiểm tra BCNF rất nhanh."
+      },
+      {
+        "step": "Bước 3 (Nếu trượt BCNF, kiểm tra 3NF): Với các $X \\to A$ có $X^+_F \\neq U$, kiểm tra xem mọi $A$ tương ứng có đều thuộc $\\text{Prime}(R)$ hay không. Nếu ĐÚNG hết $\\implies$ đạt **3NF** (và dừng tại 3NF).",
+        "explanation": "Ví dụ kinh điển: $R(A,B,C), F = \\{AB \\to C, C \\to B\\}$ trượt BCNF ở $C \\to B$ nhưng vẫn đạt 3NF vì $B \\in \\text{Prime}$."
+      },
+      {
+        "step": "Bước 4 (Nếu trượt 3NF, phân biệt 2NF hay 1NF): Kiểm tra xem có thuộc tính không khóa nào phụ thuộc bộ phận vào một tập con thực sự của một khóa ứng viên hay không. Nếu CÓ $\\implies$ **1NF**; nếu KHÔNG $\\implies$ **2NF**.",
+        "explanation": "Nhớ: chỉ cần 1 phụ thuộc bộ phận tới thuộc tính không khóa là rớt xuống 1NF ngay."
+      }
+    ],
+    "conventionNote": "Ghi nhớ: nếu đề bài chỉ cho $R(U)$ và tập $F$, ta không thể kiểm chứng 1NF từ $F$ mà luôn ngầm giả định $R$ đã ở 1NF; nếu đề cho sẵn bảng có ô đa trị thì kết luận chưa đạt 1NF (`NON_1NF`)."
+  },
+  "workedExamples": [
+    {
+      "id": "ex-bcnf-custom-3nf-not-bcnf",
+      "title": "Ví dụ 1 (Tự biên soạn kinh điển): Đạt 3NF nhưng KHÔNG đạt BCNF",
+      "origin": "custom_example",
+      "difficulty": "basic",
+      "problem": "Cho $R(A, B, C)$ (đạt 1NF) với $F = \\{AB \\to C,\\ C \\to B\\}$. Hãy xác định dạng chuẩn cao nhất của $R$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C"],
+        "fds": [
+          { "lhs": ["A", "B"], "rhs": ["C"] },
+          { "lhs": ["C"], "rhs": ["B"] }
+        ]
+      },
+      "steps": [
+        "1. Tìm tất cả khóa: $TN = \\{A\\}$, $TĐ = \\emptyset$, $TG = \\{B, C\\}$. Có $(AB)^+ = ABC = U$ và $(AC)^+ = ABC = U$ (vì $C \\to B$). Vậy các khóa ứng viên là $AB$ và $AC$.",
+        "2. Tập thuộc tính khóa $\\text{Prime} = \\{A, B, C\\}$ (không có thuộc tính không khóa nào!).",
+        "3. Kiểm tra 2NF & 3NF: Vì mọi thuộc tính đều là thuộc tính khóa nên $R$ đương nhiên đạt 2NF và đạt 3NF (cụ thể với $C \\to B$, $B \\in \\text{Prime}$).",
+        "4. Kiểm tra BCNF: Xét $C \\to B$ (không tầm thường vì $B \\notin C$). Tính $(C)^+_F = \\{C, B\\} \\neq U$, nên $C$ **không phải siêu khóa**!"
+      ],
+      "conclusion": "$R$ đạt **3NF** (nhưng không đạt BCNF).",
+      "verificationNote": "Đã kiểm chứng bằng `evaluateNormalForms` (`highestNf: '3NF'`, `in3NF: true`, `inBCNF: false`, `violationsBCNF: [C -> B]`)."
+    },
+    {
+      "id": "ex-bcnf-custom-all-bcnf",
+      "title": "Ví dụ 2 (Tự biên soạn mức GK2): Lược đồ đạt BCNF với nhiều khóa",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "Cho $R(A, B, C, D)$ (giả định đạt 1NF) với $F = \\{A \\to BC,\\ B \\to AD\\}$. Hãy xác định tất cả các khóa ứng viên và dạng chuẩn cao nhất của $R$.",
+      "relation": {
+        "name": "R",
+        "attributes": ["A", "B", "C", "D"],
+        "fds": [
+          { "lhs": ["A"], "rhs": ["B", "C"] },
+          { "lhs": ["B"], "rhs": ["A", "D"] }
+        ]
+      },
+      "steps": [
+        "1. Tính bao đóng các vế trái trong $F$: $(A)^+_F = \\{A, B, C, D\\} = U$; $(B)^+_F = \\{B, A, D, C\\} = U$.",
+        "2. Suy ra cả $A$ và $B$ đều là khóa ứng viên (và không có khóa nào khác vì $C, D$ thuộc $TĐ$).",
+        "3. Xét mọi PTH không tầm thường sau khi tách vế phải: $A \\to B, A \\to C, B \\to A, B \\to D$. Tất cả vế trái ($A$ và $B$) đều là siêu khóa!",
+        "4. Do đó $R$ đạt **BCNF** (và đương nhiên đạt 3NF, 2NF, 1NF)."
+      ],
+      "conclusion": "Dạng chuẩn cao nhất của $R$ là **BCNF**.",
+      "verificationNote": "Kiểm tra trực tiếp: $(A)^+ = U$ và $(B)^+ = U$, mọi determinant đều là siêu khóa nên đạt BCNF."
+    }
+  ],
+  "commonMistakes": [
+    "**Cho rằng mọi lược đồ đạt 3NF đều đạt BCNF**: Sai! Khi có nhiều khóa ứng viên gối đầu nhau (như $AB$ và $AC$ trong Ví dụ 1), vẫn tồn tại lược đồ đạt 3NF nhưng chưa đạt BCNF.",
+    "**Tưởng BCNF yếu hơn 3NF**: Ngược lại, BCNF chặt hơn 3NF ($\text{BCNF} \\subset \\text{3NF}$); bất kỳ lược đồ nào đạt BCNF đều tự động đạt 3NF, 2NF, 1NF.",
+    "**Chỉ kiểm tra dựa trên một khóa** trong câu hỏi dạng chuẩn cao nhất — dễ phân loại sai giữa 2NF, 3NF và BCNF."
+  ],
+  "examAnswerTemplate": {
+    "scenario": "Khi làm Câu 5 đề GK2 (Xác định dạng chuẩn cao nhất của R):",
+    "templateLines": [
+      "1. Giả sử $R$ ở 1NF. Tìm tất cả các khóa ứng viên của $R$: $K = \\{\\dots\\}$.",
+      "2. Liệt kê tập thuộc tính khóa và tập thuộc tính không khóa.",
+      "3. Kiểm tra 2NF: xét xem có phụ thuộc bộ phận vào khóa tới thuộc tính không khóa hay không.",
+      "4. Kiểm tra 3NF: xét từng $X \\to A$ ($A \\notin X$), kiểm tra $X$ là siêu khóa hoặc $A$ là thuộc tính khóa.",
+      "5. Kiểm tra BCNF: mọi $X \\to A$ ($A \\notin X$) có $X$ đều là siêu khóa hay không.",
+      "6. Kết luận dạng chuẩn cao nhất của $R$ là: `1NF` / `2NF` / `3NF` / `BCNF`."
+    ],
+    "note": "Trong Câu 5 đề GK2 thầy Khang trang 4 hỏi dạng chuẩn cao nhất (bảng không có khóa cố định trước); hãy cẩn thận phân biệt với Câu 5 trang 5 có cụm \"với khóa chính AB\"."
+  },
+  "quickRevision": {
+    "definition": "BCNF: $\\forall (X \\to A) \\in F,\\ A \\notin X \\implies X^+_F = U$. Khác với 3NF ở chỗ **không** có ngoại lệ cho $A$ là thuộc tính khóa.",
+    "formulas": [
+      {
+        "label": "Hệ phân cấp dạng chuẩn",
+        "latex": "\\text{BCNF} \\implies \\text{3NF} \\implies \\text{2NF} \\implies \\text{1NF}"
+      },
+      {
+        "label": "Điều kiện BCNF",
+        "latex": "\\forall (X \\to A) \\in F,\\ A \\notin X:\\quad X \\text{ là siêu khóa}"
+      }
+    ],
+    "algorithmSteps": [
+      "Tìm mọi khóa ứng viên của $R$.",
+      "Nếu mọi vế trái của PTH không tầm thường đều là siêu khóa $\\implies$ BCNF.",
+      "Nếu trượt BCNF nhưng mọi vế phải vi phạm đều là thuộc tính khóa $\\implies$ 3NF.",
+      "Nếu có vế phải không khóa: không có phụ thuộc bộ phận $\\implies$ 2NF; có phụ thuộc bộ phận $\\implies$ 1NF."
+    ],
+    "keyTips": [
+      "Nếu $R$ chỉ có **một** khóa ứng viên duy nhất (hoặc các khóa ứng viên không giao nhau với vế phải của nhau), thường 3NF và BCNF trùng nhau.",
+      "Mọi quan hệ chỉ có 2 thuộc tính (đạt 1NF) đều tự động đạt BCNF!"
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c4",
+      "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
+      "pages": [39],
+      "contentType": "slide_course",
+      "note": "Trang 39 liệt kê Boyce-Codd (BCNF) trong danh sách các dạng chuẩn cần quan tâm."
+    },
+    {
+      "materialId": "slide-hust-08-norm",
+      "title": "08_Normalization.pdf (Slide it3090(e))",
+      "pages": [13, 14, 15, 16, 17],
+      "contentType": "supplementary",
+      "note": "Đối chiếu hệ thống 1NF–3NF (slide này không dạy BCNF; phần BCNF bổ sung từ lý thuyết chuẩn CSDL quan hệ)."
+    },
+    {
+      "materialId": "exam-khang-gk",
+      "title": "Database - giữa kì thầy Khang.pdf",
+      "pages": [4, 5],
+      "contentType": "exam_scope",
+      "note": "Câu 5 hỏi xác định dạng chuẩn cao nhất của lược đồ."
+    }
+  ],
+  "relatedTopicIds": ["k-ch4-3nf", "k-ch4-decomposition-bcnf", "k-ch4-keys"],
+  "relatedQuestionIds": ["demo-ch4-mcq"],
+  "verification": {
+    "status": "verified",
+    "method": "combined",
+    "verifiedByEngine": true,
+    "notes": "Đã kiểm chứng Ví dụ 1 (3NF nhưng không BCNF) bằng `evaluateNormalForms`; đã đối chiếu phạm vi slide C4 p.39 và 08_Normalization."
+  }
+}
