@@ -1,5 +1,5 @@
 import { ArrowRight, Bookmark } from 'lucide-react';
-import type { QuestionDraft, TheoryDemoQuestion } from '@/types/spec';
+import type { Chapter4Question, QuestionDraft } from '@/types/spec';
 import { Button } from '@/components/ui/Button';
 import {
   FeedbackMessage,
@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/FeedbackAndNav';
 
 interface MistakeNotebookScreenProps {
-  questions: TheoryDemoQuestion[];
+  questions: Chapter4Question[];
   drafts: Record<string, QuestionDraft>;
   onOpenQuestion: (questionId: string) => void;
 }

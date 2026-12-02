@@ -25,7 +25,9 @@
     "Chứng minh được một phụ thuộc hàm $X \\to Y$ được suy diễn từ $F$ bằng cách áp dụng từng bước hệ tiên đề Armstrong.",
     "Hiểu được định nghĩa bao đóng tập phụ thuộc hàm $F^+$ và lý do trên thực tế ta dùng bao đóng tập thuộc tính $X^+_F$ thay vì liệt kê toàn bộ $F^+$."
   ],
-  "prerequisites": ["k-ch4-fd"],
+  "prerequisites": [
+    "k-ch4-fd"
+  ],
   "intuitiveExplanation": "Từ một vài phụ thuộc hàm ban đầu trong $F$ (ví dụ `AB -> C` và `C -> D`), hiển nhiên có thêm những ràng buộc khác luôn đúng theo logic (như `AB -> D` hay `AB -> CD`). **Hệ tiên đề Armstrong** là bộ 3 quy tắc suy diễn tối giản, đúng đắn và đầy đủ: mọi PTH có thể suy ra về mặt ngữ nghĩa đều chứng minh được bằng 3 tiên đề này.\n\nTập tất cả các PTH có thể suy ra từ $F$ gọi là **bao đóng của $F$**, ký hiệu $F^+$. Vì số lượng phần tử của $F^+$ có thể bùng nổ theo cấp số mũ khi số thuộc tính $n$ lớn, trong bài thi ta chỉ dùng Armstrong để chứng minh các câu ngắn, còn bài toán kiểm tra $X \\to Y \\in F^+$ tổng quát sẽ quy về Thuật toán 1 tính $X^+_F$.",
   "formalDefinition": {
     "text": "Cho lược đồ quan hệ $R(U)$ với $X, Y, Z, W \\subseteq U$ (viết tắt $XY = X \\cup Y$). Hệ tiên đề Armstrong gồm 3 tiên đề gốc:\n1. **Phản xạ (Reflexivity)**: Nếu $Y \\subseteq X$ thì $X \\to Y$.\n2. **Tăng trưởng (Augmentation)**: Nếu $X \\to Y$ thì $XZ \\to YZ$.\n3. **Bắc cầu (Transitivity)**: Nếu $X \\to Y$ và $Y \\to Z$ thì $X \\to Z$.\n\nBa quy tắc suy diễn hệ quả thường dùng:\n4. **Luật hợp (Union)**: Nếu $X \\to Y$ và $X \\to Z$ thì $X \\to YZ$.\n5. **Luật tựa bắc cầu (Pseudo-transitivity)**: Nếu $X \\to Y$ và $WY \\to Z$ thì $XW \\to Z$.\n6. **Luật tách (Decomposition)**: Nếu $X \\to Y$ và $Z \\subseteq Y$ thì $X \\to Z$.\n\n**Bao đóng của tập PTH $F$**, ký hiệu $F^+$, là tập tất cả các phụ thuộc hàm có thể suy diễn từ $F$ bằng hệ tiên đề Armstrong: $F^+ \\subseteq \\mathcal{P}(U) \\times \\mathcal{P}(U)$.",
@@ -70,10 +72,29 @@
       "problem": "Cho tập phụ thuộc hàm $F = \\{AB \\to C,\\ C \\to A\\}$. Dùng hệ tiên đề Armstrong chứng minh $BC \\to ABC$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C"],
+        "attributes": [
+          "A",
+          "B",
+          "C"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["C"], "rhs": ["A"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "A"
+            ]
+          }
         ]
       },
       "steps": [
@@ -92,13 +113,60 @@
       "problem": "Cho $F = \\{AB \\to C,\\ B \\to D,\\ DC \\to E,\\ CE \\to GH,\\ G \\to A\\}$. Hãy chứng minh $AB \\to E$ và $AB \\to G$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D", "E", "G", "H"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "G",
+          "H"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["B"], "rhs": ["D"] },
-          { "lhs": ["D", "C"], "rhs": ["E"] },
-          { "lhs": ["C", "E"], "rhs": ["G", "H"] },
-          { "lhs": ["G"], "rhs": ["A"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "B"
+            ],
+            "rhs": [
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "D",
+              "C"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "C",
+              "E"
+            ],
+            "rhs": [
+              "G",
+              "H"
+            ]
+          },
+          {
+            "lhs": [
+              "G"
+            ],
+            "rhs": [
+              "A"
+            ]
+          }
         ]
       },
       "steps": [
@@ -153,13 +221,27 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [9, 10, 11, 53],
+      "pages": [
+        9,
+        10,
+        11,
+        53
+      ],
       "contentType": "slide_course",
       "note": "Hệ tiên đề Armstrong, ví dụ trang 10, bao đóng F+ trang 11, Bài 3 trang 53."
     }
   ],
-  "relatedTopicIds": ["k-ch4-fd", "k-ch4-closure", "k-ch4-equivalence"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-fd",
+    "k-ch4-closure",
+    "k-ch4-equivalence"
+  ],
+  "relatedQuestionIds": [
+    "ch4-slide-c4-b3",
+    "ch4-slide-c4-b5b",
+    "ch4-trinh-20232-q2",
+    "ch4-trinh-2025-teste-q2b"
+  ],
   "verification": {
     "status": "verified",
     "method": "combined",

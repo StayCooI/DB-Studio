@@ -22,7 +22,10 @@
     "Phát biểu định nghĩa **phụ thuộc hàm đầy đủ** và **phụ thuộc bộ phận**.",
     "Kiểm tra chính xác một lược đồ $R(U, F)$ có đạt 2NF hay chỉ dừng ở 1NF — cả trường hợp xét theo **tất cả khóa ứng viên** lẫn trường hợp đề bài cho trước **khóa chính cụ thể**."
   ],
-  "prerequisites": ["k-ch4-1nf", "k-ch4-keys"],
+  "prerequisites": [
+    "k-ch4-1nf",
+    "k-ch4-keys"
+  ],
   "intuitiveExplanation": "Dạng chuẩn 2 sinh ra để diệt **phụ thuộc bộ phận vào khóa** — lỗi chỉ xuất hiện khi khóa có từ **2 thuộc tính trở lên**.\n\nVí dụ trong bảng `Sales(sid, sname, city, item, price)`, khóa là cặp `(sid, item)`. Nhưng tên hãng `sname` và thành phố `city` đâu cần đến `item` mới biết — chỉ cần một mảnh `sid` của khóa là xác định xong `sname, city` rồi! Chính vì bám vào một phần của khóa nên hễ hãng bán 100 mặt hàng, tên và thành phố hãng phải lặp lại 100 lần.\n\n**2NF** yêu cầu: đã đạt 1NF và **không có thuộc tính không khóa nào** lại phụ thuộc chỉ vào **một bộ phận thực sự** của một khóa ứng viên.",
   "formalDefinition": {
     "text": "Cho $R(U)$ và tập phụ thuộc hàm $F$.\n- **Thuộc tính khóa (Prime attribute)**: $A \\in U$ là thuộc tính khóa nếu $A$ thuộc ít nhất **một** khóa tối thiểu (khóa ứng viên) nào đó của $R$. Ngược lại, $A$ là **thuộc tính không khóa (Non-prime attribute)**.\n- **Phụ thuộc hàm đầy đủ (Full FD)**: Với $X, Y \\subseteq U$, $Y$ phụ thuộc hàm đầy đủ vào $X$ nếu $X \\to Y \\in F^+$ và không tồn tại $X' \\subset X\\ (X' \\neq X)$ sao cho $X' \\to Y \\in F^+$. Ngược lại gọi là **phụ thuộc bộ phận**.\n- **Dạng chuẩn 2 (2NF)**: Lược đồ $R$ đạt 2NF nếu:\n  1. $R$ đạt 1NF.\n  2. Mọi thuộc tính không khóa của $R$ đều **phụ thuộc hàm đầy đủ vào mọi khóa ứng viên** (tức không tồn tại khóa $K$, tập con thực sự $X \\subset K\\ (X \\neq \\emptyset)$, và thuộc tính không khóa $A$ nào sao cho $X \\to A \\in F^+$).",
@@ -67,10 +70,32 @@
       "problem": "Cho $Sales(sid, sname, city, item, price)$ với $F = \\{sid \\to (sname, city),\\ (sid, item) \\to price\\}$. Kiểm tra dạng chuẩn 2NF và cách khắc phục.",
       "relation": {
         "name": "Sales",
-        "attributes": ["sid", "sname", "city", "item", "price"],
+        "attributes": [
+          "sid",
+          "sname",
+          "city",
+          "item",
+          "price"
+        ],
         "fds": [
-          { "lhs": ["sid"], "rhs": ["sname", "city"] },
-          { "lhs": ["sid", "item"], "rhs": ["price"] }
+          {
+            "lhs": [
+              "sid"
+            ],
+            "rhs": [
+              "sname",
+              "city"
+            ]
+          },
+          {
+            "lhs": [
+              "sid",
+              "item"
+            ],
+            "rhs": [
+              "price"
+            ]
+          }
         ]
       },
       "steps": [
@@ -91,10 +116,31 @@
       "problem": "Cho $R(A, B, C, D)$ (giả định đạt 1NF) và $F = \\{AB \\to CD,\\ B \\to C\\}$. Hãy xác định $R$ có đạt 2NF hay không.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C", "D"] },
-          { "lhs": ["B"], "rhs": ["C"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          }
         ]
       },
       "steps": [
@@ -145,27 +191,47 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [41, 42, 43],
+      "pages": [
+        41,
+        42,
+        43
+      ],
       "contentType": "slide_course",
       "note": "Định nghĩa 2NF, thuộc tính khóa, PTH đầy đủ/bộ phận và ví dụ Sales."
     },
     {
       "materialId": "slide-hust-08-norm",
       "title": "08_Normalization.pdf (Slide it3090(e))",
-      "pages": [11, 16],
+      "pages": [
+        11,
+        16
+      ],
       "contentType": "supplementary",
       "note": "Minh họa Full vs Partial Dependency."
     },
     {
       "materialId": "exam-khang-gk",
       "title": "Database - giữa kì thầy Khang.pdf",
-      "pages": [4, 5],
+      "pages": [
+        4,
+        5
+      ],
       "contentType": "exam_scope",
       "note": "Trọng tâm Câu 5 (kiểm tra dạng chuẩn cao nhất / dạng chuẩn với khóa chính cho trước)."
     }
   ],
-  "relatedTopicIds": ["k-ch4-1nf", "k-ch4-3nf", "k-ch4-keys"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-1nf",
+    "k-ch4-3nf",
+    "k-ch4-keys"
+  ],
+  "relatedQuestionIds": [
+    "ch4-khang-p4-q5",
+    "ch4-khang-p5-q5",
+    "ch4-syn-nf-1nf",
+    "ch4-syn-nf-2nf",
+    "ch4-syn-nf-pk"
+  ],
   "verification": {
     "status": "verified",
     "method": "combined",

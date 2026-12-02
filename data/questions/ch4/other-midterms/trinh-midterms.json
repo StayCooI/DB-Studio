@@ -1,0 +1,976 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ch4-trinh-20232-q2",
+    "type": "worked_solution",
+    "chapterId": "ch4",
+    "topicIds": [
+      "armstrong-axioms"
+    ],
+    "title": "GK Cô Trinh 2023.2 — Question 2: Suy diễn 4 PTH bằng tiên đề Armstrong",
+    "prompt": "Cho lược đồ quan hệ $R(ABCD)$ và tập phụ thuộc hàm $F = \\{AB \\to D;\\; BC \\to C;\\; AC \\to B;\\; AC \\to CD\\}$. Hãy viết 4 phụ thuộc hàm khác có thể suy diễn từ $F$ bằng hệ tiên đề Armstrong *(câu tự luận đối chiếu theo rubric)*.",
+    "difficulty": "basic",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "C"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "C"
+          ],
+          "rhs": [
+            "B"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "C"
+          ],
+          "rhs": [
+            "C",
+            "D"
+          ]
+        }
+      ]
+    },
+    "rubric": [
+      {
+        "id": "tr-q2-four-fds",
+        "description": "Đưa ra đủ 4 phụ thuộc hàm mới khác với 4 PTH liệt kê trong F (nên chọn các PTH không tầm thường như $AC \\to D$, $AC \\to BD$, $AC \\to BCD$, $AC \\to ABCD$ hoặc gia tăng từ $AB \\to D$).",
+        "points": 2
+      },
+      {
+        "id": "tr-q2-armstrong-rules",
+        "description": "Chỉ rõ tên tiên đề/luật suy diễn (Phản xạ, Gia tăng, Bắc cầu, Hợp, Phân rã, Tựa bắc cầu) cho từng PTH.",
+        "points": 2
+      }
+    ],
+    "answer": {
+      "referenceSteps": [
+        "1. AC -> D (Áp dụng luật Phân rã lên AC -> CD).",
+        "2. AC -> BD (Áp dụng luật Hợp lên AC -> B và AC -> D).",
+        "3. AC -> BCD (Áp dụng luật Hợp lên AC -> B và AC -> CD).",
+        "4. AC -> ABCD (Áp dụng luật Gia tăng với A lên AC -> BCD, hoặc phản xạ AC -> A rồi Hợp).",
+        "(Các lựa chọn hợp lệ khác: ABC -> D từ AB -> D gia tăng C; AC -> AB từ AC -> B gia tăng A; AC -> AD từ AC -> D gia tăng A)."
+      ],
+      "finalSummary": "Ví dụ 4 PTH suy diễn hợp lệ: AC -> D, AC -> BD, AC -> BCD, AC -> ABCD"
+    },
+    "source": {
+      "exam": "GK Cô Trinh (IT3090E)",
+      "year": "2023.2",
+      "shift": "Class 149325, 23/4/2024 (75 min)",
+      "questionNumber": "Question 2",
+      "isSynthetic": false,
+      "note": "Trang 6 của Database - giữa kì cô Trinh.pdf (đề gốc bằng tiếng Anh, đã Việt hóa kèm thuật ngữ chuẩn).",
+      "materialId": "exam-trinh-gk",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng các luật suy diễn cơ bản của Armstrong: Phân rã ($X \\to YZ \\implies X \\to Y$), Hợp ($X \\to Y, X \\to Z \\implies X \\to YZ$), Gia tăng ($X \\to Y \\implies XZ \\to YZ$), Bắc cầu ($X \\to Y, Y \\to Z \\implies X \\to Z$).",
+      "level2": "Từ $AC \\to B$ và $AC \\to CD$ có cùng vế trái $AC$: có thể tách $AC \\to D$ (phân rã), ghép thành $AC \\to BD$ hoặc $AC \\to BCD$ (luật hợp), rồi gia tăng thêm $A$ hoặc dùng $AB \\to D$ gia tăng thêm $C$.",
+      "solution": "Một bộ 4 PTH suy diễn hợp lệ từ $F = \\{AB \\to D;\\; BC \\to C;\\; AC \\to B;\\; AC \\to CD\\}$:\n1. $AC \\to D$: áp dụng **luật Phân rã** (Decomposition) từ $AC \\to CD$.\n2. $AC \\to BD$: áp dụng **luật Hợp** (Union) từ $AC \\to B$ và $AC \\to D$.\n3. $AC \\to BCD$: áp dụng **luật Hợp** từ $AC \\to B$ và $AC \\to CD$.\n4. $ABC \\to CD$ (hoặc $ABC \\to D$): áp dụng **luật Gia tăng** (Augmentation) thêm $C$ vào $AB \\to D$ (hoặc thêm $A$ vào $AC \\to BCD$ để được $AC \\to ABCD$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-armstrong",
+      "k-ch4-fd"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng toàn bộ 4 PTH ví dụ đều thuộc F+ bằng isFdEntailed."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-trinh-20232-q3a",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "GK Cô Trinh 2023.2 — Question 3a: Tìm một khóa ứng viên của R",
+    "prompt": "Cho lược đồ quan hệ $R(ABEIJGH)$ và tập phụ thuộc hàm $F = \\{AB \\to E;\\; AG \\to J;\\; BE \\to I;\\; E \\to G;\\; GI \\to H\\}$. Hãy tìm một khóa ứng viên của $R$.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-trinh-20232-q3",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "E",
+        "I",
+        "J",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "G"
+          ],
+          "rhs": [
+            "J"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "E"
+          ],
+          "rhs": [
+            "I"
+          ]
+        },
+        {
+          "lhs": [
+            "E"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "G",
+            "I"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "validKeys": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "A",
+        "B"
+      ]
+    },
+    "source": {
+      "exam": "GK Cô Trinh (IT3090E)",
+      "year": "2023.2",
+      "shift": "Class 149325, 23/4/2024 (75 min)",
+      "questionNumber": "Question 3a",
+      "isSynthetic": false,
+      "note": "Trang 6 của Database - giữa kì cô Trinh.pdf.",
+      "materialId": "exam-trinh-gk",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tìm các thuộc tính chỉ xuất hiện ở vế trái của $F$ (tập nguồn $TN$) và tính bao đóng $TN^+$.",
+      "level2": "Vế phải gồm $E, J, I, G, H$, do đó $TN = \\{A, B\\}$. Hãy tính $(AB)^+$.",
+      "solution": "1. Thuộc tính vế phải: $\\{E, J, I, G, H\\} \\implies TN = \\{A, B\\}$.\n2. Tính $(AB)^+$: $AB \\to E$; $E \\to G$; $AG \\to J$; $BE \\to I$; $GI \\to H$ $\\implies (AB)^+ = \\{A, B, E, G, J, I, H\\} = U$.\n3. **Kết luận**: Khóa ứng viên duy nhất là $AB$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-trinh-20232-q3b",
+    "type": "decomposition",
+    "chapterId": "ch4",
+    "topicIds": [
+      "synthesis-3nf"
+    ],
+    "title": "GK Cô Trinh 2023.2 — Question 3b: Chuẩn hóa R về dạng chuẩn 3 (3NF)",
+    "prompt": "Tiếp theo Question 3 với $R(ABEIJGH)$ và $F = \\{AB \\to E;\\; AG \\to J;\\; BE \\to I;\\; E \\to G;\\; GI \\to H\\}$. Hãy chuẩn hóa $R$ về dạng chuẩn 3 (3NF).",
+    "difficulty": "exam",
+    "parentGroupId": "ch4-trinh-20232-q3",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "E",
+        "I",
+        "J",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "G"
+          ],
+          "rhs": [
+            "J"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "E"
+          ],
+          "rhs": [
+            "I"
+          ]
+        },
+        {
+          "lhs": [
+            "E"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "G",
+            "I"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
+      ]
+    },
+    "targetNf": "3NF",
+    "requireLossless": true,
+    "requireDepPreserving": true,
+    "answer": {
+      "sampleSchemas": [
+        [
+          "A",
+          "B",
+          "E"
+        ],
+        [
+          "A",
+          "G",
+          "J"
+        ],
+        [
+          "B",
+          "E",
+          "I"
+        ],
+        [
+          "E",
+          "G"
+        ],
+        [
+          "G",
+          "I",
+          "H"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "GK Cô Trinh (IT3090E)",
+      "year": "2023.2",
+      "shift": "Class 149325, 23/4/2024 (75 min)",
+      "questionNumber": "Question 3b",
+      "isSynthetic": false,
+      "note": "Trang 6 của Database - giữa kì cô Trinh.pdf.",
+      "materialId": "exam-trinh-gk",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kiểm tra xem $F$ đã là phủ tối thiểu chưa, rồi áp dụng thuật toán tổng hợp 3NF (lưu ý xem lược đồ đầu tiên đã chứa khóa $AB$ chưa).",
+      "level2": "Các PTH trong $F$ đều có vế phải 1 thuộc tính, không có thuộc tính dư vế trái (vì $(AB)^+$ cần cả $A, B$; $(AG)^+$ cần $A$ để đi tiếp; $(BE)^+$ cần $B$ vì $E^+ = \\{E, G\\}$; $(GI)^+$ cần cả $G, I$), và không có PTH dư. Khóa $AB$ đã nằm sẵn trong $R_1(ABE)$!",
+      "solution": "1. Kiểm tra $F$: đã ở dạng phủ tối thiểu $F_c = \\{AB \\to E,\\; AG \\to J,\\; BE \\to I,\\; E \\to G,\\; GI \\to H\\}$.\n2. Tổng hợp 5 lược đồ con từ $F_c$:\n   - $R_1(A, B, E)$ (đã chứa khóa $AB$ của $R$)\n   - $R_2(A, G, J)$\n   - $R_3(B, E, I)$\n   - $R_4(E, G)$\n   - $R_5(G, I, H)$\n3. Vì $R_1$ đã chứa khóa $AB$, không cần thêm lược đồ nào nữa.\n\n**Kết luận**: $\\rho = (ABE,\\; AGJ,\\; BEI,\\; EG,\\; GIH)$ đạt 3NF (thậm chí BCNF), bảo toàn thông tin và PTH."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-trinh-2025-teste-q2a",
+    "type": "attribute_closure",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-closure"
+    ],
+    "title": "GK Cô Trinh (Test E, 12/2025) — Q2.1: Tính bao đóng (AD)⁺",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E)$ và tập phụ thuộc hàm $F = \\{A \\to C,\\; C \\to B,\\; B \\to D,\\; AD \\to E,\\; E \\to A\\}$. Hãy tính $(AD)^+$ trên $F$.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-trinh-2025-teste-q2",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "B"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "E"
+          ],
+          "rhs": [
+            "A"
+          ]
+        }
+      ]
+    },
+    "targetSet": [
+      "A",
+      "D"
+    ],
+    "answer": {
+      "closure": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "source": {
+      "exam": "GK Cô Trinh (Midterm Test E)",
+      "year": null,
+      "shift": "Dec 23, 2025 (70 min)",
+      "questionNumber": "Question 2.1",
+      "isSynthetic": false,
+      "note": "Trang 7 của Database - giữa kì cô Trinh.pdf (ghi ngày thi Dec 23, 2025, không ghi mã học kỳ).",
+      "materialId": "exam-trinh-gk",
+      "page": 7,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khởi tạo $X^{(0)} = \\{A, D\\}$ theo Thuật toán 1 và lần lượt kích hoạt $A \\to C, C \\to B, AD \\to E$.",
+      "level2": "Từ $A$ suy ra $C$ rồi $B$, còn từ cặp $AD$ có sẵn ở đầu bài suy ra $E$.",
+      "solution": "1. $X^{(0)} = \\{A, D\\}$.\n2. $A \\to C \\implies \\{A, C, D\\}$.\n3. $C \\to B \\implies \\{A, B, C, D\\}$.\n4. $AD \\to E \\implies \\{A, B, C, D, E\\} = U$.\n\n**Kết luận**: $(AD)^+ = \\{A, B, C, D, E\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng computeClosure."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-trinh-2025-teste-q2b",
+    "type": "worked_solution",
+    "chapterId": "ch4",
+    "topicIds": [
+      "armstrong-axioms"
+    ],
+    "title": "GK Cô Trinh (Test E, 12/2025) — Q2.2: Viết 4 PTH không tầm thường suy diễn từ F",
+    "prompt": "Với $R(A, B, C, D, E)$ và $F = \\{A \\to C,\\; C \\to B,\\; B \\to D,\\; AD \\to E,\\; E \\to A\\}$. Hãy viết **4 phụ thuộc hàm không tầm thường** khác có thể suy diễn từ $F$, kèm giải thích ngắn gọn cho mỗi PTH.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-trinh-2025-teste-q2",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "B"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "E"
+          ],
+          "rhs": [
+            "A"
+          ]
+        }
+      ]
+    },
+    "rubric": [
+      {
+        "id": "tr-2025-q2b-nontrivial",
+        "description": "4 PTH đều không tầm thường (vế phải không phải tập con của vế trái) và không trùng nguyên bản với 5 PTH trong F.",
+        "points": 2
+      },
+      {
+        "id": "tr-2025-q2b-justify",
+        "description": "Giải thích đúng phép suy diễn Armstrong (Bắc cầu, Hợp, Tựa bắc cầu) cho từng PTH.",
+        "points": 2
+      }
+    ],
+    "answer": {
+      "referenceSteps": [
+        "1. A -> B (Bắc cầu từ A -> C và C -> B).",
+        "2. C -> D (Bắc cầu từ C -> B và B -> D).",
+        "3. A -> D (Bắc cầu từ A -> B và B -> D).",
+        "4. A -> E (Tựa bắc cầu / Hợp từ A -> D với A -> A thành A -> AD, rồi bắc cầu AD -> E)."
+      ],
+      "finalSummary": "Ví dụ 4 PTH không tầm thường: A -> B, C -> D, A -> D, A -> E (hoặc E -> C, E -> D)"
+    },
+    "source": {
+      "exam": "GK Cô Trinh (Midterm Test E)",
+      "year": null,
+      "shift": "Dec 23, 2025 (70 min)",
+      "questionNumber": "Question 2.2",
+      "isSynthetic": false,
+      "note": "Trang 7 của Database - giữa kì cô Trinh.pdf.",
+      "materialId": "exam-trinh-gk",
+      "page": 7,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng luật Bắc cầu dọc theo chuỗi $A \\to C \\to B \\to D$ và $E \\to A \\to C \\dots$ để tạo nhanh các PTH không tầm thường mới.",
+      "level2": "Từ $A \\to C \\to B \\to D$ ta rút được $A \\to B$, $C \\to D$, $A \\to D$; kết hợp $A \\to D$ với $AD \\to E$ thu được $A \\to E$!",
+      "solution": "Một bộ 4 PTH không tầm thường suy diễn từ $F$:\n1. $A \\to B$: Bắc cầu từ $A \\to C$ và $C \\to B$.\n2. $C \\to D$: Bắc cầu từ $C \\to B$ và $B \\to D$.\n3. $A \\to D$: Bắc cầu từ $A \\to B$ và $B \\to D$.\n4. $A \\to E$: Từ $A \\to D$ (gia tăng $A$ được $A \\to AD$) và bắc cầu với $AD \\to E$ (tương tự suy thêm $E \\to C$, $E \\to D$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-armstrong",
+      "k-ch4-fd"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng tất cả PTH mẫu đều thuộc F+ bằng isFdEntailed."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-trinh-2025-teste-q3a",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "GK Cô Trinh (Test E, 12/2025) — Q3.1: Tìm một khóa ứng viên của R",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, F, G, H)$ và tập phụ thuộc hàm $F = \\{A \\to D,\\; D \\to E,\\; B \\to C,\\; C \\to F,\\; EF \\to G,\\; G \\to H\\}$. Hãy tìm một khóa ứng viên của $R$ và giải thích.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-trinh-2025-teste-q3",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "E",
+            "F"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "G"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "validKeys": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "A",
+        "B"
+      ]
+    },
+    "source": {
+      "exam": "GK Cô Trinh (Midterm Test E)",
+      "year": null,
+      "shift": "Dec 23, 2025 (70 min)",
+      "questionNumber": "Question 3.1",
+      "isSynthetic": false,
+      "note": "Trang 7 của Database - giữa kì cô Trinh.pdf.",
+      "materialId": "exam-trinh-gk",
+      "page": 7,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Xác định các thuộc tính không nằm ở vế phải của bất kỳ PTH nào (tập nguồn $TN$) và tính $TN^+$.",
+      "level2": "Các thuộc tính vế phải là $D, E, C, F, G, H$; chỉ có $A$ và $B$ không nằm ở vế phải nào. Tính $(AB)^+$.",
+      "solution": "1. $TN = \\{A, B\\}$ (mọi thuộc tính $C, D, E, F, G, H$ đều xuất hiện ở vế phải).\n2. $(AB)^+$: $A \\to D \\to E$; $B \\to C \\to F$; $EF \\to G \\to H$ $\\implies (AB)^+ = U$.\n3. **Kết luận**: $AB$ là khóa ứng viên duy nhất của $R$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-trinh-2025-teste-q3b",
+    "type": "decomposition",
+    "chapterId": "ch4",
+    "topicIds": [
+      "synthesis-3nf"
+    ],
+    "title": "GK Cô Trinh (Test E, 12/2025) — Q3.2: Tách R về dạng chuẩn 3 (3NF)",
+    "prompt": "Tiếp theo Q3 với $R(A, B, C, D, E, F, G, H)$ và $F = \\{A \\to D,\\; D \\to E,\\; B \\to C,\\; C \\to F,\\; EF \\to G,\\; G \\to H\\}$. Hãy phân rã $R$ về dạng chuẩn 3 (3NF).",
+    "difficulty": "exam",
+    "parentGroupId": "ch4-trinh-2025-teste-q3",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "E",
+            "F"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "G"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
+      ]
+    },
+    "targetNf": "3NF",
+    "requireLossless": true,
+    "requireDepPreserving": true,
+    "answer": {
+      "sampleSchemas": [
+        [
+          "A",
+          "D"
+        ],
+        [
+          "D",
+          "E"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "F"
+        ],
+        [
+          "E",
+          "F",
+          "G"
+        ],
+        [
+          "G",
+          "H"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "GK Cô Trinh (Midterm Test E)",
+      "year": null,
+      "shift": "Dec 23, 2025 (70 min)",
+      "questionNumber": "Question 3.2",
+      "isSynthetic": false,
+      "note": "Trang 7 của Database - giữa kì cô Trinh.pdf.",
+      "materialId": "exam-trinh-gk",
+      "page": 7,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kiểm tra $F$ đã ở dạng phủ tối thiểu chưa, tạo các lược đồ con tương ứng từng vế trái và đừng quên bổ sung lược đồ chứa khóa $AB$ để bảo toàn thông tin.",
+      "level2": "$F$ đã tối thiểu với 6 PTH phân biệt ở 6 vế trái khác nhau: $(AD), (DE), (BC), (CF), (EFG), (GH)$. Không có lược đồ nào trong số đó chứa khóa $AB$, nên cần thêm một bảng nữa.",
+      "solution": "1. $F$ đã là phủ tối thiểu.\n2. Tổng hợp từ $F_c$: $R_1(A, D)$, $R_2(D, E)$, $R_3(B, C)$, $R_4(C, F)$, $R_5(E, F, G)$, $R_6(G, H)$.\n3. Vì chưa có lược đồ nào chứa khóa $AB$, bổ sung $R_7(A, B)$.\n\n**Kết luận**: $\\rho = (AD,\\; DE,\\; BC,\\; CF,\\; EFG,\\; GH,\\; AB)$ đạt 3NF (và BCNF)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-trinh-2025-teste-q3c",
+    "type": "worked_solution",
+    "chapterId": "ch4",
+    "topicIds": [
+      "lossless-join",
+      "dependency-preservation"
+    ],
+    "title": "GK Cô Trinh (Test E, 12/2025) — Q3.3: Giải thích bảo toàn thông tin & PTH",
+    "prompt": "Dựa trên phép tách 3NF $\\rho = (AD,\\; DE,\\; BC,\\; CF,\\; EFG,\\; GH,\\; AB)$ của $R(ABCDEFGH)$ ở Q3.2, hãy nêu rõ phép tách có bảo toàn tập phụ thuộc hàm và bảo toàn thông tin hay không (giải thích ngắn gọn).",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-trinh-2025-teste-q3",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "E",
+            "F"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "G"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
+      ]
+    },
+    "context": {
+      "decomposition": [
+        [
+          "A",
+          "D"
+        ],
+        [
+          "D",
+          "E"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "F"
+        ],
+        [
+          "E",
+          "F",
+          "G"
+        ],
+        [
+          "G",
+          "H"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "rubric": [
+      {
+        "id": "tr-q3c-dep",
+        "description": "Khẳng định bảo toàn PTH và chỉ ra mọi PTH trong F (hoặc Fc) đều nằm trọn trong ít nhất một lược đồ con của phép tách.",
+        "points": 2
+      },
+      {
+        "id": "tr-q3c-lossless",
+        "description": "Khẳng định bảo toàn thông tin và giải thích (tồn tại lược đồ $R_7(AB)$ chứa khóa của $R$, hoặc chứng minh bằng Chase/tách đôi).",
+        "points": 2,
+        "autoCheckType": "lossless_join"
+      }
+    ],
+    "answer": {
+      "referenceSteps": [
+        "1. Bảo toàn PTH: Mỗi PTH trong F đều nằm trọn trong đúng một lược đồ con (A->D trong AD, D->E trong DE, B->C trong BC, C->F trong CF, EF->G trong EFG, G->H trong GH).",
+        "2. Bảo toàn thông tin: Thuật toán tổng hợp 3NF luôn tạo phép tách bảo toàn thông tin vì đã bổ sung lược đồ R7(AB) chứa khóa ứng viên của R (có thể kiểm chứng bằng bảng Chase cho hàng R7(AB) trở thành toàn a)."
+      ],
+      "finalSummary": "Phép tách vừa bảo toàn thông tin, vừa bảo toàn tập phụ thuộc hàm."
+    },
+    "source": {
+      "exam": "GK Cô Trinh (Midterm Test E)",
+      "year": null,
+      "shift": "Dec 23, 2025 (70 min)",
+      "questionNumber": "Question 3.3",
+      "isSynthetic": false,
+      "note": "Trang 7 của Database - giữa kì cô Trinh.pdf.",
+      "materialId": "exam-trinh-gk",
+      "page": 7,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kiểm tra tính chất tổng hợp 3NF: (1) từng PTH trong phủ tối thiểu có nằm trọn trong các lược đồ con không; (2) phép tách có chứa một lược đồ mang khóa ứng viên của $R$ không (hoặc kiểm tra Chase).",
+      "level2": "Mỗi PTH trong $F$ ứng với đúng 1 lược đồ con trong $\\rho$, đồng thời $R_7(AB)$ là khóa của $R$.",
+      "solution": "1. **Bảo toàn tập phụ thuộc hàm**: Có — mọi PTH của $F$ đều thuộc trực tiếp vào một lược đồ con ($A \\to D \\in AD$, $D \\to E \\in DE$, $B \\to C \\in BC$, $C \\to F \\in CF$, $EF \\to G \\in EFG$, $G \\to H \\in GH$), nên hợp các hình chiếu bằng chính $F$.\n2. **Bảo toàn thông tin**: Có — thuật toán tổng hợp 3NF đã bổ sung lược đồ $R_7(A, B)$ chứa khóa ứng viên của $R$ (khi chạy Chase, hàng $R_7(AB)$ lần lượt nhận $D, E, C, F, G, H$ và trở thành toàn $a$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-dep-preservation",
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng testLosslessJoinChase (row 7 all-a) và testDependencyPreservation."
+    }
+  }
+]

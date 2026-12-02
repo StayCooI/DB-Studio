@@ -1,0 +1,1838 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b3",
+    "type": "worked_solution",
+    "chapterId": "ch4",
+    "topicIds": [
+      "armstrong-axioms",
+      "fd-closure"
+    ],
+    "title": "Slide C4 (Trang 53) — Bài 3: Chứng minh phụ thuộc hàm bằng tiên đề Armstrong",
+    "prompt": "Cho tập phụ thuộc hàm $F = \\{ab \\to c,\\; b \\to d,\\; dc \\to e,\\; ce \\to gh,\\; g \\to a\\}$. Hãy chứng minh: $ab \\to e$ và $ab \\to g$. *(Slide không liệt kê tường minh $U$; tập thuộc tính xuất hiện trong $F$ là $\\{a, b, c, d, e, g, h\\}$)*.",
+    "difficulty": "basic",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "a",
+            "b"
+          ],
+          "rhs": [
+            "c"
+          ]
+        },
+        {
+          "lhs": [
+            "b"
+          ],
+          "rhs": [
+            "d"
+          ]
+        },
+        {
+          "lhs": [
+            "d",
+            "c"
+          ],
+          "rhs": [
+            "e"
+          ]
+        },
+        {
+          "lhs": [
+            "c",
+            "e"
+          ],
+          "rhs": [
+            "g",
+            "h"
+          ]
+        },
+        {
+          "lhs": [
+            "g"
+          ],
+          "rhs": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "context": {
+      "targetSet": [
+        "a",
+        "b"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "b3-prove-abe",
+        "description": "Chứng minh được $ab \\to e$ từ $ab \\to c$, $b \\to d$ (gia tăng thành $ab \\to dc$) và bắc cầu $dc \\to e$.",
+        "points": 2
+      },
+      {
+        "id": "b3-prove-abg",
+        "description": "Chứng minh được $ab \\to g$ từ $ab \\to c$, $ab \\to e$ (hợp thành $ab \\to ce$), bắc cầu $ce \\to gh$ và phân rã $gh \\to g$.",
+        "points": 2
+      },
+      {
+        "id": "b3-closure-check",
+        "description": "Kiểm chứng lại bằng bao đóng $(ab)^+ = \\{a, b, c, d, e, g, h\\}$ (nhập tập bao đóng nếu muốn kiểm tra tự động).",
+        "points": 1,
+        "autoCheckType": "attribute_closure"
+      }
+    ],
+    "answer": {
+      "referenceSteps": [
+        "1. Có b -> d, áp dụng luật gia tăng với a được ab -> ad (hoặc ab -> d nhờ tách/phản xạ).",
+        "2. Kết hợp ab -> c và ab -> d theo luật hợp được ab -> cd.",
+        "3. Dùng luật bắc cầu với cd -> e thu được ab -> e.",
+        "4. Kết hợp ab -> c và ab -> e theo luật hợp được ab -> ce.",
+        "5. Dùng luật bắc cầu với ce -> gh thu được ab -> gh, sau đó dùng luật tách thu được ab -> g."
+      ],
+      "finalSummary": "Chứng minh xong ab -> e và ab -> g; bao đóng tương ứng (ab)+ = {a, b, c, d, e, g, h}."
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 3",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 53 (trang 52 của file PDF để trống, không có Bài 1–2).",
+      "materialId": "slide-khang-c4",
+      "page": 53,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Có thể dùng hệ tiên đề Armstrong (gia tăng, bắc cầu, hợp, phân rã) hoặc bổ đề bao đóng $X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F$.",
+      "level2": "Từ $ab$, dùng $ab \\to c$ và $b \\to d$ để suy ra $cd$, rồi bắc cầu qua $dc \\to e$ để chứng minh $ab \\to e$. Khi đã có cả $c$ và $e$, kết hợp $ce \\to gh$ để suy ra $g$.",
+      "solution": "**Cách 1 (Dùng hệ tiên đề Armstrong và các quy tắc suy diễn):**\n1. Từ $b \\to d$, gia tăng thêm $a$ ta có $ab \\to ad$; phân rã thu được $ab \\to d$.\n2. Kết hợp $ab \\to c$ và $ab \\to d$ (luật hợp) $\\implies ab \\to dc$.\n3. Bắc cầu với $dc \\to e$ $\\implies \\mathbf{ab \\to e}$ (đpcm 1).\n4. Kết hợp $ab \\to c$ và $ab \\to e$ (luật hợp) $\\implies ab \\to ce$.\n5. Bắc cầu với $ce \\to gh$ $\\implies ab \\to gh$, rồi dùng luật tách $\\implies \\mathbf{ab \\to g}$ (đpcm 2).\n\n**Cách 2 (Kiểm tra bằng bổ đề bao đóng):**\n$(ab)^+ = \\{a, b\\} \\xrightarrow{ab \\to c} \\{a,b,c\\} \\xrightarrow{b \\to d} \\{a,b,c,d\\} \\xrightarrow{dc \\to e} \\{a,b,c,d,e\\} \\xrightarrow{ce \\to gh} \\{a,b,c,d,e,g,h\\}$. Vì $e, g \\in (ab)^+$ nên $ab \\to e$ và $ab \\to g$ đều thuộc $F^+$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-armstrong",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng các bước Armstrong và kiểm tra entailment bằng computeClosure / isFdEntailed."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b4",
+    "type": "attribute_closure",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-closure"
+    ],
+    "title": "Slide C4 (Trang 53) — Bài 4: Tính bao đóng (AB)⁺",
+    "prompt": "Cho lược đồ quan hệ $r$ và tập phụ thuộc hàm $F = \\{A \\to D,\\; AB \\to DE,\\; CE \\to G,\\; E \\to H\\}$ xác định trên $r$. Hãy tính $AB_F^+$. *(Slide không liệt kê tường minh $U$; các thuộc tính xuất hiện trong $F$ là $\\{A, B, C, D, E, G, H\\}$)*.",
+    "difficulty": "basic",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "E"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "E"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
+      ]
+    },
+    "targetSet": [
+      "A",
+      "B"
+    ],
+    "answer": {
+      "closure": [
+        "A",
+        "B",
+        "D",
+        "E",
+        "H"
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 4",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 53; $C$ xuất hiện trong $CE \\to G$ nhưng không thể kích hoạt từ $AB$ vì không có PTH nào sinh ra $C$.",
+      "materialId": "slide-khang-c4",
+      "page": 53,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng Thuật toán 1 xuất phát từ $X^{(0)} = \\{A, B\\}$ và lặp duyệt $F$ đến khi không thêm được thuộc tính mới.",
+      "level2": "Từ $\\{A, B\\}$ có thể áp dụng $A \\to D$ và $AB \\to DE$. Sau khi có $E$, kiểm tra $E \\to H$ và xem liệu $CE \\to G$ có kích hoạt được không (có $C$ chưa?).",
+      "solution": "Áp dụng Thuật toán 1 với $X = \\{A, B\\}$:\n1. Khởi tạo $X^{(0)} = \\{A, B\\}$.\n2. $A \\to D$: $A \\subseteq X^{(0)} \\implies X^{(1)} = \\{A, B, D\\}$.\n3. $AB \\to DE$: $AB \\subseteq X^{(1)} \\implies X^{(2)} = \\{A, B, D, E\\}$.\n4. $CE \\to G$: $CE \\not\\subseteq X^{(2)}$ (thiếu $C$).\n5. $E \\to H$: $E \\subseteq X^{(2)} \\implies X^{(3)} = \\{A, B, D, E, H\\}$.\n6. Duyệt lại $F$: không thêm được thuộc tính nào nữa.\n\n**Kết luận**: $AB_F^+ = \\{A, B, D, E, H\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng computeClosure (bao gồm khi xét thêm C trong U)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b5a",
+    "type": "attribute_closure",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-closure"
+    ],
+    "title": "Slide C4 (Trang 53) — Bài 5 (Ý 1): Tính bao đóng (AB)⁺",
+    "prompt": "Cho lược đồ quan hệ $r$ và tập các phụ thuộc hàm $F = \\{AB \\to C,\\; B \\to D,\\; CD \\to E,\\; CE \\to GH,\\; G \\to A\\}$ xác định trên $r$. Hãy tính $AB_F^+$. *(Các thuộc tính xuất hiện trong $F$ là $\\{A, B, C, D, E, G, H\\}$)*.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-slide-c4-b5",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "E"
+          ],
+          "rhs": [
+            "G",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "G"
+          ],
+          "rhs": [
+            "A"
+          ]
+        }
+      ]
+    },
+    "targetSet": [
+      "A",
+      "B"
+    ],
+    "answer": {
+      "closure": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 5 (Ý 1)",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 53 gồm 2 yêu cầu: tính AB_F+ và kiểm tra BG -> C có thuộc F+ không.",
+      "materialId": "slide-khang-c4",
+      "page": 53,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Bắt đầu với $\\{A, B\\}$ và kích hoạt lần lượt từng PTH trong $F$ cho đến khi bao đóng không tăng thêm.",
+      "level2": "Từ $AB \\to C$ và $B \\to D$, tập hiện tại đã có đủ $C, D$ để kích hoạt $CD \\to E$, rồi tiếp tục sang $CE \\to GH$.",
+      "solution": "1. Khởi tạo $X^{(0)} = \\{A, B\\}$.\n2. $AB \\to C \\implies \\{A, B, C\\}$.\n3. $B \\to D \\implies \\{A, B, C, D\\}$.\n4. $CD \\to E \\implies \\{A, B, C, D, E\\}$.\n5. $CE \\to GH \\implies \\{A, B, C, D, E, G, H\\}$.\n\n**Kết luận**: $AB_F^+ = \\{A, B, C, D, E, G, H\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng computeClosure."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b5b",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-closure",
+      "armstrong-axioms"
+    ],
+    "title": "Slide C4 (Trang 53) — Bài 5 (Ý 2): Kiểm tra BG → C có thuộc F⁺",
+    "prompt": "Với cùng lược đồ $r$ và tập phụ thuộc hàm $F = \\{AB \\to C,\\; B \\to D,\\; CD \\to E,\\; CE \\to GH,\\; G \\to A\\}$, phụ thuộc hàm $f: BG \\to C$ xác định trên $r$ có thuộc $F^+$ hay không?",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-slide-c4-b5",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "E"
+          ],
+          "rhs": [
+            "G",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "G"
+          ],
+          "rhs": [
+            "A"
+          ]
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "opt-yes",
+        "text": "Có, $BG \\to C \\in F^+$ (vì $(BG)^+$ chứa $C$)"
+      },
+      {
+        "id": "opt-no",
+        "text": "Không, $BG \\to C \\notin F^+$ (vì $(BG)^+$ không chứa $C$)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-yes"
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 5 (Ý 2)",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 53.",
+      "materialId": "slide-khang-c4",
+      "page": 53,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng Bổ đề bao đóng (trang 16 slide C4): $X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F$. Hãy tính bao đóng $(BG)^+$ trên $F$.",
+      "level2": "Từ $\\{B, G\\}$, chú ý có phụ thuộc hàm $G \\to A$. Sau khi thêm được $A$ vào bao đóng, kiểm tra xem vế trái $AB$ đã xuất hiện chưa.",
+      "solution": "Theo bổ đề bao đóng, $BG \\to C \\in F^+ \\iff C \\in (BG)^+_F$.\nTính $(BG)^+$:\n1. Khởi tạo $X^{(0)} = \\{B, G\\}$.\n2. Dùng $G \\to A \\implies X^{(1)} = \\{A, B, G\\}$.\n3. Dùng $AB \\to C \\implies X^{(2)} = \\{A, B, C, G\\}$ (và tiếp tục mở rộng thành toàn bộ $\\{A, B, C, D, E, G, H\\}$).\nVì $C \\in (BG)^+_F$, nên **$BG \\to C$ thuộc $F^+$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure",
+      "k-ch4-armstrong"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng isFdEntailed."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b6",
+    "type": "fd_equivalence",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-equivalence"
+    ],
+    "title": "Slide C4 (Trang 53) — Bài 6: Kiểm tra tương đương F ≡ G",
+    "prompt": "Cho lược đồ quan hệ $r = ABCDE$ và hai tập phụ thuộc hàm $F = \\{A \\to BC,\\; A \\to D,\\; CD \\to E\\}$ và $G = \\{A \\to BCE,\\; A \\to ABD,\\; CD \\to E\\}$. Kiểm tra xem $F$ và $G$ có tương đương nhau ($F \\equiv G$) không.",
+    "difficulty": "basic",
+    "officialPoints": null,
+    "attributes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "fdsA": [
+      {
+        "lhs": [
+          "A"
+        ],
+        "rhs": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "lhs": [
+          "A"
+        ],
+        "rhs": [
+          "D"
+        ]
+      },
+      {
+        "lhs": [
+          "C",
+          "D"
+        ],
+        "rhs": [
+          "E"
+        ]
+      }
+    ],
+    "fdsB": [
+      {
+        "lhs": [
+          "A"
+        ],
+        "rhs": [
+          "B",
+          "C",
+          "E"
+        ]
+      },
+      {
+        "lhs": [
+          "A"
+        ],
+        "rhs": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "lhs": [
+          "C",
+          "D"
+        ],
+        "rhs": [
+          "E"
+        ]
+      }
+    ],
+    "answer": {
+      "equivalent": true,
+      "counterexamples": []
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 6",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 53.",
+      "materialId": "slide-khang-c4",
+      "page": 53,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "$F \\equiv G$ khi và chỉ khi mọi phụ thuộc hàm của $G$ đều suy diễn được từ $F$ ($G \\subseteq F^+$) VÀ mọi phụ thuộc hàm của $F$ đều suy diễn được từ $G$ ($F \\subseteq G^+$).",
+      "level2": "Tính $A^+_F$ và $(CD)^+_F$ để kiểm tra $G \\subseteq F^+$, sau đó tính $A^+_G$ và $(CD)^+_G$ để kiểm tra $F \\subseteq G^+$.",
+      "solution": "1. **Kiểm tra $G \\subseteq F^+$**:\n   - Với $A \\to BCE$ và $A \\to ABD$: tính $A^+_F$: $A \\to BC, A \\to D \\implies \\{A, B, C, D\\}$, rồi $CD \\to E \\implies \\{A, B, C, D, E\\}$. Vì $BCE \\subseteq A^+_F$ và $ABD \\subseteq A^+_F$ nên cả hai đều thuộc $F^+$.\n   - $CD \\to E \\in F$ nên hiển nhiên thuộc $F^+$.\n   Vậy $G \\subseteq F^+$.\n2. **Kiểm tra $F \\subseteq G^+$**:\n   - Với $A \\to BC$ và $A \\to D$: tính $A^+_G$: $A \\to BCE, A \\to ABD \\implies A^+_G = \\{A, B, C, D, E\\}$, chứa $BC$ và $D$.\n   - $CD \\to E \\in G$ nên hiển nhiên thuộc $G^+$.\n   Vậy $F \\subseteq G^+$.\n\n**Kết luận**: $F \\equiv G$ (hai tập phụ thuộc hàm **tương đương**)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-equivalence",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng areFdSetsEquivalent (fEntailsG: true, gEntailsF: true)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b7",
+    "type": "lossless_join",
+    "chapterId": "ch4",
+    "topicIds": [
+      "chase-algorithm",
+      "lossless-join"
+    ],
+    "title": "Slide C4 (Trang 54) — Bài 7: Chase với đồng nhất ký hiệu bᵢⱼ",
+    "prompt": "Cho lược đồ quan hệ $r = ABCDEF$ và tập các phụ thuộc hàm $F = \\{AB \\to C,\\; C \\to B,\\; ABD \\to E,\\; F \\to A\\}$. Hỏi phép tách $r$ thành $\\{r_1, r_2, r_3, r_4\\}$ với $r_1 = BC$, $r_2 = AC$, $r_3 = ABDE$, $r_4 = ABDF$ có bảo toàn thông tin không?",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "B"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B",
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "F"
+          ],
+          "rhs": [
+            "A"
+          ]
+        }
+      ]
+    },
+    "decomposition": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      [
+        "A",
+        "B",
+        "D",
+        "F"
+      ]
+    ],
+    "method": "chase_algorithm_5",
+    "rowNumberRequirement": "none",
+    "sampleTableData": {
+      "caption": "Bảng khởi tạo Thuật toán 5: r₁(BC), r₂(AC), r₃(ABDE), r₄(ABDF)",
+      "columns": [
+        "Lược đồ",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "rows": [
+        [
+          "r1(BC)",
+          "b11",
+          "a2",
+          "a3",
+          "b14",
+          "b15",
+          "b16"
+        ],
+        [
+          "r2(AC)",
+          "a1",
+          "b22",
+          "a3",
+          "b24",
+          "b25",
+          "b26"
+        ],
+        [
+          "r3(ABDE)",
+          "a1",
+          "a2",
+          "b33",
+          "a4",
+          "a5",
+          "b36"
+        ],
+        [
+          "r4(ABDF)",
+          "a1",
+          "a2",
+          "b43",
+          "a4",
+          "b45",
+          "a6"
+        ]
+      ]
+    },
+    "answer": {
+      "isLossless": true,
+      "allARowNumbers1Based": [
+        4
+      ],
+      "chaseTrace": [
+        [
+          "b11",
+          "a2",
+          "a3",
+          "b14",
+          "b15",
+          "b16"
+        ],
+        [
+          "a1",
+          "a2",
+          "a3",
+          "b24",
+          "b25",
+          "b26"
+        ],
+        [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "b36"
+        ],
+        [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 7",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 54; ví dụ điển hình yêu cầu đồng nhất b43 -> b33 trước khi quy về a3.",
+      "materialId": "slide-khang-c4",
+      "page": 54,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng Thuật toán 5 trên bảng 4 hàng × 6 cột. Đặc biệt chú ý khi hai hàng trùng vế trái nhưng cột vế phải chưa có giá trị $a_j$: phải đồng nhất hai ký hiệu $b$ về ký hiệu có chỉ số dòng nhỏ hơn.",
+      "level2": "Ở lượt 1: $AB \\to C$ khớp hàng 3 và 4 (đổi $b_{43} \\to b_{33}$); $C \\to B$ khớp hàng 1 và 2 (đổi $b_{22} \\to a_2$); $ABD \\to E$ khớp hàng 3 và 4 (đổi $b_{45} \\to a_5$). Sang lượt 2, hàng 2 đã có $a_2$ ở cột $B$ nên $AB \\to C$ sẽ gộp cả hàng 2, 3, 4!",
+      "solution": "1. **Bảng khởi tạo (4×6)** với 4 hàng $r_1(BC), r_2(AC), r_3(ABDE), r_4(ABDF)$.\n2. **Lượt 1**:\n   - $AB \\to C$: hàng 3 và 4 cùng có $(A, B) = (a_1, a_2)$, chưa có $a_3$ nên đồng nhất $b_{43} \\to b_{33}$.\n   - $C \\to B$: hàng 1 và 2 cùng có $C = a_3$, hàng 1 có $B = a_2$ $\\implies b_{22} \\to a_2$.\n   - $ABD \\to E$: hàng 3 và 4 cùng có $(A, B, D) = (a_1, a_2, a_4)$, hàng 3 có $E = a_5$ $\\implies b_{45} \\to a_5$.\n   - $F \\to A$: chỉ hàng 4 có $F = a_6$.\n3. **Lượt 2**:\n   - $AB \\to C$: lúc này hàng 2, 3, 4 đều có $(A, B) = (a_1, a_2)$, mà hàng 2 có $C = a_3$ $\\implies$ cả $b_{33}$ (ở hàng 3 và 4) đều biến thành $a_3$!\n4. **Kết quả**: Hàng 4 ($r_4 = ABDF$) trở thành $(a_1, a_2, a_3, a_4, a_5, a_6)$ (toàn $a$).\n\n**Kết luận**: Phép tách **bảo toàn thông tin** (không mất mát), hàng 4 toàn giá trị $a$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng từng bước đồng nhất b43->b33 và ma trận cuối bằng testLosslessJoinChase (row 4)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b8",
+    "type": "lossless_join",
+    "chapterId": "ch4",
+    "topicIds": [
+      "chase-algorithm",
+      "lossless-join"
+    ],
+    "title": "Slide C4 (Trang 54) — Bài 8: Phép tách mất mát thông tin",
+    "prompt": "Cho lược đồ quan hệ $r = ABCDE$ và tập các phụ thuộc hàm $F = \\{AB \\to C,\\; C \\to E,\\; C \\to D,\\; AB \\to E\\}$. Xét phép tách ra thành các lược đồ con $r_1 = ABC$, $r_2 = AD$, $r_3 = DE$. Phép tách này có bảo toàn thông tin hay không?",
+    "difficulty": "basic",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        }
+      ]
+    },
+    "decomposition": [
+      [
+        "A",
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "D",
+        "E"
+      ]
+    ],
+    "method": "chase_algorithm_5",
+    "rowNumberRequirement": "none",
+    "sampleTableData": {
+      "caption": "Bảng khởi tạo Thuật toán 5: r₁(ABC), r₂(AD), r₃(DE)",
+      "columns": [
+        "Lược đồ",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "rows": [
+        [
+          "r1(ABC)",
+          "a1",
+          "a2",
+          "a3",
+          "b14",
+          "b15"
+        ],
+        [
+          "r2(AD)",
+          "a1",
+          "b22",
+          "b23",
+          "a4",
+          "b25"
+        ],
+        [
+          "r3(DE)",
+          "b31",
+          "b32",
+          "b33",
+          "a4",
+          "a5"
+        ]
+      ]
+    },
+    "answer": {
+      "isLossless": false,
+      "allARowNumbers1Based": [],
+      "chaseTrace": [
+        [
+          "a1",
+          "a2",
+          "a3",
+          "b14",
+          "b15"
+        ],
+        [
+          "a1",
+          "b22",
+          "b23",
+          "a4",
+          "b25"
+        ],
+        [
+          "b31",
+          "b32",
+          "b33",
+          "a4",
+          "a5"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 8",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 54.",
+      "materialId": "slide-khang-c4",
+      "page": 54,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khởi tạo bảng 3 hàng × 5 cột theo Thuật toán 5 rồi kiểm tra xem có 2 hàng nào trùng nhau trên trọn vế trái của bất kỳ PTH nào trong $F$ không.",
+      "level2": "Các vế trái trong $F$ là $AB$ và $C$. Trong bảng khởi tạo, chỉ hàng 1 có $(A, B) = (a_1, a_2)$ và chỉ hàng 1 có $C = a_3$. Do đó bảng có biến đổi được không?",
+      "solution": "1. **Bảng khởi tạo (3×5)**:\n   - $r_1(ABC): (a_1, a_2, a_3, b_{14}, b_{15})$\n   - $r_2(AD): (a_1, b_{22}, b_{23}, a_4, b_{25})$\n   - $r_3(DE): (b_{31}, b_{32}, b_{33}, a_4, a_5)$\n2. **Kiểm tra các PTH trong $F$**:\n   - $AB \\to C, AB \\to E$: chỉ có hàng 1 có đủ $a_1, a_2$; hàng 2 chỉ có $a_1$, cột $B$ là $b_{22}$ khác $a_2$.\n   - $C \\to E, C \\to D$: cột $C$ là $(a_3, b_{23}, b_{33})$ đôi một khác nhau.\n3. Không có bất kỳ ô nào thay đổi; bảng dừng ngay ở trạng thái khởi tạo và **không có hàng nào toàn $a$**.\n\n**Kết luận**: Phép tách **mất mát thông tin** (không bảo toàn thông tin)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng testLosslessJoinChase (isLossless: false)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b9a",
+    "type": "minimal_cover",
+    "chapterId": "ch4",
+    "topicIds": [
+      "minimal-cover"
+    ],
+    "title": "Slide C4 (Trang 54) — Bài 9 (Ý 1): Tìm phủ tối thiểu của F",
+    "prompt": "Cho lược đồ quan hệ $r(ABCDEGH)$ và tập phụ thuộc hàm $F = \\{ABC \\to D,\\; AB \\to E,\\; BC \\to DC,\\; C \\to ED,\\; CE \\to H,\\; DC \\to G,\\; CH \\to G,\\; AD \\to H\\}$. Hãy tìm một phủ tối thiểu của $F$.",
+    "difficulty": "exam",
+    "parentGroupId": "ch4-slide-c4-b9",
+    "officialPoints": null,
+    "attributes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "fds": [
+      {
+        "lhs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rhs": [
+          "D"
+        ]
+      },
+      {
+        "lhs": [
+          "A",
+          "B"
+        ],
+        "rhs": [
+          "E"
+        ]
+      },
+      {
+        "lhs": [
+          "B",
+          "C"
+        ],
+        "rhs": [
+          "D",
+          "C"
+        ]
+      },
+      {
+        "lhs": [
+          "C"
+        ],
+        "rhs": [
+          "E",
+          "D"
+        ]
+      },
+      {
+        "lhs": [
+          "C",
+          "E"
+        ],
+        "rhs": [
+          "H"
+        ]
+      },
+      {
+        "lhs": [
+          "D",
+          "C"
+        ],
+        "rhs": [
+          "G"
+        ]
+      },
+      {
+        "lhs": [
+          "C",
+          "H"
+        ],
+        "rhs": [
+          "G"
+        ]
+      },
+      {
+        "lhs": [
+          "A",
+          "D"
+        ],
+        "rhs": [
+          "H"
+        ]
+      }
+    ],
+    "requireSteps": false,
+    "coverVariant": "minimal",
+    "answer": {
+      "canonicalExamples": [
+        [
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "H"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "G"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "D"
+            ],
+            "rhs": [
+              "H"
+            ]
+          }
+        ]
+      ],
+      "steps": [
+        "Bước 1: Tách vế phải đơn và loại bỏ PTH tầm thường BC -> C.",
+        "Bước 2: Vì C -> D, C -> E nên trong các PTH có chứa C ở vế trái (ABC->D, BC->D, CE->H, DC->G, CH->G), chỉ giữ lại C làm vế trái -> thu gọn thành C->D, C->H, C->G.",
+        "Bước 3: Loại các PTH dư thừa (bản trùng C->D, và một trong hai nhánh tạo G/H khi C đã xác định D, E, G, H) để còn Fc = {C->D, C->E, C->G, C->H, AB->E, AD->H}."
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 9 (Ý 1)",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 54 gồm 3 ý: phủ tối thiểu, tìm một khóa từ phủ tối thiểu, và phân rã 3NF bảo toàn thông tin & PTH.",
+      "materialId": "slide-khang-c4",
+      "page": 54,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Thực hiện 3 bước Thuật toán 4: tách vế phải đơn (lưu ý loại luôn dạng tầm thường $BC \\to C$), rút gọn thuộc tính dư ở các vế trái có chứa $C$, rồi loại các PTH dư.",
+      "level2": "Quan sát $C \\to ED$ (tức $C \\to E, C \\to D$) dẫn tới $C^+ = \\{C, D, E, G, H\\}$! Nhờ vậy rất nhiều vế trái phức tạp chứa $C$ như $ABC, BC, CE, DC, CH$ đều bị dư thuộc tính khác.",
+      "solution": "1. **Tách vế phải đơn** (và bỏ tầm thường $BC \\to C$):\n   $\\{ABC \\to D,\\ AB \\to E,\\ BC \\to D,\\ C \\to E,\\ C \\to D,\\ CE \\to H,\\ DC \\to G,\\ CH \\to G,\\ AD \\to H\\}$.\n2. **Loại thuộc tính dư vế trái**:\n   - Vì $C \\to D$ và $C \\to E$, ta có $C^+ = \\{C, D, E, H, G\\}$.\n   - $ABC \\to D, BC \\to D$ rút về $C \\to D$ (trùng).\n   - $CE \\to H$ rút về $C \\to H$; $DC \\to G$ và $CH \\to G$ cùng rút về $C \\to G$.\n   - Kiểm tra $AB \\to E$ ($A^+ = \\{A\\}, B^+ = \\{B\\}$) và $AD \\to H$ ($A^+ = \\{A\\}, D^+ = \\{D\\}$): không dư.\n3. **Loại PTH dư thừa**: không PTH nào trong 6 PTH còn lại suy ra được từ phần còn lại.\n\n**Kết luận**: $F_c = \\{C \\to D,\\; C \\to E,\\; C \\to G,\\; C \\to H,\\; AB \\to E,\\; AD \\to H\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover",
+      "k-ch4-non-redundant"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b9b",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "Slide C4 (Trang 54) — Bài 9 (Ý 2): Tìm một khóa của r dựa vào phủ tối thiểu",
+    "prompt": "Tiếp theo Bài 9 (Ý 1) với $r(ABCDEGH)$ và phủ tối thiểu $F_c = \\{C \\to D,\\; C \\to E,\\; C \\to G,\\; C \\to H,\\; AB \\to E,\\; AD \\to H\\}$. Hãy tìm một khóa của $r$ dựa vào phủ tối thiểu.",
+    "difficulty": "exam",
+    "parentGroupId": "ch4-slide-c4-b9",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "validKeys": [
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 9 (Ý 2)",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 54.",
+      "materialId": "slide-khang-c4",
+      "page": 54,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Từ phủ tối thiểu $F_c$, xác định tập nguồn $TN$ (các thuộc tính không xuất hiện ở vế phải của $F_c$) rồi tính $TN^+$.",
+      "level2": "Các thuộc tính xuất hiện ở vế phải của $F_c$ chỉ gồm $D, E, G, H$. Hãy lấy phần bù trong $U = \\{A, B, C, D, E, G, H\\}$ để tìm $TN$ và tính $TN^+$.",
+      "solution": "Trong $F_c = \\{C \\to D, C \\to E, C \\to G, C \\to H, AB \\to E, AD \\to H\\}$:\n- Các thuộc tính vế phải: $\\{D, E, G, H\\}$.\n- Tập nguồn $TN = U \\setminus \\{D, E, G, H\\} = \\{A, B, C\\}$.\n- Tính $(ABC)^+_{F_c} = \\{A, B, C, D, E, G, H\\} = U$ (vì $C \\to DEGH$).\n\n**Kết luận**: $ABC$ là khóa tối thiểu duy nhất của $r$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findAllCandidateKeys trên cả F gốc và Fc."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b9c",
+    "type": "decomposition",
+    "chapterId": "ch4",
+    "topicIds": [
+      "synthesis-3nf"
+    ],
+    "title": "Slide C4 (Trang 54) — Bài 9 (Ý 3): Phân rã 3NF bảo toàn thông tin & PTH",
+    "prompt": "Tiếp theo Bài 9 với $r(ABCDEGH)$ và $F$. Hãy tìm một phân rã của $r$ có dạng chuẩn 3 (3NF), bảo toàn thông tin và bảo toàn tập phụ thuộc hàm.",
+    "difficulty": "exam",
+    "parentGroupId": "ch4-slide-c4-b9",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "C"
+          ],
+          "rhs": [
+            "D",
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "E",
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "E"
+          ],
+          "rhs": [
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "D",
+            "C"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "H"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
+      ]
+    },
+    "targetNf": "3NF",
+    "requireLossless": true,
+    "requireDepPreserving": true,
+    "answer": {
+      "sampleSchemas": [
+        [
+          "C",
+          "D",
+          "E",
+          "G",
+          "H"
+        ],
+        [
+          "A",
+          "B",
+          "E"
+        ],
+        [
+          "A",
+          "D",
+          "H"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 9 (Ý 3)",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 54.",
+      "materialId": "slide-khang-c4",
+      "page": 54,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng thuật toán tổng hợp 3NF từ phủ tối thiểu $F_c$: gom các PTH cùng vế trái thành từng lược đồ con, loại lược đồ là tập con của lược đồ khác, và bổ sung một lược đồ chứa khóa ứng viên nếu chưa có lược đồ nào chứa khóa.",
+      "level2": "Từ $F_c = \\{C \\to DEGH,\\; AB \\to E,\\; AD \\to H\\}$, ta tạo 3 lược đồ tương ứng. Kiểm tra xem trong 3 lược đồ đó đã có lược đồ nào chứa trọn khóa $ABC$ chưa; nếu chưa, cần bổ sung lược đồ nào?",
+      "solution": "Áp dụng thuật toán tổng hợp 3NF (slide C4 trang 46–48):\n1. Phủ tối thiểu $F_c = \\{C \\to D,\\ C \\to E,\\ C \\to G,\\ C \\to H,\\ AB \\to E,\\ AD \\to H\\}$.\n2. Gom nhóm theo cùng vế trái:\n   - Nhóm vế trái $C$: $R_1(C, D, E, G, H)$\n   - Nhóm vế trái $AB$: $R_2(A, B, E)$\n   - Nhóm vế trái $AD$: $R_3(A, D, H)$\n3. Khóa ứng viên duy nhất của $r$ là $ABC$. Chưa có lược đồ nào trong $R_1, R_2, R_3$ chứa $ABC$, nên bổ sung $R_4(A, B, C)$.\n\n**Kết luận**: Phép tách $\\rho = (CDEGH,\\; ABE,\\; ADH,\\; ABC)$ đạt **3NF**, **bảo toàn thông tin** và **bảo toàn phụ thuộc hàm**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-decomposition",
+      "k-ch4-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition (lossless: true, depPreserving: true, all 3NF/BCNF)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b10a",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "Slide C4 (Trang 55) — Bài 10 (Ý 1): Tìm khóa của lược đồ nhiều ký tự",
+    "prompt": "Cho lược đồ quan hệ $r(\\text{student}, \\text{name}, \\text{birthday}, \\text{age}, \\text{advisor}, \\text{department}, \\text{semester}, \\text{course}, \\text{grade})$ và tập phụ thuộc hàm:\n$F = \\{\\text{student} \\to \\text{name}, \\text{birthday}, \\text{age}, \\text{advisor}, \\text{department};\\; \\text{birthday} \\to \\text{age};\\; \\text{advisor} \\to \\text{department}\\}$.\nHãy tìm một khóa của $r$ dựa vào $F$. *(Nhập tên các thuộc tính cách nhau bởi dấu phẩy)*.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-slide-c4-b10",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "student",
+        "name",
+        "birthday",
+        "age",
+        "advisor",
+        "department",
+        "semester",
+        "course",
+        "grade"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "student"
+          ],
+          "rhs": [
+            "name",
+            "birthday",
+            "age",
+            "advisor",
+            "department"
+          ]
+        },
+        {
+          "lhs": [
+            "birthday"
+          ],
+          "rhs": [
+            "age"
+          ]
+        },
+        {
+          "lhs": [
+            "advisor"
+          ],
+          "rhs": [
+            "department"
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "validKeys": [
+        [
+          "student",
+          "semester",
+          "course",
+          "grade"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "student",
+        "semester",
+        "course",
+        "grade"
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 10 (Ý 1)",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 55; minh họa lược đồ tên thuộc tính nhiều ký tự.",
+      "materialId": "slide-khang-c4",
+      "page": 55,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tìm tập nguồn $TN$: ngoài thuộc tính chỉ ở vế trái (`student`), đừng bỏ sót các thuộc tính **không xuất hiện ở cả hai vế của $F$**!",
+      "level2": "Các thuộc tính `semester`, `course`, `grade` không xuất hiện trong bất kỳ PTH nào của $F$, còn `student` chỉ ở vế trái. Do đó cả 4 thuộc tính này đều thuộc $TN$; hãy tính $TN^+$.",
+      "solution": "Phân hoạch thuộc tính của $r$:\n- Các thuộc tính xuất hiện ở vế phải: `name`, `birthday`, `age`, `advisor`, `department`.\n- Tập nguồn $TN$ (chỉ ở vế trái hoặc không xuất hiện trong $F$): $\\{\\text{student},\\ \\text{semester},\\ \\text{course},\\ \\text{grade}\\}$.\n- Tính $TN^+$: từ `student` suy ra `name, birthday, age, advisor, department`, kết hợp với `semester, course, grade` có sẵn tạo thành trọn vẹn $U$.\n\n**Kết luận**: Khóa tối thiểu duy nhất là `(student, semester, course, grade)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findAllCandidateKeys với thuộc tính đa ký tự."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b10b",
+    "type": "worked_solution",
+    "chapterId": "ch4",
+    "topicIds": [
+      "lossless-join",
+      "synthesis-3nf"
+    ],
+    "title": "Slide C4 (Trang 55) — Bài 10 (Ý 2): Phân rã bảo toàn thông tin cho lược đồ r",
+    "prompt": "Tiếp theo Bài 10 với $r(\\text{student}, \\text{name}, \\text{birthday}, \\text{age}, \\text{advisor}, \\text{department}, \\text{semester}, \\text{course}, \\text{grade})$ và $F = \\{\\text{student} \\to \\text{name}, \\text{birthday}, \\text{age}, \\text{advisor}, \\text{department};\\; \\text{birthday} \\to \\text{age};\\; \\text{advisor} \\to \\text{department}\\}$. Hãy tìm một phân rã của $r$ bảo toàn thông tin đối với $F$.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-slide-c4-b10",
+    "officialPoints": null,
+    "relation": {
+      "name": "r",
+      "attributes": [
+        "student",
+        "name",
+        "birthday",
+        "age",
+        "advisor",
+        "department",
+        "semester",
+        "course",
+        "grade"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "student"
+          ],
+          "rhs": [
+            "name",
+            "birthday",
+            "age",
+            "advisor",
+            "department"
+          ]
+        },
+        {
+          "lhs": [
+            "birthday"
+          ],
+          "rhs": [
+            "age"
+          ]
+        },
+        {
+          "lhs": [
+            "advisor"
+          ],
+          "rhs": [
+            "department"
+          ]
+        }
+      ]
+    },
+    "rubric": [
+      {
+        "id": "b10-cover-all",
+        "description": "Phép tách phủ đủ cả 9 thuộc tính của $r$.",
+        "points": 1
+      },
+      {
+        "id": "b10-lossless-proof",
+        "description": "Chứng minh được phép tách bảo toàn thông tin (qua định lý tách đôi từng bước hoặc Thuật toán 5 / bảo toàn khóa).",
+        "points": 2
+      },
+      {
+        "id": "b10-3nf-bcnf",
+        "description": "Đưa ra phân rã hợp lý (khuyến nghị chuẩn 3NF/BCNF gồm 4 lược đồ con để loại bỏ dư thừa và dị thường).",
+        "points": 2
+      }
+    ],
+    "answer": {
+      "referenceSteps": [
+        "1. Phủ tối thiểu của F: student -> name, birthday, advisor; birthday -> age; advisor -> department (loại bỏ student -> age và student -> department do bắc cầu).",
+        "2. Tổng hợp 3NF (đồng thời đạt BCNF) bảo toàn thông tin & PTH: r1(student, name, birthday, advisor), r2(birthday, age), r3(advisor, department), r4(student, semester, course, grade).",
+        "3. Mọi bước tách đều dựa trên thuộc tính giao là khóa của một trong hai vế (định lý tách đôi) nên chắc chắn bảo toàn thông tin."
+      ],
+      "finalSummary": "r1(student, name, birthday, advisor), r2(birthday, age), r3(advisor, department), r4(student, semester, course, grade)"
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 10 (Ý 2)",
+      "isSynthetic": false,
+      "note": "Slide chỉ yêu cầu 'bảo toàn thông tin' (không ép duy nhất một phép tách); phân rã chuẩn hóa 3NF/BCNF 4 bảng là phương án tối ưu, trong khi phép tách 2 bảng qua khóa student cũng bảo toàn thông tin.",
+      "materialId": "slide-khang-c4",
+      "page": 55,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Có thể tách trực tiếp về 3NF/BCNF (vừa bảo toàn thông tin vừa hết dư thừa) hoặc áp dụng Định lý tách đôi tại những giao điểm là khóa của một bên.",
+      "level2": "Trước hết loại hai phụ thuộc bắc cầu `student -> age` (qua `birthday`) và `student -> department` (qua `advisor`), rồi nhóm các lược đồ con theo `student`, `birthday`, `advisor` và phần khóa `(student, semester, course, grade)`.",
+      "solution": "Để vừa **bảo toàn thông tin** vừa đạt dạng chuẩn tốt (3NF/BCNF):\n1. Phủ tối thiểu của $F$: $\\{\\text{student} \\to \\text{name},\\; \\text{student} \\to \\text{birthday},\\; \\text{student} \\to \\text{advisor},\\; \\text{birthday} \\to \\text{age},\\; \\text{advisor} \\to \\text{department}\\}$ (vì `student -> age` bắc cầu qua `birthday -> age` và `student -> department` bắc cầu qua `advisor -> department`).\n2. Tổng hợp các lược đồ con + bổ sung lược đồ chứa khóa `(student, semester, course, grade)`:\n   - $r_1(\\text{student}, \\text{name}, \\text{birthday}, \\text{advisor})$\n   - $r_2(\\text{birthday}, \\text{age})$\n   - $r_3(\\text{advisor}, \\text{department})$\n   - $r_4(\\text{student}, \\text{semester}, \\text{course}, \\text{grade})$\n3. Kiểm tra bảo toàn thông tin: $r_1 \\cap r_2 = \\{\\text{birthday}\\}$ (khóa của $r_2$), $(r_1 \\cup r_2) \\cap r_3 = \\{\\text{advisor}\\}$ (khóa của $r_3$), $(r_1 \\cup r_2 \\cup r_3) \\cap r_4 = \\{\\text{student}\\}$ (khóa của $r_1 \\cup r_2 \\cup r_3$).\n*(Ghi chú: Đề chỉ yêu cầu bảo toàn thông tin nên các phép tách thô hơn như tách đôi qua `student` cũng bảo toàn thông tin về mặt toán học, nhưng phân rã 4 lược đồ trên là chuẩn nhất.)*"
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-decomposition",
+      "k-ch4-synthesis-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng cả phương án 4 bảng bằng synthesize3NF & testLosslessJoinChase."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b11",
+    "type": "minimal_cover",
+    "chapterId": "ch4",
+    "topicIds": [
+      "minimal-cover"
+    ],
+    "title": "Slide C4 (Trang 55) — Bài 11: Tìm phủ tối thiểu của F",
+    "prompt": "Tìm phủ tối thiểu của tập phụ thuộc hàm $F = \\{A \\to B,\\; ABCD \\to E,\\; EF \\to G,\\; ACDF \\to EG\\}$. *(Tập thuộc tính xuất hiện trong $F$ là $\\{A, B, C, D, E, F, G\\}$)*.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "attributes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+    ],
+    "fds": [
+      {
+        "lhs": [
+          "A"
+        ],
+        "rhs": [
+          "B"
+        ]
+      },
+      {
+        "lhs": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rhs": [
+          "E"
+        ]
+      },
+      {
+        "lhs": [
+          "E",
+          "F"
+        ],
+        "rhs": [
+          "G"
+        ]
+      },
+      {
+        "lhs": [
+          "A",
+          "C",
+          "D",
+          "F"
+        ],
+        "rhs": [
+          "E",
+          "G"
+        ]
+      }
+    ],
+    "requireSteps": false,
+    "coverVariant": "minimal",
+    "answer": {
+      "canonicalExamples": [
+        [
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "C",
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "E",
+              "F"
+            ],
+            "rhs": [
+              "G"
+            ]
+          }
+        ]
+      ],
+      "steps": [
+        "Bước 1: Tách ACDF -> EG thành ACDF -> E và ACDF -> G.",
+        "Bước 2: Vì A -> B nên B thừa trong ABCD -> E, còn ACD -> E.",
+        "Bước 3: ACDF -> E suy từ ACD -> E (gia tăng F), và ACDF -> G suy từ ACD -> E kết hợp EF -> G -> loại cả hai, còn {A->B, ACD->E, EF->G}."
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 11",
+      "isSynthetic": false,
+      "note": "Slide bài tập trang 55 (trùng dữ kiện với Ví dụ 2 trang 31 của cùng bộ slide).",
+      "materialId": "slide-khang-c4",
+      "page": 55,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng Thuật toán 4: tách $ACDF \\to EG$, rút gọn vế trái nhờ $A \\to B$, rồi kiểm tra cẩn thận xem nhóm $ACDF \\to \\dots$ có suy ra được từ phần còn lại không.",
+      "level2": "Trong $ABCD \\to E$, thử bỏ $B$ bằng cách dùng $A \\to B$. Sau đó với $ACDF \\to E$ và $ACDF \\to G$, thử tính $(ACDF)^+$ trên $\\{A \\to B,\\ ACD \\to E,\\ EF \\to G\\}$.",
+      "solution": "1. **Tách vế phải đơn**: $F_1 = \\{A \\to B,\\; ABCD \\to E,\\; EF \\to G,\\; ACDF \\to E,\\; ACDF \\to G\\}$.\n2. **Loại thuộc tính dư vế trái**:\n   - Trong $ABCD \\to E$: vì $A \\to B$ nên $(ACD)^+ = \\{A, C, D, B, E, \\dots\\}$ chứa $E$ $\\implies$ bỏ $B$, còn $ACD \\to E$.\n   - Trong $ACDF \\to E$: $(ACD)^+$ chứa $E$ nên thực chất $F$ thừa (hoặc xử lý ở bước 3 thành trùng $ACD \\to E$).\n3. **Loại PTH dư thừa**:\n   - $ACDF \\to E$ suy ra trực tiếp từ $ACD \\to E$.\n   - $ACDF \\to G$ suy ra từ $ACD \\to E$ và $EF \\to G$ (vì có sẵn $F$).\n   Loại cả hai PTH trên, thu được 3 PTH không dư thừa.\n\n**Kết luận**: $F_c = \\{A \\to B,\\; ACD \\to E,\\; EF \\to G\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover",
+      "k-ch4-non-redundant"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-slide-c4-b12",
+    "type": "decomposition",
+    "chapterId": "ch4",
+    "topicIds": [
+      "synthesis-3nf"
+    ],
+    "title": "Slide C4 (Trang 55 / Trang 50) — Bài 12: Chuẩn hóa về 3NF bảo toàn thông tin & PTH",
+    "prompt": "Cho sơ đồ $S(U)$, $U = \\{A, B, C, D, E, F, G, H\\}$ và tập phụ thuộc hàm $F = \\{AB \\to CDE,\\; CD \\to E,\\; ABC \\to FG\\}$. Hãy chuẩn hóa $S$ về dạng chuẩn 3 (3NF) với phép tách bảo toàn thông tin và phụ thuộc hàm.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "S",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rhs": [
+            "F",
+            "G"
+          ]
+        }
+      ]
+    },
+    "targetNf": "3NF",
+    "requireLossless": true,
+    "requireDepPreserving": true,
+    "answer": {
+      "sampleSchemas": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G"
+        ],
+        [
+          "C",
+          "D",
+          "E"
+        ],
+        [
+          "A",
+          "B",
+          "H"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Bài 12",
+      "isSynthetic": false,
+      "note": "Nội dung bài tập trang 55 (Bài 12) giống hệt slide Bài tập trang 50 trong cùng tài liệu Co so du lieu C4.pdf.",
+      "materialId": "slide-khang-c4",
+      "page": 55,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tìm phủ tối thiểu $F_c$ trước (để ý $AB \\to E$ và $C$ ở vế trái $ABC \\to FG$), rồi tổng hợp 3NF và đừng quên kiểm tra thuộc tính $H$ đứng độc lập ngoài $F$ khi tìm khóa!",
+      "level2": "Trong $F_c = \\{AB \\to C,\\ AB \\to D,\\ AB \\to F,\\ AB \\to G,\\ CD \\to E\\}$: khóa duy nhất của $S$ là $ABH$ (vì $H$ không nằm trong $F$). Sau khi gom 2 lược đồ theo $AB$ và $CD$, nhớ bổ sung lược đồ chứa khóa $ABH$!",
+      "solution": "1. **Tìm phủ tối thiểu $F_c$**:\n   - Tách vế phải: $AB \\to C, AB \\to D, AB \\to E, CD \\to E, ABC \\to F, ABC \\to G$.\n   - Loại thuộc tính dư vế trái: vì $AB \\to C$ nên $C$ dư trong $ABC \\to F$ và $ABC \\to G$, rút còn $AB \\to F, AB \\to G$.\n   - Loại PTH dư: $AB \\to E$ suy ra từ $AB \\to C, AB \\to D$ và $CD \\to E$ $\\implies$ loại $AB \\to E$.\n   Thu được $F_c = \\{AB \\to C,\\ AB \\to D,\\ AB \\to F,\\ AB \\to G,\\ CD \\to E\\}$.\n2. **Tìm khóa của $S(ABCDEFGH)$**:\n   - Tập nguồn $TN = \\{A, B, H\\}$ (vì $A, B$ chỉ ở vế trái và $H$ không xuất hiện trong $F$).\n   - $(ABH)^+ = U \\implies ABH$ là khóa duy nhất.\n3. **Tổng hợp 3NF**:\n   - Từ $F_c$ gom thành $S_1(A, B, C, D, F, G)$ và $S_2(C, D, E)$.\n   - Chưa có lược đồ nào chứa khóa $ABH$, nên bổ sung $S_3(A, B, H)$.\n\n**Kết luận**: $\\rho = (ABCDFG,\\; CDE,\\; ABH)$ đạt 3NF, bảo toàn thông tin và bảo toàn PTH."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-minimal-cover",
+      "k-ch4-candidate-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findMinimalCover, findAllCandidateKeys, synthesize3NF và validateDecomposition."
+    }
+  }
+]

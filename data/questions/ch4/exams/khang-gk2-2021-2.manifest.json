@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "examId": "exam-khang-gk2-2021-2",
+  "title": "Đề GK2 Thầy Khang — Kỳ 2021.2 (Trang 8: 3 câu / 4 yêu cầu)",
+  "category": "khang_gk2",
+  "source": {
+    "exam": "GK2 Thầy Khang (IT3090)",
+    "year": "2021.2",
+    "shift": null,
+    "materialId": "exam-khang-gk",
+    "pages": [8],
+    "isSynthetic": false,
+    "note": "Trang 8 của Database - giữa kì thầy Khang.pdf; Câu 1 (5 điểm) gồm 2 ý không chia điểm lẻ, Câu 2 (4 điểm), Câu 3 trắc nghiệm (không ghi điểm)."
+  },
+  "durationMinutes": null,
+  "totalPoints": null,
+  "orderedQuestionIds": [
+    "ch4-khang-2021-2-q1a",
+    "ch4-khang-2021-2-q1b",
+    "ch4-khang-2021-2-q2",
+    "ch4-khang-2021-2-q3"
+  ],
+  "grouping": [
+    {
+      "parentId": "ch4-khang-2021-2-q1",
+      "questionNumber": "Câu 1",
+      "officialPoints": 5,
+      "subQuestionIds": ["ch4-khang-2021-2-q1a", "ch4-khang-2021-2-q1b"],
+      "note": "5 điểm chung cho cả 2 yêu cầu (tìm một khóa tối thiểu và phủ tối thiểu); không tự chia điểm giữa hai ý."
+    },
+    {
+      "parentId": "ch4-khang-2021-2-q2",
+      "questionNumber": "Câu 2",
+      "officialPoints": 4,
+      "subQuestionIds": ["ch4-khang-2021-2-q2"],
+      "note": "4 điểm: kiểm tra mất mát thông tin trên 5 lược đồ con."
+    },
+    {
+      "parentId": "ch4-khang-2021-2-q3",
+      "questionNumber": "Câu 3",
+      "officialPoints": null,
+      "subQuestionIds": ["ch4-khang-2021-2-q3"],
+      "note": "Trắc nghiệm kết hợp bảo toàn thông tin và bảo toàn PTH (không in điểm trên đề gốc)."
+    }
+  ]
+}

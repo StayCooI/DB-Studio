@@ -1,4 +1,10 @@
-import type { DraftCheckStatus, FD, TheoryDemoQuestion } from '@/types/spec';
+import type {
+  Chapter4Question,
+  DraftCheckStatus,
+  FD,
+  QuestionDraft,
+  TheoryDemoQuestion,
+} from '@/types/spec';
 import { gradeFdQuestion, toDemoGradeResult } from '@/engine/fd/grader';
 import type { FdQuestion } from '@/engine/fd/types';
 
@@ -58,8 +64,9 @@ export function parseFdList(input: string): FD[] | null {
 }
 
 export function gradeDemoQuestion(
-  question: TheoryDemoQuestion,
+  question: Chapter4Question | TheoryDemoQuestion,
   rawInput: string,
+  options?: { selfCheckedRubricIds?: string[] },
 ): DemoGradeResult {
   const trimmed = rawInput.trim();
   if (!trimmed) {
@@ -71,8 +78,63 @@ export function gradeDemoQuestion(
 
   const engineResult = gradeFdQuestion(question as FdQuestion, rawInput, {
     allowSolutionTrace: false,
+    selfCheckedRubricIds: options?.selfCheckedRubricIds,
   });
-  return toDemoGradeResult(engineResult, {
-    labelSuffix: 'Chấm demo fixture Phase 1 — qua FD Engine',
-  });
+  return toDemoGradeResult(engineResult);
+}
+
+/**
+ * Updates `answerInput` while invalidating any stale check feedback from a prior answer.
+ * Preserves the last verified check in `previousCheck` without ever marking an unverified edit as correct.
+ */
+export function updateDraftAnswerInput(
+  draft: QuestionDraft,
+  nextAnswerInput: string,
+  now = Date.now(),
+): QuestionDraft {
+  if (nextAnswerInput === draft.answerInput) {
+    return draft;
+  }
+
+  const preservedPrevious =
+    draft.lastCheckStatus && draft.lastCheckMessage
+      ? {
+          answerInput: draft.previousCheck?.answerInput ?? draft.answerInput,
+          status: draft.lastCheckStatus,
+          message: draft.lastCheckMessage,
+          checkedAt: draft.previousCheck?.checkedAt ?? draft.updatedAt,
+        }
+      : draft.previousCheck;
+
+  return {
+    ...draft,
+    answerInput: nextAnswerInput,
+    lastCheckStatus: undefined,
+    lastCheckMessage: undefined,
+    previousCheck: preservedPrevious,
+    updatedAt: now,
+  };
+}
+
+/**
+ * Stores a freshly computed grade result bound to the exact `checkedAnswerInput`.
+ */
+export function applyDraftCheckResult(
+  draft: QuestionDraft,
+  checkedAnswerInput: string,
+  result: DemoGradeResult,
+  now = Date.now(),
+): QuestionDraft {
+  return {
+    ...draft,
+    lastCheckStatus: result.status,
+    lastCheckMessage: result.message,
+    previousCheck: {
+      answerInput: checkedAnswerInput,
+      status: result.status,
+      message: result.message,
+      checkedAt: now,
+    },
+    updatedAt: now,
+  };
 }

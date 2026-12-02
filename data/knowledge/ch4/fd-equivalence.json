@@ -22,7 +22,9 @@
     "Kiểm tra được $F \\cong G$ bằng cách tính bao đóng từng vế trái của $F$ trên $G$ và ngược lại.",
     "Chỉ ra được phản ví dụ (một PTH cụ thể thuộc $F$ nhưng không thuộc $G^+$, hoặc ngược lại) khi hai tập không tương đương."
   ],
-  "prerequisites": ["k-ch4-closure"],
+  "prerequisites": [
+    "k-ch4-closure"
+  ],
   "intuitiveExplanation": "Hai tập phụ thuộc hàm $F$ và $G$ nhìn bề ngoài có thể khác hẳn nhau về số lượng hay cách viết (ví dụ tập này viết gộp $A \\to BC$, tập kia tách $A \\to B, A \\to C$), nhưng lại áp đặt đúng một tập ràng buộc dữ liệu như nhau.\n\nĐể biết $F$ và $G$ có \"nói cùng một điều\" hay không ($F^+ = G^+$), ta không cần liệt kê cả hai bao đóng khổng lồ $F^+$ và $G^+$. Ta chỉ cần kiểm tra hai chiều: mọi quy tắc trong $F$ đều suy được từ $G$ (tức $Y \\subseteq X^+_G$ với mọi $X \\to Y \\in F$), và mọi quy tắc trong $G$ đều suy được từ $F$.",
   "formalDefinition": {
     "text": "Cho hai tập phụ thuộc hàm $F$ và $G$ xác định trên cùng lược đồ quan hệ $R(U)$:\n- $F$ được gọi là **phủ** (cover) của $G$ nếu $G \\subseteq F^+$ (mọi PTH trong $G$ đều suy diễn được từ $F$).\n- $G$ được gọi là **phủ** của $F$ nếu $F \\subseteq G^+$.\n- $F$ và $G$ gọi là **tương đương**, ký hiệu $F \\cong G$ (hoặc $F \\equiv G$), nếu cả hai cùng là phủ của nhau, tức là $F^+ = G^+$.",
@@ -67,11 +69,42 @@
       "problem": "Cho $R(U)$ với $U = \\{A, B, C, D, E, F\\}$, $F = \\{AB \\to C,\\ D \\to EF,\\ C \\to BD\\}$ và $G = \\{AC \\to B,\\ D \\to EF,\\ B \\to CD\\}$. Hỏi $F$ và $G$ có tương đương không?",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D", "E", "F"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["D"], "rhs": ["E", "F"] },
-          { "lhs": ["C"], "rhs": ["B", "D"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "D"
+            ],
+            "rhs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "B",
+              "D"
+            ]
+          }
         ]
       },
       "steps": [
@@ -91,11 +124,40 @@
       "problem": "Cho lược đồ $R = ABCDE$ và hai tập phụ thuộc hàm $F = \\{A \\to BC,\\ A \\to D,\\ CD \\to E\\}$ và $G = \\{A \\to BCE,\\ A \\to ABD,\\ CD \\to E\\}$. Chứng minh $F \\cong G$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D", "E"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
         "fds": [
-          { "lhs": ["A"], "rhs": ["B", "C"] },
-          { "lhs": ["A"], "rhs": ["D"] },
-          { "lhs": ["C", "D"], "rhs": ["E"] }
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "C",
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          }
         ]
       },
       "steps": [
@@ -148,13 +210,25 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [24, 25, 26, 53],
+      "pages": [
+        24,
+        25,
+        26,
+        53
+      ],
       "contentType": "slide_course",
       "note": "Định nghĩa, quy trình 3 bước trang 25, ví dụ trang 26 và Bài 6 trang 53."
     }
   ],
-  "relatedTopicIds": ["k-ch4-closure", "k-ch4-non-redundant", "k-ch4-minimal-cover"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-closure",
+    "k-ch4-non-redundant",
+    "k-ch4-minimal-cover"
+  ],
+  "relatedQuestionIds": [
+    "ch4-slide-c4-b6",
+    "ch4-syn-equiv-false"
+  ],
   "verification": {
     "status": "verified",
     "method": "combined",

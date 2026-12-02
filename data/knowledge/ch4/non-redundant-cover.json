@@ -20,7 +20,9 @@
     "Thực hiện Thuật toán 3 theo đúng thứ tự cập nhật tập hiện hành $F_{i-1}$ để thu được phủ không dư thừa $F'$.",
     "Phân biệt rõ **phủ không dư thừa** (chỉ bỏ PTH thừa nguyên vẹn) với **phủ tối thiểu** (phải tách vế phải đơn và rút gọn cả thuộc tính thừa ở vế trái)."
   ],
-  "prerequisites": ["k-ch4-equivalence"],
+  "prerequisites": [
+    "k-ch4-equivalence"
+  ],
   "intuitiveExplanation": "Trong một tập $F$, có những phụ thuộc hàm có thể suy ra từ phần còn lại của chính $F$ — ta gọi chúng là **phụ thuộc hàm dư**. Xóa đi một PTH dư không làm thay đổi bao đóng $F^+$.\n\n**Thuật toán 3** duyệt qua từng PTH trong $F$, hễ xóa đi mà tập còn lại vẫn tương đương với tập hiện tại thì xóa luôn. Tuy nhiên, Thuật toán 3 chỉ bỏ nguyên cả PTH thừa chứ **không** tách vế phải và **không** cắt bớt thuộc tính thừa ở vế trái. Do đó, phủ không dư thừa là bước đệm lý thuyết dẫn sang Thuật toán 4 (phủ tối thiểu).",
   "formalDefinition": {
     "text": "Tập phụ thuộc hàm $F$ được gọi là **không dư thừa** (non-redundant) nếu không tồn tại phụ thuộc hàm $(X \\to Y) \\in F$ nào sao cho:\n$$(F \\setminus \\{X \\to Y\\}) \\cong F$$\nTương đương, với mọi $(X \\to Y) \\in F$, ta đều có $Y \\not\\subseteq X^+_{F \\setminus \\{X \\to Y\\}}$.\n\nMột tập $F'$ là **phủ không dư thừa** của $F$ nếu $F' \\cong F$ và $F'$ là không dư thừa.",
@@ -62,11 +64,38 @@
       "problem": "Cho $U = \\{A, B, C\\}$ và $F = \\{A \\to BC,\\ AB \\to C,\\ B \\to C\\}$. Hãy tìm một phủ không dư thừa của $F$ theo Thuật toán 3 và so sánh với phủ tối thiểu của $F$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C"],
+        "attributes": [
+          "A",
+          "B",
+          "C"
+        ],
         "fds": [
-          { "lhs": ["A"], "rhs": ["B", "C"] },
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["B"], "rhs": ["C"] }
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          }
         ]
       },
       "steps": [
@@ -114,13 +143,27 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [27],
+      "pages": [
+        27
+      ],
       "contentType": "slide_course",
       "note": "Định nghĩa và Thuật toán 3 trang 27."
     }
   ],
-  "relatedTopicIds": ["k-ch4-equivalence", "k-ch4-minimal-cover"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-equivalence",
+    "k-ch4-minimal-cover"
+  ],
+  "relatedQuestionIds": [
+    "ch4-khang-p4-q4",
+    "ch4-khang-p4-q8",
+    "ch4-khang-p5-q4",
+    "ch4-khang-p5-q8",
+    "ch4-khang-2021-2-q1b",
+    "ch4-slide-c4-b9a",
+    "ch4-slide-c4-b11",
+    "ch4-syn-nonred-cover"
+  ],
   "verification": {
     "status": "verified",
     "method": "combined",

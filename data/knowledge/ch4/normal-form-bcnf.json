@@ -22,7 +22,11 @@
     "Chỉ ra chính xác trường hợp hiếm hoi mà một lược đồ **đạt 3NF nhưng chưa đạt BCNF** (có $X \\to A$ với $X$ không là siêu khóa và $A$ là thuộc tính khóa).",
     "Áp dụng trôi chảy quy trình từ trên xuống hoặc từ dưới lên để trả lời Câu 5 đề GK2: \"R(U) ở dạng chuẩn nào là cao nhất?\"."
   ],
-  "prerequisites": ["k-ch4-1nf", "k-ch4-2nf", "k-ch4-3nf"],
+  "prerequisites": [
+    "k-ch4-1nf",
+    "k-ch4-2nf",
+    "k-ch4-3nf"
+  ],
   "intuitiveExplanation": "**BCNF (Boyce–Codd Normal Form)** là phiên bản khắt khe hơn của 3NF. Trong 3NF, ta vẫn \"châm chước\" cho phép một PTH không tầm thường $X \\to A$ có vế trái $X$ không phải siêu khóa, miễn sao $A$ là thuộc tính khóa. Nhưng sự châm chước đó vẫn có thể để lại chút dư thừa khi bảng có nhiều khóa chồng chéo nhau.\n\n**BCNF thẳng tay bỏ luôn ngoại lệ đó**: muốn đạt BCNF, **mọi** quy tắc $X \\to A$ không tầm thường bắt buộc phải có vế trái $X$ là **siêu khóa** ($X^+ = U$). Vì nghiêm ngặt hơn nên mọi lược đồ đạt BCNF chắc chắn đạt 3NF, 2NF và 1NF.\n\n*Lưu ý nguồn tài liệu*: Slide `Co so du lieu C4.pdf` trang 39 có liệt kê tên \"Dạng chuẩn Boyce-Codd (BCNF)\" nhưng không có trang định nghĩa chi tiết; slide `08_Normalization.pdf` cũng dừng ở 3NF. Định nghĩa BCNF dưới đây là **kiến thức bổ sung chuẩn lý thuyết** để bạn làm trọn vẹn các câu phân biệt 3NF vs BCNF và xác định dạng chuẩn cao nhất.",
   "formalDefinition": {
     "text": "*(Kiến thức bổ sung chuẩn lý thuyết)* Cho lược đồ quan hệ $R(U)$ (đạt 1NF) và tập phụ thuộc hàm $F$. $R$ được gọi là ở **dạng chuẩn Boyce–Codd (BCNF)** nếu với **mọi** phụ thuộc hàm không tầm thường $X \\to Y$ ($Y \\not\\subseteq X$) thuộc $F^+$ (đủ kiểm tra trên tập $F$ ban đầu hoặc $F$ tách vế phải đơn), thì **$X$ bắt buộc phải là siêu khóa của $R$**:\n$$\\forall (X \\to A) \\in F,\\ A \\notin X:\\quad X^+_F = U$$\n\n**Hệ phân cấp bao hàm nghiêm ngặt**:\n$$\\text{BCNF} \\subset \\text{3NF} \\subset \\text{2NF} \\subset \\text{1NF}$$",
@@ -71,10 +75,29 @@
       "problem": "Cho $R(A, B, C)$ (đạt 1NF) với $F = \\{AB \\to C,\\ C \\to B\\}$. Hãy xác định dạng chuẩn cao nhất của $R$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C"],
+        "attributes": [
+          "A",
+          "B",
+          "C"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["C"], "rhs": ["B"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "B"
+            ]
+          }
         ]
       },
       "steps": [
@@ -94,10 +117,31 @@
       "problem": "Cho $R(A, B, C, D)$ (giả định đạt 1NF) với $F = \\{A \\to BC,\\ B \\to AD\\}$. Hãy xác định tất cả các khóa ứng viên và dạng chuẩn cao nhất của $R$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
         "fds": [
-          { "lhs": ["A"], "rhs": ["B", "C"] },
-          { "lhs": ["B"], "rhs": ["A", "D"] }
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "B"
+            ],
+            "rhs": [
+              "A",
+              "D"
+            ]
+          }
         ]
       },
       "steps": [
@@ -154,27 +198,47 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [39],
+      "pages": [
+        39
+      ],
       "contentType": "slide_course",
       "note": "Trang 39 liệt kê Boyce-Codd (BCNF) trong danh sách các dạng chuẩn cần quan tâm."
     },
     {
       "materialId": "slide-hust-08-norm",
       "title": "08_Normalization.pdf (Slide it3090(e))",
-      "pages": [13, 14, 15, 16, 17],
+      "pages": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
       "contentType": "supplementary",
       "note": "Đối chiếu hệ thống 1NF–3NF (slide này không dạy BCNF; phần BCNF bổ sung từ lý thuyết chuẩn CSDL quan hệ)."
     },
     {
       "materialId": "exam-khang-gk",
       "title": "Database - giữa kì thầy Khang.pdf",
-      "pages": [4, 5],
+      "pages": [
+        4,
+        5
+      ],
       "contentType": "exam_scope",
       "note": "Câu 5 hỏi xác định dạng chuẩn cao nhất của lược đồ."
     }
   ],
-  "relatedTopicIds": ["k-ch4-3nf", "k-ch4-decomposition-bcnf", "k-ch4-keys"],
-  "relatedQuestionIds": ["demo-ch4-mcq"],
+  "relatedTopicIds": [
+    "k-ch4-3nf",
+    "k-ch4-decomposition-bcnf",
+    "k-ch4-keys"
+  ],
+  "relatedQuestionIds": [
+    "ch4-khang-p4-q5",
+    "ch4-khang-p5-q5",
+    "ch4-syn-nf-3nf",
+    "ch4-syn-bcnf-adv"
+  ],
   "verification": {
     "status": "verified",
     "method": "combined",

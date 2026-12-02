@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "examId": "other-midterms-ch4",
+  "title": "Các câu Chương 4 từ đề các giảng viên khác (Phương, Trinh, Kim Anh)",
+  "category": "other_midterm",
+  "source": {
+    "exam": "Trích xuất Chương 4 từ các đề giữa kỳ / kiểm tra khác",
+    "year": null,
+    "shift": null,
+    "materialId": null,
+    "pages": [1, 2, 3, 6, 7],
+    "isSynthetic": false,
+    "note": "Chỉ giữ các câu thuộc Chương 4 (PTH, khóa, phủ tối thiểu, chuẩn hóa 3NF) từ Database - giữa kì thầy Phương.pdf, cô Trinh.pdf và cô Kim Anh.pdf. Không nhập câu SQL/ER/ĐSQH."
+  },
+  "durationMinutes": null,
+  "totalPoints": null,
+  "orderedQuestionIds": [
+    "ch4-phuong-20252-d1-q4",
+    "ch4-phuong-20252-d2-q4",
+    "ch4-phuong-20232-q2a",
+    "ch4-phuong-20232-q2b",
+    "ch4-phuong-20232-q2c",
+    "ch4-phuong-20202-q2",
+    "ch4-trinh-20232-q2",
+    "ch4-trinh-20232-q3a",
+    "ch4-trinh-20232-q3b",
+    "ch4-trinh-2025-teste-q2a",
+    "ch4-trinh-2025-teste-q2b",
+    "ch4-trinh-2025-teste-q3a",
+    "ch4-trinh-2025-teste-q3b",
+    "ch4-trinh-2025-teste-q3c",
+    "ch4-kimanh-2024-1-q5a",
+    "ch4-kimanh-2024-1-q5b",
+    "ch4-kimanh-2024-1-q5c"
+  ],
+  "grouping": [
+    { "parentId": "ch4-phuong-20252-d1-q4", "questionNumber": "Câu 4", "officialPoints": null, "subQuestionIds": ["ch4-phuong-20252-d1-q4"], "note": "Thầy Phương 2025.2 Đề 1 p.1" },
+    { "parentId": "ch4-phuong-20252-d2-q4", "questionNumber": "Câu 4", "officialPoints": null, "subQuestionIds": ["ch4-phuong-20252-d2-q4"], "note": "Thầy Phương 2025.2 Đề 2 p.2" },
+    { "parentId": "ch4-phuong-20232-q2", "questionNumber": "Câu 2", "officialPoints": null, "subQuestionIds": ["ch4-phuong-20232-q2a", "ch4-phuong-20232-q2b", "ch4-phuong-20232-q2c"], "note": "Thầy Phương 2023.2 p.3" },
+    { "parentId": "ch4-phuong-20202-q2", "questionNumber": "Câu 2", "officialPoints": null, "subQuestionIds": ["ch4-phuong-20202-q2"], "note": "Thầy Phương 2020.2 p.6" },
+    { "parentId": "ch4-trinh-20232-q2", "questionNumber": "Question 2", "officialPoints": null, "subQuestionIds": ["ch4-trinh-20232-q2"], "note": "Cô Trinh 2023.2 p.6" },
+    { "parentId": "ch4-trinh-20232-q3", "questionNumber": "Question 3", "officialPoints": null, "subQuestionIds": ["ch4-trinh-20232-q3a", "ch4-trinh-20232-q3b"], "note": "Cô Trinh 2023.2 p.6" },
+    { "parentId": "ch4-trinh-2025-teste-q2", "questionNumber": "Question 2", "officialPoints": null, "subQuestionIds": ["ch4-trinh-2025-teste-q2a", "ch4-trinh-2025-teste-q2b"], "note": "Cô Trinh Test E 12/2025 p.7" },
+    { "parentId": "ch4-trinh-2025-teste-q3", "questionNumber": "Question 3", "officialPoints": null, "subQuestionIds": ["ch4-trinh-2025-teste-q3a", "ch4-trinh-2025-teste-q3b", "ch4-trinh-2025-teste-q3c"], "note": "Cô Trinh Test E 12/2025 p.7" },
+    { "parentId": "ch4-kimanh-2024-1-q5", "questionNumber": "Câu 5", "officialPoints": 1.5, "subQuestionIds": ["ch4-kimanh-2024-1-q5a", "ch4-kimanh-2024-1-q5b", "ch4-kimanh-2024-1-q5c"], "note": "Cô Kim Anh file p.6 (CK 2024.1 IT3094); 1.5 điểm chung cho 3 ý a, b, c" }
+  ]
+}

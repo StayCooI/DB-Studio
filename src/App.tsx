@@ -1,15 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
-import rawTheoryQuestions from '@data/questions/phase1-demo.json';
 import rawSqlQuestions from '@data/sql/phase1-demo.json';
 import { KNOWLEDGE_ARTICLES } from '@/data/knowledgeLibrary';
+import {
+  CH4_COLLECTIONS,
+  CH4_VERIFIED_QUESTIONS,
+  findCollectionForQuestion,
+  getQuestionsByExamManifest,
+  getQuestionsForCollection,
+  type Ch4CollectionId,
+} from '@/data/questionBank';
 import type {
   AppRoute,
+  Chapter4Question,
   ExamDatesConfig,
   QuestionDraft,
   SqlDemoQuestion,
   SqlDraft,
   ThemeMode,
-  TheoryDemoQuestion,
 } from '@/types/spec';
 import {
   DEFAULT_EXAM_DATES,
@@ -32,8 +39,17 @@ import { MistakeNotebookScreen } from '@/features/mistakes/MistakeNotebookScreen
 import { CheatSheetScreen } from '@/features/cheat-sheet/CheatSheetScreen';
 import { SettingsScreen } from '@/features/settings/SettingsScreen';
 
-const THEORY_QUESTIONS = rawTheoryQuestions as TheoryDemoQuestion[];
+const THEORY_QUESTIONS: Chapter4Question[] = CH4_VERIFIED_QUESTIONS;
+const MOCK_EXAM_QUESTIONS: Chapter4Question[] = getQuestionsByExamManifest('exam-khang-gk2-p04');
 const SQL_QUESTIONS = rawSqlQuestions as SqlDemoQuestion[];
+
+const LEGACY_DEMO_REDIRECT: Record<string, string> = {
+  'demo-ch4-closure': 'ch4-khang-p4-q1',
+  'demo-ch4-keys': 'ch4-khang-p4-q2',
+  'demo-ch4-minimal-cover': 'ch4-khang-p4-q4',
+  'demo-ch4-chase': 'ch4-khang-p4-q6',
+  'demo-ch4-mcq': 'ch4-khang-2021-2-q3',
+};
 
 const VALID_ROUTES: AppRoute[] = [
   'roadmap',
@@ -60,6 +76,8 @@ export function App() {
   );
   const [focusMode, setFocusMode] = useState(false);
   const [examDates, setExamDates] = useState<ExamDatesConfig>(DEFAULT_EXAM_DATES);
+  const [activeCollectionId, setActiveCollectionId] =
+    useState<Ch4CollectionId>('exam-khang-gk2-p04');
   const [activeTheoryId, setActiveTheoryId] = useState<string>(
     THEORY_QUESTIONS[0]?.id ?? '',
   );
@@ -118,6 +136,7 @@ export function App() {
       setExamDates(savedDates);
       if (THEORY_QUESTIONS.some((q) => q.id === savedTheoryId)) {
         setActiveTheoryId(savedTheoryId);
+        setActiveCollectionId(findCollectionForQuestion(savedTheoryId));
       }
       if (SQL_QUESTIONS.some((q) => q.id === savedSqlId)) {
         setActiveSqlId(savedSqlId);
@@ -175,6 +194,18 @@ export function App() {
     void setPreference('activeTheoryId', id);
   }, []);
 
+  const handleSelectCollection = useCallback(
+    (nextCollectionId: string) => {
+      const colId = nextCollectionId as Ch4CollectionId;
+      setActiveCollectionId(colId);
+      const colQuestions = getQuestionsForCollection(colId);
+      if (colQuestions.length > 0 && !colQuestions.some((q) => q.id === activeTheoryId)) {
+        handleSelectTheoryQuestion(colQuestions[0].id);
+      }
+    },
+    [activeTheoryId, handleSelectTheoryQuestion],
+  );
+
   const handleSelectSqlQuestion = useCallback((id: string) => {
     setActiveSqlId(id);
     void setPreference('activeSqlId', id);
@@ -192,8 +223,10 @@ export function App() {
 
   const handleOpenQuestionFromAnywhere = useCallback(
     (questionId: string) => {
-      if (THEORY_QUESTIONS.some((q) => q.id === questionId)) {
-        handleSelectTheoryQuestion(questionId);
+      const resolvedId = LEGACY_DEMO_REDIRECT[questionId] ?? questionId;
+      if (THEORY_QUESTIONS.some((q) => q.id === resolvedId)) {
+        setActiveCollectionId(findCollectionForQuestion(resolvedId));
+        handleSelectTheoryQuestion(resolvedId);
       }
       navigate('practice');
     },
@@ -222,9 +255,12 @@ export function App() {
     setExamDates(DEFAULT_EXAM_DATES);
     setTheoryDrafts({});
     setSqlDrafts({});
+    setActiveCollectionId('exam-khang-gk2-p04');
     setActiveTheoryId(THEORY_QUESTIONS[0]?.id ?? '');
     setActiveSqlId(SQL_QUESTIONS[0]?.id ?? '');
   }, []);
+
+  const visibleTheoryQuestions = getQuestionsForCollection(activeCollectionId);
 
   const isWorkspaceRoute = route === 'practice' || route === 'sql' || route === 'mock-exam';
   const supportsFocusMode = route === 'practice' || route === 'sql';
@@ -254,13 +290,20 @@ export function App() {
 
       {route === 'practice' && (
         <TheoryWorkspace
-          questions={THEORY_QUESTIONS}
+          questions={
+            visibleTheoryQuestions.length > 0 ? visibleTheoryQuestions : THEORY_QUESTIONS
+          }
           knowledgeArticles={KNOWLEDGE_ARTICLES}
           activeQuestionId={activeTheoryId}
           onSelectQuestion={handleSelectTheoryQuestion}
           drafts={theoryDrafts}
           onUpdateDraft={handleUpdateTheoryDraft}
           onOpenFullLesson={handleOpenFullLesson}
+          collectionFilter={{
+            value: activeCollectionId,
+            options: CH4_COLLECTIONS.map((c) => ({ value: c.id, label: c.label })),
+            onChange: handleSelectCollection,
+          }}
         />
       )}
 
@@ -298,7 +341,7 @@ export function App() {
 
       {route === 'mock-exam' && (
         <MockExamScreen
-          questions={THEORY_QUESTIONS}
+          questions={MOCK_EXAM_QUESTIONS}
           drafts={theoryDrafts}
           onUpdateDraft={handleUpdateTheoryDraft}
         />

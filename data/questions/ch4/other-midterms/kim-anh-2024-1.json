@@ -1,0 +1,312 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ch4-kimanh-2024-1-q5a",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "CK IT3094 2024.1 (File Cô Kim Anh, Trang 6) — Câu 5a: Tìm một khóa tối thiểu",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCDEF)$ với tập phụ thuộc hàm $F = \\{A \\to B,\\; C \\to DEF,\\; AC \\to E\\}$. Hãy tìm một khóa tối thiểu của sơ đồ trên.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-kimanh-2024-1-q5",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "C"
+          ],
+          "rhs": [
+            "E"
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "validKeys": [
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "A",
+        "C"
+      ]
+    },
+    "source": {
+      "exam": "CK IT3094 (file giữa kì cô Kim Anh)",
+      "year": "2024.1",
+      "shift": "100 phút",
+      "questionNumber": "Câu 5a",
+      "isSynthetic": false,
+      "note": "Trích từ trang 6 của Database - giữa kì cô Kim Anh.pdf (tiêu đề trang 1 đề ghi Đề kiểm tra cuối kỳ 2024.1 IT3094; Câu 5 tổng 1.5 điểm cho 3 ý a, b, c).",
+      "materialId": "exam-kim-anh-gk",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Xác định tập nguồn $TN$ gồm các thuộc tính không nằm ở vế phải của bất kỳ PTH nào, sau đó tính $TN^+$.",
+      "level2": "Các thuộc tính vế phải là $B, D, E, F$, do đó $TN = \\{A, C\\}$.",
+      "solution": "1. $TN = \\{A, C\\}$ (vì $A, C$ không xuất hiện ở vế phải của $F$).\n2. Tính $(AC)^+$: $A \\to B$, $C \\to DEF \\implies (AC)^+ = \\{A, B, C, D, E, F\\} = U$.\n3. **Kết luận**: Khóa tối thiểu duy nhất là $AC$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-kimanh-2024-1-q5b",
+    "type": "minimal_cover",
+    "chapterId": "ch4",
+    "topicIds": [
+      "minimal-cover"
+    ],
+    "title": "CK IT3094 2024.1 (File Cô Kim Anh, Trang 6) — Câu 5b: Tìm phủ tối thiểu",
+    "prompt": "Với $R(ABCDEF)$ và $F = \\{A \\to B,\\; C \\to DEF,\\; AC \\to E\\}$. Hãy tìm phủ tối thiểu của tập phụ thuộc hàm $F$.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-kimanh-2024-1-q5",
+    "officialPoints": null,
+    "attributes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "fds": [
+      {
+        "lhs": [
+          "A"
+        ],
+        "rhs": [
+          "B"
+        ]
+      },
+      {
+        "lhs": [
+          "C"
+        ],
+        "rhs": [
+          "D",
+          "E",
+          "F"
+        ]
+      },
+      {
+        "lhs": [
+          "A",
+          "C"
+        ],
+        "rhs": [
+          "E"
+        ]
+      }
+    ],
+    "requireSteps": false,
+    "coverVariant": "minimal",
+    "answer": {
+      "canonicalExamples": [
+        [
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "F"
+            ]
+          }
+        ]
+      ],
+      "steps": [
+        "Bước 1: Tách C -> DEF thành C -> D, C -> E, C -> F.",
+        "Bước 2: Trong AC -> E, vì C -> E nên A dư ở vế trái, rút về C -> E (trùng bản đã có).",
+        "Bước 3: Không còn PTH dư thừa; Fc = {A->B, C->D, C->E, C->F}."
+      ]
+    },
+    "source": {
+      "exam": "CK IT3094 (file giữa kì cô Kim Anh)",
+      "year": "2024.1",
+      "shift": "100 phút",
+      "questionNumber": "Câu 5b",
+      "isSynthetic": false,
+      "note": "Trang 6 của Database - giữa kì cô Kim Anh.pdf.",
+      "materialId": "exam-kim-anh-gk",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Thực hiện 3 bước Thuật toán 4: tách $C \\to DEF$, kiểm tra thuộc tính dư trong $AC \\to E$, rồi bỏ PTH trùng/dư.",
+      "level2": "Sau Bước 1 đã có $C \\to E$, do đó trong $AC \\to E$ thuộc tính $A$ bị dư (hoặc $AC \\to E$ suy ra trực tiếp từ $C \\to E$).",
+      "solution": "1. Tách vế phải: $A \\to B,\\; C \\to D,\\; C \\to E,\\; C \\to F,\\; AC \\to E$.\n2. Loại thuộc tính dư vế trái: $AC \\to E$ rút gọn thành $C \\to E$ (vì $C^+ = \\{C, D, E, F\\}$ chứa $E$), gộp trùng còn $\\{A \\to B,\\; C \\to D,\\; C \\to E,\\; C \\to F\\}$.\n3. Không PTH nào dư thừa.\n\n**Kết luận**: $F_c = \\{A \\to B,\\; C \\to D,\\; C \\to E,\\; C \\to F\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-kimanh-2024-1-q5c",
+    "type": "decomposition",
+    "chapterId": "ch4",
+    "topicIds": [
+      "synthesis-3nf"
+    ],
+    "title": "CK IT3094 2024.1 (File Cô Kim Anh, Trang 6) — Câu 5c: Chuẩn hóa R về 3NF",
+    "prompt": "Với $R(ABCDEF)$ và $F = \\{A \\to B,\\; C \\to DEF,\\; AC \\to E\\}$. Hãy chuẩn hóa $R$ về dạng chuẩn 3 (3NF) bảo toàn thông tin và tập phụ thuộc hàm.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-kimanh-2024-1-q5",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "C"
+          ],
+          "rhs": [
+            "E"
+          ]
+        }
+      ]
+    },
+    "targetNf": "3NF",
+    "requireLossless": true,
+    "requireDepPreserving": true,
+    "answer": {
+      "sampleSchemas": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "CK IT3094 (file giữa kì cô Kim Anh)",
+      "year": "2024.1",
+      "shift": "100 phút",
+      "questionNumber": "Câu 5c",
+      "isSynthetic": false,
+      "note": "Trang 6 của Database - giữa kì cô Kim Anh.pdf.",
+      "materialId": "exam-kim-anh-gk",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tổng hợp 3NF từ phủ tối thiểu $F_c$ và khóa $AC$ đã tìm ở hai ý trước.",
+      "level2": "Từ $F_c = \\{A \\to B,\\; C \\to D, E, F\\}$ ta tạo 2 lược đồ con $R_1(A, B)$ và $R_2(C, D, E, F)$. Vì chưa có lược đồ nào chứa khóa $AC$, đừng quên bổ sung lược đồ chứa khóa!",
+      "solution": "1. Nhóm theo vế trái của $F_c$: $R_1(A, B)$ và $R_2(C, D, E, F)$.\n2. Chưa có lược đồ nào chứa khóa $AC$ của $R$, nên bổ sung $R_3(A, C)$.\n\n**Kết luận**: $\\rho = (AB,\\; CDEF,\\; AC)$ đạt 3NF (và BCNF), bảo toàn thông tin và PTH."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
+    }
+  }
+]

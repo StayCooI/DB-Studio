@@ -1,0 +1,651 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-2021-2-q1a",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "GK2 Thầy Khang 2021.2 (Trang 8) — Câu 1 (Ý 1): Tìm một khóa tối thiểu của R",
+    "prompt": "Cho sơ đồ quan hệ $R(U)$ với tập thuộc tính $U = \\{A, B, C, D, E, G, H, K\\}$ và tập phụ thuộc hàm $F = \\{AB \\to CGH,\\ DG \\to CH,\\ AD \\to BGH,\\ BG \\to CK\\}$. Hãy tính một khóa tối thiểu của $R$.",
+    "difficulty": "exam",
+    "parentGroupId": "ch4-khang-2021-2-q1",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H",
+        "K"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "D",
+            "G"
+          ],
+          "rhs": [
+            "C",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "B",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "G"
+          ],
+          "rhs": [
+            "C",
+            "K"
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "validKeys": [
+        [
+          "A",
+          "D",
+          "E"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "A",
+        "D",
+        "E"
+      ]
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (IT3090)",
+      "year": "2021.2",
+      "shift": null,
+      "questionNumber": "Câu 1 (Ý 1)",
+      "isSynthetic": false,
+      "note": "Câu 1 trong đề gốc có tổng 5 điểm cho cả 2 ý (tìm một khóa tối thiểu và tìm phủ tối thiểu), đề không chia điểm lẻ cho từng ý.",
+      "materialId": "exam-khang-gk",
+      "page": 8,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng phân hoạch thuộc tính để tìm tập nguồn $TN$ (các thuộc tính không xuất hiện ở vế phải nào của $F$, kể cả thuộc tính đứng độc lập không xuất hiện trong $F$). Sau đó tính $TN^+$.",
+      "level2": "Quan sát kỹ thuộc tính $E$ trong $U = \\{A, B, C, D, E, G, H, K\\}$: $E$ không xuất hiện trong $F$, còn $A$ và $D$ không xuất hiện ở vế phải nào. Vậy $TN = \\{A, D, E\\}$; hãy kiểm tra $TN^+$.",
+      "solution": "Phân hoạch thuộc tính trên $U = \\{A, B, C, D, E, G, H, K\\}$ theo $F = \\{AB \\to CGH,\\ DG \\to CH,\\ AD \\to BGH,\\ BG \\to CK\\}$:\n- Thuộc tính xuất hiện ở vế phải: $C, G, H, B, K$.\n- Tập nguồn $TN$ (không xuất hiện ở vế phải): $A, D$ (chỉ ở vế trái) và $E$ (không xuất hiện trong $F$) $\\implies TN = \\{A, D, E\\}$.\n\nKiểm tra bao đóng của $TN = \\{A, D, E\\}$:\n1. Khởi tạo $X^+ = \\{A, D, E\\}$.\n2. $AD \\to BGH \\implies X^+ = \\{A, B, D, E, G, H\\}$.\n3. $BG \\to CK \\implies X^+ = \\{A, B, C, D, E, G, H, K\\} = U$.\n\nVì mọi khóa đều phải chứa $TN$ và $TN^+ = U$, nên $ADE$ là khóa tối thiểu duy nhất của $R$.\n**Kết luận**: Một khóa tối thiểu (và cũng là duy nhất) của $R$ là $ADE$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-keys",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đối chiếu trang 8 PDF gốc và kiểm chứng bằng findAllCandidateKeys & findMinimalKey."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-2021-2-q1b",
+    "type": "minimal_cover",
+    "chapterId": "ch4",
+    "topicIds": [
+      "minimal-cover"
+    ],
+    "title": "GK2 Thầy Khang 2021.2 (Trang 8) — Câu 1 (Ý 2): Tính phủ tối thiểu của F",
+    "prompt": "Với cùng sơ đồ quan hệ $R(U)$, $U = \\{A, B, C, D, E, G, H, K\\}$ và tập phụ thuộc hàm $F = \\{AB \\to CGH,\\ DG \\to CH,\\ AD \\to BGH,\\ BG \\to CK\\}$. Hãy tính phủ tối thiểu của $F$.",
+    "difficulty": "exam",
+    "parentGroupId": "ch4-khang-2021-2-q1",
+    "officialPoints": null,
+    "attributes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H",
+      "K"
+    ],
+    "fds": [
+      {
+        "lhs": [
+          "A",
+          "B"
+        ],
+        "rhs": [
+          "C",
+          "G",
+          "H"
+        ]
+      },
+      {
+        "lhs": [
+          "D",
+          "G"
+        ],
+        "rhs": [
+          "C",
+          "H"
+        ]
+      },
+      {
+        "lhs": [
+          "A",
+          "D"
+        ],
+        "rhs": [
+          "B",
+          "G",
+          "H"
+        ]
+      },
+      {
+        "lhs": [
+          "B",
+          "G"
+        ],
+        "rhs": [
+          "C",
+          "K"
+        ]
+      }
+    ],
+    "requireSteps": true,
+    "coverVariant": "minimal",
+    "answer": {
+      "canonicalExamples": [
+        [
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "G"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "H"
+            ]
+          },
+          {
+            "lhs": [
+              "D",
+              "G"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "D",
+              "G"
+            ],
+            "rhs": [
+              "H"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "D"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "B",
+              "G"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "B",
+              "G"
+            ],
+            "rhs": [
+              "K"
+            ]
+          }
+        ]
+      ],
+      "steps": [
+        "Bước 1 (Tách vế phải đơn): thu được 10 PTH: AB->C, AB->G, AB->H, DG->C, DG->H, AD->B, AD->G, AD->H, BG->C, BG->K.",
+        "Bước 2 (Kiểm tra thuộc tính dư vế trái): cả 4 vế trái AB, DG, AD, BG đều gồm 2 thuộc tính mà bao đóng từng thuộc tính đơn là chính nó -> không có thuộc tính dư.",
+        "Bước 3 (Loại PTH dư): AB->C dư (suy qua AB->G và BG->C); AD->G dư (suy qua AD->B và AB->G); AD->H dư (suy qua AD->B và AB->H).",
+        "Kết luận: Fc = {AB->G, AB->H, DG->C, DG->H, AD->B, BG->C, BG->K}."
+      ]
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (IT3090)",
+      "year": "2021.2",
+      "shift": null,
+      "questionNumber": "Câu 1 (Ý 2)",
+      "isSynthetic": false,
+      "note": "Câu 1 trong đề gốc có tổng 5 điểm cho cả 2 ý, không chia điểm lẻ cho từng ý.",
+      "materialId": "exam-khang-gk",
+      "page": 8,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng Thuật toán 4 qua 3 bước: tách vế phải, kiểm tra thuộc tính dư vế trái, và đặc biệt cẩn thận kiểm tra bắc cầu ở Bước 3 để tìm các phụ thuộc hàm dư thừa.",
+      "level2": "Sau Bước 1 có 10 PTH, và ở Bước 2 không bỏ được thuộc tính nào ở vế trái (vì $A^+, B^+, D^+, G^+$ đều tầm thường). Ở Bước 3, hãy thử bỏ $AB \\to C$ (xét $AB \\to G$ kết hợp $BG \\to C$) và các PTH $AD \\to G, H$ (xét qua $AD \\to B$).",
+      "solution": "**Bước 1 (Tách vế phải đơn):**\n$$F_1 = \\{AB \\to C,\\ AB \\to G,\\ AB \\to H,\\ DG \\to C,\\ DG \\to H,\\ AD \\to B,\\ AD \\to G,\\ AD \\to H,\\ BG \\to C,\\ BG \\to K\\}$$\n\n**Bước 2 (Kiểm tra thuộc tính dư ở vế trái):**\nKhông có PTH có vế trái 1 thuộc tính nào trong $F_1$, nên $A^+ = \\{A\\}, B^+ = \\{B\\}, D^+ = \\{D\\}, G^+ = \\{G\\}$. Do đó không có thuộc tính dư ở vế trái của bất kỳ PTH nào ($F_2 = F_1$).\n\n**Bước 3 (Loại PTH dư thừa):**\n- Xét $AB \\to C$: bỏ nó đi, từ $AB \\to G$ và $BG \\to C$ suy ra $C \\in (AB)^+$ $\\implies AB \\to C$ dư thừa, loại bỏ.\n- Xét $AD \\to G$: bỏ nó đi, từ $AD \\to B$ và $AB \\to G$ suy ra $G \\in (AD)^+$ $\\implies AD \\to G$ dư thừa, loại bỏ.\n- Xét $AD \\to H$: bỏ nó đi, từ $AD \\to B$ và $AB \\to H$ suy ra $H \\in (AD)^+$ $\\implies AD \\to H$ dư thừa, loại bỏ.\n- Kiểm tra 7 PTH còn lại ($AB \\to G,\\ AB \\to H,\\ DG \\to C,\\ DG \\to H,\\ AD \\to B,\\ BG \\to C,\\ BG \\to K$): không PTH nào suy diễn được từ các PTH còn lại.\n\n**Kết luận**:\n$$F_c = \\{AB \\to G,\\; AB \\to H,\\; DG \\to C,\\; DG \\to H,\\; AD \\to B,\\; BG \\to C,\\; BG \\to K\\}$$\n*(Lưu ý: Tùy thứ tự xét $DG \\to H$ hay $AD \\to H$ có thể giữ cái này bỏ cái kia nếu cùng tạo ra bắc cầu — ở đây $DG \\to H$ không suy được từ $AD \\to B$ khi không có $D$ đi từ $BG$, nên $DG \\to H$ là duy nhất phải giữ.)*"
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover",
+      "k-ch4-non-redundant"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findMinimalCover và validateMinimalCover."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-2021-2-q2",
+    "type": "lossless_join",
+    "chapterId": "ch4",
+    "topicIds": [
+      "chase-algorithm",
+      "lossless-join"
+    ],
+    "title": "GK2 Thầy Khang 2021.2 (Trang 8) — Câu 2 (4 điểm): Kiểm tra mất mát thông tin",
+    "prompt": "Cho sơ đồ quan hệ $R(U)$ với tập thuộc tính $U = \\{A, B, C, D, E, G, H, K\\}$ và tập phụ thuộc hàm $F = \\{ABK \\to EGH,\\ DG \\to CHK,\\ AD \\to GH,\\ BK \\to EC\\}$. Kiểm tra phép tách thành $\\{ABGHK,\\ CDGHK,\\ ADG,\\ ABD,\\ BCEK\\}$ có mất mát thông tin hay không.",
+    "difficulty": "exam",
+    "officialPoints": 4,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H",
+        "K"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B",
+            "K"
+          ],
+          "rhs": [
+            "E",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "D",
+            "G"
+          ],
+          "rhs": [
+            "C",
+            "H",
+            "K"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "G",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "K"
+          ],
+          "rhs": [
+            "E",
+            "C"
+          ]
+        }
+      ]
+    },
+    "decomposition": [
+      [
+        "A",
+        "B",
+        "G",
+        "H",
+        "K"
+      ],
+      [
+        "C",
+        "D",
+        "G",
+        "H",
+        "K"
+      ],
+      [
+        "A",
+        "D",
+        "G"
+      ],
+      [
+        "A",
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "C",
+        "E",
+        "K"
+      ]
+    ],
+    "method": "chase_algorithm_5",
+    "rowNumberRequirement": "none",
+    "sampleTableData": {
+      "caption": "Bảng khởi tạo Thuật toán 5 (5 lược đồ con × 8 thuộc tính)",
+      "columns": [
+        "Lược đồ",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H",
+        "K"
+      ],
+      "rows": [
+        [
+          "R1(ABGHK)",
+          "a1",
+          "a2",
+          "b13",
+          "b14",
+          "b15",
+          "a6",
+          "a7",
+          "a8"
+        ],
+        [
+          "R2(CDGHK)",
+          "b21",
+          "b22",
+          "a3",
+          "a4",
+          "b25",
+          "a6",
+          "a7",
+          "a8"
+        ],
+        [
+          "R3(ADG)",
+          "a1",
+          "b32",
+          "b33",
+          "a4",
+          "b35",
+          "a6",
+          "b37",
+          "b38"
+        ],
+        [
+          "R4(ABD)",
+          "a1",
+          "a2",
+          "b43",
+          "a4",
+          "b45",
+          "b46",
+          "b47",
+          "b48"
+        ],
+        [
+          "R5(BCEK)",
+          "b51",
+          "a2",
+          "a3",
+          "b54",
+          "a5",
+          "b56",
+          "b57",
+          "a8"
+        ]
+      ]
+    },
+    "answer": {
+      "isLossless": true,
+      "allARowNumbers1Based": [
+        4
+      ],
+      "chaseTrace": [
+        [
+          "a1",
+          "a2",
+          "a3",
+          "b14",
+          "a5",
+          "a6",
+          "a7",
+          "a8"
+        ],
+        [
+          "b21",
+          "b22",
+          "a3",
+          "a4",
+          "b25",
+          "a6",
+          "a7",
+          "a8"
+        ],
+        [
+          "a1",
+          "b32",
+          "a3",
+          "a4",
+          "b35",
+          "a6",
+          "a7",
+          "a8"
+        ],
+        [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8"
+        ],
+        [
+          "b51",
+          "a2",
+          "a3",
+          "b54",
+          "a5",
+          "b56",
+          "b57",
+          "a8"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (IT3090)",
+      "year": "2021.2",
+      "shift": null,
+      "questionNumber": "Câu 2",
+      "isSynthetic": false,
+      "note": "Câu tự luận 4 điểm trên đề gốc trang 8; đề hỏi phép tách có mất mát thông tin hay không (không bắt buộc ghi số thứ tự hàng toàn a, dù hàng 4 là ABD).",
+      "materialId": "exam-khang-gk",
+      "page": 8,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng Thuật toán 5 (Chase) trên bảng 5 hàng × 8 cột ứng với thứ tự 5 lược đồ con trong đề. Lưu ý phải lặp lại các lượt duyệt PTH khi có ô mới được đồng nhất thành $a_j$.",
+      "level2": "Ở lượt 1, xét $AD \\to GH$ trên hàng 3 và hàng 4 để bổ sung $G = a_6, H = a_7$ cho hàng 4 ($ABD$). Sau đó ở lượt 2, hàng 4 đã có $(D, G) = (a_4, a_6)$ nên lại khớp tiếp được với $DG \\to CHK$!",
+      "solution": "1. **Bảng khởi tạo (5×8)** theo thứ tự $R_1(ABGHK), R_2(CDGHK), R_3(ADG), R_4(ABD), R_5(BCEK)$.\n2. **Lượt 1**:\n   - $ABK \\to EGH$: mới chỉ có hàng 1 đủ $(A, B, K)$ nên chưa đồng nhất thêm.\n   - $DG \\to CHK$: hàng 2 và 3 cùng có $(D, G) = (a_4, a_6)$ $\\implies$ đổi hàng 3: $C \\to a_3, H \\to a_7, K \\to a_8$.\n   - $AD \\to GH$: hàng 3 và 4 cùng có $(A, D) = (a_1, a_4)$ $\\implies$ đổi hàng 4: $G \\to a_6, H \\to a_7$.\n   - $BK \\to EC$: hàng 1 và 5 cùng có $(B, K) = (a_2, a_8)$ $\\implies$ đổi hàng 1: $E \\to a_5, C \\to a_3$.\n3. **Lượt 2**:\n   - $DG \\to CHK$: lúc này hàng 4 đã có $(D, G) = (a_4, a_6)$, cùng nhóm với hàng 2, 3 $\\implies$ đổi hàng 4: $C \\to a_3, K \\to a_8$.\n   - $BK \\to EC$: lúc này hàng 4 đã có $(B, K) = (a_2, a_8)$, cùng nhóm với hàng 1, 5 $\\implies$ đổi hàng 4: $E \\to a_5$.\n4. **Điểm cố định**: Hàng 4 ($R_4 = ABD$) trở thành $(a_1, a_2, a_3, a_4, a_5, a_6, a_7, a_8)$ (toàn $a$).\n\n**Kết luận**: Phép tách **không mất mát thông tin** (bảo toàn thông tin), hàng 4 ($ABD$) toàn giá trị $a$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng từng ký tự đề gốc trang 8 và toàn bộ ma trận Chase 2 lượt bằng testLosslessJoinChase."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-2021-2-q3",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "lossless-join",
+      "dependency-preservation"
+    ],
+    "title": "GK2 Thầy Khang 2021.2 (Trang 8) — Câu 3: Bảo toàn thông tin & bảo toàn PTH",
+    "prompt": "Cho sơ đồ $R(ABCDE)$, tập phụ thuộc hàm $F = \\{AB \\to CD;\\ A \\to B;\\ C \\to E;\\ E \\to DC\\}$. Phép tách $R$ thành các sơ đồ con $R_1(ABC)$, $R_2(CE)$, $R_3(DE)$ sẽ:",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "E"
+          ],
+          "rhs": [
+            "D",
+            "C"
+          ]
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Không bảo toàn thông tin, không bảo toàn tập phụ thuộc hàm"
+      },
+      {
+        "id": "opt-b",
+        "text": "Bảo toàn thông tin, không bảo toàn tập phụ thuộc hàm"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không bảo toàn thông tin, bảo toàn tập phụ thuộc hàm"
+      },
+      {
+        "id": "opt-d",
+        "text": "Bảo toàn thông tin, bảo toàn tập phụ thuộc hàm"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (IT3090)",
+      "year": "2021.2",
+      "shift": null,
+      "questionNumber": "Câu 3",
+      "isSynthetic": false,
+      "note": "Câu trắc nghiệm không in số điểm trên đề gốc trang 8.",
+      "materialId": "exam-khang-gk",
+      "page": 8,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kiểm tra độc lập hai tính chất: (1) tính bảo toàn thông tin bằng Thuật toán 5 (Chase) trên 3 lược đồ con $ABC, CE, DE$; (2) tính bảo toàn tập phụ thuộc hàm bằng cách chiếu $F$ lên từng lược đồ con $R_i$ rồi kiểm tra hợp các hình chiếu có suy ra lại $F$ không.",
+      "level2": "Với Chase, hàng 1 ($ABC$) nối với hàng 2 ($CE$) qua $C \\to E$, rồi nối với hàng 3 ($DE$) qua $E \\to DC$. Với bảo toàn PTH, lưu ý $AB \\to C$ nằm trọn trong $R_1$, $C \\to E$ và $E \\to C$ nằm trong $R_2$, $E \\to D$ nằm trong $R_3$; kiểm tra xem $AB \\to D$ có suy ra bắc cầu qua $AB \\to C \\to E \\to D$ không!",
+      "solution": "**1. Kiểm tra bảo toàn thông tin (Thuật toán 5):**\n- Khởi tạo bảng 3×5: $R_1(ABC) = (a_1, a_2, a_3, b_{14}, b_{15})$, $R_2(CE) = (b_{21}, b_{22}, a_3, b_{24}, a_5)$, $R_3(DE) = (b_{31}, b_{32}, b_{33}, a_4, a_5)$.\n- Áp dụng $C \\to E$: hàng 1 và 2 cùng có $C = a_3$, hàng 2 có $E = a_5$ $\\implies b_{15} \\to a_5$.\n- Áp dụng $E \\to DC$: cả 3 hàng đều có $E = a_5$; hàng 3 có $D = a_4$ $\\implies$ hàng 1 đổi $b_{14} \\to a_4$ (và hàng 2 đổi $b_{24} \\to a_4, b_{33} \\to a_3$).\n- Hàng 1 trở thành $(a_1, a_2, a_3, a_4, a_5)$ toàn $a$ $\\implies$ **Bảo toàn thông tin**.\n\n**2. Kiểm tra bảo toàn tập phụ thuộc hàm:**\n- $\\Pi_{ABC}(F)$ chứa $AB \\to C$ và $A \\to B$.\n- $\\Pi_{CE}(F)$ chứa $C \\to E$ và $E \\to C$.\n- $\\Pi_{DE}(F)$ chứa $E \\to D$.\n- Kiểm tra lại $F$: $AB \\to D$ suy ra được từ $AB \\to C$ (trong $R_1$), $C \\to E$ (trong $R_2$) và $E \\to D$ (trong $R_3$). Các PTH $A \\to B, C \\to E, E \\to C, E \\to D$ đều nằm trực tiếp trong $R_1, R_2, R_3$.\n$\\implies$ **Bảo toàn tập phụ thuộc hàm**.\n\n**Kết luận**: Đáp án đúng là **D** (Bảo toàn thông tin, bảo toàn tập phụ thuộc hàm)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-chase",
+      "k-ch4-dep-preservation"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng độc lập cả hai tính chất bằng testLosslessJoinChase (row 1 all-a) và testDependencyPreservation (missingFds: [])."
+    }
+  }
+]

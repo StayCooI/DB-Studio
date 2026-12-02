@@ -1,0 +1,636 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ch4-phuong-20252-d1-q4",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "GK Thầy Phương 2025.2 (Đề 1) — Câu 4: Tìm một khóa tối thiểu của R",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, G)$ và tập phụ thuộc hàm $F = \\{AB \\to C,\\; C \\to D,\\; B \\to E,\\; DE \\to G\\}$. Hãy tìm 1 khóa tối thiểu của $R$.",
+    "difficulty": "basic",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "D",
+            "E"
+          ],
+          "rhs": [
+            "G"
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "validKeys": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "A",
+        "B"
+      ]
+    },
+    "source": {
+      "exam": "GK Thầy Phương (IT3292)",
+      "year": "2025.2",
+      "shift": "Đề 1 (40 phút)",
+      "questionNumber": "Câu 4",
+      "isSynthetic": false,
+      "note": "Trang 1 của Database - giữa kì thầy Phương.pdf (Đề kiểm tra giữa kỳ 2025.2 IT3292).",
+      "materialId": "exam-phuong-gk",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tìm các thuộc tính chỉ xuất hiện ở vế trái (tập nguồn $TN$) rồi tính bao đóng $TN^+$.",
+      "level2": "Các thuộc tính vế phải là $C, D, E, G$; hai thuộc tính còn lại không xuất hiện ở vế phải nào. Hãy tính bao đóng của cặp thuộc tính đó.",
+      "solution": "1. Tập thuộc tính vế phải: $\\{C, D, E, G\\}$ $\\implies$ tập nguồn $TN = \\{A, B\\}$.\n2. Tính $(AB)^+$: $AB \\to C \\implies \\{A,B,C\\}$; $C \\to D \\implies \\{A,B,C,D\\}$; $B \\to E \\implies \\{A,B,C,D,E\\}$; $DE \\to G \\implies \\{A,B,C,D,E,G\\} = U$.\n3. Vì $TN^+ = U$ nên $AB$ là khóa tối thiểu duy nhất của $R$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng từ ảnh p.1 và findAllCandidateKeys."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-phuong-20252-d2-q4",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "GK Thầy Phương 2025.2 (Đề 2) — Câu 4: Tìm một khóa tối thiểu của R",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, F, G)$ và tập phụ thuộc hàm $F = \\{A \\to BC,\\; C \\to D,\\; D \\to E,\\; BE \\to F,\\; F \\to G\\}$. Hãy tìm 1 khóa tối thiểu của quan hệ $R$.",
+    "difficulty": "basic",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "E"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "F"
+          ],
+          "rhs": [
+            "G"
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "validKeys": [
+        [
+          "A"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "A"
+      ]
+    },
+    "source": {
+      "exam": "GK Thầy Phương (IT3292)",
+      "year": "2025.2",
+      "shift": "Đề 2 (40 phút)",
+      "questionNumber": "Câu 4",
+      "isSynthetic": false,
+      "note": "Trang 2 của Database - giữa kì thầy Phương.pdf.",
+      "materialId": "exam-phuong-gk",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tìm tập nguồn $TN$ (các thuộc tính không xuất hiện ở vế phải của $F$) và tính $TN^+$.",
+      "level2": "Tất cả $B, C, D, E, F, G$ đều nằm ở vế phải, chỉ còn một thuộc tính duy nhất thuộc $TN$. Hãy tính bao đóng của thuộc tính đó theo dây chuyền $A \\to BC \\to D \\to E \\dots$",
+      "solution": "1. Tập nguồn $TN = \\{A\\}$ (mọi thuộc tính khác đều xuất hiện ở vế phải).\n2. Tính $A^+$: $A \\to BC \\implies \\{A,B,C\\}$; $C \\to D \\implies \\{A,B,C,D\\}$; $D \\to E \\implies \\{A,B,C,D,E\\}$; $BE \\to F \\implies \\{A,B,C,D,E,F\\}$; $F \\to G \\implies U$.\n3. **Kết luận**: Khóa tối thiểu duy nhất của $R$ là $A$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng từ ảnh p.2 và findAllCandidateKeys."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-phuong-20232-q2a",
+    "type": "attribute_closure",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-closure"
+    ],
+    "title": "GK Thầy Phương 2023.2 — Câu 2 (Ý 1): Tính bao đóng (ABD)⁺",
+    "prompt": "Cho sơ đồ $S(U, F)$ với $U = \\{A, B, C, D, E, F, G, H\\}$ và $F = \\{A \\to BC,\\; B \\to DE,\\; DE \\to F,\\; AD \\to G\\}$. Hãy tính bao đóng $(ABD)^+$.",
+    "difficulty": "basic",
+    "parentGroupId": "ch4-phuong-20232-q2",
+    "officialPoints": null,
+    "relation": {
+      "name": "S",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "D",
+            "E"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "G"
+          ]
+        }
+      ]
+    },
+    "targetSet": [
+      "A",
+      "B",
+      "D"
+    ],
+    "answer": {
+      "closure": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ]
+    },
+    "source": {
+      "exam": "GK Thầy Phương (IT3090)",
+      "year": "2023.2",
+      "shift": "60 phút (23-05-2024)",
+      "questionNumber": "Câu 2 (Ý 1)",
+      "isSynthetic": false,
+      "note": "Trang 3 của Database - giữa kì thầy Phương.pdf; chú ý H không xuất hiện trong F.",
+      "materialId": "exam-phuong-gk",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng Thuật toán 1 bắt đầu từ $\\{A, B, D\\}$; để ý xem thuộc tính $H$ có xuất hiện ở vế phải nào của $F$ không.",
+      "level2": "Từ $A, B, D$ lần lượt kích hoạt $A \\to BC$, $B \\to DE$, $DE \\to F$ và $AD \\to G$. Kiểm tra xem có thêm được $H$ không.",
+      "solution": "1. Khởi tạo $X^{(0)} = \\{A, B, D\\}$.\n2. $A \\to BC \\implies \\{A, B, C, D\\}$.\n3. $B \\to DE \\implies \\{A, B, C, D, E\\}$.\n4. $DE \\to F \\implies \\{A, B, C, D, E, F\\}$.\n5. $AD \\to G \\implies \\{A, B, C, D, E, F, G\\}$.\n6. Thuộc tính $H$ không xuất hiện trong $F$ nên không thể được suy diễn.\n\n**Kết luận**: $(ABD)^+ = \\{A, B, C, D, E, F, G\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng từ ảnh p.3 và computeClosure."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-phuong-20232-q2b",
+    "type": "candidate_keys",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys",
+      "all-candidate-keys"
+    ],
+    "title": "GK Thầy Phương 2023.2 — Câu 2 (Ý 2): Tìm tất cả các khóa tối thiểu",
+    "prompt": "Tiếp theo Câu 2 với $U = \\{A, B, C, D, E, F, G, H\\}$ và $F = \\{A \\to BC,\\; B \\to DE,\\; DE \\to F,\\; AD \\to G\\}$. Hãy tìm tất cả các khóa tối thiểu của sơ đồ trên.",
+    "difficulty": "exam",
+    "parentGroupId": "ch4-phuong-20232-q2",
+    "officialPoints": null,
+    "relation": {
+      "name": "S",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "D",
+            "E"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "G"
+          ]
+        }
+      ]
+    },
+    "requireTnTgTd": true,
+    "answer": {
+      "keys": [
+        [
+          "A",
+          "H"
+        ]
+      ],
+      "tn": [
+        "A",
+        "H"
+      ],
+      "td": [
+        "C",
+        "F",
+        "G"
+      ],
+      "tg": [
+        "B",
+        "D",
+        "E"
+      ]
+    },
+    "source": {
+      "exam": "GK Thầy Phương (IT3090)",
+      "year": "2023.2",
+      "shift": "60 phút (23-05-2024)",
+      "questionNumber": "Câu 2 (Ý 2)",
+      "isSynthetic": false,
+      "note": "Trang 3 của Database - giữa kì thầy Phương.pdf.",
+      "materialId": "exam-phuong-gk",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Phân hoạch tập nguồn $TN$, tập đích $TĐ$ và trung gian $TG$, rồi tính bao đóng $TN^+$. Đừng quên thuộc tính $H$ đứng độc lập ngoài $F$!",
+      "level2": "Các thuộc tính vế phải là $B, C, D, E, F, G$, do đó $TN = \\{A, H\\}$. Kiểm tra $(AH)^+$ qua $A \\to BC \\to DE \\to F$ và $AD \\to G$.",
+      "solution": "1. $TN = \\{A, H\\}$, $TĐ = \\{C, F, G\\}$, $TG = \\{B, D, E\\}$.\n2. Tính $(AH)^+$: từ $A \\to BC$, $B \\to DE$, $DE \\to F$, $AD \\to G$ ta thu được $A^+ = \\{A, B, C, D, E, F, G\\}$, kết hợp với $H$ được trọn vẹn $U$.\n3. Vì mọi khóa đều chứa $TN$ và $TN^+ = U$, nên $S$ có **duy nhất một khóa tối thiểu là $AH$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-keys",
+      "k-ch4-candidate-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng findAllCandidateKeys."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-phuong-20232-q2c",
+    "type": "decomposition",
+    "chapterId": "ch4",
+    "topicIds": [
+      "synthesis-3nf",
+      "minimal-cover"
+    ],
+    "title": "GK Thầy Phương 2023.2 — Câu 2 (Ý 3): Chuẩn hóa về 3NF bảo toàn thông tin & PTH",
+    "prompt": "Tiếp theo Câu 2 với $U = \\{A, B, C, D, E, F, G, H\\}$ và $F = \\{A \\to BC,\\; B \\to DE,\\; DE \\to F,\\; AD \\to G\\}$. Hãy chuẩn hóa $S$ về dạng chuẩn 3 (3NF) bảo toàn thông tin và phụ thuộc hàm.",
+    "difficulty": "exam",
+    "parentGroupId": "ch4-phuong-20232-q2",
+    "officialPoints": null,
+    "relation": {
+      "name": "S",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "D",
+            "E"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "G"
+          ]
+        }
+      ]
+    },
+    "targetNf": "3NF",
+    "requireLossless": true,
+    "requireDepPreserving": true,
+    "answer": {
+      "sampleSchemas": [
+        [
+          "A",
+          "B",
+          "C",
+          "G"
+        ],
+        [
+          "B",
+          "D",
+          "E"
+        ],
+        [
+          "D",
+          "E",
+          "F"
+        ],
+        [
+          "A",
+          "H"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "GK Thầy Phương (IT3090)",
+      "year": "2023.2",
+      "shift": "60 phút (23-05-2024)",
+      "questionNumber": "Câu 2 (Ý 3)",
+      "isSynthetic": false,
+      "note": "Trang 3 của Database - giữa kì thầy Phương.pdf; chú ý D dư trong AD -> G vì A -> B -> D.",
+      "materialId": "exam-phuong-gk",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tìm phủ tối thiểu $F_c$ trước khi tổng hợp 3NF. Đặc biệt kiểm tra xem vế trái $AD \\to G$ có bị dư thuộc tính $D$ không!",
+      "level2": "Vì $A \\to B$ và $B \\to D$ nên $A^+ = \\{A, B, C, D, E, F, G\\}$ chứa $G$, do đó $AD \\to G$ rút gọn thành $A \\to G$! Sau đó gom theo $A$, $B$, $DE$ và bổ sung lược đồ chứa khóa $AH$.",
+      "solution": "1. **Phủ tối thiểu**:\n   - Tách vế phải: $A \\to B, A \\to C, B \\to D, B \\to E, DE \\to F, AD \\to G$.\n   - Rút gọn vế trái: $A^+ = \\{A, B, C, D, E, F, G\\}$ chứa $G$ nên $D$ thừa trong $AD \\to G$, rút còn $A \\to G$.\n   - $F_c = \\{A \\to B, A \\to C, A \\to G, B \\to D, B \\to E, DE \\to F\\}$.\n2. **Tổng hợp 3NF**:\n   - Nhóm theo vế trái: $S_1(A, B, C, G)$, $S_2(B, D, E)$, $S_3(D, E, F)$.\n   - Khóa của $S$ là $AH$; chưa có lược đồ nào chứa $AH$, nên bổ sung $S_4(A, H)$.\n\n**Kết luận**: $\\rho = (ABCG,\\; BDE,\\; DEF,\\; AH)$ đạt 3NF, bảo toàn thông tin và PTH."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-minimal-cover"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-phuong-20202-q2",
+    "type": "decomposition",
+    "chapterId": "ch4",
+    "topicIds": [
+      "synthesis-3nf",
+      "minimal-cover"
+    ],
+    "title": "GK Thầy Phương 2020.2 — Câu 2: Chuẩn hóa về 3NF bảo toàn thông tin & PTH",
+    "prompt": "Cho lược đồ quan hệ $R(U)$, $U = \\{A, B, C, D, E\\}$, với tập phụ thuộc hàm $F = \\{AE \\to D,\\; A \\to E,\\; D \\to C\\}$. Hãy trình bày chi tiết các bước chuẩn hóa $R$ về dạng chuẩn 3 (3NF) bảo toàn thông tin và tập phụ thuộc hàm.",
+    "difficulty": "basic",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "E"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "D"
+          ],
+          "rhs": [
+            "C"
+          ]
+        }
+      ]
+    },
+    "targetNf": "3NF",
+    "requireLossless": true,
+    "requireDepPreserving": true,
+    "answer": {
+      "sampleSchemas": [
+        [
+          "A",
+          "D",
+          "E"
+        ],
+        [
+          "D",
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "GK Thầy Phương",
+      "year": "2020.2",
+      "shift": "90 phút (10/06/2021)",
+      "questionNumber": "Câu 2",
+      "isSynthetic": false,
+      "note": "Trang 6 của Database - giữa kì thầy Phương.pdf.",
+      "materialId": "exam-phuong-gk",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tìm phủ tối thiểu $F_c$, xác định khóa ứng viên (chú ý thuộc tính $B$ không nằm trong $F$), rồi áp dụng thuật toán tổng hợp 3NF.",
+      "level2": "Từ $A \\to E$ suy ra $E$ dư ở vế trái của $AE \\to D$, thu được $F_c = \\{A \\to D, A \\to E, D \\to C\\}$. Vì $B$ không xuất hiện trong $F$, khóa duy nhất là $AB$.",
+      "solution": "1. **Tìm phủ tối thiểu $F_c$**: vì $A \\to E$, $E$ dư ở vế trái $AE \\to D$, còn $A \\to D$. Vậy $F_c = \\{A \\to D,\\; A \\to E,\\; D \\to C\\}$.\n2. **Tìm khóa của $R(ABCDE)$**: $TN = \\{A, B\\}$ (do $B$ không xuất hiện trong $F$), $(AB)^+ = U$ $\\implies$ khóa duy nhất là $AB$.\n3. **Tổng hợp 3NF**:\n   - $R_1(A, D, E)$ (từ $A \\to D, A \\to E$)\n   - $R_2(D, C)$ (từ $D \\to C$)\n   - Bổ sung $R_3(A, B)$ chứa khóa $AB$.\n\n**Kết luận**: $\\rho = (ADE,\\; DC,\\; AB)$ đạt 3NF (thậm chí BCNF), bảo toàn thông tin và bảo toàn PTH."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-minimal-cover"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng synthesize3NF và validateDecomposition."
+    }
+  }
+]

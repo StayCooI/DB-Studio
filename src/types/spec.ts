@@ -58,6 +58,9 @@ export interface BaseQuestion {
   topicIds: string[];
   title: string;
   prompt: string;
+  parentGroupId?: string;
+  difficulty?: 'basic' | 'exam' | 'advanced';
+  officialPoints?: number | null;
   source: QuestionSource;
   hints: QuestionHints;
   relatedKnowledgeIds: string[];
@@ -69,6 +72,20 @@ export interface AttributeClosureQuestion extends BaseQuestion {
   relation: RelationSchema;
   targetSet: string[];
   answer: { closure: string[] };
+}
+
+export interface ClosureCardinalityOrderQuestion extends BaseQuestion {
+  type: 'closure_cardinality_order';
+  relation: RelationSchema;
+  sets: { label: string; attributes: string[] }[];
+  order: 'asc' | 'desc';
+  answer: { orderedLabels: string[]; cardinalities: Record<string, number> };
+}
+
+export interface CandidateKeyQuestion extends BaseQuestion {
+  type: 'candidate_key';
+  relation: RelationSchema;
+  answer: { validKeys: string[][]; sampleMinimalKey: string[] };
 }
 
 export interface CandidateKeysQuestion extends BaseQuestion {
@@ -83,14 +100,43 @@ export interface CandidateKeysQuestion extends BaseQuestion {
   };
 }
 
+export interface FdEquivalenceQuestion extends BaseQuestion {
+  type: 'fd_equivalence';
+  attributes: string[];
+  fdsA: FD[];
+  fdsB: FD[];
+  answer: { equivalent: boolean; counterexamples?: string[] };
+}
+
 export interface MinimalCoverQuestion extends BaseQuestion {
   type: 'minimal_cover';
   attributes: string[];
   fds: FD[];
   requireSteps?: boolean;
+  coverVariant?: 'minimal' | 'non_redundant';
   answer: {
     canonicalExamples: FD[][];
     steps?: string[];
+  };
+}
+
+export interface FdProjectionQuestion extends BaseQuestion {
+  type: 'fd_projection';
+  relation: RelationSchema;
+  subSchema: string[];
+  projectionMode?: 'equivalent' | 'minimal_cover' | 'non_redundant' | 'full_closure_non_trivial';
+  answer: { projectedFds: FD[] };
+}
+
+export interface NormalFormQuestion extends BaseQuestion {
+  type: 'normal_form';
+  relation: RelationSchema;
+  declaredPrimaryKey?: string[];
+  assumed1NF?: boolean;
+  mode?: 'highest' | '2nf_given_pk' | 'violation_reason';
+  answer: {
+    highestNf: 'NON_1NF' | '1NF' | '2NF' | '3NF' | 'BCNF';
+    candidateKeys: string[][];
   };
 }
 
@@ -112,11 +158,51 @@ export interface LosslessJoinQuestion extends BaseQuestion {
   };
 }
 
+export interface DependencyPreservationQuestion extends BaseQuestion {
+  type: 'dependency_preservation';
+  relation: RelationSchema;
+  decomposition: string[][];
+  answer: { isPreserving: boolean; missingFds?: FD[] };
+}
+
+export interface DecompositionQuestion extends BaseQuestion {
+  type: 'decomposition';
+  relation: RelationSchema;
+  targetNf: '3NF' | 'BCNF';
+  requireLossless: boolean;
+  requireDepPreserving: boolean;
+  answer: { sampleSchemas: string[][] };
+}
+
+export interface WorkedSolutionRubricItem {
+  id: string;
+  description: string;
+  points: number;
+  autoCheckType?: 'minimal_cover' | 'candidate_key' | 'attribute_closure' | 'lossless_join';
+}
+
+export interface WorkedSolutionQuestion extends BaseQuestion {
+  type: 'worked_solution';
+  relation?: RelationSchema;
+  attributes?: string[];
+  fds?: FD[];
+  context?: Record<string, unknown>;
+  rubric: WorkedSolutionRubricItem[];
+  answer: { referenceSteps: string[]; finalSummary: string };
+}
+
 export interface SingleChoiceQuestion extends BaseQuestion {
   type: 'single_choice';
   relation?: RelationSchema;
   options: { id: string; text: string }[];
   answer: { correctOptionId: string };
+}
+
+export interface MultipleChoiceQuestion extends BaseQuestion {
+  type: 'multiple_choice';
+  relation?: RelationSchema;
+  options: { id: string; text: string }[];
+  answer: { correctOptionIds: string[] };
 }
 
 export type TheoryDemoQuestion =
@@ -125,6 +211,78 @@ export type TheoryDemoQuestion =
   | MinimalCoverQuestion
   | LosslessJoinQuestion
   | SingleChoiceQuestion;
+
+export type Chapter4Question =
+  | AttributeClosureQuestion
+  | ClosureCardinalityOrderQuestion
+  | CandidateKeyQuestion
+  | CandidateKeysQuestion
+  | FdEquivalenceQuestion
+  | MinimalCoverQuestion
+  | FdProjectionQuestion
+  | NormalFormQuestion
+  | LosslessJoinQuestion
+  | DependencyPreservationQuestion
+  | DecompositionQuestion
+  | WorkedSolutionQuestion
+  | SingleChoiceQuestion
+  | MultipleChoiceQuestion;
+
+export interface ExamQuestionGroup {
+  parentId: string;
+  questionNumber: string;
+  officialPoints: number | null;
+  subQuestionIds: string[];
+  note: string | null;
+}
+
+export interface ExamManifest {
+  schemaVersion: 1;
+  examId: string;
+  title: string;
+  category: 'khang_gk2' | 'slide_exercises' | 'other_midterm' | 'synthetic_practice';
+  source: {
+    exam: string | null;
+    year: string | null;
+    shift: string | null;
+    materialId: string | null;
+    pages: number[];
+    isSynthetic: boolean;
+    note: string | null;
+  };
+  durationMinutes: number | null;
+  totalPoints: number | null;
+  orderedQuestionIds: string[];
+  grouping: ExamQuestionGroup[];
+}
+
+export interface QuestionBankBatchMeta {
+  batchId: string;
+  file: string;
+  title: string;
+  category: 'khang_gk2' | 'slide_exercises' | 'other_midterm' | 'synthetic';
+  questionCount: number;
+  verifiedCount: number;
+  pendingCount: number;
+  rejectedCount: number;
+}
+
+export interface QuestionBankIndex {
+  schemaVersion: 1;
+  chapterId: string;
+  batches: QuestionBankBatchMeta[];
+  examManifests: { examId: string; file: string; title: string }[];
+}
+
+export interface SourceAuditEntry {
+  questionId: string;
+  materialId: string | null;
+  page: number | null;
+  originalQuestionNumber: string | null;
+  verificationMethod: QuestionVerification['method'];
+  verificationStatus: QuestionVerification['status'];
+  notes: string | null;
+}
 
 export interface SqlTableSchema {
   name: string;
@@ -345,16 +503,25 @@ export type DraftCheckStatus =
   | 'unsupported'
   | 'unverified';
 
+export interface DraftPreviousCheck {
+  answerInput: string;
+  status: DraftCheckStatus;
+  message: string;
+  checkedAt: number;
+}
+
 export interface QuestionDraft {
   questionId: string;
   answerInput: string;
   scratchpad: string;
   chaseGrid?: string[][];
+  selfCheckedRubricIds?: string[];
   revealedHintLevel: 0 | 1 | 2 | 3;
   collapsedHints: Record<1 | 2 | 3, boolean>;
   bookmarked: boolean;
   lastCheckStatus?: DraftCheckStatus;
   lastCheckMessage?: string;
+  previousCheck?: DraftPreviousCheck;
   updatedAt: number;
 }
 

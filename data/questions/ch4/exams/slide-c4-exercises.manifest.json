@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "examId": "slide-c4-exercises",
+  "title": "Bài tập Slide Chương 4 — Co so du lieu C4.pdf (Bài 3–12)",
+  "category": "slide_exercises",
+  "source": {
+    "exam": "Bài tập Slide Chương 4 (Thầy Khang)",
+    "year": null,
+    "shift": null,
+    "materialId": "slide-khang-c4",
+    "pages": [50, 53, 54, 55],
+    "isSynthetic": false,
+    "note": "Trang 52 trong PDF để trống (không có Bài 1–2); Bài 12 trang 55 trùng nội dung slide Bài tập trang 50."
+  },
+  "durationMinutes": null,
+  "totalPoints": null,
+  "orderedQuestionIds": [
+    "ch4-slide-c4-b3",
+    "ch4-slide-c4-b4",
+    "ch4-slide-c4-b5a",
+    "ch4-slide-c4-b5b",
+    "ch4-slide-c4-b6",
+    "ch4-slide-c4-b7",
+    "ch4-slide-c4-b8",
+    "ch4-slide-c4-b9a",
+    "ch4-slide-c4-b9b",
+    "ch4-slide-c4-b9c",
+    "ch4-slide-c4-b10a",
+    "ch4-slide-c4-b10b",
+    "ch4-slide-c4-b11",
+    "ch4-slide-c4-b12"
+  ],
+  "grouping": [
+    { "parentId": "ch4-slide-c4-b3", "questionNumber": "Bài 3", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b3"], "note": "Trang 53" },
+    { "parentId": "ch4-slide-c4-b4", "questionNumber": "Bài 4", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b4"], "note": "Trang 53" },
+    { "parentId": "ch4-slide-c4-b5", "questionNumber": "Bài 5", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b5a", "ch4-slide-c4-b5b"], "note": "Trang 53: 2 yêu cầu" },
+    { "parentId": "ch4-slide-c4-b6", "questionNumber": "Bài 6", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b6"], "note": "Trang 53" },
+    { "parentId": "ch4-slide-c4-b7", "questionNumber": "Bài 7", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b7"], "note": "Trang 54" },
+    { "parentId": "ch4-slide-c4-b8", "questionNumber": "Bài 8", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b8"], "note": "Trang 54" },
+    { "parentId": "ch4-slide-c4-b9", "questionNumber": "Bài 9", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b9a", "ch4-slide-c4-b9b", "ch4-slide-c4-b9c"], "note": "Trang 54: 3 yêu cầu" },
+    { "parentId": "ch4-slide-c4-b10", "questionNumber": "Bài 10", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b10a", "ch4-slide-c4-b10b"], "note": "Trang 55: 2 yêu cầu" },
+    { "parentId": "ch4-slide-c4-b11", "questionNumber": "Bài 11", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b11"], "note": "Trang 55" },
+    { "parentId": "ch4-slide-c4-b12", "questionNumber": "Bài 12", "officialPoints": null, "subQuestionIds": ["ch4-slide-c4-b12"], "note": "Trang 55 (cũng xuất hiện ở trang 50)" }
+  ]
+}

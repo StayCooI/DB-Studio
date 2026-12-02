@@ -25,7 +25,10 @@
     "Nhận biết đúng vị trí của các thuộc tính **không xuất hiện ở cả hai vế của $F$** (thuộc $TN$, không phải $TĐ$!).",
     "Liệt kê các tập con $X_i \\subseteq TG$, kiểm tra $(TN \\cup X_i)^+ = U$ và lọc bỏ siêu khóa không tối tiểu để tìm đủ mọi khóa."
   ],
-  "prerequisites": ["k-ch4-closure", "k-ch4-candidate-keys"],
+  "prerequisites": [
+    "k-ch4-closure",
+    "k-ch4-candidate-keys"
+  ],
   "intuitiveExplanation": "Nếu $U$ có 8 thuộc tính, thử cả $2^8 = 256$ tập con để tìm tất cả khóa thì quá lâu. Phương pháp $TN / TĐ / TG$ thu hẹp không gian tìm kiếm dựa trên một nhận xét rất tự nhiên:\n- Những thuộc tính **không bao giờ nằm ở vế phải** của bất kỳ PTH nào ($TN$, gồm cả thuộc tính đứng lẻ ngoài $F$) thì không thể được sinh ra từ thuộc tính khác — nên **bắt buộc phải có mặt trong mọi khóa**.\n- Những thuộc tính **chỉ nằm ở vế phải** mà không ở vế trái ($TĐ$) thì chỉ là \"kết quả\", không giúp sinh thêm thuộc tính nào mới — nên **không bao giờ nằm trong bất kỳ khóa tối thiểu nào**.\n- Chỉ còn nhóm xuất hiện ở **cả hai vế** ($TG$) là có thể góp mặt hoặc không, ta chỉ cần ghép thêm từng tập con của $TG$ vào $TN$!",
   "formalDefinition": {
     "text": "Cho $R = \\langle U, F \\rangle$. Gọi $L$ là tập thuộc tính xuất hiện ở vế trái của ít nhất một PTH trong $F$, và $R_{rhs}$ là tập thuộc tính xuất hiện ở vế phải của ít nhất một PTH trong $F$ (lưu ý chỉ xét các PTH không tầm thường, hoặc theo quy ước slide sau khi loại phần tầm thường).\n\nBa tập phân hoạch của $U$:\n1. **Tập thuộc tính nguồn ($TN$)**: gồm các thuộc tính chỉ xuất hiện ở vế trái (không ở vế phải) **và** các thuộc tính không xuất hiện ở cả hai vế của $F$:\n$$TN = U \\setminus R_{rhs}$$\n2. **Tập thuộc tính đích ($TĐ$)**: gồm các thuộc tính chỉ xuất hiện ở vế phải, không xuất hiện ở vế trái:\n$$TĐ = R_{rhs} \\setminus L$$\n3. **Tập thuộc tính trung gian ($TG$)**: gồm các thuộc tính xuất hiện ở cả hai vế:\n$$TG = L \\cap R_{rhs}$$\n\nMọi khóa tối thiểu $K$ đều có dạng $K = TN \\cup X_i$ với $X_i \\subseteq TG$.",
@@ -78,10 +81,29 @@
       "problem": "Cho sơ đồ quan hệ $R = \\langle U, F \\rangle$ với $U = \\{A, B, C\\}$ và $F = \\{AB \\to C,\\ C \\to A\\}$. Hãy tìm tất cả các khóa của $R$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C"],
+        "attributes": [
+          "A",
+          "B",
+          "C"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["C"], "rhs": ["A"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "A"
+            ]
+          }
         ]
       },
       "steps": [
@@ -105,12 +127,49 @@
       "problem": "Cho $U = \\{A, B, C, D, E, H\\}$ và $F = \\{AB \\to C,\\ C \\to D,\\ D \\to B,\\ AD \\to E\\}$. Hãy tìm tất cả các khóa ứng viên của $R$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D", "E", "H"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "H"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["C"], "rhs": ["D"] },
-          { "lhs": ["D"], "rhs": ["B"] },
-          { "lhs": ["A", "D"], "rhs": ["E"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "D"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          }
         ]
       },
       "steps": [
@@ -169,32 +228,112 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [20, 21, 22, 23],
+      "pages": [
+        20,
+        21,
+        22,
+        23
+      ],
       "contentType": "slide_course",
       "note": "Định nghĩa TN/TĐ/TG, thuật toán và ví dụ trang 23."
     }
   ],
-  "relatedTopicIds": ["k-ch4-candidate-keys", "k-ch4-2nf", "k-ch4-nf"],
-  "relatedQuestionIds": ["demo-ch4-keys"],
+  "relatedTopicIds": [
+    "k-ch4-candidate-keys",
+    "k-ch4-2nf",
+    "k-ch4-nf"
+  ],
+  "relatedQuestionIds": [
+    "ch4-khang-p4-q2",
+    "ch4-khang-p5-q2",
+    "ch4-khang-2021-2-q1a",
+    "ch4-slide-c4-b9b",
+    "ch4-slide-c4-b10a",
+    "ch4-phuong-20252-d1-q4",
+    "ch4-phuong-20232-q2b",
+    "ch4-trinh-20232-q3a",
+    "ch4-trinh-2025-teste-q3a",
+    "ch4-kimanh-2024-1-q5a",
+    "ch4-syn-keys-basic",
+    "ch4-syn-keys-exam",
+    "ch4-syn-keys-adv",
+    "ch4-syn-key-single"
+  ],
   "interactiveDemo": {
     "kind": "candidate_keys",
     "presets": [
       {
         "label": "Slide C4 p.23: R(ABC), F={AB→C, C→A}",
-        "attributes": ["A", "B", "C"],
+        "attributes": [
+          "A",
+          "B",
+          "C"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["C"], "rhs": ["A"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "A"
+            ]
+          }
         ]
       },
       {
         "label": "Có thuộc tính ngoài F: R(ABCDEH), F={AB→C, C→D, D→B, AD→E}",
-        "attributes": ["A", "B", "C", "D", "E", "H"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "H"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["C"], "rhs": ["D"] },
-          { "lhs": ["D"], "rhs": ["B"] },
-          { "lhs": ["A", "D"], "rhs": ["E"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "D"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          }
         ]
       }
     ]

@@ -22,7 +22,13 @@
     "Giải thích được bước bổ sung **lược đồ chứa một khóa tối thiểu $K$** để nâng cấp phép tách từ \"chỉ bảo toàn PTH\" thành \"vừa bảo toàn PTH vừa **không mất mát thông tin**\".",
     "Xử lý chính xác các lược đồ có thuộc tính cô lập (như thuộc tính $H$ trong Bài 12 slide C4 trang 50/55) và loại bỏ lược đồ dư thừa bị bao hàm."
   ],
-  "prerequisites": ["k-ch4-minimal-cover", "k-ch4-candidate-keys", "k-ch4-lossless-join", "k-ch4-dep-preservation", "k-ch4-3nf"],
+  "prerequisites": [
+    "k-ch4-minimal-cover",
+    "k-ch4-candidate-keys",
+    "k-ch4-lossless-join",
+    "k-ch4-dep-preservation",
+    "k-ch4-3nf"
+  ],
   "intuitiveExplanation": "Làm thế nào để tách một bảng lớn lộn xộn thành nhiều bảng con sao cho **mọi bảng con đều đạt 3NF**, **không mất mát thông tin** và **bảo toàn 100% tập phụ thuộc hàm**? Điều tuyệt vời là với **3NF**, ta **luôn luôn** đạt được đồng thời cả 3 mục tiêu này!\n\nÝ tưởng cực kỳ thanh lịch (thuật toán tổng hợp từ phủ tối thiểu):\n1. Rút $F$ về **phủ tối thiểu** $F_c$ để mọi ràng buộc đều gọn gàng.\n2. Mỗi nhóm các quy tắc cùng vế trái $X \\to A_1, X \\to A_2, \\dots$ đóng thành một bảng con $R_i(X A_1 A_2 \\dots)$ — vì đã là phủ tối thiểu nên mọi bảng tạo ra đều tự động đạt 3NF và giữ nguyên $F_c$.\n3. Để đảm bảo khi `JOIN` không mất mát thông tin, chỉ cần chắc chắn rằng **có ít nhất một bảng con đã chứa trọn một khóa tối thiểu $K$ của $R$**. Nếu chưa có bảng nào chứa $K$, ta tạo thêm đúng một bảng $R_{\\text{key}}(K)$ nữa là hoàn hảo!",
   "formalDefinition": {
     "text": "Cho lược đồ $R(U)$ và tập phụ thuộc hàm $F$. Thuật toán tổng hợp 3NF (slide C4 trang 46–48 và `08_Normalization.pdf` trang 22–23) biến đổi $(U, F)$ thành phép tách $\\rho = \\{R_1, R_2, \\dots, R_m\\}$ thỏa mãn đồng thời 3 tính chất:\n1. Mọi $R_i \\in \\rho$ đều đạt **3NF**.\n2. $\\rho$ **bảo toàn tập phụ thuộc hàm** $F$.\n3. $\\rho$ **không mất mát thông tin** đối với $F$.",
@@ -72,11 +78,43 @@
       "problem": "Cho $R(A, B, C, D, E, F, G)$ và $F = \\{A \\to B,\\ ACD \\to E,\\ EF \\to G\\}$ (đã là phủ tối thiểu). Hãy chuẩn hóa $R$ về 3NF không mất mát thông tin và bảo toàn PTH.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D", "E", "F", "G"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
         "fds": [
-          { "lhs": ["A"], "rhs": ["B"] },
-          { "lhs": ["A", "C", "D"], "rhs": ["E"] },
-          { "lhs": ["E", "F"], "rhs": ["G"] }
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "C",
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "E",
+              "F"
+            ],
+            "rhs": [
+              "G"
+            ]
+          }
         ]
       },
       "steps": [
@@ -100,11 +138,48 @@
       "problem": "Cho sơ đồ $S(U)$ với $U = \\{A, B, C, D, E, F, G, H\\}$ và $F = \\{AB \\to CDE,\\ CD \\to E,\\ ABC \\to FG\\}$. Hãy chuẩn hóa $S$ về dạng chuẩn 3 với phép tách bảo toàn thông tin và phụ thuộc hàm.",
       "relation": {
         "name": "S",
-        "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C", "D", "E"] },
-          { "lhs": ["C", "D"], "rhs": ["E"] },
-          { "lhs": ["A", "B", "C"], "rhs": ["F", "G"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "C",
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "rhs": [
+              "F",
+              "G"
+            ]
+          }
         ]
       },
       "steps": [
@@ -162,20 +237,47 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [46, 47, 48, 49, 50, 54, 55],
+      "pages": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        54,
+        55
+      ],
       "contentType": "slide_course",
       "note": "Thuật toán tách bảo toàn PTH (p.46–47), kết hợp không mất mát thông tin (p.48–49), Bài 9 & 12 (p.50, 54, 55)."
     },
     {
       "materialId": "slide-hust-08-norm",
       "title": "08_Normalization.pdf (Slide it3090(e))",
-      "pages": [22, 23, 24, 25],
+      "pages": [
+        22,
+        23,
+        24,
+        25
+      ],
       "contentType": "supplementary",
       "note": "Bổ sung quy tắc loại lược đồ bị subsumed (p.23) và ví dụ p.24–25."
     }
   ],
-  "relatedTopicIds": ["k-ch4-minimal-cover", "k-ch4-3nf", "k-ch4-decomposition-bcnf"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-minimal-cover",
+    "k-ch4-3nf",
+    "k-ch4-decomposition-bcnf"
+  ],
+  "relatedQuestionIds": [
+    "ch4-slide-c4-b9c",
+    "ch4-slide-c4-b10b",
+    "ch4-slide-c4-b12",
+    "ch4-phuong-20232-q2c",
+    "ch4-phuong-20202-q2",
+    "ch4-trinh-20232-q3b",
+    "ch4-trinh-2025-teste-q3b",
+    "ch4-trinh-2025-teste-q3c",
+    "ch4-kimanh-2024-1-q5c"
+  ],
   "verification": {
     "status": "verified",
     "method": "combined",

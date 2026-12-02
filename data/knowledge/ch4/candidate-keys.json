@@ -23,7 +23,9 @@
     "Chứng minh một tập $K$ có phải là khóa tối thiểu hay không bằng 2 điều kiện: $K^+ = U$ và $\\forall A \\in K,\\ (K \\setminus \\{A\\})^+ \\neq U$.",
     "Thực hiện thành thạo Thuật toán 2 để tìm **một** khóa tối thiểu đúng yêu cầu Câu 2 (đề GK2 7+1) hoặc Câu 1 (đề 2021.2)."
   ],
-  "prerequisites": ["k-ch4-closure"],
+  "prerequisites": [
+    "k-ch4-closure"
+  ],
   "intuitiveExplanation": "Nếu $X^+ = U$ thì từ $X$ ta suy ra được toàn bộ thông tin của bảng — ta gọi $X$ là **siêu khóa**. Tuy nhiên một siêu khóa có thể vẫn còn chứa những thuộc tính thừa (bỏ đi vẫn suy ra được cả bảng $U$). Khi vứt bỏ hết mọi thuộc tính thừa cho đến mức hễ bỏ thêm bất kỳ thuộc tính nào là mất khả năng xác định cả bảng, ta thu được **khóa tối thiểu** (còn gọi là **khóa ứng viên**).\n\nMột lược đồ có thể có nhiều khóa tối thiểu khác nhau, khi thiết kế vật lý người ta chọn một khóa làm **khóa chính**. Nếu đề thi chỉ hỏi \"hãy tính **một** khóa tối thiểu của $R(U)$\", Thuật toán 2 là cách nhanh nhất: bắt đầu từ cả tập $U$ rồi thử rút từng thuộc tính một!",
   "formalDefinition": {
     "text": "Cho lược đồ quan hệ $R = \\langle U, F \\rangle$.\n- **Siêu khóa (Superkey)** $S \\subseteq U$: thỏa mãn $S \\to U \\in F^+$, tương đương $S^+_F = U$.\n- **Khóa tối thiểu / Khóa ứng viên (Candidate Key)** $K \\subseteq U$: là siêu khóa nhỏ nhất (tối tiểu theo quan hệ bao hàm):\n  1. $K^+_F = U$ ($K$ là siêu khóa).\n  2. $\\forall K' \\subset K\\ (K' \\neq K):\\ (K')^+_F \\neq U$ (tương đương $\\forall A \\in K,\\ (K \\setminus \\{A\\})^+_F \\neq U$).\n- **Khóa chính (Primary Key)**: Một khóa ứng viên được người thiết kế chọn làm khóa định danh chính cho quan hệ.",
@@ -69,11 +71,42 @@
       "problem": "Cho $U = \\{A, B, C, D, E\\}$ và $F = \\{AB \\to C,\\ AC \\to B,\\ BC \\to DE\\}$. Tìm một khóa tối thiểu của quan hệ trên $U$ và $F$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D", "E"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["A", "C"], "rhs": ["B"] },
-          { "lhs": ["B", "C"], "rhs": ["D", "E"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "C"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "B",
+              "C"
+            ],
+            "rhs": [
+              "D",
+              "E"
+            ]
+          }
         ]
       },
       "steps": [
@@ -95,12 +128,53 @@
       "problem": "Cho $U = \\{A, B, C, D, E, G, H, K\\}$ và $F = \\{AB \\to C,\\ C \\to DE,\\ DG \\to HK,\\ E \\to G\\}$. Tìm một khóa tối thiểu bằng Thuật toán 2 (duyệt từ $A$ đến $K$).",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D", "E", "G", "H", "K"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "G",
+          "H",
+          "K"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["C"], "rhs": ["D", "E"] },
-          { "lhs": ["D", "G"], "rhs": ["H", "K"] },
-          { "lhs": ["E"], "rhs": ["G"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "D",
+              "G"
+            ],
+            "rhs": [
+              "H",
+              "K"
+            ]
+          },
+          {
+            "lhs": [
+              "E"
+            ],
+            "rhs": [
+              "G"
+            ]
+          }
         ]
       },
       "steps": [
@@ -153,20 +227,48 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [17, 18, 19],
+      "pages": [
+        17,
+        18,
+        19
+      ],
       "contentType": "slide_course",
       "note": "Định nghĩa khóa tối thiểu, Thuật toán 2 và ví dụ trang 19."
     },
     {
       "materialId": "exam-khang-gk",
       "title": "Database - giữa kì thầy Khang.pdf",
-      "pages": [4, 5, 8],
+      "pages": [
+        4,
+        5,
+        8
+      ],
       "contentType": "exam_scope",
       "note": "Trọng tâm Câu 2 (p.4–5) và Câu 1 (p.8)."
     }
   ],
-  "relatedTopicIds": ["k-ch4-closure", "k-ch4-keys", "k-ch4-2nf"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-closure",
+    "k-ch4-keys",
+    "k-ch4-2nf"
+  ],
+  "relatedQuestionIds": [
+    "ch4-khang-p4-q2",
+    "ch4-khang-p5-q2",
+    "ch4-khang-2021-2-q1a",
+    "ch4-slide-c4-b9b",
+    "ch4-slide-c4-b10a",
+    "ch4-slide-c4-b12",
+    "ch4-phuong-20252-d1-q4",
+    "ch4-phuong-20252-d2-q4",
+    "ch4-phuong-20232-q2b",
+    "ch4-trinh-20232-q3a",
+    "ch4-trinh-2025-teste-q3a",
+    "ch4-kimanh-2024-1-q5a",
+    "ch4-syn-keys-basic",
+    "ch4-syn-keys-exam",
+    "ch4-syn-key-single"
+  ],
   "verification": {
     "status": "verified",
     "method": "combined",

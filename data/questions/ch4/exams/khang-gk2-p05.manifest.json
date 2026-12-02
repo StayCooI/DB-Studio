@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "examId": "exam-khang-gk2-p05",
+  "title": "Đề GK2 Thầy Khang — Trang 5 (8 câu)",
+  "category": "khang_gk2",
+  "source": {
+    "exam": "GK2 Thầy Khang (Trang 5)",
+    "year": null,
+    "shift": null,
+    "materialId": "exam-khang-gk",
+    "pages": [5],
+    "isSynthetic": false,
+    "note": "Trang 5 của Database - giữa kì thầy Khang.pdf; mẫu đề 7 câu điền đáp án ngắn + Câu 8 tự luận phủ tối thiểu."
+  },
+  "durationMinutes": null,
+  "totalPoints": null,
+  "orderedQuestionIds": [
+    "ch4-khang-p5-q1",
+    "ch4-khang-p5-q2",
+    "ch4-khang-p5-q3",
+    "ch4-khang-p5-q4",
+    "ch4-khang-p5-q5",
+    "ch4-khang-p5-q6",
+    "ch4-khang-p5-q7",
+    "ch4-khang-p5-q8"
+  ],
+  "grouping": [
+    { "parentId": "ch4-khang-p5-q1", "questionNumber": "Câu 1", "officialPoints": null, "subQuestionIds": ["ch4-khang-p5-q1"], "note": "Tính bao đóng (CD)+" },
+    { "parentId": "ch4-khang-p5-q2", "questionNumber": "Câu 2", "officialPoints": null, "subQuestionIds": ["ch4-khang-p5-q2"], "note": "Tìm một khóa tối thiểu" },
+    { "parentId": "ch4-khang-p5-q3", "questionNumber": "Câu 3", "officialPoints": null, "subQuestionIds": ["ch4-khang-p5-q3"], "note": "Sắp xếp lực lượng bao đóng tăng dần" },
+    { "parentId": "ch4-khang-p5-q4", "questionNumber": "Câu 4", "officialPoints": null, "subQuestionIds": ["ch4-khang-p5-q4"], "note": "Tính phủ tối thiểu" },
+    { "parentId": "ch4-khang-p5-q5", "questionNumber": "Câu 5", "officialPoints": null, "subQuestionIds": ["ch4-khang-p5-q5"], "note": "Dạng chuẩn với khóa chính chỉ định AB" },
+    { "parentId": "ch4-khang-p5-q6", "questionNumber": "Câu 6", "officialPoints": null, "subQuestionIds": ["ch4-khang-p5-q6"], "note": "Thuật toán 5, chỉ ra hàng toàn a" },
+    { "parentId": "ch4-khang-p5-q7", "questionNumber": "Câu 7", "officialPoints": null, "subQuestionIds": ["ch4-khang-p5-q7"], "note": "Hình chiếu PTH lên S(AEH)" },
+    { "parentId": "ch4-khang-p5-q8", "questionNumber": "Câu 8", "officialPoints": null, "subQuestionIds": ["ch4-khang-p5-q8"], "note": "Phủ tối thiểu tự luận (trình bày đầy đủ)" }
+  ]
+}

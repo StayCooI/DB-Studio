@@ -22,7 +22,9 @@
     "Nhận diện bảng vi phạm 1NF (chứa thuộc tính đa trị, thuộc tính phức hợp hoặc bảng lồng nhau) và biết cách đưa về 1NF.",
     "Hiểu rõ: **Không thể suy ra một lược đồ có đạt 1NF hay không chỉ từ tập phụ thuộc hàm $F$**."
   ],
-  "prerequisites": ["k-ch4-fd"],
+  "prerequisites": [
+    "k-ch4-fd"
+  ],
   "intuitiveExplanation": "Hãy hình dung một bảng điểm danh sinh viên mà trong **một ô duy nhất** ở cột `Môn học` lại nhét cả danh sách `\"IT3090, IT4868\"`, hoặc cột `Sản phẩm` bị chia nhỏ thành 2 cột con `Tên` và `Giá` với nhiều dòng con gộp chung một ô của `Hãng`.\n\n**Dạng chuẩn 1 (1NF)** yêu cầu bảng phải \"phẳng\" hoàn toàn: mỗi ô tại giao của một dòng và một cột chỉ được chứa **đúng một giá trị đơn lẻ** (không chia nhỏ được nữa — gọi là **nguyên tố**). Lưu ý đặc biệt: 1NF phụ thuộc vào **miền giá trị và cấu trúc ô của bảng**, chứ tập phụ thuộc hàm $F$ (dạng $A \\to B$) không chứa thông tin miền giá trị!",
   "formalDefinition": {
     "text": "Một lược đồ quan hệ $R(U)$ được gọi là ở **dạng chuẩn 1 (1NF)** nếu tất cả các miền giá trị của các thuộc tính trong $R$ đều chỉ chứa **giá trị nguyên tố** (atomic values — giá trị không thể chia nhỏ hơn nữa, không chứa nhóm lặp, thuộc tính đa trị hay quan hệ lồng nhau).\n\nMột quan hệ $r$ xác định trên lược đồ đạt 1NF thì quan hệ $r$ cũng ở 1NF.",
@@ -63,19 +65,54 @@
       "tables": [
         {
           "caption": "Bảng chưa đạt 1NF (Blake có 2 mặt hàng gộp chung)",
-          "columns": ["sname", "city", "product.name", "product.price"],
+          "columns": [
+            "sname",
+            "city",
+            "product.name",
+            "product.price"
+          ],
           "rows": [
-            ["Blake", "London", "Nut / Bolt", "100 / 120"],
-            ["Smith", "Paris", "Screw", "75"]
+            [
+              "Blake",
+              "London",
+              "Nut / Bolt",
+              "100 / 120"
+            ],
+            [
+              "Smith",
+              "Paris",
+              "Screw",
+              "75"
+            ]
           ]
         },
         {
           "caption": "Bảng đã chuẩn hóa về 1NF (Slide C4, trang 40)",
-          "columns": ["sname", "city", "item", "price"],
+          "columns": [
+            "sname",
+            "city",
+            "item",
+            "price"
+          ],
           "rows": [
-            ["Blake", "London", "Nut", "100"],
-            ["Blake", "London", "Bolt", "120"],
-            ["Smith", "Paris", "Screw", "75"]
+            [
+              "Blake",
+              "London",
+              "Nut",
+              "100"
+            ],
+            [
+              "Blake",
+              "London",
+              "Bolt",
+              "120"
+            ],
+            [
+              "Smith",
+              "Paris",
+              "Screw",
+              "75"
+            ]
           ]
         }
       ],
@@ -111,20 +148,35 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [39, 40],
+      "pages": [
+        39,
+        40
+      ],
       "contentType": "slide_course",
       "note": "Định nghĩa 1NF và ví dụ chuẩn hóa bảng trang 40."
     },
     {
       "materialId": "slide-hust-08-norm",
       "title": "08_Normalization.pdf (Slide it3090(e))",
-      "pages": [14, 15],
+      "pages": [
+        14,
+        15
+      ],
       "contentType": "supplementary",
       "note": "UNF vs 1NF với bảng ví dụ sinh viên - môn học."
     }
   ],
-  "relatedTopicIds": ["k-ch4-fd", "k-ch4-2nf", "k-ch4-nf"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-fd",
+    "k-ch4-2nf",
+    "k-ch4-nf"
+  ],
+  "relatedQuestionIds": [
+    "ch4-khang-p4-q5",
+    "ch4-khang-p5-q5",
+    "ch4-syn-nf-1nf",
+    "ch4-syn-nf-pk"
+  ],
   "verification": {
     "status": "verified",
     "method": "manual",

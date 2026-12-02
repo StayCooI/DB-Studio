@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "ch4",
+  "batches": [
+    {
+      "batchId": "khang-gk2-p04",
+      "file": "khang-gk2-p04.json",
+      "title": "Đề GK2 Thầy Khang — Trang 4",
+      "category": "khang_gk2",
+      "questionCount": 8,
+      "verifiedCount": 8,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "khang-gk2-p05",
+      "file": "khang-gk2-p05.json",
+      "title": "Đề GK2 Thầy Khang — Trang 5",
+      "category": "khang_gk2",
+      "questionCount": 8,
+      "verifiedCount": 8,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "khang-gk2-2021-2",
+      "file": "khang-gk2-2021-2.json",
+      "title": "Đề GK2 Thầy Khang — Kỳ 2021.2 (Trang 8)",
+      "category": "khang_gk2",
+      "questionCount": 4,
+      "verifiedCount": 4,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "slide-exercises",
+      "file": "slide-exercises.json",
+      "title": "Bài tập Slide Chương 4 (Bài 3–12)",
+      "category": "slide_exercises",
+      "questionCount": 14,
+      "verifiedCount": 14,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "phuong-midterms",
+      "file": "other-midterms/phuong-midterms.json",
+      "title": "Đề GK Thầy Phương (Chương 4)",
+      "category": "other_midterm",
+      "questionCount": 6,
+      "verifiedCount": 6,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "trinh-midterms",
+      "file": "other-midterms/trinh-midterms.json",
+      "title": "Đề GK Cô Trinh (Chương 4)",
+      "category": "other_midterm",
+      "questionCount": 8,
+      "verifiedCount": 8,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "kim-anh-2024-1",
+      "file": "other-midterms/kim-anh-2024-1.json",
+      "title": "Đề IT3094 2024.1 — File Cô Kim Anh (Chương 4)",
+      "category": "other_midterm",
+      "questionCount": 3,
+      "verifiedCount": 3,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "ch4-practice-variants",
+      "file": "synthetic/ch4-practice-variants.json",
+      "title": "Biến thể luyện tập Chương 4 (Tự biên soạn)",
+      "category": "synthetic",
+      "questionCount": 30,
+      "verifiedCount": 30,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    }
+  ],
+  "examManifests": [
+    {
+      "examId": "exam-khang-gk2-p04",
+      "file": "exams/khang-gk2-p04.manifest.json",
+      "title": "Đề GK2 Thầy Khang — Trang 4 (8 câu)"
+    },
+    {
+      "examId": "exam-khang-gk2-p05",
+      "file": "exams/khang-gk2-p05.manifest.json",
+      "title": "Đề GK2 Thầy Khang — Trang 5 (8 câu)"
+    },
+    {
+      "examId": "exam-khang-gk2-2021-2",
+      "file": "exams/khang-gk2-2021-2.manifest.json",
+      "title": "Đề GK2 Thầy Khang — Kỳ 2021.2 (Trang 8)"
+    },
+    {
+      "examId": "slide-c4-exercises",
+      "file": "exams/slide-c4-exercises.manifest.json",
+      "title": "Bài tập Slide Chương 4 (Bài 3–12)"
+    },
+    {
+      "examId": "other-midterms-ch4",
+      "file": "exams/other-midterms-ch4.manifest.json",
+      "title": "Đề các lớp khác (Phương, Trinh, Kim Anh)"
+    }
+  ]
+}

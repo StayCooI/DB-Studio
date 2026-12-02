@@ -21,7 +21,12 @@
     "Hiểu rõ sự đánh đổi cốt lõi: phép tách BCNF **luôn đảm bảo không mất mát thông tin**, nhưng **không phải lúc nào cũng bảo toàn được tập phụ thuộc hàm**.",
     "Biết khi nào cần chọn 3NF (giữ nguyên toàn bộ ràng buộc PTH) và khi nào tách tiếp lên BCNF."
   ],
-  "prerequisites": ["k-ch4-lossless-join", "k-ch4-nf", "k-ch4-projection", "k-ch4-synthesis-3nf"],
+  "prerequisites": [
+    "k-ch4-lossless-join",
+    "k-ch4-nf",
+    "k-ch4-projection",
+    "k-ch4-synthesis-3nf"
+  ],
   "intuitiveExplanation": "Nếu một lược đồ đã đạt 3NF mà vẫn chưa đạt BCNF (do tồn tại PTH vi phạm dạng $X \\to Y$ với $X$ không phải siêu khóa), ta có thể tách đôi lược đồ đó bằng **Hệ quả Định lý tách đôi** (đã học ở Bài 10): đưa phần vi phạm $XY$ ra một bảng riêng $R_1 = XY$, phần còn lại $R_2 = X \\cup (U \\setminus XY)$ giữ lại $X$ làm cầu nối.\n\nLặp lại thao tác này cho tới khi **mọi bảng con đều đạt BCNF**. Nhờ mỗi bước đều tách theo hệ quả tách đôi nên kết quả cuối **chắc chắn không mất mát thông tin**. Tuy nhiên, cái giá phải trả là đôi khi một số ràng buộc ban đầu (bắc cầu hoặc đa khóa) bị cắt ngang qua hai bảng và **không còn bảo toàn PTH** nữa!\n\n*Lưu ý phạm vi*: Nội dung tách BCNF là **kiến thức bổ sung chuẩn lý thuyết** (slide `Co so du lieu C4.pdf` có hệ quả tách đôi ở trang 34 nhưng không trình bày thuật toán tách BCNF; `08_Normalization.pdf` dừng ở 3NF).",
   "formalDefinition": {
     "text": "*(Kiến thức bổ sung chuẩn lý thuyết)* Cho lược đồ $R(U)$ và tập phụ thuộc hàm $F$. Thuật toán tách về BCNF xuất phát từ $\\rho = \\{U\\}$, mỗi lần chọn một lược đồ con $S \\in \\rho$ chưa đạt BCNF theo hình chiếu $\\Pi_S(F)$, tìm một PTH không tầm thường $X \\to Y \\in \\Pi_S(F)$ (thường lấy $Y = X^+_F \\cap S \\setminus X$, hoặc một $X \\to Y$ vi phạm với $X \\cap Y = \\emptyset$) mà $X$ không phải siêu khóa của $S$, rồi tách $S$ thành:\n$$S_1 = X \\cup Y, \\qquad S_2 = S \\setminus Y = X \\cup (S \\setminus (X \\cup Y))$$\ncho tới khi mọi $S \\in \\rho$ đều đạt BCNF.",
@@ -74,10 +79,29 @@
       "problem": "Cho $R(A, B, C)$ với $F = \\{AB \\to C,\\ C \\to B\\}$ (đã biết ở Bài 17 rằng $R$ đạt 3NF nhưng chưa đạt BCNF). Hãy tách $R$ về BCNF và nhận xét về tính bảo toàn PTH.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C"],
+        "attributes": [
+          "A",
+          "B",
+          "C"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["C"], "rhs": ["B"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "B"
+            ]
+          }
         ]
       },
       "steps": [
@@ -98,10 +122,29 @@
       "problem": "Cho $R(A, B, C, D)$ với $F = \\{A \\to B,\\ B \\to C\\}$. Hãy tách $R$ về BCNF.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
         "fds": [
-          { "lhs": ["A"], "rhs": ["B"] },
-          { "lhs": ["B"], "rhs": ["C"] }
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          }
         ]
       },
       "steps": [
@@ -140,20 +183,33 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [34, 39],
+      "pages": [
+        34,
+        39
+      ],
       "contentType": "slide_course",
       "note": "Trang 34 cung cấp hệ quả Định lý tách đôi (nền tảng tách nhị phân); trang 39 liệt kê BCNF; thuật toán tách BCNF là kiến thức bổ sung."
     },
     {
       "materialId": "slide-hust-08-norm",
       "title": "08_Normalization.pdf (Slide it3090(e))",
-      "pages": [20, 22],
+      "pages": [
+        20,
+        22
+      ],
       "contentType": "supplementary",
       "note": "Đối chiếu phạm vi: 08_Normalization dừng ở 3NF."
     }
   ],
-  "relatedTopicIds": ["k-ch4-nf", "k-ch4-lossless-join", "k-ch4-synthesis-3nf"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-nf",
+    "k-ch4-lossless-join",
+    "k-ch4-synthesis-3nf"
+  ],
+  "relatedQuestionIds": [
+    "ch4-syn-dep-exam",
+    "ch4-syn-bcnf-adv"
+  ],
   "verification": {
     "status": "verified",
     "method": "combined",

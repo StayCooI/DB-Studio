@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import theoryFixtures from '@data/questions/phase1-demo.json';
+import { CH4_VERIFIED_QUESTIONS } from '@/data/questionBank';
 import {
   CH4_KNOWLEDGE_INDEX,
   KNOWLEDGE_ARTICLES,
@@ -46,7 +47,10 @@ describe('Phase 2.2 Chapter 4 Knowledge Library Integrity', () => {
 
     const seenIds = new Set<string>();
     const seenExampleIds = new Set<string>();
-    const validQuestionIds = new Set((theoryFixtures as TheoryDemoQuestion[]).map((q) => q.id));
+    const validQuestionIds = new Set([
+      ...(theoryFixtures as TheoryDemoQuestion[]).map((q) => q.id),
+      ...CH4_VERIFIED_QUESTIONS.map((q) => q.id),
+    ]);
 
     for (const indexItem of CH4_KNOWLEDGE_INDEX.topics) {
       const article = KNOWLEDGE_BY_ID[indexItem.topicId];

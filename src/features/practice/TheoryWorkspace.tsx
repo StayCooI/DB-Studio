@@ -9,14 +9,18 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import type {
+  Chapter4Question,
   FD,
   KnowledgeArticle,
   QuestionDraft,
-  TheoryDemoQuestion,
 } from '@/types/spec';
-import { gradeDemoQuestion } from '@/lib/demoGrader';
+import {
+  applyDraftCheckResult,
+  gradeDemoQuestion,
+  updateDraftAnswerInput,
+} from '@/lib/demoGrader';
 import { Button } from '@/components/ui/Button';
-import { Input, Textarea } from '@/components/ui/FormControls';
+import { Input, Select, Textarea } from '@/components/ui/FormControls';
 import {
   FeedbackMessage,
   QuestionNavigation,
@@ -31,7 +35,7 @@ import { ProgressiveHints } from './ProgressiveHints';
 import { KnowledgeDrawer } from './KnowledgeDrawer';
 
 interface TheoryWorkspaceProps {
-  questions: TheoryDemoQuestion[];
+  questions: Chapter4Question[];
   knowledgeArticles: KnowledgeArticle[];
   activeQuestionId: string;
   onSelectQuestion: (id: string) => void;
@@ -39,25 +43,66 @@ interface TheoryWorkspaceProps {
   onUpdateDraft: (draft: QuestionDraft) => void;
   onOpenFullLesson: (articleId: string) => void;
   examMode?: boolean;
+  collectionFilter?: {
+    value: string;
+    options: { value: string; label: string }[];
+    onChange: (value: string) => void;
+  };
 }
 
-const TYPE_LABELS: Record<TheoryDemoQuestion['type'], string> = {
+const TYPE_LABELS: Record<Chapter4Question['type'], string> = {
   attribute_closure: 'Tính bao đóng',
-  candidate_keys: 'Tìm khóa ứng viên',
+  closure_cardinality_order: 'So sánh lực lượng bao đóng',
+  candidate_key: 'Tìm một khóa tối thiểu',
+  candidate_keys: 'Tìm tất cả khóa ứng viên',
+  fd_equivalence: 'Tương đương tập PTH',
   minimal_cover: 'Phủ tối thiểu',
-  lossless_join: 'Thuật toán 5 (Chase)',
+  fd_projection: 'Hình chiếu PTH',
+  normal_form: 'Xác định dạng chuẩn',
+  lossless_join: 'Bảo toàn thông tin (Chase)',
+  dependency_preservation: 'Bảo toàn tập PTH',
+  decomposition: 'Phân rã chuẩn hóa',
+  worked_solution: 'Tự luận & Rubric',
   single_choice: 'Trắc nghiệm',
+  multiple_choice: 'Chọn nhiều đáp án',
 };
 
-function createDefaultDraft(question: TheoryDemoQuestion): QuestionDraft {
+function buildInitialChaseTable(
+  attributes: string[],
+  decomposition: string[][],
+): { caption: string; columns: string[]; rows: string[][] } {
+  const columns = ['Lược đồ', ...attributes];
+  const rows = decomposition.map((sub, rIdx) => {
+    const subSet = new Set(sub);
+    const cells = attributes.map((attr, cIdx) =>
+      subSet.has(attr) ? `a${cIdx + 1}` : `b${rIdx + 1}${cIdx + 1}`,
+    );
+    return [`R${rIdx + 1}(${sub.join('')})`, ...cells];
+  });
+  return {
+    caption: 'Bảng khởi tạo Thuật toán 5 (a_j / b_ij)',
+    columns,
+    rows,
+  };
+}
+
+function getChaseTableData(question: Chapter4Question) {
+  if (question.type !== 'lossless_join') return null;
+  if (question.sampleTableData) return question.sampleTableData;
+  if (question.method === 'chase_algorithm_5') {
+    return buildInitialChaseTable(question.relation.attributes, question.decomposition);
+  }
+  return null;
+}
+
+function createDefaultDraft(question: Chapter4Question): QuestionDraft {
+  const tableData = getChaseTableData(question);
   return {
     questionId: question.id,
     answerInput: '',
     scratchpad: '',
-    chaseGrid:
-      question.type === 'lossless_join' && question.sampleTableData
-        ? question.sampleTableData.rows.map((r) => r.slice(1))
-        : undefined,
+    chaseGrid: tableData ? tableData.rows.map((r) => r.slice(1)) : undefined,
+    selfCheckedRubricIds: [],
     revealedHintLevel: 0,
     collapsedHints: { 1: false, 2: false, 3: false },
     bookmarked: false,
@@ -69,6 +114,14 @@ function formatFdLatex(fds: FD[]): string {
   return fds.map((fd) => `${fd.lhs.join('')} \\to ${fd.rhs.join('')}`).join(',\\; ');
 }
 
+function parseSelectedAttrTokens(answerInput: string): string[] {
+  return answerInput
+    .replace(/[{}()\s]/g, '')
+    .split(',')
+    .filter(Boolean)
+    .map((s) => s.toUpperCase());
+}
+
 export function TheoryWorkspace({
   questions,
   knowledgeArticles,
@@ -78,6 +131,7 @@ export function TheoryWorkspace({
   onUpdateDraft,
   onOpenFullLesson,
   examMode = false,
+  collectionFilter,
 }: TheoryWorkspaceProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [chaseExpanded, setChaseExpanded] = useState(false);
@@ -98,6 +152,7 @@ export function TheoryWorkspace({
   );
   const question = questions[activeIndex] ?? questions[0];
   const draft = drafts[question.id] ?? createDefaultDraft(question);
+  const chaseTableData = getChaseTableData(question);
 
   const linkedKnowledge =
     knowledgeArticles.find((a) => question.relatedKnowledgeIds.includes(a.id)) ??
@@ -112,32 +167,48 @@ export function TheoryWorkspace({
     });
   };
 
+  const handleAnswerChange = (nextAnswerInput: string) => {
+    onUpdateDraft(updateDraftAnswerInput(draft, nextAnswerInput));
+  };
+
   const handleCheckAnswer = () => {
-    const res = gradeDemoQuestion(question, draft.answerInput);
-    patchDraft({
-      lastCheckStatus: res.status,
-      lastCheckMessage: res.message,
+    const res = gradeDemoQuestion(question, draft.answerInput, {
+      selfCheckedRubricIds: draft.selfCheckedRubricIds,
     });
+    onUpdateDraft(applyDraftCheckResult(draft, draft.answerInput, res));
   };
 
   const handleToggleAttrChip = (attr: string) => {
-    const current = draft.answerInput
-      .replace(/[{}()\s]/g, '')
-      .split(',')
-      .filter(Boolean)
-      .map((s) => s.toUpperCase());
-    const exists = current.includes(attr);
+    const current = parseSelectedAttrTokens(draft.answerInput);
+    const upperAttr = attr.toUpperCase();
+    const exists = current.includes(upperAttr);
     const next = exists
-      ? current.filter((a) => a !== attr)
-      : [...current, attr].sort();
-    patchDraft({ answerInput: next.join(', ') });
+      ? current.filter((a) => a !== upperAttr)
+      : [...current, upperAttr].sort();
+    handleAnswerChange(next.join(', '));
+  };
+
+  const handleToggleMultiChoice = (optId: string) => {
+    const current = draft.answerInput
+      .split(/[\s,;]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const next = current.includes(optId)
+      ? current.filter((id) => id !== optId)
+      : [...current, optId];
+    handleAnswerChange(next.join(', '));
+  };
+
+  const handleToggleRubricItem = (rubricId: string) => {
+    const current = draft.selfCheckedRubricIds ?? [];
+    const next = current.includes(rubricId)
+      ? current.filter((id) => id !== rubricId)
+      : [...current, rubricId];
+    patchDraft({ selfCheckedRubricIds: next });
   };
 
   const handleChaseCellChange = (rowIdx: number, colIdx: number, val: string) => {
-    const fallbackGrid =
-      question.type === 'lossless_join' && question.sampleTableData
-        ? question.sampleTableData.rows.map((r) => r.slice(1))
-        : [];
+    const fallbackGrid = chaseTableData ? chaseTableData.rows.map((r) => r.slice(1)) : [];
     const grid = draft.chaseGrid ?? fallbackGrid;
     const nextGrid = grid.map((row, r) =>
       r === rowIdx ? row.map((cell, c) => (c === colIdx ? val : cell)) : row,
@@ -146,9 +217,9 @@ export function TheoryWorkspace({
   };
 
   const handleResetChaseGrid = () => {
-    if (question.type !== 'lossless_join' || !question.sampleTableData) return;
+    if (!chaseTableData) return;
     patchDraft({
-      chaseGrid: question.sampleTableData.rows.map((r) => r.slice(1)),
+      chaseGrid: chaseTableData.rows.map((r) => r.slice(1)),
     });
   };
 
@@ -163,20 +234,25 @@ export function TheoryWorkspace({
   const relation =
     question.type === 'minimal_cover'
       ? { attributes: question.attributes, fds: question.fds }
-      : 'relation' in question
-        ? question.relation
-        : undefined;
+      : question.type === 'worked_solution'
+        ? question.relation ??
+          (question.attributes && question.fds
+            ? { attributes: question.attributes, fds: question.fds }
+            : undefined)
+        : 'relation' in question
+          ? question.relation
+          : undefined;
 
   const renderChaseTable = (expandedView = false) => {
-    if (question.type !== 'lossless_join' || !question.sampleTableData) return null;
+    if (question.type !== 'lossless_join' || !chaseTableData) return null;
     return (
       <div className="data-table-wrap">
         <table className="data-table chase-table chase-table-sticky">
           <thead>
             <tr>
-              {question.sampleTableData.columns.map((col, idx) => (
+              {chaseTableData.columns.map((col, idx) => (
                 <th
-                  key={col}
+                  key={`${col}-${idx}`}
                   className={idx === 0 ? 'chase-sticky-col' : undefined}
                 >
                   {col}
@@ -185,7 +261,7 @@ export function TheoryWorkspace({
             </tr>
           </thead>
           <tbody>
-            {question.sampleTableData.rows.map((row, rIdx) => {
+            {chaseTableData.rows.map((row, rIdx) => {
               const gridRow = draft.chaseGrid?.[rIdx] ?? row.slice(1);
               return (
                 <tr key={rIdx}>
@@ -200,7 +276,7 @@ export function TheoryWorkspace({
                     return (
                       <td key={cIdx}>
                         <input
-                          aria-label={`${expandedView ? 'Mở rộng ' : ''}Dòng ${rIdx + 1} cột ${question.sampleTableData!.columns[cIdx + 1]}`}
+                          aria-label={`${expandedView ? 'Mở rộng ' : ''}Dòng ${rIdx + 1} cột ${chaseTableData.columns[cIdx + 1]}`}
                           className={`chase-cell-input ${isA ? 'chase-cell-input--a' : ''}`.trim()}
                           style={expandedView ? { minWidth: 58, fontSize: '0.8125rem' } : undefined}
                           value={val}
@@ -242,8 +318,25 @@ export function TheoryWorkspace({
     />
   );
 
+  const hasStaleNotice =
+    !draft.lastCheckStatus &&
+    Boolean(draft.previousCheck) &&
+    draft.answerInput !== draft.previousCheck?.answerInput;
+
   const leftPane = (
     <article className="workspace-pane workspace-pane-narrow">
+      {collectionFilter && !examMode && (
+        <div style={{ marginBottom: '0.25rem' }}>
+          <Select
+            id="ch4-collection-select"
+            label="Bộ đề / nguồn câu hỏi Chương 4"
+            value={collectionFilter.value}
+            options={collectionFilter.options}
+            onChange={(e) => collectionFilter.onChange(e.target.value)}
+          />
+        </div>
+      )}
+
       <div
         style={{
           display: 'flex',
@@ -256,6 +349,9 @@ export function TheoryWorkspace({
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
           <SourceLabel source={question.source} />
           <StatusIndicator tone="info" label={TYPE_LABELS[question.type]} dot={false} />
+          {question.officialPoints != null && (
+            <StatusIndicator tone="neutral" label={`${question.officialPoints} điểm`} dot={false} />
+          )}
         </div>
         {!examMode && (
           <Button
@@ -287,7 +383,28 @@ export function TheoryWorkspace({
             <div>
               <KatexFormula latex={`F = \\{${formatFdLatex(relation.fds)}\\}`} />
             </div>
-            {question.type === 'lossless_join' && (
+            {question.type === 'closure_cardinality_order' && (
+              <div>
+                <KatexFormula
+                  latex={question.sets
+                    .map((s) => `${s.label} = (${s.attributes.join('')})^+`)
+                    .join(',\\; ')}
+                />
+              </div>
+            )}
+            {question.type === 'fd_projection' && (
+              <div>
+                <KatexFormula latex={`S = \\{${question.subSchema.join(', ')}\\}`} />
+              </div>
+            )}
+            {question.type === 'normal_form' && question.declaredPrimaryKey && (
+              <div>
+                <KatexFormula
+                  latex={`\\text{Khóa chính chỉ định: } ${question.declaredPrimaryKey.join('')}`}
+                />
+              </div>
+            )}
+            {(question.type === 'lossless_join' || question.type === 'dependency_preservation') && (
               <div>
                 <KatexFormula
                   latex={`\\rho = (${question.decomposition
@@ -300,24 +417,41 @@ export function TheoryWorkspace({
         </section>
       )}
 
-      {question.type === 'lossless_join' && question.sampleTableData && (
+      {question.type === 'fd_equivalence' && (
+        <section className="section-block" aria-label="Hai tập phụ thuộc hàm">
+          <div className="section-label">Dữ kiện hai tập phụ thuộc hàm</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <div>
+              <KatexFormula latex={`U = \\{${question.attributes.join(', ')}\\}`} />
+            </div>
+            <div>
+              <KatexFormula latex={`F = \\{${formatFdLatex(question.fdsA)}\\}`} />
+            </div>
+            <div>
+              <KatexFormula latex={`G = \\{${formatFdLatex(question.fdsB)}\\}`} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {question.type === 'lossless_join' && chaseTableData && (
         <section aria-label="Bảng dữ liệu khởi tạo">
-          {question.sampleTableData.caption && (
-            <div className="section-label">{question.sampleTableData.caption}</div>
+          {chaseTableData.caption && (
+            <div className="section-label">{chaseTableData.caption}</div>
           )}
           <div className="data-table-wrap">
             <table className="data-table chase-table chase-table-sticky">
               <thead>
                 <tr>
-                  {question.sampleTableData.columns.map((col, idx) => (
-                    <th key={col} className={idx === 0 ? 'chase-sticky-col' : undefined}>
+                  {chaseTableData.columns.map((col, idx) => (
+                    <th key={`${col}-${idx}`} className={idx === 0 ? 'chase-sticky-col' : undefined}>
                       {col}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {question.sampleTableData.rows.map((row, idx) => (
+                {chaseTableData.rows.map((row, idx) => (
                   <tr key={idx}>
                     {row.map((cell, cIdx) => (
                       <td
@@ -340,6 +474,8 @@ export function TheoryWorkspace({
     </article>
   );
 
+  const selectedClosureTokens = parseSelectedAttrTokens(draft.answerInput);
+
   const rightPane = (
     <section className="workspace-right-wrap" aria-label="Khu vực làm bài">
       <div className="workspace-right-body">
@@ -358,7 +494,11 @@ export function TheoryWorkspace({
             </span>
             <StatusIndicator
               tone="info"
-              label="Chấm demo fixture Phase 1"
+              label={
+                question.source.isSynthetic && !question.source.derivedFrom
+                  ? 'Mẫu minh họa — FD Engine'
+                  : 'Chấm tự động — FD Engine'
+              }
               dot={false}
             />
           </div>
@@ -381,10 +521,7 @@ export function TheoryWorkspace({
             <div className="section-label">Chọn nhanh thuộc tính hoặc nhập trực tiếp</div>
             <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
               {question.relation.attributes.map((attr) => {
-                const selected = draft.answerInput
-                  .toUpperCase()
-                  .replace(/[^A-Z]/g, '')
-                  .includes(attr);
+                const selected = selectedClosureTokens.includes(attr.toUpperCase());
                 return (
                   <Button
                     key={attr}
@@ -401,9 +538,43 @@ export function TheoryWorkspace({
               id="answer-closure"
               label="Đáp án bao đóng X⁺"
               mono
-              placeholder="Ví dụ: A, B, C, ..."
+              placeholder="Ví dụ: B, D, G"
               value={draft.answerInput}
-              onChange={(e) => patchDraft({ answerInput: e.target.value })}
+              onChange={(e) => handleAnswerChange(e.target.value)}
+            />
+          </div>
+        )}
+
+        {question.type === 'closure_cardinality_order' && (
+          <div
+            className="section-block answer-focus-box"
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}
+          >
+            <Input
+              id="answer-order"
+              label={`Thứ tự các tập (${question.order === 'desc' ? 'giảm dần' : 'tăng dần'})`}
+              mono
+              hint="Nhập theo thứ tự nhãn cách nhau bởi dấu phẩy hoặc dấu >/<. Ví dụ: V3, V2, V4, V1"
+              placeholder="Ví dụ: V3, V2, V4, V1"
+              value={draft.answerInput}
+              onChange={(e) => handleAnswerChange(e.target.value)}
+            />
+          </div>
+        )}
+
+        {question.type === 'candidate_key' && (
+          <div
+            className="section-block answer-focus-box"
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}
+          >
+            <Input
+              id="answer-single-key"
+              label="Một khóa tối thiểu của R"
+              mono
+              hint="Nhập tập thuộc tính của 1 khóa tối thiểu. Ví dụ: BDE hoặc B, D, E (thuộc tính đa ký tự cách nhau dấu phẩy)"
+              placeholder="Ví dụ: BDE"
+              value={draft.answerInput}
+              onChange={(e) => handleAnswerChange(e.target.value)}
             />
           </div>
         )}
@@ -420,68 +591,242 @@ export function TheoryWorkspace({
               hint="Ngăn cách các khóa bằng dấu phẩy. Ví dụ: AB, AC"
               placeholder="Nhập các khóa ứng viên..."
               value={draft.answerInput}
-              onChange={(e) => patchDraft({ answerInput: e.target.value })}
+              onChange={(e) => handleAnswerChange(e.target.value)}
             />
           </div>
         )}
 
-        {question.type === 'minimal_cover' && (
+        {question.type === 'fd_equivalence' && (
+          <div
+            className="section-block answer-focus-box"
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+          >
+            <div className="section-label">Chọn kết luận tương đương</div>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <Button
+                variant={draft.answerInput === 'Tương đương' ? 'primary' : 'secondary'}
+                size="sm"
+                onClick={() => handleAnswerChange('Tương đương')}
+              >
+                Tương đương (F ≡ G)
+              </Button>
+              <Button
+                variant={draft.answerInput === 'Không tương đương' ? 'primary' : 'secondary'}
+                size="sm"
+                onClick={() => handleAnswerChange('Không tương đương')}
+              >
+                Không tương đương (F ≢ G)
+              </Button>
+            </div>
+            <Input
+              id="answer-equiv"
+              label="Hoặc nhập trực tiếp (Tương đương / Không tương đương)"
+              value={draft.answerInput}
+              onChange={(e) => handleAnswerChange(e.target.value)}
+            />
+          </div>
+        )}
+
+        {(question.type === 'minimal_cover' || question.type === 'fd_projection') && (
           <div
             className="section-block answer-focus-box"
             style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}
           >
             <Textarea
               id="answer-fc"
-              label="Phủ tối thiểu Fc"
+              label={
+                question.type === 'minimal_cover'
+                  ? 'Phủ tối thiểu Fc'
+                  : `Hình chiếu phụ thuộc hàm lên S(${question.subSchema.join('')})`
+              }
               mono
               rows={4}
               hint="Nhập mỗi phụ thuộc hàm dạng A -> B, cách nhau bằng xuống dòng hoặc dấu ';'"
-              placeholder={'A -> B\nB -> C'}
+              placeholder={'A -> E\nA -> H'}
               value={draft.answerInput}
-              onChange={(e) => patchDraft({ answerInput: e.target.value })}
+              onChange={(e) => handleAnswerChange(e.target.value)}
             />
           </div>
         )}
 
-        {question.type === 'lossless_join' && question.sampleTableData && (
+        {question.type === 'normal_form' && (
+          <div
+            className="section-block answer-focus-box"
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+          >
+            <div className="section-label">Chọn dạng chuẩn cao nhất</div>
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+              {(['1NF', '2NF', '3NF', 'BCNF'] as const).map((nf) => (
+                <Button
+                  key={nf}
+                  variant={draft.answerInput.trim().toUpperCase() === nf ? 'primary' : 'secondary'}
+                  size="sm"
+                  onClick={() => handleAnswerChange(nf)}
+                >
+                  <span className="font-mono">{nf}</span>
+                </Button>
+              ))}
+            </div>
+            <Input
+              id="answer-nf"
+              label="Dạng chuẩn"
+              mono
+              placeholder="Ví dụ: 1NF, 2NF, 3NF hoặc BCNF"
+              value={draft.answerInput}
+              onChange={(e) => handleAnswerChange(e.target.value)}
+            />
+          </div>
+        )}
+
+        {question.type === 'lossless_join' && (
           <div
             className="section-block answer-focus-box"
             style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}
           >
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '0.5rem',
-                flexWrap: 'wrap',
-              }}
-            >
-              <div className="section-label" style={{ marginBottom: 0 }}>
-                Bảng tương tác Thuật toán 5 (a<sub>j</sub> / b<sub>ij</sub>)
-              </div>
-              <div style={{ display: 'flex', gap: '0.35rem' }}>
-                <Button variant="secondary" size="sm" onClick={() => setChaseExpanded(true)}>
-                  <Maximize2 size={13} />
-                  <span>Mở rộng bảng</span>
-                </Button>
-                <Button variant="ghost" size="sm" onClick={handleResetChaseGrid}>
-                  <RotateCcw size={13} />
-                  <span>Đặt lại</span>
-                </Button>
-              </div>
-            </div>
-
-            {renderChaseTable(false)}
+            {chaseTableData && (
+              <>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <div className="section-label" style={{ marginBottom: 0 }}>
+                    Bảng tương tác Thuật toán 5 (a<sub>j</sub> / b<sub>ij</sub>)
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.35rem' }}>
+                    <Button variant="secondary" size="sm" onClick={() => setChaseExpanded(true)}>
+                      <Maximize2 size={13} />
+                      <span>Mở rộng bảng</span>
+                    </Button>
+                    <Button variant="ghost" size="sm" onClick={handleResetChaseGrid}>
+                      <RotateCcw size={13} />
+                      <span>Đặt lại</span>
+                    </Button>
+                  </div>
+                </div>
+                {renderChaseTable(false)}
+              </>
+            )}
 
             <Input
               id="answer-chase"
               label="Kết luận cuối cùng"
-              hint='Ghi kết luận và chỉ số dòng toàn a (1-based), ví dụ: "Không mất mát, dòng <số>"'
-              placeholder="Nhập kết luận (Không mất mát / Mất mát) và dòng toàn a..."
+              hint={
+                question.rowNumberRequirement === 'all'
+                  ? 'Ghi kết luận và đầy đủ các chỉ số dòng toàn a (1-based), ví dụ: "Không mất mát, dòng 1, 3"'
+                  : question.rowNumberRequirement === 'none'
+                    ? 'Ghi kết luận: "Không mất mát" hoặc "Mất mát" (có thể kèm số dòng toàn a)'
+                    : 'Ghi kết luận và chỉ số dòng toàn a (1-based), ví dụ: "Không mất mát, dòng 2"'
+              }
+              placeholder="Nhập kết luận (Không mất mát / Mất mát)..."
               value={draft.answerInput}
-              onChange={(e) => patchDraft({ answerInput: e.target.value })}
+              onChange={(e) => handleAnswerChange(e.target.value)}
             />
+          </div>
+        )}
+
+        {question.type === 'dependency_preservation' && (
+          <div
+            className="section-block answer-focus-box"
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+          >
+            <div className="section-label">Chọn kết luận bảo toàn phụ thuộc hàm</div>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <Button
+                variant={draft.answerInput === 'Bảo toàn' ? 'primary' : 'secondary'}
+                size="sm"
+                onClick={() => handleAnswerChange('Bảo toàn')}
+              >
+                Bảo toàn tập PTH
+              </Button>
+              <Button
+                variant={draft.answerInput === 'Không bảo toàn' ? 'primary' : 'secondary'}
+                size="sm"
+                onClick={() => handleAnswerChange('Không bảo toàn')}
+              >
+                Không bảo toàn tập PTH
+              </Button>
+            </div>
+            <Input
+              id="answer-dep-pres"
+              label="Kết luận"
+              value={draft.answerInput}
+              onChange={(e) => handleAnswerChange(e.target.value)}
+            />
+          </div>
+        )}
+
+        {question.type === 'decomposition' && (
+          <div
+            className="section-block answer-focus-box"
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}
+          >
+            <Textarea
+              id="answer-decomp"
+              label={`Phép tách về ${question.targetNf}`}
+              mono
+              rows={3}
+              hint="Nhập các lược đồ con cách nhau bằng dấu ';' hoặc xuống dòng. Ví dụ: ABCDFG; CDE; ABH"
+              placeholder={'ABCDFG\nCDE\nABH'}
+              value={draft.answerInput}
+              onChange={(e) => handleAnswerChange(e.target.value)}
+            />
+          </div>
+        )}
+
+        {question.type === 'worked_solution' && (
+          <div
+            className="section-block answer-focus-box"
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}
+          >
+            <Textarea
+              id="answer-worked"
+              label="Kết quả cuối cùng / phần trình bày"
+              mono
+              rows={4}
+              hint={
+                question.rubric.some((r) => Boolean(r.autoCheckType))
+                  ? 'Nếu nhập kết quả cuối chuẩn (VD các PTH dạng HK -> A trên từng dòng), hệ thống sẽ tự kiểm tra tiêu chí kết quả và đối chiếu cùng rubric.'
+                  : 'Nhập phần trình bày hoặc tóm tắt lời giải rồi đối chiếu theo các tiêu chí rubric bên dưới.'
+              }
+              placeholder="Nhập kết quả cuối hoặc các bước trình bày..."
+              value={draft.answerInput}
+              onChange={(e) => handleAnswerChange(e.target.value)}
+            />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+              <div className="section-label" style={{ marginBottom: 0 }}>
+                Rubric tự đối chiếu cách trình bày (không phải thang điểm chính thức)
+              </div>
+              {question.rubric.map((item) => {
+                const checked = (draft.selfCheckedRubricIds ?? []).includes(item.id);
+                return (
+                  <label
+                    key={item.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '0.55rem',
+                      fontSize: 'var(--text-sm)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => handleToggleRubricItem(item.id)}
+                      style={{ marginTop: 4 }}
+                    />
+                    <span style={{ flex: 1 }}>
+                      <MathText text={item.description} />
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -513,7 +858,49 @@ export function TheoryWorkspace({
                     name={`mcq-${question.id}`}
                     value={opt.id}
                     checked={selected}
-                    onChange={() => patchDraft({ answerInput: opt.id })}
+                    onChange={() => handleAnswerChange(opt.id)}
+                    style={{ marginTop: 4 }}
+                  />
+                  <span className="font-mono" style={{ fontWeight: 600, minWidth: 20 }}>
+                    {letter}.
+                  </span>
+                  <div style={{ flex: 1 }}>
+                    <MathText text={opt.text} />
+                  </div>
+                </label>
+              );
+            })}
+          </div>
+        )}
+
+        {question.type === 'multiple_choice' && (
+          <div
+            className="section-block answer-focus-box"
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}
+          >
+            <div className="section-label">Chọn các phương án đúng</div>
+            {question.options.map((opt, idx) => {
+              const selectedIds = draft.answerInput.split(/[\s,;]+/).filter(Boolean);
+              const selected = selectedIds.includes(opt.id);
+              const letter = String.fromCharCode(65 + idx);
+              return (
+                <label
+                  key={opt.id}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '0.65rem',
+                    padding: '0.7rem 0.85rem',
+                    borderRadius: 'var(--radius-md)',
+                    border: `1px solid ${selected ? 'var(--accent)' : 'var(--border-default)'}`,
+                    backgroundColor: selected ? 'var(--accent-tint)' : 'var(--bg-canvas)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={selected}
+                    onChange={() => handleToggleMultiChoice(opt.id)}
                     style={{ marginTop: 4 }}
                   />
                   <span className="font-mono" style={{ fontWeight: 600, minWidth: 20 }}>
@@ -533,7 +920,7 @@ export function TheoryWorkspace({
           label="Vùng nháp (tự động lưu theo từng câu)"
           mono
           rows={3}
-          placeholder="Ghi các bước tính trung gian, tập TN/TD/TG hoặc thứ tự áp dụng phụ thuộc hàm..."
+          placeholder="Ghi các bước tính trung gian, tập TN/TĐ/TG hoặc thứ tự áp dụng phụ thuộc hàm..."
           value={draft.scratchpad}
           onChange={(e) => patchDraft({ scratchpad: e.target.value })}
         />
@@ -549,6 +936,14 @@ export function TheoryWorkspace({
             }
           >
             {draft.lastCheckMessage}
+          </FeedbackMessage>
+        )}
+
+        {hasStaleNotice && draft.previousCheck && (
+          <FeedbackMessage tone="info">
+            Đáp án đã được chỉnh sửa sau lần kiểm tra trước (kết quả cũ cho{' '}
+            <code className="inline-code">{draft.previousCheck.answerInput || '(trống)'}</code>{' '}
+            không còn áp dụng). Bấm <strong>Kiểm tra</strong> để chấm đáp án hiện tại.
           </FeedbackMessage>
         )}
       </div>
@@ -577,7 +972,7 @@ export function TheoryWorkspace({
 
         <Button variant="primary" onClick={handleCheckAnswer}>
           <Check size={15} />
-          <span>Kiểm tra (Demo)</span>
+          <span>Kiểm tra</span>
         </Button>
       </div>
     </section>

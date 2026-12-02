@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Clock, Send } from 'lucide-react';
-import type { QuestionDraft, TheoryDemoQuestion } from '@/types/spec';
+import type { Chapter4Question, QuestionDraft } from '@/types/spec';
 import { gradeDemoQuestion } from '@/lib/demoGrader';
 import { Button } from '@/components/ui/Button';
 import {
@@ -10,7 +10,7 @@ import {
 import { TheoryWorkspace } from '@/features/practice/TheoryWorkspace';
 
 interface MockExamScreenProps {
-  questions: TheoryDemoQuestion[];
+  questions: Chapter4Question[];
   drafts: Record<string, QuestionDraft>;
   onUpdateDraft: (draft: QuestionDraft) => void;
 }

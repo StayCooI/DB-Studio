@@ -21,7 +21,10 @@
     "Kiểm tra nhanh từng $X \\to Y \\in F$ xem có suy ra được từ hợp các hình chiếu $\\bigcup F_i$ hay không (không cần tính toàn bộ hình chiếu nếu dùng thuật toán kiểm tra trực tiếp).",
     "Phân biệt rạch ròi 4 tình huống kết hợp giữa **Bảo toàn thông tin** và **Bảo toàn PTH** (giải quyết Câu 3 đề GK2 2021.2)."
   ],
-  "prerequisites": ["k-ch4-lossless-join", "k-ch4-projection"],
+  "prerequisites": [
+    "k-ch4-lossless-join",
+    "k-ch4-projection"
+  ],
   "intuitiveExplanation": "Nếu một ràng buộc ban đầu (như `AB -> C`) bị xé lẻ qua nhiều bảng khác nhau mà không thể suy diễn lại từ các ràng buộc nằm gọn trong từng bảng con, mỗi lần người dùng `INSERT/UPDATE` hệ thống buộc phải `JOIN` nhiều bảng mới kiểm tra được ràng buộc — cực kỳ chậm.\n\nPhép tách gọi là **bảo toàn phụ thuộc hàm** nếu gom tất cả các ràng buộc trên từng bảng con lại ($G = F_1 \\cup \\dots \\cup F_k$), ta vẫn suy diễn lại được **100% tập $F$ ban đầu**.\n\nĐiểm hay bị nhầm nhất trong đề thi: **Bảo toàn thông tin (lossless)** và **Bảo toàn PTH (dependency-preserving)** là hai tính chất **độc lập nhau** — có cái này không suy ra cái kia!",
   "formalDefinition": {
     "text": "Cho lược đồ $R(U)$, tập phụ thuộc hàm $F$, và phép tách $\\rho = \\{R_1(U_1), \\dots, R_k(U_k)\\}$. Gọi $F_i = \\Pi_{U_i}(F)$ là hình chiếu của $F$ lên $R_i$.\nPhép tách $\\rho$ gọi là **bảo toàn tập phụ thuộc hàm $F$** nếu:\n$$(F_1 \\cup F_2 \\cup \\dots \\cup F_k)^+ = F^+$$\n(Vì mọi $F_i \\subseteq F^+$ nên hiển nhiên $(F_1 \\cup \\dots \\cup F_k)^+ \\subseteq F^+$; do đó chỉ cần kiểm tra chiều ngược lại: mọi $X \\to Y \\in F$ đều thuộc $(F_1 \\cup \\dots \\cup F_k)^+$).",
@@ -76,15 +79,40 @@
       "problem": "Cho $R(A, B, C)$ và $F = \\{AB \\to C,\\ C \\to B\\}$. Tách $R$ thành $R_1(AC)$ và $R_2(BC)$. Phép tách này có bảo toàn thông tin và bảo toàn PTH không?",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C"],
+        "attributes": [
+          "A",
+          "B",
+          "C"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["C"], "rhs": ["B"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "B"
+            ]
+          }
         ]
       },
       "decomposition": [
-        ["A", "C"],
-        ["B", "C"]
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
       ],
       "steps": [
         "1. **Kiểm tra bảo toàn thông tin (Định lý tách đôi)**: $R_1 \\cap R_2 = \\{C\\}$. Có $C \\to B \\in F$, tức $R_1 \\cap R_2 \\to R_2 \\setminus R_1$. Vậy phép tách **không mất mát thông tin**.",
@@ -131,27 +159,45 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [37, 38],
+      "pages": [
+        37,
+        38
+      ],
       "contentType": "slide_course",
       "note": "Định nghĩa bảo toàn PTH và 3 ví dụ đối chứng trang 38."
     },
     {
       "materialId": "exam-khang-gk",
       "title": "Database - giữa kì thầy Khang.pdf",
-      "pages": [8],
+      "pages": [
+        8
+      ],
       "contentType": "exam_scope",
       "note": "Câu 3 đề IT3090 2021.2 kiểm tra tổ hợp lossless & bảo toàn PTH."
     },
     {
       "materialId": "slide-hust-08-norm",
       "title": "08_Normalization.pdf (Slide it3090(e))",
-      "pages": [20],
+      "pages": [
+        20
+      ],
       "contentType": "supplementary",
       "note": "Phát biểu Dependency Preservation."
     }
   ],
-  "relatedTopicIds": ["k-ch4-projection", "k-ch4-lossless-join", "k-ch4-synthesis-3nf"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-projection",
+    "k-ch4-lossless-join",
+    "k-ch4-synthesis-3nf"
+  ],
+  "relatedQuestionIds": [
+    "ch4-khang-2021-2-q3",
+    "ch4-trinh-2025-teste-q3c",
+    "ch4-syn-dep-basic",
+    "ch4-syn-dep-exam",
+    "ch4-syn-dep-adv",
+    "ch4-syn-mcq-preserve"
+  ],
   "verification": {
     "status": "verified",
     "method": "combined",

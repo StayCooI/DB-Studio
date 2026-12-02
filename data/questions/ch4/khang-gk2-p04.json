@@ -1,0 +1,1083 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-p4-q1",
+    "type": "attribute_closure",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-closure"
+    ],
+    "title": "GK2 Thầy Khang (Trang 4) — Câu 1: Tính bao đóng (BD)⁺",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCDEGH)$ và tập phụ thuộc hàm $F$ bên dưới. Hãy tính bao đóng $(BD)^+$ trên $F$.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "D"
+          ],
+          "rhs": [
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "E"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "D"
+          ],
+          "rhs": [
+            "G"
+          ]
+        }
+      ]
+    },
+    "targetSet": [
+      "B",
+      "D"
+    ],
+    "answer": {
+      "closure": [
+        "B",
+        "D",
+        "G"
+      ]
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (Trang 4)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 1",
+      "isSynthetic": false,
+      "note": "Đề mẫu GK2 không ghi năm thi, ca thi hay điểm thành phần; phân biệt theo trang 4 tài liệu gốc.",
+      "materialId": "exam-khang-gk",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng Thuật toán 1: khởi tạo tập kết quả bằng chính tập nguồn cần tính bao đóng, sau đó lặp kiểm tra từng phụ thuộc hàm có vế trái nằm trọn trong tập hiện tại.",
+      "level2": "Bắt đầu với $X^{(0)} = \\{B, D\\}$. Quan sát vế trái của 6 phụ thuộc hàm trong $F$ xem vế trái nào chỉ chứa các thuộc tính đang có trong $X^{(0)}$; sau bước mở rộng đầu tiên, kiểm tra lại các phụ thuộc hàm còn lại có kích hoạt thêm được thuộc tính nào nữa không.",
+      "solution": "Áp dụng Thuật toán 1 trên $R(ABCDEGH)$ với $X = \\{B, D\\}$:\n1. Khởi tạo $X^{(0)} = \\{B, D\\}$.\n2. Duyệt $F$:\n   - $AB \\to H$: $AB \\not\\subseteq \\{B, D\\}$ (thiếu $A$).\n   - $BC \\to D$: $BC \\not\\subseteq \\{B, D\\}$ (thiếu $C$).\n   - $CD \\to H$: $CD \\not\\subseteq \\{B, D\\}$ (thiếu $C$).\n   - $AE \\to D$: $AE \\not\\subseteq \\{B, D\\}$ (thiếu $A, E$).\n   - $AB \\to E$: $AB \\not\\subseteq \\{B, D\\}$ (thiếu $A$).\n   - $BD \\to G$: $BD \\subseteq \\{B, D\\} \\implies X^{(1)} = \\{B, D, G\\}$.\n3. Duyệt lại toàn bộ $F$ với $\\{B, D, G\\}$: không còn phụ thuộc hàm nào có vế trái là tập con của $\\{B, D, G\\}$ (mỗi PTH còn lại đều cần $A$, $C$ hoặc $E$).\n4. Thuật toán dừng. Kết luận: $(BD)^+ = \\{B, D, G\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đối chiếu trực quan trang 4 PDF gốc và kiểm chứng bằng computeClosure (FD Engine)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-p4-q2",
+    "type": "candidate_key",
+    "chapterId": "ch4",
+    "topicIds": [
+      "candidate-keys"
+    ],
+    "title": "GK2 Thầy Khang (Trang 4) — Câu 2: Tìm một khóa tối thiểu của R(U)",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCDEGHK)$ và tập phụ thuộc hàm $F$ bên dưới. Hãy tính một khóa tối thiểu của $R(U)$.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H",
+        "K"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B",
+            "G"
+          ],
+          "rhs": [
+            "C",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "G",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "E"
+          ],
+          "rhs": [
+            "A",
+            "C",
+            "K"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "C",
+            "D"
+          ],
+          "rhs": [
+            "G",
+            "K"
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "validKeys": [
+        [
+          "B",
+          "D",
+          "E"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "B",
+        "D",
+        "E"
+      ]
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (Trang 4)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 2",
+      "isSynthetic": false,
+      "note": "Đề mẫu GK2 không ghi năm thi, ca thi hay điểm thành phần; phân biệt theo trang 4 tài liệu gốc.",
+      "materialId": "exam-khang-gk",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng phân hoạch tập nguồn ($TN$) / tập đích ($TĐ$) / trung gian ($TG$) hoặc Thuật toán 2 (bắt đầu từ $U$ và loại dần từng thuộc tính không làm mất tính siêu khóa).",
+      "level2": "Xác định các thuộc tính không bao giờ xuất hiện ở vế phải của $F$ — chúng thuộc tập nguồn $TN$ nên bắt buộc có mặt trong mọi khóa. Hãy tính bao đóng $TN^+$ trước; nếu $TN^+ = U$ thì $TN$ chính là khóa tối thiểu duy nhất!",
+      "solution": "Phân hoạch thuộc tính của $U = \\{A, B, C, D, E, G, H, K\\}$ theo $F$:\n- Các thuộc tính xuất hiện ở vế phải: $C, H, G, A, K$.\n- Tập nguồn $TN$ (không xuất hiện ở vế phải của bất kỳ PTH nào): $TN = \\{B, D, E\\}$.\n- Tập đích $TĐ$ (chỉ xuất hiện ở vế phải): $TĐ = \\{H, K\\}$.\n- Tập trung gian $TG = \\{A, C, G\\}$.\n\nKiểm tra bao đóng của $TN = \\{B, D, E\\}$:\n1. Khởi tạo $X^+ = \\{B, D, E\\}$.\n2. $BE \\to ACK$ (vì $BE \\subseteq X^+$) $\\implies X^+ = \\{A, B, C, D, E, K\\}$.\n3. $AB \\to GH$ (vì $AB \\subseteq X^+$) $\\implies X^+ = \\{A, B, C, D, E, G, H, K\\} = U$.\n\nVì $TN$ bắt buộc nằm trong mọi khóa và $TN^+ = U$, tập $TN$ là siêu khóa nhỏ nhất và không thể bỏ bớt bất kỳ thuộc tính nào.\nKết luận: Khóa tối thiểu duy nhất của $R(U)$ là $BDE$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-keys",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã đối chiếu trang 4 PDF gốc và kiểm chứng bằng findAllCandidateKeys & findMinimalKey."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-p4-q3",
+    "type": "closure_cardinality_order",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-closure"
+    ],
+    "title": "GK2 Thầy Khang (Trang 4) — Câu 3: Sắp xếp lực lượng bao đóng giảm dần",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCDEGHK)$ và tập phụ thuộc hàm $F$ bên dưới, cùng các tập $V_1 = (BCK)^+$, $V_2 = (AB)^+$, $V_3 = (AC)^+$, $V_4 = (AD)^+$. Hãy sắp xếp các tập thuộc tính $V_1, V_2, V_3, V_4$ theo số lượng thuộc tính **giảm dần**.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H",
+        "K"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "E"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "E"
+          ],
+          "rhs": [
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        }
+      ]
+    },
+    "sets": [
+      {
+        "label": "V1",
+        "attributes": [
+          "B",
+          "C",
+          "K"
+        ]
+      },
+      {
+        "label": "V2",
+        "attributes": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "label": "V3",
+        "attributes": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "label": "V4",
+        "attributes": [
+          "A",
+          "D"
+        ]
+      }
+    ],
+    "order": "desc",
+    "answer": {
+      "orderedLabels": [
+        "V3",
+        "V2",
+        "V4",
+        "V1"
+      ],
+      "cardinalities": {
+        "V1": 3,
+        "V2": 5,
+        "V3": 6,
+        "V4": 4
+      }
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (Trang 4)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 3",
+      "isSynthetic": false,
+      "note": "Chú ý trang 4 yêu cầu sắp xếp GIẢM DẦN (khác với trang 5 yêu cầu tăng dần).",
+      "materialId": "exam-khang-gk",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tính lần lượt từng bao đóng $V_1, V_2, V_3, V_4$ bằng Thuật toán 1, đếm số lượng thuộc tính $|V_i|$ của mỗi tập rồi sắp xếp theo đúng chiều **giảm dần** mà đề trang 4 yêu cầu.",
+      "level2": "Chú ý dây chuyền $A \\to D$ và $AD \\to E$ khiến bất kỳ tập nào chứa $A$ đều suy ra được $D, E$ rồi từ $AE \\to H$ suy ra thêm $H$. Riêng tập nào có thêm $C$ sẽ kích hoạt $CE \\to G$. Ngược lại, tập không chứa $A$ có mở rộng thêm được thuộc tính nào không?",
+      "solution": "Tính từng bao đóng bằng Thuật toán 1 trên $F = \\{A \\to D,\\ AB \\to DE,\\ CE \\to G,\\ AE \\to H,\\ AD \\to E\\}$:\n1. $V_1 = (BCK)^+$: không có vế trái nào trong $F$ là tập con của $\\{B, C, K\\}$ $\\implies V_1 = \\{B, C, K\\}$, $|V_1| = 3$.\n2. $V_2 = (AB)^+$: $A \\to D$ (thêm $D$), $AB \\to DE$ (thêm $E$), $AE \\to H$ (thêm $H$) $\\implies V_2 = \\{A, B, D, E, H\\}$, $|V_2| = 5$.\n3. $V_3 = (AC)^+$: $A \\to D$, $AD \\to E$, $CE \\to G$, $AE \\to H$ $\\implies V_3 = \\{A, C, D, E, G, H\\}$, $|V_3| = 6$.\n4. $V_4 = (AD)^+$: $AD \\to E$, $AE \\to H$ $\\implies V_4 = \\{A, D, E, H\\}$, $|V_4| = 4$.\n\nSo sánh lực lượng: $6 > 5 > 4 > 3$.\nKết luận (giảm dần): `V3, V2, V4, V1`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm tra yêu cầu 'giảm dần' trên ảnh trang 4 và đối chiếu bằng compareClosureCardinalities."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-p4-q4",
+    "type": "minimal_cover",
+    "chapterId": "ch4",
+    "topicIds": [
+      "minimal-cover"
+    ],
+    "title": "GK2 Thầy Khang (Trang 4) — Câu 4: Tính phủ tối thiểu của F",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCDE)$ và tập phụ thuộc hàm $F = \\{BD \\to AC,\\ C \\to E,\\ D \\to B,\\ E \\to A\\}$. Hãy tính phủ tối thiểu của $F$.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "attributes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "fds": [
+      {
+        "lhs": [
+          "B",
+          "D"
+        ],
+        "rhs": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "lhs": [
+          "C"
+        ],
+        "rhs": [
+          "E"
+        ]
+      },
+      {
+        "lhs": [
+          "D"
+        ],
+        "rhs": [
+          "B"
+        ]
+      },
+      {
+        "lhs": [
+          "E"
+        ],
+        "rhs": [
+          "A"
+        ]
+      }
+    ],
+    "requireSteps": false,
+    "coverVariant": "minimal",
+    "answer": {
+      "canonicalExamples": [
+        [
+          {
+            "lhs": [
+              "D"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "C"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "D"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "E"
+            ],
+            "rhs": [
+              "A"
+            ]
+          }
+        ]
+      ],
+      "steps": [
+        "Bước 1 (Tách vế phải): BD -> A, BD -> C, C -> E, D -> B, E -> A",
+        "Bước 2 (Loại thuộc tính thừa vế trái): từ D -> B suy ra B thừa trong BD -> A và BD -> C, còn D -> A và D -> C",
+        "Bước 3 (Loại PTH dư): trong {D -> A, D -> C, C -> E, D -> B, E -> A}, có D -> C -> E -> A nên D -> A dư thừa; loại D -> A"
+      ]
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (Trang 4)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 4",
+      "isSynthetic": false,
+      "note": "Đề mẫu GK2 không ghi năm thi, ca thi hay điểm thành phần; phân biệt theo trang 4 tài liệu gốc.",
+      "materialId": "exam-khang-gk",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Áp dụng đủ 3 bước của Thuật toán 4: (1) tách vế phải thành đơn thuộc tính; (2) kiểm tra và loại thuộc tính dư ở vế trái mỗi PTH; (3) kiểm tra và loại PTH dư thừa.",
+      "level2": "Sau Bước 1 có $BD \\to A$ và $BD \\to C$. Hãy dùng PTH $D \\to B$ đang có trong tập để kiểm tra xem thuộc tính $B$ ở vế trái của hai PTH đó có bị dư không, rồi ở Bước 3 kiểm tra xem có đường bắc cầu $D \\to C \\to E \\to A$ làm dư PTH nào không.",
+      "solution": "Áp dụng Thuật toán 4 cho $F = \\{BD \\to AC,\\ C \\to E,\\ D \\to B,\\ E \\to A\\}$:\n- **Bước 1 (Tách vế phải đơn)**:\n  $F_1 = \\{BD \\to A,\\ BD \\to C,\\ C \\to E,\\ D \\to B,\\ E \\to A\\}$.\n- **Bước 2 (Loại thuộc tính thừa ở vế trái)**:\n  - Xét $BD \\to A$: kiểm tra $B$ có dư không bằng cách tính $D^+_{F_1} = \\{D, B, A, C, E\\}$ (chứa $A$) $\\implies$ loại $B$, còn $D \\to A$.\n  - Xét $BD \\to C$: tương tự $D^+ = \\{D, B, A, C, E\\}$ (chứa $C$) $\\implies$ loại $B$, còn $D \\to C$.\n  - Các PTH còn lại có vế trái gồm 1 thuộc tính nên không thể dư.\n  Thu được $F_2 = \\{D \\to A,\\ D \\to C,\\ C \\to E,\\ D \\to B,\\ E \\to A\\}$.\n- **Bước 3 (Loại PTH dư thừa)**:\n  - Kiểm tra $D \\to A$: tính $D^+_{F_2 \\setminus \\{D \\to A\\}}$: từ $D \\to C$, $C \\to E$, $E \\to A$ thu được $A \\in D^+$ $\\implies D \\to A$ dư thừa, loại bỏ.\n  - Kiểm tra $D \\to C, C \\to E, D \\to B, E \\to A$: không PTH nào suy ra được từ các PTH còn lại.\n\n**Kết luận**: Phủ tối thiểu của $F$ là $F_c = \\{D \\to C,\\ C \\to E,\\ D \\to B,\\ E \\to A\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover",
+      "k-ch4-non-redundant"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng từng bước bằng findMinimalCover và validateMinimalCover."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-p4-q5",
+    "type": "normal_form",
+    "chapterId": "ch4",
+    "topicIds": [
+      "normal-form-2nf",
+      "normal-form-3nf",
+      "normal-form-bcnf"
+    ],
+    "title": "GK2 Thầy Khang (Trang 4) — Câu 5: Xác định dạng chuẩn cao nhất",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCD)$ và tập phụ thuộc hàm $F = \\{AB \\to C,\\ B \\to A,\\ BC \\to D\\}$. Hãy cho biết $R(U)$ ở dạng chuẩn nào là cao nhất? *(Giả định $R$ đã thỏa mãn 1NF vì đề chỉ cho tập thuộc tính và PTH, không cho miền giá trị)*.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "A"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "assumed1NF": true,
+    "mode": "highest",
+    "answer": {
+      "highestNf": "BCNF",
+      "candidateKeys": [
+        [
+          "B"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (Trang 4)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 5",
+      "isSynthetic": false,
+      "note": "Lưu ý quy ước: Slide Co so du lieu C4.pdf chỉ trình bày tới 3NF, còn tài liệu chuẩn tổng quát (08_Normalization.pdf & FD Engine) xét thêm BCNF. Với bài này, mọi vế trái đều là siêu khóa nên đạt BCNF (và hiển nhiên đạt 3NF, 2NF, 1NF).",
+      "materialId": "exam-khang-gk",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Trước tiên cần tìm tất cả khóa ứng viên của $R$, xác định thuộc tính khóa / không khóa, sau đó kiểm tra lần lượt các điều kiện 2NF, 3NF và BCNF cho từng phụ thuộc hàm không tầm thường trong $F$ (với giả định đã đạt 1NF).",
+      "level2": "Phân hoạch $TN$: $B$ không xuất hiện ở vế phải của bất kỳ PTH nào. Hãy tính $B^+$ để tìm khóa ứng viên, rồi kiểm tra xem các vế trái $AB$, $B$, $BC$ có đều chứa khóa ứng viên (tức là siêu khóa) hay không.",
+      "solution": "1. **Giả định 1NF**: Đề bài chỉ cho $U$ và $F$ (không nêu thuộc tính đa trị/phức hợp), nên mặc định $R$ đạt 1NF.\n2. **Tìm khóa ứng viên**: $B$ không nằm ở vế phải nào nên thuộc $TN$. Tính $B^+$:\n   - $B \\to A \\implies \\{A, B\\}$\n   - $AB \\to C \\implies \\{A, B, C\\}$\n   - $BC \\to D \\implies \\{A, B, C, D\\} = U$.\n   Vậy $R$ có khóa ứng viên duy nhất là $K = B$.\n3. **Kiểm tra dạng chuẩn**:\n   - $AB \\to C$: vế trái $AB$ chứa khóa $B$ (là siêu khóa).\n   - $B \\to A$: vế trái $B$ là khóa (là siêu khóa).\n   - $BC \\to D$: vế trái $BC$ chứa khóa $B$ (là siêu khóa).\n   Mọi PTH không tầm thường đều có vế trái là siêu khóa $\\implies$ không vi phạm 2NF, 3NF hay BCNF.\n\n**Kết luận**: Theo định nghĩa tổng quát (1NF–2NF–3NF–BCNF), dạng chuẩn cao nhất là **BCNF**. *(Ghi chú quy ước slide: Nếu bài giảng `C4.pdf` chỉ xét thang 1NF–3NF và không giảng BCNF thì $R$ đạt mức cao nhất trên thang đó là **3NF**; về mặt toán học chặt chẽ, BCNF $\\subset$ 3NF nên đáp án chuẩn là **BCNF**.)*"
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-nf",
+      "k-ch4-3nf",
+      "k-ch4-2nf",
+      "k-ch4-1nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng bằng evaluateNormalForms (candidateKeys=[[B]], highestNf='BCNF'). Đã ghi rõ lưu ý giả định 1NF và khác biệt thang slide C4 (dừng ở 3NF) với định nghĩa tổng quát (BCNF)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-p4-q6",
+    "type": "lossless_join",
+    "chapterId": "ch4",
+    "topicIds": [
+      "chase-algorithm",
+      "lossless-join"
+    ],
+    "title": "GK2 Thầy Khang (Trang 4) — Câu 6: Thuật toán 5 (Chase), ρ = (ADEH, ABC, CEG)",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCDEGH)$, tập phụ thuộc hàm $F = \\{A \\to D,\\ AB \\to DE,\\ CE \\to G,\\ AE \\to H,\\ AD \\to E\\}$ và phép tách $\\rho = (ADEH,\\ ABC,\\ CEG)$. Khi thực hiện kiểm tra tính bảo toàn dữ liệu (theo Thuật toán 5) thì có hàng số mấy toàn giá trị $a$?",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "E"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "E"
+          ],
+          "rhs": [
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        }
+      ]
+    },
+    "decomposition": [
+      [
+        "A",
+        "D",
+        "E",
+        "H"
+      ],
+      [
+        "A",
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "E",
+        "G"
+      ]
+    ],
+    "method": "chase_algorithm_5",
+    "rowNumberRequirement": "any",
+    "sampleTableData": {
+      "caption": "Bảng khởi tạo Thuật toán 5 theo thứ tự phép tách trang 4: R₁(ADEH), R₂(ABC), R₃(CEG)",
+      "columns": [
+        "Lược đồ",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ],
+      "rows": [
+        [
+          "R1(ADEH)",
+          "a1",
+          "b12",
+          "b13",
+          "a4",
+          "a5",
+          "b16",
+          "a7"
+        ],
+        [
+          "R2(ABC)",
+          "a1",
+          "a2",
+          "a3",
+          "b24",
+          "b25",
+          "b26",
+          "b27"
+        ],
+        [
+          "R3(CEG)",
+          "b31",
+          "b32",
+          "a3",
+          "b34",
+          "a5",
+          "a6",
+          "b37"
+        ]
+      ]
+    },
+    "answer": {
+      "isLossless": true,
+      "allARowNumbers1Based": [
+        2
+      ],
+      "chaseTrace": [
+        [
+          "a1",
+          "b12",
+          "b13",
+          "a4",
+          "a5",
+          "b16",
+          "a7"
+        ],
+        [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7"
+        ],
+        [
+          "b31",
+          "b32",
+          "a3",
+          "b34",
+          "a5",
+          "a6",
+          "b37"
+        ]
+      ]
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (Trang 4)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 6",
+      "isSynthetic": false,
+      "note": "Chú ý thứ tự lược đồ con trang 4 là (ADEH, ABC, CEG) — khác với trang 5 là (ADEH, CEG, ABC).",
+      "materialId": "exam-khang-gk",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Lập bảng Chase gồm 3 hàng ứng với đúng thứ tự phép tách $(ADEH,\\ ABC,\\ CEG)$ và 7 cột $(A, B, C, D, E, G, H)$, điền $a_j$ cho thuộc tính có mặt và $b_{ij}$ cho thuộc tính vắng mặt, rồi áp dụng lặp các PTH trong $F$ cho tới điểm cố định.",
+      "level2": "Hàng 1 và hàng 2 cùng có $A = a_1$. Hãy dùng $A \\to D$ rồi $AD \\to E$ để đồng nhất các cột $D, E$ giữa hai hàng này trước; sau đó kiểm tra lại $CE \\to G$ và $AE \\to H$.",
+      "solution": "1. **Bảng khởi tạo** (hàng 1: $ADEH$, hàng 2: $ABC$, hàng 3: $CEG$):\n   - Hàng 1: $(a_1, b_{12}, b_{13}, a_4, a_5, b_{16}, a_7)$\n   - Hàng 2: $(a_1, a_2, a_3, b_{24}, b_{25}, b_{26}, b_{27})$\n   - Hàng 3: $(b_{31}, b_{32}, a_3, b_{34}, a_5, a_6, b_{37})$\n2. **Các bước đồng nhất**:\n   - Xét $A \\to D$: hàng 1 và 2 cùng có $A = a_1$, hàng 1 có $D = a_4$ $\\implies$ đổi $b_{24} \\to a_4$.\n   - Xét $AB \\to DE$: không có 2 hàng cùng trùng cặp $(A, B)$.\n   - Xét $AD \\to E$: lúc này hàng 1 và 2 cùng có $(A, D) = (a_1, a_4)$, hàng 1 có $E = a_5$ $\\implies$ đổi $b_{25} \\to a_5$.\n   - Xét $CE \\to G$: lúc này hàng 2 và 3 cùng có $(C, E) = (a_3, a_5)$, hàng 3 có $G = a_6$ $\\implies$ đổi $b_{26} \\to a_6$.\n   - Xét $AE \\to H$: hàng 1 và 2 cùng có $(A, E) = (a_1, a_5)$, hàng 1 có $H = a_7$ $\\implies$ đổi $b_{27} \\to a_7$.\n3. **Bảng kết quả tại điểm cố định**:\n   - Hàng 1: $(a_1, b_{12}, b_{13}, a_4, a_5, b_{16}, a_7)$\n   - Hàng 2: $(a_1, a_2, a_3, a_4, a_5, a_6, a_7)$ (toàn $a$)\n   - Hàng 3: $(b_{31}, b_{32}, a_3, b_{34}, a_5, a_6, b_{37})$\n\n**Kết luận**: Phép tách **không mất mát thông tin**, hàng số **2** ($ABC$) có toàn giá trị $a$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng thứ tự phép tách (ADEH, ABC, CEG) trên trang 4 và chạy testLosslessJoinChase (row 2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-p4-q7",
+    "type": "fd_projection",
+    "chapterId": "ch4",
+    "topicIds": [
+      "fd-projection"
+    ],
+    "title": "GK2 Thầy Khang (Trang 4) — Câu 7: Hình chiếu của F lên S(AEG)",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCDEGH)$ và tập phụ thuộc hàm $F = \\{A \\to D,\\ AB \\to DE,\\ CE \\to G,\\ AE \\to H,\\ AD \\to E\\}$. Hãy tính hình chiếu của $F$ vào sơ đồ quan hệ con $S(AEG)$.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "E"
+          ],
+          "rhs": [
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "E"
+          ],
+          "rhs": [
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "E"
+          ]
+        }
+      ]
+    },
+    "subSchema": [
+      "A",
+      "E",
+      "G"
+    ],
+    "projectionMode": "equivalent",
+    "answer": {
+      "projectedFds": [
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "E"
+          ]
+        }
+      ]
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (Trang 4)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 7",
+      "isSynthetic": false,
+      "note": "Chú ý trang 4 chiếu lên S(AEG), khác với trang 5 chiếu lên S(AEH).",
+      "materialId": "exam-khang-gk",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Để tính hình chiếu $\\Pi_S(F)$ lên lược đồ con $S = \\{A, E, G\\}$, hãy tính bao đóng $X^+$ trên $F$ cho mọi tập con khác rỗng thực sự $X \\subset S$, rồi giữ lại các thuộc tính nằm trong $X^+ \\cap S$ (loại phần tầm thường).",
+      "level2": "Xét lần lượt các tập con 1 thuộc tính ($\\{A\\}, \\{E\\}, \\{G\\}$) và 2 thuộc tính ($\\{A, E\\}, \\{A, G\\}, \\{E, G\\}$) của $S(AEG)$. Đặc biệt để ý $A^+$ suy ra $D$, rồi từ $AD$ có suy ra được thuộc tính nào thuộc $S$ thông qua bắc cầu không?",
+      "solution": "Tính bao đóng trên $F$ cho các tập con khác rỗng của $S = \\{A, E, G\\}$ rồi giao với $S$:\n- $A^+ = \\{A, D, E, H\\} \\implies A^+ \\cap S = \\{A, E\\} \\implies$ thu được $A \\to E$.\n- $E^+ = \\{E\\} \\implies E^+ \\cap S = \\{E\\}$ (tầm thường).\n- $G^+ = \\{G\\} \\implies G^+ \\cap S = \\{G\\}$ (tầm thường).\n- $(AE)^+ = \\{A, D, E, H\\} \\implies (AE)^+ \\cap S = \\{A, E\\}$ (không thêm mới ngoài $A \\to E$).\n- $(AG)^+ = \\{A, D, E, G, H\\} \\implies (AG)^+ \\cap S = \\{A, E, G\\}$ (suy diễn được từ $A \\to E$ và gia tăng với $G$).\n- $(EG)^+ = \\{E, G\\} \\implies (EG)^+ \\cap S = \\{E, G\\}$ (tầm thường).\n\n**Kết luận**: Hình chiếu $\\Pi_{AEG}(F)$ tương đương với tập $\\{A \\to E\\}$ (các dạng đầy đủ hơn nhưng tương đương như $\\{A \\to E,\\; AG \\to E\\}$ cũng hợp lệ)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-projection",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm tra lược đồ con S(AEG) trang 4 và kiểm chứng bằng projectFds."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ch4-khang-p4-q8",
+    "type": "worked_solution",
+    "chapterId": "ch4",
+    "topicIds": [
+      "minimal-cover"
+    ],
+    "title": "GK2 Thầy Khang (Trang 4) — Câu 8 (Tự luận): Tính phủ tối thiểu của F",
+    "prompt": "Cho sơ đồ quan hệ $R(ABCDEGHK)$ và tập phụ thuộc hàm $F = \\{CHK \\to AG,\\ HK \\to AC,\\ DK \\to BGH,\\ EGK \\to BC\\}$. Hãy tính phủ tối thiểu của $F$ *(Câu tự luận trình bày đầy đủ các bước; nhập kết quả phủ tối thiểu cuối cùng để máy kiểm tra tự động và đối chiếu phần trình bày theo rubric)*.",
+    "difficulty": "exam",
+    "officialPoints": null,
+    "relation": {
+      "name": "R",
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H",
+        "K"
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "C",
+            "H",
+            "K"
+          ],
+          "rhs": [
+            "A",
+            "G"
+          ]
+        },
+        {
+          "lhs": [
+            "H",
+            "K"
+          ],
+          "rhs": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "D",
+            "K"
+          ],
+          "rhs": [
+            "B",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "lhs": [
+            "E",
+            "G",
+            "K"
+          ],
+          "rhs": [
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    "attributes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H",
+      "K"
+    ],
+    "fds": [
+      {
+        "lhs": [
+          "C",
+          "H",
+          "K"
+        ],
+        "rhs": [
+          "A",
+          "G"
+        ]
+      },
+      {
+        "lhs": [
+          "H",
+          "K"
+        ],
+        "rhs": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "lhs": [
+          "D",
+          "K"
+        ],
+        "rhs": [
+          "B",
+          "G",
+          "H"
+        ]
+      },
+      {
+        "lhs": [
+          "E",
+          "G",
+          "K"
+        ],
+        "rhs": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "rubric": [
+      {
+        "id": "split-rhs",
+        "description": "Bước 1: Tách đúng vế phải thành 9 phụ thuộc hàm có vế phải 1 thuộc tính.",
+        "points": 1
+      },
+      {
+        "id": "reduce-lhs",
+        "description": "Bước 2: Kiểm tra thuộc tính dư ở vế trái và chứng minh loại bỏ đúng $C$ khỏi $CHK \\to A$ và $CHK \\to G$.",
+        "points": 2
+      },
+      {
+        "id": "remove-redundant",
+        "description": "Bước 3: Kiểm tra PTH dư và giải thích loại bỏ phép phụ thuộc dư ($HK \\to A$ hoặc $DK \\to G$ tùy thứ tự duyệt; ở chuẩn tách: $DK \\to G$ suy diễn qua $DK \\to H$ và $HK \\to G$).",
+        "points": 2
+      },
+      {
+        "id": "final-minimal-cover",
+        "description": "Kết luận đúng tập phủ tối thiểu cuối cùng (kiểm tra tự động tương đương + 3 điều kiện tối thiểu).",
+        "points": 3,
+        "autoCheckType": "minimal_cover"
+      }
+    ],
+    "answer": {
+      "referenceSteps": [
+        "Bước 1 (Tách vế phải đơn): F1 = {CHK->A, CHK->G, HK->A, HK->C, DK->B, DK->G, DK->H, EGK->B, EGK->C}.",
+        "Bước 2 (Kiểm tra và loại thuộc tính dư ở vế trái): từ HK->C suy ra (HK)+ chứa C nên C dư trong CHK->A và CHK->G -> đổi thành HK->A và HK->G; loại bản trùng HK->A; kiểm tra lại DK và EGK không có thuộc tính dư.",
+        "Bước 3 (Kiểm tra và loại PTH dư thừa): với DK->G, tính (DK)+ trên tập còn lại có DK->H và HK->G suy ra G nên DK->G dư thừa; các PTH còn lại đều không suy diễn được nếu bỏ đi.",
+        "Kết luận: Fc = {HK->A, HK->G, HK->C, DK->B, DK->H, EGK->B, EGK->C}."
+      ],
+      "finalSummary": "Fc = {HK -> A, HK -> C, HK -> G, DK -> B, DK -> H, EGK -> B, EGK -> C}"
+    },
+    "source": {
+      "exam": "GK2 Thầy Khang (Trang 4)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "Câu 8",
+      "isSynthetic": false,
+      "note": "Câu tự luận dài trên giấy; rubric đi kèm dùng để tự đối chiếu cách trình bày, không phải thang điểm chính thức.",
+      "materialId": "exam-khang-gk",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Thực hiện đầy đủ 3 bước của Thuật toán 4: tách vế phải, kiểm tra từng thuộc tính vế trái xem có dư không (dùng bao đóng), rồi kiểm tra từng PTH xem có suy diễn được từ các PTH còn lại không.",
+      "level2": "Ở Bước 1 có 9 PTH vế phải đơn. Ở Bước 2, chú ý cặp $CHK \\to A, G$ và $HK \\to A, C$: hãy tính $(HK)^+$ để xem $C$ ở vế trái của $CHK$ có thừa không. Ở Bước 3, khi bỏ thử từng PTH, chú ý xem $DK \\to H$ kết hợp với nhóm $HK$ có làm lộ PTH nào dư thừa không.",
+      "solution": "**Bước 1 (Tách vế phải thành đơn thuộc tính):**\n$$F_1 = \\{CHK \\to A,\\ CHK \\to G,\\ HK \\to A,\\ HK \\to C,\\ DK \\to B,\\ DK \\to G,\\ DK \\to H,\\ EGK \\to B,\\ EGK \\to C\\}$$\n\n**Bước 2 (Kiểm tra thuộc tính dư ở vế trái):**\n- Xét $CHK \\to A$ và $CHK \\to G$: kiểm tra bỏ $C$, tính $(HK)^+_{F_1} = \\{H, K, A, C, G\\}$ (chứa cả $A$ và $G$ vì có $HK \\to A, C$ và sau đó $CHK \\to G$). Do đó $C$ dư ở vế trái, thay bằng $HK \\to A$ và $HK \\to G$ (gộp với $HK \\to A$ sẵn có). Thử bỏ $H$ hoặc $K$ khỏi $HK$: $H^+ = \\{H\\}, K^+ = \\{K\\}$ đều không chứa $A, C, G$ nên $H, K$ không dư.\n- Xét $DK \\to B, G, H$: thử bỏ $D$ ($K^+ = \\{K\\}$) và bỏ $K$ ($D^+ = \\{D\\}$) $\\implies$ không có thuộc tính dư.\n- Xét $EGK \\to B, C$: thử bỏ $E$ ($(GK)^+ = \\{G, K\\}$), bỏ $G$ ($(EK)^+ = \\{E, K\\}$), bỏ $K$ ($(EG)^+ = \\{E, G\\}$) $\\implies$ không có thuộc tính dư.\nThu được $F_2 = \\{HK \\to A,\\ HK \\to G,\\ HK \\to C,\\ DK \\to B,\\ DK \\to G,\\ DK \\to H,\\ EGK \\to B,\\ EGK \\to C\\}$.\n\n**Bước 3 (Kiểm tra PTH dư thừa):**\n- Kiểm tra $DK \\to G$: tính $(DK)^+_{F_2 \\setminus \\{DK \\to G\\}}$: có $DK \\to H \\implies \\{D, K, H\\}$; tiếp tục $HK \\to G \\implies G \\in (DK)^+$. Vậy $DK \\to G$ dư thừa $\\implies$ loại bỏ.\n- Kiểm tra các PTH còn lại:\n  - $HK \\to A$: $(HK)^+$ thiếu $A$ khi bỏ nó $\\implies$ giữ.\n  - $HK \\to C$: $(HK)^+$ thiếu $C$ khi bỏ nó $\\implies$ giữ.\n  - $HK \\to G$: $(HK)^+$ thiếu $G$ khi bỏ nó $\\implies$ giữ.\n  - $DK \\to B$: $(DK)^+$ chỉ đạt $\\{D, K, H, A, C, G\\}$, thiếu $B$ $\\implies$ giữ.\n  - $DK \\to H$: $(DK)^+$ chỉ đạt $\\{D, K, B\\}$, thiếu $H$ $\\implies$ giữ.\n  - $EGK \\to B$: $(EGK)^+$ chỉ đạt $\\{E, G, K, C\\}$, thiếu $B$ $\\implies$ giữ.\n  - $EGK \\to C$: $(EGK)^+$ chỉ đạt $\\{E, G, K, B\\}$, thiếu $C$ $\\implies$ giữ.\n\n**Kết luận (Phủ tối thiểu):**\n$$F_c = \\{HK \\to A,\\; HK \\to C,\\; HK \\to G,\\; DK \\to B,\\; DK \\to H,\\; EGK \\to B,\\; EGK \\to C\\}$$\n*(Ghi chú: Rubric 4 mục trong phần kiểm tra chỉ phục vụ tự đối chiếu quy trình, không phải thang điểm chính thức của đề thi.)*"
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover",
+      "k-ch4-non-redundant"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Đã kiểm chứng từng bước bằng findMinimalCover và validateMinimalCover; rubric là công cụ tự đối chiếu."
+    }
+  }
+]

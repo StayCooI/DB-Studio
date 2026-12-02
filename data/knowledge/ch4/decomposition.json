@@ -21,7 +21,9 @@
     "Nêu đủ 3 tính chất mong muốn của một phép tách chuẩn: bảo toàn thuộc tính, bảo toàn thông tin (không mất mát) và bảo toàn phụ thuộc hàm.",
     "Nhận biết được khi nào một phép tách làm mất thuộc tính hoặc không thể khôi phục lại dữ liệu ban đầu bằng phép kết nối tự nhiên."
   ],
-  "prerequisites": ["k-ch4-fd"],
+  "prerequisites": [
+    "k-ch4-fd"
+  ],
   "intuitiveExplanation": "Để hết dư thừa và hết dị thường dữ liệu ở một bảng lớn, ta phải **tách** bảng đó thành nhiều bảng nhỏ hơn (giống như tách bảng `Suppliers` thành `Supp` và `Supply`).\n\nNhưng tách bừa bãi sẽ gây ra thảm họa: hoặc rơi rụng mất cột dữ liệu, hoặc khi `JOIN` các bảng con lại thì sinh ra hàng triệu dòng \"ma\" sai lệch, hoặc làm mất đi các ràng buộc kiểm tra tính đúng đắn của dữ liệu. Vì thế mọi phép tách đều phải được kiểm định qua 3 tiêu chí vàng: **đủ cột (bảo toàn thuộc tính)**, **nối lại không sai lệch (không mất mát thông tin)** và **giữ nguyên ràng buộc (bảo toàn PTH)**.",
   "formalDefinition": {
     "text": "Cho lược đồ quan hệ $R(U)$ với tập thuộc tính $U = \\{A_1, A_2, \\dots, A_n\\}$. Một **phép tách** của $R(U)$ là tập các lược đồ quan hệ con $\\rho = \\{R_1(U_1), R_2(U_2), \\dots, R_k(U_k)\\}$ thỏa mãn:\n1. Mỗi $U_i \\subseteq U$ và $U_i \\neq \\emptyset$.\n2. **Bảo toàn thuộc tính (Attribute preservation)**:\n$$U = U_1 \\cup U_2 \\cup \\dots \\cup U_k$$\n\nHai yêu cầu chất lượng bổ sung trên tập phụ thuộc hàm $F$:\n- **Không mất mát thông tin (Lossless join)**: mọi quan hệ hợp lệ $r$ trên $R$ đều khôi phục chính xác qua kết nối tự nhiên các hình chiếu.\n- **Bảo toàn phụ thuộc hàm (Dependency preservation)**: hợp hình chiếu các PTH trên từng $R_i$ vẫn suy diễn đủ $F^+$.",
@@ -94,20 +96,34 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [32],
+      "pages": [
+        32
+      ],
       "contentType": "slide_course",
       "note": "Mục đích và yêu cầu phép tách."
     },
     {
       "materialId": "slide-hust-08-norm",
       "title": "08_Normalization.pdf (Slide it3090(e))",
-      "pages": [19, 20, 21],
+      "pages": [
+        19,
+        20,
+        21
+      ],
       "contentType": "supplementary",
       "note": "3 tính chất phép tách và ví dụ Learn(student_id, ..., result)."
     }
   ],
-  "relatedTopicIds": ["k-ch4-lossless-join", "k-ch4-chase", "k-ch4-dep-preservation"],
-  "relatedQuestionIds": [],
+  "relatedTopicIds": [
+    "k-ch4-lossless-join",
+    "k-ch4-chase",
+    "k-ch4-dep-preservation"
+  ],
+  "relatedQuestionIds": [
+    "ch4-slide-c4-b9c",
+    "ch4-slide-c4-b10b",
+    "ch4-syn-bcnf-adv"
+  ],
   "verification": {
     "status": "verified",
     "method": "manual",

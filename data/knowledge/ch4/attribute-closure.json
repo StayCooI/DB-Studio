@@ -22,7 +22,10 @@
     "Vận dụng Bổ đề $X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F$ để kiểm tra nhanh một PTH có suy diễn được từ $F$ hay không.",
     "Giải thành thạo dạng bài GK2 sắp xếp các tập bao đóng $V_1, V_2, V_3, V_4$ theo số lượng thuộc tính tăng dần hoặc giảm dần."
   ],
-  "prerequisites": ["k-ch4-fd", "k-ch4-armstrong"],
+  "prerequisites": [
+    "k-ch4-fd",
+    "k-ch4-armstrong"
+  ],
   "intuitiveExplanation": "Hãy hình dung bạn xuất phát với một túi thuộc tính ban đầu $X$. Tập phụ thuộc hàm $F$ giống như các \"quy tắc mở khóa\": hễ trong túi của bạn đã có đủ toàn bộ vế trái $Y$ của một quy tắc $Y \\to Z \\in F$, bạn được phép bỏ thêm toàn bộ vế phải $Z$ vào túi.\n\nBạn cứ duyệt qua lại các quy tắc trong $F$ cho đến khi không còn nhặt thêm được thuộc tính mới nào nữa (hoặc túi đã đầy toàn bộ tập $U$). Tập cuối cùng trong túi chính là **bao đóng** $X^+_F$. Nhờ bao đóng, ta không bao giờ phải tính $F^+$ khổng lồ mà vẫn kiểm tra được $X \\to Y \\in F^+$ chỉ trong vài giây.",
   "formalDefinition": {
     "text": "Cho lược đồ quan hệ $R(U)$, $F$ là tập phụ thuộc hàm trên $U$ và $X \\subseteq U$. **Bao đóng của tập thuộc tính $X$ đối với $F$**, ký hiệu $X^+_F$ (hay viết gọn $X^+$), là tập tất cả các thuộc tính trong $U$ được xác định hàm bởi $X$ thông qua $F$:\n$$X^+_F = \\{A \\in U \\mid X \\to A \\in F^+\\}$$\n\n**Bổ đề cơ bản**:\n$$X \\to Y \\in F^+ \\iff Y \\subseteq X^+_F$$",
@@ -76,15 +79,57 @@
       "problem": "Cho $R(U)$ với $U = \\{A, B, C, D, E, F\\}$ và $F = \\{AB \\to C,\\ BC \\to AD,\\ D \\to E,\\ CF \\to B\\}$. Hãy tính $(AB)^+$ và $(CD)^+$.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D", "E", "F"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
         "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["B", "C"], "rhs": ["A", "D"] },
-          { "lhs": ["D"], "rhs": ["E"] },
-          { "lhs": ["C", "F"], "rhs": ["B"] }
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "B",
+              "C"
+            ],
+            "rhs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "C",
+              "F"
+            ],
+            "rhs": [
+              "B"
+            ]
+          }
         ]
       },
-      "targetSet": ["A", "B"],
+      "targetSet": [
+        "A",
+        "B"
+      ],
       "steps": [
         "**Tính $(AB)^+$**:",
         "- $X^{(0)} = \\{A, B\\}$.",
@@ -108,12 +153,51 @@
       "problem": "Cho $R(A, B, C, D, E, G, H)$ và $F = \\{A \\to C,\\ BC \\to D,\\ D \\to E,\\ AE \\to GH\\}$. Đặt $V_1 = (D)^+$, $V_2 = (B)^+$, $V_3 = (AB)^+$, $V_4 = (AD)^+$. Hãy sắp xếp $V_1, V_2, V_3, V_4$ theo số lượng thuộc tính **giảm dần**.",
       "relation": {
         "name": "R",
-        "attributes": ["A", "B", "C", "D", "E", "G", "H"],
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "G",
+          "H"
+        ],
         "fds": [
-          { "lhs": ["A"], "rhs": ["C"] },
-          { "lhs": ["B", "C"], "rhs": ["D"] },
-          { "lhs": ["D"], "rhs": ["E"] },
-          { "lhs": ["A", "E"], "rhs": ["G", "H"] }
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "B",
+              "C"
+            ],
+            "rhs": [
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "E"
+            ],
+            "rhs": [
+              "G",
+              "H"
+            ]
+          }
         ]
       },
       "steps": [
@@ -170,44 +254,166 @@
     {
       "materialId": "slide-khang-c4",
       "title": "Co so du lieu C4.pdf (Slide thầy Khang)",
-      "pages": [12, 13, 14, 15, 16, 53],
+      "pages": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        53
+      ],
       "contentType": "slide_course",
       "note": "Định nghĩa X⁺, Thuật toán 1, Ví dụ p.15, Bổ đề p.16, Bài 4–5 p.53."
     },
     {
       "materialId": "exam-khang-gk",
       "title": "Database - giữa kì thầy Khang.pdf",
-      "pages": [4, 5],
+      "pages": [
+        4,
+        5
+      ],
       "contentType": "exam_scope",
       "note": "Trọng tâm Câu 1 (tính X⁺) và Câu 3 (so sánh lực lượng bao đóng)."
     }
   ],
-  "relatedTopicIds": ["k-ch4-armstrong", "k-ch4-candidate-keys", "k-ch4-equivalence"],
-  "relatedQuestionIds": ["demo-ch4-closure"],
+  "relatedTopicIds": [
+    "k-ch4-armstrong",
+    "k-ch4-candidate-keys",
+    "k-ch4-equivalence"
+  ],
+  "relatedQuestionIds": [
+    "ch4-khang-p4-q1",
+    "ch4-khang-p4-q2",
+    "ch4-khang-p4-q3",
+    "ch4-khang-p4-q7",
+    "ch4-khang-p5-q1",
+    "ch4-khang-p5-q2",
+    "ch4-khang-p5-q3",
+    "ch4-khang-p5-q7",
+    "ch4-khang-2021-2-q1a",
+    "ch4-slide-c4-b3",
+    "ch4-slide-c4-b4",
+    "ch4-slide-c4-b5a",
+    "ch4-slide-c4-b5b",
+    "ch4-slide-c4-b6",
+    "ch4-phuong-20252-d2-q4",
+    "ch4-phuong-20232-q2a",
+    "ch4-trinh-2025-teste-q2a",
+    "ch4-syn-closure-basic",
+    "ch4-syn-closure-exam",
+    "ch4-syn-closure-adv",
+    "ch4-syn-card-basic",
+    "ch4-syn-card-exam",
+    "ch4-syn-card-adv"
+  ],
   "interactiveDemo": {
     "kind": "closure",
     "presets": [
       {
         "label": "Slide C4 trang 15: R(ABCDEF), tính (AB)+",
-        "attributes": ["A", "B", "C", "D", "E", "F"],
-        "fds": [
-          { "lhs": ["A", "B"], "rhs": ["C"] },
-          { "lhs": ["B", "C"], "rhs": ["A", "D"] },
-          { "lhs": ["D"], "rhs": ["E"] },
-          { "lhs": ["C", "F"], "rhs": ["B"] }
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
         ],
-        "targetSet": ["A", "B"]
+        "fds": [
+          {
+            "lhs": [
+              "A",
+              "B"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "B",
+              "C"
+            ],
+            "rhs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "C",
+              "F"
+            ],
+            "rhs": [
+              "B"
+            ]
+          }
+        ],
+        "targetSet": [
+          "A",
+          "B"
+        ]
       },
       {
         "label": "Ví dụ mở rộng: R(ABCDEGH), tính (AD)+",
-        "attributes": ["A", "B", "C", "D", "E", "G", "H"],
-        "fds": [
-          { "lhs": ["A"], "rhs": ["C"] },
-          { "lhs": ["B", "C"], "rhs": ["D"] },
-          { "lhs": ["D"], "rhs": ["E"] },
-          { "lhs": ["A", "E"], "rhs": ["G", "H"] }
+        "attributes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "G",
+          "H"
         ],
-        "targetSet": ["A", "D"]
+        "fds": [
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "B",
+              "C"
+            ],
+            "rhs": [
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "D"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "A",
+              "E"
+            ],
+            "rhs": [
+              "G",
+              "H"
+            ]
+          }
+        ],
+        "targetSet": [
+          "A",
+          "D"
+        ]
       }
     ]
   },

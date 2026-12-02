@@ -447,6 +447,11 @@ export interface EngineLosslessJoinQuestion extends BaseQuestion {
   decomposition: string[][];
   method: 'chase_algorithm_5' | 'binary_theorem';
   rowNumberRequirement?: ChaseRowRequirement;
+  sampleTableData?: {
+    columns: string[];
+    rows: string[][];
+    caption?: string;
+  };
   answer?: {
     isLossless: boolean;
     allARowNumbers1Based?: number[];

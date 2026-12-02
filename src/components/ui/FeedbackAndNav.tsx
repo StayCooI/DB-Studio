@@ -44,7 +44,9 @@ export function SourceLabel({ source }: SourceLabelProps) {
     parts.length > 0
       ? parts.join(' / ')
       : isDemo
-        ? 'Mẫu minh họa Phase 1'
+        ? source.derivedFrom
+          ? 'Biến thể tự biên soạn'
+          : 'Mẫu minh họa Phase 1'
         : source.note ?? 'Chưa rõ nguồn';
 
   return (
