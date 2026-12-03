@@ -1,0 +1,52 @@
+[
+  {
+    "id": "release starts",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "id": "N nav has 7 GK2 items, no SQL Lab",
+    "ok": true,
+    "d": "Lộ trình | Luyện tập | Kiến thức | Thi thử | Sổ tay lỗi sai | Cheat Sheet | Cài đặt"
+  },
+  {
+    "id": "N direct #/sql shows clear scope notice (no MySQL requirement, no error)",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "id": "Settings shows edition+version",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "id": "Q settings data dir is isolated test dir",
+    "ok": true,
+    "d": "/var/folders/8p/25j0dhwx03zd7w01v7l_mtpw0000gn/T/dbs-browser 19WDjy/data"
+  },
+  {
+    "id": "M update banner shows versions, notes, stop-old guidance",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "id": "P zero external (cloud) requests while studying",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "id": "no console/page errors",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "id": "B starts after A deleted",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "id": "G/F new folder + different browser (Firefox) restores progress from old version",
+    "ok": true,
+    "d": ""
+  }
+]

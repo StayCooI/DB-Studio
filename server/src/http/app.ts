@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import http, { type HttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import path from 'node:path';
-import type {
-  DataServiceHealthResponse,
-  DataSessionResponse,
+import process from 'node:process';
+import {
+  APP_VERSION,
+  type DataServiceHealthResponse,
+  type DataSessionResponse,
 } from '../../../shared/localDataContract.ts';
+import { checkGitHubUpdates } from '../../../shared/updateChecker.ts';
 import { BackupValidationError } from '../backupUtils.ts';
 import type { DataServiceConfig } from '../config.ts';
 import { ensurePrivatePermissions } from '../paths.ts';
@@ -126,6 +129,19 @@ export function buildDataServiceServer(
 
     if (method === 'GET' && pathname === '/api/data/v1/bootstrap') {
       sendJson(res, 200, repository.getBootstrap());
+      return;
+    }
+
+    if (method === 'GET' && pathname === '/api/data/v1/updates/check') {
+      const updateResult = await checkGitHubUpdates({
+        currentVersion: APP_VERSION,
+        platform: config.paths.platform,
+        arch: process.arch,
+        repoSlug: config.updateRepoSlug,
+        apiUrlOverride: config.updateApiUrl,
+        timeoutMs: 3500,
+      });
+      sendJson(res, 200, updateResult);
       return;
     }
 

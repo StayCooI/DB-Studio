@@ -1,0 +1,22 @@
+DB Studio — GK2 Edition (v0.1.0)
+Thông báo giấy phép phần mềm bên thứ ba (Third-Party Notices)
+==================================================================
+
+1. Node.js Runtime (v24.22.3)
+   Giấy phép: MIT License (xem toàn văn tại runtime/NODE_LICENSE.txt,
+   bao gồm giấy phép của V8, SQLite, OpenSSL, libuv, zlib, v.v.).
+   Nguồn chính thức: https://nodejs.org/dist/v24.22.3/
+
+2. Thư viện giao diện & ứng dụng (đã đóng gói trong bản build frontend):
+   - React & React DOM (v19.0.0) — MIT License
+     Copyright (c) Meta Platforms, Inc. and affiliates.
+   - Dexie (v4.0.11) — Apache License 2.0
+     Copyright (c) David Fahlander
+   - KaTeX (v0.16.21) — MIT License
+     Copyright (c) 2013-2020 Khan Academy and other contributors
+   - Lucide React (v0.483.0) — ISC License
+     Copyright (c) Lucide Contributors
+   - Fontsource Fonts:
+     * @fontsource/be-vietnam-pro — SIL Open Font License 1.1 / MIT
+     * @fontsource/lora — SIL Open Font License 1.1 / MIT
+     * @fontsource/jetbrains-mono — SIL Open Font License 1.1 / MIT

@@ -13,6 +13,7 @@ import type {
   RecordMistakeRequest,
   SyncConflict,
   SyncStatus,
+  UpdateCheckResult,
 } from '@shared/localDataContract';
 import type {
   LessonProgressRecord,
@@ -39,6 +40,8 @@ export interface PersistentStorageSnapshot {
   pendingCount: number;
   conflicts: SyncConflict[];
   clientId: string;
+  runtimePlatform: string | null;
+  runtimeArch: string | null;
   dataDir: string | null;
   dbFilePath: string | null;
   backupsDir: string | null;
@@ -61,12 +64,17 @@ export interface OutboxPersistence {
     conflicts: SyncConflict[];
   }>;
   saveMeta(meta: CacheMetaState): Promise<void>;
-  putPendingOp(op: PendingOutboxOp, meta?: CacheMetaState): Promise<void>;
-  deletePendingOp(opKey: string, expectedOpSeq?: number): Promise<void>;
+  putPendingOp(
+    op: PendingOutboxOp,
+    meta?: CacheMetaState,
+    options?: { allowCrossTabOverwrite?: boolean },
+  ): Promise<void>;
+  deletePendingOp(opKey: string, expectedOpSeq?: number, expectedOpId?: string): Promise<void>;
   commitConflictAndClearPending(
     opKey: string,
     expectedOpSeq: number | undefined,
     conflict: SyncConflict,
+    expectedOpId?: string,
   ): Promise<void>;
   putConflict(conflict: SyncConflict): Promise<void>;
   deleteConflict(conflictId: string): Promise<void>;
@@ -140,33 +148,65 @@ class DexieOutboxPersistence implements OutboxPersistence {
 
   async saveMeta(meta: CacheMetaState): Promise<void> {
     if (!isIndexedDbAvailable()) return;
-    await cacheDb.cacheMeta.put(meta);
+    await cacheDb.transaction('rw', [cacheDb.cacheMeta], async () => {
+      const existing = await cacheDb.cacheMeta.get(meta.key);
+      const mergedLastOpSeq = Math.max(existing?.lastOpSeq ?? 0, meta.lastOpSeq ?? 0);
+      await cacheDb.cacheMeta.put({
+        ...meta,
+        lastOpSeq: mergedLastOpSeq,
+      });
+    });
   }
 
-  async putPendingOp(op: PendingOutboxOp, meta?: CacheMetaState): Promise<void> {
+  async putPendingOp(
+    op: PendingOutboxOp,
+    meta?: CacheMetaState,
+    options: { allowCrossTabOverwrite?: boolean } = {},
+  ): Promise<void> {
     if (!isIndexedDbAvailable()) return;
     await cacheDb.transaction('rw', [cacheDb.pendingOps, cacheDb.cacheMeta], async () => {
       const existing = await cacheDb.pendingOps.get(op.opKey);
-      if (
-        existing &&
-        existing.opSeq !== undefined &&
-        op.opSeq !== undefined &&
-        existing.opSeq > op.opSeq
-      ) {
-        return;
+      if (existing) {
+        const sameTab = !existing.tabId || !op.tabId || existing.tabId === op.tabId;
+        if (
+          sameTab &&
+          existing.opSeq !== undefined &&
+          op.opSeq !== undefined &&
+          existing.opSeq > op.opSeq
+        ) {
+          return;
+        }
+        if (!sameTab && options.allowCrossTabOverwrite === false) {
+          return;
+        }
       }
       await cacheDb.pendingOps.put(op);
       if (meta) {
-        await cacheDb.cacheMeta.put(meta);
+        const existingMeta = await cacheDb.cacheMeta.get(meta.key);
+        await cacheDb.cacheMeta.put({
+          ...meta,
+          lastOpSeq: Math.max(existingMeta?.lastOpSeq ?? 0, meta.lastOpSeq ?? 0, op.opSeq ?? 0),
+        });
       }
     });
   }
 
-  async deletePendingOp(opKey: string, expectedOpSeq?: number): Promise<void> {
+  async deletePendingOp(
+    opKey: string,
+    expectedOpSeq?: number,
+    expectedOpId?: string,
+  ): Promise<void> {
     if (!isIndexedDbAvailable()) return;
     await cacheDb.transaction('rw', [cacheDb.pendingOps], async () => {
       const existing = await cacheDb.pendingOps.get(opKey);
       if (!existing) return;
+      if (
+        expectedOpId !== undefined &&
+        existing.opId !== undefined &&
+        existing.opId !== expectedOpId
+      ) {
+        return;
+      }
       if (
         expectedOpSeq !== undefined &&
         existing.opSeq !== undefined &&
@@ -182,10 +222,19 @@ class DexieOutboxPersistence implements OutboxPersistence {
     opKey: string,
     expectedOpSeq: number | undefined,
     conflict: SyncConflict,
+    expectedOpId?: string,
   ): Promise<void> {
     if (!isIndexedDbAvailable()) return;
     await cacheDb.transaction('rw', [cacheDb.pendingOps, cacheDb.conflicts], async () => {
       const existing = await cacheDb.pendingOps.get(opKey);
+      if (
+        existing &&
+        expectedOpId !== undefined &&
+        existing.opId !== undefined &&
+        existing.opId !== expectedOpId
+      ) {
+        throw new Error('NEWER_OP_QUEUED');
+      }
       if (
         existing &&
         expectedOpSeq !== undefined &&
@@ -277,6 +326,7 @@ export class PersistentStorageManager {
   private readonly client: DataServiceClient;
   private readonly outbox: OutboxPersistence;
   readonly clientId: string;
+  readonly tabId: string = generateClientToken();
 
   private listeners = new Set<(state: PersistentStorageSnapshot) => void>();
   private state: PersistentStorageSnapshot;
@@ -305,6 +355,8 @@ export class PersistentStorageManager {
       pendingCount: 0,
       conflicts: [],
       clientId: this.clientId,
+      runtimePlatform: null,
+      runtimeArch: null,
       dataDir: null,
       dbFilePath: null,
       backupsDir: null,
@@ -520,6 +572,8 @@ export class PersistentStorageManager {
     this.emit({
       initialized: true,
       data: mergedData,
+      runtimePlatform: bootstrap.runtimePlatform ?? this.state.runtimePlatform,
+      runtimeArch: bootstrap.runtimeArch ?? this.state.runtimeArch,
       dataDir: bootstrap.dataDir,
       dbFilePath: bootstrap.dbFilePath,
       backupsDir: bootstrap.backupsDir,
@@ -703,12 +757,17 @@ export class PersistentStorageManager {
     conflict: SyncConflict,
   ): Promise<boolean> {
     const expectedSeq = op.opSeq;
+    const expectedId = op.opId;
     try {
       await this.enqueuePersistTask(() =>
-        this.outbox.commitConflictAndClearPending(op.opKey, expectedSeq, conflict),
+        this.outbox.commitConflictAndClearPending(op.opKey, expectedSeq, conflict, expectedId),
       );
       const currentPending = this.pendingOps.get(op.opKey);
-      if (currentPending && expectedSeq !== undefined && currentPending.opSeq !== expectedSeq) {
+      if (
+        currentPending &&
+        ((expectedId !== undefined && currentPending.opId !== expectedId) ||
+          (expectedSeq !== undefined && currentPending.opSeq !== expectedSeq))
+      ) {
         // Newer edit queued while IDB transaction was running; keep newer op!
         return false;
       }
@@ -917,6 +976,8 @@ export class PersistentStorageManager {
     this.nextOpSeq += 1;
     const assignedOp: PendingOutboxOp = {
       ...op,
+      opId: op.opId ?? generateClientToken(),
+      tabId: this.tabId,
       opSeq,
       datasetEpoch: op.datasetEpoch ?? this.datasetEpoch,
     };
@@ -998,24 +1059,35 @@ export class PersistentStorageManager {
             continue;
           }
           const liveOp = this.pendingOps.get(queuedOp.opKey);
-          if (!liveOp || liveOp.opSeq !== queuedOp.opSeq) {
+          if (
+            !liveOp ||
+            liveOp.opSeq !== queuedOp.opSeq ||
+            (queuedOp.opId !== undefined && liveOp.opId !== queuedOp.opId)
+          ) {
             continue;
           }
 
           const sentOpSeq = liveOp.opSeq;
+          const sentOpId = liveOp.opId;
+          const isSameInFlightOp = (candidate: PendingOutboxOp | undefined) =>
+            Boolean(
+              candidate &&
+                candidate.opSeq === sentOpSeq &&
+                (sentOpId === undefined || candidate.opId === sentOpId),
+            );
           try {
             const dispatched = await this.dispatchSingleOp(liveOp, keepalive);
             const currentPending = this.pendingOps.get(liveOp.opKey);
 
             if (!currentPending) {
               // No-op
-            } else if (currentPending.opSeq === sentOpSeq) {
+            } else if (isSameInFlightOp(currentPending)) {
               try {
                 await this.enqueuePersistTask(() =>
-                  this.outbox.deletePendingOp(liveOp.opKey, sentOpSeq),
+                  this.outbox.deletePendingOp(liveOp.opKey, sentOpSeq, sentOpId),
                 );
                 const afterDelete = this.pendingOps.get(liveOp.opKey);
-                if (afterDelete && afterDelete.opSeq === sentOpSeq) {
+                if (isSameInFlightOp(afterDelete)) {
                   this.pendingOps.delete(liveOp.opKey);
                 } else if (afterDelete) {
                   await this.rebasePendingOpAndPersist(
@@ -1049,7 +1121,7 @@ export class PersistentStorageManager {
                 const details = err.details ?? {};
                 const currentPending = this.pendingOps.get(liveOp.opKey);
 
-                if (currentPending && currentPending.opSeq !== sentOpSeq) {
+                if (currentPending && !isSameInFlightOp(currentPending)) {
                   // A is obsolete; newer op B is queued — NEVER delete B!
                   // Let B flush next (preserving B.payload cleanly for save or conflict).
                   continue;
@@ -1088,7 +1160,7 @@ export class PersistentStorageManager {
 
                 if (
                   currentPending &&
-                  currentPending.opSeq !== sentOpSeq &&
+                  !isSameInFlightOp(currentPending) &&
                   actualEpoch &&
                   currentPending.datasetEpoch === actualEpoch
                 ) {
@@ -1140,16 +1212,16 @@ export class PersistentStorageManager {
                   err.code === 'EXAM_ALREADY_SUBMITTED')
               ) {
                 const currentPending = this.pendingOps.get(liveOp.opKey);
-                if (currentPending && currentPending.opSeq !== sentOpSeq) {
+                if (currentPending && !isSameInFlightOp(currentPending)) {
                   // Never delete a newer queued op when an old request returns an active-exam conflict
                   continue;
                 }
                 try {
                   await this.enqueuePersistTask(() =>
-                    this.outbox.deletePendingOp(liveOp.opKey, sentOpSeq),
+                    this.outbox.deletePendingOp(liveOp.opKey, sentOpSeq, sentOpId),
                   );
                   const afterDel = this.pendingOps.get(liveOp.opKey);
-                  if (afterDel && afterDel.opSeq === sentOpSeq) {
+                  if (isSameInFlightOp(afterDel)) {
                     this.pendingOps.delete(liveOp.opKey);
                   }
                 } catch (persistErr) {
@@ -1244,7 +1316,9 @@ export class PersistentStorageManager {
 
     const metaSnapshot = this.buildCacheMeta();
     try {
-      await this.enqueuePersistTask(() => this.outbox.putPendingOp(rebased, metaSnapshot));
+      await this.enqueuePersistTask(() =>
+        this.outbox.putPendingOp(rebased, metaSnapshot, { allowCrossTabOverwrite: false }),
+      );
     } catch (err) {
       const msg =
         err instanceof Error ? err.message : 'Không thể cập nhật baseRevision xuống IndexedDB.';
@@ -2025,8 +2099,53 @@ export class PersistentStorageManager {
         }
 
         // Wait for DB confirmation BEFORE modifying any local cache, theme, or outbox!
-        const res = await this.client.importBackup({ envelope, mode, confirmReplace });
-        const bootstrap = await this.client.getBootstrap();
+        const importToken = generateClientToken();
+        const beforeReplaceEpoch = this.datasetEpoch;
+        let res: BackupImportResponse | null = null;
+        let committedBootstrap: DataBootstrapResponse | null = null;
+
+        try {
+          res = await this.client.importBackup({
+            envelope,
+            mode,
+            confirmReplace,
+            importToken,
+            expectedDatasetEpoch: beforeReplaceEpoch,
+          });
+        } catch (err) {
+          // Reconcile lost-response case: server may have committed replace import before HTTP dropped
+          if (err instanceof DataServiceApiError && err.status === 0) {
+            try {
+              const probe = await this.client.getBootstrap();
+              if (probe.lastReplaceImportToken === importToken) {
+                committedBootstrap = probe;
+                res = probe.lastReplaceImportResult
+                  ? { ...probe.lastReplaceImportResult, alreadyCommitted: true }
+                  : {
+                      importedAt: Date.now(),
+                      mode: 'replace',
+                      counts: {
+                        inserted: {},
+                        updated: {},
+                        mergedHistoryEntries: 0,
+                        skipped: {},
+                      },
+                      preservedUnknownIdsCount: 0,
+                      datasetEpoch: probe.datasetEpoch,
+                      alreadyCommitted: true,
+                    };
+              } else {
+                throw err;
+              }
+            } catch {
+              throw err;
+            }
+          } else {
+            throw err;
+          }
+        }
+
+        const bootstrap = committedBootstrap ?? (await this.client.getBootstrap());
 
         for (const timer of this.debounceTimers.values()) {
           globalThis.clearTimeout(timer);
@@ -2186,5 +2305,9 @@ export class PersistentStorageManager {
     } finally {
       this.destructiveInFlight = false;
     }
+  }
+
+  async checkForUpdates(): Promise<UpdateCheckResult> {
+    return await this.client.checkForUpdates();
   }
 }

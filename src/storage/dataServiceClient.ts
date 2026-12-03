@@ -16,6 +16,7 @@ import {
   type ResetDataRequest,
   type ResetDataResponse,
   type SaveRecordResponse,
+  type UpdateCheckResult,
 } from '@shared/localDataContract';
 import type {
   LessonProgressRecord,
@@ -28,10 +29,15 @@ import type {
 const DEFAULT_DATA_SERVICE_URL = `http://127.0.0.1:${DATA_SERVICE_DEFAULT_PORT}`;
 
 export function resolveDataServiceBaseUrl(): string {
-  const configured =
-    typeof import.meta !== 'undefined' && import.meta.env
-      ? import.meta.env.VITE_DATA_SERVICE_URL
+  const runtimeOverride =
+    typeof window !== 'undefined'
+      ? (window as Window & { __DBSTUDIO_DATA_SERVICE_URL__?: string }).__DBSTUDIO_DATA_SERVICE_URL__
       : undefined;
+  const configured =
+    runtimeOverride ||
+    (typeof import.meta !== 'undefined' && import.meta.env
+      ? import.meta.env.VITE_DATA_SERVICE_URL
+      : undefined);
   return (configured && configured.trim() ? configured.trim() : DEFAULT_DATA_SERVICE_URL).replace(
     /\/+$/,
     '',
@@ -382,6 +388,13 @@ export class DataServiceClient {
       method: 'POST',
       body: JSON.stringify(payload),
       timeoutMs: 15_000,
+    });
+  }
+
+  async checkForUpdates(): Promise<UpdateCheckResult> {
+    return await this.authedRequest<UpdateCheckResult>('/api/data/v1/updates/check', {
+      method: 'GET',
+      timeoutMs: 5_000,
     });
   }
 }

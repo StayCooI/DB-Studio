@@ -6,7 +6,11 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-export const REPO_ROOT = path.resolve(__dirname, '..', '..');
+export const REPO_ROOT = process.env.DBSTUDIO_APP_ROOT
+  ? path.resolve(process.env.DBSTUDIO_APP_ROOT)
+  : path.basename(__dirname) === 'app'
+    ? path.resolve(__dirname, '..')
+    : path.resolve(__dirname, '..', '..');
 
 export const DATA_DIR_FOLDER_NAME = 'DBStudio';
 export const SQLITE_FILENAME = 'learning-data.sqlite';

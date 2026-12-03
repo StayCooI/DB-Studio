@@ -2,6 +2,7 @@ import { Buffer } from 'node:buffer';
 import fs from 'node:fs';
 import type { IncomingMessage } from 'node:http';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   MAX_BACKUP_BYTES,
   type BackupImportRequest,
@@ -516,6 +517,8 @@ export function validateBackupImportRequest(raw: unknown): BackupImportRequest {
     envelope: obj.envelope,
     mode,
     confirmReplace: typeof obj.confirmReplace === 'boolean' ? obj.confirmReplace : false,
+    importToken: asOptionalEpochOrToken(obj.importToken, 'importToken'),
+    expectedDatasetEpoch: asOptionalEpochOrToken(obj.expectedDatasetEpoch, 'expectedDatasetEpoch'),
   };
 }
 
@@ -537,6 +540,29 @@ export function loadKnownContentIds(): {
   const lessonIds = new Set<string>();
 
   try {
+    const currentDir = path.dirname(fileURLToPath(import.meta.url));
+    const packagedKnownPaths = [
+      path.join(currentDir, 'known-content-ids.json'),
+      path.join(REPO_ROOT, 'app', 'known-content-ids.json'),
+    ];
+    for (const knownPath of packagedKnownPaths) {
+      if (fs.existsSync(knownPath)) {
+        const parsed = JSON.parse(fs.readFileSync(knownPath, 'utf8')) as {
+          theoryQuestionIds?: string[];
+          sqlQuestionIds?: string[];
+          lessonArticleIds?: string[];
+        };
+        cachedKnownIds = {
+          theoryQuestionIds: Array.isArray(parsed.theoryQuestionIds)
+            ? parsed.theoryQuestionIds
+            : [],
+          sqlQuestionIds: Array.isArray(parsed.sqlQuestionIds) ? parsed.sqlQuestionIds : [],
+          lessonArticleIds: Array.isArray(parsed.lessonArticleIds) ? parsed.lessonArticleIds : [],
+        };
+        return cachedKnownIds;
+      }
+    }
+
     const ch4IndexPath = path.join(REPO_ROOT, 'data', 'questions', 'ch4', 'index.json');
     if (fs.existsSync(ch4IndexPath)) {
       const idx = JSON.parse(fs.readFileSync(ch4IndexPath, 'utf8')) as {

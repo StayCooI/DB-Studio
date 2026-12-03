@@ -80,7 +80,21 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(assetPath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  const content = fs.readFileSync(assetPath);
+  let content = fs.readFileSync(assetPath);
+  const dataPortOverride = process.env.DBSTUDIO_DATA_PORT?.trim();
+  if (
+    assetPath.endsWith(`${path.sep}index.html`) &&
+    dataPortOverride &&
+    /^\d+$/.test(dataPortOverride) &&
+    dataPortOverride !== '3101'
+  ) {
+    const html = content.toString('utf8');
+    const injected = html.replace(
+      '</head>',
+      `<script>window.__DBSTUDIO_DATA_SERVICE_URL__="http://127.0.0.1:${dataPortOverride}";</script></head>`,
+    );
+    content = Buffer.from(injected, 'utf8');
+  }
   res.writeHead(200, {
     'Content-Type': contentType,
     'Content-Length': String(content.length),

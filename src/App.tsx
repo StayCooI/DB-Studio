@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import rawSqlQuestions from '@data/sql/phase1-demo.json';
+import type { UpdateCheckResult } from '@shared/localDataContract';
+import { shouldRunDailyUpdateCheck } from '@shared/updateChecker';
+import { RELEASE_PROFILE } from '@/config/releaseProfile';
 import { KNOWLEDGE_ARTICLES } from '@/data/knowledgeLibrary';
 import {
   CH4_BY_ID,
@@ -53,6 +56,7 @@ import { MockExamScreen } from '@/features/mock-exam/MockExamScreen';
 import { MistakeNotebookScreen } from '@/features/mistakes/MistakeNotebookScreen';
 import { CheatSheetScreen } from '@/features/cheat-sheet/CheatSheetScreen';
 import { SettingsScreen } from '@/features/settings/SettingsScreen';
+import { Button } from '@/components/ui/Button';
 
 const THEORY_QUESTIONS: Chapter4Question[] = CH4_VERIFIED_QUESTIONS;
 const SQL_QUESTIONS = rawSqlQuestions as SqlDemoQuestion[];
@@ -109,7 +113,10 @@ export function App() {
     KNOWLEDGE_ARTICLES[0]?.id ?? '',
   );
   const [returnToPracticeFromLibrary, setReturnToPracticeFromLibrary] = useState(false);
+  const [updateCheckResult, setUpdateCheckResult] = useState<UpdateCheckResult | null>(null);
+  const [checkingUpdates, setCheckingUpdates] = useState(false);
   const appliedInitialFilterRef = useRef(false);
+  const autoUpdateCheckedRef = useRef(false);
 
   useEffect(() => {
     const unsub = storage.subscribe(setStorageState);
@@ -166,6 +173,7 @@ export function App() {
       ? prefs.studyStartDate
       : DEFAULT_STUDY_START_DATE;
   const cheatColumns: 1 | 2 = prefs.cheatColumns === 1 ? 1 : 2;
+  const autoCheckUpdates = prefs.autoCheckUpdates === true;
 
   const savedTheoryPref =
     typeof prefs.activeTheoryId === 'string' && CH4_BY_ID[prefs.activeTheoryId]
@@ -542,6 +550,78 @@ export function App() {
     [storage],
   );
 
+  const handleToggleAutoCheckUpdates = useCallback(
+    (enabled: boolean) => {
+      storage.savePreference('autoCheckUpdates', enabled, { force: true });
+    },
+    [storage],
+  );
+
+  const handleCheckForUpdates = useCallback(async () => {
+    setCheckingUpdates(true);
+    try {
+      const result = await storage.checkForUpdates();
+      setUpdateCheckResult(result);
+      try {
+        window.localStorage.setItem('dbstudio.lastUpdateCheckAt', String(result.checkedAt));
+      } catch {
+        // Ignore restricted localStorage
+      }
+      return result;
+    } catch {
+      const fallback: UpdateCheckResult = {
+        status: 'offline_or_unreachable',
+        currentVersion: RELEASE_PROFILE.version,
+        platform: storageState.runtimePlatform ?? 'unknown',
+        arch: storageState.runtimeArch ?? 'unknown',
+        targetLabel: null,
+        latestVersion: null,
+        releaseName: null,
+        releaseNotes: null,
+        releaseUrl: null,
+        assetName: null,
+        assetDownloadUrl: null,
+        assetSizeBytes: null,
+        publishedAt: null,
+        checkedAt: Date.now(),
+        message: 'Không thể kiểm tra cập nhật do Local Data Service chưa kết nối hoặc đang ngoại tuyến.',
+      };
+      setUpdateCheckResult(fallback);
+      return fallback;
+    } finally {
+      setCheckingUpdates(false);
+    }
+  }, [storage, storageState.runtimeArch, storageState.runtimePlatform]);
+
+  useEffect(() => {
+    if (
+      !storageState.initialized ||
+      storageState.syncStatus === 'offline' ||
+      storageState.syncStatus === 'connecting' ||
+      !autoCheckUpdates ||
+      autoUpdateCheckedRef.current
+    ) {
+      return;
+    }
+    let lastCheckedAt = 0;
+    try {
+      lastCheckedAt = Number(window.localStorage.getItem('dbstudio.lastUpdateCheckAt') || '0');
+    } catch {
+      lastCheckedAt = 0;
+    }
+    if (!shouldRunDailyUpdateCheck(lastCheckedAt)) {
+      autoUpdateCheckedRef.current = true;
+      return;
+    }
+    autoUpdateCheckedRef.current = true;
+    void handleCheckForUpdates();
+  }, [
+    autoCheckUpdates,
+    handleCheckForUpdates,
+    storageState.initialized,
+    storageState.syncStatus,
+  ]);
+
   const handleResetAllData = useCallback(
     async (options?: { discardPending?: boolean }) => {
       await storage.resetAllData(options);
@@ -600,7 +680,12 @@ export function App() {
       case 'roadmap':
         return { label: 'Lộ trình GK2 · Dữ liệu thực tế', tone: 'success' as const };
       case 'sql':
-        return { label: 'SQL Lab · Chưa khả dụng (ngoài phạm vi GK2)', tone: 'warning' as const };
+        return {
+          label: RELEASE_PROFILE.sqlLabEnabled
+            ? 'SQL Lab · Chế độ nháp'
+            : 'SQL Lab · Chưa mở trong GK2 Edition',
+          tone: 'neutral' as const,
+        };
       case 'cheat-sheet':
         return { label: 'Phiếu tra cứu A4 · Hỗ trợ in PDF', tone: 'neutral' as const };
       case 'settings':
@@ -610,10 +695,11 @@ export function App() {
 
   const isWorkspaceRoute =
     route === 'practice' ||
-    route === 'sql' ||
+    (route === 'sql' && RELEASE_PROFILE.sqlLabEnabled) ||
     route === 'mock-exam' ||
     route === 'library';
-  const supportsFocusMode = route === 'practice' || route === 'sql';
+  const supportsFocusMode =
+    route === 'practice' || (route === 'sql' && RELEASE_PROFILE.sqlLabEnabled);
 
   return (
     <AppShell
@@ -636,6 +722,11 @@ export function App() {
         onOpenStorageSettings: () => navigate('settings'),
       }}
       examLocked={isExamLocked}
+      updateAvailableVersion={
+        updateCheckResult?.status === 'update_available'
+          ? updateCheckResult.latestVersion
+          : null
+      }
     >
       {route === 'roadmap' && (
         <RoadmapScreen
@@ -680,15 +771,57 @@ export function App() {
         />
       )}
 
-      {route === 'sql' && (
-        <SqlWorkspace
-          questions={SQL_QUESTIONS}
-          activeQuestionId={activeSqlId}
-          onSelectQuestion={handleSelectSqlQuestion}
-          drafts={sqlDrafts}
-          onUpdateDraft={handleUpdateSqlDraft}
-        />
-      )}
+      {route === 'sql' &&
+        (RELEASE_PROFILE.sqlLabEnabled ? (
+          <SqlWorkspace
+            questions={SQL_QUESTIONS}
+            activeQuestionId={activeSqlId}
+            onSelectQuestion={handleSelectSqlQuestion}
+            drafts={sqlDrafts}
+            onUpdateDraft={handleUpdateSqlDraft}
+          />
+        ) : (
+          <div className="page-container">
+            <div className="page-header">
+              <div>
+                <h1>SQL Lab chưa mở trong bản GK2 Edition</h1>
+                <p className="page-subtitle">
+                  {RELEASE_PROFILE.editionName} (v{RELEASE_PROFILE.version}) tập trung trọn vẹn cho
+                  kỳ thi Giữa kỳ 2 (Chương 4) và không yêu cầu cài đặt MySQL.
+                </p>
+              </div>
+            </div>
+            <section
+              className="section-block"
+              style={{ maxWidth: 680, display: 'grid', gap: '0.85rem' }}
+            >
+              <p style={{ margin: 0, lineHeight: 1.7 }}>
+                Phân hệ <strong>SQL Lab (MySQL 8.4)</strong> và chấm bài thực hành SQL sẽ được phát
+                hành ở phiên bản tiếp theo. Trong bản GK2 Edition này, bạn có đầy đủ 91 câu hỏi Chương
+                4, 19 bài kiến thức, Thi thử GK2, Sổ tay lỗi sai và Cheat Sheet A4.
+              </p>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: 'var(--text-sm)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                Nếu bạn từng lưu bài nháp SQL ở phiên bản trước, dữ liệu nháp vẫn được giữ nguyên an
+                toàn trong kho dữ liệu cục bộ trên máy và trong các bản sao lưu{' '}
+                <code className="inline-code">.dbstudio</code>.
+              </p>
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                <Button variant="primary" onClick={() => navigate('practice')}>
+                  Đi tới Luyện tập GK2
+                </Button>
+                <Button variant="secondary" onClick={() => navigate('roadmap')}>
+                  Về Lộ trình học
+                </Button>
+              </div>
+            </section>
+          </div>
+        ))}
 
       {route === 'library' && (
         <KnowledgeLibraryScreen
@@ -763,6 +896,11 @@ export function App() {
           }
           onOpenConflicts={() => setConflictDialogOpen(true)}
           examLocked={isExamLocked}
+          updateCheckResult={updateCheckResult}
+          checkingUpdates={checkingUpdates}
+          autoCheckUpdates={autoCheckUpdates}
+          onCheckForUpdates={handleCheckForUpdates}
+          onToggleAutoCheckUpdates={handleToggleAutoCheckUpdates}
         />
       )}
 

@@ -9,7 +9,9 @@ import type {
 } from '../src/types/spec.ts';
 
 export const APP_IDENTITY = 'db-studio' as const;
-export const APP_VERSION = '0.2.0' as const;
+export const APP_EDITION_NAME = 'DB Studio — GK2 Edition' as const;
+export const APP_SHORT_EDITION = 'GK2 Edition' as const;
+export const APP_VERSION = '0.1.0' as const;
 
 export const DATA_SERVICE_DEFAULT_HOST = '127.0.0.1' as const;
 export const DATA_SERVICE_DEFAULT_PORT = 3101;
@@ -93,12 +95,16 @@ export interface DataSessionResponse {
 export interface DataBootstrapResponse {
   appIdentity: typeof APP_IDENTITY;
   appVersion: string;
+  runtimePlatform?: string;
+  runtimeArch?: string;
   schemaVersion: number;
   supportedSchemaVersion: number;
   schemaStatus: 'ready' | 'schema_too_new';
   schemaMessage?: string;
   datasetEpoch: string;
   lastResetToken?: string | null;
+  lastReplaceImportToken?: string | null;
+  lastReplaceImportResult?: BackupImportResponse | null;
   legacyMigrationBlocked?: boolean;
   dataDir: string;
   dbFilePath: string;
@@ -288,6 +294,8 @@ export interface BackupImportRequest {
   envelope: unknown;
   mode: 'merge' | 'replace';
   confirmReplace?: boolean;
+  importToken?: string;
+  expectedDatasetEpoch?: string;
 }
 
 export interface BackupImportResponse {
@@ -302,6 +310,33 @@ export interface BackupImportResponse {
   preservedUnknownIdsCount: number;
   backupCreated?: string;
   datasetEpoch: string;
+  alreadyCommitted?: boolean;
+}
+
+export type UpdateCheckStatus =
+  | 'up_to_date'
+  | 'update_available'
+  | 'repo_not_configured'
+  | 'offline_or_unreachable'
+  | 'private_or_unauthorized'
+  | 'invalid_response';
+
+export interface UpdateCheckResult {
+  status: UpdateCheckStatus;
+  currentVersion: string;
+  platform: string;
+  arch: string;
+  targetLabel: string | null;
+  latestVersion: string | null;
+  releaseName: string | null;
+  releaseNotes: string | null;
+  releaseUrl: string | null;
+  assetName: string | null;
+  assetDownloadUrl: string | null;
+  assetSizeBytes: number | null;
+  publishedAt: string | null;
+  checkedAt: number;
+  message: string;
 }
 
 export interface ApiErrorBody {

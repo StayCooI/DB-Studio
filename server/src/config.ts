@@ -1,10 +1,12 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import process from 'node:process';
 import {
   DATA_SERVICE_DEFAULT_HOST,
   DATA_SERVICE_DEFAULT_PORT,
 } from '../../shared/localDataContract.ts';
-import { resolveDataPaths, type DataPaths } from './paths.ts';
+import { REPO_ROOT, resolveDataPaths, type DataPaths } from './paths.ts';
 
 export interface DataServiceConfig {
   httpHost: '127.0.0.1';
@@ -12,6 +14,8 @@ export interface DataServiceConfig {
   allowedOrigins: Set<string>;
   sessionToken: string;
   paths: DataPaths;
+  updateRepoSlug: string | null;
+  updateApiUrl: string | null;
 }
 
 export function validateDataServiceHost(rawHost: string | undefined): '127.0.0.1' {
@@ -84,6 +88,23 @@ export function loadDataServiceConfig(
   });
   const sessionToken =
     env.DBSTUDIO_DATA_SESSION_TOKEN?.trim() || crypto.randomBytes(24).toString('hex');
+  let fileUpdateRepo: string | null = null;
+  try {
+    const releaseMetaPath = path.join(REPO_ROOT, 'app', 'release.json');
+    if (fs.existsSync(releaseMetaPath)) {
+      const parsed = JSON.parse(fs.readFileSync(releaseMetaPath, 'utf8')) as {
+        updateRepo?: unknown;
+      };
+      if (typeof parsed.updateRepo === 'string' && parsed.updateRepo.trim()) {
+        fileUpdateRepo = parsed.updateRepo.trim();
+      }
+    }
+  } catch {
+    // Ignore malformed optional release metadata
+  }
+
+  const updateRepoSlug = env.DBSTUDIO_UPDATE_REPO?.trim() || fileUpdateRepo || null;
+  const updateApiUrl = env.DBSTUDIO_UPDATE_API_URL?.trim() || null;
 
   return {
     httpHost,
@@ -91,5 +112,7 @@ export function loadDataServiceConfig(
     allowedOrigins,
     sessionToken,
     paths,
+    updateRepoSlug,
+    updateApiUrl,
   };
 }

@@ -218,6 +218,7 @@ declare module 'node:process' {
     pid: number;
     execPath: string;
     platform: string;
+    arch: string;
     env: Record<string, string | undefined>;
     argv: string[];
     cwd(): string;

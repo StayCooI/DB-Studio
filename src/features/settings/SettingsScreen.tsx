@@ -2,9 +2,11 @@ import { useRef, useState } from 'react';
 import {
   AlertTriangle,
   Download,
+  ExternalLink,
   FolderOpen,
   HardDrive,
   Moon,
+  RefreshCw,
   RotateCcw,
   Sun,
   Upload,
@@ -14,7 +16,10 @@ import {
   type BackupExportResponse,
   type BackupImportResponse,
   type BackupPreviewResponse,
+  type UpdateCheckResult,
 } from '@shared/localDataContract';
+import { resolvePlatformTarget } from '@shared/updateChecker';
+import { RELEASE_PROFILE } from '@/config/releaseProfile';
 import type { ExamDatesConfig, ThemeMode } from '@/types/spec';
 import { EXAM_MILESTONES } from '@/data/roadmapDemo';
 import { DEFAULT_EXAM_DATES } from '@/storage/db';
@@ -41,6 +46,11 @@ interface SettingsScreenProps {
   ) => Promise<BackupImportResponse>;
   onOpenConflicts?: () => void;
   examLocked?: boolean;
+  updateCheckResult?: UpdateCheckResult | null;
+  checkingUpdates?: boolean;
+  autoCheckUpdates?: boolean;
+  onCheckForUpdates?: () => Promise<UpdateCheckResult>;
+  onToggleAutoCheckUpdates?: (enabled: boolean) => void;
 }
 
 function formatDateTimeVi(ms: number | null): string {
@@ -82,6 +92,11 @@ export function SettingsScreen({
   onImportBackup,
   onOpenConflicts,
   examLocked = false,
+  updateCheckResult = null,
+  checkingUpdates = false,
+  autoCheckUpdates = false,
+  onCheckForUpdates,
+  onToggleAutoCheckUpdates,
 }: SettingsScreenProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -105,6 +120,10 @@ export function SettingsScreen({
   const hasPendingOrConflicts =
     storageState.pendingCount > 0 || storageState.conflicts.length > 0;
   const statusUi = getStorageStatusUi(storageState);
+  const targetInfo = resolvePlatformTarget(
+    storageState.runtimePlatform ?? 'unknown',
+    storageState.runtimeArch ?? 'unknown',
+  );
 
   const handleConfirmReset = async () => {
     if (hasPendingOrConflicts && !confirmDiscardReset) return;
@@ -260,12 +279,187 @@ export function SettingsScreen({
         <div>
           <h1>Cài đặt</h1>
           <p className="page-subtitle">
-            Quản lý giao diện hiển thị, mốc ngày thi và dữ liệu học tập lâu dài trên máy.
+            Quản lý giao diện hiển thị, mốc ngày thi, cập nhật phiên bản và dữ liệu học tập lâu dài
+            trên máy.
           </p>
         </div>
+        <span
+          data-testid="settings-edition-badge"
+          className="font-mono"
+          style={{
+            fontSize: 'var(--text-xs)',
+            color: 'var(--text-secondary)',
+            padding: '0.3rem 0.65rem',
+            borderRadius: 'var(--radius-sm)',
+            border: '1px solid var(--border-default)',
+            backgroundColor: 'var(--bg-surface)',
+          }}
+        >
+          {RELEASE_PROFILE.editionName} · v{RELEASE_PROFILE.version}
+        </span>
       </div>
 
       <div style={{ display: 'grid', gap: '1.25rem', maxWidth: 740 }}>
+        <section
+          id="settings-version-updates"
+          className="section-block"
+          style={{ display: 'grid', gap: '0.75rem' }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '0.6rem',
+              flexWrap: 'wrap',
+            }}
+          >
+            <div>
+              <div className="section-label" style={{ marginBottom: 4 }}>
+                Phiên bản & Kiểm tra cập nhật
+              </div>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-primary)', fontWeight: 500 }}>
+                {RELEASE_PROFILE.editionName} ·{' '}
+                <span data-testid="settings-app-version" className="font-mono">
+                  v{RELEASE_PROFILE.version}
+                </span>
+                {storageState.runtimePlatform && (
+                  <span style={{ color: 'var(--text-secondary)', fontWeight: 400 }}>
+                    {' '}
+                    · {targetInfo.label}
+                  </span>
+                )}
+              </div>
+            </div>
+            {onCheckForUpdates && (
+              <Button
+                variant="secondary"
+                size="sm"
+                data-testid="check-updates-btn"
+                disabled={checkingUpdates || !isServiceConnected}
+                onClick={() => {
+                  void onCheckForUpdates();
+                }}
+              >
+                <RefreshCw size={14} />
+                <span>{checkingUpdates ? 'Đang kiểm tra...' : 'Kiểm tra cập nhật'}</span>
+              </Button>
+            )}
+          </div>
+
+          {onToggleAutoCheckUpdates && (
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                fontSize: 'var(--text-xs)',
+                color: 'var(--text-secondary)',
+                cursor: 'pointer',
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={autoCheckUpdates}
+                onChange={(e) => onToggleAutoCheckUpdates(e.target.checked)}
+              />
+              <span>Tự động kiểm tra bản phát hành mới tối đa 1 lần mỗi ngày khi có mạng</span>
+            </label>
+          )}
+
+          {updateCheckResult && updateCheckResult.status === 'update_available' && (
+            <div
+              data-testid="update-available-banner"
+              style={{
+                padding: '0.8rem 0.95rem',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--info-border)',
+                backgroundColor: 'var(--info-bg)',
+                color: 'var(--info-fg)',
+                display: 'grid',
+                gap: '0.5rem',
+                fontSize: 'var(--text-sm)',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <strong>
+                  Có phiên bản mới: v{updateCheckResult.latestVersion} (đang dùng v
+                  {updateCheckResult.currentVersion})
+                </strong>
+                {updateCheckResult.releaseName && (
+                  <span className="font-mono" style={{ fontSize: 'var(--text-xs)' }}>
+                    {updateCheckResult.releaseName}
+                  </span>
+                )}
+              </div>
+
+              {updateCheckResult.releaseNotes && (
+                <pre
+                  style={{
+                    margin: 0,
+                    whiteSpace: 'pre-wrap',
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: 'var(--text-xs)',
+                    lineHeight: 1.55,
+                  }}
+                >
+                  {updateCheckResult.releaseNotes}
+                </pre>
+              )}
+
+              <div style={{ fontSize: 'var(--text-xs)' }}>
+                <strong>Lưu ý cập nhật an toàn:</strong> Hãy đóng cửa sổ DB Studio hiện tại trước
+                khi mở phiên bản mới. Giải nén bản mới vào thư mục khác — toàn bộ tiến độ học tập
+                sẽ tự động giữ nguyên.
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                {(updateCheckResult.assetDownloadUrl || updateCheckResult.releaseUrl) && (
+                  <a
+                    href={updateCheckResult.assetDownloadUrl || updateCheckResult.releaseUrl || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--primary btn--sm"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <ExternalLink size={14} />
+                    <span>
+                      {updateCheckResult.assetName
+                        ? `Tải ${updateCheckResult.assetName}`
+                        : 'Mở trang tải bản mới'}
+                    </span>
+                  </a>
+                )}
+                {updateCheckResult.assetDownloadUrl && updateCheckResult.releaseUrl && (
+                  <a
+                    href={updateCheckResult.releaseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--secondary btn--sm"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <span>Xem trang GitHub Releases</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+
+          {updateCheckResult && updateCheckResult.status !== 'update_available' && (
+            <FeedbackMessage
+              tone={
+                updateCheckResult.status === 'up_to_date'
+                  ? 'success'
+                  : updateCheckResult.status === 'repo_not_configured'
+                    ? 'info'
+                    : 'warning'
+              }
+            >
+              <span data-testid="update-check-message">{updateCheckResult.message}</span>
+            </FeedbackMessage>
+          )}
+        </section>
+
         <section className="section-block">
           <div className="section-label">Giao diện (Design System)</div>
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>

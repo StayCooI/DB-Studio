@@ -1,7 +1,7 @@
 # PROGRESS.md — DB Studio Checkpoint
 
-- **Current phase**: Phase 2.4.2 — Scroll Architecture, Study UX Patch & 91 GK2 Integration (Completed, awaiting Lead Planner sign-off)
-- **Previous commit**: `00d6c97` (Phase 2.4.1, tag `gk2-mvp-v1.0`)
+- **Current phase**: Phase 5.0.2 — GitHub Early Release (`DB Studio — GK2 Edition v0.1.0`, local artifacts & review package prepared, awaiting Lead Reviewer + Product Owner sign-off)
+- **Previous commit**: `1ab5978` (Phase 5.0.1.1; tag `gk2-mvp-v1.0` untouched at `00d6c97`)
 
 ## Completed Tasks (Phase 2.4)
 - **P0 — Practice Workspace & Multi-Filtering**:
@@ -142,5 +142,35 @@
 - **Screenshots**: 3 new verification screenshots saved in [docs/screenshots/phase5.0.1.1/](docs/screenshots/phase5.0.1.1/).
 - **SQL Lab Worktree (`feature/sql-lab`)**: Verified untouched at `2162f51`.
 
+## Completed Tasks (Phase 5.0.2 — GitHub Early Release)
+- **Storage Safety Audit (Section 8 A/B/C)**:
+  - **8.A Cross-tab IndexedDB Outbox ([db.ts](src/storage/db.ts), [syncManager.ts](src/storage/syncManager.ts))**: Confirmed collision risk when two tabs in the same browser profile start with identical `lastOpSeq` and assign identical `(opKey, opSeq)`. Added per-operation UUID `opId` + per-tab `tabId`, transaction-safe `opId` + `opSeq` compare-and-delete/conflict-commit, cross-tab rebase overwrite protection (`allowCrossTabOverwrite: false`), and monotonic `Math.max` `lastOpSeq` merging in `saveMeta`.
+  - **8.B Replace Import Lost-Response Idempotency ([localDataContract.ts](shared/localDataContract.ts), [validation.ts](server/src/validation.ts), [repository.ts](server/src/repository.ts), [syncManager.ts](src/storage/syncManager.ts))**: Added `importToken` + `expectedDatasetEpoch` to `BackupImportRequest`, transactional `last_replace_import_token`/`last_replace_import_result` persistence in `app_meta`, idempotent retry (`alreadyCommitted: true` without duplicate backups), and client-side lost-response (`status === 0`) reconciliation via `bootstrap`.
+  - **8.C Release `ProcessLock` Verification ([index.ts](server/src/index.ts))**: Verified concurrent launcher startup, `SIGKILL` recovery, external-app port occupancy (added clear Vietnamese `EADDRINUSE` error & lock cleanup), and malformed lock fail-closed behavior.
+- **GK2 Edition Release Profile & SemVer Update Checker ([releaseProfile.ts](src/config/releaseProfile.ts), [AppShell.tsx](src/components/layout/AppShell.tsx), [App.tsx](src/App.tsx), [SettingsScreen.tsx](src/features/settings/SettingsScreen.tsx), [updateChecker.ts](shared/updateChecker.ts), [app.ts](server/src/http/app.ts))**:
+  - Aligned `APP_VERSION = '0.1.0'` and `APP_EDITION_NAME = 'DB Studio — GK2 Edition'`.
+  - Hid unfinished SQL Lab from navigation while keeping `SqlWorkspace.tsx` and user `sqlDrafts` intact; direct `#/sql` route renders a clear GK2 scope notice without MySQL prompts or errors.
+  - Added `GET /api/data/v1/updates/check` using SemVer comparison, stable-only filtering (`!draft && !prerelease`), OS/arch asset matching (`runtimePlatform`/`runtimeArch`), fallback release page link, 3.5s timeout, zero stored PATs, manual check button + opt-in daily check toggle (default off so zero unsolicited cloud requests occur during study).
+- **Cross-Platform Release Packaging, Launchers & CI ([build-release.mjs](scripts/build-release.mjs), [audit-release.mjs](scripts/audit-release.mjs), [launcher.mjs](scripts/launcher.mjs), [serve-web.mjs](scripts/serve-web.mjs), [release-build.yml](.github/workflows/release-build.yml))**:
+  - Bundled `server/src/index.ts` via `esbuild` (`185.4 KB`, zero `node_modules` in ZIPs) + generated `app/known-content-ids.json` + Vite `dist/` (`91` GK2 questions, `19` lessons).
+  - Pinned official Node.js `v24.22.3` with SHA-256 verification against official `nodejs.org` checksums across `windows-x64`, `macos-arm64`, `macos-x64`, and `linux-x64`.
+  - Built OS launchers (`Start-DB-Studio.bat`, `Start-DB-Studio.command`, `Start-DB-Studio.sh`) delegating to bundled `app/launcher.mjs` (relative paths, spaces/Vietnamese paths, non-root guard, fixed `5173`/`3101` ports, DB Studio vs external app detection, child-only cleanup).
+  - Created user-facing Vietnamese [README-RELEASE.md](scripts/release-assets/README-RELEASE.md), [RELEASE_NOTES.md](scripts/release-assets/RELEASE_NOTES.md), [THIRD_PARTY_NOTICES.txt](scripts/release-assets/THIRD_PARTY_NOTICES.txt), and [RELEASE.md](docs/RELEASE.md).
+
+## Tests & Evidence Executed (Phase 5.0.2)
+- `npm run typecheck` -> Exit 0 (`tsc -b --noEmit`).
+- `npm run lint` -> Exit 0 (`ESLint: No issues found`).
+- `npm test` -> Exit 0 (`9` files, `91/91` passed: `84` baseline + `7` new tests in [tests/phase5-0-2-release.test.ts](tests/phase5-0-2-release.test.ts)).
+- The `test` script excludes `_extracted/` review/build staging so Vitest only discovers project tests, not copied test files from generated review packages.
+- `npm run build` -> Exit 0 (`dist/` clean, zero PDFs/SQLite/secrets/materials).
+- `node scripts/audit-release.mjs` -> Exit 0 (`4/4` ZIPs passed SHA-256 + forbidden-path + POSIX `0o755` permission audit; verified `data-service.mjs`, `dist/`, `launcher.mjs`, `serve-web.mjs` match current workspace byte-for-byte).
+- **Native `macos-arm64` Smoke Suite (`scripts/smoke-release.mjs`)**: `25/25 PASS` against extracted `DB-Studio-v0.1.0-macos-arm64.zip` in isolated Vietnamese+space temp folder, stripped `PATH` (no system `node`/`npm`), isolated `DBSTUDIO_DATA_DIR` (never touching PO's real `~/Library/Application Support/DBStudio/`).
+- **Real Release Browser Acceptance (`Chrome` + `Firefox` on `macos-arm64`)**: `10/10 PASS` (7 GK2 nav items, `#/sql` scope notice, Settings version/dataDir, Update available banner against local mock feed, zero external cloud requests, upgrade + old folder deletion + cross-browser restore, `0` console/page errors) + **Supplementary Release Browser Verification (`15/15 PASS`, `normalConsole=0`, `pageErrors=0`, `expected409In8A=1`)**: real 2-tab Chromium IndexedDB `8.A` (`TAB2_NEWER_EDIT` preserved), FD grader wrong (`Chưa khớp bao đóng`) + right (`BDG`), 19-lesson Library mark-read (`0` `.katex-error`), Mock Exam start + reload persistence + submit, Mistake Notebook record, Cheat Sheet A4 (`0` `.katex-error`), Settings `.dbstudio` export + merge import, and Update Checker timeout (`>3.5s`) / invalid JSON / 404 private / `v0.2.0` detection.
+- **Platform Verification Matrix**:
+  - `DB-Studio-v0.1.0-macos-arm64.zip` (`40.09 MiB`): **NATIVE VERIFIED** (`BUILT` + `SMOKE TESTED` + `NATIVE VERIFIED`).
+  - `DB-Studio-v0.1.0-windows-x64.zip` (`35.95 MiB`), `DB-Studio-v0.1.0-macos-x64.zip` (`41.39 MiB`), `DB-Studio-v0.1.0-linux-x64.zip` (`45.18 MiB`): **BUILT** & **AUDITED** (ZIP integrity, SHA-256, `0o755` permissions); runtime **UNVERIFIED** natively on this macOS ARM64 host.
+- **Screenshots & Logs**: 11 screenshots + `browser-acceptance.json` + `browser-extra-checks.json` saved in [docs/screenshots/phase5.0.2/](docs/screenshots/phase5.0.2/).
+- **SQL Lab Worktree (`feature/sql-lab`)**: Untouched at `2162f51`; no GitHub remote configured; no push or GitHub Release executed.
+
 ## Next Task
-- Stop after **Phase 5.0.1.1** and await Lead Reviewer + Product Owner sign-off before proceeding to **Phase 5.0.2** or merging with `feature/sql-lab`.
+- Stop after **Phase 5.0.2** preparation and await **Lead Reviewer** + **Product Owner** sign-off (including explicit PO confirmation of content distribution rights and public vs private release scope) before any GitHub push, CI run, or release publication.

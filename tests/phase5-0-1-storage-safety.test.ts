@@ -67,29 +67,52 @@ class InMemoryDurableOutbox implements OutboxPersistence {
   }
 
   async saveMeta(meta: CacheMetaState) {
-    this.meta = structuredClone(meta);
+    const mergedSeq = Math.max(this.meta?.lastOpSeq ?? 0, meta.lastOpSeq ?? 0);
+    this.meta = structuredClone({ ...meta, lastOpSeq: mergedSeq });
   }
 
-  async putPendingOp(op: PendingOutboxOp, meta?: CacheMetaState) {
+  async putPendingOp(
+    op: PendingOutboxOp,
+    meta?: CacheMetaState,
+    options: { allowCrossTabOverwrite?: boolean } = {},
+  ) {
     if (this.failAllPuts) throw this.failAllPuts;
     const existing = this.pendingOps.get(op.opKey);
-    if (
-      existing &&
-      existing.opSeq !== undefined &&
-      op.opSeq !== undefined &&
-      existing.opSeq > op.opSeq
-    ) {
-      return;
+    if (existing) {
+      const sameTab = !existing.tabId || !op.tabId || existing.tabId === op.tabId;
+      if (
+        sameTab &&
+        existing.opSeq !== undefined &&
+        op.opSeq !== undefined &&
+        existing.opSeq > op.opSeq
+      ) {
+        return;
+      }
+      if (!sameTab && options.allowCrossTabOverwrite === false) {
+        return;
+      }
     }
     this.pendingOps.set(op.opKey, structuredClone(op));
     if (meta) {
-      this.meta = structuredClone(meta);
+      const mergedSeq = Math.max(
+        this.meta?.lastOpSeq ?? 0,
+        meta.lastOpSeq ?? 0,
+        op.opSeq ?? 0,
+      );
+      this.meta = structuredClone({ ...meta, lastOpSeq: mergedSeq });
     }
   }
 
-  async deletePendingOp(opKey: string, expectedOpSeq?: number) {
+  async deletePendingOp(opKey: string, expectedOpSeq?: number, expectedOpId?: string) {
     const existing = this.pendingOps.get(opKey);
     if (!existing) return;
+    if (
+      expectedOpId !== undefined &&
+      existing.opId !== undefined &&
+      existing.opId !== expectedOpId
+    ) {
+      return;
+    }
     if (
       expectedOpSeq !== undefined &&
       existing.opSeq !== undefined &&
@@ -104,6 +127,7 @@ class InMemoryDurableOutbox implements OutboxPersistence {
     opKey: string,
     expectedOpSeq: number | undefined,
     conflict: SyncConflict,
+    expectedOpId?: string,
   ) {
     // Transactional emulation: if conflict commit fails, pendingOps MUST NOT be modified!
     if (this.failNextConflictCommit) {
@@ -112,6 +136,14 @@ class InMemoryDurableOutbox implements OutboxPersistence {
       throw err;
     }
     const existing = this.pendingOps.get(opKey);
+    if (
+      existing &&
+      expectedOpId !== undefined &&
+      existing.opId !== undefined &&
+      existing.opId !== expectedOpId
+    ) {
+      throw new Error('NEWER_OP_QUEUED');
+    }
     if (
       existing &&
       expectedOpSeq !== undefined &&

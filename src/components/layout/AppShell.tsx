@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import type { AppRoute, ThemeMode } from '@/types/spec';
 import type { SyncStatus } from '@shared/localDataContract';
+import { RELEASE_PROFILE } from '@/config/releaseProfile';
 import { Button } from '@/components/ui/Button';
 import { StatusIndicator, type Tone } from '@/components/ui/FeedbackAndNav';
 
@@ -31,12 +32,21 @@ export interface NavItemConfig {
 export const NAV_ITEMS: NavItemConfig[] = [
   { id: 'roadmap', label: 'Lộ trình', icon: <CalendarDays size={17} /> },
   { id: 'practice', label: 'Luyện tập', icon: <PenTool size={17} /> },
-  { id: 'sql', label: 'SQL Lab', icon: <Code2 size={17} /> },
+  ...(RELEASE_PROFILE.sqlLabEnabled
+    ? [{ id: 'sql' as const, label: 'SQL Lab', icon: <Code2 size={17} /> }]
+    : []),
   { id: 'library', label: 'Kiến thức', icon: <BookOpen size={17} /> },
   { id: 'mock-exam', label: 'Thi thử', icon: <Clock size={17} /> },
   { id: 'mistakes', label: 'Sổ tay lỗi sai', icon: <AlertTriangle size={17} /> },
   { id: 'cheat-sheet', label: 'Cheat Sheet', icon: <FileSpreadsheet size={17} /> },
   { id: 'settings', label: 'Cài đặt', icon: <Settings size={17} /> },
+];
+
+const ALL_ROUTE_META: NavItemConfig[] = [
+  ...NAV_ITEMS,
+  ...(!RELEASE_PROFILE.sqlLabEnabled
+    ? [{ id: 'sql' as const, label: 'SQL Lab', icon: <Code2 size={17} /> }]
+    : []),
 ];
 
 interface AppShellProps {
@@ -60,6 +70,7 @@ interface AppShellProps {
     onOpenStorageSettings?: () => void;
   };
   examLocked?: boolean;
+  updateAvailableVersion?: string | null;
   children: ReactNode;
 }
 
@@ -119,10 +130,11 @@ export function AppShell({
   statusBadge,
   storageSync,
   examLocked = false,
+  updateAvailableVersion = null,
   children,
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const currentNav = NAV_ITEMS.find((n) => n.id === activeRoute);
+  const currentNav = ALL_ROUTE_META.find((n) => n.id === activeRoute);
 
   const handleSelectNav = (route: AppRoute) => {
     if (examLocked && route !== 'mock-exam') return;
@@ -179,7 +191,25 @@ export function AppShell({
                     style={isDisabled ? { opacity: 0.42, cursor: 'not-allowed' } : undefined}
                   >
                     {item.icon}
-                    {!sidebarCollapsed && <span>{item.label}</span>}
+                    {!sidebarCollapsed && (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <span>{item.label}</span>
+                        {item.id === 'settings' && updateAvailableVersion && (
+                          <span
+                            style={{
+                              fontSize: '0.68rem',
+                              padding: '0.05rem 0.35rem',
+                              borderRadius: '999px',
+                              backgroundColor: 'var(--info-bg)',
+                              color: 'var(--info-fg)',
+                              border: '1px solid var(--info-border)',
+                            }}
+                          >
+                            Mới
+                          </span>
+                        )}
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -192,7 +222,9 @@ export function AppShell({
                 IT3090 / IT3290E
               </div>
               <div style={{ marginTop: 2 }}>
-                {examLocked ? 'Đang thi thử · Đã khóa điều hướng' : 'Ôn thi GK2 · Chương 4'}
+                {examLocked
+                  ? 'Đang thi thử · Đã khóa điều hướng'
+                  : `${RELEASE_PROFILE.shortEditionName} · v${RELEASE_PROFILE.version}`}
               </div>
             </div>
           )}
@@ -245,7 +277,9 @@ export function AppShell({
                 })}
               </nav>
             </div>
-            <div className="sidebar-footer">IT3090 / IT3290E · Ôn thi GK2</div>
+            <div className="sidebar-footer">
+              IT3090 / IT3290E · {RELEASE_PROFILE.shortEditionName} v{RELEASE_PROFILE.version}
+            </div>
           </aside>
         </div>
       )}
@@ -264,7 +298,9 @@ export function AppShell({
                 <Menu size={17} />
               </Button>
             )}
-            <span className="topbar-title">{currentNav?.label ?? 'DB Studio'}</span>
+            <span className="topbar-title">
+              {currentNav?.label ?? (activeRoute === 'sql' ? 'SQL Lab (GK2)' : 'DB Studio')}
+            </span>
             {headerMeta}
           </div>
 

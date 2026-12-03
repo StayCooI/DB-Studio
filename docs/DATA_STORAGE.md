@@ -95,13 +95,13 @@ DBStudio/
 ---
 
 ## 7. Concurrency, Outbox Sequencing, `datasetEpoch`, & Destructive Safety (Phase 5.0.1.1)
-- **Monotonic Outbox (`opSeq`) & Durable IDB Transactions**: Every queued mutation receives a monotonically increasing `opSeq` (safe within identical milliseconds) and captures the active `datasetEpoch`. In-flight `flushPendingOps()` compares `currentPending.opSeq === sentOpSeq` before deleting an op on success, `409 REVISION_CONFLICT`, `409 STALE_DATASET_EPOCH`, or `ACTIVE_EXAM_*` conflicts—never deleting newer edits queued mid-flight.
+- **Monotonic Outbox (`opSeq`), Cross-Tab `opId`/`tabId` & Durable IDB Transactions**: Every queued mutation receives a globally unique `opId`, per-tab `tabId`, monotonically increasing `opSeq` (safe within identical milliseconds and across two tabs sharing one IndexedDB), and captures the active `datasetEpoch`. In-flight `flushPendingOps()` compares both `currentPending.opId === sentOpId` and `currentPending.opSeq === sentOpSeq` before deleting an op or moving it to conflict—preventing a second tab from deleting a sibling tab's newer pending operation; `cacheMeta.lastOpSeq` merges monotonically via `Math.max` inside Dexie `'rw'` transactions.
 - **Durable Rebase & Transactional Conflict Commit**: When an older op commits while a newer op `B` is queued, `B.baseRevision` and `datasetEpoch` are rebased and persisted immediately into `dbstudio_cache_v5.pendingOps`. Converting an op to `SyncConflict` executes inside a single Dexie `'rw'` transaction (`pendingOps.delete` + `conflicts.put`); interrupted IDB writes abort atomically without dropping the newest payload or emitting `'saved'`.
 - **No Flush/Refresh Deadlock**: `flushPendingOps()` never recursively awaits `refreshFromServer()` while `flushInFlight` is active; server resync runs cleanly after flush release via `syncBootstrapOnly()`.
 - **`datasetEpoch` Fencing**: All SQLite mutations verify `expectedDatasetEpoch` inside `BEGIN IMMEDIATE` transactions (`409 STALE_DATASET_EPOCH` on mismatch, even for `force` preference saves). Offline pending ops from a prior epoch before reset or replace import are quarantined as explicit `stale_dataset_epoch` conflicts in `SyncConflictDialog` instead of silently overwriting or resurrecting records on the new dataset.
 - **Destructive Safety (`resetAllData`, `importBackup`, `exportBackup`)**:
   - `exportBackup()` flushes pending writes first and refuses if any pending ops, unresolved conflicts, or outbox errors remain.
-  - `resetAllData()` and `importBackup('replace')` never erase local IndexedDB cache, pending outbox, conflicts, or theme mirror before server commit succeeds; `resetAllData()` carries an idempotent `resetToken` and reconciles cleanly via `bootstrap` if the HTTP response is lost after commit. Destructive actions require explicit confirmation before discarding pending changes/conflicts and keep unresolved conflicts intact across `merge` imports.
+  - `resetAllData()` and `importBackup('replace')` never erase local IndexedDB cache, pending outbox, conflicts, or theme mirror before server commit succeeds; both `resetAllData()` (`resetToken`) and `importBackup('replace')` (`importToken` + `expectedDatasetEpoch`) are idempotent and reconcile cleanly via `bootstrap` if the HTTP response is lost after commit. Destructive actions require explicit confirmation before discarding pending changes/conflicts and keep unresolved conflicts intact across `merge` imports.
 - **Hardened Cross-Platform `ProcessLock`**: `server/src/instanceLock.ts` serializes acquisition, stale recovery, and `release()` via a cross-platform directory mutex (`service.lock.json.mutex`), atomic staging `linkSync` publish, per-instance `lockToken` + process metadata verification (`ps` on macOS, `/proc` on Linux), fail-closed preservation of malformed/truncated/unverifiable locks (never deleting after a timeout), and token-checked `release()`.
 - **Conflict Detection & Mock Exam Safety**:
   - Content writes carry `expectedRevision` + `expectedDatasetEpoch`; history tables merge additively via `dedupe_key`.
@@ -138,9 +138,9 @@ DBStudio/
 
 ## 11. Known Unresolved Limits & Integration Plan with `feature/sql-lab`
 - **Unresolved Limits**:
-  - Actual Windows and Linux runtime execution was not tested natively in this macOS session (only path resolution logic was unit-tested for `win32`/`linux`).
+  - Native runtime execution was verified on macOS ARM64 (`DB-Studio-v0.1.0-macos-arm64.zip`). Actual `windows-x64`, `macos-x64`, and `linux-x64` runtime execution has NOT been verified natively yet (awaiting CI / target-OS runs after PO approval).
   - Browser testing covered Google Chrome, Playwright Firefox, and Playwright WebKit; Microsoft Edge and desktop Safari.app were not directly launched.
-  - Native release binaries/installers and auto-updater belong to Phase 5.0.2.
+  - Release artifacts are not commercially code-signed or Apple-notarized; GitHub Release upload and public `updateRepo` publication await Product Owner distribution-rights confirmation.
 - **Integration Plan with `feature/sql-lab` (Post Sign-Off)**:
   1. Merge `main` (Phase 5.0.1) and `feature/sql-lab` cleanly: both services occupy non-overlapping ports (`3101` Local Data Service vs `3100` MySQL Runner) and route prefixes (`/api/data/v1/*` vs `/api/v1/*`).
   2. Reuse `sql_drafts` + `attempt_history` (`mode='sql_practice'`) already defined in SQLite schema v1, and add SQLite schema migration `v2` (with automatic `pre-migration` backup) when adding SQL submission grades or Final Exam question banks.

@@ -2,6 +2,7 @@ import { Buffer } from 'node:buffer';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import process from 'node:process';
 import type { DatabaseSync } from 'node:sqlite';
 import {
   APP_IDENTITY,
@@ -185,6 +186,10 @@ export class LearningDataRepository {
     if (this.readMeta<string | null>('last_reset_token', null) !== null) {
       this.writeMeta('last_reset_token', null, now);
       this.writeMeta('last_reset_result', null, now);
+    }
+    if (this.readMeta<string | null>('last_replace_import_token', null) !== null) {
+      this.writeMeta('last_replace_import_token', null, now);
+      this.writeMeta('last_replace_import_result', null, now);
     }
     return this.readMeta<string>('dataset_epoch', 'initial');
   }
@@ -494,6 +499,8 @@ export class LearningDataRepository {
       return {
         appIdentity: APP_IDENTITY,
         appVersion: APP_VERSION,
+        runtimePlatform: process.platform,
+        runtimeArch: process.arch,
         schemaVersion: this.schemaVersion,
         supportedSchemaVersion: this.supportedSchemaVersion,
         schemaStatus: 'schema_too_new',
@@ -561,11 +568,18 @@ export class LearningDataRepository {
     return {
       appIdentity: APP_IDENTITY,
       appVersion: APP_VERSION,
+      runtimePlatform: process.platform,
+      runtimeArch: process.arch,
       schemaVersion: this.schemaVersion,
       supportedSchemaVersion: this.supportedSchemaVersion,
       schemaStatus: 'ready',
       datasetEpoch: this.readMeta<string>('dataset_epoch', 'initial'),
       lastResetToken: this.readMeta<string | null>('last_reset_token', null),
+      lastReplaceImportToken: this.readMeta<string | null>('last_replace_import_token', null),
+      lastReplaceImportResult: this.readMeta<BackupImportResponse | null>(
+        'last_replace_import_result',
+        null,
+      ),
       legacyMigrationBlocked:
         this.readMeta<number | null>('legacy_migration_blocked_since', null) !== null,
       dataDir: this.paths.dataDir,
@@ -2140,6 +2154,23 @@ export class LearningDataRepository {
     },
   ): Promise<BackupImportResponse> {
     this.assertWritable();
+    if (req.mode === 'replace' && req.importToken) {
+      const lastToken = this.readMeta<string | null>('last_replace_import_token', null);
+      const lastResult = this.readMeta<BackupImportResponse | null>(
+        'last_replace_import_result',
+        null,
+      );
+      if (lastToken === req.importToken && lastResult) {
+        return {
+          ...lastResult,
+          alreadyCommitted: true,
+        };
+      }
+    }
+    if (req.mode === 'replace') {
+      this.assertDatasetEpoch(req.expectedDatasetEpoch, false);
+    }
+
     const activeExam = this.readActiveInProgressSessionRow();
     if (activeExam) {
       throw new RepoError(
@@ -2176,6 +2207,23 @@ export class LearningDataRepository {
     }
 
     return this.withImmediateTransaction(() => {
+      if (req.mode === 'replace' && req.importToken) {
+        const lastToken = this.readMeta<string | null>('last_replace_import_token', null);
+        const lastResult = this.readMeta<BackupImportResponse | null>(
+          'last_replace_import_result',
+          null,
+        );
+        if (lastToken === req.importToken && lastResult) {
+          return {
+            ...lastResult,
+            alreadyCommitted: true,
+          };
+        }
+      }
+      if (req.mode === 'replace') {
+        this.assertDatasetEpoch(req.expectedDatasetEpoch, false);
+      }
+
       const now = Date.now();
       if (backupCreated) {
         const bakSize = fs.statSync(path.join(this.paths.backupsDir, backupCreated)).size;
@@ -2563,13 +2611,7 @@ export class LearningDataRepository {
 
       const datasetEpoch =
         req.mode === 'replace' ? this.bumpDatasetEpoch(now) : this.touchLastSaved(now);
-      if (req.mode === 'replace') {
-        this.writeMeta('legacy_migration_blocked_since', now, now);
-        this.writeMeta('last_reset_token', null, now);
-        this.writeMeta('last_reset_result', null, now);
-      }
-
-      return {
+      const response: BackupImportResponse = {
         importedAt: now,
         mode: req.mode,
         counts: {
@@ -2582,6 +2624,16 @@ export class LearningDataRepository {
         backupCreated,
         datasetEpoch,
       };
+
+      if (req.mode === 'replace') {
+        this.writeMeta('legacy_migration_blocked_since', now, now);
+        this.writeMeta('last_reset_token', null, now);
+        this.writeMeta('last_reset_result', null, now);
+        this.writeMeta('last_replace_import_token', req.importToken ?? null, now);
+        this.writeMeta('last_replace_import_result', req.importToken ? response : null, now);
+      }
+
+      return response;
     });
   }
 
@@ -2665,6 +2717,8 @@ export class LearningDataRepository {
       this.writeMeta('legacy_migration_blocked_since', now, now);
       this.writeMeta('last_reset_token', req.resetToken ?? null, now);
       this.writeMeta('last_reset_result', result, now);
+      this.writeMeta('last_replace_import_token', null, now);
+      this.writeMeta('last_replace_import_result', null, now);
       return result;
     });
   }

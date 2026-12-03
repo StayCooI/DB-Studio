@@ -94,6 +94,8 @@ export const db = new DbStudioDatabase();
 
 export interface PendingOutboxOp {
   opKey: string;
+  opId?: string;
+  tabId?: string;
   opSeq?: number;
   datasetEpoch?: string;
   entityType:

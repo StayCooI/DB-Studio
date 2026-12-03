@@ -1,6 +1,6 @@
 {
   "name": "db-studio",
-  "version": "0.2.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run --exclude \"**/_extracted/**\"",
+    "release:build": "node scripts/build-release.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.2.5",

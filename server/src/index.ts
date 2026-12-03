@@ -74,6 +74,12 @@ async function main(): Promise<void> {
       opened.db.close();
     }
     lock.release();
+    const code = (err as { code?: string })?.code;
+    if (code === 'EADDRINUSE') {
+      throw new Error(
+        `Cổng ${config.httpHost}:${config.httpPort} đang được sử dụng bởi tiến trình khác. DB Studio không tự động đổi cổng hoặc tắt tiến trình khác để bảo toàn dữ liệu.`,
+      );
+    }
     throw err;
   }
 }
