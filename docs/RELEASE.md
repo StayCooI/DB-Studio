@@ -1,6 +1,6 @@
 # RELEASE.md — DB Studio GK2 Edition (Phase 5.0.2)
 
-Trạng thái: **chuẩn bị phát hành, chưa upload GitHub Release, chưa push**. Chờ Product Owner + Lead Reviewer nghiệm thu.
+Trạng thái: **đã phát hành công khai v0.1.0** tại [GitHub Releases](https://github.com/StayCooI/DB-Studio/releases/tag/v0.1.0). Repo: [StayCooI/DB-Studio](https://github.com/StayCooI/DB-Studio).
 
 ## 1. Kiến trúc đóng gói
 ```text
@@ -14,7 +14,7 @@ DB-Studio-v0.1.0-<target>/
 - Backend bundle bằng `esbuild --bundle --packages=external` (chỉ dùng built-in Node + `node:sqlite`; không `node_modules` trong ZIP).
 - Frontend + backend bundle dùng chung giữa các target; chỉ runtime Node và launcher khác nhau.
 - Build tái lập: `npm run release:build` (`scripts/build-release.mjs`), tải runtime từ `nodejs.org/dist/v24.22.3/`, xác minh SHA-256 theo checksum chính thức, kiểm toán ZIP (`scripts/audit-release.mjs`).
-- CI: `.github/workflows/release-build.yml` (matrix ubuntu/macos-14/windows, `workflow_dispatch` thủ công). **Chưa chạy** (chưa được phép push).
+- CI: `.github/workflows/release-build.yml` (matrix ubuntu/macos-14/windows, `workflow_dispatch` thủ công). Chưa chạy; runtime của Windows x64, macOS Intel x64 và Linux x64 vẫn ghi **UNVERIFIED** cho đến khi có kết quả CI/native smoke.
 
 ## 2. Launcher
 Đường dẫn tương đối từ vị trí launcher; hỗ trợ dấu cách/tiếng Việt; từ chối chạy root/Administrator; kiểm tra cổng trước khi chạy (`3101`, `5173` cố định, không tự đổi, không kill tiến trình khác); phân biệt DB Studio đang chạy (nhận diện qua `/api/data/v1/health`) với ứng dụng khác; chờ health check thật; mở trình duyệt mặc định; dừng child process do chính nó tạo khi thoát/Ctrl+C. Biến `DBSTUDIO_NO_OPEN=1`, `DBSTUDIO_DATA_DIR`, `DBSTUDIO_DATA_PORT`, `DBSTUDIO_WEB_PORT` chỉ dùng cho kiểm thử.

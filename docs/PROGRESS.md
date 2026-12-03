@@ -1,6 +1,6 @@
 # PROGRESS.md — DB Studio Checkpoint
 
-- **Current phase**: Phase 5.0.2 — GitHub Early Release (`DB Studio — GK2 Edition v0.1.0`, local artifacts & review package prepared, awaiting Lead Reviewer + Product Owner sign-off)
+- **Current phase**: Phase 5.0.2 — GitHub Early Release (`DB Studio — GK2 Edition v0.1.0`, public release published)
 - **Previous commit**: `1ab5978` (Phase 5.0.1.1; tag `gk2-mvp-v1.0` untouched at `00d6c97`)
 
 ## Completed Tasks (Phase 2.4)
@@ -170,7 +170,9 @@
   - `DB-Studio-v0.1.0-macos-arm64.zip` (`40.09 MiB`): **NATIVE VERIFIED** (`BUILT` + `SMOKE TESTED` + `NATIVE VERIFIED`).
   - `DB-Studio-v0.1.0-windows-x64.zip` (`35.95 MiB`), `DB-Studio-v0.1.0-macos-x64.zip` (`41.39 MiB`), `DB-Studio-v0.1.0-linux-x64.zip` (`45.18 MiB`): **BUILT** & **AUDITED** (ZIP integrity, SHA-256, `0o755` permissions); runtime **UNVERIFIED** natively on this macOS ARM64 host.
 - **Screenshots & Logs**: 11 screenshots + `browser-acceptance.json` + `browser-extra-checks.json` saved in [docs/screenshots/phase5.0.2/](docs/screenshots/phase5.0.2/).
-- **SQL Lab Worktree (`feature/sql-lab`)**: Untouched at `2162f51`; no GitHub remote configured; no push or GitHub Release executed.
+- **Public GitHub Release**: [`StayCooI/DB-Studio v0.1.0`](https://github.com/StayCooI/DB-Studio/releases/tag/v0.1.0), published from tag `v0.1.0` at source commit `3558368d481c3ab10729470775a0d875cc4de5c8`. Five assets uploaded: four target ZIPs plus `SHA256SUMS.txt`; GitHub's reported SHA-256 digests match the generated manifest.
+- **Source commits**: `288f58c` (Phase 5.0.2) and `3558368` (public update channel + deterministic smoke fixture), pushed to `main`.
+- **SQL Lab Worktree (`feature/sql-lab`)**: Untouched at `2162f51`; not merged.
 
 ## Next Task
-- Stop after **Phase 5.0.2** preparation and await **Lead Reviewer** + **Product Owner** sign-off (including explicit PO confirmation of content distribution rights and public vs private release scope) before any GitHub push, CI run, or release publication.
+- Run `.github/workflows/release-build.yml` manually to obtain native CI smoke results for Windows x64, macOS ARM64/Intel x64, and Linux x64; keep unverified runtime labels until target-OS jobs pass.

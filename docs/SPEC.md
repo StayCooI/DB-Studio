@@ -277,7 +277,7 @@ Knowledge lessons are stored as small per-topic JSON modules indexed by `data/kn
 - **Phase 4**: Full Final Theory notes & verified question bank across Ch.1–6; 30-day roadmap & full mock exam complete.
 - **Phase 5.0 (Cloudflare Pages / Cloud Sync)**: **CANCELED** by Product Owner decision (no hosted web, no Supabase/Firebase, no Cloud Sync, no Auth).
 - **Phase 5.0.1 (Persistent Local Storage & Upgrade Safety — Active)**: OS-independent persistent `DBStudio/` data directory, `node:sqlite` (`learning-data.sqlite`) + Local Data Service (`127.0.0.1:3101`), automatic idempotent IndexedDB migration (`http://localhost:5173`), cross-browser sync, revision conflict detection, `.dbstudio` backup/restore, mock exam cross-browser safety, and upgrade folder-deletion safety.
-- **Phase 5.0.2 (Implemented locally; public v0.1.0 release preparation)**: GitHub Releases cross-platform packaging, bundled official Node.js `v24.22.3` (`SHA-256` verified), OS launchers (`Start-DB-Studio.bat`/`.command`/`.sh`), GK2 release profile, SemVer update checker, and storage safety audit (`8.A` cross-tab `opId`/`tabId`, `8.B` replace-import `importToken` reconciliation, `8.C` `ProcessLock` release verification).
+- **Phase 5.0.2 (Public v0.1.0 released)**: GitHub Releases cross-platform packaging, bundled official Node.js `v24.22.3` (`SHA-256` verified), OS launchers (`Start-DB-Studio.bat`/`.command`/`.sh`), GK2 release profile, SemVer update checker, and storage safety audit (`8.A` cross-tab `opId`/`tabId`, `8.B` replace-import `importToken` reconciliation, `8.C` `ProcessLock` release verification). Native runtime verification is complete for macOS ARM64; other targets await CI/native smoke.
 - **Phase 5 (Original)**: ~~static deployment config~~ *(CANCELED)* -> Replaced by Phase 5.0.1 + 5.0.2 local distribution QA & verification.
 
 ---
@@ -303,7 +303,7 @@ Knowledge lessons are stored as small per-topic JSON modules indexed by `data/kn
 - **Phase 5.0**: ~~Cloudflare Pages / Cloud Sync~~ (**CANCELED** by Product Owner).
 - **Phase 5.0.1**: Persistent local SQLite storage, Local Data Service (`127.0.0.1:3101`), automatic IndexedDB migration, cross-browser sync, `.dbstudio` backup/restore, and upgrade safety.
 - **Phase 5.0.1.1**: Storage Safety Patch — outbox monotonic sequencing (`opSeq`), transactional conflict/outbox persistence, `datasetEpoch` fencing across reset/replace, lost-response reset reconciliation, destructive confirmation guards, and cross-platform `ProcessLock` mutex/token hardening.
-- **Phase 5.0.2**: Cross-platform GitHub Releases packaging, OS launchers, GK2 Edition profile, SemVer update checker, and storage safety audit (`8.A`/`8.B`/`8.C`) — implemented locally; preparing public `StayCooI/DB-Studio` v0.1.0 release.
+- **Phase 5.0.2**: Cross-platform GitHub Releases packaging, OS launchers, GK2 Edition profile, SemVer update checker, and storage safety audit (`8.A`/`8.B`/`8.C`) — released publicly as [`v0.1.0`](https://github.com/StayCooI/DB-Studio/releases/tag/v0.1.0); awaiting native CI verification for the remaining targets.
 
 ### Phase 1 Implementation Plan (Next)
 1. Initialize Vite + React + TypeScript project (`frontend/` or root workspace — confirm single clean layout with `apps/web` + `apps/sql-runner` + `data/` or root Vite + `server/`). Recommended: `apps/web` (Vite + React + TS), `apps/runner` (Phase 3 Fastify), `packages/shared` (types/contract), `data/` (JSON batches + SQL datasets).
