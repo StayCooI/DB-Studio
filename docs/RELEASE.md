@@ -23,7 +23,7 @@ DB-Studio-v0.1.0-<target>/
 `src/config/releaseProfile.ts` (`sqlLabEnabled=false`): ẩn SQL Lab khỏi navigation; route `#/sql` hiển thị thông báo phạm vi (không yêu cầu MySQL); mã nguồn SQL workspace và bản nháp SQL trong dữ liệu người dùng được giữ nguyên. Settings hiển thị `GK2 Edition · v0.1.0`.
 
 ## 4. Kiểm tra cập nhật
-`GET /api/data/v1/updates/check` (Local Data Service, timeout 3.5s): GitHub Releases API công khai, SemVer, bỏ qua draft/prerelease, chọn asset theo OS/arch, fallback mở trang release, không lưu PAT, không tự tải/chạy. Nút thủ công + tùy chọn tự động tối đa 1 lần/ngày (mặc định tắt). Repo chưa cấu hình (`app/release.json.updateRepo = null` hoặc `DBSTUDIO_UPDATE_REPO`) → trả `repo_not_configured`, hướng dẫn cập nhật thủ công. Repo private → `private_or_unauthorized`, không tích hợp credentials.
+`GET /api/data/v1/updates/check` (Local Data Service, timeout 3.5s): GitHub Releases API công khai, SemVer, bỏ qua draft/prerelease, chọn asset theo OS/arch, fallback mở trang release, không lưu PAT, không tự tải/chạy. Nút thủ công + tùy chọn tự động tối đa 1 lần/ngày (mặc định tắt). Bản đóng gói mặc định kiểm tra `StayCooI/DB-Studio`; có thể ghi đè bằng `DBSTUDIO_UPDATE_REPO`. Repo private → `private_or_unauthorized`, không tích hợp credentials.
 
 ## 5. Bản vá an toàn lưu trữ (Mục 8)
 - **A. Hai tab cùng IndexedDB**: lỗi được xác nhận — mỗi tab cấp `opSeq` từ cùng `lastOpSeq`, nên hai op khác nhau cùng `(opKey, opSeq)`; tab chậm có thể xóa pending op của tab kia. Sửa tối thiểu: mỗi op có `opId` (UUID) + `tabId`; xóa/chuyển conflict bằng so sánh `opId` + `opSeq` trong cùng Dexie transaction; `lastOpSeq` merge bằng `max` trong transaction; rebase không ghi đè op của tab khác. Test: `tests/phase5-0-2-release.test.ts` (8.A).
@@ -43,5 +43,5 @@ Chỉ kiểm tra cấu trúc ZIP, SHA-256 runtime, quyền thực thi và nội 
 ## 7. Giới hạn còn lại
 - Chưa ký số (Authenticode / Apple Notarization); README hướng dẫn xác minh nguồn + SHA-256, không yêu cầu tắt SmartScreen/Gatekeeper.
 - Launcher yêu cầu cửa sổ terminal luôn mở khi học (không có tray/GUI).
-- `updateRepo` chưa cấu hình cho tới khi Product Owner quyết định repository phân phối công khai.
+- `updateRepo` mặc định là `StayCooI/DB-Studio` cho các gói dựng từ trạng thái hiện tại.
 - Nội dung đề thi đã số hóa (91 câu, 19 bài): **Product Owner phải xác nhận quyền phân phối** trước khi công khai (xem audit trong Review package).

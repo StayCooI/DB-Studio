@@ -24,6 +24,33 @@ const launcherName = isWin ? 'Start-DB-Studio.bat' : target.startsWith('macos') 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'db studio kiểm thử '));
 const dataDir = path.join(root, 'DBStudioData');
 const strippedPath = isWin ? process.env.PATH : '/usr/bin:/bin';
+const updateMock = http.createServer((_req, res) => {
+  const port = updateMock.address()?.port;
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(
+    JSON.stringify([
+      {
+        tag_name: 'v0.2.0',
+        name: 'DB Studio v0.2.0 (smoke fixture)',
+        html_url: `http://127.0.0.1:${port}/releases/v0.2.0`,
+        draft: false,
+        prerelease: false,
+        assets: [
+          'windows-x64',
+          'macos-arm64',
+          'macos-x64',
+          'linux-x64',
+        ].map((platform) => ({
+          name: `DB-Studio-v0.2.0-${platform}.zip`,
+          browser_download_url: `http://127.0.0.1:${port}/assets/DB-Studio-v0.2.0-${platform}.zip`,
+          size: 1234,
+        })),
+      },
+    ]),
+  );
+});
+await new Promise((resolve) => updateMock.listen(0, '127.0.0.1', resolve));
+const updateApiUrl = `http://127.0.0.1:${updateMock.address().port}/releases`;
 
 function extract(name) {
   const dest = path.join(root, name);
@@ -45,6 +72,7 @@ function launch(dir, extraEnv = {}) {
     DBSTUDIO_DATA_DIR: dataDir,
     DBSTUDIO_DATA_PORT: String(DATA_PORT),
     DBSTUDIO_WEB_PORT: String(WEB_PORT),
+    DBSTUDIO_UPDATE_API_URL: updateApiUrl,
     ...extraEnv,
   };
   const cmd = isWin ? 'cmd' : '/bin/sh';
@@ -146,9 +174,15 @@ try {
   const rep2 = await api('/api/data/v1/backup/import', 'POST', { envelope: ex.json.envelope, mode: 'replace', confirmReplace: true, importToken: 'smoke-tok' }, tok3);
   check('H/8B replace import + idempotent retry (alreadyCommitted)', rep.status === 200 && rep2.json?.alreadyCommitted === true);
 
-  // L/M: update checker endpoints (no repo configured => safe message; offline => no crash)
+  // L/M: update checker endpoints against a local fixture (no external network)
   const up1 = await api('/api/data/v1/updates/check', 'GET', null, tok3);
-  check('L update check without configured repo returns repo_not_configured', up1.json?.status === 'repo_not_configured');
+  check(
+    'L update check selects newer platform asset from local fixture',
+    up1.json?.status === 'update_available' &&
+      up1.json?.latestVersion === '0.2.0' &&
+      up1.json?.assetName === `DB-Studio-v0.2.0-${target}.zip`,
+    `${up1.json?.status}:${up1.json?.assetName}`,
+  );
 
   // K: SIGKILL data service child -> launcher exits; restart recovers stale lock
   try {
@@ -200,6 +234,7 @@ try {
   check('smoke harness', false, String(e?.stack ?? e));
 } finally {
   try { execFileSync('pkill', ['-f', root]); } catch { /* none */ }
+  await new Promise((resolve) => updateMock.close(resolve));
   fs.rmSync(root, { recursive: true, force: true });
 }
 const failed = results.filter((r) => !r.ok);

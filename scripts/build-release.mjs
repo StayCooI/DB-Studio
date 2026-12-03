@@ -86,7 +86,7 @@ function parseCliArgs(argv) {
     targets: NODE_TARGETS.map((t) => t.id),
     outDir: path.join(os.homedir(), 'Desktop', `DB-Studio-v${RELEASE_VERSION}-Release`),
     skipFrontendBuild: false,
-    updateRepo: null,
+    updateRepo: 'StayCooI/DB-Studio',
   };
   for (const arg of argv) {
     if (arg.startsWith('--targets=')) {
