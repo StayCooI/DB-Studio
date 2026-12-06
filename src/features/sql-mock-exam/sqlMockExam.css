@@ -1,0 +1,420 @@
+.sql-mock-exam {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: auto;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  color: var(--text-primary);
+}
+
+.sql-mock-exam__subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  padding: 0.45rem 1.25rem;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  flex-shrink: 0;
+}
+
+.sql-mock-exam__alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.45rem 1.25rem;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.sql-mock-exam > * {
+  flex-shrink: 0;
+}
+
+.sql-mock-exam__heading,
+.sql-mock-exam__active-header,
+.sql-mock-exam__question-heading,
+.sql-mock-exam__editor-title,
+.sql-mock-exam__work-footer,
+.sql-mock-exam__submit-bar,
+.sql-mock-exam__resources {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.sql-mock-exam h1,
+.sql-mock-exam h2,
+.sql-mock-exam h3,
+.sql-mock-exam p {
+  margin-top: 0;
+}
+
+.sql-mock-exam h1 { margin-bottom: 0.35rem; font-family: var(--font-serif); font-size: var(--text-2xl); }
+.sql-mock-exam h2 { margin-bottom: 0.35rem; font-size: var(--text-lg); }
+.sql-mock-exam h3 { margin-bottom: 0; font-size: var(--text-sm); }
+.sql-mock-exam__heading p,
+.sql-mock-exam__active-header p { margin-bottom: 0; color: var(--text-secondary); }
+.sql-mock-exam .eyebrow { margin-bottom: 0.3rem; color: var(--accent-text); font: 600 var(--text-xs) var(--font-mono); letter-spacing: 0.08em; }
+
+.sql-mock-exam__setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.8fr);
+  gap: 1rem;
+}
+
+.sql-mock-exam__setup-form,
+.sql-mock-exam__runner-note,
+.sql-mock-exam__finished {
+  padding: 1.1rem;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+}
+
+.sql-mock-exam__setup-form { display: flex; flex-direction: column; gap: 1rem; }
+.sql-mock-exam__field { display: flex; flex-direction: column; gap: 0.4rem; font-size: var(--text-sm); font-weight: 600; }
+.sql-mock-exam__field select,
+.sql-mock-exam__field input { min-height: 40px; padding: 0.5rem 0.7rem; border: 1px solid var(--border-default); border-radius: 4px; color: var(--text-primary); background: var(--bg-canvas); font: inherit; }
+.sql-mock-exam__field small { color: var(--text-secondary); font-weight: 400; }
+.sql-mock-exam__metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border-default); border-left: 1px solid var(--border-default); }
+.sql-mock-exam__metadata > div { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.65rem; border-right: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); }
+.sql-mock-exam__metadata span { color: var(--text-secondary); font-size: var(--text-xs); }
+.sql-mock-exam__metadata strong { font-size: var(--text-sm); font-weight: 600; }
+.sql-mock-exam__policy,
+.sql-mock-exam__runner-status { margin: 0; color: var(--text-secondary); font-size: var(--text-xs); line-height: 1.55; }
+.sql-mock-exam__runner-note { align-self: start; }
+.sql-mock-exam__runner-note p { margin: 0.55rem 0; color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.55; }
+.sql-mock-exam__inline-action { margin-top: 0.6rem; }
+
+.sql-mock-exam__active-header { align-items: flex-start; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-default); }
+.sql-mock-exam__timer { display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; min-width: 112px; font-family: var(--font-mono); }
+.sql-mock-exam__timer span { color: var(--text-secondary); font-size: var(--text-xs); }
+.sql-mock-exam__timer strong { font-size: 1.7rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sql-mock-exam__timer.is-warning { color: var(--warning-fg); }
+.sql-mock-exam__resources { justify-content: flex-start; flex-wrap: wrap; padding: 0.65rem 0; border-bottom: 1px solid var(--border-default); }
+.sql-mock-exam__resources > span { color: var(--accent-text); font-weight: 700; font-size: var(--text-sm); }
+.sql-mock-exam__resources small { color: var(--text-secondary); font-size: var(--text-xs); }
+
+.sql-mock-exam__layout { display: grid; grid-template-columns: var(--sql-mock-nav-width, 220px) minmax(0, 1fr); min-height: 460px; flex-shrink: 0; border: 1px solid var(--border-default); }
+.sql-mock-exam__question-list { position: relative; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.7rem; border-right: 1px solid var(--border-default); background: var(--bg-elevated); min-width: 0; }
+.sql-mock-exam__list-title { padding: 0.35rem 0.5rem 0.65rem; font-size: var(--text-sm); font-weight: 700; }
+.sql-mock-exam__question-link { display: flex; align-items: center; gap: 0.55rem; width: 100%; min-height: 38px; padding: 0.45rem 0.55rem; border: 1px solid transparent; border-radius: 3px; color: var(--text-secondary); background: transparent; text-align: left; cursor: pointer; }
+.sql-mock-exam__question-link span { flex: 1; font-size: var(--text-sm); }
+.sql-mock-exam__question-link.has-draft { color: var(--text-primary); }
+.sql-mock-exam__question-link.is-current { border-color: var(--accent); color: var(--text-primary); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.sql-mock-exam__question-link.is-flagged { color: var(--warning-fg); }
+.sql-mock-exam__question-link:disabled { cursor: default; opacity: 0.75; }
+.sql-mock-exam__legend { display: flex; flex-direction: column; gap: 0.4rem; margin-top: auto; padding: 0.7rem 0.45rem 0.2rem; border-top: 1px solid var(--border-default); color: var(--text-secondary); font-size: 0.68rem; }
+.sql-mock-exam__legend span { display: flex; align-items: center; gap: 0.4rem; }
+
+.sql-mock-exam__work { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; padding: 1rem; }
+
+@media (min-width: 901px) {
+  .sql-mock-exam__layout {
+    height: clamp(540px, calc(100dvh - 250px), 840px);
+  }
+
+  .sql-mock-exam__question-list {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+  }
+
+  .sql-mock-exam__work {
+    padding: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 961px) {
+  .sql-mock-exam--active {
+    overflow: hidden;
+    padding: 0;
+    gap: 0;
+    height: 100%;
+  }
+
+  .sql-mock-exam--active > .sql-mock-exam__layout {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .sql-mock-exam--active > .sql-mock-exam__layout > .sql-mock-exam__work {
+    height: 100%;
+  }
+}
+
+@media (max-width: 960px) {
+  .sql-mock-exam--active {
+    padding: 0;
+    gap: 0.75rem;
+    overflow-y: auto;
+    height: auto;
+  }
+
+  .sql-mock-exam--active > .sql-mock-exam__layout {
+    margin: 0 0.75rem 1rem;
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+}
+.sql-mock-exam__question-heading { align-items: flex-start; }
+.sql-mock-exam__question-heading h2 { font-family: var(--font-serif); }
+.sql-mock-exam__question-meta { color: var(--text-secondary); font-size: var(--text-xs); text-align: right; }
+.sql-mock-exam__prompt { font-size: var(--text-sm); line-height: 1.65; min-width: 0; }
+.sql-mock-exam__schema { border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); }
+.sql-mock-exam__schema summary { padding: 0.65rem 0; color: var(--text-secondary); font-size: var(--text-xs); cursor: pointer; }
+.sql-mock-exam__schema-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; padding: 0 0 0.7rem; }
+.sql-mock-exam__schema-tables > div { padding: 0.55rem; border: 1px solid var(--border-default); }
+.sql-mock-exam__schema-tables strong { font: 600 var(--text-xs) var(--font-mono); }
+.sql-mock-exam__schema-tables ul { display: flex; flex-direction: column; gap: 0.2rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.sql-mock-exam__schema-tables li { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--text-secondary); font-size: 0.7rem; }
+.sql-mock-exam__schema-tables code { color: var(--text-primary); font-family: var(--font-mono); }
+.sql-mock-exam__editor-title { justify-content: flex-start; }
+.sql-mock-exam__editor { min-height: 240px; min-width: 0; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border-default); border-radius: var(--radius-md); }
+.sql-mock-exam__editor.is-locked { opacity: 0.78; }
+.sql-mock-exam__editor .sql-editor-shell { min-height: 0; border: 0; }
+.sql-mock-exam__work-footer { position: relative; z-index: 1; justify-content: space-between; flex-wrap: wrap; margin-top: auto; }
+@media (max-height: 720px) {
+  .sql-mock-exam { gap: 0.75rem; }
+  .sql-mock-exam__layout { min-height: 400px; }
+}
+.sql-mock-exam__submit-bar {
+  position: static;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  font-size: var(--text-sm);
+}
+.sql-mock-exam__finished { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+.sql-mock-exam__finished p { margin: 0; color: var(--text-secondary); }
+
+@media (max-width: 850px) {
+  .sql-mock-exam__setup-grid { grid-template-columns: 1fr; }
+  .sql-mock-exam__layout { grid-template-columns: 1fr; }
+  .sql-mock-exam__question-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); border-right: 0; border-bottom: 1px solid var(--border-default); }
+  .sql-mock-exam__question-list .exam-nav-resize-handle { display: none; }
+  .sql-mock-exam__list-title,
+  .sql-mock-exam__legend { grid-column: 1 / -1; }
+  .sql-mock-exam__legend { flex-direction: row; flex-wrap: wrap; margin-top: 0.35rem; }
+}
+
+@media (max-width: 560px) {
+  .sql-mock-exam { padding: 0.75rem; }
+  .sql-mock-exam__active-header { flex-direction: column; }
+  .sql-mock-exam__timer { align-items: flex-start; }
+  .sql-mock-exam__metadata { grid-template-columns: 1fr; }
+  .sql-mock-exam__question-meta { max-width: 40%; }
+  .sql-mock-exam__work { padding: 0.7rem; }
+  .sql-mock-exam__submit-bar { align-items: flex-start; }
+}
+
+.sql-exam-file__actions,
+.sql-exam-file__form,
+.sql-exam-file__preview,
+.sql-exam-file__sections {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.sql-exam-file__actions { flex-wrap: wrap; }
+.sql-exam-file__form,
+.sql-exam-file__preview,
+.sql-exam-file__sections { flex-direction: column; }
+.sql-exam-file__caption { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.sql-exam-file__preview h4,
+.sql-exam-file__preview ul { margin: 0; }
+.sql-exam-file__sections details { border: 1px solid var(--border-default); background: var(--bg-canvas); min-width: 0; }
+.sql-exam-file__sections summary { cursor: pointer; padding: 0.5rem 0.65rem; font-size: var(--text-sm); }
+.sql-exam-file__sections summary span { margin-left: 0.7rem; color: var(--text-secondary); }
+.sql-exam-file__sections details > p,
+.sql-exam-file__sections pre { margin: 0 0.65rem 0.65rem; }
+.sql-exam-file__sections pre { overflow: auto; max-height: 16rem; padding: 0.65rem; background: var(--bg-elevated); font: var(--text-xs) var(--font-mono); }
+
+@media (max-width: 560px) {
+  .sql-mock-exam__heading { flex-wrap: wrap; }
+}
+
+
+.sql-mock-exam__runner { display: grid; gap: 0.45rem; }
+.sql-mock-exam__runner-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sql-mock-exam__editor-title > :last-child { margin-inline-start: auto; }
+.sql-mock-exam__results { display: grid; gap: 0.55rem; min-width: 0; }
+.sql-mock-exam__results h3 { margin: 0; }
+.sql-mock-exam__schema-tables small { display: block; }
+
+.sql-exam-grading {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+}
+.sql-exam-grading__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.sql-exam-grading h2, .sql-exam-grading p { margin: 0; }
+.sql-exam-grading .sql-exam-file__sections p { margin: 0.45rem 0; }
+.sql-exam-grading__score { display: grid; gap: 0.45rem; padding: 0.75rem; border-inline-start: 3px solid var(--accent); background: var(--bg-canvas); }
+.sql-exam-grading__score-main { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 1rem; align-items: baseline; }
+.sql-exam-grading__score-main strong { font: 600 var(--text-lg) var(--font-display); }
+.sql-exam-grading__score-main span, .sql-exam-grading__tools > span { color: var(--text-secondary); font-size: var(--text-sm); }
+.sql-exam-grading__bar { display: flex; height: 0.55rem; overflow: hidden; background: var(--bg-subtle); }
+.sql-exam-grading__bar span { display: block; height: 100%; }
+.sql-exam-grading__bar .is-auto { background: var(--success-fg); }
+.sql-exam-grading__bar .is-self { background: var(--accent); }
+.sql-exam-grading__bar .is-open { background: var(--border-strong); }
+.sql-exam-grading__legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; color: var(--text-secondary); font-size: var(--text-xs); }
+.sql-exam-grading__legend span::before { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem; margin-inline-end: 0.35rem; background: var(--border-strong); }
+.sql-exam-grading__legend span:nth-child(1)::before { background: var(--success-fg); }
+.sql-exam-grading__legend span:nth-child(2)::before { background: var(--accent); }
+.sql-exam-grading__tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+.sql-exam-grading__tools label, .sql-exam-grading__assessment label { display: flex; align-items: center; gap: 0.5rem; font-size: var(--text-sm); }
+.sql-exam-grading__schema { padding: 0.7rem; border: 1px solid var(--border-default); background: var(--bg-canvas); }
+.sql-exam-grading__detail { padding: 0 0.7rem 0.75rem; }
+.sql-exam-grading__detail h3 { margin: 0.8rem 0 0.25rem; font-size: var(--text-sm); }
+.sql-exam-grading__detail pre, .sql-exam-grading__original-file pre { overflow: auto; max-height: 16rem; padding: 0.65rem; background: var(--bg-elevated); font: var(--text-xs) var(--font-mono); white-space: pre; }
+.sql-exam-grading__detail button { margin-block: 0.2rem; }
+.sql-exam-grading__assessment { display: grid; justify-items: start; gap: 0.5rem; padding: 0.7rem; border-top: 1px solid var(--border-default); }
+.sql-exam-grading__assessment input { width: 8rem; }
+.sql-exam-grading__recommendations { display: grid; gap: 0.35rem; }
+.sql-exam-grading__recommendations h3 { margin: 0; font: 600 var(--text-base) var(--font-display); }
+.sql-exam-grading__recommendations article { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.55rem 0; border-top: 1px solid var(--border-default); }
+.sql-exam-grading__original-file pre { max-height: 24rem; }
+.sql-exam-grading__questions summary { display: flex; justify-content: space-between; gap: 0.5rem; }
+.sql-exam-grading__questions summary span { text-align: end; }
+@media (max-width: 600px) {
+  .sql-exam-grading__questions summary { flex-direction: column; }
+  .sql-exam-grading__questions summary span { margin-left: 0; text-align: start; }
+  .sql-exam-grading__recommendations article { align-items: flex-start; }
+}
+
+.sql-exam-grading__heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sql-exam-grading__progress {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+}
+
+.sql-exam-grading__progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+}
+
+.sql-exam-grading__cards,
+.sql-exam-grading__extra {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.sql-exam-grading__empty-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.sql-exam-grading__testcase-section {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sql-exam-grading__testcase-summary {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.sql-exam-grading__testcase-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+}
+
+.sql-exam-grading__testcase-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.sql-exam-grading__testcase-table th,
+.sql-exam-grading__testcase-table td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--border-default);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sql-exam-grading__testcase-table th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+}
+
+.sql-exam-grading__testcase-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.sql-exam-grading__diff-note {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.sql-exam-grading__rubric {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  font-size: var(--text-xs);
+}
+
+.sql-exam-grading__rubric ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.sql-exam-grading__explanation {
+  display: grid;
+  gap: 0.45rem;
+}
