@@ -1,0 +1,2825 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-select-basic"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.1 — Thông tin cơ bản của tất cả các cầu thủ",
+    "prompt": "Cho biết thông tin (`MACT`, `HOTEN`, `SO`, `VITRI`, `NGAYSINH`, `DIACHI`) của tất cả các cầu thủ.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT MACT, HOTEN, SO, VITRI, NGAYSINH, DIACHI\nFROM CAUTHU;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a1-r1",
+        "criterion": "Chọn đúng 6 cột theo thứ tự: MACT, HOTEN, SO, VITRI, NGAYSINH, DIACHI từ bảng CAUTHU."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACT",
+        "HOTEN",
+        "SO",
+        "VITRI",
+        "NGAYSINH",
+        "DIACHI"
+      ],
+      "rows": [
+        [
+          1,
+          "Nguyễn Vũ Phong",
+          17,
+          "Tiền vệ",
+          "1990-02-20",
+          null
+        ],
+        [
+          2,
+          "Nguyễn Công Vinh",
+          9,
+          "Tiền đạo",
+          "1992-03-10",
+          null
+        ]
+      ],
+      "note": "9 dòng trên QLBongDa đầy đủ (hiển thị 2 dòng đầu làm mẫu)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.1",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a (Truy vấn cơ bản), câu 1.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Truy vấn trực tiếp trên một bảng `CAUTHU` với danh sách cột cụ thể.",
+      "level2": "Liệt kê đúng 6 cột `MACT, HOTEN, SO, VITRI, NGAYSINH, DIACHI` sau từ khóa `SELECT`.",
+      "solution": "Dùng `SELECT MACT, HOTEN, SO, VITRI, NGAYSINH, DIACHI FROM CAUTHU;`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Liệt kê sáu thuộc tính cầu thủ trực tiếp từ CAUTHU.",
+      "patternIds": [
+        "select-basics"
+      ],
+      "stepByStep": [
+        "Dữ liệu cần lấy đều nằm trong CAUTHU.",
+        "Chọn đúng MACT, HOTEN, SO, VITRI, NGAYSINH, DIACHI theo đề.",
+        "Không thêm điều kiện vì đề yêu cầu tất cả cầu thủ."
+      ],
+      "commonMistakes": [
+        "Bỏ sót cột hoặc đổi thứ tự khi rubric yêu cầu danh sách cột cụ thể.",
+        "Thêm WHERE không được đề yêu cầu sẽ làm thiếu cầu thủ."
+      ],
+      "lookupKeywords": [
+        "SELECT column list",
+        "CAUTHU schema",
+        "all rows"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-select-basic",
+      "sql-where"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.2 — Cầu thủ có số áo là 7 chơi ở vị trí Tiền vệ",
+    "prompt": "Hiển thị thông tin tất cả các cầu thủ có số áo là `7` chơi ở vị trí `Tiền vệ`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT MACT, HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO\nFROM CAUTHU\nWHERE SO = 7\n  AND VITRI = 'Tiền vệ';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a2-r1",
+        "criterion": "Kết hợp cả hai điều kiện SO = 7 và VITRI = 'Tiền vệ' bằng toán tử AND."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACT",
+        "HOTEN",
+        "VITRI",
+        "NGAYSINH",
+        "DIACHI",
+        "MACLB",
+        "MAQG",
+        "SO"
+      ],
+      "rows": [
+        [
+          6,
+          "Ronaldo",
+          "Tiền vệ",
+          "1989-12-12",
+          null,
+          "SDN",
+          "BRA",
+          7
+        ]
+      ],
+      "note": "1 dòng trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.2",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a (Truy vấn cơ bản), câu 2.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng mệnh đề `WHERE` trên bảng `CAUTHU` để lọc theo số áo và vị trí.",
+      "level2": "Trong MySQL dùng chuỗi `'Tiền vệ'` (không cần tiền tố `N'...'` như T-SQL).",
+      "solution": "Dùng `SELECT * FROM CAUTHU WHERE SO = 7 AND VITRI = 'Tiền vệ';`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc cầu thủ đồng thời có số áo 7 và vị trí Tiền vệ.",
+      "patternIds": [
+        "select-basics",
+        "where-conditions",
+        "logical-operators"
+      ],
+      "stepByStep": [
+        "Đọc SO và VITRI từ CAUTHU.",
+        "Đặt hai điều kiện trong WHERE và nối bằng AND.",
+        "Chọn các cột thông tin cầu thủ theo cấu trúc bảng/đề."
+      ],
+      "commonMistakes": [
+        "Dùng OR sẽ nhận cầu thủ chỉ thỏa một điều kiện.",
+        "So sánh vị trí cần đúng chuỗi Tiền vệ, không phải mã vị trí khác."
+      ],
+      "lookupKeywords": [
+        "WHERE AND",
+        "CAUTHU SO VITRI",
+        "string comparison"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-select-basic"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.3 — Thông tin tất cả huấn luyện viên",
+    "prompt": "Cho biết tên, ngày sinh, địa chỉ, điện thoại (`TENHLV`, `NGAYSINH`, `DIACHI`, `DIENTHOAI`) của tất cả các huấn luyện viên.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT TENHLV, NGAYSINH, DIACHI, DIENTHOAI\nFROM HUANLUYENVIEN;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a3-r1",
+        "criterion": "Chọn đúng 4 cột TENHLV, NGAYSINH, DIACHI, DIENTHOAI từ HUANLUYENVIEN."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENHLV",
+        "NGAYSINH",
+        "DIACHI",
+        "DIENTHOAI"
+      ],
+      "rows": [
+        [
+          "Vital",
+          "1955-10-15",
+          null,
+          "0918011075"
+        ],
+        [
+          "Lê Huỳnh Đức",
+          "1972-05-20",
+          null,
+          "01223456789"
+        ]
+      ],
+      "note": "6 dòng trên QLBongDa đầy đủ (hiển thị 2 dòng đầu làm mẫu)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.3",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a (Truy vấn cơ bản), câu 3.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Thông tin huấn luyện viên nằm trong bảng `HUANLUYENVIEN`.",
+      "level2": "Liệt kê 4 cột `TENHLV, NGAYSINH, DIACHI, DIENTHOAI`.",
+      "solution": "Dùng `SELECT TENHLV, NGAYSINH, DIACHI, DIENTHOAI FROM HUANLUYENVIEN;`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Liệt kê bốn cột thông tin của mọi huấn luyện viên.",
+      "patternIds": [
+        "select-basics"
+      ],
+      "stepByStep": [
+        "Nguồn là bảng HUANLUYENVIEN (tên bảng theo schema QLBongDa).",
+        "Chọn TENHLV, NGAYSINH, DIACHI, DIENTHOAI.",
+        "Không lọc dòng nào vì yêu cầu là tất cả huấn luyện viên."
+      ],
+      "commonMistakes": [
+        "Không nhầm HUANLUYENVIEN với bảng phân công HLV_CLB.",
+        "Không bỏ DIENTHOAI chỉ vì một số dòng có giá trị NULL."
+      ],
+      "lookupKeywords": [
+        "SELECT FROM HUANLUYENVIEN",
+        "QLBongDa HLV schema",
+        "NULL phone"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-where"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.4 — Cầu thủ Việt Nam thuộc CLB Becamex Bình Dương",
+    "prompt": "Hiển thị thông tin tất cả các cầu thủ có quốc tịch `Việt Nam` thuộc câu lạc bộ `Becamex Bình Dương`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT ct.*\nFROM CAUTHU ct\nJOIN CAULACBO clb ON ct.MACLB = clb.MACLB\nJOIN QUOCGIA qg ON ct.MAQG = qg.MAQG\nWHERE qg.TENQG = 'Việt Nam'\n  AND clb.TENCLB = 'BECAMEX BÌNH DƯƠNG';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a4-r1",
+        "criterion": "Kết nối CAUTHU với CAULACBO theo MACLB và QUOCGIA theo MAQG."
+      },
+      {
+        "id": "l2a4-r2",
+        "criterion": "Lọc đúng TENQG = 'Việt Nam' và TENCLB = 'BECAMEX BÌNH DƯƠNG'."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACT",
+        "HOTEN",
+        "VITRI",
+        "NGAYSINH",
+        "DIACHI",
+        "MACLB",
+        "MAQG",
+        "SO"
+      ],
+      "rows": [
+        [
+          1,
+          "Nguyễn Vũ Phong",
+          "Tiền vệ",
+          "1990-02-20",
+          null,
+          "BBD",
+          "VN",
+          17
+        ],
+        [
+          4,
+          "Trần Tấn Tài",
+          "Tiền vệ",
+          "1989-11-12",
+          null,
+          "BBD",
+          "VN",
+          8
+        ],
+        [
+          10,
+          "Nguyễn Trường Sơn",
+          "Hậu vệ",
+          "1993-08-26",
+          null,
+          "BBD",
+          "VN",
+          4
+        ]
+      ],
+      "note": "3 dòng trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.4",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a (Truy vấn cơ bản), câu 4.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Cần kết nối `CAUTHU` với `CAULACBO` và `QUOCGIA` để lọc theo tên CLB và tên quốc gia.",
+      "level2": "Dùng `ct.*` để lấy toàn bộ cột của `CAUTHU`, kết hợp `qg.TENQG = 'Việt Nam'` và `clb.TENCLB = 'BECAMEX BÌNH DƯƠNG'`.",
+      "solution": "Dùng `JOIN CAULACBO` và `JOIN QUOCGIA` rồi lọc theo `TENQG` và `TENCLB`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm cầu thủ thuộc CLB Becamex Bình Dương và quốc tịch Việt Nam.",
+      "patternIds": [
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "CAUTHU giữ MACLB, MAQG; CAULACBO cho TENCLB và QUOCGIA cho TENQG.",
+        "JOIN bằng CAUTHU.MACLB = CAULACBO.MACLB và CAUTHU.MAQG = QUOCGIA.MAQG.",
+        "Lọc đúng TENCLB và TENQG rồi hiển thị thông tin cầu thủ."
+      ],
+      "commonMistakes": [
+        "Thiếu một điều kiện khóa khi JOIN tạo tích chéo hoặc nhân bản dòng.",
+        "Lọc nhầm mã quốc gia thay vì tên hiển thị được yêu cầu (hoặc ngược lại)."
+      ],
+      "lookupKeywords": [
+        "JOIN CAUTHU CAULACBO QUOCGIA",
+        "foreign key MACLB MAQG",
+        "Vietnam club filter"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-where"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.5 — Cầu thủ SHB Đà Nẵng có quốc tịch Bra-xin",
+    "prompt": "Cho biết mã số, họ tên, ngày sinh, địa chỉ và vị trí (`MACT`, `HOTEN`, `NGAYSINH`, `DIACHI`, `VITRI`) của các cầu thủ thuộc đội bóng `'SHB Đà Nẵng'` có quốc tịch `\"Bra-xin\"`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT ct.MACT, ct.HOTEN, ct.NGAYSINH, ct.DIACHI, ct.VITRI\nFROM CAUTHU ct\nJOIN CAULACBO clb ON ct.MACLB = clb.MACLB\nJOIN QUOCGIA qg ON ct.MAQG = qg.MAQG\nWHERE clb.TENCLB = 'SHB ĐÀ NẴNG'\n  AND qg.TENQG = 'Bra-xin';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a5-r1",
+        "criterion": "Chọn đúng 5 cột MACT, HOTEN, NGAYSINH, DIACHI, VITRI."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACT",
+        "HOTEN",
+        "NGAYSINH",
+        "DIACHI",
+        "VITRI"
+      ],
+      "rows": [
+        [
+          6,
+          "Ronaldo",
+          "1989-12-12",
+          null,
+          "Tiền vệ"
+        ],
+        [
+          7,
+          "Robinho",
+          "1989-10-12",
+          null,
+          "Tiền vệ"
+        ]
+      ],
+      "note": "2 dòng trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.5",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a (Truy vấn cơ bản), câu 5.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kết nối `CAUTHU` với `CAULACBO` và `QUOCGIA` tương tự câu 2.a.4.",
+      "level2": "Chỉ chọn 5 cột `MACT, HOTEN, NGAYSINH, DIACHI, VITRI` với `TENCLB = 'SHB ĐÀ NẴNG'` và `TENQG = 'Bra-xin'`.",
+      "solution": "Dùng `JOIN CAULACBO` và `JOIN QUOCGIA` với điều kiện lọc tên CLB và tên quốc gia."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc cầu thủ SHB Đà Nẵng có quốc tịch Bra-xin.",
+      "patternIds": [
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "Cần CAUTHU để lấy MACT/HOTEN/ngày sinh/địa chỉ/vị trí, CAULACBO và QUOCGIA để lọc tên.",
+        "Nối qua MACLB và MAQG tới khóa chính tương ứng.",
+        "Lọc TENCLB = SHB Đà Nẵng và TENQG = Bra-xin; xuất đúng năm cột."
+      ],
+      "commonMistakes": [
+        "Bỏ điều kiện quốc tịch có thể trả mọi cầu thủ CLB.",
+        "Dùng AND giữa hai điều kiện tên; OR sẽ mở rộng tập sai."
+      ],
+      "lookupKeywords": [
+        "multi table JOIN",
+        "CAUTHU MACLB MAQG",
+        "Bra-xin SHB Da Nang"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-where"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.6 — Cầu thủ thuộc CLB có sân nhà Long An",
+    "prompt": "Hiển thị thông tin tất cả các cầu thủ đang thi đấu trong câu lạc bộ có sân nhà là `\"Long An\"`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT ct.*\nFROM CAUTHU ct\nJOIN CAULACBO clb ON ct.MACLB = clb.MACLB\nJOIN SANVD svd ON clb.MASAN = svd.MASAN\nWHERE svd.TENSAN = 'Long An';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a6-r1",
+        "criterion": "Kết nối CAUTHU -> CAULACBO -> SANVD và lọc theo TENSAN = 'Long An'."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACT",
+        "HOTEN",
+        "VITRI",
+        "NGAYSINH",
+        "DIACHI",
+        "MACLB",
+        "MAQG",
+        "SO"
+      ],
+      "rows": [],
+      "note": "0 dòng trên QLBongDa đầy đủ (CLB GĐT Long An chưa có cầu thủ nào trong bảng CAUTHU)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.6",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a (Truy vấn cơ bản), câu 6.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Sân nhà của câu lạc bộ được liên kết qua `CAULACBO.MASAN = SANVD.MASAN`.",
+      "level2": "Kết nối `CAUTHU`, `CAULACBO`, `SANVD` và lọc `svd.TENSAN = 'Long An'`.",
+      "solution": "Dùng `SELECT ct.* FROM CAUTHU ct JOIN CAULACBO clb ON ct.MACLB = clb.MACLB JOIN SANVD svd ON clb.MASAN = svd.MASAN WHERE svd.TENSAN = 'Long An';`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 (kết quả rỗng hợp lệ)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm cầu thủ thuộc CLB có sân nhà Long An.",
+      "patternIds": [
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "CAUTHU nối CAULACBO qua MACLB.",
+        "CAULACBO nối SANVD qua MASAN để xác định tên sân.",
+        "Lọc TENSAN = Long An rồi trả thông tin cầu thủ."
+      ],
+      "commonMistakes": [
+        "Dùng MATINH để nối sân là sai quan hệ; khóa sân của CLB là MASAN.",
+        "Không lọc TENSAN sẽ lấy cầu thủ ở mọi sân."
+      ],
+      "lookupKeywords": [
+        "JOIN CAULACBO SANVD MASAN",
+        "QLBongDa stadium",
+        "TENSAN Long An"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-self-join"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.7 — Kết quả các trận đấu vòng 2 năm 2009",
+    "prompt": "Cho biết kết quả (`MATRAN`, `NGAYTD`, `TENSAN`, `TENCLB1`, `TENCLB2`, `KETQUA`) các trận đấu vòng `2` của mùa bóng năm `2009`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT td.MATRAN, td.NGAYTD, svd.TENSAN, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\nFROM TRANDAU td\nJOIN SANVD svd ON td.MASAN = svd.MASAN\nJOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\nJOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\nWHERE td.VONG = 2\n  AND td.NAM = 2009;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a7-r1",
+        "criterion": "JOIN bảng CAULACBO 2 lần với alias khác nhau cho MACLB1 và MACLB2."
+      },
+      {
+        "id": "l2a7-r2",
+        "criterion": "Lọc đủ cả VONG = 2 và NAM = 2009."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MATRAN",
+        "NGAYTD",
+        "TENSAN",
+        "TENCLB1",
+        "TENCLB2",
+        "KETQUA"
+      ],
+      "rows": [
+        [
+          3,
+          "2009-02-16",
+          "Chi Lăng",
+          "SHB ĐÀ NẴNG",
+          "KHATOCO KHÁNH HÒA",
+          "2-2"
+        ],
+        [
+          4,
+          "2009-02-16",
+          "Tuy Hòa",
+          "THÉP PHÚ YÊN",
+          "BECAMEX BÌNH DƯƠNG",
+          "5-0"
+        ]
+      ],
+      "note": "2 dòng trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.7",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a (Truy vấn cơ bản), câu 7.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Mỗi trận đấu có hai đội `MACLB1` và `MACLB2` cùng tham chiếu tới bảng `CAULACBO`.",
+      "level2": "Đặt 2 alias `clb1` và `clb2` cho `CAULACBO`, nối thêm `SANVD` để lấy `TENSAN`, và lọc `VONG = 2 AND NAM = 2009`.",
+      "solution": "JOIN `TRANDAU` với `SANVD`, `CAULACBO clb1`, `CAULACBO clb2`, đặt alias `TENCLB1`, `TENCLB2`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Liệt kê trận vòng 2 năm 2009 và tên sân, tên hai CLB.",
+      "patternIds": [
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "TRANDAU chứa ngày, vòng, năm, mã sân và hai mã CLB tham gia.",
+        "Nối SANVD bằng MASAN; nối CAULACBO hai lần với bí danh riêng cho CLB1 và CLB2.",
+        "Lọc VONG = 2 và NAM = 2009; chọn sáu trường đề yêu cầu."
+      ],
+      "commonMistakes": [
+        "Dùng một alias CAULACBO cho cả hai đội khiến tên hai phía bị lẫn.",
+        "Quên điều kiện NAM = 2009 đưa trận mùa khác vào."
+      ],
+      "lookupKeywords": [
+        "self join CAULACBO twice",
+        "TRANDAU VONG NAM",
+        "multi table join"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-where"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.8 — Huấn luyện viên Việt Nam và CLB đang làm việc",
+    "prompt": "Cho biết mã huấn luyện viên, họ tên, ngày sinh, địa chỉ, vai trò và tên CLB đang làm việc (`MAHLV`, `TENHLV`, `NGAYSINH`, `DIACHI`, `VAITRO`, `TENCLB`) của các huấn luyện viên có quốc tịch `\"Việt Nam\"` (trong PDF ghi nhầm liền chữ `\"ViệtNam\"`).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT hlv.MAHLV, hlv.TENHLV, hlv.NGAYSINH, hlv.DIACHI, hc.VAITRO, clb.TENCLB\nFROM HUANLUYENVIEN hlv\nJOIN HLV_CLB hc ON hlv.MAHLV = hc.MAHLV\nJOIN CAULACBO clb ON hc.MACLB = clb.MACLB\nJOIN QUOCGIA qg ON hlv.MAQG = qg.MAQG\nWHERE qg.TENQG = 'Việt Nam';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a8-r1",
+        "criterion": "Kết nối đủ 4 bảng HUANLUYENVIEN, HLV_CLB, CAULACBO, QUOCGIA."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MAHLV",
+        "TENHLV",
+        "NGAYSINH",
+        "DIACHI",
+        "VAITRO",
+        "TENCLB"
+      ],
+      "rows": [
+        [
+          "HLV02",
+          "Lê Huỳnh Đức",
+          "1972-05-20",
+          null,
+          "HLV Chính",
+          "SHB ĐÀ NẴNG"
+        ],
+        [
+          "HLV04",
+          "Hoàng Anh Tuấn",
+          "1970-06-10",
+          null,
+          "HLV Chính",
+          "KHATOCO KHÁNH HÒA"
+        ]
+      ],
+      "note": "4 dòng trên QLBongDa đầy đủ (hiển thị 2 dòng đầu làm mẫu)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.8",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a, câu 8 (đề gốc ghi 'ViệtNam', dữ liệu lưu 'Việt Nam').",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Vai trò HLV ở từng CLB nằm trong bảng trung gian `HLV_CLB`.",
+      "level2": "JOIN `HUANLUYENVIEN` -> `HLV_CLB` -> `CAULACBO` và `QUOCGIA`, lọc `TENQG = 'Việt Nam'`.",
+      "solution": "Dùng `JOIN` 4 bảng `HUANLUYENVIEN`, `HLV_CLB`, `CAULACBO`, `QUOCGIA`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Liệt kê phân công của HLV quốc tịch Việt Nam cùng vai trò và CLB.",
+      "patternIds": [
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "HUANLUYENVIEN có thông tin HLV và MAQG; HLV_CLB ghi VAITRO/MACLB; CAULACBO có TENCLB.",
+        "Nối HLV theo MAHLV và CLB theo MACLB, sau đó nối QUOCGIA theo MAQG.",
+        "Lọc TENQG = Việt Nam và chọn đủ sáu cột."
+      ],
+      "commonMistakes": [
+        "Chỉ truy vấn HUANLUYENVIEN sẽ không biết CLB hay vai trò.",
+        "Quên nối QUOCGIA khiến lọc quốc tịch không có căn cứ."
+      ],
+      "lookupKeywords": [
+        "HUANLUYENVIEN HLV_CLB JOIN",
+        "MAHLV MACLB",
+        "Vietnam coach role"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-order-limit"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.9 — Top 3 câu lạc bộ điểm cao nhất sau vòng 3 năm 2009",
+    "prompt": "Lấy tên `3` câu lạc bộ (`TENCLB`) có điểm cao nhất sau vòng `3` năm `2009`.\n\n**Quy ước đồng hạng**: Sắp xếp theo `DIEM DESC`; nếu có đồng điểm, sắp xếp thêm theo `HANG ASC, TENCLB ASC` để tránh thứ tự không xác định khi dùng `LIMIT 3`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT clb.TENCLB\nFROM CAULACBO clb\nJOIN BANGXH bxh ON clb.MACLB = bxh.MACLB\nWHERE bxh.VONG = 3\n  AND bxh.NAM = 2009\nORDER BY bxh.DIEM DESC, bxh.HANG ASC, clb.TENCLB ASC\nLIMIT 3;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a9-r1",
+        "criterion": "Trong MySQL dùng ORDER BY DIEM DESC, HANG ASC, TENCLB ASC LIMIT 3 (thay cho SELECT TOP 3 của T-SQL) để thứ tự xác định khi đồng điểm."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENCLB"
+      ],
+      "rows": [
+        [
+          "BECAMEX BÌNH DƯƠNG"
+        ],
+        [
+          "GẠCH ĐỒNG TÂM LONG AN"
+        ],
+        [
+          "THÉP PHÚ YÊN"
+        ]
+      ],
+      "note": "3 dòng trên QLBongDa đầy đủ theo thứ tự điểm giảm dần (6, 4, 3)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.9",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a (Truy vấn cơ bản), câu 9.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Điểm xếp hạng theo từng vòng nằm trong bảng `BANGXH`.",
+      "level2": "Lọc `VONG = 3 AND NAM = 2009`, sắp xếp `ORDER BY bxh.DIEM DESC` và giới hạn `LIMIT 3`.",
+      "solution": "Dùng `JOIN BANGXH` với `WHERE VONG = 3 AND NAM = 2009 ORDER BY DIEM DESC LIMIT 3`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lấy ba CLB điểm cao nhất sau vòng 3 năm 2009.",
+      "patternIds": [
+        "where-conditions",
+        "order-limit",
+        "top-n-ties"
+      ],
+      "stepByStep": [
+        "BANGXH là nguồn điểm, CAULACBO cung cấp TENCLB; nối bằng MACLB.",
+        "Lọc đúng NAM=2009 và VONG=3.",
+        "Sắp xếp DIEM giảm dần, rồi HANG/TENCLB để kết quả LIMIT 3 ổn định theo quy ước đề."
+      ],
+      "commonMistakes": [
+        "Quên giới hạn vòng/năm sẽ chọn nhầm mùa hoặc thời điểm.",
+        "LIMIT 3 theo quy ước lấy đúng ba dòng; không thay bằng lọc MAX nếu đề yêu cầu đúng ba CLB."
+      ],
+      "lookupKeywords": [
+        "ORDER BY DESC LIMIT",
+        "BANGXH VONG 3 2009",
+        "stable tiebreak"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-a-10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-where"
+    ],
+    "section": "Lab 2.a",
+    "points": 1,
+    "title": "2.a.10 — Huấn luyện viên làm việc ở CLB đóng tại tỉnh Bình Dương",
+    "prompt": "Cho biết mã huấn luyện viên, họ tên, ngày sinh, địa chỉ, vai trò và tên CLB đang làm việc (`MAHLV`, `TENHLV`, `NGAYSINH`, `DIACHI`, `VAITRO`, `TENCLB`) mà câu lạc bộ đó đóng ở tỉnh `Bình Dương`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT hlv.MAHLV, hlv.TENHLV, hlv.NGAYSINH, hlv.DIACHI, hc.VAITRO, clb.TENCLB\nFROM HUANLUYENVIEN hlv\nJOIN HLV_CLB hc ON hlv.MAHLV = hc.MAHLV\nJOIN CAULACBO clb ON hc.MACLB = clb.MACLB\nJOIN TINH t ON clb.MATINH = t.MATINH\nWHERE t.TENTINH = 'Bình Dương';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2a10-r1",
+        "criterion": "JOIN đủ HUANLUYENVIEN, HLV_CLB, CAULACBO, TINH và lọc TENTINH = 'Bình Dương'."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MAHLV",
+        "TENHLV",
+        "NGAYSINH",
+        "DIACHI",
+        "VAITRO",
+        "TENCLB"
+      ],
+      "rows": [
+        [
+          "HLV01",
+          "Vital",
+          "1955-10-15",
+          null,
+          "HLV Chính",
+          "BECAMEX BÌNH DƯƠNG"
+        ],
+        [
+          "HLV06",
+          "Trần Văn Phúc",
+          "1965-03-02",
+          null,
+          "HLV thủ môn",
+          "BECAMEX BÌNH DƯƠNG"
+        ]
+      ],
+      "note": "2 dòng trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.a.10",
+      "isSynthetic": false,
+      "note": "Lab 2 phần a (Truy vấn cơ bản), câu 10.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tên tỉnh của câu lạc bộ nằm trong bảng `TINH` (liên kết qua `MATINH`).",
+      "level2": "JOIN `HUANLUYENVIEN` -> `HLV_CLB` -> `CAULACBO` -> `TINH`, lọc `t.TENTINH = 'Bình Dương'`.",
+      "solution": "Dùng `JOIN` 4 bảng và lọc `t.TENTINH = 'Bình Dương'`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm HLV làm việc ở CLB đóng tại tỉnh Bình Dương.",
+      "patternIds": [
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "Kết nối HUANLUYENVIEN → HLV_CLB → CAULACBO → TINH.",
+        "Dùng MAHLV, MACLB, MATINH làm khóa nối theo schema.",
+        "Lọc TENTINH = Bình Dương; xuất mã/tên/ngày sinh/địa chỉ/vai trò/tên CLB."
+      ],
+      "commonMistakes": [
+        "Bỏ HLV_CLB làm mất mối quan hệ phân công.",
+        "Lọc địa chỉ sân thay vì tỉnh quản lý của CLB sẽ nhầm khái niệm."
+      ],
+      "lookupKeywords": [
+        "HLV_CLB bridge table",
+        "CAULACBO MATINH",
+        "coach club province"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-b-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-group-by",
+      "sql-left-join"
+    ],
+    "section": "Lab 2.b",
+    "points": 1,
+    "title": "2.b.1 — Thống kê số lượng cầu thủ của mỗi câu lạc bộ",
+    "prompt": "Thống kê tên câu lạc bộ và số lượng cầu thủ của mỗi câu lạc bộ (bao gồm cả câu lạc bộ chưa có cầu thủ nào với số lượng `0`).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT clb.TENCLB, COUNT(ct.MACT) AS SoLuongCauThu\nFROM CAULACBO clb\nLEFT JOIN CAUTHU ct ON clb.MACLB = ct.MACLB\nGROUP BY clb.MACLB, clb.TENCLB;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2b1-r1",
+        "criterion": "Dùng LEFT JOIN CAUTHU và COUNT(ct.MACT) để không đếm nhầm NULL thành 1."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENCLB",
+        "SoLuongCauThu"
+      ],
+      "rows": [
+        [
+          "BECAMEX BÌNH DƯƠNG",
+          4
+        ],
+        [
+          "GẠCH ĐỒNG TÂM LONG AN",
+          0
+        ],
+        [
+          "HOÀNG ANH GIA LAI",
+          3
+        ]
+      ],
+      "note": "6 dòng trên QLBongDa đầy đủ (hiển thị 3 dòng đầu làm mẫu)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.b.1",
+      "isSynthetic": false,
+      "note": "Lab 2 phần b (Các phép toán trên nhóm), câu 1.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Có những câu lạc bộ chưa có cầu thủ nào trong `CAUTHU`, nên cần `LEFT JOIN` từ `CAULACBO`.",
+      "level2": "Dùng `COUNT(ct.MACT)` thay vì `COUNT(*)` để CLB không có cầu thủ trả về `0`.",
+      "solution": "Dùng `LEFT JOIN CAUTHU` và `GROUP BY clb.MACLB, clb.TENCLB`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm cầu thủ từng CLB, kể cả CLB rỗng.",
+      "patternIds": [
+        "left-join-null",
+        "aggregate-functions",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Dùng CAULACBO làm bảng gốc để không mất CLB không có cầu thủ.",
+        "LEFT JOIN CAUTHU theo MACLB; đếm MACT để nhóm không có cầu thủ ra 0.",
+        "GROUP BY mã và tên CLB."
+      ],
+      "commonMistakes": [
+        "COUNT(*) sẽ đếm dòng giữ chỗ của LEFT JOIN thành 1 thay vì 0.",
+        "INNER JOIN loại mất CLB chưa có cầu thủ."
+      ],
+      "lookupKeywords": [
+        "LEFT JOIN zero count",
+        "COUNT child primary key",
+        "GROUP BY club"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-b-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-group-by",
+      "sql-having"
+    ],
+    "section": "Lab 2.b",
+    "points": 1,
+    "title": "2.b.3 — CLB có nhiều hơn 2 cầu thủ nước ngoài (GROUP BY / HAVING)",
+    "prompt": "Cho biết mã câu lạc bộ, tên câu lạc bộ, tên sân vận động, địa chỉ và số lượng cầu thủ nước ngoài (có quốc tịch khác `Việt Nam`) tương ứng của các câu lạc bộ có nhiều hơn `2` cầu thủ nước ngoài.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT clb.MACLB, clb.TENCLB, svd.TENSAN, svd.DIACHI, COUNT(ct.MACT) AS SoLuongCauThuNuocNgoai\nFROM CAULACBO clb\nJOIN SANVD svd ON clb.MASAN = svd.MASAN\nJOIN CAUTHU ct ON clb.MACLB = ct.MACLB\nJOIN QUOCGIA qg ON ct.MAQG = qg.MAQG\nWHERE qg.TENQG <> 'Việt Nam'\nGROUP BY clb.MACLB, clb.TENCLB, svd.TENSAN, svd.DIACHI\nHAVING COUNT(ct.MACT) > 2;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2b3-r1",
+        "criterion": "Lọc TENQG <> 'Việt Nam' trước khi GROUP BY, và lọc COUNT(ct.MACT) > 2 trong HAVING."
+      },
+      {
+        "id": "l2b3-r2",
+        "criterion": "Đưa đủ các cột không tổng hợp (MACLB, TENCLB, TENSAN, DIACHI) vào GROUP BY."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACLB",
+        "TENCLB",
+        "TENSAN",
+        "DIACHI",
+        "SoLuongCauThuNuocNgoai"
+      ],
+      "rows": [],
+      "note": "0 dòng trên QLBongDa đầy đủ (tối đa hiện có 2 cầu thủ nước ngoài ở SDN); có dữ liệu kiểm thử > 2 ở bộ edge."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.b.3",
+      "isSynthetic": false,
+      "note": "Lab 2 phần b (GROUP BY / HAVING), câu 3.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kết nối `CAULACBO`, `SANVD`, `CAUTHU`, `QUOCGIA` và lọc `TENQG <> 'Việt Nam'`.",
+      "level2": "Nhóm theo `(clb.MACLB, clb.TENCLB, svd.TENSAN, svd.DIACHI)` rồi dùng `HAVING COUNT(ct.MACT) > 2`.",
+      "solution": "Dùng `GROUP BY` kết hợp `HAVING COUNT(ct.MACT) > 2`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm cầu thủ nước ngoài theo CLB và giữ CLB có hơn hai người.",
+      "patternIds": [
+        "inner-join",
+        "group-by-having",
+        "aggregate-functions"
+      ],
+      "stepByStep": [
+        "CAUTHU nối CAULACBO; nối SANVD để lấy sân và địa chỉ.",
+        "Lọc quốc tịch khác mã Việt Nam VN trước khi gom nhóm; nhóm theo CLB, sân và địa chỉ.",
+        "COUNT cầu thủ, dùng HAVING COUNT > 2 sau GROUP BY."
+      ],
+      "commonMistakes": [
+        "Quốc tịch khác Việt Nam phải xét MAQG <> VN, không dựa tên có dấu.",
+        "Đặt COUNT > 2 ở WHERE sai thứ tự vì WHERE chạy trước nhóm."
+      ],
+      "lookupKeywords": [
+        "GROUP BY HAVING count",
+        "CAUTHU foreign players",
+        "HAVING greater than 2"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-b-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-group-by",
+      "sql-join"
+    ],
+    "section": "Lab 2.b",
+    "points": 1,
+    "title": "2.b.4 — Số lượng tiền đạo theo từng tỉnh",
+    "prompt": "Cho biết tên tỉnh, số lượng cầu thủ đang thi đấu ở vị trí `Tiền đạo` trong các câu lạc bộ thuộc địa bàn tỉnh đó quản lý.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT t.TENTINH, COUNT(ct.MACT) AS SoLuongTienDao\nFROM TINH t\nJOIN CAULACBO clb ON t.MATINH = clb.MATINH\nJOIN CAUTHU ct ON clb.MACLB = ct.MACLB\nWHERE ct.VITRI = 'Tiền đạo'\nGROUP BY t.MATINH, t.TENTINH;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2b4-r1",
+        "criterion": "Kết nối TINH -> CAULACBO -> CAUTHU, lọc VITRI = 'Tiền đạo' và GROUP BY theo tỉnh."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENTINH",
+        "SoLuongTienDao"
+      ],
+      "rows": [
+        [
+          "Gia Lai",
+          1
+        ]
+      ],
+      "note": "1 dòng trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.b.4",
+      "isSynthetic": false,
+      "note": "Lab 2 phần b (Các phép toán trên nhóm), câu 4.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nối `TINH` với `CAULACBO` (qua `MATINH`) và `CAUTHU` (qua `MACLB`).",
+      "level2": "Lọc `ct.VITRI = 'Tiền đạo'` rồi `GROUP BY t.MATINH, t.TENTINH`.",
+      "solution": "Dùng `SELECT t.TENTINH, COUNT(ct.MACT) ... WHERE ct.VITRI = 'Tiền đạo' GROUP BY t.MATINH, t.TENTINH;`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm tiền đạo theo từng tỉnh nơi CLB hoạt động.",
+      "patternIds": [
+        "inner-join",
+        "group-by-having",
+        "aggregate-functions"
+      ],
+      "stepByStep": [
+        "CAUTHU → CAULACBO qua MACLB → TINH qua MATINH.",
+        "Lọc VITRI = Tiền đạo.",
+        "Nhóm theo MATINH/TENTINH và đếm MACT; xác định có cần hiện tỉnh không có tiền đạo theo wording/rubric."
+      ],
+      "commonMistakes": [
+        "Nối CAUTHU trực tiếp với TINH không có khóa tỉnh trên cầu thủ.",
+        "Bỏ điều kiện vị trí sẽ đếm mọi cầu thủ."
+      ],
+      "lookupKeywords": [
+        "JOIN club province",
+        "COUNT players GROUP BY province",
+        "VITRI Tiền đạo"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-b-5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-group-by",
+      "sql-subquery"
+    ],
+    "section": "Lab 2.b",
+    "points": 1,
+    "title": "2.b.5 — CLB và tỉnh ở vị trí cao nhất BXH vòng 3 năm 2009",
+    "prompt": "Cho biết tên câu lạc bộ, tên tỉnh (`TENCLB`, `TENTINH`) mà CLB đang đóng nằm ở vị trí cao nhất của bảng xếp hạng vòng `3`, năm `2009` (xử lý được trường hợp đồng hạng).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT clb.TENCLB, t.TENTINH\nFROM CAULACBO clb\nJOIN TINH t ON clb.MATINH = t.MATINH\nJOIN BANGXH bxh ON clb.MACLB = bxh.MACLB\nWHERE bxh.VONG = 3\n  AND bxh.NAM = 2009\n  AND bxh.HANG = (\n    SELECT MIN(HANG)\n    FROM BANGXH\n    WHERE VONG = 3 AND NAM = 2009\n  );",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2b5-r1",
+        "criterion": "Vị trí cao nhất tương ứng với MIN(HANG) (hạng 1), không dùng MAX(HANG)."
+      },
+      {
+        "id": "l2b5-r2",
+        "criterion": "Dùng điều kiện = (SELECT MIN(HANG) ...) thay vì LIMIT 1 để không bỏ sót đội đồng hạng."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENCLB",
+        "TENTINH"
+      ],
+      "rows": [
+        [
+          "BECAMEX BÌNH DƯƠNG",
+          "Bình Dương"
+        ]
+      ],
+      "note": "1 dòng trên QLBongDa đầy đủ; tự động trả về nhiều dòng nếu đồng hạng 1."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.b.5",
+      "isSynthetic": false,
+      "note": "Lab 2 phần b (Các phép toán trên nhóm), câu 5.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Thứ hạng cao nhất trong `BANGXH` là giá trị `HANG` nhỏ nhất (`MIN(HANG)`).",
+      "level2": "So sánh `bxh.HANG = (SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009)` để không sót đội đồng hạng.",
+      "solution": "Dùng `JOIN TINH` và `JOIN BANGXH`, lọc `VONG = 3 AND NAM = 2009 AND bxh.HANG = (SELECT MIN(HANG) ...)`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm CLB đồng hạng cao nhất ở vòng 3 năm 2009.",
+      "patternIds": [
+        "inner-join",
+        "where-conditions",
+        "top-n-ties"
+      ],
+      "stepByStep": [
+        "Lọc BANGXH đúng NAM=2009, VONG=3 và tìm HANG nhỏ nhất.",
+        "So sánh mỗi dòng với MIN(HANG) của tập lọc để lấy mọi dòng đồng hạng.",
+        "Nối CAULACBO và TINH để trả TENCLB, TENTINH."
+      ],
+      "commonMistakes": [
+        "Hạng 1 là cao nhất nên dùng MIN(HANG), không MAX.",
+        "LIMIT 1 làm mất CLB đồng hạng."
+      ],
+      "lookupKeywords": [
+        "MIN rank subquery",
+        "top rank ties",
+        "BANGXH 2009 round 3"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-c-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-null"
+    ],
+    "section": "Lab 2.c",
+    "points": 1,
+    "title": "2.c.1 — Huấn luyện viên đang giữ vị trí ở CLB nhưng chưa có SĐT",
+    "prompt": "Cho biết tên huấn luyện viên (`TENHLV`) đang nắm giữ một vị trí trong một câu lạc bộ mà chưa có số điện thoại.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT DISTINCT hlv.TENHLV\nFROM HUANLUYENVIEN hlv\nJOIN HLV_CLB hc ON hlv.MAHLV = hc.MAHLV\nWHERE hc.VAITRO IS NOT NULL\n  AND hlv.DIENTHOAI IS NULL;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2c1-r1",
+        "criterion": "JOIN với HLV_CLB để đảm bảo HLV đang giữ vai trò ở một CLB, và kiểm tra DIENTHOAI IS NULL."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENHLV"
+      ],
+      "rows": [],
+      "note": "0 dòng trên QLBongDa đầy đủ (các HLV trong backup đều có SĐT); có dữ liệu kiểm thử ở bộ edge."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.c.1",
+      "isSynthetic": false,
+      "note": "Lab 2 phần c (Các toán tử nâng cao), câu 1.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kiểm tra `NULL` trong SQL phải dùng `IS NULL`, không dùng `= NULL`.",
+      "level2": "Kết nối `HUANLUYENVIEN` với `HLV_CLB` để loại những HLV chưa dẫn dắt CLB nào.",
+      "solution": "Dùng `JOIN HLV_CLB` với `WHERE hc.VAITRO IS NOT NULL AND hlv.DIENTHOAI IS NULL`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm HLV đã được phân công nhưng chưa có số điện thoại.",
+      "patternIds": [
+        "inner-join",
+        "null-check"
+      ],
+      "stepByStep": [
+        "HUANLUYENVIEN cung cấp MAHLV/TENHLV/DIENTHOAI; HLV_CLB xác nhận đang giữ vị trí ở CLB.",
+        "JOIN theo MAHLV rồi lọc DIENTHOAI IS NULL (hoặc chuỗi rỗng chỉ khi schema/đề định nghĩa như vậy).",
+        "Chỉ lấy tên HLV, tránh đếm lặp nếu HLV có nhiều phân công bằng DISTINCT."
+      ],
+      "commonMistakes": [
+        "NULL phải kiểm tra IS NULL, không dùng = NULL.",
+        "INNER JOIN HLV_CLB cần thiết để loại HLV chưa từng được phân công."
+      ],
+      "lookupKeywords": [
+        "IS NULL",
+        "HLV_CLB assignment",
+        "DISTINCT coach"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-c-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-left-join",
+      "sql-null"
+    ],
+    "section": "Lab 2.c",
+    "points": 1,
+    "title": "2.c.2 — HLV Việt Nam chưa huấn luyện CLB nào",
+    "prompt": "Liệt kê tên các huấn luyện viên (`TENHLV`) thuộc quốc gia `Việt Nam` chưa làm công tác huấn luyện tại bất kỳ một câu lạc bộ nào.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT hlv.TENHLV\nFROM HUANLUYENVIEN hlv\nJOIN QUOCGIA qg ON hlv.MAQG = qg.MAQG\nLEFT JOIN HLV_CLB hc ON hlv.MAHLV = hc.MAHLV\nWHERE qg.TENQG = 'Việt Nam'\n  AND hc.MAHLV IS NULL;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2c2-r1",
+        "criterion": "Dùng LEFT JOIN HLV_CLB ... WHERE hc.MAHLV IS NULL (hoặc NOT EXISTS / NOT IN)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENHLV"
+      ],
+      "rows": [],
+      "note": "0 dòng trên QLBongDa đầy đủ (tất cả HLV Việt Nam đều đã thuộc HLV_CLB); có dữ liệu kiểm thử ở bộ edge."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.c.2",
+      "isSynthetic": false,
+      "note": "Lab 2 phần c (Các toán tử nâng cao), câu 2.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Muốn tìm bản ghi ở `HUANLUYENVIEN` không xuất hiện trong `HLV_CLB`, hãy dùng `LEFT JOIN` hoặc `NOT EXISTS`.",
+      "level2": "`LEFT JOIN HLV_CLB hc ON hlv.MAHLV = hc.MAHLV` kết hợp `hc.MAHLV IS NULL` và `qg.TENQG = 'Việt Nam'`.",
+      "solution": "Dùng `LEFT JOIN HLV_CLB` và lọc `hc.MAHLV IS NULL`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm HLV Việt Nam chưa từng được phân công cho CLB.",
+      "patternIds": [
+        "not-exists",
+        "subqueries-basics",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "Bắt đầu từ HUANLUYENVIEN và nối QUOCGIA để lọc TENQG = Việt Nam.",
+        "Dùng NOT EXISTS tìm MAHLV tương ứng trong HLV_CLB.",
+        "Trả TENHLV; mỗi HLV xuất một lần."
+      ],
+      "commonMistakes": [
+        "LEFT JOIN + IS NULL phải kiểm tra khóa phân công, không phải cột tên.",
+        "Không nối quốc gia sẽ lọc sai HLV Việt Nam."
+      ],
+      "lookupKeywords": [
+        "NOT EXISTS anti join",
+        "HLV_CLB",
+        "Vietnam coach"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-c-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-where"
+    ],
+    "section": "Lab 2.c",
+    "points": 1,
+    "title": "2.c.3 — Cầu thủ thuộc CLB có hạng > 6 hoặc < 3 ở vòng 3 năm 2009",
+    "prompt": "Liệt kê họ tên các cầu thủ (`HOTEN`) đang thi đấu trong các câu lạc bộ có thứ hạng ở vòng `3` năm `2009` lớn hơn `6` hoặc nhỏ hơn `3`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT ct.HOTEN\nFROM CAUTHU ct\nJOIN BANGXH bxh ON ct.MACLB = bxh.MACLB\nWHERE bxh.VONG = 3\n  AND bxh.NAM = 2009\n  AND (bxh.HANG > 6 OR bxh.HANG < 3);",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2c3-r1",
+        "criterion": "Đặt dấu ngoặc quanh (bxh.HANG > 6 OR bxh.HANG < 3) khi kết hợp với AND VONG = 3 AND NAM = 2009."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "HOTEN"
+      ],
+      "rows": [
+        [
+          "Nguyễn Vũ Phong"
+        ],
+        [
+          "Trần Tấn Tài"
+        ],
+        [
+          "Trần Văn Santos"
+        ],
+        [
+          "Nguyễn Trường Sơn"
+        ]
+      ],
+      "note": "4 dòng trên QLBongDa đầy đủ (cầu thủ của BBD — hạng 1 vòng 3/2009)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.c.3",
+      "isSynthetic": false,
+      "note": "Lab 2 phần c (Các toán tử nâng cao), câu 3.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nối `CAUTHU` với `BANGXH` qua `MACLB`, lọc `VONG = 3 AND NAM = 2009`.",
+      "level2": "Chú ý đặt ngoặc `(bxh.HANG > 6 OR bxh.HANG < 3)` vì `AND` có độ ưu tiên cao hơn `OR`.",
+      "solution": "Dùng `JOIN BANGXH` với `WHERE bxh.VONG = 3 AND bxh.NAM = 2009 AND (bxh.HANG > 6 OR bxh.HANG < 3)`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Liệt kê cầu thủ thuộc CLB có hạng ngoài khoảng 3 đến 6 ở vòng 3/2009.",
+      "patternIds": [
+        "inner-join",
+        "where-conditions",
+        "logical-operators"
+      ],
+      "stepByStep": [
+        "CAUTHU nối CAULACBO qua MACLB; CAULACBO nối BANGXH qua MACLB.",
+        "Lọc BANGXH NAM=2009, VONG=3 và HANG > 6 OR HANG < 3; đặt ngoặc nếu ghép thêm điều kiện.",
+        "Xuất HOTEN; dùng DISTINCT nếu dữ liệu làm cầu thủ lặp qua nhiều dòng xếp hạng."
+      ],
+      "commonMistakes": [
+        "BETWEEN 3 AND 6 là ngược yêu cầu vì cần ngoài khoảng.",
+        "Quên ngoặc quanh OR có thể làm điều kiện năm/vòng chỉ áp dụng một nhánh."
+      ],
+      "lookupKeywords": [
+        "AND OR parentheses",
+        "BANGXH rank outside range",
+        "DISTINCT"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab2-c-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-subquery"
+    ],
+    "section": "Lab 2.c",
+    "points": 1,
+    "title": "2.c.4 — Trận đấu của CLB xếp hạng cao nhất vòng 3 năm 2009",
+    "prompt": "Cho biết danh sách các trận đấu (`NGAYTD`, `TENSAN`, `TENCLB1`, `TENCLB2`, `KETQUA`) trong năm `2009` của câu lạc bộ (CLB) đang xếp hạng cao nhất tính đến hết vòng `3` năm `2009`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT td.NGAYTD, svd.TENSAN, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\nFROM TRANDAU td\nJOIN SANVD svd ON td.MASAN = svd.MASAN\nJOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\nJOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\nWHERE td.NAM = 2009\n  AND (\n    td.MACLB1 IN (\n      SELECT MACLB FROM BANGXH\n      WHERE VONG = 3 AND NAM = 2009\n        AND HANG = (SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009)\n    )\n    OR td.MACLB2 IN (\n      SELECT MACLB FROM BANGXH\n      WHERE VONG = 3 AND NAM = 2009\n        AND HANG = (SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009)\n    )\n  );",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l2c4-r1",
+        "criterion": "Lọc phạm vi mùa giải td.NAM = 2009 và kiểm tra cả hai phía MACLB1 IN (...) OR MACLB2 IN (...)."
+      },
+      {
+        "id": "l2c4-r2",
+        "criterion": "Xác định hạng cao nhất bằng MIN(HANG) tại VONG = 3 AND NAM = 2009 (xử lý đồng hạng)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "NGAYTD",
+        "TENSAN",
+        "TENCLB1",
+        "TENCLB2",
+        "KETQUA"
+      ],
+      "rows": [
+        [
+          "2009-02-07",
+          "Gò Đậu",
+          "BECAMEX BÌNH DƯƠNG",
+          "SHB ĐÀ NẴNG",
+          "3-0"
+        ],
+        [
+          "2009-02-16",
+          "Tuy Hòa",
+          "THÉP PHÚ YÊN",
+          "BECAMEX BÌNH DƯƠNG",
+          "5-0"
+        ],
+        [
+          "2009-03-01",
+          "Nha Trang",
+          "KHATOCO KHÁNH HÒA",
+          "BECAMEX BÌNH DƯƠNG",
+          "0-1"
+        ],
+        [
+          "2009-03-07",
+          "Gò Đậu",
+          "BECAMEX BÌNH DƯƠNG",
+          "GẠCH ĐỒNG TÂM LONG AN",
+          "2-2"
+        ]
+      ],
+      "note": "4 trận đấu của BBD trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 2 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "2.c.4",
+      "isSynthetic": false,
+      "note": "Lab 2 phần c (Các toán tử nâng cao), câu 4.",
+      "materialId": "lab-baitapthuchanh-so2",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "CLB xếp hạng cao nhất vòng 3 năm 2009 là CLB có `HANG = (SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009)`.",
+      "level2": "Một trận đấu có sự tham gia của CLB đó khi `td.MACLB1 IN (...) OR td.MACLB2 IN (...)`.",
+      "solution": "Tìm tập `MACLB` hạng cao nhất ở `VONG = 3, NAM = 2009` rồi lọc `MACLB1 IN (...) OR MACLB2 IN (...)`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm các trận năm 2009 có đội xếp cao nhất hết vòng 3 tham gia.",
+      "patternIds": [
+        "top-n-ties",
+        "subqueries-basics",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Trong BANGXH lọc năm 2009, vòng 3; lấy tất cả MACLB có HANG nhỏ nhất.",
+        "Tìm trận năm 2009 có đội đó ở vị trí CLB1 hoặc CLB2, rồi nối SANVD và hai bí danh CAULACBO.",
+        "Xuất NGAYTD, TENSAN, TENCLB1, TENCLB2, KETQUA; xử lý mọi CLB đồng hạng cao nhất."
+      ],
+      "commonMistakes": [
+        "Chỉ so MACLB1 bỏ trận đội đứng CLB2.",
+        "LIMIT 1 bỏ các CLB đồng hạng ở vị trí đầu."
+      ],
+      "lookupKeywords": [
+        "MIN rank ties",
+        "home away OR",
+        "TRANDAU 2009 matches"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-a-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-string-date"
+    ],
+    "section": "Lab 3.a",
+    "points": 1,
+    "title": "3.a.1 — Trận đấu tháng 3 trên sân nhà không bị thủng lưới",
+    "prompt": "Cho biết `NGAYTD`, `TENCLB1`, `TENCLB2`, `KETQUA` các trận đấu diễn ra vào tháng `3` trên sân nhà mà không bị thủng lưới.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT td.NGAYTD, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\nFROM TRANDAU td\nJOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\nJOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\nWHERE MONTH(td.NGAYTD) = 3\n  AND (\n    (td.MASAN = clb1.MASAN AND CAST(SUBSTRING_INDEX(td.KETQUA, '-', -1) AS UNSIGNED) = 0)\n    OR\n    (td.MASAN = clb2.MASAN AND CAST(SUBSTRING_INDEX(td.KETQUA, '-', 1) AS UNSIGNED) = 0)\n  );",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3a1-r1",
+        "criterion": "Phân biệt đúng sân nhà (td.MASAN = clb1.MASAN hoặc td.MASAN = clb2.MASAN) và số bàn thua của đội chủ nhà (= 0)."
+      },
+      {
+        "id": "l3a1-r2",
+        "criterion": "Dùng SUBSTRING_INDEX(KETQUA, '-', 1 / -1) để tách đúng cả tỉ số có 2 chữ số, và bọc ngoặc quanh điều kiện OR."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "NGAYTD",
+        "TENCLB1",
+        "TENCLB2",
+        "KETQUA"
+      ],
+      "rows": [
+        [
+          "2009-03-07",
+          "KHATOCO KHÁNH HÒA",
+          "THÉP PHÚ YÊN",
+          "1-0"
+        ]
+      ],
+      "note": "1 dòng trên QLBongDa đầy đủ (Khánh Hòa đá sân nhà Nha Trang thắng 1-0)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.a.1",
+      "isSynthetic": false,
+      "note": "Lab 3 phần a (Xử lý chuỗi, ngày giờ), câu 1.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Đội đá sân nhà là đội có `MASAN` trùng với `td.MASAN`. Nếu `clb1` đá sân nhà thì bàn thua là vế sau dấu `'-'`; nếu `clb2` đá sân nhà thì bàn thua là vế trước dấu `'-'`.",
+      "level2": "Trong MySQL dùng `SUBSTRING_INDEX(td.KETQUA, '-', 1)` (bàn thắng đội 1) và `SUBSTRING_INDEX(td.KETQUA, '-', -1)` (bàn thắng đội 2), nhớ bọc ngoặc quanh `( ... OR ... )` khi kết hợp `MONTH(td.NGAYTD) = 3`.",
+      "solution": "Kiểm tra `MONTH(NGAYTD) = 3` và trường hợp sân nhà thuộc `clb1` (vế sau = 0) hoặc `clb2` (vế trước = 0)."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm trận tháng 3 trên sân nhà của CLB1 không thủng lưới.",
+      "patternIds": [
+        "inner-join",
+        "date-functions",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "TRANDAU.KETQUA biểu diễn bàn CLB1 trước dấu gạch; SANVD và CAULACBO cho tên sân/đội.",
+        "Lọc MONTH(NGAYTD)=3 và điểm CLB1 bằng 0 bàn thua (phần sau dấu gạch).",
+        "Xuất ngày, tên hai CLB và tỷ số theo yêu cầu."
+      ],
+      "commonMistakes": [
+        "Kiểm tra tỷ số theo chuỗi bàn thắng-bàn thua của CLB1; đừng coi 0 bàn thắng là không thủng lưới.",
+        "MONTH(NGAYTD)=3 không giới hạn năm nếu đề không yêu cầu năm."
+      ],
+      "lookupKeywords": [
+        "MONTH date function",
+        "parse score KETQUA",
+        "home team clean sheet"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-a-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-string-date"
+    ],
+    "section": "Lab 3.a",
+    "points": 1,
+    "title": "3.a.2 — Cầu thủ có họ lót là \"Công\"",
+    "prompt": "Cho biết mã số, họ tên, ngày sinh (`MACT`, `HOTEN`, `NGAYSINH`) của những cầu thủ có họ lót là `\"Công\"`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT MACT, HOTEN, NGAYSINH\nFROM CAUTHU\nWHERE HOTEN LIKE '% Công %';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3a2-r1",
+        "criterion": "Dùng '% Công %' (có khoảng trắng hai bên) để khớp tên lót, tránh khớp nhầm tên chính ở cuối như 'Nguyễn Minh Công'."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACT",
+        "HOTEN",
+        "NGAYSINH"
+      ],
+      "rows": [
+        [
+          2,
+          "Nguyễn Công Vinh",
+          "1992-03-10"
+        ]
+      ],
+      "note": "1 dòng trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.a.2",
+      "isSynthetic": false,
+      "note": "Lab 3 phần a (Xử lý chuỗi, ngày giờ), câu 2.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tên lót nằm ở giữa họ và tên, ngăn cách bởi khoảng trắng.",
+      "level2": "Dùng mẫu `HOTEN LIKE '% Công %'` (chú ý dấu cách trước và sau chữ `Công`).",
+      "solution": "Dùng `SELECT MACT, HOTEN, NGAYSINH FROM CAUTHU WHERE HOTEN LIKE '% Công %';`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm cầu thủ có họ lót Công bằng tìm chuỗi tên phù hợp.",
+      "patternIds": [
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Tên nằm ở CAUTHU.HOTEN; đây là điều kiện chuỗi chứ không phải cột riêng.",
+        "Chọn MACT, HOTEN, NGAYSINH.",
+        "Dùng LIKE với mẫu có khoảng trắng hai bên phù hợp “Công” là thành phần họ lót; kiểm tra quy ước dấu/collation."
+      ],
+      "commonMistakes": [
+        "LIKE %Công% cũng khớp tên bắt đầu/kết thúc bằng Công, rộng hơn họ lót.",
+        "Không tách chuỗi theo vị trí cứng vì họ tên có độ dài khác nhau."
+      ],
+      "lookupKeywords": [
+        "LIKE wildcard",
+        "Vietnamese full name search",
+        "HOTEN middle name"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-a-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-string-date"
+    ],
+    "section": "Lab 3.a",
+    "points": 1,
+    "title": "3.a.3 — Cầu thủ có họ không phải là \"Nguyễn\"",
+    "prompt": "Cho biết mã số, họ tên, ngày sinh (`MACT`, `HOTEN`, `NGAYSINH`) của những cầu thủ có họ không phải là họ `\"Nguyễn\"`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT MACT, HOTEN, NGAYSINH\nFROM CAUTHU\nWHERE HOTEN NOT LIKE 'Nguyễn %';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3a3-r1",
+        "criterion": "Dùng NOT LIKE 'Nguyễn %' (có khoảng trắng sau 'Nguyễn') để khớp đúng phần họ."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACT",
+        "HOTEN",
+        "NGAYSINH"
+      ],
+      "rows": [
+        [
+          4,
+          "Trần Tấn Tài",
+          "1989-11-12"
+        ],
+        [
+          5,
+          "Phan Hồng Sơn",
+          "1991-10-06"
+        ]
+      ],
+      "note": "6 dòng trên QLBongDa đầy đủ (hiển thị 2 dòng đầu làm mẫu)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.a.3",
+      "isSynthetic": false,
+      "note": "Lab 3 phần a (Xử lý chuỗi, ngày giờ), câu 3.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Họ nằm ở đầu chuỗi `HOTEN`.",
+      "level2": "Dùng `HOTEN NOT LIKE 'Nguyễn %'`.",
+      "solution": "Dùng `SELECT MACT, HOTEN, NGAYSINH FROM CAUTHU WHERE HOTEN NOT LIKE 'Nguyễn %';`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm cầu thủ không mang họ Nguyễn.",
+      "patternIds": [
+        "string-functions",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "CAUTHU.HOTEN là chuỗi đầy đủ; họ đứng ở đầu tên tiếng Việt.",
+        "Lọc tên không bắt đầu bằng Nguyễn bằng NOT LIKE (hoặc điều kiện tương đương có xử lý NULL).",
+        "Trả MACT, HOTEN, NGAYSINH."
+      ],
+      "commonMistakes": [
+        "NOT LIKE %Nguyễn% loại cả người có Nguyễn ở phần tên lót/tên, không chỉ họ.",
+        "NULL trong HOTEN không thỏa phép so sánh; xử lý rõ nếu schema cho phép NULL."
+      ],
+      "lookupKeywords": [
+        "NOT LIKE prefix",
+        "Vietnamese surname",
+        "string pattern"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-a-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-string-date"
+    ],
+    "section": "Lab 3.a",
+    "points": 1,
+    "title": "3.a.4 — HLV Việt Nam có tuổi trong khoảng 35–40 (tại năm 2009)",
+    "prompt": "Cho biết mã huấn luyện viên, họ tên, ngày sinh, địa chỉ (`MAHLV`, `TENHLV`, `NGAYSINH`, `DIACHI`) của những huấn luyện viên Việt Nam có tuổi nằm trong khoảng `35-40`.\n\n*Quy ước thời điểm tham chiếu*: Để kết quả chấm ổn định theo mùa giải của CSDL (`2009`), tính tuổi theo năm `2009`: `2009 - YEAR(NGAYSINH) BETWEEN 35 AND 40`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT hlv.MAHLV, hlv.TENHLV, hlv.NGAYSINH, hlv.DIACHI\nFROM HUANLUYENVIEN hlv\nJOIN QUOCGIA qg ON hlv.MAQG = qg.MAQG\nWHERE qg.TENQG = 'Việt Nam'\n  AND (2009 - YEAR(hlv.NGAYSINH)) BETWEEN 35 AND 40;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3a4-r1",
+        "criterion": "Lọc TENQG = 'Việt Nam' và tính tuổi theo mốc năm 2009 trong đoạn [35, 40]."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MAHLV",
+        "TENHLV",
+        "NGAYSINH",
+        "DIACHI"
+      ],
+      "rows": [
+        [
+          "HLV02",
+          "Lê Huỳnh Đức",
+          "1972-05-20",
+          null
+        ],
+        [
+          "HLV04",
+          "Hoàng Anh Tuấn",
+          "1970-06-10",
+          null
+        ],
+        [
+          "HLV05",
+          "Trần Công Minh",
+          "1973-07-07",
+          null
+        ]
+      ],
+      "note": "3 dòng trên QLBongDa đầy đủ (tuổi năm 2009 lần lượt là 37, 39, 36)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.a.4",
+      "isSynthetic": false,
+      "note": "Lab 3 phần a câu 4 (quy ước mốc năm 2009 để ổn định khi chấm tự động).",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nối `HUANLUYENVIEN` với `QUOCGIA` để lọc `TENQG = 'Việt Nam'`.",
+      "level2": "Dùng `2009 - YEAR(hlv.NGAYSINH) BETWEEN 35 AND 40` theo mốc năm 2009.",
+      "solution": "Dùng `JOIN QUOCGIA` với `TENQG = 'Việt Nam'` và `(2009 - YEAR(hlv.NGAYSINH)) BETWEEN 35 AND 40`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với mốc tham chiếu năm 2009."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm HLV Việt Nam tuổi 35–40 theo mốc năm 2009.",
+      "patternIds": [
+        "inner-join",
+        "date-functions",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "HUANLUYENVIEN nối QUOCGIA bằng MAQG; lọc TENQG = Việt Nam.",
+        "Tính tuổi theo quy ước đề: 2009 - YEAR(NGAYSINH) BETWEEN 35 AND 40.",
+        "Trả MAHLV, TENHLV, NGAYSINH, DIACHI."
+      ],
+      "commonMistakes": [
+        "Dùng năm hiện tại làm kết quả thay đổi theo thời gian và không theo quy ước.",
+        "BETWEEN bao gồm 35 và 40."
+      ],
+      "lookupKeywords": [
+        "YEAR date function",
+        "age reference year 2009",
+        "BETWEEN inclusive"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-a-5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-string-date",
+      "sql-join"
+    ],
+    "section": "Lab 3.a",
+    "points": 1,
+    "title": "3.a.5 — CLB có HLV trưởng sinh vào ngày 20 tháng 5",
+    "prompt": "Cho biết tên câu lạc bộ (`TENCLB`) có huấn luyện viên trưởng (`VAITRO = 'HLV Chính'`) sinh vào ngày `20` tháng `5`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT clb.TENCLB\nFROM CAULACBO clb\nJOIN HLV_CLB hc ON clb.MACLB = hc.MACLB\nJOIN HUANLUYENVIEN hlv ON hc.MAHLV = hlv.MAHLV\nWHERE hc.VAITRO = 'HLV Chính'\n  AND DAY(hlv.NGAYSINH) = 20\n  AND MONTH(hlv.NGAYSINH) = 5;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3a5-r1",
+        "criterion": "Kiểm tra vai trò HLV Chính cùng DAY(NGAYSINH) = 20 và MONTH(NGAYSINH) = 5."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENCLB"
+      ],
+      "rows": [
+        [
+          "SHB ĐÀ NẴNG"
+        ]
+      ],
+      "note": "1 dòng trên QLBongDa đầy đủ (HLV Lê Huỳnh Đức sinh 1972-05-20)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.a.5",
+      "isSynthetic": false,
+      "note": "Lab 3 phần a (Xử lý chuỗi, ngày giờ), câu 5.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Trong dữ liệu `HLV_CLB`, vai trò HLV trưởng được lưu là `'HLV Chính'`.",
+      "level2": "Dùng `DAY(hlv.NGAYSINH) = 20 AND MONTH(hlv.NGAYSINH) = 5` (không lọc năm sinh).",
+      "solution": "JOIN `CAULACBO`, `HLV_CLB`, `HUANLUYENVIEN` với `hc.VAITRO = 'HLV Chính'` và `DAY/MONTH`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm CLB có HLV Chính sinh ngày 20/5.",
+      "patternIds": [
+        "inner-join",
+        "date-functions",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "HUANLUYENVIEN nối HLV_CLB rồi tới CAULACBO để biết CLB.",
+        "Lọc VAITRO = HLV Chính, DAY(NGAYSINH)=20 và MONTH(NGAYSINH)=5.",
+        "Chọn TENCLB; loại trùng nếu có nhiều HLV phù hợp cùng CLB."
+      ],
+      "commonMistakes": [
+        "So NGAYSINH với một ngày đầy đủ sẽ vô tình ràng buộc năm không được đề nêu.",
+        "Bỏ VAITRO sẽ nhận HLV phụ hoặc vai trò khác."
+      ],
+      "lookupKeywords": [
+        "DAY MONTH functions",
+        "HLV_CLB role",
+        "date parts"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-a-6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-string-date",
+      "sql-subquery"
+    ],
+    "section": "Lab 3.a",
+    "points": 1,
+    "title": "3.a.6 — CLB có số bàn thắng nhiều nhất đến hết vòng 3 năm 2009",
+    "prompt": "Cho biết tên câu lạc bộ, tên tỉnh (`TENCLB`, `TENTINH`) mà CLB đang đóng có số bàn thắng nhiều nhất tính đến hết vòng `3` năm `2009` (tách số bàn thắng từ `HIEUSO` và xử lý đồng hạng).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT clb.TENCLB, t.TENTINH\nFROM CAULACBO clb\nJOIN TINH t ON clb.MATINH = t.MATINH\nJOIN BANGXH bxh ON clb.MACLB = bxh.MACLB\nWHERE bxh.NAM = 2009\n  AND bxh.VONG = 3\n  AND CAST(SUBSTRING_INDEX(bxh.HIEUSO, '-', 1) AS UNSIGNED) = (\n    SELECT MAX(CAST(SUBSTRING_INDEX(HIEUSO, '-', 1) AS UNSIGNED))\n    FROM BANGXH\n    WHERE NAM = 2009 AND VONG = 3\n  );",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3a6-r1",
+        "criterion": "Chuyển vế bàn thắng trong HIEUSO thành số nguyên bằng CAST(SUBSTRING_INDEX(HIEUSO, '-', 1) AS UNSIGNED) thay vì so sánh chuỗi."
+      },
+      {
+        "id": "l3a6-r2",
+        "criterion": "Lọc đúng NAM = 2009 AND VONG = 3 ở cả truy vấn ngoài và truy vấn con, hỗ trợ đồng hạng."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENCLB",
+        "TENTINH"
+      ],
+      "rows": [
+        [
+          "THÉP PHÚ YÊN",
+          "Phú Yên"
+        ]
+      ],
+      "note": "1 dòng trên QLBongDa đầy đủ (TPY có HIEUSO = '5-2', nhiều bàn thắng nhất vòng 3/2009)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.a.6",
+      "isSynthetic": false,
+      "note": "Lab 3 phần a (Xử lý chuỗi, ngày giờ), câu 6.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Số bàn thắng đến hết vòng 3 là phần đứng trước dấu `'-'` của cột `BANGXH.HIEUSO` tại `NAM = 2009, VONG = 3`.",
+      "level2": "Dùng `CAST(SUBSTRING_INDEX(HIEUSO, '-', 1) AS UNSIGNED)` để ép kiểu số nguyên (tránh lỗi `'12-2'` < `'5-2'` nếu so sánh chuỗi).",
+      "solution": "So sánh số bàn thắng đã ép kiểu với `MAX(...)` tại `NAM = 2009 AND VONG = 3`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm CLB đồng hạng có nhiều bàn thắng nhất đến vòng 3 năm 2009.",
+      "patternIds": [
+        "top-n-ties",
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "BANGXH.HIEUSO là chuỗi chênh lệch dạng thắng-thua; lấy phần trước dấu gạch làm số bàn thắng theo quy ước bài.",
+        "Lọc đúng năm 2009, VONG <= 3 (tính đến hết vòng 3), chuyển phần số sang kiểu số để so sánh.",
+        "Lấy mọi CLB đạt MAX bàn thắng, nối CAULACBO/TINH để xuất tên."
+      ],
+      "commonMistakes": [
+        "So sánh chuỗi sẽ xếp “9” cao hơn “12” sai thứ tự số.",
+        "Chỉ xét VONG=3 khác với tích lũy đến hết vòng 3 theo câu chữ."
+      ],
+      "lookupKeywords": [
+        "SUBSTRING_INDEX HIEUSO",
+        "numeric cast",
+        "top ties round 3"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-b-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-subquery"
+    ],
+    "section": "Lab 3.b",
+    "points": 1,
+    "title": "3.b.1 — CLB có > 2 cầu thủ nước ngoài (dùng Truy vấn con)",
+    "prompt": "Cho biết mã câu lạc bộ, tên câu lạc bộ, tên sân vận động, địa chỉ và số lượng cầu thủ nước ngoài (có quốc tịch khác `\"Việt Nam\"`) tương ứng của các câu lạc bộ có nhiều hơn `2` cầu thủ nước ngoài *(yêu cầu luyện tập bằng **truy vấn con**, phân biệt với bài `2.b.3` dùng `GROUP BY / HAVING`)*.\n\n**Lưu ý chấm bài**: Bộ chấm tự động chỉ kiểm tra kết quả đầu ra (`result_set`), không chứng minh bạn đã dùng truy vấn con; hãy tự đối chiếu tiêu chí phương pháp ở mục **Self-Check**.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT clb.MACLB, clb.TENCLB, svd.TENSAN, svd.DIACHI, fn.SoLuongCauThuNuocNgoai\nFROM CAULACBO clb\nJOIN SANVD svd ON clb.MASAN = svd.MASAN\nJOIN (\n  SELECT ct.MACLB, COUNT(*) AS SoLuongCauThuNuocNgoai\n  FROM CAUTHU ct\n  JOIN QUOCGIA qg ON ct.MAQG = qg.MAQG\n  WHERE qg.TENQG <> 'Việt Nam'\n  GROUP BY ct.MACLB\n  HAVING COUNT(*) > 2\n) fn ON clb.MACLB = fn.MACLB;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3b1-r1",
+        "criterion": "Sử dụng truy vấn con (derived table hoặc correlated subquery) để đếm và lọc CLB có > 2 cầu thủ nước ngoài."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACLB",
+        "TENCLB",
+        "TENSAN",
+        "DIACHI",
+        "SoLuongCauThuNuocNgoai"
+      ],
+      "rows": [],
+      "note": "0 dòng trên QLBongDa đầy đủ; trả về BBD (3 cầu thủ nước ngoài) trên bộ kiểm thử edge."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.b.1",
+      "isSynthetic": false,
+      "note": "Lab 3 phần b (Truy vấn con), câu 1 (trùng nội dung với 2.b.3 nhưng yêu cầu phương pháp truy vấn con).",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khác với `2.b.3` (JOIN tất cả rồi GROUP BY), ở đây hãy viết truy vấn con tính số cầu thủ nước ngoài theo `MACLB`.",
+      "level2": "Có thể đặt truy vấn con trong `FROM (...) fn` rồi JOIN với `CAULACBO` và `SANVD`, hoặc dùng subquery tương quan.",
+      "solution": "Dùng derived table đếm cầu thủ `TENQG <> 'Việt Nam'` theo `MACLB` với `HAVING COUNT(*) > 2` rồi JOIN `CAULACBO` và `SANVD`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Dùng truy vấn con để thống kê CLB có hơn hai cầu thủ nước ngoài.",
+      "patternIds": [
+        "subqueries-basics",
+        "aggregate-functions",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Lọc CAUTHU có MAQG khác VN và gom số lượng theo MACLB trong truy vấn con.",
+        "Nối bảng con với CAULACBO và SANVD để lấy tên sân, địa chỉ.",
+        "Lọc nhóm có số đếm > 2; cách viết phải thể hiện subquery vì mục tiêu tự học của bài."
+      ],
+      "commonMistakes": [
+        "Kết quả đúng nhưng chỉ dùng GROUP BY/HAVING không đáp ứng self-check về phương pháp subquery.",
+        "Chỉ đếm MAQG khác VN mà không nhóm theo MACLB cho ra tổng toàn giải."
+      ],
+      "lookupKeywords": [
+        "correlated subquery COUNT",
+        "foreign players club",
+        "Self-Check subquery"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-b-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-subquery",
+      "sql-string-date"
+    ],
+    "section": "Lab 3.b",
+    "points": 1,
+    "title": "3.b.2 — CLB có hiệu số bàn thắng bại cao nhất năm 2009",
+    "prompt": "Cho biết tên câu lạc bộ, tên tỉnh (`TENCLB`, `TENTINH`) mà CLB đang đóng có hiệu số bàn thắng bại cao nhất năm `2009` *(xét trên **mọi vòng** của mùa giải `2009` trong `BANGXH`, theo quy ước của bộ đáp án thực hành)*.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT DISTINCT clb.TENCLB, t.TENTINH\nFROM CAULACBO clb\nJOIN TINH t ON clb.MATINH = t.MATINH\nJOIN BANGXH bxh ON clb.MACLB = bxh.MACLB\nWHERE bxh.NAM = 2009\n  AND (\n    CAST(SUBSTRING_INDEX(bxh.HIEUSO, '-', 1) AS SIGNED) -\n    CAST(SUBSTRING_INDEX(bxh.HIEUSO, '-', -1) AS SIGNED)\n  ) = (\n    SELECT MAX(\n      CAST(SUBSTRING_INDEX(HIEUSO, '-', 1) AS SIGNED) -\n      CAST(SUBSTRING_INDEX(HIEUSO, '-', -1) AS SIGNED)\n    )\n    FROM BANGXH\n    WHERE NAM = 2009\n  );",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3b2-r1",
+        "criterion": "Tính hiệu số bằng CAST(... AS SIGNED) giữa bàn thắng và bàn thua từ HIEUSO."
+      },
+      {
+        "id": "l3b2-r2",
+        "criterion": "Lọc NAM = 2009 trên mọi vòng (phân biệt với chỉ xét vòng cuối MAX(VONG)), dùng DISTINCT và xử lý đồng hạng."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENCLB",
+        "TENTINH"
+      ],
+      "rows": [
+        [
+          "THÉP PHÚ YÊN",
+          "Phú Yên"
+        ]
+      ],
+      "note": "1 dòng trên QLBongDa đầy đủ (TPY vòng 2 có HIEUSO = '5-0', hiệu số +5 — cao nhất mọi vòng 2009; nếu chỉ xét vòng 4 thì GDT có '5-1' = +4)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.b.2",
+      "isSynthetic": false,
+      "note": "Lab 3 phần b (Truy vấn con), câu 2.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Hiệu số bàn thắng bại = (bàn thắng) - (bàn thua) tách từ `BANGXH.HIEUSO`.",
+      "level2": "Dùng `CAST(SUBSTRING_INDEX(HIEUSO, '-', 1) AS SIGNED) - CAST(SUBSTRING_INDEX(HIEUSO, '-', -1) AS SIGNED)` và so sánh với `MAX(...)` trong `NAM = 2009`.",
+      "solution": "Dùng `SELECT DISTINCT clb.TENCLB, t.TENTINH` và so sánh hiệu số với truy vấn con `MAX(...) WHERE NAM = 2009`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm CLB có hiệu số lớn nhất xét mọi vòng năm 2009.",
+      "patternIds": [
+        "top-n-ties",
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "Lọc BANGXH theo NAM=2009 nhưng không lọc một vòng cụ thể.",
+        "So sánh HIEUSO theo giá trị số/chênh lệch bàn thắng trong định dạng của dữ liệu.",
+        "Giữ mọi CLB đạt cực đại, rồi nối CAULACBO và TINH để xuất hai tên."
+      ],
+      "commonMistakes": [
+        "Thêm VONG=3 trái với yêu cầu xét mọi vòng.",
+        "So chuỗi HIEUSO thay vì diễn giải số làm sai thứ tự khi dấu hoặc độ dài khác nhau."
+      ],
+      "lookupKeywords": [
+        "MAX across rounds",
+        "HIEUSO rank",
+        "top ties"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-b-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-subquery"
+    ],
+    "section": "Lab 3.b",
+    "points": 1,
+    "title": "3.b.3 — Trận đấu của CLB có thứ hạng thấp nhất vòng 3 năm 2009",
+    "prompt": "Cho biết danh sách các trận đấu (`NGAYTD`, `TENSAN`, `TENCLB1`, `TENCLB2`, `KETQUA`) trong năm `2009` của câu lạc bộ có thứ hạng thấp nhất trong bảng xếp hạng vòng `3` năm `2009`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT td.NGAYTD, svd.TENSAN, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\nFROM TRANDAU td\nJOIN SANVD svd ON td.MASAN = svd.MASAN\nJOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\nJOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\nWHERE td.NAM = 2009\n  AND (\n    td.MACLB1 IN (\n      SELECT MACLB FROM BANGXH\n      WHERE VONG = 3 AND NAM = 2009\n        AND HANG = (SELECT MAX(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009)\n    )\n    OR td.MACLB2 IN (\n      SELECT MACLB FROM BANGXH\n      WHERE VONG = 3 AND NAM = 2009\n        AND HANG = (SELECT MAX(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009)\n    )\n  );",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3b3-r1",
+        "criterion": "Thứ hạng thấp nhất tương ứng với MAX(HANG) tại VONG = 3 AND NAM = 2009."
+      },
+      {
+        "id": "l3b3-r2",
+        "criterion": "Lọc phạm vi mùa giải td.NAM = 2009 và kiểm tra cả MACLB1 IN (...) OR MACLB2 IN (...)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "NGAYTD",
+        "TENSAN",
+        "TENCLB1",
+        "TENCLB2",
+        "KETQUA"
+      ],
+      "rows": [
+        [
+          "2009-02-07",
+          "Gò Đậu",
+          "BECAMEX BÌNH DƯƠNG",
+          "SHB ĐÀ NẴNG",
+          "3-0"
+        ],
+        [
+          "2009-02-16",
+          "Chi Lăng",
+          "SHB ĐÀ NẴNG",
+          "KHATOCO KHÁNH HÒA",
+          "2-2"
+        ]
+      ],
+      "note": "2 trận đấu của SDN (hạng 5 — thấp nhất vòng 3/2009) trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.b.3",
+      "isSynthetic": false,
+      "note": "Lab 3 phần b (Truy vấn con), câu 3.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Thứ hạng thấp nhất là giá trị `HANG` lớn nhất (`MAX(HANG)`), không phải `MIN(HANG)`.",
+      "level2": "Tìm `MACLB` có `HANG = (SELECT MAX(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009)`, rồi lọc `MACLB1 IN (...) OR MACLB2 IN (...)`.",
+      "solution": "Dùng subquery lấy CLB có `MAX(HANG)` ở vòng 3/2009 và liệt kê trận có `MACLB1` hoặc `MACLB2` thuộc tập đó."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm trận năm 2009 của CLB xếp thấp nhất ở vòng 3.",
+      "patternIds": [
+        "top-n-ties",
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "Tìm MACLB có HANG lớn nhất trong BANGXH với NAM=2009, VONG=3.",
+        "Lọc TRANDAU năm 2009 khi đội đó ở CLB1 hoặc CLB2.",
+        "Nối tên sân và hai tên CLB; giữ mọi CLB đồng hạng cuối."
+      ],
+      "commonMistakes": [
+        "Hạng thấp nhất là MAX(HANG), không MIN.",
+        "Bỏ nhánh đội khách khiến thiếu trận có CLB ở CLB2."
+      ],
+      "lookupKeywords": [
+        "MAX rank ties",
+        "home away teams",
+        "TRANDAU 2009"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-b-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-subquery",
+      "sql-division"
+    ],
+    "section": "Lab 3.b",
+    "points": 1,
+    "title": "3.b.4 — CLB thi đấu với tất cả CLB còn lại năm 2009 (sân nhà & sân khách)",
+    "prompt": "Cho biết mã câu lạc bộ, tên câu lạc bộ (`MACLB`, `TENCLB`) đã tham gia thi đấu với **tất cả các câu lạc bộ còn lại** (kể cả sân nhà và sân khách) trong mùa giải năm `2009`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT c1.MACLB, c1.TENCLB\nFROM CAULACBO c1\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM CAULACBO c2\n  WHERE c2.MACLB <> c1.MACLB\n    AND NOT EXISTS (\n      SELECT 1\n      FROM TRANDAU td\n      WHERE td.NAM = 2009\n        AND (\n          (td.MACLB1 = c1.MACLB AND td.MACLB2 = c2.MACLB)\n          OR\n          (td.MACLB1 = c2.MACLB AND td.MACLB2 = c1.MACLB)\n        )\n    )\n);",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-division-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3b4-r1",
+        "criterion": "Diễn đạt đúng phép chia SQL bằng NOT EXISTS kép: không tồn tại CLB c2 (c2 <> c1) mà c1 chưa từng gặp c2 trong năm 2009."
+      },
+      {
+        "id": "l3b4-r2",
+        "criterion": "Xét cả hai chiều (MACLB1 = c1 AND MACLB2 = c2) OR (MACLB1 = c2 AND MACLB2 = c1) và lọc td.NAM = 2009."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACLB",
+        "TENCLB"
+      ],
+      "rows": [],
+      "note": "0 dòng trên QLBongDa đầy đủ (mới có 4 vòng đấu); trả về BBD và SDN trên bộ kiểm thử phép chia."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.b.4",
+      "isSynthetic": false,
+      "note": "Lab 3 phần b (Truy vấn con — phép chia SQL), câu 4.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Phép chia trong SQL thường viết bằng `NOT EXISTS` lồng nhau: \"không có đối thủ nào khác mà CLB này chưa đấu cùng trong năm 2009\".",
+      "level2": "Đối thủ là `c2` trong `CAULACBO` với `c2.MACLB <> c1.MACLB`. Trận đấu giữa `c1` và `c2` có thể là `(c1, c2)` hoặc `(c2, c1)` trong `TRANDAU` có `NAM = 2009`.",
+      "solution": "Dùng hai lớp `NOT EXISTS` kiểm tra mọi `c2 <> c1` đều có trận đấu với `c1` trong `TRANDAU WHERE NAM = 2009`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Dùng phép chia để tìm CLB gặp mọi đối thủ còn lại cả sân nhà lẫn sân khách.",
+      "patternIds": [
+        "relational-division",
+        "not-exists",
+        "subqueries-basics"
+      ],
+      "stepByStep": [
+        "Xác định tập CLB đối thủ trong mùa 2009, loại chính CLB đang xét.",
+        "Với từng CLB, tìm đối thủ còn thiếu: hai CLB gặp nhau nếu xuất hiện ở cặp CLB1/CLB2 theo một trong hai chiều.",
+        "Chọn CLB không tồn tại đối thủ thiếu; trả MACLB, TENCLB."
+      ],
+      "commonMistakes": [
+        "Chỉ kiểm tra một chiều CLB1 sẽ bỏ các trận sân khách.",
+        "Không loại chính CLB khỏi tập đối thủ khiến yêu cầu tự đấu bất khả thi."
+      ],
+      "lookupKeywords": [
+        "relational division double NOT EXISTS",
+        "home away pair",
+        "all opponents 2009"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-b-5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-subquery",
+      "sql-division"
+    ],
+    "section": "Lab 3.b",
+    "points": 1,
+    "title": "3.b.5 — CLB thi đấu với tất cả CLB còn lại năm 2009 (chỉ tính sân nhà)",
+    "prompt": "Cho biết mã câu lạc bộ, tên câu lạc bộ (`MACLB`, `TENCLB`) đã tham gia thi đấu với **tất cả các câu lạc bộ còn lại** (chỉ tính sân nhà) trong mùa giải năm `2009`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "SELECT c1.MACLB, c1.TENCLB\nFROM CAULACBO c1\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM CAULACBO c2\n  WHERE c2.MACLB <> c1.MACLB\n    AND NOT EXISTS (\n      SELECT 1\n      FROM TRANDAU td\n      WHERE td.NAM = 2009\n        AND td.MASAN = c1.MASAN\n        AND (\n          (td.MACLB1 = c1.MACLB AND td.MACLB2 = c2.MACLB)\n          OR\n          (td.MACLB1 = c2.MACLB AND td.MACLB2 = c1.MACLB)\n        )\n    )\n);",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-division-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "l3b5-r1",
+        "criterion": "Chỉ tính các trận diễn ra trên sân nhà của c1 (td.MASAN = c1.MASAN) trong năm 2009."
+      },
+      {
+        "id": "l3b5-r2",
+        "criterion": "Dùng phép chia NOT EXISTS kép hoặc GROUP BY COUNT(DISTINCT đối thủ) = (SELECT COUNT(*) - 1 FROM CAULACBO)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACLB",
+        "TENCLB"
+      ],
+      "rows": [],
+      "note": "0 dòng trên QLBongDa đầy đủ; trả về duy nhất BBD (loại SDN) trên bộ kiểm thử phép chia."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.b.5",
+      "isSynthetic": false,
+      "note": "Lab 3 phần b (Truy vấn con — phép chia SQL), câu 5.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tương tự `3.b.4`, nhưng bổ sung điều kiện trận đấu phải diễn ra trên sân nhà của CLB (`td.MASAN = c1.MASAN`).",
+      "level2": "Trong `NOT EXISTS` bên trong, kiểm tra `td.NAM = 2009 AND td.MASAN = c1.MASAN` và `c1` đấu với `c2`.",
+      "solution": "Dùng `NOT EXISTS` kép với điều kiện sân nhà `td.MASAN = c1.MASAN` và `td.NAM = 2009`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Dùng phép chia để tìm CLB đã gặp tất cả đối thủ với tư cách chủ nhà.",
+      "patternIds": [
+        "relational-division",
+        "not-exists",
+        "subqueries-basics"
+      ],
+      "stepByStep": [
+        "Tập cần phủ là tất cả CLB khác trong mùa 2009.",
+        "Một đối thủ được gặp trên sân nhà khi MACLB ứng viên = TRANDAU.MACLB1 và đối thủ = MACLB2.",
+        "Chọn CLB không còn đối thủ nào thiếu trong năm 2009."
+      ],
+      "commonMistakes": [
+        "Không thay điều kiện sân nhà bằng cặp hai chiều; bài này chỉ tính CLB1.",
+        "Dùng NOT EXISTS một lớp mà không kiểm tra mọi đối thủ không biểu diễn phép chia."
+      ],
+      "lookupKeywords": [
+        "relational division",
+        "home matches MACLB1",
+        "double NOT EXISTS"
+      ]
+    }
+  }
+]

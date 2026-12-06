@@ -210,7 +210,7 @@
       "shift": null,
       "questionNumber": "Bài 4",
       "isSynthetic": false,
-      "note": "Slide bài tập trang 53; $C$ xuất hiện trong $CE \\to G$ nhưng không thể kích hoạt từ $AB$ vì không có PTH nào sinh ra $C$.",
+      "note": "Slide bài tập trang 53.",
       "materialId": "slide-khang-c4",
       "page": 53,
       "derivedFrom": null
@@ -568,7 +568,7 @@
       "chase-algorithm",
       "lossless-join"
     ],
-    "title": "Slide C4 (Trang 54) — Bài 7: Chase với đồng nhất ký hiệu bᵢⱼ",
+    "title": "Slide C4 (Trang 54) — Bài 7: Kiểm tra bảo toàn thông tin (Chase)",
     "prompt": "Cho lược đồ quan hệ $r = ABCDEF$ và tập các phụ thuộc hàm $F = \\{AB \\to C,\\; C \\to B,\\; ABD \\to E,\\; F \\to A\\}$. Hỏi phép tách $r$ thành $\\{r_1, r_2, r_3, r_4\\}$ với $r_1 = BC$, $r_2 = AC$, $r_3 = ABDE$, $r_4 = ABDF$ có bảo toàn thông tin không?",
     "difficulty": "exam",
     "officialPoints": null,
@@ -740,7 +740,7 @@
       "shift": null,
       "questionNumber": "Bài 7",
       "isSynthetic": false,
-      "note": "Slide bài tập trang 54; ví dụ điển hình yêu cầu đồng nhất b43 -> b33 trước khi quy về a3.",
+      "note": "Slide bài tập trang 54.",
       "materialId": "slide-khang-c4",
       "page": 54,
       "derivedFrom": null
@@ -769,7 +769,7 @@
       "chase-algorithm",
       "lossless-join"
     ],
-    "title": "Slide C4 (Trang 54) — Bài 8: Phép tách mất mát thông tin",
+    "title": "Slide C4 (Trang 54) — Bài 8: Kiểm tra mất mát thông tin phép tách",
     "prompt": "Cho lược đồ quan hệ $r = ABCDE$ và tập các phụ thuộc hàm $F = \\{AB \\to C,\\; C \\to E,\\; C \\to D,\\; AB \\to E\\}$. Xét phép tách ra thành các lược đồ con $r_1 = ABC$, $r_2 = AD$, $r_3 = DE$. Phép tách này có bảo toàn thông tin hay không?",
     "difficulty": "basic",
     "officialPoints": null,
@@ -1575,7 +1575,7 @@
       "shift": null,
       "questionNumber": "Bài 10 (Ý 2)",
       "isSynthetic": false,
-      "note": "Slide chỉ yêu cầu 'bảo toàn thông tin' (không ép duy nhất một phép tách); phân rã chuẩn hóa 3NF/BCNF 4 bảng là phương án tối ưu, trong khi phép tách 2 bảng qua khóa student cũng bảo toàn thông tin.",
+      "note": "Slide bài tập trang 55 (yêu cầu phân rã bảo toàn thông tin, chấp nhận nhiều phép tách hợp lệ).",
       "materialId": "slide-khang-c4",
       "page": 55,
       "derivedFrom": null
