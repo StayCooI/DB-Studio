@@ -11,6 +11,7 @@ interface ProgressiveHintsProps {
   onRevealNext: () => void;
   onToggleCollapse: (level: 1 | 2 | 3) => void;
   disabledInExam?: boolean;
+  sqlMode?: boolean;
 }
 
 const HINT_META: { level: 1 | 2 | 3; title: string; key: keyof QuestionHints }[] = [
@@ -26,6 +27,7 @@ export function ProgressiveHints({
   onRevealNext,
   onToggleCollapse,
   disabledInExam = false,
+  sqlMode = false,
 }: ProgressiveHintsProps) {
   const [confirmSolutionOpen, setConfirmSolutionOpen] = useState(false);
 
@@ -36,11 +38,11 @@ export function ProgressiveHints({
   const nextLevel = revealedLevel < 3 ? ((revealedLevel + 1) as 1 | 2 | 3) : null;
   const nextLabel =
     nextLevel === 1
-      ? 'Mở gợi ý 1 (Hướng tư duy)'
+      ? sqlMode ? 'Mở gợi ý 1 (Nhận diện dạng bài)' : 'Mở gợi ý 1 (Hướng tư duy)'
       : nextLevel === 2
         ? 'Mở gợi ý 2 (Phương pháp giải)'
         : nextLevel === 3
-          ? 'Mở lời giải chi tiết'
+          ? sqlMode ? 'Mở gợi ý 3' : 'Mở lời giải chi tiết'
           : null;
 
   const handleRequestNext = () => {
@@ -99,7 +101,7 @@ export function ProgressiveHints({
           className="ui-feedback ui-feedback--warning"
           style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}
         >
-          <span>Bạn muốn xem lời giải chi tiết ngay bây giờ?</span>
+          <span>{sqlMode ? 'Gợi ý 3 có thể chứa lời giải đầy đủ. Bạn muốn mở?' : 'Bạn muốn xem lời giải chi tiết ngay bây giờ?'}</span>
           <div style={{ display: 'flex', gap: '0.45rem' }}>
             <Button
               variant="secondary"
@@ -127,7 +129,7 @@ export function ProgressiveHints({
                   aria-expanded={!isCollapsed}
                   onClick={() => onToggleCollapse(meta.level)}
                 >
-                  <span>{meta.title}</span>
+                  <span>{sqlMode && meta.level === 1 ? 'Cấp 1 · Nhận diện dạng bài' : sqlMode && meta.level === 3 ? 'Cấp 3 · Khung SQL hoặc lời giải' : meta.title}</span>
                   {isCollapsed ? <ChevronRight size={15} /> : <ChevronDown size={15} />}
                 </button>
                 {!isCollapsed && (

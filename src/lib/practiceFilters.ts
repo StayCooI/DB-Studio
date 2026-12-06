@@ -52,9 +52,13 @@ export function filterPracticeQuestions(
   filters: PracticeFilterState,
   drafts: Record<string, QuestionDraft>,
   mistakeRecords: Record<string, MistakeRecord>,
+  roadmapQuestionIds?: readonly string[] | null,
 ): Chapter4Question[] {
   let pool: Chapter4Question[];
-  if (filters.studyMode === 'by_exam') {
+  if (roadmapQuestionIds && roadmapQuestionIds.length > 0) {
+    const scopeSet = new Set(roadmapQuestionIds);
+    pool = allVerifiedQuestions.filter((q) => scopeSet.has(q.id));
+  } else if (filters.studyMode === 'by_exam') {
     pool =
       filters.collectionId === 'all'
         ? allVerifiedQuestions
@@ -98,22 +102,4 @@ export function filterPracticeQuestions(
   });
 }
 
-export const PRACTICE_TOPIC_LABELS: Record<string, string> = {
-  'fd-closure': 'Bao đóng tập thuộc tính',
-  'armstrong-axioms': 'Tiên đề Armstrong & Suy diễn',
-  'candidate-keys': 'Khóa ứng viên (TN / TĐ / TG)',
-  'closure-cardinality': 'So sánh lực lượng bao đóng',
-  'fd-equivalence': 'Tương đương tập PTH',
-  'minimal-cover': 'Phủ tối thiểu',
-  'non-redundant-cover': 'Phủ không dư thừa',
-  'fd-projection': 'Hình chiếu tập PTH',
-  'normal-form-1nf': 'Dạng chuẩn 1NF',
-  'normal-form-2nf': 'Dạng chuẩn 2NF',
-  'normal-form-3nf': 'Dạng chuẩn 3NF',
-  'normal-form-bcnf': 'Dạng chuẩn BCNF',
-  'chase-algorithm': 'Thuật toán 5 (Chase)',
-  'lossless-join': 'Bảo toàn thông tin',
-  'dependency-preservation': 'Bảo toàn tập PTH',
-  'synthesis-3nf': 'Tổng hợp 3NF',
-  'decomposition': 'Phân rã chuẩn hóa',
-};
+export { TOPIC_LABELS as PRACTICE_TOPIC_LABELS } from './topicLabels';

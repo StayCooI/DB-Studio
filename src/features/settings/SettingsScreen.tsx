@@ -1,83 +1,34 @@
-import { useRef, useState } from 'react';
-import {
-  AlertTriangle,
-  Download,
-  ExternalLink,
-  FolderOpen,
-  HardDrive,
-  Moon,
-  RefreshCw,
-  RotateCcw,
-  Sun,
-  Upload,
-} from 'lucide-react';
-import {
-  MAX_BACKUP_BYTES,
-  type BackupExportResponse,
-  type BackupImportResponse,
-  type BackupPreviewResponse,
-  type UpdateCheckResult,
-} from '@shared/localDataContract';
-import { resolvePlatformTarget } from '@shared/updateChecker';
-import { RELEASE_PROFILE } from '@/config/releaseProfile';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Download, Moon, RefreshCw, RotateCcw, Sun, Upload } from 'lucide-react';
 import type { ExamDatesConfig, ThemeMode } from '@/types/spec';
+import { BUNDLED_DOCUMENTS_LIST } from '@/data/bundledDocuments';
+import { FINAL_THEORY_VERIFIED_QUESTIONS } from '@/data/finalTheoryBank';
 import { EXAM_MILESTONES } from '@/data/roadmapDemo';
-import { DEFAULT_EXAM_DATES } from '@/storage/db';
-import type { DestructiveActionOptions, PersistentStorageSnapshot } from '@/storage/syncManager';
+import { DEFAULT_EXAM_DATES, exportLocalBackup, getPreference, importLocalBackup } from '@/storage/db';
+import { getRuntimeDiscoveryState, SqlLabApiError, SqlLabClient, tryResolveSqlRunnerBaseUrl, type RuntimeDiscoveryState } from '@/lib/sqlLabClient';
+import type { MigrationSummary } from '@/storage/migration';
+import {
+  detectLocalProgressRuntime,
+  flushProgressMirrorNow,
+  getCachedLocalProgressRuntime,
+  getLastProgressSyncStatus,
+  subscribeProgressSyncStatus,
+  type LocalProgressRuntimeInfo,
+  type ProgressSyncStatus,
+} from '@/storage/progressSync';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/FormControls';
 import { FeedbackMessage, StatusIndicator } from '@/components/ui/FeedbackAndNav';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { Dialog } from '@/components/ui/Overlay';
+import { PersonalDocumentLibraryManager } from '@/features/documents/PersonalDocumentLibraryManager';
 
 interface SettingsScreenProps {
   theme: ThemeMode;
   onSetTheme: (theme: ThemeMode) => void;
   examDates: ExamDatesConfig;
   onUpdateExamDates: (next: ExamDatesConfig) => void;
-  onResetAllData: (options?: DestructiveActionOptions) => Promise<void>;
-  storageState: PersistentStorageSnapshot;
-  onExportBackup: () => Promise<BackupExportResponse>;
-  onPreviewBackup: (envelope: unknown) => Promise<BackupPreviewResponse>;
-  onImportBackup: (
-    envelope: unknown,
-    mode: 'merge' | 'replace',
-    confirmReplace: boolean,
-    options?: DestructiveActionOptions,
-  ) => Promise<BackupImportResponse>;
-  onOpenConflicts?: () => void;
-  examLocked?: boolean;
-  updateCheckResult?: UpdateCheckResult | null;
-  checkingUpdates?: boolean;
-  autoCheckUpdates?: boolean;
-  onCheckForUpdates?: () => Promise<UpdateCheckResult>;
-  onToggleAutoCheckUpdates?: (enabled: boolean) => void;
-}
-
-function formatDateTimeVi(ms: number | null): string {
-  if (!ms || !Number.isFinite(ms)) return 'Chưa ghi nhận';
-  return new Date(ms).toLocaleString('vi-VN');
-}
-
-function getStorageStatusUi(state: PersistentStorageSnapshot): {
-  label: string;
-  tone: 'success' | 'info' | 'warning' | 'error' | 'neutral';
-} {
-  switch (state.syncStatus) {
-    case 'saved':
-      return { label: 'Đã lưu trên máy (SQLite)', tone: 'success' };
-    case 'saving':
-      return { label: 'Đang lưu xuống máy...', tone: 'info' };
-    case 'pending':
-      return { label: `Đang chờ lưu (${state.pendingCount})`, tone: 'warning' };
-    case 'offline':
-      return { label: 'Không thể kết nối dịch vụ lưu trữ', tone: 'error' };
-    case 'conflict':
-      return { label: `Có xung đột cần xử lý (${state.conflicts.length})`, tone: 'warning' };
-    case 'schema_unsupported':
-      return { label: 'Database mới hơn phiên bản ứng dụng', tone: 'error' };
-    default:
-      return { label: 'Đang kiểm tra kho dữ liệu...', tone: 'neutral' };
-  }
+  onResetAllData: () => Promise<void>;
 }
 
 export function SettingsScreen({
@@ -86,380 +37,189 @@ export function SettingsScreen({
   examDates,
   onUpdateExamDates,
   onResetAllData,
-  storageState,
-  onExportBackup,
-  onPreviewBackup,
-  onImportBackup,
-  onOpenConflicts,
-  examLocked = false,
-  updateCheckResult = null,
-  checkingUpdates = false,
-  autoCheckUpdates = false,
-  onCheckForUpdates,
-  onToggleAutoCheckUpdates,
 }: SettingsScreenProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [resetDone, setResetDone] = useState(false);
-  const [busyAction, setBusyAction] = useState<'export' | 'preview' | 'import' | 'reset' | null>(null);
-  const [storageFeedback, setStorageFeedback] = useState<{
-    tone: 'success' | 'error' | 'warning' | 'info';
-    text: string;
-  } | null>(null);
-
-  const [importCandidate, setImportCandidate] = useState<{
-    fileName: string;
-    envelope: unknown;
-    preview: BackupPreviewResponse;
-  } | null>(null);
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
-  const [confirmReplaceChecked, setConfirmReplaceChecked] = useState(false);
-  const [confirmDiscardReset, setConfirmDiscardReset] = useState(false);
-  const [confirmDiscardReplace, setConfirmDiscardReplace] = useState(false);
-
-  const hasPendingOrConflicts =
-    storageState.pendingCount > 0 || storageState.conflicts.length > 0;
-  const statusUi = getStorageStatusUi(storageState);
-  const targetInfo = resolvePlatformTarget(
-    storageState.runtimePlatform ?? 'unknown',
-    storageState.runtimeArch ?? 'unknown',
+  const [syncStatus, setSyncStatus] = useState<ProgressSyncStatus>(() => getLastProgressSyncStatus());
+  const [runtimeInfo, setRuntimeInfo] = useState<LocalProgressRuntimeInfo | null>(() =>
+    getCachedLocalProgressRuntime(),
   );
+  const [syncingNow, setSyncingNow] = useState(false);
+  const [migrationSummary, setMigrationSummary] = useState<MigrationSummary | null>(null);
+  const [backupMessage, setBackupMessage] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  const [diagLoading, setDiagLoading] = useState(false);
+  const [diagDiscovery, setDiagDiscovery] = useState<RuntimeDiscoveryState>(() => getRuntimeDiscoveryState());
+  const [diagRunner, setDiagRunner] = useState<{
+    checked: boolean;
+    ok: boolean;
+    identityVerified: boolean;
+    mysqlAvailable: boolean;
+    mysqlVersion: string | null;
+    sandboxReady: boolean;
+    freeSlots: number | null;
+    dbPort: number | null;
+    runnerUrl: string | null;
+    category: 'ok' | 'missing_dependency' | 'mysql_not_ready' | 'runner_not_ready' | 'runtime_config_error' | 'identity_mismatch';
+    detail: string;
+  }>({
+    checked: false,
+    ok: false,
+    identityVerified: false,
+    mysqlAvailable: false,
+    mysqlVersion: null,
+    sandboxReady: false,
+    freeSlots: null,
+    dbPort: null,
+    runnerUrl: tryResolveSqlRunnerBaseUrl(),
+    category: 'runner_not_ready',
+    detail: 'Chưa kiểm tra',
+  });
+  const diagClientRef = useRef<SqlLabClient | null>(null);
+  if (!diagClientRef.current) {
+    diagClientRef.current = new SqlLabClient();
+  }
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const handleConfirmReset = async () => {
-    if (hasPendingOrConflicts && !confirmDiscardReset) return;
-    setBusyAction('reset');
-    setResetDone(false);
-    setStorageFeedback(null);
+  const runDiagnostics = async (forceReconnect = false) => {
+    setDiagLoading(true);
     try {
-      await onResetAllData({
-        discardPending: hasPendingOrConflicts && confirmDiscardReset,
-      });
-      setConfirmOpen(false);
-      setConfirmDiscardReset(false);
-      setResetDone(true);
-      setStorageFeedback({
-        tone: 'success',
-        text: 'Đã tạo bản sao lưu tự động (pre-reset) trong backups/ và đặt lại dữ liệu học tập.',
+      const rt = await detectLocalProgressRuntime();
+      setRuntimeInfo(rt);
+      const client = diagClientRef.current!;
+      const health = forceReconnect ? await client.reconnect() : await client.getHealth();
+      const discovery = getRuntimeDiscoveryState();
+      setDiagDiscovery(discovery);
+      const readyOk = health.mysqlAvailable && health.sandboxReady !== false;
+      setDiagRunner({
+        checked: true,
+        ok: true,
+        identityVerified: Boolean(discovery.instanceToken ? health.instanceToken === discovery.instanceToken : true),
+        mysqlAvailable: health.mysqlAvailable,
+        mysqlVersion: health.mysqlVersion,
+        sandboxReady: health.sandboxReady !== false,
+        freeSlots: typeof health.freeSlots === 'number' ? health.freeSlots : null,
+        dbPort: typeof health.dbPort === 'number' ? health.dbPort : discovery.dbPort,
+        runnerUrl: tryResolveSqlRunnerBaseUrl(),
+        category: readyOk ? 'ok' : 'mysql_not_ready',
+        detail: readyOk
+          ? `Node ${discovery.runtime?.nodeVersion ?? '24'} (${discovery.runtime?.nodeSource ?? 'system'}) · Runner & MySQL ${health.mysqlVersion ?? '8.4'} (${discovery.runtime?.mysqlSource ?? 'system'}) sẵn sàng offline.`
+          : 'SQL Runner đang chạy nhưng MySQL 8.4 riêng hoặc sandbox chưa sẵn sàng (kiểm tra trạng thái MySQL / khởi tạo sandbox).',
       });
     } catch (err) {
-      setConfirmOpen(false);
-      setStorageFeedback({
-        tone: 'error',
-        text: err instanceof Error ? err.message : 'Không thể đặt lại dữ liệu lúc này.',
+      const discovery = getRuntimeDiscoveryState();
+      setDiagDiscovery(discovery);
+      const errCode = err instanceof SqlLabApiError ? err.code : '';
+      const category =
+        errCode === 'RUNNER_IDENTITY_MISMATCH'
+          ? 'identity_mismatch'
+          : errCode === 'RUNTIME_CONFIG_UNAVAILABLE' || errCode === 'RUNTIME_CONFIG_INVALID'
+            ? 'runtime_config_error'
+            : 'runner_not_ready';
+      setDiagRunner({
+        checked: true,
+        ok: false,
+        identityVerified: category !== 'identity_mismatch',
+        mysqlAvailable: false,
+        mysqlVersion: null,
+        sandboxReady: false,
+        freeSlots: null,
+        dbPort: discovery.dbPort,
+        runnerUrl: tryResolveSqlRunnerBaseUrl(),
+        category,
+        detail: err instanceof Error ? err.message : 'SQL Runner chưa sẵn sàng.',
       });
     } finally {
-      setBusyAction(null);
+      setDiagLoading(false);
     }
   };
 
-  const handleExportClick = async () => {
-    setBusyAction('export');
-    setStorageFeedback(null);
+  useEffect(() => {
+    const unsubscribe = subscribeProgressSyncStatus(setSyncStatus);
+    if (!getCachedLocalProgressRuntime()) {
+      void detectLocalProgressRuntime().then((info) => setRuntimeInfo(info));
+    }
+    void getPreference<MigrationSummary | null>('lastContentMigration', null).then((summary) => {
+      if (summary) setMigrationSummary(summary);
+    });
+    void runDiagnostics(false);
+    return unsubscribe;
+  }, []);
+
+  const handleSyncNow = async () => {
+    setSyncingNow(true);
     try {
-      const res = await onExportBackup();
-      const jsonText = JSON.stringify(res.envelope, null, 2);
-      const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+      const ok = await flushProgressMirrorNow({ force: true });
+      setBackupMessage(
+        ok
+          ? { tone: 'success', text: 'Đã đồng bộ tiến trình hiện tại ra thư mục người dùng trên ổ đĩa.' }
+          : { tone: 'error', text: 'Chưa kết nối được dịch vụ đồng bộ đĩa cục bộ của launcher.' },
+      );
+    } finally {
+      setSyncingNow(false);
+    }
+  };
+
+  const handleExportBackup = async () => {
+    try {
+      const json = await exportLocalBackup();
+      const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = url;
-      anchor.download = res.fileName;
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `db-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
       URL.revokeObjectURL(url);
-      setStorageFeedback({
-        tone: 'success',
-        text: `Đã xuất tệp sao lưu "${res.fileName}" (${res.envelope.recordSummary.theoryDraftsCount} bài nháp, ${res.envelope.recordSummary.mockExamSessionsCount} phiên thi, ${res.envelope.recordSummary.mistakeRecordsCount} mục lỗi sai).`,
-      });
+      setBackupMessage({ tone: 'success', text: 'Đã xuất tệp sao lưu JSON thành công.' });
     } catch (err) {
-      setStorageFeedback({
+      setBackupMessage({
         tone: 'error',
-        text: err instanceof Error ? err.message : 'Không thể xuất bản sao lưu.',
+        text: err instanceof Error ? err.message : 'Không thể xuất sao lưu JSON.',
       });
-    } finally {
-      setBusyAction(null);
     }
   };
 
-  const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-
-    setStorageFeedback(null);
-    if (file.size > MAX_BACKUP_BYTES) {
-      setStorageFeedback({
-        tone: 'error',
-        text: `Tệp sao lưu quá lớn (${Math.round(file.size / 1024 / 1024)} MB). Giới hạn tối đa là ${Math.round(MAX_BACKUP_BYTES / 1024 / 1024)} MB.`,
-      });
-      return;
-    }
-
-    setBusyAction('preview');
     try {
-      const rawText = await file.text();
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(rawText);
-      } catch {
-        throw new Error('Tệp .dbstudio không đúng định dạng JSON hợp lệ.');
-      }
-
-      const preview = await onPreviewBackup(parsed);
-      setImportMode('merge');
-      setConfirmReplaceChecked(false);
-      setConfirmDiscardReplace(false);
-      setImportCandidate({
-        fileName: file.name,
-        envelope: parsed,
-        preview,
-      });
-    } catch (err) {
-      setStorageFeedback({
-        tone: 'error',
-        text: err instanceof Error ? err.message : 'Tệp sao lưu không hợp lệ.',
-      });
-    } finally {
-      setBusyAction(null);
-    }
-  };
-
-  const handleConfirmImport = async () => {
-    if (!importCandidate) return;
-    if (importMode === 'replace' && (!confirmReplaceChecked || (hasPendingOrConflicts && !confirmDiscardReplace))) {
-      return;
-    }
-
-    setBusyAction('import');
-    setStorageFeedback(null);
-    try {
-      const res = await onImportBackup(
-        importCandidate.envelope,
-        importMode,
-        importMode === 'replace' && confirmReplaceChecked,
-        {
-          discardPending:
-            importMode === 'replace' && hasPendingOrConflicts && confirmDiscardReplace,
-        },
-      );
-      setImportCandidate(null);
-      setStorageFeedback({
+      const text = await file.text();
+      const result = await importLocalBackup(text, { mode: importMode });
+      setMigrationSummary(result.migrationSummary);
+      void flushProgressMirrorNow({ force: true });
+      const migratedTotal =
+        result.migrationSummary.theoryDraftsMigrated + result.migrationSummary.mistakeRecordsMigrated;
+      const modeLabel = importMode === 'merge' ? 'gộp' : 'thay thế';
+      const migrateNote = migratedTotal > 0 ? ` (đã chuyển đổi ${migratedTotal} mục từ định dạng cũ)` : '';
+      setBackupMessage({
         tone: 'success',
-        text: `Đã nhập sao lưu (${res.mode === 'merge' ? 'gộp an toàn' : 'thay thế toàn bộ'}): thêm ${
-          (res.counts.inserted.theoryDrafts ?? 0) +
-          (res.counts.inserted.mockExamSessions ?? 0) +
-          (res.counts.inserted.mistakeRecords ?? 0) +
-          (res.counts.inserted.lessonProgress ?? 0)
-        } mục mới, cập nhật ${
-          (res.counts.updated.theoryDrafts ?? 0) +
-          (res.counts.updated.mistakeRecords ?? 0) +
-          (res.counts.updated.lessonProgress ?? 0)
-        } mục${
-          res.preservedUnknownIdsCount > 0
-            ? `, bảo toàn ${res.preservedUnknownIdsCount} ID từ phiên bản khác`
-            : ''
-        }.`,
+        text: `Đã ${modeLabel} ${result.recordsImported} bản ghi từ ${result.tablesImported} bảng${migrateNote}. Tải lại trang để áp dụng đầy đủ.`,
       });
     } catch (err) {
-      setStorageFeedback({
+      setBackupMessage({
         tone: 'error',
-        text: err instanceof Error ? err.message : 'Nhập bản sao lưu thất bại.',
+        text: err instanceof Error ? err.message : 'Không thể nhập tệp sao lưu JSON.',
       });
-    } finally {
-      setBusyAction(null);
     }
   };
 
-  const isServiceConnected =
-    storageState.syncStatus !== 'offline' && storageState.syncStatus !== 'schema_unsupported';
+  const handleConfirmReset = async () => {
+    await onResetAllData();
+    setConfirmOpen(false);
+    setResetDone(true);
+  };
 
   return (
     <div className="page-container">
-      <div className="page-header">
-        <div>
-          <h1>Cài đặt</h1>
-          <p className="page-subtitle">
-            Quản lý giao diện hiển thị, mốc ngày thi, cập nhật phiên bản và dữ liệu học tập lâu dài
-            trên máy.
-          </p>
-        </div>
-        <span
-          data-testid="settings-edition-badge"
-          className="font-mono"
-          style={{
-            fontSize: 'var(--text-xs)',
-            color: 'var(--text-secondary)',
-            padding: '0.3rem 0.65rem',
-            borderRadius: 'var(--radius-sm)',
-            border: '1px solid var(--border-default)',
-            backgroundColor: 'var(--bg-surface)',
-          }}
-        >
-          {RELEASE_PROFILE.editionName} · v{RELEASE_PROFILE.version}
-        </span>
-      </div>
+      <PageHeader
+        title="Cài đặt"
+        subtitle="Quản lý giao diện hiển thị, mốc ngày thi, kho tài liệu cá nhân và bộ nhớ cục bộ IndexedDB."
+      />
 
-      <div style={{ display: 'grid', gap: '1.25rem', maxWidth: 740 }}>
-        <section
-          id="settings-version-updates"
-          className="section-block"
-          style={{ display: 'grid', gap: '0.75rem' }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '0.6rem',
-              flexWrap: 'wrap',
-            }}
-          >
-            <div>
-              <div className="section-label" style={{ marginBottom: 4 }}>
-                Phiên bản & Kiểm tra cập nhật
-              </div>
-              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-primary)', fontWeight: 500 }}>
-                {RELEASE_PROFILE.editionName} ·{' '}
-                <span data-testid="settings-app-version" className="font-mono">
-                  v{RELEASE_PROFILE.version}
-                </span>
-                {storageState.runtimePlatform && (
-                  <span style={{ color: 'var(--text-secondary)', fontWeight: 400 }}>
-                    {' '}
-                    · {targetInfo.label}
-                  </span>
-                )}
-              </div>
-            </div>
-            {onCheckForUpdates && (
-              <Button
-                variant="secondary"
-                size="sm"
-                data-testid="check-updates-btn"
-                disabled={checkingUpdates || !isServiceConnected}
-                onClick={() => {
-                  void onCheckForUpdates();
-                }}
-              >
-                <RefreshCw size={14} />
-                <span>{checkingUpdates ? 'Đang kiểm tra...' : 'Kiểm tra cập nhật'}</span>
-              </Button>
-            )}
-          </div>
-
-          {onToggleAutoCheckUpdates && (
-            <label
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                fontSize: 'var(--text-xs)',
-                color: 'var(--text-secondary)',
-                cursor: 'pointer',
-              }}
-            >
-              <input
-                type="checkbox"
-                checked={autoCheckUpdates}
-                onChange={(e) => onToggleAutoCheckUpdates(e.target.checked)}
-              />
-              <span>Tự động kiểm tra bản phát hành mới tối đa 1 lần mỗi ngày khi có mạng</span>
-            </label>
-          )}
-
-          {updateCheckResult && updateCheckResult.status === 'update_available' && (
-            <div
-              data-testid="update-available-banner"
-              style={{
-                padding: '0.8rem 0.95rem',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--info-border)',
-                backgroundColor: 'var(--info-bg)',
-                color: 'var(--info-fg)',
-                display: 'grid',
-                gap: '0.5rem',
-                fontSize: 'var(--text-sm)',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <strong>
-                  Có phiên bản mới: v{updateCheckResult.latestVersion} (đang dùng v
-                  {updateCheckResult.currentVersion})
-                </strong>
-                {updateCheckResult.releaseName && (
-                  <span className="font-mono" style={{ fontSize: 'var(--text-xs)' }}>
-                    {updateCheckResult.releaseName}
-                  </span>
-                )}
-              </div>
-
-              {updateCheckResult.releaseNotes && (
-                <pre
-                  style={{
-                    margin: 0,
-                    whiteSpace: 'pre-wrap',
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: 'var(--text-xs)',
-                    lineHeight: 1.55,
-                  }}
-                >
-                  {updateCheckResult.releaseNotes}
-                </pre>
-              )}
-
-              <div style={{ fontSize: 'var(--text-xs)' }}>
-                <strong>Lưu ý cập nhật an toàn:</strong> Hãy đóng cửa sổ DB Studio hiện tại trước
-                khi mở phiên bản mới. Giải nén bản mới vào thư mục khác — toàn bộ tiến độ học tập
-                sẽ tự động giữ nguyên.
-              </div>
-
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                {(updateCheckResult.assetDownloadUrl || updateCheckResult.releaseUrl) && (
-                  <a
-                    href={updateCheckResult.assetDownloadUrl || updateCheckResult.releaseUrl || '#'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--primary btn--sm"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    <ExternalLink size={14} />
-                    <span>
-                      {updateCheckResult.assetName
-                        ? `Tải ${updateCheckResult.assetName}`
-                        : 'Mở trang tải bản mới'}
-                    </span>
-                  </a>
-                )}
-                {updateCheckResult.assetDownloadUrl && updateCheckResult.releaseUrl && (
-                  <a
-                    href={updateCheckResult.releaseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--secondary btn--sm"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    <span>Xem trang GitHub Releases</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          )}
-
-          {updateCheckResult && updateCheckResult.status !== 'update_available' && (
-            <FeedbackMessage
-              tone={
-                updateCheckResult.status === 'up_to_date'
-                  ? 'success'
-                  : updateCheckResult.status === 'repo_not_configured'
-                    ? 'info'
-                    : 'warning'
-              }
-            >
-              <span data-testid="update-check-message">{updateCheckResult.message}</span>
-            </FeedbackMessage>
-          )}
-        </section>
-
+      <div style={{ display: 'grid', gap: '1.25rem', maxWidth: 860 }}>
         <section className="section-block">
           <div className="section-label">Giao diện (Design System)</div>
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -468,14 +228,14 @@ export function SettingsScreen({
               onClick={() => onSetTheme('ivory')}
             >
               <Sun size={15} />
-              <span>Ivory Studio (Sáng)</span>
+              <span>Ivory Light (Sáng)</span>
             </Button>
             <Button
-              variant={theme === 'obsidian' ? 'primary' : 'secondary'}
-              onClick={() => onSetTheme('obsidian')}
+              variant={theme === 'ivory-dark' ? 'primary' : 'secondary'}
+              onClick={() => onSetTheme('ivory-dark')}
             >
               <Moon size={15} />
-              <span>Obsidian Lab (Tối)</span>
+              <span>Ivory Dark (Tối)</span>
             </Button>
           </div>
         </section>
@@ -519,441 +279,350 @@ export function SettingsScreen({
           ))}
         </section>
 
-        <section
-          id="settings-learning-data"
-          className="section-block"
-          style={{ display: 'grid', gap: '0.9rem' }}
-        >
+        <section className="section-block" style={{ display: 'grid', gap: '0.85rem' }}>
+          <div className="section-label" style={{ marginBottom: 0 }}>
+            Kho tài liệu DB Studio ({BUNDLED_DOCUMENTS_LIST.length} tài liệu gốc tích hợp sẵn &amp; tài liệu bổ sung)
+          </div>
+          <PersonalDocumentLibraryManager />
+        </section>
+
+        <section className="section-block" style={{ display: 'grid', gap: '0.75rem' }}>
           <div
             style={{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              gap: '0.5rem',
               flexWrap: 'wrap',
-            }}
-          >
-            <div className="section-label" style={{ marginBottom: 0, display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-              <HardDrive size={14} />
-              <span>Dữ liệu học tập</span>
-            </div>
-            <StatusIndicator tone={statusUi.tone} label={statusUi.label} />
-          </div>
-
-          {storageState.syncStatus === 'schema_unsupported' && (
-            <FeedbackMessage tone="error">
-              {storageState.statusMessage ||
-                `Database hiện có (v${storageState.schemaVersion}) mới hơn phiên bản ứng dụng (v${storageState.supportedSchemaVersion}). Đã khóa ghi để bảo vệ dữ liệu — hãy mở bản DB Studio mới hơn.`}
-            </FeedbackMessage>
-          )}
-
-          {storageState.syncStatus === 'offline' && (
-            <FeedbackMessage tone="warning">
-              Không kết nối được Local Data Service. Các thay đổi hiện tại đang được giữ tạm trong bộ
-              nhớ đệm trình duyệt ({storageState.pendingCount} thay đổi chờ lưu) và sẽ tự đồng bộ xuống
-              SQLite ngay khi dịch vụ hoạt động trở lại.
-            </FeedbackMessage>
-          )}
-
-          {storageState.conflicts.length > 0 && (
-            <FeedbackMessage tone="warning">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <span>
-                  Phát hiện {storageState.conflicts.length} xung đột do chỉnh sửa đồng thời ở trình
-                  duyệt khác.
-                </span>
-                {onOpenConflicts && (
-                  <Button variant="secondary" size="sm" onClick={onOpenConflicts}>
-                    <AlertTriangle size={14} />
-                    <span>Xử lý xung đột</span>
-                  </Button>
-                )}
-              </div>
-            </FeedbackMessage>
-          )}
-
-          <div
-            style={{
-              display: 'grid',
               gap: '0.5rem',
-              padding: '0.75rem 0.9rem',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-default)',
-              backgroundColor: 'var(--bg-canvas)',
-              fontSize: 'var(--text-sm)',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Vị trí lưu dữ liệu:</span>
-              <code
-                data-testid="settings-data-dir"
-                className="inline-code"
-                style={{ wordBreak: 'break-all' }}
-              >
-                {storageState.dataDir ?? 'Chưa kết nối dịch vụ (dùng tạm cache trình duyệt)'}
-              </code>
+            <div className="section-label" style={{ marginBottom: 0 }}>
+              Chẩn đoán hệ thống thực tế
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Schema SQLite:</span>
-              <span className="font-mono" style={{ fontSize: 'var(--text-xs)' }}>
-                v{storageState.schemaVersion} (hỗ trợ tối đa v{storageState.supportedSchemaVersion})
-              </span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Lưu thành công gần nhất:</span>
-              <span data-testid="settings-last-saved" className="font-mono" style={{ fontSize: 'var(--text-xs)' }}>
-                {formatDateTimeVi(storageState.lastSavedAt)}
-              </span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Sao lưu gần nhất:</span>
-              <span data-testid="settings-last-backup" className="font-mono" style={{ fontSize: 'var(--text-xs)' }}>
-                {formatDateTimeVi(storageState.lastBackupAt)}
-              </span>
-            </div>
-          </div>
-
-          {storageState.migrationReceipts.length > 0 ? (
-            <FeedbackMessage tone="info">
-              Đã hoàn tất chuyển đổi dữ liệu từ IndexedDB sang SQLite (
-              {storageState.migrationReceipts.length} biên nhận xác minh; lần gần nhất lúc{' '}
-              {formatDateTimeVi(storageState.migrationReceipts[0]?.migratedAt ?? null)}). IndexedDB cũ
-              vẫn được giữ lại làm bản dự phòng.
-            </FeedbackMessage>
-          ) : (
-            !storageState.hasLegacyIdbData && (
-              <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                Nếu trước đây bạn từng học trên một trình duyệt khác bằng phiên bản cũ (trước khi có
-                SQLite), hãy mở phiên bản mới bằng trình duyệt cũ đó ở{' '}
-                <code className="inline-code">http://localhost:5173</code> một lần để hệ thống tự
-                động chuyển tiến độ vào kho dùng chung trên máy, hoặc nhập bản sao lưu{' '}
-                <code className="inline-code">.dbstudio</code>.
-              </p>
-            )
-          )}
-
-          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <Button
-              variant="primary"
-              size="sm"
-              disabled={!isServiceConnected || busyAction !== null}
-              onClick={handleExportClick}
-            >
-              <Download size={14} />
-              <span>{busyAction === 'export' ? 'Đang xuất...' : 'Xuất bản sao lưu (.dbstudio)'}</span>
-            </Button>
-
             <Button
               variant="secondary"
               size="sm"
-              disabled={!isServiceConnected || examLocked || busyAction !== null}
-              onClick={() => fileInputRef.current?.click()}
+              disabled={diagLoading}
+              onClick={() => void runDiagnostics(true)}
             >
-              <Upload size={14} />
-              <span>
-                {busyAction === 'preview' ? 'Đang kiểm tra tệp...' : 'Nhập bản sao lưu (.dbstudio)'}
-              </span>
+              <RefreshCw size={13} />
+              <span>{diagLoading ? 'Đang kiểm tra...' : 'Kiểm tra lại'}</span>
             </Button>
-            <input
-              ref={fileInputRef}
-              data-testid="backup-import-input"
-              type="file"
-              accept=".dbstudio,.json"
-              style={{ display: 'none' }}
-              onChange={handleFileSelected}
-            />
           </div>
-
-          {storageFeedback && (
-            <FeedbackMessage tone={storageFeedback.tone}>{storageFeedback.text}</FeedbackMessage>
-          )}
-
           <div
             style={{
-              padding: '0.75rem 0.9rem',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-default)',
-              backgroundColor: 'var(--bg-subtle)',
               display: 'grid',
-              gap: '0.35rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: '0.55rem',
             }}
           >
-            <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-              <FolderOpen size={14} />
-              <span>Hướng dẫn nâng cấp phiên bản an toàn</span>
-            </div>
-            <ul className="library-bullet-list" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: 0 }}>
-              <li>
-                Dữ liệu học tập nằm cố định tại thư mục dữ liệu của hệ điều hành (<code className="inline-code">learning-data.sqlite</code>), tách biệt hoàn toàn với thư mục chứa phiên bản ứng dụng.
-              </li>
-              <li>
-                Khi cập nhật: tải bản mới vào thư mục mới, đóng bản cũ, khởi chạy bản mới trên cùng địa chỉ <code className="inline-code">http://localhost:5173</code>. Tiến độ tự động xuất hiện lại và bạn có thể xóa thư mục bản cũ an toàn.
-              </li>
-              <li>
-                Mọi trình duyệt trên cùng máy và tài khoản hệ điều hành (Chrome, Firefox, Safari, Edge) đều dùng chung kho SQLite này. Nên xuất thêm tệp <code className="inline-code">.dbstudio</code> trước khi chuyển sang máy tính khác.
-              </li>
-            </ul>
-          </div>
-
-          <div style={{ paddingTop: '0.35rem', borderTop: '1px solid var(--border-default)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-              Đặt lại toàn bộ dữ liệu học tập sẽ tự động sao lưu một bản dự phòng trong{' '}
-              <code className="inline-code">backups/</code> trước khi xóa.
-            </span>
-            <Button
-              variant="danger"
-              size="sm"
-              disabled={examLocked || storageState.syncStatus === 'schema_unsupported' || busyAction !== null}
-              onClick={() => {
-                setConfirmDiscardReset(false);
-                setConfirmOpen(true);
+            <div
+              style={{
+                padding: '0.55rem 0.7rem',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-sm)',
+                backgroundColor: 'var(--bg-surface)',
+                display: 'grid',
+                gap: '0.25rem',
+                fontSize: 'var(--text-xs)',
               }}
             >
-              <RotateCcw size={14} />
-              <span>Xóa toàn bộ bài nháp & đặt lại cài đặt</span>
-            </Button>
+              <span style={{ color: 'var(--text-muted)' }}>Ứng dụng &amp; Frontend Origin</span>
+              <strong className="font-mono" style={{ wordBreak: 'break-all' }}>
+                v{runtimeInfo?.version ?? '1.0.0'} · {runtimeInfo?.buildSha ?? diagDiscovery.buildSha ?? 'local-dev'}
+              </strong>
+              <span className="font-mono" style={{ color: 'var(--text-secondary)' }}>
+                {typeof window !== 'undefined' ? window.location.origin : 'n/a'}
+                {diagDiscovery.runtime?.nodeVersion
+                  ? ` · Node v${diagDiscovery.runtime.nodeVersion} (${diagDiscovery.runtime.nodeSource ?? 'system'})`
+                  : ''}
+              </span>
+            </div>
+
+            <div
+              style={{
+                padding: '0.55rem 0.7rem',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-sm)',
+                backgroundColor: 'var(--bg-surface)',
+                display: 'grid',
+                gap: '0.25rem',
+                fontSize: 'var(--text-xs)',
+              }}
+            >
+              <span style={{ color: 'var(--text-muted)' }}>SQL Runner &amp; Runtime Identity</span>
+              <StatusIndicator
+                tone={
+                  !diagRunner.checked
+                    ? 'neutral'
+                    : diagRunner.ok && diagRunner.identityVerified
+                      ? 'success'
+                      : 'error'
+                }
+                label={
+                  !diagRunner.checked
+                    ? 'Đang kiểm tra...'
+                    : diagRunner.ok && diagRunner.identityVerified
+                      ? 'Đã xác minh danh tính phiên'
+                      : 'Chưa kết nối / Lệch identity'
+                }
+                dot={false}
+              />
+              <span className="font-mono" style={{ color: 'var(--text-secondary)', wordBreak: 'break-all' }}>
+                {diagRunner.runnerUrl ?? '(chưa có runtime URL)'}
+              </span>
+            </div>
+
+            <div
+              style={{
+                padding: '0.55rem 0.7rem',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-sm)',
+                backgroundColor: 'var(--bg-surface)',
+                display: 'grid',
+                gap: '0.25rem',
+                fontSize: 'var(--text-xs)',
+              }}
+            >
+              <span style={{ color: 'var(--text-muted)' }}>MySQL 8.4 &amp; Sandbox Readiness</span>
+              <StatusIndicator
+                tone={
+                  !diagRunner.checked
+                    ? 'neutral'
+                    : diagRunner.mysqlAvailable && diagRunner.sandboxReady
+                      ? 'success'
+                      : 'error'
+                }
+                label={
+                  !diagRunner.checked
+                    ? 'Đang kiểm tra...'
+                    : diagRunner.mysqlAvailable && diagRunner.sandboxReady
+                      ? `MySQL ${diagRunner.mysqlVersion ?? '8.4'} · Sandbox sẵn sàng`
+                      : 'MySQL hoặc Sandbox chưa sẵn sàng'
+                }
+                dot={false}
+              />
+              <span className="font-mono" style={{ color: 'var(--text-secondary)' }}>
+                {diagRunner.dbPort ? `MySQL port: ${diagRunner.dbPort}` : 'MySQL port: n/a'}
+                {diagRunner.freeSlots !== null ? ` · Slot trống: ${diagRunner.freeSlots}` : ''}
+                {diagDiscovery.runtime?.mysqlSource ? ` · Nguồn: ${diagDiscovery.runtime.mysqlSource}` : ''}
+              </span>
+            </div>
+
+            <div
+              style={{
+                padding: '0.55rem 0.7rem',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-sm)',
+                backgroundColor: 'var(--bg-surface)',
+                display: 'grid',
+                gap: '0.25rem',
+                fontSize: 'var(--text-xs)',
+              }}
+            >
+              <span style={{ color: 'var(--text-muted)' }}>Hồ sơ &amp; Đồng bộ ổ đĩa</span>
+              <StatusIndicator
+                tone={syncStatus.available ? 'success' : 'neutral'}
+                label={syncStatus.available ? 'Đang đồng bộ ra ổ đĩa' : 'Chỉ IndexedDB trình duyệt'}
+                dot={false}
+              />
+              <span className="font-mono" style={{ color: 'var(--text-secondary)' }}>
+                {runtimeInfo?.previewMode ? 'Chế độ: Xem thử cô lập' : 'Chế độ: Hồ sơ chính'}
+                {runtimeInfo?.profileId ? ` · ${runtimeInfo.profileId.slice(0, 12)}` : ''}
+                {syncStatus.lastRevision !== null ? ` · r${syncStatus.lastRevision}` : ''}
+              </span>
+            </div>
           </div>
+          {diagRunner.checked && (!diagRunner.ok || !diagRunner.mysqlAvailable || !diagRunner.sandboxReady) && (
+            <FeedbackMessage tone="warning">
+              <strong>[{diagRunner.category}]</strong> {diagRunner.detail}
+            </FeedbackMessage>
+          )}
+        </section>
+
+        <section className="section-block" style={{ display: 'grid', gap: '0.75rem' }}>
+          <div className="section-label" style={{ marginBottom: 0 }}>
+            Dữ liệu cục bộ (IndexedDB)
+          </div>
+          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+            Toàn bộ bài nháp, gợi ý đã mở, đánh dấu ôn lại và cấu hình ngày thi được lưu trực
+            tiếp trên trình duyệt của bạn, không gửi lên máy chủ. Bạn có thể xuất/nhập JSON để
+            chuyển tiến độ giữa các cổng (ví dụ từ 4173 sang 4273).
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.2rem',
+                padding: '0.55rem 0.75rem',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-sm)',
+                backgroundColor: 'var(--bg-surface)',
+                fontSize: 'var(--text-xs)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              <div style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
+                DB Studio v{runtimeInfo?.version ?? '1.0.0'} · Ngân hàng CK: {FINAL_THEORY_VERIFIED_QUESTIONS.length} câu trắc nghiệm · Dexie v{runtimeInfo?.storageSchemaVersion ?? 8} · Backup v2
+              </div>
+              {runtimeInfo?.available && (
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)' }}>
+                  Build: {runtimeInfo.buildSha ?? 'local'} · Candidate: {runtimeInfo.candidateId ?? 'local-dev'} · Nền tảng: {runtimeInfo.target ?? 'web'} · Cổng: {runtimeInfo.webPort ?? 'auto'}
+                  {syncStatus.lastRevision !== null ? ` · Revision: r${syncStatus.lastRevision}` : ''}
+                  {runtimeInfo.personalDocsSync ? ' · Tài liệu cá nhân: Lưu ổ đĩa' : ''}
+                  {runtimeInfo.previewMode ? ' · Chế độ xem thử cô lập' : ''}
+                </div>
+              )}
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.75rem',
+                flexWrap: 'wrap',
+                padding: '0.55rem 0.75rem',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-sm)',
+                backgroundColor: 'var(--bg-subtle)',
+                fontSize: 'var(--text-xs)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <Check size={13} style={{ color: syncStatus.available ? 'var(--accent-primary)' : 'var(--text-muted)' }} />
+                <span>
+                  {syncStatus.available
+                    ? (syncStatus.message ?? 'Tự động lưu song song ra thư mục người dùng trên ổ đĩa (độc lập cổng).')
+                    : 'Đồng bộ đĩa tự động kích hoạt khi mở DB Studio từ bộ phát hành chính thức.'}
+                </span>
+              </span>
+              {syncStatus.available && (
+                <Button variant="secondary" size="sm" onClick={handleSyncNow} disabled={syncingNow}>
+                  <RefreshCw size={13} />
+                  <span>{syncingNow ? 'Đang đồng bộ...' : 'Đồng bộ ổ đĩa ngay'}</span>
+                </Button>
+              )}
+            </div>
+            {migrationSummary &&
+              (migrationSummary.theoryDraftsMigrated > 0 ||
+                migrationSummary.mistakeRecordsMigrated > 0 ||
+                migrationSummary.activeFinalTheoryIdRedirected) && (
+                <div
+                  style={{
+                    fontSize: 'var(--text-xs)',
+                    color: 'var(--text-secondary)',
+                    padding: '0.45rem 0.75rem',
+                    border: '1px solid var(--border-subtle)',
+                    borderRadius: 'var(--radius-sm)',
+                  }}
+                >
+                  Chuyển đổi nâng cấp ngân hàng 273 câu: {migrationSummary.theoryDraftsMigrated} bài nháp
+                  {migrationSummary.theoryDraftsClearedStaleAnswer > 0
+                    ? ` (${migrationSummary.theoryDraftsClearedStaleAnswer} đáp án dạng tự luận cũ đã lưu vào nháp)`
+                    : ''}
+                  , {migrationSummary.mistakeRecordsMigrated} lỗi sai.
+                </div>
+              )}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                <span>Chế độ nhập:</span>
+                <select
+                  value={importMode}
+                  onChange={(e) => setImportMode(e.target.value === 'replace' ? 'replace' : 'merge')}
+                  aria-label="Chế độ nhập sao lưu JSON"
+                  style={{
+                    padding: '0.28rem 0.5rem',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--border-subtle)',
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-primary)',
+                    fontSize: 'var(--text-xs)',
+                  }}
+                >
+                  <option value="merge">Gộp tiến trình (khuyên dùng)</option>
+                  <option value="replace">Thay thế toàn bộ</option>
+                </select>
+              </label>
+            </div>
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <Button variant="secondary" size="sm" onClick={handleExportBackup}>
+                <Download size={14} />
+                <span>Xuất sao lưu JSON</span>
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Upload size={14} />
+                <span>Nhập sao lưu JSON</span>
+              </Button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                style={{ display: 'none' }}
+                onChange={handleImportFile}
+              />
+              <Button variant="danger" size="sm" onClick={() => setConfirmOpen(true)}>
+                <RotateCcw size={14} />
+                <span>Xóa toàn bộ bài nháp & đặt lại cài đặt</span>
+              </Button>
+            </div>
+            <details
+              style={{
+                marginTop: '0.25rem',
+                padding: '0.55rem 0.75rem',
+                borderRadius: 'var(--radius-sm)',
+                border: '1px solid var(--border-subtle)',
+                backgroundColor: 'var(--bg-surface)',
+                fontSize: 'var(--text-xs)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              <summary style={{ cursor: 'pointer', fontWeight: 600, color: 'var(--text-primary)' }}>
+                Trợ lý nâng cấp từ bản cũ chưa có đồng bộ đĩa (ví dụ cổng 4173)
+              </summary>
+              <ol style={{ margin: '0.45rem 0 0 1.1rem', padding: 0, display: 'grid', gap: '0.25rem' }}>
+                <li>Trình duyệt cô lập IndexedDB theo từng cổng/origin nên bản mới không tự đọc được IndexedDB của cổng cũ chưa từng đồng bộ ra ổ đĩa.</li>
+                <li>Mở bản cũ tại cổng cũ (ví dụ <code className="inline-code">http://127.0.0.1:4173/#/settings</code>) và bấm <strong>Xuất sao lưu JSON</strong> (bản cũ chạy tốt một lần; sau đó đóng bằng Ctrl+C).</li>
+                <li>Quay lại đây, chọn chế độ <strong>Gộp tiến trình (khuyên dùng)</strong> và bấm <strong>Nhập sao lưu JSON</strong> để chuyển toàn bộ dữ liệu + lịch sử cũ sang bản mới.</li>
+              </ol>
+            </details>
+          </div>
+          {backupMessage && (
+            <FeedbackMessage tone={backupMessage.tone}>{backupMessage.text}</FeedbackMessage>
+          )}
           {resetDone && (
             <FeedbackMessage tone="success">
-              Đã đặt lại dữ liệu học tập về trạng thái mặc định.
+              Đã xóa dữ liệu cục bộ và khôi phục trạng thái mặc định.
             </FeedbackMessage>
           )}
         </section>
       </div>
 
       <Dialog
-        open={Boolean(importCandidate)}
-        onClose={() => {
-          if (busyAction !== 'import') setImportCandidate(null);
-        }}
-        title="Xem trước & Nhập bản sao lưu (.dbstudio)"
-        description={
-          importCandidate
-            ? `Tệp: ${importCandidate.fileName} · Tạo lúc ${new Date(
-                importCandidate.preview.exportedAt,
-              ).toLocaleString('vi-VN')} (App v${importCandidate.preview.appVersion})`
-            : undefined
-        }
-        footer={
-          <>
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={busyAction === 'import'}
-              onClick={() => setImportCandidate(null)}
-            >
-              Hủy
-            </Button>
-            <Button
-              variant={importMode === 'replace' ? 'danger' : 'primary'}
-              size="sm"
-              disabled={
-                !importCandidate ||
-                importCandidate.preview.activeExamBlocked ||
-                busyAction === 'import' ||
-                (importMode === 'replace' &&
-                  (!confirmReplaceChecked || (hasPendingOrConflicts && !confirmDiscardReplace)))
-              }
-              onClick={handleConfirmImport}
-            >
-              {busyAction === 'import'
-                ? 'Đang nhập...'
-                : importMode === 'merge'
-                  ? 'Xác nhận gộp dữ liệu'
-                  : 'Xác nhận thay thế toàn bộ'}
-            </Button>
-          </>
-        }
-      >
-        {importCandidate && (
-          <div style={{ display: 'grid', gap: '0.8rem', fontSize: 'var(--text-sm)' }}>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                gap: '0.45rem',
-                padding: '0.65rem 0.8rem',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border-default)',
-                backgroundColor: 'var(--bg-canvas)',
-                fontSize: 'var(--text-xs)',
-              }}
-            >
-              <div>Bài nháp câu hỏi: <strong>{importCandidate.preview.summary.theoryDraftsCount}</strong></div>
-              <div>Lịch sử chấm bài: <strong>{importCandidate.preview.summary.attemptHistoryCount}</strong></div>
-              <div>Sổ tay lỗi sai: <strong>{importCandidate.preview.summary.mistakeRecordsCount}</strong></div>
-              <div>Bài học đã đọc: <strong>{importCandidate.preview.summary.lessonProgressCount}</strong></div>
-              <div>Phiên thi thử: <strong>{importCandidate.preview.summary.mockExamSessionsCount}</strong></div>
-              <div>Bài nháp SQL: <strong>{importCandidate.preview.summary.sqlDraftsCount}</strong></div>
-            </div>
-
-            {importCandidate.preview.warnings.map((w, idx) => (
-              <FeedbackMessage key={idx} tone="warning">
-                {w}
-              </FeedbackMessage>
-            ))}
-
-            <div style={{ display: 'grid', gap: '0.45rem' }}>
-              <div className="section-label" style={{ marginBottom: 0 }}>
-                Chế độ nhập dữ liệu
-              </div>
-              <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', cursor: 'pointer' }}>
-                <input
-                  type="radio"
-                  name="backup-import-mode"
-                  checked={importMode === 'merge'}
-                  onChange={() => setImportMode('merge')}
-                />
-                <span>
-                  <strong>Gộp an toàn (Mặc định)</strong> — Giữ bản mới hơn, không nhân đôi lịch sử và
-                  không ghi đè dữ liệu mới bằng dữ liệu cũ.
-                </span>
-              </label>
-              <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', cursor: 'pointer' }}>
-                <input
-                  type="radio"
-                  name="backup-import-mode"
-                  checked={importMode === 'replace'}
-                  onChange={() => setImportMode('replace')}
-                />
-                <span>
-                  <strong>Thay thế toàn bộ</strong> — Tự động tạo bản sao lưu khẩn cấp trong{' '}
-                  <code className="inline-code">backups/</code> rồi thay dữ liệu hiện tại bằng tệp này.
-                </span>
-              </label>
-
-              {importMode === 'merge' && storageState.conflicts.length > 0 && (
-                <FeedbackMessage tone="warning">
-                  Đang có {storageState.conflicts.length} xung đột dữ liệu chưa giải quyết. Chế độ
-                  Gộp an toàn sẽ giữ nguyên các xung đột này để bạn tự xử lý sau.
-                </FeedbackMessage>
-              )}
-
-              {importMode === 'replace' && (
-                <>
-                  <label
-                    style={{
-                      display: 'flex',
-                      gap: '0.5rem',
-                      alignItems: 'center',
-                      padding: '0.5rem 0.65rem',
-                      borderRadius: 'var(--radius-sm)',
-                      border: '1px solid var(--error-border)',
-                      backgroundColor: 'var(--error-bg)',
-                      color: 'var(--error-fg)',
-                      fontSize: 'var(--text-xs)',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={confirmReplaceChecked}
-                      onChange={(e) => setConfirmReplaceChecked(e.target.checked)}
-                    />
-                    <span>Tôi hiểu thao tác này sẽ thay thế toàn bộ dữ liệu hiện có trên máy.</span>
-                  </label>
-
-                  {hasPendingOrConflicts && (
-                    <label
-                      style={{
-                        display: 'flex',
-                        gap: '0.5rem',
-                        alignItems: 'center',
-                        padding: '0.5rem 0.65rem',
-                        borderRadius: 'var(--radius-sm)',
-                        border: '1px solid var(--warning-border)',
-                        backgroundColor: 'var(--warning-bg)',
-                        color: 'var(--warning-fg)',
-                        fontSize: 'var(--text-xs)',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={confirmDiscardReplace}
-                        onChange={(e) => setConfirmDiscardReplace(e.target.checked)}
-                      />
-                      <span>
-                        Hiện có {storageState.pendingCount} thay đổi chưa đồng bộ và{' '}
-                        {storageState.conflicts.length} xung đột. Tôi đồng ý hủy các thay đổi cục
-                        bộ này sau khi thay thế thành công.
-                      </span>
-                    </label>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-        )}
-      </Dialog>
-
-      <Dialog
         open={confirmOpen}
-        onClose={() => {
-          if (busyAction !== 'reset') setConfirmOpen(false);
-        }}
-        title="Xác nhận đặt lại dữ liệu học tập"
-        description="Hệ thống sẽ tự động sao lưu bản SQLite hiện tại vào thư mục backups/ trước khi xóa."
+        onClose={() => setConfirmOpen(false)}
+        title="Xác nhận đặt lại dữ liệu cục bộ"
+        description="Thao tác này sẽ xóa toàn bộ bài nháp, vùng nháp và ngày thi bạn đã chỉnh."
         footer={
           <>
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={busyAction === 'reset'}
-              onClick={() => setConfirmOpen(false)}
-            >
+            <Button variant="secondary" size="sm" onClick={() => setConfirmOpen(false)}>
               Hủy
             </Button>
-            <Button
-              variant="danger"
-              size="sm"
-              disabled={busyAction === 'reset' || (hasPendingOrConflicts && !confirmDiscardReset)}
-              onClick={handleConfirmReset}
-            >
-              {busyAction === 'reset' ? 'Đang đặt lại...' : 'Xác nhận xóa'}
+            <Button variant="danger" size="sm" onClick={handleConfirmReset}>
+              Xác nhận xóa
             </Button>
           </>
         }
       >
-        <div style={{ display: 'grid', gap: '0.75rem' }}>
-          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', margin: 0 }}>
-            Ngân hàng câu hỏi và bài học gốc vẫn được giữ nguyên; chỉ dữ liệu tiến độ, Sổ tay lỗi sai,
-            phiên thi thử và cài đặt cá nhân bị đặt lại.
-          </p>
-
-          {hasPendingOrConflicts && (
-            <>
-              <FeedbackMessage tone="warning">
-                Cảnh báo: Hiện đang có {storageState.pendingCount} thay đổi chưa lưu xuống SQLite và{' '}
-                {storageState.conflicts.length} xung đột dữ liệu chưa giải quyết. Chúng chỉ bị xóa
-                sau khi máy chủ xác nhận đặt lại thành công.
-              </FeedbackMessage>
-              <label
-                style={{
-                  display: 'flex',
-                  gap: '0.5rem',
-                  alignItems: 'center',
-                  padding: '0.5rem 0.65rem',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid var(--error-border)',
-                  backgroundColor: 'var(--error-bg)',
-                  color: 'var(--error-fg)',
-                  fontSize: 'var(--text-xs)',
-                  cursor: 'pointer',
-                }}
-              >
-                <input
-                  type="checkbox"
-                  checked={confirmDiscardReset}
-                  onChange={(e) => setConfirmDiscardReset(e.target.checked)}
-                />
-                <span>
-                  Tôi hiểu và đồng ý hủy toàn bộ thay đổi chưa đồng bộ / xung đột hiện có.
-                </span>
-              </label>
-            </>
-          )}
-        </div>
+        <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+          Ngân hàng câu hỏi và bài học gốc vẫn được giữ nguyên, chỉ lịch sử làm bài, Sổ tay lỗi sai,
+          phiên thi thử, tài liệu cá nhân và cài đặt trong IndexedDB bị xóa.
+        </p>
       </Dialog>
     </div>
   );
