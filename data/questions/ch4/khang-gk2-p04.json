@@ -562,7 +562,7 @@
       "shift": null,
       "questionNumber": "Câu 5",
       "isSynthetic": false,
-      "note": "Lưu ý quy ước: Slide Co so du lieu C4.pdf chỉ trình bày tới 3NF, còn tài liệu chuẩn tổng quát (08_Normalization.pdf & FD Engine) xét thêm BCNF. Với bài này, mọi vế trái đều là siêu khóa nên đạt BCNF (và hiển nhiên đạt 3NF, 2NF, 1NF).",
+      "note": "Đề mẫu GK2 trang 4; xét dạng chuẩn cao nhất theo định nghĩa chuẩn tổng quát (1NF–BCNF).",
       "materialId": "exam-khang-gk",
       "page": 4,
       "derivedFrom": null

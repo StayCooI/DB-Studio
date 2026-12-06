@@ -1,0 +1,5563 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-mc-01",
+    "type": "multiple_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Quy tắc chuyển đổi ER sang Quan hệ (Nhiều lựa chọn)",
+    "prompt": "Những phát biểu nào sau đây **ĐÚNG** khi chuyển đổi sơ đồ ER sang lược đồ quan hệ?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "slide-khang-c12"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Liên kết M:N luôn tạo thành một bảng mới có khóa chính ghép từ khóa chính của hai bên."
+      },
+      {
+        "id": "opt-b",
+        "text": "Thuộc tính đa trị của tập thực thể phải tách thành một bảng riêng."
+      },
+      {
+        "id": "opt-c",
+        "text": "Liên kết 1:N bắt buộc phải đặt khóa ngoại ở bảng bên 1."
+      },
+      {
+        "id": "opt-d",
+        "text": "Khóa chính của tập thực thể yếu là hợp của khóa chính thực thể chủ và khóa bộ phận."
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-d"
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra quy tắc cho tập thực thể yếu, thuộc tính đa trị và liên kết M:N.",
+      "level2": "Chỉ liên kết M:N, thực thể yếu và thuộc tính đa trị luôn tạo bảng mới (hoặc ghép khóa); liên kết 1:N có thể gộp FK sang bên N.",
+      "solution": "Các phát biểu đúng là: liên kết $M:N$ luôn tạo bảng trung gian mới với khóa chính ghép từ hai thực thể tham gia; thuộc tính đa trị phải tách thành bảng riêng để đạt 1NF; khóa chính của tập thực thể yếu là hợp của khóa chính thực thể chủ và khóa bộ phận. Phát biểu sai là đặt khóa ngoài ở bảng bên $1$ cho liên kết $1:N$ — quy tắc chuẩn là đặt khóa ngoài ở bảng bên $N$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Biến thể tổng hợp kiểm chứng từ slide-khang-c12 (Milestone B.1)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-mc-02",
+    "type": "multiple_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Ngữ nghĩa SQL & Giá trị NULL (Nhiều lựa chọn)",
+    "prompt": "Trong SQL chuẩn, những nhận định nào sau đây **ĐÚNG** về `NULL` và `GROUP BY`?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "contentRevision": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "slide-it3090-05"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phải dùng `IS NULL` hoặc `IS NOT NULL` để kiểm tra giá trị `NULL`."
+      },
+      {
+        "id": "opt-b",
+        "text": "Có thể đặt hàm gộp `COUNT(*)` trực tiếp trong mệnh đề `WHERE`."
+      },
+      {
+        "id": "opt-c",
+        "text": "`COUNT(col)` bỏ qua các dòng có `col` là `NULL`, còn `COUNT(*)` đếm mọi dòng."
+      },
+      {
+        "id": "opt-d",
+        "text": "`WHERE col = NULL` trả về các dòng có giá trị `NULL`."
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-c"
+      ]
+    },
+    "hints": {
+      "level1": "Nhớ lại logic 3 giá trị với NULL và vị trí đặt điều kiện lọc nhóm.",
+      "level2": "`col = NULL` luôn trả về UNKNOWN; `COUNT(*)` đếm cả dòng NULL còn `COUNT(col)` bỏ qua NULL.",
+      "solution": "Các nhận định đúng là: phải dùng `IS NULL` hoặc `IS NOT NULL` để kiểm tra giá trị `NULL`; và `COUNT(col)` bỏ qua các dòng mà `col` là `NULL`, trong khi `COUNT(*)` đếm tất cả mọi dòng. Hai nhận định sai: không thể đặt hàm gộp `COUNT(*)` trực tiếp trong mệnh đề `WHERE` (phải dùng trong `HAVING` hoặc truy vấn con), và `WHERE col = NULL` luôn trả về `UNKNOWN` (không phải `TRUE`) nên không trả về dòng nào kể cả dòng có `NULL`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Biến thể tổng hợp kiểm chứng từ slide-it3090-05 (Milestone B.1)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-mc-03",
+    "type": "multiple_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-3nf",
+      "k-ch4-nf",
+      "k-ch4-decomposition"
+    ],
+    "title": "So sánh 3NF và BCNF (Nhiều lựa chọn)",
+    "prompt": "Những khẳng định nào sau đây **ĐÚNG** về dạng chuẩn 3NF và BCNF?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "slide-khang-c4"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Mọi lược đồ đạt chuẩn BCNF đều chắc chắn đạt chuẩn 3NF."
+      },
+      {
+        "id": "opt-b",
+        "text": "Mọi lược đồ đều có thể phân rã về 3NF vừa không mất mát thông tin vừa bảo toàn PTH."
+      },
+      {
+        "id": "opt-c",
+        "text": "Mọi lược đồ đều có thể phân rã về BCNF vừa không mất mát thông tin vừa bảo toàn PTH."
+      },
+      {
+        "id": "opt-d",
+        "text": "Trong BCNF, với mọi PTH không tầm thường $X \\to Y$, $X$ phải là siêu khóa."
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-d"
+      ]
+    },
+    "hints": {
+      "level1": "So sánh độ chặt của BCNF với 3NF và hai tính chất Lossless Join / Dependency Preservation.",
+      "level2": "Mọi lược đồ BCNF đều đạt 3NF; phân rã BCNF luôn không mất mát thông tin nhưng có thể không bảo toàn PTH.",
+      "solution": "Các khẳng định đúng là: mọi lược đồ đạt BCNF đều chắc chắn đạt 3NF (và 2NF, 1NF); mọi lược đồ đều có thể phân rã về 3NF vừa không mất mát thông tin vừa bảo toàn PTH (thuật toán tổng hợp 3NF); và trong BCNF, với mọi PTH không tầm thường $X \\to Y$, $X$ phải là siêu khóa. Khẳng định sai là cho rằng mọi lược đồ đều phân rã về BCNF vừa không mất mát thông tin vừa bảo toàn PTH — BCNF luôn đạt không mất mát thông tin nhưng không phải lúc nào cũng bảo toàn PTH."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-3nf",
+      "k-ch4-nf",
+      "k-ch4-decomposition"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Biến thể tổng hợp kiểm chứng từ slide-khang-c4 (Milestone B.1)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-mc-04",
+    "type": "multiple_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "title": "Quy tắc biến đổi tương đương ĐSQH (Nhiều lựa chọn)",
+    "prompt": "Những phép biến đổi Đại số Quan hệ nào sau đây **LUÔN ĐÚNG** với mọi thể hiện hợp lệ?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "contentRevision": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "slide-khang-c56"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$\\sigma_P(R - S) \\equiv \\sigma_P(R) - \\sigma_P(S)$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$\\sigma_{P_R}(R \\bowtie S) \\equiv \\sigma_{P_R}(R) \\bowtie S$ (với $P_R$ chỉ dùng thuộc tính của $R$)"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\pi_{L_1}(\\pi_{L_2}(R)) \\equiv \\pi_{L_1}(R)$ (khi $L_1 \\subseteq L_2$)"
+      },
+      {
+        "id": "opt-d",
+        "text": "$\\pi_L(R \\cap S) \\equiv \\pi_L(R) \\cap \\pi_L(S)$"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-c"
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra tính phân phối của phép chọn qua phép trừ, đẩy phép chọn qua phép kết nối, tính lồng nhau của phép chiếu và phân phối của phép chiếu qua phép giao.",
+      "level2": "Phép chiếu KHÔNG phân phối qua phép giao: xét $R=\\{(1,2)\\}, S=\\{(1,3)\\}$, $\\pi_A(R \\cap S) = \\emptyset$ trong khi $\\pi_A(R) \\cap \\pi_A(S) = \\{1\\}$.",
+      "solution": "Ba phép biến đổi luôn đúng là: (1) $\\sigma_P(R - S) \\equiv \\sigma_P(R) - \\sigma_P(S)$ (phép chọn phân phối qua phép trừ); (2) $\\sigma_{P_R}(R \\bowtie S) \\equiv \\sigma_{P_R}(R) \\bowtie S$ khi $P_R$ chỉ tham chiếu thuộc tính của $R$; (3) $\\pi_{L_1}(\\pi_{L_2}(R)) \\equiv \\pi_{L_1}(R)$ khi $L_1 \\subseteq L_2$ (tầng chiếu ngoài giữ tập con thuộc tính của tầng trong). Phép sai là $\\pi_L(R \\cap S) \\equiv \\pi_L(R) \\cap \\pi_L(S)$ — phản ví dụ: $R(A,B)=\\{(1,2)\\}, S(A,B)=\\{(1,3)\\}, L=\\{A\\}$ cho $\\pi_A(R \\cap S)=\\emptyset \\neq \\{1\\}=\\pi_A(R) \\cap \\pi_A(S)$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Biến thể tổng hợp kiểm chứng từ slide-khang-c56 (Milestone B.1), đa dạng hóa khỏi final-auth-ch5-03."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-mc-05",
+    "type": "multiple_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "title": "Tính chất ACID & Phục hồi giao dịch (Nhiều lựa chọn)",
+    "prompt": "Những phát biểu nào sau đây **ĐÚNG** về giao dịch và phục hồi CSDL?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "slide-khang-c56"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Atomicity bảo đảm giao dịch hoặc thực hiện toàn bộ, hoặc hủy bỏ hoàn toàn."
+      },
+      {
+        "id": "opt-b",
+        "text": "Giao dịch đã COMMIT trước khi hệ thống gặp sự cố sẽ được Redo."
+      },
+      {
+        "id": "opt-c",
+        "text": "Giao dịch đang chạy dở (chưa COMMIT) khi gặp sự cố sẽ bị Undo."
+      },
+      {
+        "id": "opt-d",
+        "text": "Mức cô lập `READ UNCOMMITTED` ngăn chặn được hiện tượng Dirty Read."
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-c"
+      ]
+    },
+    "hints": {
+      "level1": "Phân biệt Atomicity, Durability, Redo và Undo.",
+      "level2": "Giao dịch đã COMMIT cần Redo khi sập nguồn; giao dịch chưa COMMIT cần Undo.",
+      "solution": "Các phát biểu đúng là: `Atomicity` bảo đảm giao dịch hoặc thực hiện toàn bộ hoặc hủy bỏ hoàn toàn (all-or-nothing); giao dịch đã `COMMIT` trước sự cố được `Redo` (bảo đảm `Durability`); giao dịch đang chạy dở chưa `COMMIT` khi gặp sự cố phải `Undo` (bảo đảm `Atomicity`). Phát biểu sai là `READ UNCOMMITTED` ngăn chặn được `Dirty Read` — ngược lại, `READ UNCOMMITTED` là mức cô lập thấp nhất cho phép đọc dữ liệu chưa `COMMIT` nên **không** ngăn được `Dirty Read`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Biến thể tổng hợp kiểm chứng từ slide-khang-c56 (Milestone B.1)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-num-01",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Đếm số bảng khi chuyển đổi ER sang Quan hệ",
+    "prompt": "Một sơ đồ ER gồm 3 tập thực thể mạnh $E_1, E_2, E_3$, một liên kết $1:N$ giữa $E_1$ và $E_2$, một liên kết $M:N$ giữa $E_2$ và $E_3$, và 1 thuộc tính đa trị trên $E_1$. Khi chuyển sang mô hình quan hệ theo quy tắc chuẩn (gộp khóa ngoại cho $1:N$), tổng số bảng tạo thành là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "slide-khang-c12"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "3 bảng"
+      },
+      {
+        "id": "opt-b",
+        "text": "4 bảng"
+      },
+      {
+        "id": "opt-c",
+        "text": "5 bảng"
+      },
+      {
+        "id": "opt-d",
+        "text": "6 bảng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Đếm riêng: thực thể mạnh + liên kết M:N + thuộc tính đa trị.",
+      "level2": "$3$ thực thể mạnh + $1$ bảng cho liên kết $M:N$ + $1$ bảng cho thuộc tính đa trị.",
+      "solution": "Áp dụng quy tắc chuyển đổi ER sang quan hệ: **3 tập thực thể mạnh** $\\to$ **3 bảng**; **1 mối liên kết N-N** $\\to$ **1 bảng riêng**; **1 thuộc tính đa trị** $\\to$ **1 bảng riêng** (chứa khóa chính thực thể + giá trị thuộc tính). Tổng cộng: $3 + 1 + 1 = 5$ bảng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-num-02",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "title": "Tính lực lượng tích Đề-các R × S",
+    "prompt": "Cho quan hệ $R(A, B, C)$ có $7$ bộ và quan hệ $S(D, E)$ có $8$ bộ. Lực lượng (số bộ) của kết quả $R \\times S$ là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "slide-khang-c3"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "15 bộ"
+      },
+      {
+        "id": "opt-b",
+        "text": "48 bộ"
+      },
+      {
+        "id": "opt-c",
+        "text": "56 bộ"
+      },
+      {
+        "id": "opt-d",
+        "text": "64 bộ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Lực lượng của tích Đề-các bằng tích số bộ của hai quan hệ.",
+      "level2": "$|R \\times S| = |R| \\times |S| = 7 \\times 8$.",
+      "solution": "Lực lượng (số bộ) của phép tích Đề-các $R \\times S$ bằng tích số bộ của hai quan hệ: $|R \\times S| = |R| \\times |S| = 7 \\times 8 = 56$ bộ."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-num-03",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "title": "Tính bậc của tích Đề-các R × S",
+    "prompt": "Cho quan hệ $R(A, B, C, D)$ và quan hệ $S(E, F, G)$. Bậc (số thuộc tính) của $R \\times S$ là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "slide-khang-c3"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "4"
+      },
+      {
+        "id": "opt-b",
+        "text": "6"
+      },
+      {
+        "id": "opt-c",
+        "text": "7"
+      },
+      {
+        "id": "opt-d",
+        "text": "12"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Bậc của tích Đề-các bằng tổng số thuộc tính của hai quan hệ.",
+      "level2": "$\\text{deg}(R \\times S) = 4 + 3$.",
+      "solution": "Bậc (số thuộc tính) của phép tích Đề-các $R \\times S$ bằng tổng số thuộc tính của hai quan hệ: $\\text{deg}(R \\times S) = \\text{deg}(R) + \\text{deg}(S) = 4 + 3 = 7$ thuộc tính."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-num-04",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-closure"
+    ],
+    "title": "Tính kích thước bao đóng |X⁺|",
+    "prompt": "Cho $R(A, B, C, D, E, G)$ và $F = \\{A \\to B,\\; BC \\to D,\\; D \\to E\\}$. Hỏi bao đóng $(AC)^+$ chứa bao nhiêu thuộc tính?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "slide-khang-c4"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "3 thuộc tính"
+      },
+      {
+        "id": "opt-b",
+        "text": "4 thuộc tính"
+      },
+      {
+        "id": "opt-c",
+        "text": "5 thuộc tính"
+      },
+      {
+        "id": "opt-d",
+        "text": "6 thuộc tính"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Tính $(AC)^+$ bằng Thuật toán 1 rồi đếm số phần tử.",
+      "level2": "$AC \\to ABC$ (nhờ $A \\to B$) $\\to ABCD$ (nhờ $BC \\to D$) $\\to ABCDE$ (nhờ $D \\to E$). Không suy ra được $G$.",
+      "solution": "Tính bao đóng $(AC)^+$ theo Thuật toán 1: bắt đầu từ $\\{A, C\\}$; dùng $A \\to B$ thêm $B$ được $\\{A, B, C\\}$; dùng $BC \\to D$ thêm $D$ được $\\{A, B, C, D\\}$; dùng $D \\to E$ thêm $E$ được $\\{A, B, C, D, E\\}$. Tổng cộng có **5** thuộc tính."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-num-05",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Tính chỉ số cụm trong tệp băm tĩnh",
+    "prompt": "Một tệp dữ liệu được tổ chức theo kỹ thuật băm tĩnh gồm $5$ cụm (đánh số $0, 1, 2, 3, 4$) với hàm băm $h(k) = k \\bmod 5$. Bản ghi có khóa $k = 23$ được lưu ở cụm số mấy?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "slide-khang-c56"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Cụm 1"
+      },
+      {
+        "id": "opt-b",
+        "text": "Cụm 2"
+      },
+      {
+        "id": "opt-c",
+        "text": "Cụm 3"
+      },
+      {
+        "id": "opt-d",
+        "text": "Cụm 4"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Tính phần dư của $23$ khi chia cho $5$.",
+      "level2": "$h(23) = 23 \\bmod 5$.",
+      "solution": "Với hàm băm $h(k) = k \\bmod 5$ và khóa $k = 23$, ta tính phần dư của $23$ chia cho $5$: $23 = 5 \\times 4 + 3$, nên $h(23) = 3$. Bản ghi được lưu tại **cụm (bucket) 3**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-num-06",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Số khối đĩa đọc khi tìm kiếm trên B+Tree",
+    "prompt": "Một cây $B^+$ có chiều cao $h = 3$ (gồm gốc, 1 tầng nút trong và tầng lá). Để tìm một bản ghi theo khóa tìm kiếm (giả sử từ gốc tới lá đọc 1 khối mỗi tầng, cộng thêm 1 lần đọc khối dữ liệu từ con trỏ ở lá), tổng số khối đĩa cần đọc là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "slide-it3090-10"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "2 khối"
+      },
+      {
+        "id": "opt-b",
+        "text": "3 khối"
+      },
+      {
+        "id": "opt-c",
+        "text": "4 khối"
+      },
+      {
+        "id": "opt-d",
+        "text": "5 khối"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Đếm số tầng của cây $B^+$ cộng thêm 1 lần truy cập khối dữ liệu.",
+      "level2": "$3$ tầng cây + $1$ khối dữ liệu.",
+      "solution": "Cây B+ bậc cao có chiều cao $h = 3$ (gốc $\\to$ nút trong $\\to$ nút lá) cần **3 lần đọc khối đĩa** để tìm tới khóa trên nút lá, cộng thêm **1 lần đọc khối dữ liệu** theo con trỏ từ nút lá tới bản ghi. Tổng cộng: $3 + 1 = 4$ lần đọc khối đĩa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-short-03",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-nf"
+    ],
+    "title": "Xác định dạng chuẩn trong thang 1NF–BCNF",
+    "prompt": "Dạng chuẩn nào yêu cầu với mọi phụ thuộc hàm không tầm thường $X \\to Y$, vế trái $X$ phải là siêu khóa?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "slide-khang-c4"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1NF"
+      },
+      {
+        "id": "opt-b",
+        "text": "2NF"
+      },
+      {
+        "id": "opt-c",
+        "text": "3NF"
+      },
+      {
+        "id": "opt-d",
+        "text": "BCNF"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Dạng chuẩn mang tên Boyce và Codd.",
+      "level2": "Áp dụng đúng định nghĩa BCNF (mọi phụ thuộc hàm không tầm thường đều có vế trái là siêu khóa).",
+      "solution": "Dạng chuẩn **BCNF** (Boyce-Codd Normal Form) yêu cầu với mọi phụ thuộc hàm không tầm thường $X \\to Y$, vế trái $X$ phải là **siêu khóa** — đây là dạng chuẩn chặt hơn 3NF."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-short-05",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "title": "Mức cô lập cao nhất trong chuẩn SQL",
+    "prompt": "Trong chuẩn SQL, mức cô lập (isolation level) nào cao nhất, ngăn chặn được cả Dirty Read, Unrepeatable Read và Phantom Read?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "slide-khang-c56"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`READ UNCOMMITTED`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`READ COMMITTED`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`REPEATABLE READ`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`SERIALIZABLE`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Tên tiếng Anh gồm 1 từ kết thúc bằng `-ABLE`.",
+      "level2": "`SERIALIZABLE`.",
+      "solution": "Trong 4 mức cô lập chuẩn SQL (`READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ`, `SERIALIZABLE`), mức **`SERIALIZABLE`** là cao nhất, ngăn chặn toàn bộ Dirty Read, Non-repeatable Read và Phantom Read."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-03",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-model"
+    ],
+    "title": "Mô hình ER — Thực thể yếu",
+    "prompt": "Phát biểu nào sau đây mô tả ĐÚNG nhất về **tập thực thể yếu (Weak Entity Set)** trong mô hình ER?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-model"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Không có đủ thuộc tính để tự tạo khóa chính duy nhất và phải dựa vào khóa của tập thực thể chủ (Identifying Entity Set)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ có một thuộc tính duy nhất và không bao giờ tham gia vào bất kỳ mối liên kết nào"
+      },
+      {
+        "id": "opt-c",
+        "text": "Luôn có bậc tham gia là tùy chọn (partial participation) trong liên kết định danh"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không thể chuyển đổi sang mô hình quan hệ bằng cách thêm khóa ngoài"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Ví dụ kinh điển: `ThanNhan` phụ thuộc vào `NhanVien`.",
+      "level2": "Thực thể yếu có khóa cục bộ (discriminator) kết hợp với khóa chính của thực thể chủ, và tham gia toàn bộ (total participation) vào liên kết định danh.",
+      "solution": "Tập thực thể yếu không có khóa chính độc lập mà dùng **khóa cục bộ (discriminator)** kết hợp với **khóa chính của tập thực thể chủ** thông qua liên kết định danh (tham gia toàn bộ)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-05",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Chuyển đổi thuộc tính đa trị trong ER sang 1NF",
+    "prompt": "Cho tập thực thể `NhanVien(MaNV, HoTen, {SoDienThoai})` trong đó `MaNV` là khóa chính và `SoDienThoai` là thuộc tính **đa trị** (một nhân viên có thể có nhiều số điện thoại). Khi chuyển sang mô hình quan hệ chuẩn 1NF, cần tạo tối thiểu bao nhiêu bảng?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 bảng"
+      },
+      {
+        "id": "opt-b",
+        "text": "2 bảng"
+      },
+      {
+        "id": "opt-c",
+        "text": "3 bảng"
+      },
+      {
+        "id": "opt-d",
+        "text": "4 bảng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Thuộc tính đa trị không thể lưu trực tiếp dưới dạng một cột đơn trị nếu muốn đạt 1NF.",
+      "level2": "Cần 1 bảng cho `NhanVien(MaNV, HoTen)` và 1 bảng riêng cho thuộc tính đa trị `NhanVien_SDT(MaNV, SoDienThoai)`.",
+      "solution": "Theo quy tắc chuyển đổi ER sang quan hệ, mỗi thuộc tính đa trị phải tách thành **1 bảng riêng** chứa khóa chính của thực thể chủ và giá trị thuộc tính đa trị. Do đó tổng cộng cần **2 bảng**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-06",
+    "type": "multiple_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-data-models"
+    ],
+    "title": "Ràng buộc mô hình quan hệ",
+    "prompt": "Chọn TẤT CẢ các phát biểu ĐÚNG về **Khóa chính (Primary Key)** và **Khóa ngoài (Foreign Key)** trong mô hình quan hệ:",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-data-models"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thuộc tính thuộc khóa chính không được nhận giá trị `NULL` (Entity Integrity)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Giá trị của khóa ngoài (nếu khác `NULL`) phải khớp với một giá trị khóa chính/khóa duy nhất tồn tại ở bảng tham chiếu"
+      },
+      {
+        "id": "opt-c",
+        "text": "Một bảng có thể có nhiều hơn một khóa chính"
+      },
+      {
+        "id": "opt-d",
+        "text": "Khóa ngoài luôn bắt buộc phải là `NOT NULL` trong mọi trường hợp"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b"
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra từng tính chất: Entity Integrity, Referential Integrity, số lượng PK trên 1 bảng, và tính bắt buộc của FK.",
+      "level2": "Một bảng chỉ có tối đa 1 khóa chính; khóa ngoài có thể `NULL` nếu liên kết là tùy chọn.",
+      "solution": "Khóa chính không được chứa `NULL` (Entity Integrity) và khóa ngoài khác `NULL` phải tham chiếu tới giá trị tồn tại ở bảng cha (Referential Integrity). Sai: mỗi bảng chỉ có tối đa 1 khóa chính, và khóa ngoài được phép `NULL` khi liên kết tùy chọn."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-08",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Chuyển đổi ER sang Quan hệ (1:N)",
+    "prompt": "Với mối liên kết $1:N$ giữa `PhongBan(MaPB, TenPB)` (bên 1) và `NhanVien(MaNV, HoTen)` (bên N, tham gia toàn bộ), cách chuyển đổi tối ưu sang mô hình quan hệ là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thêm khóa chính `MaPB` của `PhongBan` vào bảng `NhanVien` làm khóa ngoài"
+      },
+      {
+        "id": "opt-b",
+        "text": "Thêm `MaNV` vào bảng `PhongBan` làm khóa ngoài"
+      },
+      {
+        "id": "opt-c",
+        "text": "Bắt buộc phải tạo thêm bảng thứ ba `PhongBan_NhanVien`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Xóa khóa chính `MaPB` khỏi bảng `PhongBan`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Mỗi nhân viên thuộc một phòng ban; một phòng ban có nhiều nhân viên.",
+      "level2": "Đưa khóa chính của bên 1 sang bên N làm khóa ngoài để giữ tính đơn trị.",
+      "solution": "Với liên kết $1:N$, ta đưa **khóa chính của bên 1 (`MaPB`) sang bên N (`NhanVien`) làm khóa ngoài** (và có thể đặt `NOT NULL` vì tham gia toàn bộ)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-10",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-to-relational",
+      "k-ch12-er-model"
+    ],
+    "title": "Chuyển đổi thực thể yếu HoaDon — ChiTietHD sang quan hệ",
+    "prompt": "Cho tập thực thể chủ `HoaDon(SoHD, NgayLap)` và tập thực thể yếu `ChiTietHD(STT, SoLuong, DonGia)` phụ thuộc vào `HoaDon` qua liên kết định danh `GomCo` (1:N). Lược đồ quan hệ chuẩn xác sau chuyển đổi (khóa chính gạch chân, khóa ngoài in nghiêng) là?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "structured_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`HoaDon`($\\underline{\\text{SoHD}}$, `NgayLap`) và `ChiTietHD`($\\underline{\\text{STT}}$, `SoLuong`, `DonGia`)"
+      },
+      {
+        "id": "opt-b",
+        "text": "`HoaDon`($\\underline{\\text{SoHD}}$, `NgayLap`, *STT*) và `ChiTietHD`($\\underline{\\text{STT}}$, `SoLuong`, `DonGia`)"
+      },
+      {
+        "id": "opt-c",
+        "text": "`HoaDon`($\\underline{\\text{SoHD}}$, `NgayLap`) và `ChiTietHD`($\\underline{\\textit{SoHD}}$, $\\underline{\\text{STT}}$, `SoLuong`, `DonGia`)"
+      },
+      {
+        "id": "opt-d",
+        "text": "`HoaDon`($\\underline{\\text{SoHD}}$, `NgayLap`) và bảng trung gian `GomCo`($\\underline{\\textit{SoHD}}$, $\\underline{\\textit{STT}}$)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Thực thể yếu không thể tự xác định duy nhất chỉ bằng `STT`.",
+      "level2": "Khóa chính của bảng thực thể yếu = Khóa chính của thực thể chủ + Khóa cục bộ (discriminator).",
+      "solution": "Lược đồ quan hệ chuẩn:\n1. `HoaDon(SoHD, NgayLap)` — PK: `SoHD`.\n2. `ChiTietHD(SoHD, STT, SoLuong, DonGia)` — PK: `(SoHD, STT)`; FK: `SoHD` tham chiếu `HoaDon(SoHD)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational",
+      "k-ch12-er-model"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ structured_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-12",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Chuyển đổi liên kết 1:1",
+    "prompt": "Khi chuyển đổi mối liên kết $1:1$ giữa hai tập thực thể $A$ (tham gia tùy chọn) và $B$ (tham gia toàn bộ), cách nào gọn và ít giá trị `NULL` nhất?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Đặt khóa chính của $A$ làm khóa ngoài (và `UNIQUE`) trong bảng $B$"
+      },
+      {
+        "id": "opt-b",
+        "text": "Đặt khóa chính của $B$ làm khóa ngoài trong bảng $A$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tạo thêm bảng thứ ba nối $A$ và $B$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không cần khóa ngoài vì quan hệ là 1:1"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Bên tham gia toàn bộ ($B$) luôn có đối tác bên $A$, còn bên $A$ có thể không có.",
+      "level2": "Đặt khóa ngoài ở bên tham gia toàn bộ sẽ tránh được các ô `NULL`.",
+      "solution": "Vì mọi thực thể $B$ đều tham gia liên kết, đặt khóa chính của $A$ vào $B$ (kèm ràng buộc `UNIQUE` và `NOT NULL`) giúp tránh phát sinh `NULL` như khi đặt ngược lại."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-01",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Đại số quan hệ — Phép chia",
+    "prompt": "Cho quan hệ $R(A, B)$ và $S(B)$. Biểu thức đại số quan hệ nào tương đương với phép chia $R \\div S$ (tìm các giá trị $A$ liên kết với **tất cả** các giá trị $B$ có trong $S$)?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$\\pi_A(R) - \\pi_A((\\pi_A(R) \\times S) - R)$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$\\pi_A(R \\bowtie S)$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\pi_A(R) - \\pi_A(R \\bowtie S)$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$\\pi_A((\\pi_A(R) \\times S) - R)$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Ý tưởng: Lấy tất cả $A$ có thể có, trừ đi những $A$ bị thiếu ít nhất một $B \\in S$.",
+      "level2": "$(\\pi_A(R) \\times S) - R$ là tập các cặp $(a, b)$ đáng lẽ phải có nhưng lại thiếu trong $R$.",
+      "solution": "Phép chia $R \\div S$ được biểu diễn bằng các phép toán cơ bản là $\\pi_A(R) - \\pi_A((\\pi_A(R) \\times S) - R)$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-02",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Đếm số bộ của phép kết nối tự nhiên R ⋈ S",
+    "prompt": "Cho quan hệ $R(A, B)$ có $3$ bộ: $\\{(1, 10), (2, 20), (3, 30)\\}$ và quan hệ $S(B, C)$ có $3$ bộ: $\\{(10, 100), (10, 101), (40, 400)\\}$. Kết quả của phép kết nối tự nhiên $R \\bowtie S$ có bao nhiêu bộ?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 bộ"
+      },
+      {
+        "id": "opt-b",
+        "text": "2 bộ"
+      },
+      {
+        "id": "opt-c",
+        "text": "3 bộ"
+      },
+      {
+        "id": "opt-d",
+        "text": "9 bộ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Kết nối tự nhiên $R \\bowtie S$ ghép các bộ có cùng giá trị trên thuộc tính chung $B$.",
+      "level2": "Chỉ có giá trị $B = 10$ xuất hiện ở cả $R$ (1 lần) và $S$ (2 lần).",
+      "solution": "Giá trị $B=10$ trong $R$ ghép với 2 bộ có $B=10$ trong $S$ tạo ra $(1, 10, 100)$ và $(1, 10, 101)$. Các giá trị $B=20, 30, 40$ không khớp. Vậy kết quả có **2 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-03",
+    "type": "multiple_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "title": "Đại số quan hệ — Phép hợp",
+    "prompt": "Chọn TẤT CẢ các điều kiện bắt buộc để hai quan hệ $R$ và $S$ có thể thực hiện được các phép toán tập hợp ($R \\cup S$, $R \\cap S$, $R - S$):",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$R$ và $S$ phải có cùng bậc (cùng số lượng thuộc tính)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Các thuộc tính tương ứng theo vị trí của $R$ và $S$ phải có cùng miền giá trị (domain)"
+      },
+      {
+        "id": "opt-c",
+        "text": "$R$ và $S$ bắt buộc phải có cùng số lượng bộ (dòng)"
+      },
+      {
+        "id": "opt-d",
+        "text": "$R$ và $S$ bắt buộc phải có khóa chính giống hệt nhau"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b"
+      ]
+    },
+    "hints": {
+      "level1": "Đây là điều kiện khả hợp (Union-Compatibility).",
+      "level2": "Hai bảng có thể có số dòng khác nhau và khóa chính khác nhau, miễn là số cột và kiểu dữ liệu từng cột tương thích.",
+      "solution": "Điều kiện khả hợp (Union-Compatibility) yêu cầu hai quan hệ có **cùng bậc** và **cùng miền giá trị tương ứng**. Số dòng và khóa chính không cần giống nhau."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-04",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "SQL — WHERE vs HAVING",
+    "prompt": "Trong câu lệnh `SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ...`, sự khác biệt chính xác giữa `WHERE` và `HAVING` là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "contentRevision": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`WHERE` lọc từng dòng trước khi gom nhóm (`GROUP BY`), còn `HAVING` lọc trên các nhóm sau khi gom nhóm"
+      },
+      {
+        "id": "opt-b",
+        "text": "`HAVING` luôn chạy trước `WHERE` để tối ưu hóa truy vấn"
+      },
+      {
+        "id": "opt-c",
+        "text": "`WHERE` được phép dùng hàm gộp như `COUNT(*)`, còn `HAVING` thì không"
+      },
+      {
+        "id": "opt-d",
+        "text": "`HAVING` chỉ dùng được trong lệnh `DELETE`/`UPDATE`, không dùng trong `SELECT`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thứ tự thực thi logic SQL: `FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT`.",
+      "level2": "Hàm gộp (`COUNT`, `SUM`, `AVG`) chỉ dùng được ở `HAVING` hoặc `SELECT`, không dùng trực tiếp trong `WHERE`.",
+      "solution": "`WHERE` lọc các bản ghi đơn lẻ **trước** khi phân nhóm `GROUP BY`, còn `HAVING` lọc các nhóm **sau** khi đã gom nhóm và tính hàm gộp."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-07",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-join-division",
+      "k-ch3-sql-queries"
+    ],
+    "title": "Đếm số dòng kết quả của phép kết nối A LEFT JOIN B",
+    "prompt": "Cho bảng `A(id)` có 3 dòng `{1, 2, 3}` và bảng `B(id)` có 2 dòng `{2, 4}`. Kết quả của phép kết nối `A LEFT JOIN B ON A.id = B.id` có bao nhiêu dòng?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 dòng"
+      },
+      {
+        "id": "opt-b",
+        "text": "2 dòng"
+      },
+      {
+        "id": "opt-c",
+        "text": "3 dòng"
+      },
+      {
+        "id": "opt-d",
+        "text": "4 dòng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "`LEFT JOIN` giữ lại toàn bộ các dòng của bảng bên trái (`A`).",
+      "level2": "Dòng `1` và `3` của `A` không khớp với `B` vẫn được giữ lại với cột `B.id = NULL`.",
+      "solution": "`A LEFT JOIN B` giữ lại cả 3 dòng của `A`: `(1, NULL)`, `(2, 2)`, `(3, NULL)` → tổng cộng **3 dòng**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division",
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-10",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Chọn câu SQL tìm sinh viên chưa đăng ký môn nào bằng NOT EXISTS",
+    "prompt": "Cho lược đồ `SinhVien(MaSV, HoTen, MaLop)` và `DangKy(MaSV, MaMH, Diem)`. Câu lệnh SQL nào tìm đúng `MaSV, HoTen` của các sinh viên **chưa từng đăng ký bất kỳ môn học nào** (kể cả khi dữ liệu có giá trị `NULL`)?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "structured_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`SELECT sv.MaSV, sv.HoTen FROM SinhVien sv WHERE EXISTS (SELECT 1 FROM DangKy dk WHERE dk.MaSV = sv.MaSV);`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`SELECT sv.MaSV, sv.HoTen FROM SinhVien sv WHERE NOT EXISTS (SELECT 1 FROM DangKy dk WHERE dk.MaSV = sv.MaSV);`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`SELECT sv.MaSV, sv.HoTen FROM SinhVien sv INNER JOIN DangKy dk ON sv.MaSV = dk.MaSV WHERE dk.MaSV IS NULL;`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`SELECT sv.MaSV, sv.HoTen FROM SinhVien sv WHERE sv.MaSV = NULL;`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Dùng truy vấn con tương quan với `NOT EXISTS` để kiểm tra không tồn tại bản ghi nào trong `DangKy`.",
+      "level2": "`SELECT sv.MaSV, sv.HoTen FROM SinhVien sv WHERE NOT EXISTS (...)`.",
+      "solution": "```sql\nSELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv\nWHERE NOT EXISTS (\n  SELECT 1 FROM DangKy dk WHERE dk.MaSV = sv.MaSV\n);\n```\n*(Hoặc dùng `LEFT JOIN DangKy dk ON sv.MaSV = dk.MaSV WHERE dk.MaSV IS NULL`)*."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ structured_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-11",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "SQL — Thứ tự thực thi",
+    "prompt": "Thứ tự thực thi logic chuẩn của các mệnh đề trong một câu truy vấn `SELECT` là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`FROM` → `SELECT` → `WHERE` → `GROUP BY` → `ORDER BY` → `HAVING`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`WHERE` → `FROM` → `GROUP BY` → `SELECT` → `HAVING` → `ORDER BY`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phải xác định bảng nguồn (`FROM`) trước khi lọc dòng (`WHERE`) và gom nhóm (`GROUP BY`).",
+      "level2": "`ORDER BY` luôn chạy cuối cùng để sắp xếp kết quả đã chọn.",
+      "solution": "Thứ tự thực thi logic trong SQL là: `FROM` (lấy bảng) → `WHERE` (lọc dòng) → `GROUP BY` (gom nhóm) → `HAVING` (lọc nhóm) → `SELECT` (chiếu cột/tính biểu thức) → `ORDER BY` (sắp xếp)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-13",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "title": "SQL — Ràng buộc DML",
+    "prompt": "Khi xóa một dòng ở bảng cha (`PhongBan`) mà có dòng con ở bảng `NhanVien` đang tham chiếu tới qua khóa ngoài khai báo `ON DELETE CASCADE`, điều gì xảy ra?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-ddl-dml"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Các dòng con tương ứng ở `NhanVien` cũng bị xóa tự động theo"
+      },
+      {
+        "id": "opt-b",
+        "text": "Hệ thống báo lỗi từ chối xóa dòng ở `PhongBan`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Khóa ngoài ở `NhanVien` tự động chuyển thành `NULL`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Toàn bộ bảng `NhanVien` bị `DROP` khỏi CSDL"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`CASCADE` nghĩa là lan truyền hành động xuống bảng con.",
+      "level2": "Phân biệt `RESTRICT` (từ chối), `SET NULL` (đặt rỗng) và `CASCADE` (xóa theo).",
+      "solution": "Tùy chọn `ON DELETE CASCADE` khiến DBMS **tự động xóa các bản ghi con** trong `NhanVien` tham chiếu đến bản ghi cha vừa bị xóa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-14",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "title": "Lực lượng tối đa của phép chọn σ_P(R)",
+    "prompt": "Cho quan hệ $R$ có $50$ bộ. Số bộ **tối đa** có thể có trong kết quả của $\\sigma_{P}(R)$ là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 bộ"
+      },
+      {
+        "id": "opt-b",
+        "text": "25 bộ"
+      },
+      {
+        "id": "opt-c",
+        "text": "50 bộ"
+      },
+      {
+        "id": "opt-d",
+        "text": "100 bộ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Phép chọn $\\sigma_P(R)$ lọc ra các bộ thỏa mãn điều kiện $P$.",
+      "level2": "Trường hợp mọi bộ của $R$ đều thỏa mãn $P$, kết quả giữ nguyên toàn bộ $R$.",
+      "solution": "Phép chọn $\\sigma_P(R)$ không bao giờ sinh thêm bộ mới; số bộ kết quả nằm trong đoạn $[0, |R|]$, nên tối đa là **50 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-15",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics",
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Tính ĐSQH trên bảng cụ thể: Chọn + Chiếu + Join",
+    "prompt": "Cho 2 bảng `R(A, B)` và `S(B, C)` dưới đây. Hỏi kết quả của biểu thức $\\pi_C(\\sigma_{A > 1}(R \\bowtie S))$ có bao nhiêu bộ?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "tableData": [
+      {
+        "name": "R",
+        "columns": [
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "1",
+            "10"
+          ],
+          [
+            "2",
+            "10"
+          ],
+          [
+            "3",
+            "20"
+          ]
+        ]
+      },
+      {
+        "name": "S",
+        "columns": [
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "10",
+            "100"
+          ],
+          [
+            "20",
+            "200"
+          ],
+          [
+            "30",
+            "300"
+          ]
+        ]
+      }
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 bộ"
+      },
+      {
+        "id": "opt-b",
+        "text": "2 bộ"
+      },
+      {
+        "id": "opt-c",
+        "text": "3 bộ"
+      },
+      {
+        "id": "opt-d",
+        "text": "4 bộ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Lọc $A > 1$ trên $R$ trước, rồi kết nối tự nhiên với $S$ theo $B$, cuối cùng chiếu lấy $C$ (loại trùng).",
+      "level2": "$\\sigma_{A>1}(R) = \\{(2, 10), (3, 20)\\}$. Join với $S$ theo $B$ được $C \\in \\{100, 200, 100\\}$.",
+      "solution": "$\\sigma_{A>1}(R) = \\{(2, 10), (3, 20)\\}$. Kết nối với $S$ theo $B$ cho $(2,10,100)$ và $(3,20,200)$. Chiếu $\\pi_C$ còn $\\{100, 200\\}$ → **2 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics",
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-16",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "title": "Tính ĐSQH trên bảng cụ thể: Phép trừ P − Q",
+    "prompt": "Cho 2 quan hệ khả hợp $P(X, Y)$ và $Q(X, Y)$ dưới đây. Kết quả của phép hiệu $P - Q$ có bao nhiêu bộ?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "tableData": [
+      {
+        "name": "P",
+        "columns": [
+          "X",
+          "Y"
+        ],
+        "rows": [
+          [
+            "1",
+            "a"
+          ],
+          [
+            "2",
+            "b"
+          ],
+          [
+            "3",
+            "c"
+          ]
+        ]
+      },
+      {
+        "name": "Q",
+        "columns": [
+          "X",
+          "Y"
+        ],
+        "rows": [
+          [
+            "1",
+            "a"
+          ],
+          [
+            "4",
+            "d"
+          ]
+        ]
+      }
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 bộ"
+      },
+      {
+        "id": "opt-b",
+        "text": "2 bộ"
+      },
+      {
+        "id": "opt-c",
+        "text": "3 bộ"
+      },
+      {
+        "id": "opt-d",
+        "text": "4 bộ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "$P - Q$ gồm các bộ thuộc $P$ nhưng KHÔNG thuộc $Q$.",
+      "level2": "Bộ `(1, a)` có mặt trong cả $P$ và $Q$ nên bị loại.",
+      "solution": "$P$ có 3 bộ: `(1,a)`, `(2,b)`, `(3,c)`. Trong đó `(1,a)` nằm trong $Q$. Còn lại `(2,b)` và `(3,c)` → **2 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-17",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Tính ĐSQH trên bảng cụ thể: Phép chia Hoc ÷ Mon",
+    "prompt": "Cho `Hoc(MaSV, MaMH)` và `Mon(MaMH)` dưới đây. Kết quả phép chia $\\text{Hoc} \\div \\text{Mon}$ trả về tập mã sinh viên nào?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "tableData": [
+      {
+        "name": "Hoc",
+        "columns": [
+          "MaSV",
+          "MaMH"
+        ],
+        "rows": [
+          [
+            "SV1",
+            "M1"
+          ],
+          [
+            "SV1",
+            "M2"
+          ],
+          [
+            "SV2",
+            "M1"
+          ],
+          [
+            "SV3",
+            "M2"
+          ]
+        ]
+      },
+      {
+        "name": "Mon",
+        "columns": [
+          "MaMH"
+        ],
+        "rows": [
+          [
+            "M1"
+          ],
+          [
+            "M2"
+          ]
+        ]
+      }
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`{SV1}`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`{SV2}`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`{SV1, SV2}`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`{SV1, SV2, SV3}`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tìm `MaSV` học **tất cả** các môn có trong bảng `Mon` (`M1` và `M2`).",
+      "level2": "`SV1` học cả `M1, M2`; `SV2` chỉ học `M1`; `SV3` chỉ học `M2`.",
+      "solution": "Bảng `Mon` có `{M1, M2}`. Chỉ có `SV1` xuất hiện cùng cả `M1` và `M2` trong `Hoc`, nên $\\text{Hoc} \\div \\text{Mon} = \\{SV1\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-18",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "title": "Tính số bộ của phép giao U ∩ V",
+    "prompt": "Cho 2 quan hệ khả hợp $U(K)$ và $V(K)$ với $U = \\{1, 2, 3, 4\\}$ và $V = \\{3, 4, 5\\}$. Kết quả của $U \\cap V$ có bao nhiêu bộ?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 bộ"
+      },
+      {
+        "id": "opt-b",
+        "text": "2 bộ"
+      },
+      {
+        "id": "opt-c",
+        "text": "3 bộ"
+      },
+      {
+        "id": "opt-d",
+        "text": "5 bộ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Phép giao lấy các bộ xuất hiện đồng thời ở cả $U$ và $V$.",
+      "level2": "Các phần tử chung là $3$ và $4$.",
+      "solution": "Phép giao lấy các phần tử xuất hiện đồng thời ở cả hai tập hợp $U$ và $V$: $U \\cap V = \\{3, 4\\}$, gồm **2 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-19",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "SQL — Bẫy NOT IN với NULL",
+    "prompt": "Cho `A = {1, 2}` và `B = {2, NULL}`. Câu lệnh `SELECT x FROM A WHERE x NOT IN (SELECT y FROM B);` trả về kết quả gì trong SQL chuẩn?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tập rỗng (0 dòng) do `NULL` làm biểu thức `NOT IN` thành `UNKNOWN`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Trả về dòng `1`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Trả về cả `1` và `2`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Báo lỗi chia cho 0"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`1 NOT IN (2, NULL)` tương đương `1 <> 2 AND 1 <> NULL`.",
+      "level2": "`TRUE AND UNKNOWN` cho kết quả `UNKNOWN`, nên bị `WHERE` loại bỏ.",
+      "solution": "Vì `B` chứa `NULL`, phép so sánh `1 <> NULL` trả về `UNKNOWN`, làm toàn bộ điều kiện `NOT IN` thành `UNKNOWN`. Kết quả trả về **0 dòng (rỗng)**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-22",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries",
+      "k-ch3-ra-join-division"
+    ],
+    "title": "SQL — Biểu diễn phép chia bằng GROUP BY",
+    "prompt": "Với bảng `DangKy(MaSV, MaMH)` (khóa `(MaSV, MaMH)`) và `MonBatBuoc(MaMH)` có $k \\ge 1$ môn, câu truy vấn SQL nào tìm đúng các `MaSV` đã đăng ký **đủ tất cả** $k$ môn bắt buộc?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "contentRevision": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`SELECT dk.MaSV FROM DangKy dk JOIN MonBatBuoc m ON dk.MaMH = m.MaMH GROUP BY dk.MaSV HAVING COUNT(DISTINCT dk.MaMH) = (SELECT COUNT(*) FROM MonBatBuoc)`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`SELECT MaSV FROM DangKy WHERE MaMH IN (SELECT MaMH FROM MonBatBuoc)`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`SELECT DISTINCT MaSV FROM DangKy`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`SELECT MaSV FROM DangKy GROUP BY MaSV HAVING COUNT(*) >= 1`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kết nối `DangKy` với `MonBatBuoc`, gom nhóm theo `MaSV` và đếm số môn khớp.",
+      "level2": "Số môn khớp phải bằng `(SELECT COUNT(*) FROM MonBatBuoc)`.",
+      "solution": "Lọc các dòng đăng ký thuộc `MonBatBuoc`, gom nhóm theo `MaSV`, rồi kiểm tra `HAVING COUNT(DISTINCT dk.MaMH) = (SELECT COUNT(*) FROM MonBatBuoc)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries",
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-01",
+    "type": "multiple_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-armstrong"
+    ],
+    "title": "Hệ tiên đề Armstrong",
+    "prompt": "Chọn TẤT CẢ các quy tắc suy dẫn **HỢP LỆ** đối với phụ thuộc hàm (PTH):",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:armstrong"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phản xạ (Reflexivity): Nếu $Y \\subseteq X$ thì $X \\to Y$"
+      },
+      {
+        "id": "opt-b",
+        "text": "Bắc cầu (Transitivity): Nếu $X \\to Y$ và $Y \\to Z$ thì $X \\to Z$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tách vế trái (Left Decomposition): Nếu $XY \\to Z$ thì $X \\to Z$ và $Y \\to Z$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tách vế phải (Right Decomposition): Nếu $X \\to YZ$ thì $X \\to Y$ và $X \\to Z$"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-d"
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra 3 tiên đề Armstrong (Phản xạ, Tăng trưởng, Bắc cầu) và các luật dẫn xuất hợp lệ.",
+      "level2": "Không được phép tách vế trái: từ $(MaSV, MaMH) \\to Diem$ KHÔNG suy ra $MaSV \\to Diem$.",
+      "solution": "Phản xạ ($Y \\subseteq X \\Rightarrow X \\to Y$), Bắc cầu ($X \\to Y,\\; Y \\to Z \\Rightarrow X \\to Z$) và Tách vế phải ($X \\to YZ \\Rightarrow X \\to Y,\\; X \\to Z$) đều hợp lệ. Tách vế trái là sai (ví dụ $AB \\to C$ không suy ra $A \\to C$ hay $B \\to C$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-armstrong"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-02",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-closure"
+    ],
+    "title": "Tính bao đóng tập thuộc tính (MP)⁺",
+    "prompt": "Cho lược đồ quan hệ $R(M, N, P, Q, K)$ và tập phụ thuộc hàm $F = \\{M \\to N, NP \\to Q, Q \\to K\\}$. Bao đóng $(MP)^+$ bằng tập nào?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-closure"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`MP`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`MNP`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`MNPQ`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`MNPQK`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Bắt đầu với $(MP)^+ = \\{M, P\\}$, lặp lại việc áp dụng các PTH có vế trái nằm trong tập hiện tại.",
+      "level2": "$M \\to N \\Rightarrow \\{M,N,P\\}$; $NP \\to Q \\Rightarrow \\{M,N,P,Q\\}$; $Q \\to K \\Rightarrow \\{M,N,P,Q,K\\}$.",
+      "solution": "Khởi tạo $X = \\{M, P\\}$. Áp dụng $M \\to N$ được $\\{M, N, P\\}$; áp dụng $NP \\to Q$ được $\\{M, N, P, Q\\}$; áp dụng $Q \\to K$ được $\\{M, N, P, Q, K\\}$. Vậy $(MP)^+ = MNPQK$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-03",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-keys",
+      "k-ch4-candidate-keys"
+    ],
+    "title": "Đếm số khóa ứng viên của lược đồ có chu trình A→B→C→A",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D)$ và tập PTH $F = \\{A \\to B, B \\to C, C \\to A\\}$. Lược đồ $R$ có bao nhiêu **khóa ứng viên**?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:all-candidate-keys"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 khóa"
+      },
+      {
+        "id": "opt-b",
+        "text": "2 khóa"
+      },
+      {
+        "id": "opt-c",
+        "text": "3 khóa"
+      },
+      {
+        "id": "opt-d",
+        "text": "4 khóa"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Thuộc tính $D$ không xuất hiện ở vế phải của bất kỳ PTH nào nên $D$ bắt buộc phải có mặt trong mọi khóa.",
+      "level2": "Xét bao đóng của $AD$, $BD$, $CD$: $(AD)^+ = (BD)^+ = (CD)^+ = ABCD$.",
+      "solution": "Vì $D$ không ở vế phải, mọi khóa đều phải chứa $D$. Kiểm tra: $(AD)^+ = ABCD$, $(BD)^+ = ABCD$, $(CD)^+ = ABCD$. Vậy có đúng **3 khóa ứng viên**: $AD, BD, CD$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-keys",
+      "k-ch4-candidate-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-05",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-2nf",
+      "k-ch4-1nf"
+    ],
+    "title": "Dạng chuẩn 2NF",
+    "prompt": "Cho lược đồ $R(A, B, C, D)$ với khóa ứng viên duy nhất là $AB$ và tập PTH $F = \\{AB \\to C, B \\to D\\}$. Dạng chuẩn cao nhất mà $R$ đạt được là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:normal-form-2nf"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1NF (chưa đạt 2NF)"
+      },
+      {
+        "id": "opt-b",
+        "text": "2NF (chưa đạt 3NF)"
+      },
+      {
+        "id": "opt-c",
+        "text": "3NF (chưa đạt BCNF)"
+      },
+      {
+        "id": "opt-d",
+        "text": "BCNF"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra xem có thuộc tính không khóa nào phụ thuộc bộ phận vào khóa $AB$ hay không.",
+      "level2": "$D$ là thuộc tính không khóa, và $B \\to D$ với $B \\subsetneq AB$.",
+      "solution": "Thuộc tính không khóa $D$ phụ thuộc hàm bộ phận vào tập con thực sự $B$ của khóa $AB$ ($B \\to D$). Do đó $R$ vi phạm 2NF và chỉ đạt tối đa **1NF**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-2nf",
+      "k-ch4-1nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by analyzeNormalForms in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-06",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-3nf",
+      "k-ch4-nf"
+    ],
+    "title": "Dạng chuẩn 3NF vs BCNF",
+    "prompt": "Cho lược đồ $R(A, B, C)$ với tập PTH $F = \\{AB \\to C, C \\to B\\}$. Dạng chuẩn cao nhất của $R$ là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:normal-form-bcnf"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "3NF (nhưng chưa đạt BCNF)"
+      },
+      {
+        "id": "opt-b",
+        "text": "BCNF"
+      },
+      {
+        "id": "opt-c",
+        "text": "2NF (chưa đạt 3NF)"
+      },
+      {
+        "id": "opt-d",
+        "text": "1NF (chưa đạt 2NF)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tìm các khóa ứng viên của $R$: $AB$ và $AC$.",
+      "level2": "Xét PTH $C \\to B$: $C$ không là siêu khóa (vi phạm BCNF), nhưng $B$ là thuộc tính khóa (thỏa 3NF).",
+      "solution": "Các khóa ứng viên là $AB$ và $AC$, nên cả $A, B, C$ đều là thuộc tính khóa. Mọi PTH đều có vế phải là thuộc tính khóa nên $R$ đạt **3NF**, nhưng $C \\to B$ có vế trái $C$ không là siêu khóa nên $R$ **chưa đạt BCNF**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-3nf",
+      "k-ch4-nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by analyzeNormalForms in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-07",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "title": "Tách không mất thông tin (Lossless Join)",
+    "prompt": "Cho lược đồ $R(A, B, C)$ với $F = \\{A \\to B\\}$. Phép tách $R$ thành $R_1(A, B)$ và $R_2(A, C)$ có tính chất nào?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:lossless-join"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Kết nối không mất thông tin (Lossless) và bảo toàn phụ thuộc hàm"
+      },
+      {
+        "id": "opt-b",
+        "text": "Mất thông tin (Lossy) nhưng bảo toàn phụ thuộc hàm"
+      },
+      {
+        "id": "opt-c",
+        "text": "Kết nối không mất thông tin nhưng mất phụ thuộc hàm"
+      },
+      {
+        "id": "opt-d",
+        "text": "Vừa mất thông tin vừa mất phụ thuộc hàm"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra điều kiện tách đôi không mất thông tin: $(R_1 \\cap R_2) \\to R_1$ hoặc $(R_1 \\cap R_2) \\to R_2$.",
+      "level2": "$R_1 \\cap R_2 = \\{A\\}$, và $A \\to AB = R_1$ thuộc $F^+$.",
+      "solution": "Giao của hai lược đồ là $A$, và $A \\to B$ suy ra $A \\to R_1$, nên phép tách **không mất thông tin**. Đồng thời PTH $A \\to B$ nằm trọn trong $R_1(A, B)$ nên **bảo toàn phụ thuộc hàm**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by checkLosslessJoin in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-10",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-synthesis-3nf"
+    ],
+    "title": "Thuật toán tổng hợp 3NF cho R(ABCD) với F={A→B, B→C, C→D}",
+    "prompt": "Cho lược đồ $R(A, B, C, D)$ với phủ tối thiểu $F = \\{A \\to B, B \\to C, C \\to D\\}$. Phép tách thu được từ **thuật toán tổng hợp 3NF** (đạt 3NF, bảo toàn PTH và không mất thông tin) là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "structured_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:synthesis-3nf"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$R_1(A, B),\\; R_2(C, D)$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$R_1(A, B),\\; R_2(B, C),\\; R_3(C, D)$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$R_1(A, B, C),\\; R_2(B, C, D)$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$R_1(A, B),\\; R_2(B, C),\\; R_3(C, D),\\; R_4(A, D)$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Mỗi PTH $X \\to Y$ trong phủ tối thiểu tạo thành một lược đồ $XY$.",
+      "level2": "Kiểm tra xem có lược đồ con nào đã chứa một khóa ứng viên của $R$ chưa.",
+      "solution": "Bước 1: Tạo 3 lược đồ từ $F$: $R_1(A, B)$, $R_2(B, C)$, $R_3(C, D)$.\nBước 2: Khóa ứng viên duy nhất của $R$ là $A$, đã nằm trong $R_1(A, B)$.\nKết luận: Phép tách gồm **$R_1(A, B), R_2(B, C), R_3(C, D)$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ structured_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-12",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-projection"
+    ],
+    "title": "Chiếu tập phụ thuộc hàm lên lược đồ con R1={A, C}",
+    "prompt": "Cho $R(A, B, C)$ và $F = \\{A \\to B, B \\to C\\}$. Khi chiếu $F$ lên tập thuộc tính $R_1 = \\{A, C\\}$, phụ thuộc hàm không tầm thường nào được giữ lại trong $F_{R_1}$?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:fd-projection"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$A \\to B$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$B \\to C$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$A \\to C$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$C \\to A$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Tính bao đóng của các tập con khác rỗng của $\\{A, C\\}$ dưới $F$, rồi giao với $\\{A, C\\}$.",
+      "level2": "$A^+ = \\{A, B, C\\} \\Rightarrow A^+ \\cap \\{A, C\\} = \\{A, C\\} \\Rightarrow A \\to C$.",
+      "solution": "Dưới $F$, $A^+ = \\{A, B, C\\}$. Giao với $R_1 = \\{A, C\\}$ cho ta $A \\to C$. Còn $C^+ = \\{C\\}$ chỉ cho PTH tầm thường. Vậy $F_{R_1} = \\{A \\to C\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-projection"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-13",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-keys"
+    ],
+    "title": "Đếm số thuộc tính khóa (prime attributes) của R(ABCDE)",
+    "prompt": "Cho lược đồ $R(A, B, C, D, E)$ và $F = \\{A \\to B, B \\to C, C \\to A, D \\to E\\}$. Lược đồ $R$ có bao nhiêu **thuộc tính khóa** (prime attributes)?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-keys"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 thuộc tính"
+      },
+      {
+        "id": "opt-b",
+        "text": "3 thuộc tính"
+      },
+      {
+        "id": "opt-c",
+        "text": "4 thuộc tính"
+      },
+      {
+        "id": "opt-d",
+        "text": "5 thuộc tính"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "$D$ không ở vế phải nên $D$ thuộc mọi khóa; $E$ suy ra từ $D$.",
+      "level2": "Các khóa ứng viên là $AD, BD, CD$, nên tập thuộc tính khóa là $\\{A, B, C, D\\}$.",
+      "solution": "Các khóa ứng viên là $AD, BD, CD$. Hợp của tất cả các khóa ứng viên là $\\{A, B, C, D\\}$ → có **4 thuộc tính khóa** (chỉ $E$ là không khóa)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-15",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-equivalence"
+    ],
+    "title": "Tương đương tập PTH",
+    "prompt": "Cho $F = \\{A \\to B, B \\to C, A \\to C\\}$ và $G = \\{A \\to B, B \\to C\\}$. Nhận xét nào ĐÚNG?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-equivalence"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$F$ và $G$ tương đương ($F \\equiv G$)"
+      },
+      {
+        "id": "opt-b",
+        "text": "$F$ chứa nhiều thông tin hơn $G$ ($G^+ \\subsetneq F^+$)"
+      },
+      {
+        "id": "opt-c",
+        "text": "$G$ chứa nhiều thông tin hơn $F$ ($F^+ \\subsetneq G^+$)"
+      },
+      {
+        "id": "opt-d",
+        "text": "$F$ và $G$ không liên quan nhau"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra $A \\to C$ có suy ra từ $G$ bằng bắc cầu không.",
+      "level2": "Từ $A \\to B$ và $B \\to C$ suy ra $A \\to C$, nên $F^+ = G^+$.",
+      "solution": "Vì $A \\to C$ suy dẫn được từ $G$ theo luật bắc cầu nên $F \\equiv G$ ($F^+ = G^+$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-equivalence"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by areFdSetsEquivalent."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-16",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-2nf",
+      "k-ch4-3nf"
+    ],
+    "title": "Dạng chuẩn 2NF vs 3NF",
+    "prompt": "Cho lược đồ $R(A, B, C, D)$ với khóa ứng viên duy nhất là $A$ và tập PTH $F = \\{A \\to B, B \\to C, A \\to D\\}$. Dạng chuẩn cao nhất của $R$ là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-3nf"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "2NF (chưa đạt 3NF)"
+      },
+      {
+        "id": "opt-b",
+        "text": "1NF (chưa đạt 2NF)"
+      },
+      {
+        "id": "opt-c",
+        "text": "3NF (chưa đạt BCNF)"
+      },
+      {
+        "id": "opt-d",
+        "text": "BCNF"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Khóa $A$ chỉ có 1 thuộc tính nên không thể có phụ thuộc bộ phận (auto 2NF).",
+      "level2": "Xét $B \\to C$: $B$ không là siêu khóa và $C$ không là thuộc tính khóa (phụ thuộc bắc cầu).",
+      "solution": "Vì khóa chỉ có 1 thuộc tính $A$, $R$ tự động đạt **2NF**. Tuy nhiên $B \\to C$ là phụ thuộc bắc cầu vi phạm 3NF, nên dạng chuẩn cao nhất là **2NF**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-2nf",
+      "k-ch4-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by evaluateNormalForms."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-17",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-decomposition-bcnf",
+      "k-ch4-dep-preservation"
+    ],
+    "title": "Tách BCNF và bảo toàn PTH",
+    "prompt": "Cho lược đồ $R(A, B, C)$ với $F = \\{AB \\to C, C \\to B\\}$. Khi tách $R$ về BCNF bằng cách tách theo PTH vi phạm $C \\to B$ thành $R_1(C, B)$ và $R_2(C, A)$, tính chất nào xảy ra?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-decomposition-bcnf"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Đạt BCNF và không mất thông tin, nhưng mất phụ thuộc hàm $AB \\to C$"
+      },
+      {
+        "id": "opt-b",
+        "text": "Đạt BCNF, không mất thông tin và bảo toàn toàn bộ PTH"
+      },
+      {
+        "id": "opt-c",
+        "text": "Bị mất thông tin (Lossy)"
+      },
+      {
+        "id": "opt-d",
+        "text": "$R_1$ và $R_2$ vẫn chưa đạt BCNF"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra $R_1 \\cap R_2 = C$ (lossless) và kiểm tra xem $AB \\to C$ có nằm trọn trong $R_1$ hay $R_2$ không.",
+      "level2": "Cả $R_1(C, B)$ và $R_2(C, A)$ đều không chứa đủ $AB \\to C$.",
+      "solution": "Phép tách đạt BCNF và **không mất thông tin** (vì $C \\to B$), nhưng **không bảo toàn PTH** $AB \\to C$ (không nằm trọn trong $R_1$ hay $R_2$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-decomposition-bcnf",
+      "k-ch4-dep-preservation"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by testDependencyPreservation."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-18",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-lossless-join"
+    ],
+    "title": "Kiểm tra tách mất thông tin (Lossy)",
+    "prompt": "Cho lược đồ $R(A, B, C)$ với $F = \\{A \\to C\\}$. Phép tách $R$ thành $R_1(A, B)$ và $R_2(B, C)$ có kết nối không mất thông tin hay không?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-lossless-join"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Mất thông tin (Lossy Join)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Không mất thông tin (Lossless Join)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không mất thông tin và bảo toàn PTH"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không xác định được"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Giao $R_1 \\cap R_2 = \\{B\\}$.",
+      "level2": "Tính $B^+$ dưới $F = \\{A \\to C\\}$: $B^+ = \\{B\\}$, không suy ra được $R_1$ hay $R_2$.",
+      "solution": "Vì $R_1 \\cap R_2 = \\{B\\}$ không phải siêu khóa của $R_1$ cũng không phải siêu khóa của $R_2$ ($B^+ = \\{B\\}$), phép tách này **mất thông tin (Lossy)**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by testLosslessJoinChase."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-20",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-nf"
+    ],
+    "title": "Phân tích BCNF cho lược đồ 4 thuộc tính",
+    "prompt": "Cho $R(A, B, C, D)$ với $F = \\{AB \\to C, C \\to D\\}$. Khóa ứng viên duy nhất là $AB$. Những PTH nào vi phạm BCNF?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-nf"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Chỉ $C \\to D$ vi phạm BCNF"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ $AB \\to C$ vi phạm BCNF"
+      },
+      {
+        "id": "opt-c",
+        "text": "Cả $AB \\to C$ và $C \\to D$ đều vi phạm BCNF"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không có PTH nào vi phạm BCNF (đạt BCNF)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Một PTH $X \\to Y$ (không tầm thường) vi phạm BCNF nếu $X$ KHÔNG phải siêu khóa.",
+      "level2": "$AB$ là siêu khóa ($AB \\to C$ thỏa), còn $C$ không là siêu khóa ($C \\to D$ vi phạm).",
+      "solution": "Vì khóa duy nhất là $AB$, $AB$ là siêu khóa nên $AB \\to C$ thỏa BCNF. Ngược lại $C^+ = \\{C, D\\} \\neq ABCD$, nên $C \\to D$ **vi phạm BCNF**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by evaluateNormalForms."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-01",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-query-processing"
+    ],
+    "title": "Các bước xử lý truy vấn",
+    "prompt": "Trong quy trình xử lý một câu truy vấn SQL của DBMS, thứ tự 3 giai đoạn chính là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-query-processing"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phân tích & Biên dịch (Parsing/Translation) → Tối ưu hóa (Optimization) → Thực thi (Evaluation)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tối ưu hóa → Phân tích cú pháp → Thực thi"
+      },
+      {
+        "id": "opt-c",
+        "text": "Thực thi → Phân tích cú pháp → Tối ưu hóa"
+      },
+      {
+        "id": "opt-d",
+        "text": "Phân tích cú pháp → Thực thi → Tối ưu hóa"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Truy vấn SQL phải được dịch sang biểu thức đại số quan hệ trước khi tối ưu.",
+      "level2": "Sau khi chọn kế hoạch thực thi rẻ nhất mới tiến hành chạy lấy dữ liệu.",
+      "solution": "Quy trình chuẩn gồm 3 bước: (1) Phân tích & biên dịch SQL sang ĐSQH, (2) Tối ưu hóa chọn kế hoạch chi phí thấp nhất, (3) Thực thi kế hoạch trên dữ liệu."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-query-processing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-02",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "title": "Tối ưu Heuristic — Đẩy phép chọn",
+    "prompt": "Cho biểu thức $\\sigma_{MaKhoa='CNTT' \\land TinChi \\ge 3}(\\text{SinhVien} \\bowtie \\text{DangKy} \\bowtie \\text{MonHoc})$, biết `MaKhoa` chỉ thuộc `SinhVien` và `TinChi` chỉ thuộc `MonHoc`. Biểu thức tối ưu Heuristic tương đương là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$(\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien})) \\bowtie \\text{DangKy} \\bowtie (\\sigma_{TinChi \\ge 3}(\\text{MonHoc}))$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$(\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien} \\bowtie \\text{DangKy})) \\bowtie \\text{MonHoc}$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien}) \\bowtie \\sigma_{TinChi \\ge 3}(\\text{DangKy}) \\bowtie \\text{MonHoc}$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$\\text{SinhVien} \\bowtie \\text{DangKy} \\bowtie \\text{MonHoc}$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tách phép chọn hội $\\sigma_{P_1 \\land P_2}$ thành $\\sigma_{P_1}$ và $\\sigma_{P_2}$.",
+      "level2": "Đẩy mỗi phép chọn đơn xuống sát bảng lá chứa thuộc tính của điều kiện đó.",
+      "solution": "Tách điều kiện AND rồi đẩy `MaKhoa='CNTT'` xuống `SinhVien` và `TinChi >= 3` xuống `MonHoc` giúp giảm kích thước hai bảng lá trước khi thực hiện phép Join."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-03",
+    "type": "multiple_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "title": "Biến đổi tương đương ĐSQH",
+    "prompt": "Chọn TẤT CẢ các phép biến đổi tương đương ĐÚNG trong đại số quan hệ:",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$\\sigma_{P_1 \\land P_2}(R) \\equiv \\sigma_{P_1}(\\sigma_{P_2}(R))$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$\\sigma_P(R \\cup S) \\equiv \\sigma_P(R) \\cup \\sigma_P(S)$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\pi_L(R - S) \\equiv \\pi_L(R) - \\pi_L(S)$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$R \\bowtie S \\equiv S \\bowtie R$"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-d"
+      ]
+    },
+    "hints": {
+      "level1": "Phép chiếu $\\pi$ có phân phối qua phép trừ $-$ hay không?",
+      "level2": "Phép chiếu $\\pi$ chỉ phân phối qua phép hợp $\\cup$, KHÔNG phân phối qua phép trừ $-$ hay giao $\\cap$.",
+      "solution": "Tách phép chọn hội, phân phối $\\sigma$ qua $\\cup$, và giao hoán $\\bowtie$ đều luôn đúng. Phép chiếu $\\pi$ KHÔNG phân phối qua phép trừ (ví dụ $R=\\{(1,2)\\}, S=\\{(1,3)\\}$, $\\pi_A(R-S)=\\{1\\}$ còn $\\pi_A(R)-\\pi_A(S)=\\emptyset$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-04",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "title": "Đẩy phép chiếu (Projection Pushdown)",
+    "prompt": "Khi đẩy phép chiếu $\\pi_{HoTen, TenPB}(\\text{NhanVien} \\bowtie_{MaPB} \\text{PhongBan})$ xuống từng bảng lá, cần giữ lại những thuộc tính nào ở nhánh `NhanVien`?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`HoTen` và `MaPB` (thuộc tính xuất ra và thuộc tính dùng để Join)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ giữ lại `HoTen`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Chỉ giữ lại `MaPB`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Giữ lại toàn bộ mọi cột của `NhanVien`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nếu bỏ `MaPB` ở bảng lá thì phép $\\bowtie_{MaPB}$ phía trên có thực hiện được không?",
+      "level2": "Phải giữ lại giao của thuộc tính cần xuất và thuộc tính tham gia điều kiện Join.",
+      "solution": "Khi đẩy $\\pi$ xuống dưới $\\bowtie$, mỗi nhánh phải giữ lại: (1) thuộc tính cần cho đầu ra (`HoTen`) và (2) thuộc tính dùng trong điều kiện kết nối (`MaPB`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-05",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "Ước lượng kích thước phép kết nối R ⋈_B S",
+    "prompt": "Giả sử phân bố đều và **bao hàm miền giá trị (containment of value sets)** trên thuộc tính kết nối: quan hệ $R(A, B)$ có $T(R) = 2.000$ bộ với $V(R, B) = 100$; quan hệ $S(B, C)$ có $T(S) = 5.000$ bộ với $V(S, B) = 200$. Số bộ ước lượng của $R \\bowtie_B S$ là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "10.000 bộ"
+      },
+      {
+        "id": "opt-b",
+        "text": "50.000 bộ"
+      },
+      {
+        "id": "opt-c",
+        "text": "100.000 bộ"
+      },
+      {
+        "id": "opt-d",
+        "text": "500.000 bộ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Áp dụng công thức $T(R \\bowtie_B S) \\approx \\frac{T(R) \\cdot T(S)}{\\max(V(R, B), V(S, B))}$.",
+      "level2": "$\\frac{2.000 \\times 5.000}{\\max(100, 200)} = \\frac{10.000.000}{200}$.",
+      "solution": "Theo công thức ước lượng chuẩn với giả thiết phân bố đều: $T(R \\bowtie_B S) \\approx \\frac{2.000 \\times 5.000}{\\max(100, 200)} = \\frac{10.000.000}{200} = 50.000$ bộ."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-06",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "Thứ tự Join (Join Order)",
+    "prompt": "Cho 3 bảng $R(A,B), S(B,C), U(C,D)$ với $T(R)=1.000, T(S)=10.000, T(U)=200$; $V(R,B)=V(S,B)=100$ và $V(S,C)=V(U,C)=200$ (giả thiết phân bố đều và **bao hàm miền giá trị**). Thứ tự Join nào tạo ra quan hệ trung gian **ước lượng nhỏ hơn**?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$R \\bowtie (S \\bowtie U)$ (kết nối $S \\bowtie U$ trước)"
+      },
+      {
+        "id": "opt-b",
+        "text": "$(R \\bowtie S) \\bowtie U$ (kết nối $R \\bowtie S$ trước)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Hai thứ tự tạo kích thước trung gian bằng nhau"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không thể thực hiện $R \\bowtie (S \\bowtie U)$ vì $R$ và $U$ không có thuộc tính chung"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tính $T(R \\bowtie S)$ và $T(S \\bowtie U)$ theo công thức ước lượng.",
+      "level2": "$T(R \\bowtie S) = \\frac{1.000 \\times 10.000}{100} = 100.000$; $T(S \\bowtie U) = \\frac{10.000 \\times 200}{200} = 10.000$.",
+      "solution": "Kết nối $S \\bowtie U$ trước tạo trung gian $10.000$ bộ, nhỏ hơn $10$ lần so với $R \\bowtie S$ ($100.000$ bộ). Do đó chọn $R \\bowtie (S \\bowtie U)$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng phép tính."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-07",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-query-processing"
+    ],
+    "title": "Thuật toán Join vật lý",
+    "prompt": "Thuật toán Join nào đặc biệt hiệu quả cho phép kết nối bằng (equi-join) trên hai bảng lớn chưa sắp xếp và chưa có chỉ mục, bằng cách băm hai bảng thành các phân vùng nhỏ hơn?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Partition-Hash Join"
+      },
+      {
+        "id": "opt-b",
+        "text": "Simple Nested-Loop Join"
+      },
+      {
+        "id": "opt-c",
+        "text": "Full Table Cross Product"
+      },
+      {
+        "id": "opt-d",
+        "text": "Sequential Heap Scan"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tên thuật toán gắn với kỹ thuật chia để trị bằng hàm băm (hash).",
+      "level2": "Hash Join băm cả $R$ và $S$ theo thuộc tính join vào các bucket tương ứng.",
+      "solution": "**Partition-Hash Join** băm hai bảng theo thuộc tính kết nối thành các phân vùng vừa bộ nhớ, rồi join từng cặp phân vùng tương ứng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-query-processing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-09",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-query-processing"
+    ],
+    "title": "Tính chi phí I/O của Block Nested-Loop Join (2 trang đệm)",
+    "prompt": "Giả sử bảng $R$ có $B(R) = 50$ block và bảng $S$ có $B(S) = 200$ block, bộ đệm chỉ đủ giữ 1 block của $R$ làm vòng ngoài và 1 block của $S$ làm vòng trong. Tổng số block I/O khi dùng $R$ làm vòng ngoài theo công thức $B(R) + B(R) \\cdot B(S)$ là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "250 block I/O"
+      },
+      {
+        "id": "opt-b",
+        "text": "10.000 block I/O"
+      },
+      {
+        "id": "opt-c",
+        "text": "10.050 block I/O"
+      },
+      {
+        "id": "opt-d",
+        "text": "10.200 block I/O"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Thay số vào công thức $B(R) + B(R) \\cdot B(S)$.",
+      "level2": "$50 + 50 \\times 200$.",
+      "solution": "Số block I/O = $50 + 50 \\times 200 = 10.050$ block I/O. *(Lưu ý: nếu chọn $S$ làm vòng ngoài sẽ tốn $200 + 200 \\times 50 = 10.200$, đắt hơn)*."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-query-processing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-10",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization",
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "Chọn biểu thức tối ưu Heuristic (đẩy σ và đẩy π)",
+    "prompt": "Cho truy vấn: $\\pi_{HoTen, TenDA}(\\sigma_{Luong > 20 \\land DiaDiem='HaNoi'}(\\text{NhanVien} \\bowtie_{MaNV} \\text{PhanCong} \\bowtie_{MaDA} \\text{DuAn}))$. Biết `Luong` thuộc `NhanVien`, `DiaDiem` thuộc `DuAn`. Biểu thức tối ưu Heuristic hợp lệ sau khi đẩy cả phép chọn và phép chiếu là?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "structured_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$\\pi_{HoTen}(\\sigma_{Luong > 20}(\\text{NhanVien})) \\bowtie_{MaNV} \\text{PhanCong} \\bowtie_{MaDA} \\pi_{TenDA}(\\sigma_{DiaDiem='HaNoi'}(\\text{DuAn}))$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$\\pi_{MaNV, HoTen}(\\sigma_{Luong > 20}(\\text{NhanVien})) \\bowtie_{MaNV} \\pi_{MaNV, MaDA}(\\text{PhanCong}) \\bowtie_{MaDA} \\pi_{MaDA, TenDA}(\\sigma_{DiaDiem='HaNoi'}(\\text{DuAn}))$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\sigma_{Luong > 20}(\\pi_{HoTen}(\\text{NhanVien})) \\bowtie_{MaNV} \\text{PhanCong} \\bowtie_{MaDA} \\text{DuAn}$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$\\pi_{HoTen, TenDA}(\\text{NhanVien} \\bowtie_{MaNV} \\sigma_{Luong > 20 \\land DiaDiem='HaNoi'}(\\text{PhanCong} \\bowtie_{MaDA} \\text{DuAn}))$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Áp dụng 4 bước tối ưu Heuristic: tách $\\sigma$, đẩy $\\sigma$, sắp xếp Join, đẩy $\\pi$.",
+      "level2": "Đừng quên giữ `MaNV` và `MaDA` khi đẩy $\\pi$ xuống dưới.",
+      "solution": "1. Tách $\\sigma_{Luong > 20}$ đẩy xuống `NhanVien`, $\\sigma_{DiaDiem='HaNoi'}$ đẩy xuống `DuAn`.\n2. Đẩy phép chiếu xuống: `NhanVien` giữ `(MaNV, HoTen)`, `PhanCong` giữ `(MaNV, MaDA)`, `DuAn` giữ `(MaDA, TenDA)`.\n3. Nhờ lọc sớm số dòng và thu hẹp số cột, kích thước quan hệ trung gian trước phép $\\bowtie$ giảm mạnh, từ đó giảm I/O."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization",
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ structured_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-11",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "Ước lượng độ chọn lọc phép chọn bằng σ_{A=c}(R)",
+    "prompt": "Giả sử bảng `SinhVien` có $T = 4.000$ bộ và cột `MaKhoa` có $V(\\text{SinhVien}, \\text{MaKhoa}) = 8$ giá trị phân biệt (phân bố đều). Số bộ ước lượng của $\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien})$ là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "320 bộ"
+      },
+      {
+        "id": "opt-b",
+        "text": "500 bộ"
+      },
+      {
+        "id": "opt-c",
+        "text": "800 bộ"
+      },
+      {
+        "id": "opt-d",
+        "text": "3.200 bộ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Dùng công thức $T(\\sigma_{A=c}(R)) \\approx T(R) / V(R, A)$.",
+      "level2": "$4.000 / 8$.",
+      "solution": "Với giả thiết phân bố đều, $T(\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien})) \\approx \\frac{4.000}{8} = 500$ bộ."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-13",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "Sort-Merge Join",
+    "prompt": "Khi hai bảng $R$ và $S$ **đã được sắp xếp sẵn** theo thuộc tính kết nối $A$ (và không có quá nhiều giá trị trùng lặp), thuật toán Join nào có chi phí I/O thấp nhất (chỉ cần quét mỗi bảng 1 lượt: $B(R) + B(S)$)?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Sort-Merge Join"
+      },
+      {
+        "id": "opt-b",
+        "text": "Nested-Loop Join"
+      },
+      {
+        "id": "opt-c",
+        "text": "Cross Product"
+      },
+      {
+        "id": "opt-d",
+        "text": "Random Scan Join"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Giai đoạn Sort đã có sẵn, chỉ cần chạy giai đoạn Merge.",
+      "level2": "Hai con trỏ chạy song song trên hai bảng đã sắp xếp.",
+      "solution": "Khi dữ liệu đã sắp xếp sẵn theo khóa join, **Sort-Merge Join** bỏ qua bước sắp xếp và chỉ cần trộn 1 lượt với chi phí $B(R) + B(S)$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-15",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "Ước lượng độ chọn lọc điều kiện hội (AND)",
+    "prompt": "Giả sử bảng `NhanVien` có $T = 10.000$ bộ, $V(\\text{MaPB}) = 10$ và $V(\\text{GioiTinh}) = 2$ (giả thiết phân bố đều và độc lập). Số bộ ước lượng của $\\sigma_{MaPB='P1' \\land GioiTinh='Nu'}(\\text{NhanVien})$ là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "500 bộ"
+      },
+      {
+        "id": "opt-b",
+        "text": "1.000 bộ"
+      },
+      {
+        "id": "opt-c",
+        "text": "5.000 bộ"
+      },
+      {
+        "id": "opt-d",
+        "text": "6.000 bộ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Với giả thiết độc lập, độ chọn lọc của phép hội bằng tích hai độ chọn lọc.",
+      "level2": "$10.000 \\times \\frac{1}{10} \\times \\frac{1}{2}$.",
+      "solution": "$T \\approx 10.000 \\times \\frac{1}{10} \\times \\frac{1}{2} = 500$ bộ."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-16",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "title": "Đẩy phép chọn qua phép trừ",
+    "prompt": "Biểu thức $\\sigma_P(R - S)$ có tương đương với $\\sigma_P(R) - \\sigma_P(S)$ (hoặc $\\sigma_P(R) - S$) với mọi thể hiện hợp lệ không?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Có, luôn tương đương ($\\sigma_P$ phân phối qua phép trừ)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Không, phép chọn không phân phối qua phép trừ"
+      },
+      {
+        "id": "opt-c",
+        "text": "Chỉ đúng khi $R$ và $S$ rỗng"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ đúng khi $P$ là hằng số `TRUE`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phép chọn $\\sigma_P$ phân phối qua cả $\\cup$, $\\cap$ và $-$.",
+      "level2": "Một bộ $t \\in R - S$ thỏa $P$ khi và chỉ khi $t$ thỏa $P$ ở $R$ và không nằm trong $S$.",
+      "solution": "Đúng: $\\sigma_P(R - S) \\equiv \\sigma_P(R) - \\sigma_P(S) \\equiv \\sigma_P(R) - S$. Phép chọn phân phối qua phép trừ (khác với phép chiếu $\\pi$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-17",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-ra-optimization"
+    ],
+    "title": "Thứ tự Join khi có phép chọn lọc cao",
+    "prompt": "Cho 3 bảng đều có $100.000$ bộ: `KhachHang`, `DonHang`, `ChiTiet`. Với giả thiết điều kiện `KhachHang.MaKH = 'KH01'` chỉ giữ lại $1$ khách hàng và trung bình mỗi khách có $5$ đơn hàng trong `DonHang` (trong khi `DonHang ⋈ ChiTiet` tạo ít nhất $100.000$ bộ), thứ tự Join nào **tối thiểu hóa kích thước bảng trung gian theo tối ưu Heuristic**?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$(\\sigma_{MaKH='KH01'}(\\text{KhachHang}) \\bowtie \\text{DonHang}) \\bowtie \\text{ChiTiet}$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$(\\text{DonHang} \\bowtie \\text{ChiTiet}) \\bowtie \\sigma_{MaKH='KH01'}(\\text{KhachHang})$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Thực hiện $\\text{KhachHang} \\times \\text{DonHang} \\times \\text{ChiTiet}$ rồi mới lọc"
+      },
+      {
+        "id": "opt-d",
+        "text": "Mọi thứ tự đều có chi phí I/O như nhau"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Đẩy phép chọn `MaKH = 'KH01'` xuống `KhachHang` (còn 1 bộ), rồi join với `DonHang` (còn ~5 bộ) trước.",
+      "level2": "Tránh join `DonHang ⋈ ChiTiet` ($\\ge 100.000$ bộ) trước khi lọc theo `KhachHang`.",
+      "solution": "Theo tối ưu Heuristic với giả thiết đã nêu, đẩy lọc xuống `KhachHang` (1 bộ) rồi kết nối $(\\sigma_{MaKH='KH01'}(\\text{KhachHang}) \\bowtie \\text{DonHang}) \\bowtie \\text{ChiTiet}$ tạo bảng trung gian nhỏ nhất (~5 bộ thay vì $\\ge 100.000$ bộ)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-ra-optimization"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-18",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "Chi phí Block Nested-Loop Join khi có M = 12 trang đệm",
+    "prompt": "Cho $B(R) = 100$ block, $B(S) = 500$ block và bộ đệm có $M = 12$ trang (dùng $M - 2 = 10$ trang cho vòng ngoài $R$, $1$ trang cho $S$, $1$ trang xuất). Tổng số block I/O theo công thức $B(R) + \\lceil \\frac{B(R)}{M-2} \\rceil \\cdot B(S)$ là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "600 block I/O"
+      },
+      {
+        "id": "opt-b",
+        "text": "5.000 block I/O"
+      },
+      {
+        "id": "opt-c",
+        "text": "5.100 block I/O"
+      },
+      {
+        "id": "opt-d",
+        "text": "50.100 block I/O"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Số lượt quét $S$ bằng $\\lceil 100 / 10 \\rceil = 10$ lượt.",
+      "level2": "$100 + 10 \\times 500$.",
+      "solution": "Số block I/O $= 100 + \\lceil 100 / 10 \\rceil \\times 500 = 100 + 10 \\times 500 = 5.100$ block I/O."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-19",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-query-processing"
+    ],
+    "title": "Index Nested-Loop Join",
+    "prompt": "Khi nào **Index Nested-Loop Join** vượt trội hơn Simple Nested-Loop Join?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Khi bảng ngoài nhỏ và bảng trong đã có chỉ mục trên thuộc tính kết nối"
+      },
+      {
+        "id": "opt-b",
+        "text": "Khi cả hai bảng đều không có chỉ mục nào"
+      },
+      {
+        "id": "opt-c",
+        "text": "Khi thực hiện tích Đề-các không có điều kiện kết nối"
+      },
+      {
+        "id": "opt-d",
+        "text": "Khi bộ nhớ RAM bằng 0"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Vòng trong không cần quét toàn bộ bảng $S$ mà tra cứu thẳng qua chỉ mục.",
+      "level2": "Bảng ngoài $R$ nhỏ và bảng trong $S$ có chỉ mục trên thuộc tính join.",
+      "solution": "Khi bảng ngoài $R$ nhỏ (hoặc đã được lọc nhỏ) và bảng trong $S$ có **chỉ mục trên thuộc tính kết nối**, mỗi bộ của $R$ chỉ tốn vài I/O tra cây B+Tree trên $S$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-query-processing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-20",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "Giới hạn của Hash Join",
+    "prompt": "Thuật toán **Partition-Hash Join** KHÔNG áp dụng trực tiếp được cho điều kiện kết nối nào sau đây?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Kết nối bất đẳng thức như `R.A < S.B`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Kết nối bằng `R.A = S.B`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Kết nối tự nhiên $R \\bowtie S$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Kết nối trên khóa ngoại bằng khóa chính"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Hàm băm chỉ đưa các giá trị **bằng nhau** vào cùng một bucket.",
+      "level2": "Điều kiện bất đẳng thức (`<`, `>`, `BETWEEN`) không khớp theo bucket.",
+      "solution": "Hash Join chỉ hỗ trợ **equi-join** (`R.A = S.B`), không áp dụng trực tiếp cho non-equi join như `R.A < S.B`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-21",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization",
+      "k-ch5-query-processing"
+    ],
+    "title": "Cây truy vấn tương đương",
+    "prompt": "Hai cây truy vấn đại số quan hệ được gọi là **tương đương** khi nào?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Luôn trả về cùng một kết quả trên mọi thể hiện CSDL hợp lệ"
+      },
+      {
+        "id": "opt-b",
+        "text": "Có số lượng nút lá và thứ tự nhánh giống hệt nhau"
+      },
+      {
+        "id": "opt-c",
+        "text": "Có thời gian chạy bằng nhau tuyệt đối"
+      },
+      {
+        "id": "opt-d",
+        "text": "Cùng sử dụng thuật toán Nested-Loop Join"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Hai biểu thức/cây tương đương phải cho cùng một kết quả trên mọi dữ liệu hợp lệ.",
+      "level2": "Không phụ thuộc vào việc chúng có cùng chi phí I/O hay không.",
+      "solution": "Hai cây truy vấn tương đương khi chúng luôn trả về **cùng một tập kết quả** trên mọi thể hiện CSDL hợp lệ (dù chi phí thực thi khác nhau)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization",
+      "k-ch5-query-processing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-22",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "So sánh kích thước trung gian ước lượng của hai thứ tự Join 3 bảng",
+    "prompt": "Cho 3 quan hệ với giả thiết phân bố đều và bao hàm miền giá trị: $T(R)=500$, $T(S)=10.000$, $T(U)=1.000$; $V(R,B)=V(S,B)=100$ và $V(S,C)=V(U,C)=500$. So sánh số bộ trung gian ước lượng của $(R \\bowtie_B S)$ và $(S \\bowtie_C U)$, kết luận nào đúng?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "structured_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$T(R \\bowtie S) \\approx 50.000$, $T(S \\bowtie U) \\approx 20.000$ → thứ tự $R \\bowtie (S \\bowtie U)$ tạo bảng trung gian nhỏ hơn"
+      },
+      {
+        "id": "opt-b",
+        "text": "$T(R \\bowtie S) \\approx 20.000$, $T(S \\bowtie U) \\approx 50.000$ → thứ tự $(R \\bowtie S) \\bowtie U$ tạo bảng trung gian nhỏ hơn"
+      },
+      {
+        "id": "opt-c",
+        "text": "$T(R \\bowtie S) \\approx 500.000$, $T(S \\bowtie U) \\approx 100.000$ → hai thứ tự bằng nhau"
+      },
+      {
+        "id": "opt-d",
+        "text": "$T(R \\bowtie S) \\approx 5.000$, $T(S \\bowtie U) \\approx 20.000$ → nên Join $(R \\bowtie S)$ trước"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Áp dụng $T(X \\bowtie_K Y) \\approx \\frac{T(X)\\cdot T(Y)}{\\max(V(X,K), V(Y,K))}$ dưới giả thiết phân bố đều và bao hàm miền giá trị.",
+      "level2": "So sánh số bộ trung gian ước lượng $50.000$ với $20.000$.",
+      "solution": "- $T(R \\bowtie S) \\approx \\frac{500 \\times 10.000}{100} = 50.000$ bộ.\n- $T(S \\bowtie U) \\approx \\frac{10.000 \\times 1.000}{500} = 20.000$ bộ.\nKết luận: Theo ước lượng kích thước trung gian, **$R \\bowtie (S \\bowtie U)$** tạo bảng trung gian nhỏ hơn ($20.000 < 50.000$ bộ)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ structured_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-03",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Số khóa tối đa trong một nút cây B+Tree bậc m = 5",
+    "prompt": "Một nút trong của cây **B+Tree** có bậc $m = 5$ (tối đa $5$ con trỏ con). Số khóa tối đa có thể chứa trong một nút đó là bao nhiêu?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "3 khóa"
+      },
+      {
+        "id": "opt-b",
+        "text": "4 khóa"
+      },
+      {
+        "id": "opt-c",
+        "text": "5 khóa"
+      },
+      {
+        "id": "opt-d",
+        "text": "6 khóa"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Một nút có tối đa $m$ con trỏ con thì chứa tối đa $m - 1$ giá trị khóa.",
+      "level2": "$5 - 1 = 4$.",
+      "solution": "Trong B+Tree bậc $m$, mỗi nút có tối đa $m$ con trỏ nhánh con và **$m - 1$ khóa**. Với $m = 5$, số khóa tối đa là $5 - 1 = 4$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-06",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "title": "Dị thường đồng thời (Concurrency Anomalies)",
+    "prompt": "Giao dịch $T_1$ đọc một dòng dữ liệu (giá trị `X = 100`). Trong lúc $T_1$ chưa kết thúc, $T_2$ cập nhật `X = 200` và `COMMIT`. Sau đó $T_1$ đọc lại `X` một lần nữa và nhận được `200` (khác lần đầu). Hiện tượng này là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-transactions-recovery"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Unrepeatable Read (Đọc không lặp lại)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Dirty Read (Đọc dữ liệu bẩn)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Lost Update (Mất cập nhật)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Phantom Read (Đọc bóng ma)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "$T_2$ đã `COMMIT` trước khi $T_1$ đọc lại, nên đây không phải Dirty Read.",
+      "level2": "Cùng một dòng dữ liệu được đọc 2 lần trong $T_1$ nhưng cho 2 giá trị khác nhau.",
+      "solution": "Vì $T_2$ đã `COMMIT` nên $T_1$ không đọc dữ liệu bẩn; việc đọc lại cùng một dòng nhưng nhận giá trị khác là **Unrepeatable Read**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-07",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "title": "Đồ thị phụ thuộc (Precedence Graph)",
+    "prompt": "Xét lịch biểu $S$: $R_1(A), W_2(A), R_2(B), W_1(B)$. Kết luận nào sau đây ĐÚNG về tính khả tuần tự xung đột (Conflict-Serializability) của $S$?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$S$ KHÔNG khả tuần tự xung đột vì đồ thị phụ thuộc có chu trình $T_1 \\to T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$S$ khả tuần tự xung đột và tương đương lịch tuần tự $T_1 \\to T_2$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$S$ khả tuần tự xung đột và tương đương lịch tuần tự $T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Đồ thị phụ thuộc không có cạnh nào"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tìm các cặp thao tác xung đột trên $A$ và trên $B$.",
+      "level2": "Trên $A$: $R_1(A)$ trước $W_2(A) \\Rightarrow T_1 \\to T_2$. Trên $B$: $R_2(B)$ trước $W_1(B) \\Rightarrow T_2 \\to T_1$.",
+      "solution": "Đồ thị phụ thuộc có cả cung $T_1 \\to T_2$ (do xung đột trên $A$) và $T_2 \\to T_1$ (do xung đột trên $B$), tạo thành **chu trình** nên $S$ **không** khả tuần tự xung đột."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng bằng đồ thị phụ thuộc."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-08",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "title": "Đồ thị phụ thuộc — Lịch khả tuần tự",
+    "prompt": "Xét lịch biểu $S$: $R_1(X), W_1(X), R_2(X), R_1(Y), W_2(Y)$. Lịch biểu $S$ tương đương xung đột với lịch tuần tự nào?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$T_1 \\to T_2$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không khả tuần tự xung đột"
+      },
+      {
+        "id": "opt-d",
+        "text": "Cả $T_1 \\to T_2$ và $T_2 \\to T_1$ đều sai"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra các cặp xung đột trên $X$ và $Y$.",
+      "level2": "Trên $X$: $W_1(X)$ trước $R_2(X) \\Rightarrow T_1 \\to T_2$. Trên $Y$: $R_1(Y)$ trước $W_2(Y) \\Rightarrow T_1 \\to T_2$.",
+      "solution": "Mọi cung xung đột đều có hướng $T_1 \\to T_2$ và không có chu trình. Vậy $S$ khả tuần tự xung đột và tương đương với **$T_1 \\to T_2$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng bằng đồ thị phụ thuộc."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-09",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "title": "Khóa 2 pha (2PL) & Deadlock",
+    "prompt": "Phát biểu nào sau đây ĐÚNG về **Giao thức khóa 2 pha (Two-Phase Locking — 2PL)**?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Bảo đảm mọi lịch biểu hợp lệ đều khả tuần tự xung đột, nhưng vẫn có thể xảy ra Deadlock"
+      },
+      {
+        "id": "opt-b",
+        "text": "Loại bỏ hoàn toàn khả năng xảy ra Deadlock"
+      },
+      {
+        "id": "opt-c",
+        "text": "Cho phép giao dịch xin thêm khóa mới sau khi đã nhả một khóa bất kỳ"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ sử dụng khóa đọc (`LS`), không bao giờ dùng khóa ghi (`LX`)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "2PL gồm 2 pha: Growing (chỉ xin khóa) và Shrinking (chỉ nhả khóa).",
+      "level2": "Nếu $T_1$ giữ $A$ xin $B$, $T_2$ giữ $B$ xin $A$ thì cả hai đều đang ở pha Growing nhưng vẫn bị kẹt (Deadlock).",
+      "solution": "2PL bảo đảm tính **khả tuần tự xung đột**, nhưng **không** tự ngăn được Deadlock (cần cơ chế phát hiện/phá vỡ hoặc phòng tránh Deadlock riêng)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-10",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-transactions-recovery",
+      "k-ch6-concurrency-schedules"
+    ],
+    "title": "Mức cô lập SQL — So sánh dị thường",
+    "prompt": "Trong chuẩn ANSI SQL, mức cô lập nào ngăn chặn được `Dirty Read` nhưng **vẫn có thể xảy ra** `Unrepeatable Read` và `Phantom Read`?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-transactions-recovery"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`READ COMMITTED`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`READ UNCOMMITTED`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`REPEATABLE READ`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`SERIALIZABLE`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`READ UNCOMMITTED` không ngăn được cả `Dirty Read`.",
+      "level2": "`REPEATABLE READ` ngăn được cả `Dirty Read` và `Unrepeatable Read`.",
+      "solution": "`READ COMMITTED` chỉ cho phép đọc dữ liệu đã xác nhận (ngăn `Dirty Read`), nhưng không giữ khóa đọc đến cuối giao dịch nên vẫn gặp `Unrepeatable Read` và `Phantom Read`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery",
+      "k-ch6-concurrency-schedules"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-11",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-logging-checkpoint"
+    ],
+    "title": "Phục hồi Undo/Redo với Checkpoint (Log 9 bước)",
+    "prompt": "Cho đoạn nhật ký (Log) theo thứ tự thời gian:\n1. `<START T1>`  2. `<T1, A, 10, 20>`  3. `<COMMIT T1>`  4. `<START T2>`  5. `<CHECKPOINT (T2)>`  6. `<T2, B, 50, 80>`  7. `<START T3>`  8. `<COMMIT T2>`  9. `<T3, C, 5, 15>` *(mất điện ngay sau bước 9)*.\nKhi phục hồi, hành động đúng cho $T_1, T_2, T_3$ là?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "structured_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-logging-checkpoint"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "UNDO $T_1$, UNDO $T_2$, REDO $T_3$"
+      },
+      {
+        "id": "opt-b",
+        "text": "Bỏ qua $T_1$, REDO $T_2$ ($B=80$), UNDO $T_3$ ($C=5$)"
+      },
+      {
+        "id": "opt-c",
+        "text": "REDO cả $T_1$ và $T_2$, Bỏ qua $T_3$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Bỏ qua $T_1$ và $T_2$, UNDO $T_3$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Kiểm tra vị trí `<COMMIT>` của từng giao dịch so với `<CHECKPOINT>` và thời điểm sập nguồn.",
+      "level2": "$T_1$ commit trước checkpoint; $T_2$ commit sau checkpoint; $T_3$ chưa commit.",
+      "solution": "- **$T_1$**: Đã `<COMMIT T1>` trước `<CHECKPOINT>`, dữ liệu đã ghi xuống đĩa $\\Rightarrow$ **Bỏ qua**.\n- **$T_2$**: Đang chạy tại checkpoint và đã `<COMMIT T2>` sau checkpoint $\\Rightarrow$ **REDO** ($B = 80$).\n- **$T_3$**: Chưa `<COMMIT>` lúc mất điện $\\Rightarrow$ **UNDO** ($C = 5$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-logging-checkpoint"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ structured_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-16",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Ánh xạ khóa trong tệp băm tĩnh h(k) = k mod 10",
+    "prompt": "Một tệp băm tĩnh có $B = 10$ bucket (đánh số $0..9$) với hàm băm $h(k) = k \\bmod 10$. Khóa $k = 247$ sẽ được ánh xạ vào bucket số mấy?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Bucket 2"
+      },
+      {
+        "id": "opt-b",
+        "text": "Bucket 4"
+      },
+      {
+        "id": "opt-c",
+        "text": "Bucket 7"
+      },
+      {
+        "id": "opt-d",
+        "text": "Bucket 9"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Tính phần dư của $247$ khi chia cho $10$.",
+      "level2": "$247 \\bmod 10 = 7$.",
+      "solution": "Áp dụng hàm băm $h(247) = 247 \\bmod 10 = 7$, nên bản ghi được đặt vào **bucket 7**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-19",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Đếm số khối tràn (Overflow Block) trong tệp băm tĩnh",
+    "prompt": "Một tệp băm tĩnh có $4$ bucket ($0, 1, 2, 3$), mỗi bucket chứa tối đa $2$ bản ghi (nếu đầy sẽ tạo thêm khối tràn). Với hàm băm $h(k) = k \\bmod 4$, khi chèn lần lượt các khóa $\\{4, 8, 12, 5, 9, 1\\}$, cần tạo thêm bao nhiêu **khối tràn (overflow block)**?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "0 khối tràn"
+      },
+      {
+        "id": "opt-b",
+        "text": "1 khối tràn"
+      },
+      {
+        "id": "opt-c",
+        "text": "2 khối tràn"
+      },
+      {
+        "id": "opt-d",
+        "text": "3 khối tràn"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Tính $k \\bmod 4$ cho từng khóa: `{4, 8, 12}` vào bucket 0; `{5, 9, 1}` vào bucket 1.",
+      "level2": "Mỗi bucket chứa tối đa 2 bản ghi, nên phần tử thứ 3 ở bucket 0 và bucket 1 phải sang khối tràn.",
+      "solution": "Bucket 0 nhận `4, 8` (đầy) và `12` → cần **1 khối tràn**. Bucket 1 nhận `5, 9` (đầy) và `1` → cần **1 khối tràn**. Tổng cộng cần **2 khối tràn**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-20",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Số khóa tối thiểu ở nút trong (khác gốc) cây B+Tree bậc m = 6",
+    "prompt": "Một cây **B+Tree** có bậc $m = 6$ (mỗi nút có tối đa $6$ con trỏ con). Một nút trong **không phải nút gốc** phải chứa **tối thiểu** bao nhiêu khóa?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 khóa"
+      },
+      {
+        "id": "opt-b",
+        "text": "2 khóa"
+      },
+      {
+        "id": "opt-c",
+        "text": "3 khóa"
+      },
+      {
+        "id": "opt-d",
+        "text": "5 khóa"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Nút trong khác gốc có tối thiểu $\\lceil m/2 \\rceil$ con trỏ con.",
+      "level2": "Số khóa tối thiểu bằng số con trỏ con tối thiểu trừ 1: $\\lceil 6/2 \\rceil - 1 = 3 - 1$.",
+      "solution": "Với B+Tree bậc $m=6$, mỗi nút trong (khác gốc) có tối thiểu $\\lceil 6/2 \\rceil = 3$ con trỏ con, tương ứng tối thiểu $3 - 1 = 2$ khóa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-21",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Tính số block của Chỉ mục thưa (Sparse Index) 1 cấp",
+    "prompt": "Một tệp dữ liệu có thứ tự gồm $100$ block, mỗi block chứa $10$ bản ghi ($1.000$ bản ghi). Nếu mỗi block chỉ mục chứa được $50$ mục `(khóa, con trỏ)`, thì một **Chỉ mục thưa (Sparse Index)** 1 cấp cần bao nhiêu block?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "numeric_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "2 block"
+      },
+      {
+        "id": "opt-b",
+        "text": "10 block"
+      },
+      {
+        "id": "opt-c",
+        "text": "20 block"
+      },
+      {
+        "id": "opt-d",
+        "text": "50 block"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Sparse Index chỉ có 1 mục cho mỗi block dữ liệu ($100$ mục).",
+      "level2": "$\\lceil 100 / 50 \\rceil$.",
+      "solution": "Sparse Index có $100$ mục (1 mục/block dữ liệu). Mỗi block chỉ mục chứa $50$ mục, nên cần $\\lceil 100 / 50 \\rceil = 2$ block."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ numeric_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-22",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "title": "Đồ thị phụ thuộc 3 giao dịch (Không chu trình)",
+    "prompt": "Xét lịch biểu $S$ gồm 3 giao dịch: $W_1(A), R_2(A), W_2(B), R_3(B), W_3(C)$. Thứ tự tuần tự tương đương của $S$ là gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$T_1 \\to T_2 \\to T_3$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$T_3 \\to T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$T_2 \\to T_1 \\to T_3$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không khả tuần tự xung đột"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tìm các cung xung đột trên $A$ và $B$.",
+      "level2": "Trên $A$: $W_1(A) \\to R_2(A)$ ($T_1 \\to T_2$). Trên $B$: $W_2(B) \\to R_3(B)$ ($T_2 \\to T_3$).",
+      "solution": "Đồ thị phụ thuộc chỉ có các cung $T_1 \\to T_2 \\to T_3$ (không chu trình), nên $S$ tương đương tuần tự với **$T_1 \\to T_2 \\to T_3$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-23",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "title": "Đồ thị phụ thuộc 3 giao dịch (Có chu trình)",
+    "prompt": "Xét lịch biểu $S$: $R_1(A), W_2(A), R_2(B), W_3(B), R_3(C), W_1(C)$. Kết luận nào ĐÚNG?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$S$ không khả tuần tự xung đột vì có chu trình $T_1 \\to T_2 \\to T_3 \\to T_1$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$S$ tương đương tuần tự $T_1 \\to T_2 \\to T_3$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$S$ tương đương tuần tự $T_3 \\to T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Các thao tác trên $A, B, C$ không gây xung đột"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra xung đột trên $A, B, C$.",
+      "level2": "Trên $A$: $T_1 \\to T_2$; trên $B$: $T_2 \\to T_3$; trên $C$: $T_3 \\to T_1$.",
+      "solution": "Đồ thị phụ thuộc tạo thành chu trình 3 đỉnh $T_1 \\to T_2 \\to T_3 \\to T_1$, nên $S$ **không khả tuần tự xung đột**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-24",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "title": "Strict 2PL & Cascading Rollback",
+    "prompt": "Giao thức **Strict 2PL (Khóa 2 pha chặt)** bổ sung điều kiện nào so với Basic 2PL để tránh hiện tượng **cuộn ngược dây chuyền (Cascading Rollback)**?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Giữ toàn bộ khóa ghi (`LX`) cho đến khi giao dịch `COMMIT` hoặc `ABORT`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Nhả khóa `LX` ngay sau khi vừa ghi xong"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không cho phép dùng khóa đọc (`LS`)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tự động hủy mọi giao dịch chạy quá 1 giây"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Vấn đề xảy ra khi $T_2$ đọc dữ liệu mà $T_1$ đã ghi nhưng $T_1$ chưa `COMMIT`.",
+      "level2": "Giữ khóa ghi (`LX`) cho đến khi giao dịch `COMMIT` hoặc `ABORT`.",
+      "solution": "**Strict 2PL** yêu cầu giữ mọi **khóa độc quyền (`LX`)** cho đến khi giao dịch kết thúc (`COMMIT` hoặc `ABORT`), ngăn không cho giao dịch khác đọc dữ liệu chưa xác nhận."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-25",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "title": "Deadlock & Wait-For Graph",
+    "prompt": "Trong kỹ thuật phát hiện Deadlock bằng **đồ thị chờ đợi (Wait-For Graph)**, hệ thống kết luận có Deadlock xảy ra khi nào?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Đồ thị Wait-For Graph xuất hiện chu trình"
+      },
+      {
+        "id": "opt-b",
+        "text": "Có ít nhất 2 giao dịch cùng xin khóa đọc `LS` trên một mục dữ liệu"
+      },
+      {
+        "id": "opt-c",
+        "text": "Đồ thị không có cạnh nào"
+      },
+      {
+        "id": "opt-d",
+        "text": "Một giao dịch vừa thực hiện `COMMIT`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Cung $T_i \\to T_j$ nghĩa là $T_i$ đang chờ khóa mà $T_j$ đang giữ.",
+      "level2": "Nếu $T_1$ chờ $T_2$ và $T_2$ chờ $T_1$, đồ thị xuất hiện chu trình.",
+      "solution": "Deadlock xảy ra khi và chỉ khi **Wait-For Graph xuất hiện chu trình** (một tập giao dịch chờ đợi vòng tròn lẫn nhau)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-26",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-logging-checkpoint"
+    ],
+    "title": "Write-Ahead Logging (WAL)",
+    "prompt": "Nguyên tắc **Write-Ahead Logging (WAL)** trong phục hồi dữ liệu yêu cầu điều gì?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Biến thể luyện tập trắc nghiệm bổ trợ chuyên sâu",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-logging-checkpoint"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phải ghi bản ghi nhật ký xuống đĩa trước khi ghi trang dữ liệu đã sửa xuống đĩa"
+      },
+      {
+        "id": "opt-b",
+        "text": "Ghi trang dữ liệu xuống đĩa trước rồi mới ghi nhật ký"
+      },
+      {
+        "id": "opt-c",
+        "text": "Chỉ ghi nhật ký sau khi hệ thống khởi động lại"
+      },
+      {
+        "id": "opt-d",
+        "text": "Xóa toàn bộ nhật ký trước khi `COMMIT`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phải ghi nhật ký trước khi ghi dữ liệu thật xuống đĩa.",
+      "level2": "Nếu mất điện sau khi ghi trang dữ liệu mà chưa có log, hệ thống không thể Undo.",
+      "solution": "WAL bắt buộc **bản ghi nhật ký (log record)** phải được ghi an toàn xuống đĩa **trước** khi trang dữ liệu tương ứng được ghi xuống đĩa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-logging-checkpoint"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-28",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-logging-checkpoint"
+    ],
+    "title": "Phục hồi đa giao dịch với Start/End Checkpoint",
+    "prompt": "Cho nhật ký Undo/Redo: `<START T1>`, `<T1, A, 1, 2>`, `<COMMIT T1>`, `<START T2>`, `<T2, B, 5, 9>`, `<START CKPT (T2)>`, `<START T3>`, `<T3, C, 10, 20>`, `<END CKPT>`, `<COMMIT T2>`, `<START T4>`, `<T4, D, 7, 8>` rồi hệ thống mất điện. Phương án phục hồi nào đúng?",
+    "difficulty": "exam",
+    "priorityTier": "B",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "active_variant",
+    "independentExamFrequency": 0,
+    "previousType": "structured_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-logging-checkpoint"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Bỏ qua $T_1$; REDO $T_2$; UNDO $T_3$ và $T_4$"
+      },
+      {
+        "id": "opt-b",
+        "text": "REDO $T_1$ và $T_2$; UNDO $T_3$; Bỏ qua $T_4$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Bỏ qua $T_1$ và $T_2$; UNDO $T_3$ và $T_4$"
+      },
+      {
+        "id": "opt-d",
+        "text": "UNDO $T_1, T_2, T_3, T_4$ theo thứ tự ngược"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra trạng thái COMMIT của $T_1, T_2, T_3, T_4$ so với `<START CKPT>`, `<END CKPT>` và thời điểm sập nguồn.",
+      "level2": "$T_1$ đã commit trước `<START CKPT>`; $T_2$ commit sau `<END CKPT>`; $T_3, T_4$ chưa commit.",
+      "solution": "- **$T_1$**: Đã `<COMMIT T1>` trước `<START CKPT (T2)>`, dữ liệu đã ghi xuống đĩa $\\Rightarrow$ **Bỏ qua**.\n- **$T_2$**: Đã `<COMMIT T2>` sau `<END CKPT>` $\\Rightarrow$ **REDO** ($B = 9$).\n- **$T_3, T_4$**: Chưa commit khi mất điện $\\Rightarrow$ **UNDO** ($D = 7, C = 10$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-logging-checkpoint"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ structured_answer sang single_choice (v2)."
+    }
+  }
+]

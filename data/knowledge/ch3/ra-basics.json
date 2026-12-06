@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch3-ra-basics",
+  "topicId": "k-ch3-ra-basics",
+  "chapterId": "ch3",
+  "chapterTitle": "Chương 3: Đại số Quan hệ & SQL Lý thuyết",
+  "sectionGroup": "Đại số Quan hệ",
+  "order": 1,
+  "examPriority": "core_exam",
+  "title": "Các phép toán Đại số Quan hệ cơ bản (Tập hợp, Chọn, Chiếu)",
+  "summary": "Phép hợp, giao, trừ, tích Đề-các, phép chọn σ và phép chiếu π; điều kiện khả hợp và bậc/lực lượng kết quả.",
+  "keywords": [
+    "dai so quan he",
+    "chon",
+    "chieu",
+    "tich de cac",
+    "kha hop"
+  ],
+  "learningObjectives": [
+    "Kiểm tra điều kiện khả hợp (union-compatible) cho $\\cup, \\cap, -$.",
+    "Tính đúng kết quả, bậc và lực lượng của $\\sigma_P(R)$, $\\pi_L(R)$ và $R \\times S$."
+  ],
+  "prerequisites": [
+    "k-ch12-data-models"
+  ],
+  "intuitiveExplanation": "Đại số quan hệ là ngôn ngữ truy vấn thủ tục trên các bảng. Phép chọn ($\\sigma$) lọc theo **dòng**, phép chiếu ($\\pi$) lọc theo **cột** (và loại bỏ dòng trùng lặp trong mô hình tập hợp).",
+  "formalDefinition": {
+    "text": "- **Khả hợp**: $R(A_1,\\dots,A_n)$ và $S(B_1,\\dots,B_m)$ khả hợp khi $n = m$ và $\\text{Dom}(A_i) = \\text{Dom}(B_i)$.\n- **Phép chọn $\\sigma_P(R)$**: giữ các bộ thỏa điều kiện $P$. Bậc giữ nguyên; $0 \\le |\\sigma_P(R)| \\le |R|$.\n- **Phép chiếu $\\pi_L(R)$**: giữ các cột trong danh sách $L$, loại bỏ bộ trùng.\n- **Tích Đề-các $R \\times S$**: bậc = $\\text{deg}(R) + \\text{deg}(S)$; lực lượng = $|R| \\times |S|$.",
+    "formulas": [
+      {
+        "label": "Bậc và lực lượng tích Đề-các",
+        "latex": "\\text{deg}(R \\times S) = \\text{deg}(R) + \\text{deg}(S),\\quad |R \\times S| = |R| \\cdot |S|"
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch3-cartesian",
+      "title": "Ví dụ: Bậc và lực lượng của R × S",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho $R$ có 3 cột, 5 dòng và $S$ có 4 cột, 6 dòng. Tính bậc và lực lượng của $R \\times S$.",
+      "steps": [
+        "Bậc = $3 + 4 = 7$ cột.",
+        "Lực lượng = $5 \\times 6 = 30$ dòng."
+      ],
+      "conclusion": "Bậc $7$, lực lượng $30$.",
+      "verificationNote": "Đối chiếu Co so du lieu C3.pdf tr.11."
+    },
+    {
+      "id": "ex-ch3-ra-sigma-pi",
+      "title": "Ví dụ: Kết hợp chọn (σ) và chiếu (π) trên bảng SinhVien",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Tìm `MaSV, HoTen` của sinh viên lớp `'IT3090'` có `CPA >= 3.2` từ `SinhVien(MaSV, HoTen, Lop, CPA)`.",
+      "steps": [
+        "Bước 1 (Chọn $\\sigma$): Lọc các bộ thỏa mãn `Lop = 'IT3090' AND CPA >= 3.2`.",
+        "Bước 2 (Chiếu $\\pi$): Chỉ giữ lại 2 cột `MaSV, HoTen`.",
+        "Lưu ý thứ tự: phải thực hiện $\\sigma$ trước $\\pi$, vì nếu chiếu trước sẽ mất cột `Lop` và `CPA` để lọc."
+      ],
+      "conclusion": "$\\pi_{\\text{MaSV, HoTen}}(\\sigma_{\\text{Lop='IT3090'} \\land \\text{CPA} \\ge 3.2}(\\text{SinhVien}))$.",
+      "verificationNote": "Đối chiếu Co so du lieu C3.pdf tr.12–18."
+    }
+  ],
+  "commonMistakes": [
+    "Quên loại bỏ dòng trùng lặp khi thực hiện phép chiếu $\\pi$ trong đại số quan hệ chuẩn.",
+    "Thực hiện $\\cup, \\cap, -$ trên hai quan hệ không cùng bậc.",
+    "Đặt phép chiếu $\\pi$ bên trong phép chọn $\\sigma$ làm mất thuộc tính cần dùng trong điều kiện lọc."
+  ],
+  "quickRevision": {
+    "definition": "σ lọc dòng, π lọc cột (bỏ trùng); R × S có bậc tổng và lực lượng tích.",
+    "formulas": [
+      {
+        "label": "Bậc và lực lượng tích Đề-các",
+        "latex": "\\text{deg}(R \\times S) = \\text{deg}(R) + \\text{deg}(S),\\quad |R \\times S| = |R| \\cdot |S|"
+      }
+    ],
+    "algorithmSteps": [],
+    "keyTips": [
+      "∪, ∩, − đòi hỏi hai quan hệ khả hợp.",
+      "Phép chiếu không làm tăng số dòng."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c3",
+      "title": "Co so du lieu C3.pdf",
+      "pages": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "contentType": "slide_course"
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch3-ra-join-division",
+    "k-ch5-ra-optimization"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch3-03",
+    "real-ck-20251-q10",
+    "final-auth-ch3-14",
+    "final-auth-ch3-15",
+    "final-auth-ch3-16",
+    "final-auth-ch3-18",
+    "final-syn-num-02",
+    "final-syn-num-03"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C3.pdf tr.7–14."
+  }
+}

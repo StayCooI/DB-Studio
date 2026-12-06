@@ -1,13 +1,19 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   AlertTriangle,
   BookOpen,
   CalendarDays,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ClipboardCheck,
   Clock,
   Code2,
   FileSpreadsheet,
+  FileText,
+  GraduationCap,
+  Library,
+  Lock,
   Maximize2,
   Menu,
   Minimize2,
@@ -18,10 +24,8 @@ import {
   X,
 } from 'lucide-react';
 import type { AppRoute, ThemeMode } from '@/types/spec';
-import type { SyncStatus } from '@shared/localDataContract';
-import { RELEASE_PROFILE } from '@/config/releaseProfile';
 import { Button } from '@/components/ui/Button';
-import { StatusIndicator, type Tone } from '@/components/ui/FeedbackAndNav';
+import { StatusIndicator } from '@/components/ui/FeedbackAndNav';
 
 export interface NavItemConfig {
   id: AppRoute;
@@ -29,25 +33,73 @@ export interface NavItemConfig {
   icon: ReactNode;
 }
 
+export interface NavGroupConfig {
+  id: 'roadmap' | 'practice-group' | 'mock-group' | 'reference-group' | 'mistakes' | 'settings';
+  label: string;
+  icon: ReactNode;
+  route?: AppRoute;
+  children?: NavItemConfig[];
+}
+
 export const NAV_ITEMS: NavItemConfig[] = [
   { id: 'roadmap', label: 'Lộ trình', icon: <CalendarDays size={17} /> },
-  { id: 'practice', label: 'Luyện tập', icon: <PenTool size={17} /> },
-  ...(RELEASE_PROFILE.sqlLabEnabled
-    ? [{ id: 'sql' as const, label: 'SQL Lab', icon: <Code2 size={17} /> }]
-    : []),
-  { id: 'library', label: 'Kiến thức', icon: <BookOpen size={17} /> },
-  { id: 'mock-exam', label: 'Thi thử', icon: <Clock size={17} /> },
+  { id: 'practice', label: 'GK2 (Ch.4)', icon: <PenTool size={16} /> },
+  { id: 'sql', label: 'SQL Lab', icon: <Code2 size={16} /> },
+  { id: 'final-practice', label: 'CK Lý thuyết', icon: <GraduationCap size={16} /> },
+  { id: 'mock-exam', label: 'Thi thử GK2', icon: <Clock size={16} /> },
+  { id: 'sql-mock-exam', label: 'Thi thử CK Lab', icon: <Code2 size={16} /> },
+  { id: 'final-mock-exam', label: 'Thi thử CK Lý thuyết', icon: <ClipboardCheck size={16} /> },
+  { id: 'library', label: 'Kiến thức', icon: <BookOpen size={16} /> },
+  { id: 'sql-library', label: 'Thư viện SQL', icon: <Library size={16} /> },
+  { id: 'sql-documents', label: 'Tài liệu SQL', icon: <FileText size={16} /> },
+  { id: 'cheat-sheet', label: 'SQL Cheat Sheet', icon: <FileSpreadsheet size={16} /> },
   { id: 'mistakes', label: 'Sổ tay lỗi sai', icon: <AlertTriangle size={17} /> },
-  { id: 'cheat-sheet', label: 'Cheat Sheet', icon: <FileSpreadsheet size={17} /> },
   { id: 'settings', label: 'Cài đặt', icon: <Settings size={17} /> },
 ];
 
-const ALL_ROUTE_META: NavItemConfig[] = [
-  ...NAV_ITEMS,
-  ...(!RELEASE_PROFILE.sqlLabEnabled
-    ? [{ id: 'sql' as const, label: 'SQL Lab', icon: <Code2 size={17} /> }]
-    : []),
+export const NAV_GROUPS: NavGroupConfig[] = [
+  { id: 'roadmap', label: 'Lộ trình', icon: <CalendarDays size={17} />, route: 'roadmap' },
+  {
+    id: 'practice-group',
+    label: 'Luyện tập',
+    icon: <PenTool size={17} />,
+    children: [
+      { id: 'practice', label: 'GK2 (Ch.4)', icon: <PenTool size={15} /> },
+      { id: 'sql', label: 'SQL Lab', icon: <Code2 size={15} /> },
+      { id: 'final-practice', label: 'CK Lý thuyết', icon: <GraduationCap size={15} /> },
+    ],
+  },
+  {
+    id: 'mock-group',
+    label: 'Thi thử',
+    icon: <Clock size={17} />,
+    children: [
+      { id: 'mock-exam', label: 'GK2 (Ch.4)', icon: <Clock size={15} /> },
+      { id: 'sql-mock-exam', label: 'CK Lab', icon: <Code2 size={15} /> },
+      { id: 'final-mock-exam', label: 'CK Lý thuyết', icon: <ClipboardCheck size={15} /> },
+    ],
+  },
+  {
+    id: 'reference-group',
+    label: 'Tra cứu',
+    icon: <BookOpen size={17} />,
+    children: [
+      { id: 'library', label: 'Kiến thức', icon: <BookOpen size={15} /> },
+      { id: 'sql-library', label: 'Thư viện SQL', icon: <Library size={15} /> },
+      { id: 'sql-documents', label: 'Tài liệu SQL', icon: <FileText size={15} /> },
+      { id: 'cheat-sheet', label: 'SQL Cheat Sheet', icon: <FileSpreadsheet size={15} /> },
+    ],
+  },
+  { id: 'mistakes', label: 'Sổ tay lỗi sai', icon: <AlertTriangle size={17} />, route: 'mistakes' },
+  { id: 'settings', label: 'Cài đặt', icon: <Settings size={17} />, route: 'settings' },
 ];
+
+function findGroupForRoute(route: AppRoute): string | null {
+  for (const g of NAV_GROUPS) {
+    if (g.children?.some((c) => c.id === route)) return g.id;
+  }
+  return null;
+}
 
 interface AppShellProps {
   activeRoute: AppRoute;
@@ -61,59 +113,13 @@ interface AppShellProps {
   supportsFocusMode?: boolean;
   isWorkspaceRoute?: boolean;
   headerMeta?: ReactNode;
-  statusBadge?: { label: string; tone: 'info' | 'warning' | 'neutral' | 'success' };
-  storageSync?: {
-    status: SyncStatus;
-    pendingCount: number;
-    conflictCount: number;
-    onOpenConflictDialog?: () => void;
-    onOpenStorageSettings?: () => void;
-  };
+  statusBadge?: { label: string; tone: 'info' | 'warning' | 'neutral' | 'success' | 'error' };
   examLocked?: boolean;
-  updateAvailableVersion?: string | null;
+  lockedRoute?: AppRoute;
   children: ReactNode;
 }
 
-const MOBILE_BOTTOM_ROUTES: AppRoute[] = ['roadmap', 'practice', 'library', 'mock-exam', 'mistakes'];
-
-function getStorageIndicatorMeta(
-  status: SyncStatus,
-  pendingCount: number,
-  conflictCount: number,
-): { label: string; tone: Tone } {
-  switch (status) {
-    case 'saved':
-      return { label: 'Đã lưu trên máy', tone: 'success' };
-    case 'saving':
-      return { label: 'Đang lưu', tone: 'info' };
-    case 'pending':
-      return {
-        label: pendingCount > 1 ? `Đang chờ lưu (${pendingCount})` : 'Đang chờ lưu',
-        tone: 'warning',
-      };
-    case 'offline':
-      return {
-        label:
-          pendingCount > 0
-            ? `Không thể kết nối dịch vụ lưu trữ · Chờ lưu (${pendingCount})`
-            : 'Không thể kết nối dịch vụ lưu trữ',
-        tone: 'error',
-      };
-    case 'conflict':
-      return {
-        label:
-          conflictCount > 0
-            ? `Có xung đột cần xử lý (${conflictCount})`
-            : 'Có xung đột cần xử lý',
-        tone: 'warning',
-      };
-    case 'schema_unsupported':
-      return { label: 'Cần mở bản DB Studio mới hơn', tone: 'error' };
-    case 'connecting':
-    default:
-      return { label: 'Đang kiểm tra kho dữ liệu...', tone: 'neutral' };
-  }
-}
+const MOBILE_BOTTOM_ROUTES: AppRoute[] = ['roadmap', 'final-practice', 'final-mock-exam', 'library', 'mistakes'];
 
 export function AppShell({
   activeRoute,
@@ -128,18 +134,155 @@ export function AppShell({
   isWorkspaceRoute = false,
   headerMeta,
   statusBadge,
-  storageSync,
   examLocked = false,
-  updateAvailableVersion = null,
+  lockedRoute = 'mock-exam',
   children,
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const currentNav = ALL_ROUTE_META.find((n) => n.id === activeRoute);
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(() => {
+    const activeGroup = findGroupForRoute(activeRoute);
+    return activeGroup ? { [activeGroup]: true } : { 'practice-group': true };
+  });
+
+  useEffect(() => {
+    const activeGroup = findGroupForRoute(activeRoute);
+    if (activeGroup) {
+      setExpandedGroups((prev) => (prev[activeGroup] ? prev : { ...prev, [activeGroup]: true }));
+    }
+  }, [activeRoute]);
+
+  const currentNav = NAV_ITEMS.find((n) => n.id === activeRoute);
 
   const handleSelectNav = (route: AppRoute) => {
-    if (examLocked && route !== 'mock-exam') return;
+    if (examLocked && route !== lockedRoute) return;
     onNavigate(route);
     setMobileMenuOpen(false);
+  };
+
+  const toggleGroup = (groupId: string) => {
+    if (sidebarCollapsed) {
+      onToggleSidebar();
+      setExpandedGroups((prev) => ({ ...prev, [groupId]: true }));
+      return;
+    }
+    setExpandedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
+  };
+
+  const renderExamLockedPanel = (compact = false) => (
+    <div
+      role="status"
+      style={{
+        margin: compact ? '0.5rem 0' : '0.75rem 0.25rem',
+        padding: '0.85rem',
+        borderRadius: 'var(--radius-md)',
+        border: '1px solid var(--border-default)',
+        background: 'var(--bg-subtle)',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.6rem',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 600, fontSize: '0.88rem' }}>
+        <Lock size={15} />
+        {!compact && <span>Đang làm bài thi thử</span>}
+      </div>
+      {!compact && (
+        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+          Điều hướng tạm ẩn để bảo vệ đồng hồ, cờ đánh dấu và bài làm của bạn.
+        </p>
+      )}
+      <Button
+        variant="primary"
+        size="sm"
+        onClick={() => handleSelectNav(lockedRoute)}
+        title="Quay lại bài thi"
+      >
+        {compact ? <Clock size={14} /> : 'Quay lại bài thi'}
+      </Button>
+    </div>
+  );
+
+  const renderNavGroups = (collapsed: boolean) => {
+    if (examLocked) {
+      return renderExamLockedPanel(collapsed);
+    }
+
+    return (
+      <nav className="sidebar-nav" aria-label="Điều hướng 6 nhóm chính">
+        {NAV_GROUPS.map((group) => {
+          if (group.route) {
+            const isActive = group.route === activeRoute;
+            return (
+              <button
+                key={group.id}
+                type="button"
+                onClick={() => handleSelectNav(group.route!)}
+                aria-current={isActive ? 'page' : undefined}
+                title={collapsed ? group.label : undefined}
+                className={`sidebar-link ${isActive ? 'sidebar-link--active' : ''}`.trim()}
+              >
+                {group.icon}
+                {!collapsed && <span>{group.label}</span>}
+              </button>
+            );
+          }
+
+          const childrenItems = group.children ?? [];
+          const hasActiveChild = childrenItems.some((c) => c.id === activeRoute);
+          const isExpanded = !collapsed && Boolean(expandedGroups[group.id]);
+
+          return (
+            <div key={group.id} className="sidebar-group">
+              <button
+                type="button"
+                onClick={() => toggleGroup(group.id)}
+                aria-expanded={isExpanded}
+                title={collapsed ? group.label : undefined}
+                className={`sidebar-link sidebar-group-toggle ${hasActiveChild ? 'sidebar-group-toggle--active' : ''}`.trim()}
+                style={{ justifyContent: collapsed ? 'center' : 'space-between' }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                  {group.icon}
+                  {!collapsed && <span>{group.label}</span>}
+                </span>
+                {!collapsed && (isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />)}
+              </button>
+
+              {isExpanded && (
+                <div
+                  className="sidebar-subnav"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.2rem',
+                    paddingLeft: '1.15rem',
+                    marginTop: '0.15rem',
+                    marginBottom: '0.25rem',
+                  }}
+                >
+                  {childrenItems.map((child) => {
+                    const isActive = child.id === activeRoute;
+                    return (
+                      <button
+                        key={child.id}
+                        type="button"
+                        onClick={() => handleSelectNav(child.id)}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`sidebar-link sidebar-sublink ${isActive ? 'sidebar-link--active' : ''}`.trim()}
+                        style={{ fontSize: '0.86rem', padding: '0.42rem 0.65rem' }}
+                      >
+                        {child.icon}
+                        <span>{child.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+    );
   };
 
   return (
@@ -168,52 +311,7 @@ export function AppShell({
               </Button>
             </div>
 
-            <nav className="sidebar-nav">
-              {NAV_ITEMS.map((item) => {
-                const isActive = item.id === activeRoute;
-                const isDisabled = examLocked && item.id !== 'mock-exam';
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    disabled={isDisabled}
-                    onClick={() => handleSelectNav(item.id)}
-                    aria-current={isActive ? 'page' : undefined}
-                    aria-label={isDisabled ? `${item.label} (đã khóa trong khi thi thử)` : item.label}
-                    title={
-                      isDisabled
-                        ? `${item.label} — đã khóa trong khi làm bài thi thử`
-                        : sidebarCollapsed
-                          ? item.label
-                          : undefined
-                    }
-                    className={`sidebar-link ${isActive ? 'sidebar-link--active' : ''}`.trim()}
-                    style={isDisabled ? { opacity: 0.42, cursor: 'not-allowed' } : undefined}
-                  >
-                    {item.icon}
-                    {!sidebarCollapsed && (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                        <span>{item.label}</span>
-                        {item.id === 'settings' && updateAvailableVersion && (
-                          <span
-                            style={{
-                              fontSize: '0.68rem',
-                              padding: '0.05rem 0.35rem',
-                              borderRadius: '999px',
-                              backgroundColor: 'var(--info-bg)',
-                              color: 'var(--info-fg)',
-                              border: '1px solid var(--info-border)',
-                            }}
-                          >
-                            Mới
-                          </span>
-                        )}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
+            {renderNavGroups(sidebarCollapsed)}
           </div>
 
           {!sidebarCollapsed && (
@@ -222,9 +320,7 @@ export function AppShell({
                 IT3090 / IT3290E
               </div>
               <div style={{ marginTop: 2 }}>
-                {examLocked
-                  ? 'Đang thi thử · Đã khóa điều hướng'
-                  : `${RELEASE_PROFILE.shortEditionName} · v${RELEASE_PROFILE.version}`}
+                {examLocked ? 'Đang thi thử · Đã khóa điều hướng' : 'GK2 · SQL Lab · CK Lý thuyết'}
               </div>
             </div>
           )}
@@ -256,30 +352,9 @@ export function AppShell({
                   <X size={16} />
                 </Button>
               </div>
-              <nav className="sidebar-nav">
-                {NAV_ITEMS.map((item) => {
-                  const isActive = item.id === activeRoute;
-                  const isDisabled = examLocked && item.id !== 'mock-exam';
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      disabled={isDisabled}
-                      onClick={() => handleSelectNav(item.id)}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={`sidebar-link ${isActive ? 'sidebar-link--active' : ''}`.trim()}
-                      style={isDisabled ? { opacity: 0.42, cursor: 'not-allowed' } : undefined}
-                    >
-                      {item.icon}
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </nav>
+              {renderNavGroups(false)}
             </div>
-            <div className="sidebar-footer">
-              IT3090 / IT3290E · {RELEASE_PROFILE.shortEditionName} v{RELEASE_PROFILE.version}
-            </div>
+            <div className="sidebar-footer">IT3090 / IT3290E · GK2 · SQL Lab · CK Lý thuyết</div>
           </aside>
         </div>
       )}
@@ -298,52 +373,11 @@ export function AppShell({
                 <Menu size={17} />
               </Button>
             )}
-            <span className="topbar-title">
-              {currentNav?.label ?? (activeRoute === 'sql' ? 'SQL Lab (GK2)' : 'DB Studio')}
-            </span>
+            <span className="topbar-title">{currentNav?.label ?? 'DB Studio'}</span>
             {headerMeta}
           </div>
 
           <div className="topbar-actions">
-            {storageSync && (() => {
-              const meta = getStorageIndicatorMeta(
-                storageSync.status,
-                storageSync.pendingCount,
-                storageSync.conflictCount,
-              );
-              if (storageSync.status === 'conflict' && storageSync.onOpenConflictDialog) {
-                return (
-                  <button
-                    type="button"
-                    data-testid="storage-sync-status"
-                    onClick={storageSync.onOpenConflictDialog}
-                    style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'pointer' }}
-                    title="Bấm để xem và xử lý xung đột dữ liệu"
-                  >
-                    <StatusIndicator tone={meta.tone} label={meta.label} dot />
-                  </button>
-                );
-              }
-              return (
-                <span
-                  data-testid="storage-sync-status"
-                  className="topbar-storage-badge"
-                  onClick={
-                    !examLocked && storageSync.onOpenStorageSettings
-                      ? storageSync.onOpenStorageSettings
-                      : undefined
-                  }
-                  style={
-                    !examLocked && storageSync.onOpenStorageSettings
-                      ? { cursor: 'pointer' }
-                      : undefined
-                  }
-                  title="Trạng thái lưu dữ liệu học tập cục bộ trên máy"
-                >
-                  <StatusIndicator tone={meta.tone} label={meta.label} dot />
-                </span>
-              );
-            })()}
             {statusBadge && (
               <span className="topbar-demo-badge">
                 <StatusIndicator tone={statusBadge.tone} label={statusBadge.label} dot={false} />
@@ -368,10 +402,10 @@ export function AppShell({
               variant="secondary"
               size="sm"
               onClick={onToggleTheme}
-              aria-label={theme === 'ivory' ? 'Chuyển sang Obsidian Lab' : 'Chuyển sang Ivory Studio'}
+              aria-label={theme === 'ivory' ? 'Chuyển sang Ivory Dark' : 'Chuyển sang Ivory Light'}
             >
               {theme === 'ivory' ? <Moon size={14} /> : <Sun size={14} />}
-              <span>{theme === 'ivory' ? 'Obsidian' : 'Ivory'}</span>
+              <span>{theme === 'ivory' ? 'Ivory Dark' : 'Ivory Light'}</span>
             </Button>
           </div>
         </header>

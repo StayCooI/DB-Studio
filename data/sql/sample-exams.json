@@ -1,0 +1,3580 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlbd-a1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.0,
+    "title": "A.1 — Tạo cấu trúc 4 bảng QLBongDa (đề thi)",
+    "prompt": "Tạo cấu trúc 4 bảng `DOIBONG`, `CAUTHU`, `THIDAU`, `PENELTY` với đầy đủ khóa chính và khóa ngoại. *(Lưu ý: đây là schema đề thi riêng, khác với schema 9 bảng Lab 1–4)*.",
+    "datasetId": "qlbongda-exam-empty",
+    "datasetName": "QLBongDa (Đề thi 4 bảng — Synthetic)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE DOIBONG (\n  MaDoi VARCHAR(2) NOT NULL, TenDoi VARCHAR(100) NOT NULL, NamTL INT NOT NULL,\n  CONSTRAINT pk_db_ex PRIMARY KEY (MaDoi)\n);\nCREATE TABLE CAUTHU (\n  MaCauThu VARCHAR(2) NOT NULL, TenCauThu VARCHAR(50) NOT NULL, Phai TINYINT(1) NOT NULL,\n  NgaySinh DATE NOT NULL, NoiSinh VARCHAR(50) NOT NULL, MaDoi VARCHAR(2) NOT NULL,\n  CONSTRAINT pk_ct_ex PRIMARY KEY (MaCauThu),\n  CONSTRAINT fk_ct_ex_db FOREIGN KEY (MaDoi) REFERENCES DOIBONG(MaDoi)\n);\nCREATE TABLE THIDAU (\n  MaDoi VARCHAR(2) NOT NULL, NgayThiDau DATE NOT NULL, HieuSo INT NOT NULL, KetQua TINYINT(1) NOT NULL,\n  CONSTRAINT pk_td_ex PRIMARY KEY (MaDoi, NgayThiDau),\n  CONSTRAINT fk_td_ex_db FOREIGN KEY (MaDoi) REFERENCES DOIBONG(MaDoi)\n);\nCREATE TABLE PENELTY (\n  MaPhat VARCHAR(2) NOT NULL, MaCT VARCHAR(2) NOT NULL, TienPhat DECIMAL(12,0) NOT NULL,\n  LoaiThe VARCHAR(1) NOT NULL, NgayPhat DATE NOT NULL,\n  CONSTRAINT pk_pen_ex PRIMARY KEY (MaPhat),\n  CONSTRAINT fk_pen_ex_ct FOREIGN KEY (MaCT) REFERENCES CAUTHU(MaCauThu)\n);",
+    "testCaseIds": [
+      "tc-qlbongda-exam-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlbd-a1-r1",
+        "criterion": "Tạo DOIBONG trước; CAUTHU, THIDAU và PENELTY sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLBongDa (Schema 4 bảng)",
+      "year": null,
+      "shift": "sample-qlbongda",
+      "questionNumber": "A.1",
+      "isSynthetic": false,
+      "note": "50 phút, được phép sử dụng tài liệu. Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-sample-qlbongda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "Chuyển `Bit` sang `TINYINT(1)` trong MySQL.",
+      "solution": "Tạo 4 bảng đề thi QLBongDa."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 4 bảng đề thi QLBongDa (khác Lab 1–4).",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `DOIBONG`.",
+        "Tạo `CAUTHU`, `THIDAU` (PK kép), `PENELTY`."
+      ],
+      "commonMistakes": [
+        "Nhầm sang 9 bảng của Lab 1–4."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "DOIBONG",
+          "pk": [
+            "MaDoi"
+          ],
+          "columns": [
+            {
+              "name": "MaDoi",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TenDoi",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NamTL",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CAUTHU",
+          "pk": [
+            "MaCauThu"
+          ],
+          "columns": [
+            {
+              "name": "MaCauThu",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TenCauThu",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "Phai",
+              "compatTypes": [
+                "tinyint",
+                "bit",
+                "int"
+              ]
+            },
+            {
+              "name": "NgaySinh",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "NoiSinh",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MaDoi",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaDoi",
+              "refTable": "DOIBONG",
+              "refColumn": "MaDoi"
+            }
+          ]
+        },
+        {
+          "name": "THIDAU",
+          "pk": [
+            "MaDoi",
+            "NgayThiDau"
+          ],
+          "columns": [
+            {
+              "name": "MaDoi",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NgayThiDau",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "HieuSo",
+              "compatTypes": [
+                "int",
+                "integer",
+                "varchar"
+              ]
+            },
+            {
+              "name": "KetQua",
+              "compatTypes": [
+                "tinyint",
+                "bit",
+                "int"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaDoi",
+              "refTable": "DOIBONG",
+              "refColumn": "MaDoi"
+            }
+          ]
+        },
+        {
+          "name": "PENELTY",
+          "pk": [
+            "MaPhat"
+          ],
+          "columns": [
+            {
+              "name": "MaPhat",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MaCT",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TienPhat",
+              "compatTypes": [
+                "decimal",
+                "numeric",
+                "int"
+              ]
+            },
+            {
+              "name": "LoaiThe",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NgayPhat",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaCT",
+              "refTable": "CAUTHU",
+              "refColumn": "MaCauThu"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlbd-a2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.0,
+    "title": "A.2 — Nhập dữ liệu mỗi bảng ít nhất 1 bản ghi",
+    "prompt": "Nhập dữ liệu vào 4 bảng `DOIBONG`, `CAUTHU`, `THIDAU`, `PENELTY`, mỗi bảng ít nhất 1 bản ghi.",
+    "datasetId": "qlbongda-exam-schema-only",
+    "datasetName": "QLBongDa (Đề thi 4 bảng — Synthetic)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO DOIBONG VALUES ('HN', 'Hà Nội FC', 2006);\nINSERT INTO CAUTHU VALUES ('C1', 'Nguyễn Văn Quyết', 1, '1988-07-01', 'Hà Nội', 'HN');\nINSERT INTO THIDAU VALUES ('HN', '2020-03-10', 2, 1);\nINSERT INTO PENELTY VALUES ('P1', 'C1', 5000000, 'D', '2019-04-10');",
+    "testCaseIds": [
+      "tc-qlbongda-exam-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlbd-a2-r1",
+        "criterion": "Chèn DOIBONG -> CAUTHU, THIDAU -> PENELTY."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLBongDa (Schema 4 bảng)",
+      "year": null,
+      "shift": "sample-qlbongda",
+      "questionNumber": "A.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlbongda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn bảng cha trước bảng con.",
+      "level2": "`Phai` và `KetQua` nhận `1` hoặc `0`.",
+      "solution": "Chèn mỗi bảng >= 1 dòng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập dữ liệu tuân thủ FK.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn `DOIBONG`, `CAUTHU`.",
+        "Chèn `THIDAU`, `PENELTY`."
+      ],
+      "commonMistakes": [
+        "Chèn `PENELTY` trước `CAUTHU`."
+      ],
+      "lookupKeywords": [
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "DOIBONG",
+          "pk": [
+            "MaDoi"
+          ]
+        },
+        {
+          "name": "CAUTHU",
+          "pk": [
+            "MaCauThu"
+          ]
+        },
+        {
+          "name": "THIDAU",
+          "pk": [
+            "MaDoi",
+            "NgayThiDau"
+          ]
+        },
+        {
+          "name": "PENELTY",
+          "pk": [
+            "MaPhat"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlbd-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "case-when",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 0.5,
+    "title": "B.1 — Cầu thủ từ 35 tuổi trở lên",
+    "prompt": "Đưa ra thông tin các cầu thủ từ `35` tuổi trở lên: `TenCauThu`, `NgaySinh`, `NoiSinh`, `Phai` (hiển thị `'Nam'` nếu `1`, `'Nữ'` nếu `0`). *(Mốc năm tham chiếu: 2026)*.",
+    "datasetId": "qlbongda-exam-synthetic",
+    "datasetName": "QLBongDa (Đề thi 4 bảng — Synthetic)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT TenCauThu, NgaySinh, NoiSinh,\n       CASE WHEN Phai = 1 THEN 'Nam' ELSE 'Nữ' END AS Phai\nFROM CAUTHU\nWHERE TIMESTAMPDIFF(YEAR, NgaySinh, '2026-12-03') >= 35;",
+    "testCaseIds": [
+      "tc-qlbongda-exam-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlbd-b1-r1",
+        "criterion": "Dùng CASE WHEN Phai = 1 THEN 'Nam' ELSE 'Nữ' END."
+      },
+      {
+        "id": "sample-qlbd-b1-r2",
+        "criterion": "Tính tuổi >= 35."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLBongDa (Schema 4 bảng)",
+      "year": null,
+      "shift": "sample-qlbongda",
+      "questionNumber": "B.1",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic). Dùng mốc '2026-12-03' ổn định.",
+      "materialId": "lab-sample-qlbongda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CASE WHEN` chuyển `Phai` thành `'Nam'`/`'Nữ'`.",
+      "level2": "Tính tuổi bằng `TIMESTAMPDIFF(YEAR, NgaySinh, '2026-12-03') >= 35`.",
+      "solution": "SELECT 4 cột với `CASE WHEN` và lọc tuổi >= 35."
+    },
+    "openBookGuide": {
+      "patternSummary": "Chuyển giá trị bit sang nhãn chữ bằng `CASE WHEN`.",
+      "patternIds": [
+        "conditional-aggregation",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn `TenCauThu, NgaySinh, NoiSinh`.",
+        "Dùng `CASE WHEN Phai = 1 THEN 'Nam' ELSE 'Nữ' END`.",
+        "Lọc tuổi `>= 35`."
+      ],
+      "commonMistakes": [
+        "Hiển thị `1`/`0` thay vì `'Nam'`/`'Nữ'`."
+      ],
+      "lookupKeywords": [
+        "case-when",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlbd-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "count-distinct",
+      "case-when"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 0.5,
+    "title": "B.2 — Thống kê cầu thủ theo loại thẻ phạt năm 2019",
+    "prompt": "Thống kê số cầu thủ theo loại thẻ phạt trong năm `2019`: `LoaiThe` (hiển thị `'đỏ'` cho `'D'`, `'vàng'` cho `'V'`), `SoLuongCauThu`, `TongTienPhat`.",
+    "datasetId": "qlbongda-exam-synthetic",
+    "datasetName": "QLBongDa (Đề thi 4 bảng — Synthetic)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT CASE WHEN LoaiThe = 'D' THEN 'đỏ' ELSE 'vàng' END AS LoaiThe,\n       COUNT(DISTINCT MaCT) AS SoLuongCauThu,\n       SUM(TienPhat) AS TongTienPhat\nFROM PENELTY\nWHERE YEAR(NgayPhat) = 2019\nGROUP BY LoaiThe;",
+    "testCaseIds": [
+      "tc-qlbongda-exam-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlbd-b2-r1",
+        "criterion": "Dùng COUNT(DISTINCT MaCT) để không đếm trùng cầu thủ bị 2 thẻ cùng loại."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLBongDa (Schema 4 bảng)",
+      "year": null,
+      "shift": "sample-qlbongda",
+      "questionNumber": "B.2",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-sample-qlbongda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Lọc `YEAR(NgayPhat) = 2019`, `GROUP BY LoaiThe`.",
+      "level2": "Dùng `COUNT(DISTINCT MaCT)`.",
+      "solution": "Dùng `CASE WHEN` hiển thị `'đỏ'`/`'vàng'`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê không đếm trùng (`COUNT(DISTINCT)`) kết hợp `CASE WHEN`.",
+      "patternIds": [
+        "group-by-having",
+        "conditional-aggregation"
+      ],
+      "stepByStep": [
+        "Lọc `YEAR(NgayPhat) = 2019`.",
+        "Nhóm theo `LoaiThe`.",
+        "Dùng `COUNT(DISTINCT MaCT)` và `SUM(TienPhat)`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(*)` làm đếm trùng cầu thủ nhận nhiều thẻ."
+      ],
+      "lookupKeywords": [
+        "count-distinct",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlbd-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.3 — Cầu thủ phạt thẻ đỏ nhiều nhất năm 2019",
+    "prompt": "Hiển thị danh sách cầu thủ (`TenCauThu`, `Phai` hiển thị `'Nam'`/`'Nữ'`, `NgaySinh`, `NoiSinh`) có số lần phạt thẻ đỏ (`LoaiThe = 'D'`) nhiều nhất năm `2019`.",
+    "datasetId": "qlbongda-exam-synthetic",
+    "datasetName": "QLBongDa (Đề thi 4 bảng — Synthetic)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT ct.TenCauThu,\n       CASE WHEN ct.Phai = 1 THEN 'Nam' ELSE 'Nữ' END AS Phai,\n       ct.NgaySinh, ct.NoiSinh\nFROM CAUTHU ct\nJOIN PENELTY p ON ct.MaCauThu = p.MaCT\nWHERE p.LoaiThe = 'D' AND YEAR(p.NgayPhat) = 2019\nGROUP BY ct.MaCauThu, ct.TenCauThu, ct.Phai, ct.NgaySinh, ct.NoiSinh\nHAVING COUNT(p.MaPhat) = (\n  SELECT MAX(t.SoThe) FROM (\n    SELECT COUNT(p2.MaPhat) AS SoThe\n    FROM PENELTY p2\n    WHERE p2.LoaiThe = 'D' AND YEAR(p2.NgayPhat) = 2019\n    GROUP BY p2.MaCT\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlbongda-exam-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlbd-b3-r1",
+        "criterion": "Lọc LoaiThe = 'D' và YEAR(NgayPhat) = 2019."
+      },
+      {
+        "id": "sample-qlbd-b3-r2",
+        "criterion": "Dùng HAVING = (SELECT MAX(...))."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLBongDa (Schema 4 bảng)",
+      "year": null,
+      "shift": "sample-qlbongda",
+      "questionNumber": "B.3",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-sample-qlbongda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `CAUTHU` và `PENELTY`, lọc thẻ `'D'` năm `2019`.",
+      "level2": "Dùng `HAVING = MAX` xử lý đồng hạng.",
+      "solution": "Nhóm theo cầu thủ và so sánh số thẻ đỏ với `MAX`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Top N đồng hạng trên bảng phạt.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `CAUTHU` và `PENELTY`.",
+        "Lọc `LoaiThe = 'D'` và `YEAR(NgayPhat) = 2019`.",
+        "Dùng `HAVING = MAX`."
+      ],
+      "commonMistakes": [
+        "Quên điều kiện năm `2019` trong subquery `MAX`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlbd-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.4 — Đội có tổng hiệu số bé nhất năm 2020",
+    "prompt": "Hiển thị danh sách các Đội (`MaDoi`, `TenDoi`, `TongHieuSo`) có tổng hiệu số bé nhất vào năm `2020`.",
+    "datasetId": "qlbongda-exam-synthetic",
+    "datasetName": "QLBongDa (Đề thi 4 bảng — Synthetic)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT db.MaDoi, db.TenDoi, SUM(td.HieuSo) AS TongHieuSo\nFROM DOIBONG db\nJOIN THIDAU td ON db.MaDoi = td.MaDoi\nWHERE YEAR(td.NgayThiDau) = 2020\nGROUP BY db.MaDoi, db.TenDoi\nHAVING SUM(td.HieuSo) = (\n  SELECT MIN(t.HS) FROM (\n    SELECT SUM(td2.HieuSo) AS HS\n    FROM THIDAU td2\n    WHERE YEAR(td2.NgayThiDau) = 2020\n    GROUP BY td2.MaDoi\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlbongda-exam-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlbd-b4-r1",
+        "criterion": "Lọc YEAR(td.NgayThiDau) = 2020."
+      },
+      {
+        "id": "sample-qlbd-b4-r2",
+        "criterion": "Dùng HAVING SUM(td.HieuSo) = (SELECT MIN(...))."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLBongDa (Schema 4 bảng)",
+      "year": null,
+      "shift": "sample-qlbongda",
+      "questionNumber": "B.4",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-sample-qlbongda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `DOIBONG` và `THIDAU`, lọc năm `2020`.",
+      "level2": "Dùng `HAVING = (SELECT MIN(...))`.",
+      "solution": "Tính `SUM(td.HieuSo)` theo từng đội và lấy đội có tổng nhỏ nhất."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm giá trị nhỏ nhất theo nhóm có xử lý đồng hạng.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `DOIBONG` và `THIDAU`.",
+        "Lọc năm `2020`.",
+        "Dùng `HAVING SUM(HieuSo) = MIN`."
+      ],
+      "commonMistakes": [
+        "Dùng `MIN(HieuSo)` từng trận thay vì `SUM(HieuSo)` cả năm."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlbd-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "left-join",
+      "top-n",
+      "case-when"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.5 — Đội bóng trẻ (NamTL > 1990) có số lần thắng ít nhất",
+    "prompt": "Đưa ra các Đội bóng trẻ có năm thành lập sau năm `1990` (`NamTL > 1990`), có số lần thắng ít nhất (`KetQua = 1`). *(Bao gồm đội chưa thắng trận nào)*.",
+    "datasetId": "qlbongda-exam-synthetic",
+    "datasetName": "QLBongDa (Đề thi 4 bảng — Synthetic)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT db.MaDoi, db.TenDoi, SUM(CASE WHEN td.KetQua = 1 THEN 1 ELSE 0 END) AS SoLanThang\nFROM DOIBONG db\nLEFT JOIN THIDAU td ON db.MaDoi = td.MaDoi\nWHERE db.NamTL > 1990\nGROUP BY db.MaDoi, db.TenDoi\nHAVING SUM(CASE WHEN td.KetQua = 1 THEN 1 ELSE 0 END) = (\n  SELECT MIN(t.SoThang) FROM (\n    SELECT SUM(CASE WHEN td2.KetQua = 1 THEN 1 ELSE 0 END) AS SoThang\n    FROM DOIBONG db2\n    LEFT JOIN THIDAU td2 ON db2.MaDoi = td2.MaDoi\n    WHERE db2.NamTL > 1990\n    GROUP BY db2.MaDoi\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlbongda-exam-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlbd-b5-r1",
+        "criterion": "Dùng LEFT JOIN THIDAU và SUM(CASE WHEN KetQua = 1 THEN 1 ELSE 0 END)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLBongDa (Schema 4 bảng)",
+      "year": null,
+      "shift": "sample-qlbongda",
+      "questionNumber": "B.5",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-sample-qlbongda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `LEFT JOIN THIDAU` để giữ cả đội thắng 0 trận.",
+      "level2": "Dùng `SUM(CASE WHEN KetQua = 1 THEN 1 ELSE 0 END)`.",
+      "solution": "Lọc `NamTL > 1990` ở cả truy vấn ngoài và subquery `MIN`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm có điều kiện trên nhóm kết hợp `LEFT JOIN` và `MIN`.",
+      "patternIds": [
+        "conditional-aggregation",
+        "top-n-ties"
+      ],
+      "stepByStep": [
+        "`LEFT JOIN THIDAU` với `DOIBONG`.",
+        "Lọc `NamTL > 1990`.",
+        "Đếm số trận thắng bằng `SUM(CASE WHEN ...)` và lấy `MIN`."
+      ],
+      "commonMistakes": [
+        "Dùng `WHERE td.KetQua = 1` làm mất đội chưa thắng trận nào."
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "case-when"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlbd-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "trigger"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.6 — Ràng buộc LoaiThe ('D'/'V') & NgayThiDau <= CURDATE()",
+    "prompt": "Tạo các Rule: (a) Kiểm tra `LoaiThe` chỉ có thể là `'D'` hoặc `'V'` (0.5đ); (b) Kiểm tra `NgayThiDau` không quá ngày hiện tại (0.5đ). *(MySQL 8.4: dùng `CHECK` cho `LoaiThe` và Trigger `BEFORE INSERT` cho `NgayThiDau <= CURDATE()`)*.",
+    "datasetId": "qlbongda-exam-synthetic",
+    "datasetName": "QLBongDa (Đề thi 4 bảng — Synthetic)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE PENELTY ADD CONSTRAINT chk_pen_loaithe CHECK (LoaiThe IN ('D', 'V'));\nDELIMITER //\nCREATE TRIGGER trg_thidau_ngay BEFORE INSERT ON THIDAU\nFOR EACH ROW\nBEGIN\n  IF NEW.NgayThiDau > CURDATE() THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ngày thi đấu không được quá ngày hiện tại';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-exam-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlbd-b6-r1",
+        "criterion": "CHECK (LoaiThe IN ('D', 'V'))."
+      },
+      {
+        "id": "sample-qlbd-b6-r2",
+        "criterion": "Trigger BEFORE INSERT ON THIDAU kiểm tra NEW.NgayThiDau > CURDATE()."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLBongDa (Schema 4 bảng)",
+      "year": null,
+      "shift": "sample-qlbongda",
+      "questionNumber": "B.6",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlbongda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CHECK` cho `LoaiThe` và Trigger cho `NgayThiDau <= CURDATE()`.",
+      "level2": "Dùng `SIGNAL SQLSTATE '45000'`.",
+      "solution": "Kết hợp `CHECK` và `BEFORE INSERT` Trigger."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc tĩnh dùng `CHECK`, ràng buộc động với `CURDATE()` dùng Trigger.",
+      "patternIds": [
+        "business-rule-check",
+        "create-trigger"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK (LoaiThe IN ('D', 'V'))` trên `PENELTY`.",
+        "Tạo Trigger `BEFORE INSERT ON THIDAU` chặn `NEW.NgayThiDau > CURDATE()`."
+      ],
+      "commonMistakes": [
+        "Dùng `CURDATE()` trong `CHECK` gây lỗi MySQL 3814."
+      ],
+      "lookupKeywords": [
+        "trigger",
+        "curdate"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "THIDAU",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Ngày thi đấu quá khứ hợp lệ",
+          "sql": "INSERT INTO THIDAU VALUES ('HN','2020-08-10',1,1);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Ngày thi đấu tương lai bị chặn",
+          "sql": "INSERT INTO THIDAU VALUES ('HN','2099-01-01',1,1);",
+          "expectSuccess": false,
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlda-a1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.0,
+    "title": "A.1 — Tạo cấu trúc 4 bảng QLDA",
+    "prompt": "Tạo cấu trúc 4 bảng `CHUCVU`, `NHANVIEN`, `DUAN`, `PHANCONG` với đầy đủ khóa chính và khóa ngoại.",
+    "datasetId": "qlduan-20212-empty",
+    "datasetName": "QLDA (Đề mẫu)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE CHUCVU (MACHUCVU VARCHAR(10) PRIMARY KEY, TENCHUCVU VARCHAR(50) NOT NULL, LUONGNC INT NOT NULL);\nCREATE TABLE NHANVIEN (MANV VARCHAR(15) PRIMARY KEY, HOTENNV VARCHAR(60) NOT NULL, NGAYSINH DATE NOT NULL, GIOITINH VARCHAR(10) NOT NULL, MACHUCVU VARCHAR(10) NOT NULL, CONSTRAINT fk_nv_cv FOREIGN KEY (MACHUCVU) REFERENCES CHUCVU(MACHUCVU));\nCREATE TABLE DUAN (MADUAN VARCHAR(15) PRIMARY KEY, TENDUAN VARCHAR(100) NOT NULL, KINHPHI INT NOT NULL, TGBD DATE NOT NULL, TGKT DATE NOT NULL);\nCREATE TABLE PHANCONG (MADUAN VARCHAR(15) NOT NULL, MANV VARCHAR(15) NOT NULL, SONGAYCONG INT NOT NULL, PRIMARY KEY (MADUAN, MANV), CONSTRAINT fk_pc_da FOREIGN KEY (MADUAN) REFERENCES DUAN(MADUAN), CONSTRAINT fk_pc_nv FOREIGN KEY (MANV) REFERENCES NHANVIEN(MANV));",
+    "testCaseIds": [
+      "tc-qlduan-20212-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlda-a1-r1",
+        "criterion": "Tạo CHUCVU, DUAN trước; NHANVIEN, PHANCONG sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLDA",
+      "year": null,
+      "shift": "sample-qlda",
+      "questionNumber": "A.1",
+      "isSynthetic": false,
+      "note": "50 phút, được phép sử dụng tài liệu.",
+      "materialId": "lab-sample-qlda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "Đủ PK đơn/kép và 3 FK.",
+      "solution": "Tạo 4 bảng `QLDA`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 4 bảng dự án.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `CHUCVU`, `DUAN`.",
+        "Tạo `NHANVIEN`, `PHANCONG`."
+      ],
+      "commonMistakes": [
+        "Sai thứ tự tạo bảng."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "CHUCVU",
+          "pk": [
+            "MACHUCVU"
+          ],
+          "columns": [
+            {
+              "name": "MACHUCVU",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENCHUCVU",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "LUONGNC",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MANV"
+          ],
+          "columns": [
+            {
+              "name": "MANV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "HOTENNV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NGAYSINH",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "GIOITINH",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MACHUCVU",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MACHUCVU",
+              "refTable": "CHUCVU",
+              "refColumn": "MACHUCVU"
+            }
+          ]
+        },
+        {
+          "name": "DUAN",
+          "pk": [
+            "MADUAN"
+          ],
+          "columns": [
+            {
+              "name": "MADUAN",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENDUAN",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "KINHPHI",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "TGBD",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "TGKT",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PHANCONG",
+          "pk": [
+            "MADUAN",
+            "MANV"
+          ],
+          "columns": [
+            {
+              "name": "MADUAN",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MANV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SONGAYCONG",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MADUAN",
+              "refTable": "DUAN",
+              "refColumn": "MADUAN"
+            },
+            {
+              "column": "MANV",
+              "refTable": "NHANVIEN",
+              "refColumn": "MANV"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlda-a2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.0,
+    "title": "A.2 — Nhập dữ liệu mỗi bảng ít nhất 2 bản ghi",
+    "prompt": "Nhập dữ liệu vào 4 bảng `CHUCVU`, `NHANVIEN`, `DUAN`, `PHANCONG`, mỗi bảng ít nhất `2` bản ghi.",
+    "datasetId": "qlduan-20212-schema-only",
+    "datasetName": "QLDA (Đề mẫu)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO CHUCVU VALUES ('CN','Chủ nhiệm',750), ('TV','Thành viên',450);\nINSERT INTO NHANVIEN VALUES ('GC.0001','Nguyễn Văn Nam','1978-02-15','Nam','CN'), ('GV.0001','Lưu Thành Long','1985-01-10','Nam','TV');\nINSERT INTO DUAN VALUES ('CB.001','Quốc lộ 1A - Ninh Bình',50000,'2015-01-01','2018-01-01'), ('CT.001','Thông tin CSVC',2300,'2018-12-12','2019-12-12');\nINSERT INTO PHANCONG VALUES ('CB.001','GC.0001',120), ('CB.001','GV.0001',150);",
+    "testCaseIds": [
+      "tc-qlduan-20212-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlda-a2-r1",
+        "criterion": "Mỗi bảng ít nhất 2 bản ghi hợp lệ."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLDA",
+      "year": null,
+      "shift": "sample-qlda",
+      "questionNumber": "A.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlda",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn tối thiểu 2 dòng mỗi bảng theo đúng thứ tự FK.",
+      "level2": "Dùng `'YYYY-MM-DD'`.",
+      "solution": "Chèn 2 dòng/bảng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập tối thiểu 2 bản ghi mỗi bảng.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn 2 dòng `CHUCVU`, 2 dòng `DUAN`.",
+        "Chèn 2 dòng `NHANVIEN`, 2 dòng `PHANCONG`."
+      ],
+      "commonMistakes": [
+        "Chỉ chèn 1 dòng mỗi bảng."
+      ],
+      "lookupKeywords": [
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 2,
+      "tables": [
+        {
+          "name": "CHUCVU",
+          "pk": [
+            "MACHUCVU"
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MANV"
+          ]
+        },
+        {
+          "name": "DUAN",
+          "pk": [
+            "MADUAN"
+          ]
+        },
+        {
+          "name": "PHANCONG",
+          "pk": [
+            "MADUAN",
+            "MANV"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlda-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 0.5,
+    "title": "B.1 — Nhân viên có lương từ 500 đến 800",
+    "prompt": "Đưa ra danh sách các nhân viên (`MANV`, `HOTENNV`, `TENCHUCVU`) có lương (`LUONGNC`) từ `500` đến `800`.",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QLDA (Đề mẫu)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV, cv.TENCHUCVU\nFROM NHANVIEN nv\nJOIN CHUCVU cv ON nv.MACHUCVU = cv.MACHUCVU\nWHERE cv.LUONGNC BETWEEN 500 AND 800;",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlda-b1-r1",
+        "criterion": "JOIN NHANVIEN với CHUCVU và lọc LUONGNC BETWEEN 500 AND 800."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLDA",
+      "year": null,
+      "shift": "sample-qlda",
+      "questionNumber": "B.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `NHANVIEN` và `CHUCVU`.",
+      "level2": "Lọc `cv.LUONGNC BETWEEN 500 AND 800`.",
+      "solution": "SELECT 3 cột và lọc `BETWEEN`."
+    },
+    "openBookGuide": {
+      "patternSummary": "JOIN 2 bảng và lọc khoảng lương.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN` với `CHUCVU`.",
+        "Lọc `LUONGNC BETWEEN 500 AND 800`."
+      ],
+      "commonMistakes": [
+        "Quên JOIN `CHUCVU`."
+      ],
+      "lookupKeywords": [
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlda-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.2 — Nhân viên tham gia dự án kết thúc 2018..2020 (Self-Check)",
+    "prompt": "Đưa ra thông tin nhân viên (`MANV`, `HOTENNV`, `địa chỉ`, số dự án thực hiện, tổng số ngày công, tổng tiền = `TongSoNgayCong * LUONGNC`) trong khoảng từ năm `2018` đến `2020` (`YEAR(TGKT) BETWEEN 2018 AND 2020`). *(Ghi chú: bảng `NHANVIEN` trang 2 trong tài liệu gốc không có cột `địa chỉ`, nên câu này dùng Self-Check và bỏ cột địa chỉ trong truy vấn mẫu)*.",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QLDA (Đề mẫu)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV,\n       COUNT(da.MADUAN) AS SoDuAn,\n       SUM(pc.SONGAYCONG) AS TongNgayCong,\n       SUM(pc.SONGAYCONG * cv.LUONGNC) AS TongTien\nFROM NHANVIEN nv\nJOIN CHUCVU cv ON nv.MACHUCVU = cv.MACHUCVU\nJOIN PHANCONG pc ON nv.MANV = pc.MANV\nJOIN DUAN da ON pc.MADUAN = da.MADUAN\nWHERE YEAR(da.TGKT) BETWEEN 2018 AND 2020\nGROUP BY nv.MANV, nv.HOTENNV;",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlda-b2-r1",
+        "criterion": "JOIN 4 bảng, lọc YEAR(da.TGKT) BETWEEN 2018 AND 2020."
+      },
+      {
+        "id": "sample-qlda-b2-r2",
+        "criterion": "Ghi nhận bảng NHANVIEN trang 2 không có cột địa chỉ."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLDA",
+      "year": null,
+      "shift": "sample-qlda",
+      "questionNumber": "B.2",
+      "isSynthetic": false,
+      "note": "Đề gốc QLDA.pdf thiếu cột địa chỉ ở bảng NHANVIEN (trang 2); chuyển Self-Check đối chiếu minh bạch, không tự bịa dữ kiện.",
+      "materialId": "lab-sample-qlda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng và lọc `YEAR(TGKT) BETWEEN 2018 AND 2020`.",
+      "level2": "Nhóm theo nhân viên.",
+      "solution": "GROUP BY `nv.MANV, nv.HOTENNV`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê theo nhân viên trong khoảng năm kết thúc.",
+      "patternIds": [
+        "inner-join",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 4 bảng.",
+        "Lọc `YEAR(da.TGKT) BETWEEN 2018 AND 2020`.",
+        "Nhóm theo nhân viên."
+      ],
+      "commonMistakes": [
+        "Lỗi cột nếu chọn `DiaChi` không tồn tại trong bảng trang 2."
+      ],
+      "lookupKeywords": [
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Self-Check: không thể kiểm chứng tự động trực tiếp trên MySQL sandbox."
+    },
+    "discrepancyNote": "Đề gốc QLDA.pdf trang 1 yêu cầu cột địa chỉ nhưng lược đồ NHANVIEN trang 2 chỉ có (MANV, HOTENNV, NGAYSINH, GIOITINH, MACHUCVU). Câu hỏi dùng Self-Check và lược bỏ cột địa chỉ trong truy vấn mẫu để chạy hợp lệ trên MySQL 8.4."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlda-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "left-join",
+      "group-by",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 0.5,
+    "title": "B.3 — Dự án kết thúc trước 16/7/2020",
+    "prompt": "Đưa ra danh sách các dự án (`MADUAN`, `TENDUAN`, `TGBD`, `TGKT`, `KINHPHI`, số nhân viên tham gia, tổng số ngày công) kết thúc trước ngày `16/7/2020`.",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QLDA (Đề mẫu)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT da.MADUAN, da.TENDUAN, da.TGBD, da.TGKT, da.KINHPHI,\n       COUNT(pc.MANV) AS SoNV,\n       COALESCE(SUM(pc.SONGAYCONG), 0) AS TongNgayCong\nFROM DUAN da\nLEFT JOIN PHANCONG pc ON da.MADUAN = pc.MADUAN\nWHERE da.TGKT < '2020-07-16'\nGROUP BY da.MADUAN, da.TENDUAN, da.TGBD, da.TGKT, da.KINHPHI;",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlda-b3-r1",
+        "criterion": "Dùng LEFT JOIN PHANCONG để không bỏ sót dự án chưa phân công nhân viên."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLDA",
+      "year": null,
+      "shift": "sample-qlda",
+      "questionNumber": "B.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `LEFT JOIN PHANCONG` và lọc `da.TGKT < '2020-07-16'`.",
+      "level2": "Nhóm theo 5 cột của `DUAN`.",
+      "solution": "LEFT JOIN `PHANCONG` và `GROUP BY`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê dự án với `LEFT JOIN` và lọc mốc ngày.",
+      "patternIds": [
+        "left-join-null",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "`LEFT JOIN PHANCONG` với `DUAN`.",
+        "Lọc `da.TGKT < '2020-07-16'`.",
+        "Nhóm theo thông tin dự án."
+      ],
+      "commonMistakes": [
+        "Dùng `INNER JOIN` làm mất dự án chưa có nhân viên."
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlda-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.4 — Nhân viên thành tiền cao nhất dự án 'Cao tốc Hải Phòng'",
+    "prompt": "Hiện những nhân viên có Thành tiền cao nhất (`MANV`, `HOTENNV`, `TENCHUCVU`, `LUONGNC`, `SONGAYCONG`, `ThanhTien = SONGAYCONG * LUONGNC`) đã thực hiện dự án `'Cao tốc Hải Phòng'`.",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QLDA (Đề mẫu)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV, cv.TENCHUCVU, cv.LUONGNC, pc.SONGAYCONG,\n       (pc.SONGAYCONG * cv.LUONGNC) AS ThanhTien\nFROM NHANVIEN nv\nJOIN CHUCVU cv ON nv.MACHUCVU = cv.MACHUCVU\nJOIN PHANCONG pc ON nv.MANV = pc.MANV\nJOIN DUAN da ON pc.MADUAN = da.MADUAN\nWHERE da.TENDUAN = 'Cao tốc Hải Phòng'\n  AND (pc.SONGAYCONG * cv.LUONGNC) = (\n    SELECT MAX(pc2.SONGAYCONG * cv2.LUONGNC)\n    FROM NHANVIEN nv2\n    JOIN CHUCVU cv2 ON nv2.MACHUCVU = cv2.MACHUCVU\n    JOIN PHANCONG pc2 ON nv2.MANV = pc2.MANV\n    JOIN DUAN da2 ON pc2.MADUAN = da2.MADUAN\n    WHERE da2.TENDUAN = 'Cao tốc Hải Phòng'\n  );",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlda-b4-r1",
+        "criterion": "Lọc da.TENDUAN = 'Cao tốc Hải Phòng'."
+      },
+      {
+        "id": "sample-qlda-b4-r2",
+        "criterion": "So sánh ThanhTien = (SELECT MAX(...))."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLDA",
+      "year": null,
+      "shift": "sample-qlda",
+      "questionNumber": "B.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng, lọc `TENDUAN = 'Cao tốc Hải Phòng'`.",
+      "level2": "So sánh `pc.SONGAYCONG * cv.LUONGNC = (SELECT MAX(...))`.",
+      "solution": "Tìm nhân viên có thành tiền cao nhất trong dự án."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm giá trị lớn nhất trong một tập lọc cụ thể.",
+      "patternIds": [
+        "top-n-ties",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN 4 bảng.",
+        "Lọc `TENDUAN = 'Cao tốc Hải Phòng'`.",
+        "So sánh với `MAX` từ subquery."
+      ],
+      "commonMistakes": [
+        "Quên lọc tên dự án trong subquery `MAX`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlda-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "relational-division"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.5 — Nhân viên tham gia tất cả dự án",
+    "prompt": "Đưa ra danh sách nhân viên tham gia **tất cả** dự án (`MANV`, `HOTENNV`).",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QLDA (Đề mẫu)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV\nFROM NHANVIEN nv\nJOIN PHANCONG pc ON nv.MANV = pc.MANV\nGROUP BY nv.MANV, nv.HOTENNV\nHAVING COUNT(DISTINCT pc.MADUAN) = (SELECT COUNT(*) FROM DUAN);",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlda-b5-r1",
+        "criterion": "Phép chia SQL: COUNT(DISTINCT pc.MADUAN) = (SELECT COUNT(*) FROM DUAN)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLDA",
+      "year": null,
+      "shift": "sample-qlda",
+      "questionNumber": "B.5",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng phép chia SQL với `COUNT(DISTINCT pc.MADUAN)`.",
+      "level2": "So sánh với `(SELECT COUNT(*) FROM DUAN)`.",
+      "solution": "GROUP BY `nv.MANV, nv.HOTENNV` + `HAVING`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Phép chia SQL chuẩn.",
+      "patternIds": [
+        "relational-division"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN` và `PHANCONG`.",
+        "Nhóm theo nhân viên.",
+        "So sánh `COUNT(DISTINCT pc.MADUAN) = (SELECT COUNT(*) FROM DUAN)`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(*)` thay vì `COUNT(DISTINCT pc.MADUAN)`."
+      ],
+      "lookupKeywords": [
+        "relational-division"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlda-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.6 — Ràng buộc ngày sinh < 30/12/1995 & TGKT >= TGBD + 6 tháng",
+    "prompt": "Tạo các Rule: (a) Kiểm tra `NGAYSINH` nhân viên trước `'1995-12-30'` (0.5đ); (b) Kiểm tra `TGKT` phải lớn hơn hoặc bằng `TGBD` ít nhất `6` tháng (0.5đ).",
+    "datasetId": "qlduan-20212-schema-only",
+    "datasetName": "QLDA (Đề mẫu)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE NHANVIEN ADD CONSTRAINT chk_nv_ns CHECK (NGAYSINH < '1995-12-30');\nALTER TABLE DUAN ADD CONSTRAINT chk_da_6m CHECK (TGKT >= DATE_ADD(TGBD, INTERVAL 6 MONTH));",
+    "testCaseIds": [
+      "tc-qlduan-20212-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlda-b6-r1",
+        "criterion": "CHECK (NGAYSINH < '1995-12-30')."
+      },
+      {
+        "id": "sample-qlda-b6-r2",
+        "criterion": "CHECK (TGKT >= DATE_ADD(TGBD, INTERVAL 6 MONTH))."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLDA",
+      "year": null,
+      "shift": "sample-qlda",
+      "questionNumber": "B.6",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlda",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `DATE_ADD(TGBD, INTERVAL 6 MONTH)` trong `CHECK`.",
+      "level2": "Định dạng ngày `'1995-12-30'`.",
+      "solution": "Hai lệnh `ALTER TABLE ... ADD CONSTRAINT ... CHECK (...)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc mốc ngày cố định và khoảng tháng `INTERVAL 6 MONTH`.",
+      "patternIds": [
+        "check-constraint",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK` trên `NHANVIEN`.",
+        "Thêm `CHECK` trên `DUAN`."
+      ],
+      "commonMistakes": [
+        "Dùng `'30/12/1995'` sai định dạng MySQL."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "DUAN",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "TGKT = TGBD + 6 tháng hợp lệ",
+          "sql": "INSERT INTO DUAN VALUES ('D1','Test',1000,'2020-01-01','2020-07-01');",
+          "expectSuccess": true
+        },
+        {
+          "label": "TGKT < TGBD + 6 tháng bị chặn",
+          "sql": "INSERT INTO DUAN VALUES ('D2','Test2',1000,'2020-01-01','2020-06-01');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlkh-a1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.5,
+    "title": "A.1 — Tạo cấu trúc 4 bảng QLKhachHang",
+    "prompt": "Tạo cấu trúc 4 bảng `KHACHHANG`, `SANPHAM`, `HOADON`, `CTHOADON` với đầy đủ khóa chính và khóa ngoại.",
+    "datasetId": "qlkhachhang-empty",
+    "datasetName": "QLKhachHang (Đề mẫu)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE KHACHHANG (MAKH VARCHAR(10) PRIMARY KEY, HOTEN VARCHAR(50) NOT NULL, DCHI VARCHAR(100) NOT NULL, SODT VARCHAR(15) NOT NULL, NGSINH DATE NOT NULL);\nCREATE TABLE SANPHAM (MASP VARCHAR(20) PRIMARY KEY, TENSP VARCHAR(80) NOT NULL, DVT VARCHAR(20) NOT NULL, NUOCSX VARCHAR(30) NOT NULL, DONGIA INT NOT NULL);\nCREATE TABLE HOADON (SOHD INT PRIMARY KEY, NGAYHD DATE NOT NULL, MAKH VARCHAR(10) NOT NULL, CONSTRAINT fk_hd_kh FOREIGN KEY (MAKH) REFERENCES KHACHHANG(MAKH));\nCREATE TABLE CTHOADON (SOHD INT NOT NULL, MASP VARCHAR(20) NOT NULL, SL INT NOT NULL, PRIMARY KEY (SOHD, MASP), CONSTRAINT fk_cthd_hd FOREIGN KEY (SOHD) REFERENCES HOADON(SOHD), CONSTRAINT fk_cthd_sp FOREIGN KEY (MASP) REFERENCES SANPHAM(MASP));",
+    "testCaseIds": [
+      "tc-qlkh-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlkh-a1-r1",
+        "criterion": "Tạo KHACHHANG, SANPHAM trước; HOADON và CTHOADON sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLKhachHang",
+      "year": null,
+      "shift": "sample-qlkhachhang",
+      "questionNumber": "A.1",
+      "isSynthetic": false,
+      "note": "50 phút, được phép sử dụng tài liệu.",
+      "materialId": "lab-sample-qlkhachhang",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "Đủ PK đơn/kép và 3 FK.",
+      "solution": "Tạo 4 bảng `QLKhachHang`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 4 bảng bán hàng.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `KHACHHANG`, `SANPHAM`.",
+        "Tạo `HOADON`, `CTHOADON`."
+      ],
+      "commonMistakes": [
+        "Sai thứ tự tạo bảng."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "KHACHHANG",
+          "pk": [
+            "MAKH"
+          ],
+          "columns": [
+            {
+              "name": "MAKH",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "HOTEN",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "DCHI",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SODT",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NGSINH",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SANPHAM",
+          "pk": [
+            "MASP"
+          ],
+          "columns": [
+            {
+              "name": "MASP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENSP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "DVT",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NUOCSX",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "DONGIA",
+              "compatTypes": [
+                "int",
+                "integer",
+                "decimal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HOADON",
+          "pk": [
+            "SOHD"
+          ],
+          "columns": [
+            {
+              "name": "SOHD",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "NGAYHD",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "MAKH",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MAKH",
+              "refTable": "KHACHHANG",
+              "refColumn": "MAKH"
+            }
+          ]
+        },
+        {
+          "name": "CTHOADON",
+          "pk": [
+            "SOHD",
+            "MASP"
+          ],
+          "columns": [
+            {
+              "name": "SOHD",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "MASP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SL",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "SOHD",
+              "refTable": "HOADON",
+              "refColumn": "SOHD"
+            },
+            {
+              "column": "MASP",
+              "refTable": "SANPHAM",
+              "refColumn": "MASP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlkh-a2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.5,
+    "title": "A.2 — Nhập dữ liệu mỗi bảng ít nhất 3 bản ghi",
+    "prompt": "Nhập dữ liệu vào 4 bảng `KHACHHANG`, `SANPHAM`, `HOADON`, `CTHOADON`, mỗi bảng ít nhất `3` bản ghi.",
+    "datasetId": "qlkhachhang-schema-only",
+    "datasetName": "QLKhachHang (Đề mẫu)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO KHACHHANG VALUES ('HDG.001','Đào Duy Thịnh','Võ Nguyên Giáp','0915962468','1984-11-13'), ('HDG.002','Phạm Thanh Bình','Trần Nguyên Hãn','0944639886','1986-01-27'), ('HNI.001','Nguyễn Thu Hà','Định Công','01696966456','1980-10-15');\nINSERT INTO SANPHAM VALUES ('RUS.BINHNUOC','Bình nước','Chiếc','NGA',80000), ('RUS.BINHHOA','Bình hoa','Chiếc','NGA',150000), ('VNM.MOCTREO','Móc treo','Chiếc','VIỆT NAM',15000);\nINSERT INTO HOADON VALUES (81357,'2017-05-18','HDG.001'), (81359,'2019-05-19','HDG.002'), (81365,'2017-06-18','HNI.001');\nINSERT INTO CTHOADON VALUES (81357,'RUS.BINHNUOC',5), (81359,'RUS.BINHHOA',1), (81365,'VNM.MOCTREO',10);",
+    "testCaseIds": [
+      "tc-qlkh-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlkh-a2-r1",
+        "criterion": "Mỗi bảng ít nhất 3 bản ghi hợp lệ."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLKhachHang",
+      "year": null,
+      "shift": "sample-qlkhachhang",
+      "questionNumber": "A.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlkhachhang",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn tối thiểu 3 dòng mỗi bảng theo đúng thứ tự FK.",
+      "level2": "Dùng `'YYYY-MM-DD'`.",
+      "solution": "Chèn 3 dòng/bảng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập tối thiểu 3 bản ghi mỗi bảng.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn 3 dòng `KHACHHANG`, 3 dòng `SANPHAM`.",
+        "Chèn 3 dòng `HOADON`, 3 dòng `CTHOADON`."
+      ],
+      "commonMistakes": [
+        "Chỉ chèn 1 hoặc 2 dòng."
+      ],
+      "lookupKeywords": [
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 3,
+      "tables": [
+        {
+          "name": "KHACHHANG",
+          "pk": [
+            "MAKH"
+          ]
+        },
+        {
+          "name": "SANPHAM",
+          "pk": [
+            "MASP"
+          ]
+        },
+        {
+          "name": "HOADON",
+          "pk": [
+            "SOHD"
+          ]
+        },
+        {
+          "name": "CTHOADON",
+          "pk": [
+            "SOHD",
+            "MASP"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlkh-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.1 — Sản phẩm và tổng số lượng bán tháng 8/2017",
+    "prompt": "Hiển thị thông tin sản phẩm (`MASP`, `TENSP`), tổng số lượng bán trong tháng `8` năm `2017`.",
+    "datasetId": "qlkhachhang-full",
+    "datasetName": "QLKhachHang (Đề mẫu)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT sp.MASP, sp.TENSP, SUM(ct.SL) AS TongSoLuong\nFROM SANPHAM sp\nJOIN CTHOADON ct ON sp.MASP = ct.MASP\nJOIN HOADON hd ON ct.SOHD = hd.SOHD\nWHERE YEAR(hd.NGAYHD) = 2017 AND MONTH(hd.NGAYHD) = 8\nGROUP BY sp.MASP, sp.TENSP;",
+    "testCaseIds": [
+      "tc-qlkh-full",
+      "tc-qlkh-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlkh-b1-r1",
+        "criterion": "Lọc YEAR(NGAYHD) = 2017 AND MONTH(NGAYHD) = 8."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLKhachHang",
+      "year": null,
+      "shift": "sample-qlkhachhang",
+      "questionNumber": "B.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlkhachhang",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `SANPHAM`, `CTHOADON`, `HOADON`.",
+      "level2": "Lọc tháng 8/2017 và `GROUP BY`.",
+      "solution": "GROUP BY `sp.MASP, sp.TENSP`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê tổng số lượng bán theo tháng.",
+      "patternIds": [
+        "group-by-having",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc tháng 8 năm 2017.",
+        "Tính `SUM(ct.SL)`."
+      ],
+      "commonMistakes": [
+        "Quên `GROUP BY`."
+      ],
+      "lookupKeywords": [
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlkh-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.2 — Hóa đơn trong ngày 19/5/2019",
+    "prompt": "Đưa ra thông tin hóa đơn (`SOHD`, `NGAYHD`, `HOTEN`, `DCHI`, `TongTien`) của các hóa đơn trong ngày `19/5/2019`.",
+    "datasetId": "qlkhachhang-full",
+    "datasetName": "QLKhachHang (Đề mẫu)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT hd.SOHD, hd.NGAYHD, kh.HOTEN, kh.DCHI,\n       SUM(ct.SL * sp.DONGIA) AS TongTien\nFROM HOADON hd\nJOIN KHACHHANG kh ON hd.MAKH = kh.MAKH\nJOIN CTHOADON ct ON hd.SOHD = ct.SOHD\nJOIN SANPHAM sp ON ct.MASP = sp.MASP\nWHERE hd.NGAYHD = '2019-05-19'\nGROUP BY hd.SOHD, hd.NGAYHD, kh.HOTEN, kh.DCHI;",
+    "testCaseIds": [
+      "tc-qlkh-full",
+      "tc-qlkh-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlkh-b2-r1",
+        "criterion": "Lọc hd.NGAYHD = '2019-05-19' và tính SUM(ct.SL * sp.DONGIA)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLKhachHang",
+      "year": null,
+      "shift": "sample-qlkhachhang",
+      "questionNumber": "B.2",
+      "isSynthetic": false,
+      "note": "Adaptation sandbox: ảnh gốc trang 2 in hóa đơn 81359 ngày 19/5/2017; sandbox điều chỉnh sang 2019-05-19 để câu truy vấn ngày 19/5/2019 trả kết quả khác rỗng.",
+      "materialId": "lab-sample-qlkhachhang",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng và lọc `hd.NGAYHD = '2019-05-19'`.",
+      "level2": "Nhóm theo hóa đơn và tính tổng tiền.",
+      "solution": "GROUP BY `hd.SOHD, hd.NGAYHD, kh.HOTEN, kh.DCHI`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tính tổng tiền hóa đơn theo ngày cụ thể.",
+      "patternIds": [
+        "inner-join",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 4 bảng.",
+        "Lọc `'2019-05-19'`.",
+        "Tính `SUM(ct.SL * sp.DONGIA)`."
+      ],
+      "commonMistakes": [
+        "Viết `'19/5/2019'` sai định dạng."
+      ],
+      "lookupKeywords": [
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "discrepancyNote": "QLKhachHang.pdf trang 1 hỏi hóa đơn ngày 19/5/2019, nhưng bảng dữ liệu trang 2 in hóa đơn 81359 là 19/5/2017. Sandbox QLKhachHang (qlkhachhang-full) điều chỉnh dòng 81359 thành '2019-05-19' để truy vấn có kết quả kiểm thử khác rỗng."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlkh-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.3 — Mặt hàng giá rẻ (<200) bán nhiều nhất 3 tháng cuối 2017",
+    "prompt": "Đưa ra các mặt hàng giá trị rẻ (`DONGIA < 200`, *hoặc `DONGIA < 200000` nếu xét theo VNĐ; kiểm thử theo nguyên văn `< 200` của đề*) bán nhiều nhất (`MASP`, `TENSP`) trong `3` tháng cuối năm `2017` (`MONTH(NGAYHD) IN (10, 11, 12)`).",
+    "datasetId": "qlkhachhang-full",
+    "datasetName": "QLKhachHang (Đề mẫu)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT sp.MASP, sp.TENSP\nFROM SANPHAM sp\nJOIN CTHOADON ct ON sp.MASP = ct.MASP\nJOIN HOADON hd ON ct.SOHD = hd.SOHD\nWHERE sp.DONGIA < 200\n  AND YEAR(hd.NGAYHD) = 2017 AND MONTH(hd.NGAYHD) IN (10, 11, 12)\nGROUP BY sp.MASP, sp.TENSP\nHAVING SUM(ct.SL) = (\n  SELECT MAX(t.TongSL) FROM (\n    SELECT SUM(ct2.SL) AS TongSL\n    FROM SANPHAM sp2\n    JOIN CTHOADON ct2 ON sp2.MASP = ct2.MASP\n    JOIN HOADON hd2 ON ct2.SOHD = hd2.SOHD\n    WHERE sp2.DONGIA < 200\n      AND YEAR(hd2.NGAYHD) = 2017 AND MONTH(hd2.NGAYHD) IN (10, 11, 12)\n    GROUP BY sp2.MASP\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlkh-full",
+      "tc-qlkh-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlkh-b3-r1",
+        "criterion": "Giữ nguyên điều kiện DONGIA < 200 theo đề gốc."
+      },
+      {
+        "id": "sample-qlkh-b3-r2",
+        "criterion": "3 tháng cuối năm là MONTH IN (10, 11, 12)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLKhachHang",
+      "year": null,
+      "shift": "sample-qlkhachhang",
+      "questionNumber": "B.3",
+      "isSynthetic": false,
+      "note": "Đề ghi DONGIA < 200 trong khi dữ liệu gốc dùng đơn vị VNĐ (15000..350000), giữ nguyên < 200 theo đề.",
+      "materialId": "lab-sample-qlkhachhang",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 3 bảng, lọc `DONGIA < 200` và quý 4 năm 2017.",
+      "level2": "Dùng `HAVING SUM(ct.SL) = (SELECT MAX(...))`.",
+      "solution": "Nhóm theo `sp.MASP, sp.TENSP` và lấy tổng SL cao nhất."
+    },
+    "openBookGuide": {
+      "patternSummary": "Top N đồng hạng theo quý.",
+      "patternIds": [
+        "top-n-ties",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Lọc `sp.DONGIA < 200`.",
+        "Lọc `YEAR = 2017 AND MONTH IN (10, 11, 12)`.",
+        "Dùng `HAVING = MAX`."
+      ],
+      "commonMistakes": [
+        "Quên lọc `DONGIA < 200` ở subquery `MAX`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlkh-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "not-exists",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.4 — Sản phẩm không bán được trong 6 tháng đầu năm 2017",
+    "prompt": "Đưa ra thông tin các sản phẩm (`MASP`, `TENSP`) đã không bán được trong `6` tháng đầu năm `2017` (`YEAR(NGAYHD) = 2017 AND MONTH(NGAYHD) BETWEEN 1 AND 6`).",
+    "datasetId": "qlkhachhang-full",
+    "datasetName": "QLKhachHang (Đề mẫu)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT sp.MASP, sp.TENSP\nFROM SANPHAM sp\nWHERE NOT EXISTS (\n  SELECT 1 FROM CTHOADON ct\n  JOIN HOADON hd ON ct.SOHD = hd.SOHD\n  WHERE ct.MASP = sp.MASP\n    AND YEAR(hd.NGAYHD) = 2017 AND MONTH(hd.NGAYHD) BETWEEN 1 AND 6\n);",
+    "testCaseIds": [
+      "tc-qlkh-full",
+      "tc-qlkh-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlkh-b4-r1",
+        "criterion": "Dùng NOT EXISTS kết hợp CTHOADON và HOADON."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLKhachHang",
+      "year": null,
+      "shift": "sample-qlkhachhang",
+      "questionNumber": "B.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlkhachhang",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `NOT EXISTS` trên `SANPHAM`.",
+      "level2": "Điều kiện 6 tháng đầu 2017 đặt trong subquery.",
+      "solution": "WHERE NOT EXISTS (...)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Truy vấn phủ định 'không bán được trong khoảng thời gian'.",
+      "patternIds": [
+        "not-exists",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn từ `SANPHAM`.",
+        "Viết `NOT EXISTS` nối `CTHOADON` và `HOADON` lọc tháng 1..6 năm 2017."
+      ],
+      "commonMistakes": [
+        "Dùng `LEFT JOIN` + lọc `WHERE` sai chỗ làm mất sản phẩm bán ở tháng khác."
+      ],
+      "lookupKeywords": [
+        "not-exists"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlkh-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having",
+      "count-distinct"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.5 — Khách hàng mua năm 2017 tổng tiền > 2,000,000 VNĐ",
+    "prompt": "Đưa ra thông tin khách hàng (`MAKH`, `HOTEN`, `DCHI`), số lần mua (`COUNT(DISTINCT hd.SOHD)`), Tổng tiền hóa đơn mua trong năm `2017` với Tổng tiền hóa đơn `> 2,000,000` VNĐ.",
+    "datasetId": "qlkhachhang-full",
+    "datasetName": "QLKhachHang (Đề mẫu)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT kh.MAKH, kh.HOTEN, kh.DCHI,\n       COUNT(DISTINCT hd.SOHD) AS SoLanMua,\n       SUM(ct.SL * sp.DONGIA) AS TongTien\nFROM KHACHHANG kh\nJOIN HOADON hd ON kh.MAKH = hd.MAKH\nJOIN CTHOADON ct ON hd.SOHD = ct.SOHD\nJOIN SANPHAM sp ON ct.MASP = sp.MASP\nWHERE YEAR(hd.NGAYHD) = 2017\nGROUP BY kh.MAKH, kh.HOTEN, kh.DCHI\nHAVING SUM(ct.SL * sp.DONGIA) > 2000000;",
+    "testCaseIds": [
+      "tc-qlkh-full",
+      "tc-qlkh-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlkh-b5-r1",
+        "criterion": "Dùng COUNT(DISTINCT hd.SOHD) vì 1 hóa đơn có thể có nhiều dòng chi tiết."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLKhachHang",
+      "year": null,
+      "shift": "sample-qlkhachhang",
+      "questionNumber": "B.5",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlkhachhang",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng, lọc `YEAR(hd.NGAYHD) = 2017`.",
+      "level2": "Dùng `COUNT(DISTINCT hd.SOHD)` và `HAVING SUM(ct.SL * sp.DONGIA) > 2000000`.",
+      "solution": "Nhóm theo khách hàng và lọc tổng tiền `> 2000000`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm số hóa đơn không trùng và lọc tổng doanh thu bằng `HAVING`.",
+      "patternIds": [
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 4 bảng.",
+        "Lọc năm `2017`.",
+        "Dùng `COUNT(DISTINCT hd.SOHD)` và `HAVING > 2000000`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(hd.SOHD)` làm đếm trùng khi hóa đơn có nhiều sản phẩm."
+      ],
+      "lookupKeywords": [
+        "count-distinct",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlkh-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.6 — Khách hàng mua nhiều nhất sản phẩm Việt Nam năm 2017",
+    "prompt": "Đưa ra thông tin các khách hàng mua nhiều nhất các sản phẩm xuất xứ `'VIỆT NAM'` trong năm `2017` (`MAKH`, `HOTEN`, `SODT`, `NGSINH`).",
+    "datasetId": "qlkhachhang-full",
+    "datasetName": "QLKhachHang (Đề mẫu)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT kh.MAKH, kh.HOTEN, kh.SODT, kh.NGSINH\nFROM KHACHHANG kh\nJOIN HOADON hd ON kh.MAKH = hd.MAKH\nJOIN CTHOADON ct ON hd.SOHD = ct.SOHD\nJOIN SANPHAM sp ON ct.MASP = sp.MASP\nWHERE sp.NUOCSX = 'VIỆT NAM' AND YEAR(hd.NGAYHD) = 2017\nGROUP BY kh.MAKH, kh.HOTEN, kh.SODT, kh.NGSINH\nHAVING SUM(ct.SL) = (\n  SELECT MAX(t.TongSL) FROM (\n    SELECT SUM(ct2.SL) AS TongSL\n    FROM HOADON hd2\n    JOIN CTHOADON ct2 ON hd2.SOHD = ct2.SOHD\n    JOIN SANPHAM sp2 ON ct2.MASP = sp2.MASP\n    WHERE sp2.NUOCSX = 'VIỆT NAM' AND YEAR(hd2.NGAYHD) = 2017\n    GROUP BY hd2.MAKH\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlkh-full",
+      "tc-qlkh-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlkh-b6-r1",
+        "criterion": "Lọc sp.NUOCSX = 'VIỆT NAM' AND YEAR(hd.NGAYHD) = 2017."
+      },
+      {
+        "id": "sample-qlkh-b6-r2",
+        "criterion": "Dùng HAVING SUM(ct.SL) = (SELECT MAX(...))."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLKhachHang",
+      "year": null,
+      "shift": "sample-qlkhachhang",
+      "questionNumber": "B.6",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlkhachhang",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng, lọc `NUOCSX = 'VIỆT NAM'` và năm `2017`.",
+      "level2": "Dùng `HAVING = MAX` xử lý đồng hạng.",
+      "solution": "Nhóm theo khách hàng và so sánh `SUM(ct.SL)` với `MAX`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Top N đồng hạng theo tổng số lượng mua.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 4 bảng.",
+        "Lọc `'VIỆT NAM'` và năm `2017`.",
+        "Dùng `HAVING SUM(ct.SL) = MAX`."
+      ],
+      "commonMistakes": [
+        "Viết `'Việt Nam'` không khớp hoa thường nếu collation phân biệt, dữ liệu gốc là `'VIỆT NAM'`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlkh-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "trigger"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.7 — Ràng buộc NGAYHD < CURDATE() & năm sinh KH < 2012",
+    "prompt": "Tạo các Rule: (a) Kiểm tra ngày mua hàng (`NGAYHD`) phải trước ngày hiện tại (0.5đ); (b) Kiểm tra năm sinh khách hàng trước năm `2012` (0.5đ). *(MySQL 8.4: dùng Trigger cho `NGAYHD < CURDATE()`, dùng `CHECK` cho `NGSINH < '2012-01-01'`)*.",
+    "datasetId": "qlkhachhang-full",
+    "datasetName": "QLKhachHang (Đề mẫu)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE KHACHHANG ADD CONSTRAINT chk_kh_ngsinh CHECK (NGSINH < '2012-01-01');\nDELIMITER //\nCREATE TRIGGER trg_hd_ngay BEFORE INSERT ON HOADON\nFOR EACH ROW\nBEGIN\n  IF NEW.NGAYHD >= CURDATE() THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ngày mua hàng phải trước ngày hiện tại';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlkh-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlkh-b7-r1",
+        "criterion": "CHECK (NGSINH < '2012-01-01')."
+      },
+      {
+        "id": "sample-qlkh-b7-r2",
+        "criterion": "Trigger BEFORE INSERT ON HOADON kiểm tra NEW.NGAYHD >= CURDATE()."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLKhachHang",
+      "year": null,
+      "shift": "sample-qlkhachhang",
+      "questionNumber": "B.7",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-sample-qlkhachhang",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CHECK` cho `NGSINH < '2012-01-01'` và Trigger cho `NGAYHD < CURDATE()`.",
+      "level2": "Dùng `SIGNAL SQLSTATE '45000'`.",
+      "solution": "Kết hợp `CHECK` và `BEFORE INSERT` Trigger."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc tĩnh dùng `CHECK`, ràng buộc với `CURDATE()` dùng Trigger.",
+      "patternIds": [
+        "business-rule-check",
+        "create-trigger"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK (NGSINH < '2012-01-01')`.",
+        "Tạo Trigger `BEFORE INSERT ON HOADON`."
+      ],
+      "commonMistakes": [
+        "Dùng `CURDATE()` trong `CHECK` gây lỗi MySQL 3814."
+      ],
+      "lookupKeywords": [
+        "trigger",
+        "curdate"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "HOADON",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Ngày hóa đơn quá khứ hợp lệ",
+          "sql": "INSERT INTO HOADON VALUES (99001,'2020-01-01','HDG.001');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Ngày hóa đơn tương lai bị chặn",
+          "sql": "INSERT INTO HOADON VALUES (99002,'2099-01-01','HDG.001');",
+          "expectSuccess": false,
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-a1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.0,
+    "title": "A.1 — Tạo cấu trúc 5 bảng QLChuyenBay",
+    "prompt": "Tạo cấu trúc 5 bảng `MAYBAY`, `SANBAY`, `CHUYENBAY`, `HANHKHACH`, `DATVE` với đầy đủ khóa chính và khóa ngoại.",
+    "datasetId": "qlchuyenbay-empty",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE MAYBAY (MAMB VARCHAR(10) PRIMARY KEY, SOGHE INT NOT NULL, HANGSX VARCHAR(30) NOT NULL);\nCREATE TABLE SANBAY (MASB VARCHAR(10) PRIMARY KEY, TENSB VARCHAR(50) NOT NULL, THANHPHO VARCHAR(50) NOT NULL);\nCREATE TABLE CHUYENBAY (MACB VARCHAR(10) PRIMARY KEY, MASBDI VARCHAR(10) NOT NULL, MASBDEN VARCHAR(10) NOT NULL, MAMB VARCHAR(10) NOT NULL, GIOCATCANH DATETIME NOT NULL, CONSTRAINT fk_cb_di FOREIGN KEY (MASBDI) REFERENCES SANBAY(MASB), CONSTRAINT fk_cb_den FOREIGN KEY (MASBDEN) REFERENCES SANBAY(MASB), CONSTRAINT fk_cb_mb FOREIGN KEY (MAMB) REFERENCES MAYBAY(MAMB));\nCREATE TABLE HANHKHACH (MAHK VARCHAR(10) PRIMARY KEY, TENHK VARCHAR(50) NOT NULL, SDT VARCHAR(15) NOT NULL, NGAYSINH DATE NOT NULL);\nCREATE TABLE DATVE (MAHK VARCHAR(10) NOT NULL, MACB VARCHAR(10) NOT NULL, MAGHE VARCHAR(10) NOT NULL, PRIMARY KEY (MAHK, MACB), CONSTRAINT fk_dv_hk FOREIGN KEY (MAHK) REFERENCES HANHKHACH(MAHK), CONSTRAINT fk_dv_cb FOREIGN KEY (MACB) REFERENCES CHUYENBAY(MACB));",
+    "testCaseIds": [
+      "tc-qlcb-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-a1-r1",
+        "criterion": "Tạo MAYBAY, SANBAY, HANHKHACH trước; CHUYENBAY và DATVE sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "A.1",
+      "isSynthetic": false,
+      "note": "60 phút, được phép sử dụng tài liệu. PDF 2 trang chuyển đổi nguyên vẹn từ 2 ảnh JPEG gốc QLChuyenBay (Trang 1: đề bài & lược đồ 5 bảng; Trang 2: 40 dòng dữ liệu mẫu).",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "CHUYENBAY có 3 FK (2 FK tới SANBAY).",
+      "solution": "Tạo 5 bảng `QLChuyenBay`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 5 bảng có 2 khóa ngoại trỏ cùng 1 bảng `SANBAY`.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `MAYBAY`, `SANBAY`, `HANHKHACH`.",
+        "Tạo `CHUYENBAY` (2 FK -> `SANBAY`, 1 FK -> `MAYBAY`) và `DATVE`."
+      ],
+      "commonMistakes": [
+        "Đặt trùng tên constraint FK."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "MAYBAY",
+          "pk": [
+            "MAMB"
+          ],
+          "columns": [
+            {
+              "name": "MAMB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SOGHE",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "HANGSX",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SANBAY",
+          "pk": [
+            "MASB"
+          ],
+          "columns": [
+            {
+              "name": "MASB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENSB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "THANHPHO",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CHUYENBAY",
+          "pk": [
+            "MACB"
+          ],
+          "columns": [
+            {
+              "name": "MACB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MASBDI",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MASBDEN",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MAMB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "GIOCATCANH",
+              "compatTypes": [
+                "datetime",
+                "timestamp"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MASBDI",
+              "refTable": "SANBAY",
+              "refColumn": "MASB"
+            },
+            {
+              "column": "MASBDEN",
+              "refTable": "SANBAY",
+              "refColumn": "MASB"
+            },
+            {
+              "column": "MAMB",
+              "refTable": "MAYBAY",
+              "refColumn": "MAMB"
+            }
+          ]
+        },
+        {
+          "name": "HANHKHACH",
+          "pk": [
+            "MAHK"
+          ],
+          "columns": [
+            {
+              "name": "MAHK",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENHK",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SDT",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NGAYSINH",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DATVE",
+          "pk": [
+            "MAHK",
+            "MACB"
+          ],
+          "columns": [
+            {
+              "name": "MAHK",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MACB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MAGHE",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MAHK",
+              "refTable": "HANHKHACH",
+              "refColumn": "MAHK"
+            },
+            {
+              "column": "MACB",
+              "refTable": "CHUYENBAY",
+              "refColumn": "MACB"
+            }
+          ]
+        }
+      ]
+    },
+    "discrepancyNote": "File bundled-docs lab-sample-qlchuyenbay.pdf thực chất là QLPhiCo.pdf (4 bảng), khác với đề mẫu QLChuyenBay 5 bảng từ 2 ảnh JPEG gốc chưa đóng gói trong manifest 46 file offline."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-a2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.0,
+    "title": "A.2 — Nhập dữ liệu mỗi bảng ít nhất 1 bản ghi",
+    "prompt": "Nhập dữ liệu vào 5 bảng `MAYBAY`, `SANBAY`, `CHUYENBAY`, `HANHKHACH`, `DATVE`, mỗi bảng ít nhất 1 bản ghi.",
+    "datasetId": "qlchuyenbay-schema-only",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO MAYBAY VALUES ('MB001',180,'Airbus');\nINSERT INTO SANBAY VALUES ('SB001','Nội Bài','Hà Nội'), ('SB002','Tân Sơn Nhất','TP. Hồ Chí Minh');\nINSERT INTO CHUYENBAY VALUES ('CB222','SB001','SB002','MB001','2025-06-01 08:00:00');\nINSERT INTO HANHKHACH VALUES ('HKVN534','Nguyễn Văn Nam','0901123456','1988-03-15');\nINSERT INTO DATVE VALUES ('HKVN534','CB222','1A');",
+    "testCaseIds": [
+      "tc-qlcb-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-a2-r1",
+        "criterion": "Chèn đủ 2 sân bay cho MASBDI và MASBDEN."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "A.2",
+      "isSynthetic": false,
+      "note": "Bảng dữ liệu mẫu 40 dòng lấy nguyên từ Trang 2 ảnh JPEG gốc QLChuyenBay (3f3b3915-...jpeg); dùng MB001 để khớp FK khi chèn vào lược đồ chuẩn A.1.",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn bảng cha trước bảng con.",
+      "level2": "Cần ít nhất 2 sân bay khác nhau (hoặc cùng sân bay).",
+      "solution": "Chèn mỗi bảng >= 1 dòng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập dữ liệu tuân thủ FK.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn `MAYBAY`, `SANBAY`, `HANHKHACH`.",
+        "Chèn `CHUYENBAY` rồi `DATVE`."
+      ],
+      "commonMistakes": [
+        "Chèn `DATVE` trước `CHUYENBAY`."
+      ],
+      "lookupKeywords": [
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "MAYBAY",
+          "pk": [
+            "MAMB"
+          ]
+        },
+        {
+          "name": "SANBAY",
+          "pk": [
+            "MASB"
+          ]
+        },
+        {
+          "name": "CHUYENBAY",
+          "pk": [
+            "MACB"
+          ]
+        },
+        {
+          "name": "HANHKHACH",
+          "pk": [
+            "MAHK"
+          ]
+        },
+        {
+          "name": "DATVE",
+          "pk": [
+            "MAHK",
+            "MACB"
+          ]
+        }
+      ]
+    },
+    "discrepancyNote": "Ảnh trang 2 (3f3b3915-...jpeg) in CHUYENBAY.MAMB là MAMB001..008 trong khi MAYBAY.MAMB là MB001..008 (đáp án mẫu dùng 'MB001' để thỏa khóa ngoại khi nạp bảng trống); SANBAY SB006 chuẩn hóa Tuy Hoà -> Tuy Hòa."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "alter-table",
+      "unique-index"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.1 — Thêm ràng buộc UNIQUE cho (MACB, MAGHE) trong DATVE",
+    "prompt": "Thêm ràng buộc duy nhất (`UNIQUE`) cho cặp `(MACB, MAGHE)` trong bảng `DATVE`.",
+    "datasetId": "qlchuyenbay-full",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE DATVE ADD CONSTRAINT uq_datve_cb_ghe UNIQUE (MACB, MAGHE);",
+    "testCaseIds": [
+      "tc-qlcb-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-b1-r1",
+        "criterion": "ALTER TABLE DATVE ADD CONSTRAINT ... UNIQUE (MACB, MAGHE)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.1",
+      "isSynthetic": false,
+      "note": "Đề bài trên Trang 1 ảnh JPEG gốc QLChuyenBay (4aed0b71-...jpeg).",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `ALTER TABLE DATVE ADD CONSTRAINT ... UNIQUE (MACB, MAGHE)`.",
+      "level2": "Khác với PK `(MAHK, MACB)`.",
+      "solution": "Thêm `UNIQUE (MACB, MAGHE)` trên `DATVE`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thêm ràng buộc `UNIQUE` trên cặp cột để tránh 2 người đặt trùng ghế.",
+      "patternIds": [
+        "unique-index"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE DATVE`.",
+        "Thêm `CONSTRAINT uq_... UNIQUE (MACB, MAGHE)`."
+      ],
+      "commonMistakes": [
+        "Tạo `UNIQUE` riêng lẻ từng cột."
+      ],
+      "lookupKeywords": [
+        "unique-index"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "DATVE",
+      "mustExistCheckMetadata": false,
+      "probes": [
+        {
+          "label": "Cùng chuyến bay khác ghế hợp lệ",
+          "sql": "INSERT INTO DATVE VALUES ('HKVN803','CB222','9Z');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Cùng chuyến bay trùng ghế bị chặn",
+          "sql": "INSERT INTO DATVE VALUES ('HKVN942','CB222','1A');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1062
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "left-join",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.2 — Thống kê số lượng chuyến bay khởi hành từ mỗi sân bay",
+    "prompt": "Thống kê số lượng chuyến bay khởi hành từ mỗi sân bay. Hiển thị: `(MASBDI, TenSanBayDi, SoChuyenBay)`.",
+    "datasetId": "qlchuyenbay-full",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT sb.MASB AS MASBDI, sb.TENSB AS TenSanBayDi, COUNT(cb.MACB) AS SoChuyenBay\nFROM SANBAY sb\nLEFT JOIN CHUYENBAY cb ON sb.MASB = cb.MASBDI\nGROUP BY sb.MASB, sb.TENSB;",
+    "testCaseIds": [
+      "tc-qlcb-full",
+      "tc-qlcb-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-b2-r1",
+        "criterion": "Dùng LEFT JOIN CHUYENBAY để giữ cả sân bay chưa có chuyến bay khởi hành (số chuyến = 0)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.2",
+      "isSynthetic": false,
+      "note": "Đề bài trên Trang 1 ảnh JPEG gốc QLChuyenBay (4aed0b71-...jpeg).",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `LEFT JOIN CHUYENBAY` theo `sb.MASB = cb.MASBDI`.",
+      "level2": "Nhóm theo `sb.MASB, sb.TENSB`.",
+      "solution": "LEFT JOIN + COUNT(cb.MACB)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê có giữ nhóm bằng 0 bằng `LEFT JOIN`.",
+      "patternIds": [
+        "left-join-null",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "`LEFT JOIN CHUYENBAY` với `SANBAY`.",
+        "Nhóm theo `sb.MASB, sb.TENSB`.",
+        "Đếm `COUNT(cb.MACB)`."
+      ],
+      "commonMistakes": [
+        "Dùng `INNER JOIN` bỏ sót sân bay có 0 chuyến."
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.3 — Chuyến bay từ sân bay 'Nội Bài' trong ngày hiện tại",
+    "prompt": "Liệt kê các chuyến bay xuất phát từ sân bay `'Nội Bài'` trong ngày hiện tại (`MACB`, `TenSanBayDi`, `TenSanBayDen`, `GIOCATCANH`). **Lưu ý chấm bài trong DB Studio:** dùng mốc ngày cố định `'2025-06-01'` thay cho `CURDATE()`; khi thi thực tế thay bằng `CURDATE()`.",
+    "datasetId": "qlchuyenbay-full",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT cb.MACB, sb1.TENSB AS TenSanBayDi, sb2.TENSB AS TenSanBayDen, cb.GIOCATCANH\nFROM CHUYENBAY cb\nJOIN SANBAY sb1 ON cb.MASBDI = sb1.MASB\nJOIN SANBAY sb2 ON cb.MASBDEN = sb2.MASB\nWHERE sb1.TENSB = 'Nội Bài'\n  AND DATE(cb.GIOCATCANH) = '2025-06-01';",
+    "testCaseIds": [
+      "tc-qlcb-full",
+      "tc-qlcb-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-b3-r1",
+        "criterion": "JOIN SANBAY 2 lần (sb1 cho sân bay đi, sb2 cho sân bay đến)."
+      },
+      {
+        "id": "sample-qlcb-b3-r2",
+        "criterion": "Dùng DATE(cb.GIOCATCANH) = '2025-06-01'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.3",
+      "isSynthetic": false,
+      "note": "Đề bài trên Trang 1 ảnh JPEG gốc QLChuyenBay (4aed0b71-...jpeg).",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN bảng `SANBAY` 2 lần với 2 alias `sb1`, `sb2`.",
+      "level2": "Dùng `DATE(cb.GIOCATCANH) = '2025-06-01'`.",
+      "solution": "JOIN `sb1` và `sb2`, lọc `sb1.TENSB = 'Nội Bài'`."
+    },
+    "openBookGuide": {
+      "patternSummary": "JOIN cùng một bảng 2 lần cho 2 khóa ngoại khác nhau.",
+      "patternIds": [
+        "inner-join",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "JOIN `SANBAY sb1` (đi) và `SANBAY sb2` (đến).",
+        "Lọc `sb1.TENSB = 'Nội Bài'` và `DATE(GIOCATCANH) = '2025-06-01'`."
+      ],
+      "commonMistakes": [
+        "Dùng `cb.GIOCATCANH = '2025-06-01'` sẽ bỏ sót giờ khác `00:00:00`."
+      ],
+      "lookupKeywords": [
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.4 — Chuyến bay được đặt toàn bộ số ghế",
+    "prompt": "Liệt kê các chuyến bay được đặt **toàn bộ** số ghế: `(MACB, MASBDI, MASBDEN, SoGhe, GIOCATCANH)`.",
+    "datasetId": "qlchuyenbay-full",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT cb.MACB, cb.MASBDI, cb.MASBDEN, mb.SOGHE, cb.GIOCATCANH\nFROM CHUYENBAY cb\nJOIN MAYBAY mb ON cb.MAMB = mb.MAMB\nJOIN DATVE dv ON cb.MACB = dv.MACB\nGROUP BY cb.MACB, cb.MASBDI, cb.MASBDEN, mb.SOGHE, cb.GIOCATCANH\nHAVING COUNT(dv.MAHK) = mb.SOGHE;",
+    "testCaseIds": [
+      "tc-qlcb-full",
+      "tc-qlcb-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-b4-r1",
+        "criterion": "HAVING COUNT(dv.MAHK) = mb.SOGHE."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.4",
+      "isSynthetic": false,
+      "note": "Đề bài trên Trang 1 ảnh JPEG gốc QLChuyenBay (4aed0b71-...jpeg).",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `CHUYENBAY`, `MAYBAY`, `DATVE`.",
+      "level2": "So sánh `COUNT(dv.MAHK) = mb.SOGHE` trong `HAVING`.",
+      "solution": "Nhóm theo chuyến bay và `mb.SOGHE`."
+    },
+    "openBookGuide": {
+      "patternSummary": "So sánh số lượng đếm theo nhóm với thuộc tính sức chứa của bảng cha.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN `CHUYENBAY`, `MAYBAY`, `DATVE`.",
+        "Nhóm theo `cb.MACB, ..., mb.SOGHE`.",
+        "Lọc `HAVING COUNT(dv.MAHK) = mb.SOGHE`."
+      ],
+      "commonMistakes": [
+        "Quên đưa `mb.SOGHE` vào `GROUP BY`."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.5 — Top 3 hành khách đặt vé nhiều nhất năm 2022",
+    "prompt": "Liệt kê top `3` hành khách đặt vé nhiều nhất trong năm `2022`: `(MAHK, TENHK, SoVe)`.",
+    "datasetId": "qlchuyenbay-full",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT hk.MAHK, hk.TENHK, COUNT(dv.MACB) AS SoVe\nFROM HANHKHACH hk\nJOIN DATVE dv ON hk.MAHK = dv.MAHK\nJOIN CHUYENBAY cb ON dv.MACB = cb.MACB\nWHERE YEAR(cb.GIOCATCANH) = 2022\nGROUP BY hk.MAHK, hk.TENHK\nORDER BY SoVe DESC, hk.MAHK ASC\nLIMIT 3;",
+    "testCaseIds": [
+      "tc-qlcb-full",
+      "tc-qlcb-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-b5-r1",
+        "criterion": "Lọc YEAR(cb.GIOCATCANH) = 2022, ORDER BY SoVe DESC LIMIT 3."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.5",
+      "isSynthetic": false,
+      "note": "Đề bài trên Trang 1 ảnh JPEG gốc QLChuyenBay (4aed0b71-...jpeg).",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `HANHKHACH`, `DATVE`, `CHUYENBAY`.",
+      "level2": "Lọc năm `2022`, `ORDER BY SoVe DESC LIMIT 3`.",
+      "solution": "Nhóm theo hành khách và lấy Top 3."
+    },
+    "openBookGuide": {
+      "patternSummary": "Top N (`LIMIT 3`) theo số vé đặt trong năm.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc `YEAR(GIOCATCANH) = 2022`.",
+        "Nhóm và `ORDER BY SoVe DESC LIMIT 3`."
+      ],
+      "commonMistakes": [
+        "Quên lọc năm `2022`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "left-join"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.6 — Chuyến bay còn trống nhiều ghế nhất ngày hiện tại",
+    "prompt": "Tìm chuyến bay có số lượng ghế còn trống nhiều nhất trong ngày hiện tại: `(MACB, SoGheTrong, GIOCATCANH)`. **Lưu ý chấm bài trong DB Studio:** dùng mốc `'2025-06-01'` thay cho `CURDATE()`.",
+    "datasetId": "qlchuyenbay-edge",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT cb.MACB, (mb.SOGHE - COUNT(dv.MAHK)) AS SoGheTrong, cb.GIOCATCANH\nFROM CHUYENBAY cb\nJOIN MAYBAY mb ON cb.MAMB = mb.MAMB\nLEFT JOIN DATVE dv ON cb.MACB = dv.MACB\nWHERE DATE(cb.GIOCATCANH) = '2025-06-01'\nGROUP BY cb.MACB, mb.SOGHE, cb.GIOCATCANH\nHAVING (mb.SOGHE - COUNT(dv.MAHK)) = (\n  SELECT MAX(t.Trong) FROM (\n    SELECT (mb2.SOGHE - COUNT(dv2.MAHK)) AS Trong\n    FROM CHUYENBAY cb2\n    JOIN MAYBAY mb2 ON cb2.MAMB = mb2.MAMB\n    LEFT JOIN DATVE dv2 ON cb2.MACB = dv2.MACB\n    WHERE DATE(cb2.GIOCATCANH) = '2025-06-01'\n    GROUP BY cb2.MACB, mb2.SOGHE\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlcb-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-b6-r1",
+        "criterion": "Dùng LEFT JOIN DATVE để tính cả chuyến bay chưa có ai đặt vé (còn trống toàn bộ ghế)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.6",
+      "isSynthetic": false,
+      "note": "Đề bài trên Trang 1 ảnh JPEG gốc QLChuyenBay (4aed0b71-...jpeg).",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tính `mb.SOGHE - COUNT(dv.MAHK)` kết hợp `LEFT JOIN DATVE`.",
+      "level2": "Dùng `HAVING = MAX` xử lý đồng hạng.",
+      "solution": "Lọc `DATE(GIOCATCANH) = '2025-06-01'` và tìm số ghế trống lớn nhất."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tính ghế trống với `LEFT JOIN` và tìm `MAX` đồng hạng.",
+      "patternIds": [
+        "top-n-ties",
+        "left-join-null"
+      ],
+      "stepByStep": [
+        "JOIN `MAYBAY` và `LEFT JOIN DATVE`.",
+        "Lọc ngày `'2025-06-01'`.",
+        "Tính `mb.SOGHE - COUNT(dv.MAHK)` và lấy `MAX`."
+      ],
+      "commonMistakes": [
+        "Dùng `INNER JOIN DATVE` bỏ sót chuyến bay 0 vé."
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "top-n"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "count-distinct"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.7 — Chuyến bay mà tất cả hành khách đều có cùng năm sinh",
+    "prompt": "Tìm những chuyến bay mà tất cả hành khách trên đó đều có **cùng năm sinh**: `(MACB)`.",
+    "datasetId": "qlchuyenbay-full",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT dv.MACB\nFROM DATVE dv\nJOIN HANHKHACH hk ON dv.MAHK = hk.MAHK\nGROUP BY dv.MACB\nHAVING COUNT(DISTINCT YEAR(hk.NGAYSINH)) = 1;",
+    "testCaseIds": [
+      "tc-qlcb-full",
+      "tc-qlcb-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-b7-r1",
+        "criterion": "Nhóm theo MACB và kiểm tra COUNT(DISTINCT YEAR(hk.NGAYSINH)) = 1."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.7",
+      "isSynthetic": false,
+      "note": "Đề bài trên Trang 1 ảnh JPEG gốc QLChuyenBay (4aed0b71-...jpeg).",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `DATVE` và `HANHKHACH`, `GROUP BY dv.MACB`.",
+      "level2": "Dùng `HAVING COUNT(DISTINCT YEAR(hk.NGAYSINH)) = 1`.",
+      "solution": "Tất cả hành khách cùng năm sinh <=> số năm sinh phân biệt trên chuyến bay bằng `1`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Kiểm tra đồng nhất giá trị trong nhóm bằng `COUNT(DISTINCT ...) = 1`.",
+      "patternIds": [
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `DATVE` và `HANHKHACH`.",
+        "Nhóm theo `dv.MACB`.",
+        "Lọc `HAVING COUNT(DISTINCT YEAR(hk.NGAYSINH)) = 1`."
+      ],
+      "commonMistakes": [
+        "Dùng `MIN(YEAR) = MAX(YEAR)` cũng đúng, nhưng chú ý chuyến bay có 0 hành khách không nằm trong `DATVE`."
+      ],
+      "lookupKeywords": [
+        "count-distinct",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-qlcb-b8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-view",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.8 — View ThongTinDatVe cho chuyến bay còn hiệu lực",
+    "prompt": "Tạo view `ThongTinDatVe` hiển thị `(MAHK, TENHK, MACB, GIOCATCANH, MAGHE)` của các chuyến bay còn hiệu lực (giờ cất cánh nằm trong tương lai, tức `GIOCATCANH > NOW()`). **Lưu ý chấm bài trong DB Studio:** dùng mốc `'2025-01-01 00:00:00'` thay cho `NOW()` để có dữ liệu kiểm chứng trên bộ dữ liệu đề.",
+    "datasetId": "qlchuyenbay-full",
+    "datasetName": "QLChuyenBay",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE OR REPLACE VIEW ThongTinDatVe AS\nSELECT hk.MAHK, hk.TENHK, cb.MACB, cb.GIOCATCANH, dv.MAGHE\nFROM DATVE dv\nJOIN HANHKHACH hk ON dv.MAHK = hk.MAHK\nJOIN CHUYENBAY cb ON dv.MACB = cb.MACB\nWHERE cb.GIOCATCANH > '2025-01-01 00:00:00';",
+    "testCaseIds": [
+      "tc-qlcb-full",
+      "tc-qlcb-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "sample-qlcb-b8-r1",
+        "criterion": "CREATE OR REPLACE VIEW ThongTinDatVe AS ..."
+      },
+      {
+        "id": "sample-qlcb-b8-r2",
+        "criterion": "Trong DB Studio dùng mốc '2025-01-01 00:00:00' (khi thi thực tế dùng NOW())."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề mẫu Thực hành CSDL — QLChuyenBay (chưa rõ học kỳ)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.8",
+      "isSynthetic": false,
+      "note": "Đề bài trên Trang 1 ảnh JPEG gốc QLChuyenBay (4aed0b71-...jpeg).",
+      "materialId": "lab-sample-qlchuyenbay",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE OR REPLACE VIEW ThongTinDatVe AS SELECT ...`.",
+      "level2": "JOIN `DATVE`, `HANHKHACH`, `CHUYENBAY`.",
+      "solution": "Tạo view lọc `cb.GIOCATCANH > '2025-01-01 00:00:00'`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo View báo cáo kết hợp 3 bảng và lọc thời gian.",
+      "patternIds": [
+        "create-view",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Khai báo `CREATE OR REPLACE VIEW ThongTinDatVe AS`.",
+        "JOIN 3 bảng.",
+        "Lọc `GIOCATCANH > '2025-01-01 00:00:00'`."
+      ],
+      "commonMistakes": [
+        "Dùng `NOW()` khi chấm trong DB Studio sẽ làm mất `CB222` (2025-06-01)."
+      ],
+      "lookupKeywords": [
+        "create-view"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "viewSpec": {
+      "querySql": "SELECT * FROM ThongTinDatVe;"
+    }
+  }
+]

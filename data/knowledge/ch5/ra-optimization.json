@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch5-ra-optimization",
+  "topicId": "k-ch5-ra-optimization",
+  "chapterId": "ch5",
+  "chapterTitle": "Chương 5: Xử lý & Tối ưu hóa Truy vấn",
+  "sectionGroup": "Tối ưu hóa Biểu thức ĐSQH",
+  "order": 2,
+  "examPriority": "core_exam",
+  "title": "Biến đổi tương đương & Tối ưu Heuristic ĐSQH",
+  "summary": "Các luật biến đổi tương đương (tách σ, giao hoán/kết hợp ⋈, đẩy σ và π xuống dưới) để giảm kích thước quan hệ trung gian.",
+  "keywords": [
+    "toi uu hoa",
+    "bien doi tuong duong",
+    "day phep chon",
+    "day phep chieu",
+    "heuristic"
+  ],
+  "learningObjectives": [
+    "Áp dụng đúng các luật biến đổi tương đương ĐSQH.",
+    "Thực hiện chiến lược tối ưu Heuristic: đẩy phép chọn $\\sigma$ và phép chiếu $\\pi$ xuống càng gần lá cây truy vấn càng tốt."
+  ],
+  "prerequisites": [
+    "k-ch5-query-processing",
+    "k-ch3-ra-join-division"
+  ],
+  "intuitiveExplanation": "Ý tưởng cốt lõi của tối ưu hóa Heuristic là: **giảm số dòng và số cột càng sớm càng tốt** trước khi thực hiện các phép toán đắt đỏ như tích Đề-các ($\\times$) hay kết nối ($\\bowtie$).",
+  "formalDefinition": {
+    "text": "Các quy tắc tương đương quan trọng:\n1. **Tách phép chọn hội**: $\\sigma_{P_1 \\land P_2}(R) \\equiv \\sigma_{P_1}(\\sigma_{P_2}(R))$.\n2. **Giao hoán phép chọn**: $\\sigma_{P_1}(\\sigma_{P_2}(R)) \\equiv \\sigma_{P_2}(\\sigma_{P_1}(R))$.\n3. **Giao hoán & kết hợp**: $R \\bowtie S \\equiv S \\bowtie R$; $(R \\bowtie S) \\bowtie T \\equiv R \\bowtie (S \\bowtie T)$.\n4. **Đẩy $\\sigma$ qua $\\bowtie$**: nếu $P$ chỉ liên quan thuộc tính của $R$, $\\sigma_P(R \\bowtie S) \\equiv \\sigma_P(R) \\bowtie S$.\n5. **Đẩy $\\sigma$ qua $\\cup, \\cap, -$**: $\\sigma_P(R \\cup S) \\equiv \\sigma_P(R) \\cup \\sigma_P(S)$.\n6. **Đẩy $\\pi$ qua $\\bowtie$**: chỉ giữ lại thuộc tính cần xuất và thuộc tính tham gia điều kiện kết nối.",
+    "formulas": [
+      {
+        "label": "Đẩy chọn qua Join",
+        "latex": "\\sigma_P(R \\bowtie S) \\equiv \\sigma_P(R) \\bowtie S \\quad (\\text{nếu } \\text{attr}(P) \\subseteq \\text{attr}(R))"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Thuật toán tối ưu Heuristic cây ĐSQH",
+    "steps": [
+      {
+        "step": "Bước 1: Tách các phép chọn có điều kiện AND thành chuỗi phép chọn đơn."
+      },
+      {
+        "step": "Bước 2: Đẩy các phép chọn xuống sát các quan hệ lá nhất có thể."
+      },
+      {
+        "step": "Bước 3: Sắp xếp lại thứ tự kết nối (những bảng nhỏ / chọn lọc cao làm trước), thay tích Đề-các + chọn bằng Join."
+      },
+      {
+        "step": "Bước 4: Đẩy các phép chiếu xuống dưới, chỉ giữ thuộc tính cần thiết cho bước trên."
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch5-push-sigma",
+      "title": "Ví dụ: Đẩy phép chọn trước khi Join",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Tối ưu biểu thức $\\sigma_{MaKhoa='CNTT' \\land SoTC \\ge 3}(\\text{SinhVien} \\bowtie \\text{DangKy} \\bowtie \\text{MonHoc})$.",
+      "steps": [
+        "Tách điều kiện `MaKhoa='CNTT'` (chỉ thuộc `SinhVien`) và `SoTC >= 3` (chỉ thuộc `MonHoc`).",
+        "Đẩy xuống từng bảng lá trước khi Join."
+      ],
+      "conclusion": "$(\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien})) \\bowtie \\text{DangKy} \\bowtie (\\sigma_{SoTC \\ge 3}(\\text{MonHoc}))$.",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.10–16."
+    },
+    {
+      "id": "ex-ch5-push-sigma-pi",
+      "title": "Ví dụ: Đẩy phép chọn và phép chiếu xuống trước phép kết nối",
+      "origin": "slide_example",
+      "difficulty": "intermediate",
+      "problem": "Tối ưu biểu thức $\\pi_{\\text{HoTen, TenDA}}(\\sigma_{\\text{MaDA='DA1'}}(\\text{NhanVien} \\bowtie \\text{PhanCong} \\bowtie \\text{DuAn}))$.",
+      "steps": [
+        "Đẩy $\\sigma_{\\text{MaDA='DA1'}}$ xuống trực tiếp bảng `DuAn` (và `PhanCong`) trước khi kết nối.",
+        "Đẩy $\\pi$ xuống các nhánh để chỉ giữ lại các thuộc tính cần cho đầu ra và thuộc tính kết nối (`MaNV`, `MaDA`, `HoTen`, `TenDA`)."
+      ],
+      "conclusion": "Kích thước bảng trung gian giảm mạnh trước khi thực hiện $\\bowtie$.",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.14–22."
+    }
+  ],
+  "commonMistakes": [
+    "Đẩy phép chiếu $\\pi$ xuống dưới mà làm mất mất thuộc tính dùng để Join ở phía trên.",
+    "Áp dụng $\\pi_L(R - S) \\equiv \\pi_L(R) - \\pi_L(S)$ (SAI vì phép chiếu không phân phối qua phép trừ!).",
+    "Đẩy phép chiếu xuống mà quên giữ lại các thuộc tính khóa dùng để thực hiện phép kết nối $\\bowtie$ ở tầng trên."
+  ],
+  "quickRevision": {
+    "definition": "Đẩy σ và π xuống sát lá cây; gộp σ + × thành ⋈; π KHÔNG phân phối qua phép trừ (−).",
+    "formulas": [
+      {
+        "label": "Đẩy chọn qua Join",
+        "latex": "\\sigma_P(R \\bowtie S) \\equiv \\sigma_P(R) \\bowtie S \\quad (\\text{nếu } \\text{attr}(P) \\subseteq \\text{attr}(R))"
+      }
+    ],
+    "algorithmSteps": [
+      "Bước 1: Tách các phép chọn có điều kiện AND thành chuỗi phép chọn đơn.",
+      "Bước 2: Đẩy các phép chọn xuống sát các quan hệ lá nhất có thể.",
+      "Bước 3: Sắp xếp lại thứ tự kết nối (những bảng nhỏ / chọn lọc cao làm trước), thay tích Đề-các + chọn bằng Join.",
+      "Bước 4: Đẩy các phép chiếu xuống dưới, chỉ giữ thuộc tính cần thiết cho bước trên."
+    ],
+    "keyTips": [
+      "Luôn giữ lại thuộc tính khóa/kết nối khi đẩy π xuống dưới.",
+      "Hai biểu thức ĐSQH tương đương nếu cho cùng kết quả trên mọi thể hiện hợp lệ."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c56",
+      "title": "Co so du lieu C5-6.pdf",
+      "pages": [
+        8,
+        10,
+        11,
+        12
+      ],
+      "contentType": "slide_course"
+    },
+    {
+      "materialId": "slide-it3090-11",
+      "title": "11_query_processing.pdf",
+      "pages": [
+        12,
+        13,
+        14
+      ],
+      "contentType": "slide_course"
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch5-query-processing",
+    "k-ch3-ra-join-division"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch5-02",
+    "final-auth-ch5-03",
+    "final-auth-ch5-04",
+    "final-auth-ch5-10",
+    "final-auth-ch5-12",
+    "final-auth-ch5-16",
+    "final-auth-ch5-17",
+    "final-auth-ch5-21",
+    "final-syn-mc-04"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C5-6.pdf tr.8–16 và 11_query_processing.pdf tr.12–14."
+  }
+}

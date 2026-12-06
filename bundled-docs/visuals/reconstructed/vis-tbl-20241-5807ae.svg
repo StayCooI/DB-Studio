@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240">
+  <defs>
+    <style>
+  .bg { fill: #FAF8F3; }
+  .box { fill: #FFFFFF; stroke: #1E242B; stroke-width: 1.8; }
+  .box-accent { fill: #F4F7F4; stroke: #14532D; stroke-width: 2; }
+  .oval { fill: #FFFFFF; stroke: #1E242B; stroke-width: 1.6; }
+  .oval-inner { fill: none; stroke: #1E242B; stroke-width: 1.4; }
+  .diamond { fill: #FFFFFF; stroke: #1E242B; stroke-width: 1.7; stroke-linejoin: round; }
+  .edge { fill: none; stroke: #1E242B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .edge-arrow { fill: none; stroke: #1E242B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cyl { fill: #FFFFFF; stroke: #1E242B; stroke-width: 1.7; }
+  .label {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .label-bold {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 15.5px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .label-sm {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 13.5px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .card-label {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #14532D;
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+    paint-order: stroke;
+    stroke: #FAF8F3;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+  .role-label {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #475569;
+    font-size: 12.5px;
+    font-style: italic;
+    text-anchor: middle;
+    dominant-baseline: central;
+    paint-order: stroke;
+    stroke: #FAF8F3;
+    stroke-width: 4px;
+  }
+  .pk-line { stroke: #1E242B; stroke-width: 1.3; }
+  .math-op {
+    font-family: "STIXGeneral", "Cambria Math", "Apple Symbols", "DejaVu Sans", "Arial Unicode MS", serif;
+    fill: #1E242B;
+    font-size: 24px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .math-sub {
+    font-family: "JetBrains Mono", "Menlo", "Helvetica Neue", Arial, sans-serif;
+    fill: #14532D;
+    font-size: 14px;
+    font-weight: 600;
+    text-anchor: start;
+    dominant-baseline: central;
+  }
+  .tbl-title {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", Arial, sans-serif;
+    fill: #14532D;
+    font-size: 15px;
+    font-weight: 700;
+    text-anchor: start;
+    dominant-baseline: central;
+  }
+  .tbl-frame { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.3; }
+  .tbl-head-bg { fill: #EFECE3; stroke: #CBD5E1; stroke-width: 1.1; }
+  .tbl-cell-bg { fill: #FFFFFF; stroke: #E2DDD2; stroke-width: 1; }
+  .tbl-head-txt {
+    font-family: "JetBrains Mono", "Menlo", "Helvetica Neue", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .tbl-cell-txt {
+    font-family: "JetBrains Mono", "Menlo", "Helvetica Neue", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 13.5px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .tbl-left-txt {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 13px;
+    text-anchor: start;
+    dominant-baseline: central;
+  }
+  .tbl-null {
+    font-family: "JetBrains Mono", "Menlo", monospace;
+    fill: #64748B;
+    font-size: 12.5px;
+    font-style: italic;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+</style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="720" height="240" rx="8"/>
+  <text class="tbl-title" x="28.0" y="34.0">R1 (A, B, E)</text>
+  <rect class="tbl-frame" x="28.0" y="52.0" width="188.0" height="120.0" rx="4"/>
+  <rect class="tbl-head-bg" x="28.0" y="52.0" width="62.0" height="30.0"/>
+  <text class="tbl-head-txt" x="59.0" y="67.0">A</text>
+  <rect class="tbl-head-bg" x="90.0" y="52.0" width="64.0" height="30.0"/>
+  <text class="tbl-head-txt" x="122.0" y="67.0">B</text>
+  <rect class="tbl-head-bg" x="154.0" y="52.0" width="62.0" height="30.0"/>
+  <text class="tbl-head-txt" x="185.0" y="67.0">E</text>
+  <rect class="tbl-cell-bg" x="28.0" y="82.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="59.0" y="97.0">1</text>
+  <rect class="tbl-cell-bg" x="90.0" y="82.0" width="64.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="122.0" y="97.0">b2</text>
+  <rect class="tbl-cell-bg" x="154.0" y="82.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="185.0" y="97.0">4</text>
+  <rect class="tbl-cell-bg" x="28.0" y="112.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="59.0" y="127.0">9</text>
+  <rect class="tbl-cell-bg" x="90.0" y="112.0" width="64.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="122.0" y="127.0">b4</text>
+  <rect class="tbl-cell-bg" x="154.0" y="112.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="185.0" y="127.0">5</text>
+  <rect class="tbl-cell-bg" x="28.0" y="142.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="59.0" y="157.0">7</text>
+  <rect class="tbl-cell-bg" x="90.0" y="142.0" width="64.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="122.0" y="157.0">b7</text>
+  <rect class="tbl-cell-bg" x="154.0" y="142.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="185.0" y="157.0">6</text>
+  <text class="tbl-title" x="266.0" y="34.0">R2 (B, E, D)</text>
+  <rect class="tbl-frame" x="266.0" y="52.0" width="188.0" height="150.0" rx="4"/>
+  <rect class="tbl-head-bg" x="266.0" y="52.0" width="64.0" height="30.0"/>
+  <text class="tbl-head-txt" x="298.0" y="67.0">B</text>
+  <rect class="tbl-head-bg" x="330.0" y="52.0" width="62.0" height="30.0"/>
+  <text class="tbl-head-txt" x="361.0" y="67.0">E</text>
+  <rect class="tbl-head-bg" x="392.0" y="52.0" width="62.0" height="30.0"/>
+  <text class="tbl-head-txt" x="423.0" y="67.0">D</text>
+  <rect class="tbl-cell-bg" x="266.0" y="82.0" width="64.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="298.0" y="97.0">b2</text>
+  <rect class="tbl-cell-bg" x="330.0" y="82.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="361.0" y="97.0">4</text>
+  <rect class="tbl-cell-bg" x="392.0" y="82.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="423.0" y="97.0">7</text>
+  <rect class="tbl-cell-bg" x="266.0" y="112.0" width="64.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="298.0" y="127.0">b7</text>
+  <rect class="tbl-cell-bg" x="330.0" y="112.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="361.0" y="127.0">6</text>
+  <rect class="tbl-cell-bg" x="392.0" y="112.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="423.0" y="127.0">1</text>
+  <rect class="tbl-cell-bg" x="266.0" y="142.0" width="64.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="298.0" y="157.0">b4</text>
+  <rect class="tbl-cell-bg" x="330.0" y="142.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="361.0" y="157.0">5</text>
+  <rect class="tbl-cell-bg" x="392.0" y="142.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="423.0" y="157.0">6</text>
+  <rect class="tbl-cell-bg" x="266.0" y="172.0" width="64.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="298.0" y="187.0">b4</text>
+  <rect class="tbl-cell-bg" x="330.0" y="172.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="361.0" y="187.0">8</text>
+  <rect class="tbl-cell-bg" x="392.0" y="172.0" width="62.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="423.0" y="187.0">6</text>
+  <text class="tbl-title" x="508.0" y="34.0">R3 (A, E)</text>
+  <rect class="tbl-frame" x="508.0" y="52.0" width="156.0" height="150.0" rx="4"/>
+  <rect class="tbl-head-bg" x="508.0" y="52.0" width="78.0" height="30.0"/>
+  <text class="tbl-head-txt" x="547.0" y="67.0">A</text>
+  <rect class="tbl-head-bg" x="586.0" y="52.0" width="78.0" height="30.0"/>
+  <text class="tbl-head-txt" x="625.0" y="67.0">E</text>
+  <rect class="tbl-cell-bg" x="508.0" y="82.0" width="78.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="547.0" y="97.0">1</text>
+  <rect class="tbl-cell-bg" x="586.0" y="82.0" width="78.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="625.0" y="97.0">4</text>
+  <rect class="tbl-cell-bg" x="508.0" y="112.0" width="78.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="547.0" y="127.0">3</text>
+  <rect class="tbl-cell-bg" x="586.0" y="112.0" width="78.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="625.0" y="127.0">6</text>
+  <rect class="tbl-cell-bg" x="508.0" y="142.0" width="78.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="547.0" y="157.0">7</text>
+  <rect class="tbl-cell-bg" x="586.0" y="142.0" width="78.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="625.0" y="157.0">5</text>
+  <rect class="tbl-cell-bg" x="508.0" y="172.0" width="78.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="547.0" y="187.0">7</text>
+  <rect class="tbl-cell-bg" x="586.0" y="172.0" width="78.0" height="30.0"/>
+  <text class="tbl-cell-txt" x="625.0" y="187.0">6</text>
+</svg>

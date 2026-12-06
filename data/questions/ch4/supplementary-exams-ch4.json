@@ -20,22 +20,101 @@
       "F"
     ],
     "fds": [
-      { "lhs": ["A", "C"], "rhs": ["B", "D", "E"] },
-      { "lhs": ["A"], "rhs": ["C"] },
-      { "lhs": ["A", "B"], "rhs": ["E", "F"] },
-      { "lhs": ["B", "E"], "rhs": ["A", "F"] }
+      {
+        "lhs": [
+          "A",
+          "C"
+        ],
+        "rhs": [
+          "B",
+          "D",
+          "E"
+        ]
+      },
+      {
+        "lhs": [
+          "A"
+        ],
+        "rhs": [
+          "C"
+        ]
+      },
+      {
+        "lhs": [
+          "A",
+          "B"
+        ],
+        "rhs": [
+          "E",
+          "F"
+        ]
+      },
+      {
+        "lhs": [
+          "B",
+          "E"
+        ],
+        "rhs": [
+          "A",
+          "F"
+        ]
+      }
     ],
     "requireSteps": false,
     "coverVariant": "minimal",
     "answer": {
       "canonicalExamples": [
         [
-          { "lhs": ["A"], "rhs": ["B"] },
-          { "lhs": ["A"], "rhs": ["D"] },
-          { "lhs": ["A"], "rhs": ["E"] },
-          { "lhs": ["A"], "rhs": ["C"] },
-          { "lhs": ["B", "E"], "rhs": ["A"] },
-          { "lhs": ["B", "E"], "rhs": ["F"] }
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "B"
+            ]
+          },
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "D"
+            ]
+          },
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "E"
+            ]
+          },
+          {
+            "lhs": [
+              "A"
+            ],
+            "rhs": [
+              "C"
+            ]
+          },
+          {
+            "lhs": [
+              "B",
+              "E"
+            ],
+            "rhs": [
+              "A"
+            ]
+          },
+          {
+            "lhs": [
+              "B",
+              "E"
+            ],
+            "rhs": [
+              "F"
+            ]
+          }
         ]
       ],
       "steps": [
@@ -87,27 +166,88 @@
     "officialPoints": null,
     "relation": {
       "name": "R",
-      "attributes": ["A", "B", "C", "D", "E"],
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
       "fds": [
-        { "lhs": ["A", "D"], "rhs": ["C"] },
-        { "lhs": ["B", "C"], "rhs": ["D"] },
-        { "lhs": ["C"], "rhs": ["E"] }
+        {
+          "lhs": [
+            "A",
+            "D"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "E"
+          ]
+        }
       ]
     },
     "decomposition": [
-      ["A", "B", "D"],
-      ["B", "C", "E"],
-      ["A", "C", "D"]
+      [
+        "A",
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "C",
+        "E"
+      ],
+      [
+        "A",
+        "C",
+        "D"
+      ]
     ],
     "method": "chase_algorithm_5",
     "rowNumberRequirement": "none",
     "answer": {
       "isLossless": true,
-      "allARowNumbers1Based": [1],
+      "allARowNumbers1Based": [
+        1
+      ],
       "chaseTrace": [
-        ["a1", "a2", "a3", "a4", "a5"],
-        ["b21", "a2", "a3", "a4", "a5"],
-        ["a1", "b32", "a3", "a4", "a5"]
+        [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5"
+        ],
+        [
+          "b21",
+          "a2",
+          "a3",
+          "a4",
+          "a5"
+        ],
+        [
+          "a1",
+          "b32",
+          "a3",
+          "a4",
+          "a5"
+        ]
       ]
     },
     "source": {
@@ -155,20 +295,75 @@
     "officialPoints": null,
     "relation": {
       "name": "s",
-      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
       "fds": [
-        { "lhs": ["A"], "rhs": ["B", "C"] },
-        { "lhs": ["C", "D"], "rhs": ["G", "H", "I"] },
-        { "lhs": ["C"], "rhs": ["E", "F"] },
-        { "lhs": ["E"], "rhs": ["F"] },
-        { "lhs": ["I"], "rhs": ["G"] }
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "D"
+          ],
+          "rhs": [
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "E",
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "E"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "I"
+          ],
+          "rhs": [
+            "G"
+          ]
+        }
       ]
     },
     "mode": "highest",
     "assumed1NF": true,
     "answer": {
       "highestNf": "1NF",
-      "candidateKeys": [["A", "D"]]
+      "candidateKeys": [
+        [
+          "A",
+          "D"
+        ]
+      ]
     },
     "source": {
       "exam": "Đề thi KTHP CSDL IT3090 (k56-v1 theo tên file)",
@@ -216,13 +411,63 @@
     "officialPoints": null,
     "relation": {
       "name": "s",
-      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
       "fds": [
-        { "lhs": ["A"], "rhs": ["B", "C"] },
-        { "lhs": ["C", "D"], "rhs": ["G", "H", "I"] },
-        { "lhs": ["C"], "rhs": ["E", "F"] },
-        { "lhs": ["E"], "rhs": ["F"] },
-        { "lhs": ["I"], "rhs": ["G"] }
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "C",
+            "D"
+          ],
+          "rhs": [
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "E",
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "E"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "I"
+          ],
+          "rhs": [
+            "G"
+          ]
+        }
       ]
     },
     "targetNf": "3NF",
@@ -230,12 +475,33 @@
     "requireDepPreserving": true,
     "answer": {
       "sampleSchemas": [
-        ["A", "B", "C"],
-        ["C", "D", "H", "I"],
-        ["C", "E"],
-        ["E", "F"],
-        ["G", "I"],
-        ["A", "D"]
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D",
+          "H",
+          "I"
+        ],
+        [
+          "C",
+          "E"
+        ],
+        [
+          "E",
+          "F"
+        ],
+        [
+          "G",
+          "I"
+        ],
+        [
+          "A",
+          "D"
+        ]
       ]
     },
     "source": {
@@ -279,19 +545,81 @@
     "officialPoints": null,
     "relation": {
       "name": "R",
-      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
       "fds": [
-        { "lhs": ["A"], "rhs": ["C", "D"] },
-        { "lhs": ["A", "B"], "rhs": ["F"] },
-        { "lhs": ["C"], "rhs": ["D"] },
-        { "lhs": ["B"], "rhs": ["E"] },
-        { "lhs": ["B", "E"], "rhs": ["A"] },
-        { "lhs": ["G"], "rhs": ["H"] }
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "E"
+          ],
+          "rhs": [
+            "A"
+          ]
+        },
+        {
+          "lhs": [
+            "G"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
       ]
     },
     "answer": {
-      "validKeys": [["B", "G"]],
-      "sampleMinimalKey": ["B", "G"]
+      "validKeys": [
+        [
+          "B",
+          "G"
+        ]
+      ],
+      "sampleMinimalKey": [
+        "B",
+        "G"
+      ]
     },
     "source": {
       "exam": "Đề thi Cuối kỳ CSDL IT3090 (K55 theo tên file)",
@@ -335,20 +663,87 @@
     "officialPoints": null,
     "relation": {
       "name": "R",
-      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
       "fds": [
-        { "lhs": ["A"], "rhs": ["C", "D"] },
-        { "lhs": ["A", "B"], "rhs": ["F"] },
-        { "lhs": ["C"], "rhs": ["D"] },
-        { "lhs": ["B"], "rhs": ["E"] },
-        { "lhs": ["B", "E"], "rhs": ["A"] },
-        { "lhs": ["G"], "rhs": ["H"] }
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "E"
+          ],
+          "rhs": [
+            "A"
+          ]
+        },
+        {
+          "lhs": [
+            "G"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
       ]
     },
     "decomposition": [
-      ["A", "B", "E", "F"],
-      ["B", "C", "D", "E"],
-      ["G", "H"]
+      [
+        "A",
+        "B",
+        "E",
+        "F"
+      ],
+      [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      [
+        "G",
+        "H"
+      ]
     ],
     "method": "chase_algorithm_5",
     "rowNumberRequirement": "none",
@@ -356,9 +751,36 @@
       "isLossless": false,
       "allARowNumbers1Based": [],
       "chaseTrace": [
-        ["a1", "a2", "b13", "b14", "a5", "a6", "b17", "b18"],
-        ["a1", "a2", "a3", "a4", "a5", "a6", "b27", "b28"],
-        ["b31", "b32", "b33", "b34", "b35", "b36", "a7", "a8"]
+        [
+          "a1",
+          "a2",
+          "b13",
+          "b14",
+          "a5",
+          "a6",
+          "b17",
+          "b18"
+        ],
+        [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "b27",
+          "b28"
+        ],
+        [
+          "b31",
+          "b32",
+          "b33",
+          "b34",
+          "b35",
+          "b36",
+          "a7",
+          "a8"
+        ]
       ]
     },
     "source": {
@@ -404,21 +826,80 @@
     "officialPoints": null,
     "relation": {
       "name": "R",
-      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
       "fds": [
-        { "lhs": ["A"], "rhs": ["C", "D"] },
-        { "lhs": ["A", "B"], "rhs": ["F"] },
-        { "lhs": ["C"], "rhs": ["D"] },
-        { "lhs": ["B"], "rhs": ["E"] },
-        { "lhs": ["B", "E"], "rhs": ["A"] },
-        { "lhs": ["G"], "rhs": ["H"] }
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "E"
+          ],
+          "rhs": [
+            "A"
+          ]
+        },
+        {
+          "lhs": [
+            "G"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
       ]
     },
     "mode": "highest",
     "assumed1NF": true,
     "answer": {
       "highestNf": "1NF",
-      "candidateKeys": [["B", "G"]]
+      "candidateKeys": [
+        [
+          "B",
+          "G"
+        ]
+      ]
     },
     "source": {
       "exam": "Đề thi Cuối kỳ CSDL IT3090 (K55 theo tên file)",
@@ -464,14 +945,68 @@
     "officialPoints": null,
     "relation": {
       "name": "R",
-      "attributes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
       "fds": [
-        { "lhs": ["A"], "rhs": ["C", "D"] },
-        { "lhs": ["A", "B"], "rhs": ["F"] },
-        { "lhs": ["C"], "rhs": ["D"] },
-        { "lhs": ["B"], "rhs": ["E"] },
-        { "lhs": ["B", "E"], "rhs": ["A"] },
-        { "lhs": ["G"], "rhs": ["H"] }
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "F"
+          ]
+        },
+        {
+          "lhs": [
+            "C"
+          ],
+          "rhs": [
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "B",
+            "E"
+          ],
+          "rhs": [
+            "A"
+          ]
+        },
+        {
+          "lhs": [
+            "G"
+          ],
+          "rhs": [
+            "H"
+          ]
+        }
       ]
     },
     "targetNf": "3NF",
@@ -479,11 +1014,28 @@
     "requireDepPreserving": true,
     "answer": {
       "sampleSchemas": [
-        ["A", "C"],
-        ["A", "B", "E", "F"],
-        ["C", "D"],
-        ["G", "H"],
-        ["B", "G"]
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "E",
+          "F"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "G",
+          "H"
+        ],
+        [
+          "B",
+          "G"
+        ]
       ]
     },
     "source": {
@@ -529,16 +1081,43 @@
     "officialPoints": 1,
     "relation": {
       "name": "R",
-      "attributes": ["A", "B", "C"],
+      "attributes": [
+        "A",
+        "B",
+        "C"
+      ],
       "fds": [
-        { "lhs": ["A"], "rhs": ["B"] },
-        { "lhs": ["B"], "rhs": ["C"] }
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "B"
+          ]
+        },
+        {
+          "lhs": [
+            "B"
+          ],
+          "rhs": [
+            "C"
+          ]
+        }
       ]
     },
     "options": [
-      { "id": "opt-a", "text": "3" },
-      { "id": "opt-b", "text": "1" },
-      { "id": "opt-c", "text": "2" }
+      {
+        "id": "opt-a",
+        "text": "3"
+      },
+      {
+        "id": "opt-b",
+        "text": "1"
+      },
+      {
+        "id": "opt-c",
+        "text": "2"
+      }
     ],
     "answer": {
       "correctOptionId": "opt-c"
@@ -549,14 +1128,14 @@
       "shift": null,
       "questionNumber": "Câu 5",
       "isSynthetic": false,
-      "note": "Trong ảnh Moodle-CK.pdf trang 4 có cả khoanh đỏ vào '3' (sai) và dấu X xanh vào '2' (đúng).",
+      "note": "Trích xuất từ ảnh Moodle-CK.pdf trang 4.",
       "materialId": "exam-moodle-ck-2020",
       "page": 4,
       "derivedFrom": null
     },
     "sourceReliability": "verified_real_exam_photo",
     "sourceMarkedAnswer": "opt-c",
-    "discrepancyNote": "Ảnh gốc có khoanh tròn đỏ ở '3' (sai) và dấu X xanh ở '2' (đúng); kiểm chứng bằng evaluateNormalForms xác nhận 2NF.",
+    "discrepancyNote": "Ảnh gốc có hai dấu đánh dấu mâu thuẫn nhau; đáp án chuẩn đã được kiểm chứng bằng thuật toán chuẩn hóa.",
     "hints": {
       "level1": "Tìm khóa của $R$ rồi kiểm tra xem trong $F$ có phụ thuộc hàm bắc cầu vào thuộc tính không khóa hay không.",
       "level2": "Khóa duy nhất là $A$ (1 thuộc tính nên đạt 2NF). Kiểm tra $B \\to C$: $B$ có phải là siêu khóa hay $C$ có phải thuộc tính khóa không?",
@@ -586,19 +1165,68 @@
     "officialPoints": 1,
     "relation": {
       "name": "R",
-      "attributes": ["A", "B", "C", "D", "E"],
+      "attributes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
       "fds": [
-        { "lhs": ["A", "B"], "rhs": ["C", "D"] },
-        { "lhs": ["E"], "rhs": ["C"] },
-        { "lhs": ["D"], "rhs": ["C", "E"] },
-        { "lhs": ["A"], "rhs": ["E"] }
+        {
+          "lhs": [
+            "A",
+            "B"
+          ],
+          "rhs": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "lhs": [
+            "E"
+          ],
+          "rhs": [
+            "C"
+          ]
+        },
+        {
+          "lhs": [
+            "D"
+          ],
+          "rhs": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "lhs": [
+            "A"
+          ],
+          "rhs": [
+            "E"
+          ]
+        }
       ]
     },
     "options": [
-      { "id": "opt-a", "text": "EC" },
-      { "id": "opt-b", "text": "ABD" },
-      { "id": "opt-c", "text": "ACED" },
-      { "id": "opt-d", "text": "ACE" }
+      {
+        "id": "opt-a",
+        "text": "EC"
+      },
+      {
+        "id": "opt-b",
+        "text": "ABD"
+      },
+      {
+        "id": "opt-c",
+        "text": "ACED"
+      },
+      {
+        "id": "opt-d",
+        "text": "ACE"
+      }
     ],
     "answer": {
       "correctOptionId": "opt-c"

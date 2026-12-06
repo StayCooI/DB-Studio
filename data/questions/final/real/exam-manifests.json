@@ -1,0 +1,2906 @@
+[
+  {
+    "examId": "ck-20252",
+    "semester": "20252",
+    "courseCode": null,
+    "examCode": null,
+    "title": "Đề thi Cuối kỳ Lý thuyết 2025.2",
+    "materialId": "exam-ck-20252",
+    "durationMinutes": 60,
+    "originalTotalQuestions": 40,
+    "recoveredQuestionCount": 39,
+    "verifiedQuestionCount": 39,
+    "incompleteOrQuarantinedCount": 1,
+    "isCompleteExam": false,
+    "orderedQuestionIds": [
+      "real-ck-20252-q1",
+      "real-ck-20252-q2",
+      "real-ck-20252-q3",
+      "real-ck-20252-q4",
+      "real-ck-20252-q5",
+      "real-ck-20252-q6",
+      "real-ck-20252-q7",
+      "real-ck-20252-q8",
+      "real-ck-20252-q9",
+      "real-ck-20252-q10",
+      "real-ck-20252-q11",
+      "real-ck-20252-q12",
+      "real-ck-20252-q14",
+      "real-ck-20252-q15",
+      "real-ck-20252-q16",
+      "real-ck-20252-q17",
+      "real-ck-20252-q18",
+      "real-ck-20252-q19",
+      "real-ck-20252-q20",
+      "real-ck-20252-q21",
+      "real-ck-20252-q22",
+      "real-ck-20252-q23",
+      "real-ck-20252-q24",
+      "real-ck-20252-q25",
+      "real-ck-20252-q26",
+      "real-ck-20252-q27",
+      "real-ck-20252-q28",
+      "real-ck-20252-q29",
+      "real-ck-20252-q30",
+      "real-ck-20252-q31",
+      "real-ck-20252-q32",
+      "real-ck-20252-q33",
+      "real-ck-20252-q34",
+      "real-ck-20252-q35",
+      "real-ck-20252-q36",
+      "real-ck-20252-q37",
+      "real-ck-20252-q38",
+      "real-ck-20252-q39",
+      "real-ck-20252-q40"
+    ],
+    "completenessNote": "Đề thi trắc nghiệm CBT mới nhất gồm 40 câu (6 trang). Khôi phục đầy đủ 39/40 câu xác minh; 1 câu (Q13) cách ly do lỗi in cột nguồn `TênNV`.",
+    "occurrencesByQuestionId": {
+      "real-ck-20252-q1": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q1",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q2": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q2",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q3": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q3",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q4": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q4",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q5": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q5",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q6": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q6",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q7": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q7",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q8": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q8",
+        "page": 1,
+        "continuationPages": [
+          2
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q9": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q9",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q10": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q10",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q11": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q11",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q12": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q12",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q14": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q14",
+        "page": 2,
+        "continuationPages": [
+          3
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q15": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q15",
+        "page": 3,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q16": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q16",
+        "page": 3,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q17": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q17",
+        "page": 3,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q18": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q18",
+        "page": 3,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q19": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q19",
+        "page": 3,
+        "continuationPages": [
+          4
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q20": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q20",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q21": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q21",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q22": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q22",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q23": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q23",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q24": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q24",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q25": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q25",
+        "page": 4,
+        "continuationPages": [
+          5
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q26": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q26",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q27": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q27",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q28": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q28",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q29": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q29",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q30": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q30",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q31": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q31",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q32": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q32",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q33": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q33",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q34": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q34",
+        "page": 5,
+        "continuationPages": [
+          6
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q35": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q35",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q36": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q36",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q37": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q37",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q38": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q38",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q39": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q39",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20252-q40": {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q40",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      }
+    }
+  },
+  {
+    "examId": "ck-20251",
+    "semester": "20251",
+    "courseCode": null,
+    "examCode": null,
+    "title": "Đề thi Cuối kỳ Lý thuyết 2025.1",
+    "materialId": "exam-ck-20251",
+    "durationMinutes": 60,
+    "originalTotalQuestions": 40,
+    "recoveredQuestionCount": 38,
+    "verifiedQuestionCount": 38,
+    "incompleteOrQuarantinedCount": 2,
+    "isCompleteExam": false,
+    "orderedQuestionIds": [
+      "real-ck-20251-q1",
+      "real-ck-20251-q2",
+      "real-ck-20251-q3",
+      "real-ck-20251-q4",
+      "real-ck-20251-q5",
+      "real-ck-20251-q6",
+      "real-ck-20251-q8",
+      "real-ck-20251-q9",
+      "real-ck-20251-q10",
+      "real-ck-20252-q37",
+      "real-ck-20252-q34",
+      "real-ck-20252-q23",
+      "real-ck-20251-q14",
+      "real-ck-20251-q15",
+      "real-ck-20251-q17",
+      "real-ck-20252-q22",
+      "real-ck-20251-q19",
+      "real-ck-20252-q21",
+      "real-ck-20251-q21",
+      "real-ck-20251-q22",
+      "real-ck-20251-q23",
+      "real-ck-20251-q24",
+      "real-ck-20251-q25",
+      "real-ck-20251-q26",
+      "real-ck-20251-q27",
+      "real-ck-20252-q31",
+      "real-ck-20252-q32",
+      "real-ck-20252-q35",
+      "real-ck-20251-q31",
+      "real-ck-20251-q32",
+      "real-ck-20251-q33",
+      "real-ck-20251-q34",
+      "real-ck-20251-q35",
+      "real-ck-20251-q36",
+      "real-ck-20251-q37",
+      "real-ck-20252-q36",
+      "real-ck-20251-q39",
+      "real-ck-20252-q33"
+    ],
+    "completenessNote": "Đề thi trắc nghiệm CBT 40 câu (7 trang). Khôi phục 38/40 câu xác minh; 2 câu (Q7 lỗi lược đồ MaMon/MaMH, Q16 ngón tay che khuất) bị cách ly.",
+    "occurrencesByQuestionId": {
+      "real-ck-20252-q21": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q20",
+        "page": 4,
+        "continuationPages": [
+          5
+        ],
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q22": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q18",
+        "page": 4,
+        "markedAnswerObserved": "C (blue circle), D (magenta circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q23": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q13",
+        "page": 3,
+        "continuationPages": [
+          4
+        ],
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q31": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q28",
+        "page": 6,
+        "markedAnswerObserved": "B (blue circle), D (magenta circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q32": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q29",
+        "page": 6,
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q33": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q40",
+        "page": 7,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q34": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q12",
+        "page": 3,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q35": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q30",
+        "page": 6,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q36": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q38",
+        "page": 7,
+        "markedAnswerObserved": "A (magenta circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q37": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q11",
+        "page": 3,
+        "markedAnswerObserved": "D (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20251-q1": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q1",
+        "page": 1,
+        "markedAnswerObserved": "C (blue circle), D (magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q2": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q2",
+        "page": 1,
+        "markedAnswerObserved": "B (blue circle + magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q3": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q3",
+        "page": 1,
+        "markedAnswerObserved": "C (blue circle), D (magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q4": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q4",
+        "page": 2,
+        "markedAnswerObserved": "B (blue circle + magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q5": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q5",
+        "page": 2,
+        "markedAnswerObserved": "A (magenta circle), B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q6": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q6",
+        "page": 2,
+        "markedAnswerObserved": "A (blue circle + magenta circle)",
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: readable_with_minor_occlusion"
+      },
+      "real-ck-20251-q8": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q8",
+        "page": 3,
+        "markedAnswerObserved": "C (blue circle + magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q9": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q9",
+        "page": 3,
+        "markedAnswerObserved": "D (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q10": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q10",
+        "page": 3,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q14": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q14",
+        "page": 4,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q15": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q15",
+        "page": 4,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q17": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q17",
+        "page": 4,
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: partially_occluded"
+      },
+      "real-ck-20251-q19": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q19",
+        "page": 4,
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q21": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q21",
+        "page": 5,
+        "markedAnswerObserved": "A (blue circle + magenta checkmark next to A)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q22": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q22",
+        "page": 5,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q23": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q23",
+        "page": 5,
+        "markedAnswerObserved": "B (blue circle + magenta checkmark next to B; magenta diagonal slash crossing \"doctorName\" in D)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q24": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q24",
+        "page": 5,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: partially_occluded"
+      },
+      "real-ck-20251-q25": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q25",
+        "page": 5,
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q26": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q26",
+        "page": 5,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q27": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q27",
+        "page": 5,
+        "continuationPages": [
+          6
+        ],
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q31": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q31",
+        "page": 6,
+        "markedAnswerObserved": "D (blue circle; magenta underline under \"AD→H\" in D)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q32": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q32",
+        "page": 6,
+        "markedAnswerObserved": "D (blue circle + magenta checkmark next to D)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q33": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q33",
+        "page": 6,
+        "markedAnswerObserved": "B (blue circle + magenta checkmark next to B)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q34": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q34",
+        "page": 6,
+        "continuationPages": [
+          7
+        ],
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q35": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q35",
+        "page": 7,
+        "markedAnswerObserved": "B (blue circle), C (magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q36": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q36",
+        "page": 7,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q37": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q37",
+        "page": 7,
+        "markedAnswerObserved": "A (blue circle), D (magenta circle); magenta handwritten scratchwork to right/below options: \"AB → D, AB → G, / AB → K, BH → A / BH → C, BE[G crossed] → C, / BE[G crossed] → K\"",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20251-q39": {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q39",
+        "page": 7,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    }
+  },
+  {
+    "examId": "ck-20241",
+    "semester": "20241",
+    "courseCode": null,
+    "examCode": null,
+    "title": "Đề thi Cuối kỳ Lý thuyết 2024.1",
+    "materialId": "exam-ck-20241",
+    "durationMinutes": null,
+    "originalTotalQuestions": 38,
+    "recoveredQuestionCount": 35,
+    "verifiedQuestionCount": 35,
+    "incompleteOrQuarantinedCount": 3,
+    "isCompleteExam": false,
+    "orderedQuestionIds": [
+      "real-ck-20241-q1",
+      "real-ck-20241-q2",
+      "real-ck-20241-q3",
+      "real-ck-20241-q4",
+      "real-ck-20241-q6",
+      "real-ck-20241-q7",
+      "real-ck-20241-q8",
+      "real-ck-20241-q9",
+      "real-ck-20241-q10",
+      "real-ck-20241-q11",
+      "real-ck-20241-q12",
+      "real-ck-20241-q13",
+      "real-ck-20241-q15",
+      "real-ck-20241-q16",
+      "real-ck-20241-q17",
+      "real-ck-20241-p2-q1",
+      "real-ck-20241-p2-q2",
+      "real-ck-20252-q10",
+      "real-ck-20241-p2-q4",
+      "real-ck-20241-p2-q6",
+      "real-ck-20241-p2-q7",
+      "real-ck-20241-p2-q8",
+      "real-ck-20252-q11",
+      "real-ck-20241-p2-q10",
+      "real-ck-20241-p2-q11",
+      "real-ck-20241-p2-q12",
+      "real-ck-20241-p2-q13",
+      "real-ck-20241-p2-q14",
+      "real-ck-20241-p2-q16",
+      "real-ck-20241-p2-q17",
+      "real-ck-20241-p2-q18",
+      "real-ck-20241-p2-q19",
+      "real-ck-20241-p2-q20",
+      "real-ck-20241-p2-q21",
+      "real-ck-20232-p1-ff4618"
+    ],
+    "completenessNote": "45 trang ảnh chụp (đã che PII). Phục hồi và liên kết 35/38 mục xác minh (Q5 được phục hồi đầy đủ từ bản trùng `ck-20232 #ff4618`); còn 3 mục cách ly/cắt thiếu ở nguồn gốc (`Q14`, `P2-Q5`, `P2-Q15`).",
+    "occurrencesByQuestionId": {
+      "real-ck-20252-q10": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q3",
+        "page": 26,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20252-q11": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q9",
+        "page": 33,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-q1": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q1",
+        "page": 1,
+        "continuationPages": [
+          1
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q2": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q2",
+        "page": 2,
+        "continuationPages": [
+          2
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q3": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q3",
+        "page": 3,
+        "continuationPages": [
+          3
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q4": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q4",
+        "page": 4,
+        "continuationPages": [
+          5,
+          4,
+          5
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q6": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q6",
+        "page": 8,
+        "continuationPages": [
+          9,
+          10
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q7": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q7",
+        "page": 11,
+        "continuationPages": [
+          11
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q8": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q8",
+        "page": 12,
+        "continuationPages": [
+          12
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q9": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q9",
+        "page": 13,
+        "continuationPages": [
+          13
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q10": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q10",
+        "page": 14,
+        "continuationPages": [
+          14
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q11": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q11",
+        "page": 15,
+        "continuationPages": [
+          15
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q12": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q12",
+        "page": 16,
+        "continuationPages": [
+          16
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q13": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q13",
+        "page": 17,
+        "continuationPages": [
+          17
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q15": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q15",
+        "page": 20,
+        "continuationPages": [
+          21,
+          20,
+          21
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q16": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q16",
+        "page": 22,
+        "continuationPages": [
+          22
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-q17": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q17",
+        "page": 23,
+        "continuationPages": [
+          23
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q1": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q1",
+        "page": 24,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q2": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q2",
+        "page": 25,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q4": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q4",
+        "page": 27,
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: complete_no_hash"
+      },
+      "real-ck-20241-p2-q6": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q6",
+        "page": 29,
+        "continuationPages": [
+          30
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q7": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q7",
+        "page": 31,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q8": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q8",
+        "page": 32,
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: complete_no_hash"
+      },
+      "real-ck-20241-p2-q10": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q10",
+        "page": 34,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q11": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q11",
+        "page": 35,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q12": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q12",
+        "page": 36,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q13": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q13",
+        "page": 37,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q14": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q14",
+        "page": 38,
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: complete_no_hash"
+      },
+      "real-ck-20241-p2-q16": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q16",
+        "page": 40,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q17": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q17",
+        "page": 41,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q18": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q18",
+        "page": 42,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q19": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q19",
+        "page": 43,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q20": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q20",
+        "page": 44,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20241-p2-q21": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q21",
+        "page": 45,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20232-p1-ff4618": {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "Q5",
+        "page": 6,
+        "continuationPages": [
+          7
+        ],
+        "isPrimarySource": false,
+        "note": "Bản chụp #487364 trong ck-20241 chỉ thu được 3 phương án đầu; toàn văn 4 phương án xác minh từ ck-20232 p006 (#ff4618)."
+      }
+    }
+  },
+  {
+    "examId": "ck-20232",
+    "semester": "20232",
+    "courseCode": null,
+    "examCode": null,
+    "title": "Đề thi Cuối kỳ Lý thuyết 2023.2",
+    "materialId": "exam-ck-20232",
+    "durationMinutes": null,
+    "originalTotalQuestions": null,
+    "recoveredQuestionCount": 25,
+    "verifiedQuestionCount": 25,
+    "incompleteOrQuarantinedCount": 1,
+    "isCompleteExam": false,
+    "orderedQuestionIds": [
+      "real-ck-20241-p2-q7",
+      "real-ck-20241-q10",
+      "real-ck-20241-q9",
+      "real-ck-20241-q4",
+      "real-ck-20241-p2-q13",
+      "real-ck-20241-p2-q12",
+      "real-ck-20241-p2-q21",
+      "real-ck-20241-p2-q1",
+      "real-ck-20241-p2-q18",
+      "real-ck-20241-p2-q17",
+      "real-ck-20241-p2-q8",
+      "real-ck-20232-p2-q5",
+      "real-ck-20241-p2-q14",
+      "real-ck-20232-p2-q8",
+      "real-ck-20241-p2-q19",
+      "real-ck-20241-p2-q20",
+      "real-ck-20241-q3",
+      "real-ck-20252-q11",
+      "real-ck-20241-p2-q6",
+      "real-ck-20241-q2",
+      "real-ck-20232-p1-ff4618",
+      "real-ck-20241-q13",
+      "real-ck-20252-q10",
+      "real-ck-20241-q11",
+      "real-ck-20241-q7"
+    ],
+    "completenessNote": "32 trang ảnh chụp (đã che PII) gồm Ca 1 + Ca 2. Khôi phục và liên kết đầy đủ 25 câu trắc nghiệm đã xác minh; `P2-Q3` (`ThueBao` thuộc tính `A=3590`) bị cách ly.",
+    "occurrencesByQuestionId": {
+      "real-ck-20252-q10": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-p8",
+        "page": 8,
+        "markedAnswerObserved": "Option 2 has red UI radio dot + blue checkmark.",
+        "isPrimarySource": false,
+        "note": "Nửa trên trang p008 bị nét bút xanh che phương án 3 và khác nhẹ ký hiệu ở phương án 4; bản chuẩn xác lấy từ ck-20252 Q10 / ck-20241 P2-Q3."
+      },
+      "real-ck-20252-q11": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q13",
+        "page": 31,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-q2": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-p5",
+        "page": 5,
+        "markedAnswerObserved": "Option 2 (`BCDE`) has red UI radio dot + blue pen checkmark.",
+        "isPrimarySource": false,
+        "note": "Ảnh p005 phần trên bị làm tối nhẹ và không rõ mã hash; nội dung khớp hoàn toàn ck-20241 Q2."
+      },
+      "real-ck-20241-q3": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q11",
+        "page": 28,
+        "continuationPages": [
+          31,
+          2
+        ],
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-q4": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q6",
+        "page": 23,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-q7": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-#5",
+        "page": 16,
+        "markedAnswerObserved": "Option 1 has red UI radio dot.",
+        "isPrimarySource": false,
+        "note": "Nửa dưới trang p016 (#5) rõ đủ đề và 4 phương án, khớp hoàn toàn ck-20241 Q7."
+      },
+      "real-ck-20241-q9": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q1",
+        "page": 18,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-q10": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-2",
+        "page": 2,
+        "continuationPages": [
+          1
+        ],
+        "markedAnswerObserved": "Option 1 (red UI radio dot on `p001` top)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-q11": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-p11",
+        "page": 11,
+        "markedAnswerObserved": "Option 1 (`{E,G,H,K}`) has red UI radio dot.",
+        "isPrimarySource": false,
+        "note": "Nửa trên trang p011 mờ nét ở đề bài nhưng rõ cả 4 phương án; đối chiếu đầy đủ từ ck-20241 Q11."
+      },
+      "real-ck-20241-q13": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-#970422",
+        "page": 8,
+        "markedAnswerObserved": "Option 3 (`AB->G`) has red UI radio dot + blue checkmark.",
+        "isPrimarySource": false,
+        "note": "Nửa dưới trang p008 (#970422) rõ đủ đề và 4 phương án, khớp hoàn toàn ck-20241 Q13."
+      },
+      "real-ck-20241-p2-q1": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-8",
+        "page": 15,
+        "markedAnswerObserved": "**CONFLICTING MARKS:** Option 3 (`1NF`) has the red UI radio dot; Option 2 (`2NF`) has a post-capture blue pen checkmark.",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q6": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-p4",
+        "page": 4,
+        "markedAnswerObserved": "Option 3 has red UI radio dot + blue pen arrow; Option 4 scrolled below monitor bezel.",
+        "isPrimarySource": false,
+        "note": "Bản chụp p004 trong ck-20232 bị khuất phương án 4 ở mép dưới; bản đầy đủ lấy từ ck-20241 P2-Q6."
+      },
+      "real-ck-20241-p2-q7": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-1",
+        "page": 1,
+        "markedAnswerObserved": "Option 1 (red UI radio dot)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q8": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q4",
+        "page": 21,
+        "continuationPages": [
+          29
+        ],
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q12": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q12",
+        "page": 29,
+        "continuationPages": [
+          28,
+          12
+        ],
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q13": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-5",
+        "page": 10,
+        "markedAnswerObserved": "Option 1 (red UI radio dot + blue pen checkmark)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q14": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q7",
+        "page": 24,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q17": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q2",
+        "page": 19,
+        "continuationPages": [
+          32
+        ],
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q18": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-9",
+        "page": 17,
+        "markedAnswerObserved": "Option 1 has a blue pen checkmark ONLY (no red UI radio dot visible on any option).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q19": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q9",
+        "page": 27,
+        "continuationPages": [
+          19,
+          32
+        ],
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q20": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q10",
+        "page": 27,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q21": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-7",
+        "page": 14,
+        "continuationPages": [
+          13
+        ],
+        "markedAnswerObserved": "Option 1 (red UI radio dot + blue pen checkmark)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20232-p2-q5": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q5",
+        "page": 22,
+        "continuationPages": [
+          30,
+          22
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20232-p2-q8": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q8",
+        "page": 25,
+        "continuationPages": [
+          12
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20232-p1-ff4618": {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-#ff4618",
+        "page": 6,
+        "markedAnswerObserved": "Option 4 has red UI radio dot + blue pen checkmark; blue underline under 'ít nhất 2 nhân viên'.",
+        "isPrimarySource": true,
+        "note": null
+      }
+    }
+  },
+  {
+    "examId": "ck-20231",
+    "semester": "20231",
+    "courseCode": null,
+    "examCode": null,
+    "title": "Đề thi Cuối kỳ Lý thuyết 2023.1",
+    "materialId": "exam-ck-20231",
+    "durationMinutes": null,
+    "originalTotalQuestions": 40,
+    "recoveredQuestionCount": 38,
+    "verifiedQuestionCount": 38,
+    "incompleteOrQuarantinedCount": 2,
+    "isCompleteExam": false,
+    "orderedQuestionIds": [
+      "real-ck-20241-q4",
+      "real-ck-20231-p1-q2",
+      "real-ck-20231-p1-q3",
+      "real-ck-20231-p1-q4",
+      "real-ck-20231-p1-q5",
+      "real-ck-20231-p1-q6",
+      "real-ck-20231-p1-q7",
+      "real-ck-20231-p1-q8",
+      "real-ck-20231-p1-q9",
+      "real-ck-20231-p1-q10",
+      "real-ck-20231-p1-q11",
+      "real-ck-20231-p1-q12",
+      "real-ck-20231-p1-q13",
+      "real-ck-20241-p2-q1",
+      "real-ck-20231-p1-q15",
+      "real-ck-20231-p1-q16",
+      "real-ck-20231-p1-q17",
+      "real-ck-20231-p1-q18",
+      "real-ck-20231-p1-q19",
+      "real-ck-20231-p1-q20",
+      "real-ck-20231-p2-q1",
+      "real-ck-20231-p2-q2",
+      "real-ck-20231-p2-q3",
+      "real-ck-20231-p2-q4",
+      "real-ck-20231-p2-q5",
+      "real-ck-20231-p2-q6",
+      "real-ck-20231-p2-q7",
+      "real-ck-20231-p2-q8",
+      "real-ck-20241-p2-q7",
+      "real-ck-20231-p2-q10",
+      "real-ck-20231-p2-q11",
+      "real-ck-20231-p2-q12",
+      "real-ck-20231-p2-q13",
+      "real-ck-20231-p2-q14",
+      "real-ck-20241-p2-q16",
+      "real-ck-20231-p2-q16",
+      "real-ck-20231-95836d",
+      "real-ck-20241-q6"
+    ],
+    "completenessNote": "63 trang ảnh chụp hai ca Moodle (bố cục đề 40 câu). Đã xác minh 38 câu trên ngân hàng; `#4` (p008–009) cách ly do lỗi cột `TenSV`/`HotenSV`, `#0aaef0` (p027) mờ và thiếu phương án 4.",
+    "occurrencesByQuestionId": {
+      "real-ck-20241-q4": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q1",
+        "page": 1,
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 4 (`F C = {A -> B, C -> D, C -> E, C -> F}`).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-q6": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-#f498b8",
+        "page": 55,
+        "continuationPages": [
+          56,
+          57
+        ],
+        "isPrimarySource": false,
+        "note": "Trùng nguyên văn với ck-20241 Q6 (#3a0d77); trang p057 cắt mép dưới sơ đồ thứ 4 nên lấy ck-20241 làm nguồn chính."
+      },
+      "real-ck-20241-p2-q1": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q14",
+        "page": 18,
+        "continuationPages": [
+          17
+        ],
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 4 (`1NF`).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q7": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q9",
+        "page": 51,
+        "continuationPages": [
+          50
+        ],
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 3 (UI unselected).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q16": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q15",
+        "page": 35,
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 1 (UI unselected).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p1-q2": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q2",
+        "page": 2,
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 3.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q3": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q3",
+        "page": 3,
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 2.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q4": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q4",
+        "page": 4,
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 2.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q5": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q5",
+        "page": 5,
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 1.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q6": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q6",
+        "page": 6,
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 4 (`ABCDEGH`), strikethrough on Option 1 (`BDEGH`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q7": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q7",
+        "page": 7,
+        "markedAnswerObserved": "UI unselected; red-pen checkmarks on Option 2 and Option 4.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q8": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q8",
+        "page": 10,
+        "continuationPages": [
+          15
+        ],
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 2 (note: student annotation ignored SQL 3-valued logic `NOT(UNKNOWN) = UNKNOWN`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q9": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q9",
+        "page": 11,
+        "continuationPages": [
+          12
+        ],
+        "markedAnswerObserved": "None (only red underline under `r*s` on `p11`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q10": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q10",
+        "page": 13,
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 4.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q11": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q11",
+        "page": 14,
+        "continuationPages": [
+          15
+        ],
+        "markedAnswerObserved": "UI unselected; on `p14`, red-pen checkmarks on Option 1 and Option 3 (none on `p15`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q12": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q12",
+        "page": 21,
+        "continuationPages": [
+          16
+        ],
+        "markedAnswerObserved": "UI unselected; on `p16`, red-pen checkmark on Option 1 (red X on Opt 2 & Opt 3).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q13": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q13",
+        "page": 17,
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 3.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q15": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q15",
+        "page": 24,
+        "continuationPages": [
+          19
+        ],
+        "markedAnswerObserved": "UI unselected; on `p19`, red-pen checkmark on Option 1 (red strike on Opt 3).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q16": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q16",
+        "page": 20,
+        "continuationPages": [
+          19,
+          21
+        ],
+        "markedAnswerObserved": "UI unselected; on `p20`, red-pen checkmark on Option 1.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q17": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q17",
+        "page": 23,
+        "continuationPages": [
+          22
+        ],
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 1.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q18": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q18",
+        "page": 28,
+        "continuationPages": [
+          29
+        ],
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 4.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q19": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q19",
+        "page": 29,
+        "continuationPages": [
+          30,
+          26,
+          25
+        ],
+        "markedAnswerObserved": "UI unselected; on `p30`, red-pen checkmark on Option 1 only (none on Opts 2–4 on `p26`/`p25`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p1-q20": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1-Q20",
+        "page": 31,
+        "markedAnswerObserved": "UI unselected; red-pen checkmark on Option 1.",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q1": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q1",
+        "page": 61,
+        "continuationPages": [
+          62,
+          63
+        ],
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 3 on `p62` (UI radio unselected; note Option 3 omits `NhaHang` and is mathematically incorrect).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q2": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q2",
+        "page": 63,
+        "continuationPages": [
+          58
+        ],
+        "markedAnswerObserved": "None on `p63` (red underline in prompt only); red hand-drawn ✓ on Option 2 on `p58` (UI unselected).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q3": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q3",
+        "page": 59,
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 4 (UI unselected; note Option 2 is actually the wrong RA expression because `π_{MuiTiem}(Tiem)` drops join keys `CCCD` and `MaV`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q4": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q4",
+        "page": 60,
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 1 + handwritten `A B C D E` (UI unselected; note Option 3 yields `ACDE`, whereas Option 1 yields `ABCDE`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q5": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q5",
+        "page": 53,
+        "continuationPages": [
+          52
+        ],
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 1 (UI checkbox unselected).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q6": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q6",
+        "page": 54,
+        "continuationPages": [
+          53
+        ],
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 2 (UI unselected).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q7": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q7",
+        "page": 49,
+        "continuationPages": [
+          54
+        ],
+        "markedAnswerObserved": "Red hand-drawn ✓ on Options 2 and 4 (UI checkboxes unselected).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q8": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q8",
+        "page": 50,
+        "continuationPages": [
+          49
+        ],
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 2, red X on Options 3 & 4 (UI unselected; note Option 1 is technically correct).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q10": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q10",
+        "page": 46,
+        "continuationPages": [
+          47,
+          48
+        ],
+        "markedAnswerObserved": "None (on `p46`, `p47`, `p48`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q11": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q11",
+        "page": 43,
+        "continuationPages": [
+          44,
+          47,
+          48
+        ],
+        "markedAnswerObserved": "None (on `p43`, `p44`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q12": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q12",
+        "page": 45,
+        "continuationPages": [
+          40,
+          41
+        ],
+        "markedAnswerObserved": "None (on `p45`, `p40`, `p41`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q13": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q13",
+        "page": 42,
+        "continuationPages": [
+          37,
+          38,
+          39,
+          34
+        ],
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 1 on `p39` (UI unselected; note `Monhoc` is omitted from `FROM`, so `TenMH` is unresolved and Option 2 is technically correct).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q14": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q14",
+        "page": 34,
+        "markedAnswerObserved": "Red hand-drawn ✓ on Option 2 + red strokes/notes `(A)^+`, `(ABC)^+` (UI unselected). Every occluded glyph was pixel-verified in the red channel (which isolates black text from red ink).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-p2-q16": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P2-Q16",
+        "page": 36,
+        "markedAnswerObserved": "Red hand-drawn ✓ on Options 1, 2, and 3 (UI checkboxes unselected).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20231-95836d": {
+        "examId": "ck-20231",
+        "semester": "20231",
+        "materialId": "exam-ck-20231",
+        "originalQuestionNumber": "P1P2-95836d",
+        "page": 32,
+        "continuationPages": [
+          33
+        ],
+        "markedAnswerObserved": "Red hand-drawn checkmark on Option 4",
+        "isPrimarySource": true,
+        "note": null
+      }
+    }
+  },
+  {
+    "examId": "ck-20222",
+    "semester": "20222",
+    "courseCode": null,
+    "examCode": null,
+    "title": "Đề thi Cuối kỳ Lý thuyết 2022.2",
+    "materialId": "exam-ck-20222",
+    "durationMinutes": null,
+    "originalTotalQuestions": 10,
+    "recoveredQuestionCount": 9,
+    "verifiedQuestionCount": 9,
+    "incompleteOrQuarantinedCount": 1,
+    "isCompleteExam": false,
+    "orderedQuestionIds": [
+      "real-ck-20222-q7",
+      "real-ck-20222-q8",
+      "real-ck-20241-p2-q7",
+      "real-ck-20222-q10",
+      "real-ck-20222-q11",
+      "real-ck-20222-q12",
+      "real-ck-20241-p2-q16",
+      "real-ck-20192-q13",
+      "real-ck-20231-p2-q6"
+    ],
+    "completenessNote": "Đề giấy 2 trang gồm Phần I điền đáp án (6 câu tự luận ngắn), Phần II trắc nghiệm 10 câu (Q7–Q16), Phần III tự luận SQL/ER. Đã khôi phục 9/10 câu trắc nghiệm Phần II; Q13 cách ly do mờ nhẹ âm tiết cuối phương án A.",
+    "occurrencesByQuestionId": {
+      "real-ck-20241-p2-q7": {
+        "examId": "ck-20222",
+        "semester": "20222",
+        "materialId": "exam-ck-20222",
+        "originalQuestionNumber": "Q9",
+        "page": 1,
+        "continuationPages": [
+          2
+        ],
+        "isPrimarySource": false,
+        "note": "Bắt đầu ở cuối p001, tiếp sang đầu p002 của đề 20222."
+      },
+      "real-ck-20241-p2-q16": {
+        "examId": "ck-20222",
+        "semester": "20222",
+        "materialId": "exam-ck-20222",
+        "originalQuestionNumber": "Q14",
+        "page": 2,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p2-q6": {
+        "examId": "ck-20222",
+        "semester": "20222",
+        "materialId": "exam-ck-20222",
+        "originalQuestionNumber": "Q16",
+        "page": 2,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20222-q7": {
+        "examId": "ck-20222",
+        "semester": "20222",
+        "materialId": "exam-ck-20222",
+        "originalQuestionNumber": "Q7",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: complete_soft_focus"
+      },
+      "real-ck-20222-q8": {
+        "examId": "ck-20222",
+        "semester": "20222",
+        "materialId": "exam-ck-20222",
+        "originalQuestionNumber": "Q8",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: complete_soft_focus"
+      },
+      "real-ck-20222-q10": {
+        "examId": "ck-20222",
+        "semester": "20222",
+        "materialId": "exam-ck-20222",
+        "originalQuestionNumber": "Q10",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: partial/soft-focus 499x631 nhưng chữ đọc rõ đầy đủ cả 4 phương án."
+      },
+      "real-ck-20222-q11": {
+        "examId": "ck-20222",
+        "semester": "20222",
+        "materialId": "exam-ck-20222",
+        "originalQuestionNumber": "Q11",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": "Đề gốc in 3 phương án (A, B, C); đối chiếu F từ câu 4 cùng đề trên p001."
+      },
+      "real-ck-20222-q12": {
+        "examId": "ck-20222",
+        "semester": "20222",
+        "materialId": "exam-ck-20222",
+        "originalQuestionNumber": "Q12",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q13": {
+        "examId": "ck-20222",
+        "semester": "20222",
+        "materialId": "exam-ck-20222",
+        "originalQuestionNumber": "Q15",
+        "page": 2,
+        "isPrimarySource": false,
+        "note": "Đề 20222 Q15 bổ sung tên tiếng Anh trong ngoặc (heap file/hashed file/...), cùng nội dung với ck-20192 Q13."
+      }
+    }
+  },
+  {
+    "examId": "ck-20202",
+    "semester": "20202",
+    "courseCode": null,
+    "examCode": null,
+    "title": "Đề thi Cuối kỳ Lý thuyết 2020.2",
+    "materialId": "exam-ck-20202",
+    "durationMinutes": null,
+    "originalTotalQuestions": null,
+    "recoveredQuestionCount": 21,
+    "verifiedQuestionCount": 21,
+    "incompleteOrQuarantinedCount": 2,
+    "isCompleteExam": false,
+    "orderedQuestionIds": [
+      "real-ck-20241-p2-q16",
+      "real-ck-20202-q4",
+      "real-ck-20202-q11",
+      "real-ck-20202-q12",
+      "real-ck-20202-q13",
+      "real-ck-20222-q8",
+      "real-ck-20241-p2-q11",
+      "real-ck-20231-p1-q10",
+      "real-ck-20231-p1-q2",
+      "real-ck-20241-q10",
+      "real-ck-20202-q22",
+      "real-ck-20241-q4",
+      "real-ck-20202-q25",
+      "real-ck-20202-q27",
+      "real-ck-20202-q28",
+      "real-ck-20252-q8",
+      "real-ck-20192-q5",
+      "real-ck-20241-q3",
+      "real-ck-20191-q24",
+      "real-ck-20231-p2-q11",
+      "real-ck-20202-q30"
+    ],
+    "completenessNote": "22 trang ảnh chụp đề Moodle (đã che PII); phục hồi và liên kết 21 câu xác minh đầy đủ, các mục cắt thiếu không đủ dữ kiện (`Q1`, phần cắt `Q26` đã đối chiếu chéo từ 20231) được ghi nhận rõ trạng thái.",
+    "occurrencesByQuestionId": {
+      "real-ck-20252-q8": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q29",
+        "page": 21,
+        "markedAnswerObserved": "Red hand-painted dot over Option 4 (`Không bảo toàn tập phụ thuộc hàm`) radio button (Moodle status: `Not yet answered`; note: academically, `F1={A->B, B->A}` and `F2={B->C, C->B}` imply `C->A`, so the decomposition is actually both dependency-preserving and lossless — confirming the red dot is a student mark, not an official key).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-q3": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q10",
+        "page": 5,
+        "markedAnswerObserved": "Red smudge dot on Option 4.",
+        "isPrimarySource": false,
+        "note": "Ảnh p005 trong ck-20202 độ phân giải thấp 413x380; xác minh đối chiếu qua ck-20241 Q3."
+      },
+      "real-ck-20241-q4": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q23",
+        "page": 15,
+        "markedAnswerObserved": "Red hand-painted dot over Option 4 radio button (Moodle status: `Not yet answered`).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-q10": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q21",
+        "page": 13,
+        "markedAnswerObserved": "Red hand-painted dot over Option 2 radio button; red circle drawn around `21` in `Question 21` (Moodle status: `Not yet answered`).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q11": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q16",
+        "page": 10,
+        "markedAnswerObserved": "Red hand-painted dot over Option `a. Đáp án khác` radio button; red handwritten note `≤ n.` to the right of Option `a.` (Moodle status: `Not yet answered`).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q16": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q2",
+        "page": 2,
+        "markedAnswerObserved": "Red hand-painted dot over Option 1 radio button (`Đánh chỉ mục trên A3 dùng B-tree`); red circle drawn around `2` in `Question 2` (Moodle status: `Not yet answered`).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p1-q2": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q19",
+        "page": 12,
+        "markedAnswerObserved": "Red hand-painted dot over Option 2 radio button (Moodle status: `Not yet answered`).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p1-q10": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q17",
+        "page": 11,
+        "markedAnswerObserved": "Red hand-painted dot over Option 1 radio button (Moodle status: `Not yet answered`).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p2-q11": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q26",
+        "page": 18,
+        "markedAnswerObserved": "Red dot on Option 2.",
+        "isPrimarySource": false,
+        "note": "Ảnh p018 trong ck-20202 bị cắt mép phải các phương án 2–4; xác minh đầy đủ từ ck-20231 P2-Q11."
+      },
+      "real-ck-20222-q8": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q15",
+        "page": 9,
+        "markedAnswerObserved": "Red hand-painted dot over Option `c.` radio button (Moodle status: `Not yet answered`).",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20202-q4": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q4",
+        "page": 3,
+        "markedAnswerObserved": "Red hand-painted dot over Option `b. 5` radio button (Moodle status: `Not yet answered`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20202-q11": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q11",
+        "page": 6,
+        "markedAnswerObserved": "Red hand-painted dot over Option `c.` radio button (Moodle status: `Not yet answered`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20202-q12": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q12",
+        "page": 7,
+        "markedAnswerObserved": "Red hand-painted dots inside checkboxes for `AD` and `AB` (Moodle status: `Not yet answered`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20202-q13": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q13",
+        "page": 8,
+        "markedAnswerObserved": "Red hand-painted dot over Option 3 (`UPDATE`) radio button (Moodle status: `Not yet answered`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20202-q22": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q22",
+        "page": 14,
+        "markedAnswerObserved": "Red hand-painted dots inside checkboxes for Option 1 (`ABG->EHI`) and Option 3 (`AB->EI`) (Moodle status: `Not yet answered`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20202-q25": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q25",
+        "page": 17,
+        "markedAnswerObserved": "Red hand-painted dot over Option `a. CREATE TABLE` radio button (Moodle status: `Not yet answered`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20202-q27": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q27",
+        "page": 19,
+        "markedAnswerObserved": "**Two conflicting hand-painted marks**: **BLUE dot** over Option 1 (`DTuongID, Ten, TKID, ThoiGianTao`) AND **RED dot** over Option 2 (`DTuongID, Ten`) (Moodle status: `Not yet answered`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20202-q28": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q28",
+        "page": 20,
+        "markedAnswerObserved": "Red hand-painted dot over Option `c.` radio button (Moodle status: `Not yet answered`).",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q5": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q5",
+        "page": 4,
+        "isPrimarySource": false,
+        "note": "Ảnh p004 trong ck-20202 bị cắt phương án 2–4 ở mép dưới; bản đầy đủ lấy từ ck-20192 Q5."
+      },
+      "real-ck-20191-q24": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q24",
+        "page": 16,
+        "markedAnswerObserved": "Red dot on option c.",
+        "isPrimarySource": false,
+        "note": "Ảnh p016 trong ck-20202 chạm nhẹ 1-2 ký tự mép phải phần đề nhưng 4 phương án đầy đủ, khớp ck-20191 Q24."
+      },
+      "real-ck-20202-q30": {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q30",
+        "page": 22,
+        "markedAnswerObserved": "Red hand-painted dot on radio button for option b (SELECT * FROM items WHERE name LIKE '%choco%').",
+        "isPrimarySource": true,
+        "note": "Dòng giải thích 'Ghi chú:' ở dòng đầu chạm mép phải sau chữ 'ch', toàn bộ câu hỏi chính và cả 4 phương án a–d hiển thị rõ đầy đủ."
+      }
+    }
+  },
+  {
+    "examId": "ck-20192",
+    "semester": "20192",
+    "courseCode": null,
+    "examCode": null,
+    "title": "Đề thi Cuối kỳ Lý thuyết 2019.2",
+    "materialId": "exam-ck-20192",
+    "durationMinutes": null,
+    "originalTotalQuestions": null,
+    "recoveredQuestionCount": 15,
+    "verifiedQuestionCount": 15,
+    "incompleteOrQuarantinedCount": 3,
+    "isCompleteExam": false,
+    "orderedQuestionIds": [
+      "real-ck-20231-p1-q12",
+      "real-ck-20192-q2",
+      "real-ck-20192-q3",
+      "real-ck-20202-q28",
+      "real-ck-20192-q5",
+      "real-ck-20192-q6",
+      "real-ck-20192-q8",
+      "real-ck-20241-p2-q11",
+      "real-ck-20192-q11",
+      "real-ck-20231-p2-q6",
+      "real-ck-20192-q13",
+      "real-ck-20202-q27",
+      "real-ck-20241-p2-q14",
+      "real-ck-20192-q16",
+      "real-ck-20192-q17"
+    ],
+    "completenessNote": "13 trang ảnh chụp Moodle (đã che PII); khôi phục 15 mục xác minh.",
+    "occurrencesByQuestionId": {
+      "real-ck-20241-p2-q11": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q9",
+        "page": 7,
+        "continuationPages": [
+          8
+        ],
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20241-p2-q14": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q15",
+        "page": 11,
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p1-q12": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q1",
+        "page": 1,
+        "continuationPages": [
+          2
+        ],
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p2-q6": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q12",
+        "page": 9,
+        "continuationPages": [
+          10
+        ],
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20202-q27": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q14",
+        "page": 9,
+        "continuationPages": [
+          10,
+          11
+        ],
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20202-q28": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q4",
+        "page": 3,
+        "continuationPages": [
+          4
+        ],
+        "markedAnswerObserved": "Filled black radio dot on option `c. Chọn tất cả dữ liệu hiện có trong bảng fruit` *(student click observed — do NOT treat as ground truth)*",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20192-q2": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q2",
+        "page": 1,
+        "continuationPages": [
+          2,
+          3
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q3": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q3",
+        "page": 3,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q5": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q5",
+        "page": 3,
+        "continuationPages": [
+          4,
+          5
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q6": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q6",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q8": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q8",
+        "page": 6,
+        "continuationPages": [
+          7
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q11": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q11",
+        "page": 9,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q13": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q13",
+        "page": 9,
+        "continuationPages": [
+          10
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q16": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q16",
+        "page": 12,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20192-q17": {
+        "examId": "ck-20192",
+        "semester": "20192",
+        "materialId": "exam-ck-20192",
+        "originalQuestionNumber": "Q17",
+        "page": 12,
+        "continuationPages": [
+          13
+        ],
+        "isPrimarySource": true,
+        "note": null
+      }
+    }
+  },
+  {
+    "examId": "ck-20191",
+    "semester": "20191",
+    "courseCode": null,
+    "examCode": null,
+    "title": "Đề thi Cuối kỳ Lý thuyết 2019.1",
+    "materialId": "exam-ck-20191",
+    "durationMinutes": null,
+    "originalTotalQuestions": null,
+    "recoveredQuestionCount": 16,
+    "verifiedQuestionCount": 16,
+    "incompleteOrQuarantinedCount": 11,
+    "isCompleteExam": false,
+    "orderedQuestionIds": [
+      "real-ck-20202-q27",
+      "real-ck-20231-p2-q13",
+      "real-ck-20202-q28",
+      "real-ck-20191-q5",
+      "real-ck-20191-q7",
+      "real-ck-20231-p1-q5",
+      "real-ck-20192-q13",
+      "real-ck-20191-q17",
+      "real-ck-20241-q12",
+      "real-ck-20191-q22",
+      "real-ck-20191-q23",
+      "real-ck-20191-q24",
+      "real-ck-20191-q26",
+      "real-ck-20191-q27",
+      "real-ck-20231-p1-q3",
+      "real-ck-20191-q29"
+    ],
+    "completenessNote": "13 trang ảnh chụp Moodle (đã che PII); khôi phục 16 mục xác minh, các câu khuyết đáp án/ảnh mờ bị cách ly.",
+    "occurrencesByQuestionId": {
+      "real-ck-20241-q12": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q18",
+        "page": 8,
+        "continuationPages": [
+          9
+        ],
+        "markedAnswerObserved": "Red hand-drawn circle on option 1 on `p009`",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p1-q3": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q28",
+        "page": 12,
+        "markedAnswerObserved": "BOTH filled black radio dot AND red hand-drawn circle on option `d.`",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p1-q5": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q8",
+        "page": 6,
+        "markedAnswerObserved": "Red hand-drawn circle on option 1",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20231-p2-q13": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q3",
+        "page": 2,
+        "continuationPages": [
+          3,
+          4
+        ],
+        "markedAnswerObserved": "Red hand-drawn circle on option 2 (`Câu truy vấn đưa ra thông tin sinh viên thuộc lớp có mã số 'NN01' mà đã từng đăng ký môn Database.`) on `p003` *(untrusted; academically incorrect — `Monhoc` is missing from `FROM`)*",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20202-q27": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q1",
+        "page": 1,
+        "markedAnswerObserved": "Red hand-drawn circle on option 4 (`DTuongID, Ten`) *(untrusted; academically incorrect)*",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20202-q28": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q4",
+        "page": 3,
+        "continuationPages": [
+          4
+        ],
+        "markedAnswerObserved": "Red hand-drawn circle on option `c. Chọn tất cả dữ liệu hiện có trong bảng fruit`",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20192-q13": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q16",
+        "page": 8,
+        "markedAnswerObserved": "Red hand-drawn circle on option 4 (`Tổ chức tệp đống`)",
+        "isPrimarySource": false,
+        "note": null
+      },
+      "real-ck-20191-q5": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q5",
+        "page": 4,
+        "markedAnswerObserved": "Red hand-drawn circle on option 1 (`3`) *(untrusted; academically incorrect — highest NF is 2NF)*",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20191-q7": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q7",
+        "page": 6,
+        "markedAnswerObserved": "Red hand-drawn circle on option 2 + red underline under `VALUE` with red handwritten `S`",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20191-q17": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q17",
+        "page": 8,
+        "continuationPages": [
+          9
+        ],
+        "markedAnswerObserved": "Red hand-drawn circle on option 3 (`ACED`) on `p008`",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20191-q22": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q22",
+        "page": 10,
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20191-q23": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q23",
+        "page": 10,
+        "continuationPages": [
+          11
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20191-q24": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q24",
+        "page": 10,
+        "continuationPages": [
+          11
+        ],
+        "markedAnswerObserved": "Red hand-drawn circle on option `d.`",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20191-q26": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q26",
+        "page": 12,
+        "markedAnswerObserved": "Red hand-drawn circle on option `c. Thu hẹp phạm vi của giao dịch`",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20191-q27": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q27",
+        "page": 12,
+        "markedAnswerObserved": "Red hand-drawn circle on option 1 (`Không bảo toàn thông tin, không bảo toàn tập phụ thuộc hàm`) *(untrusted — verify algorithmically via FD engine!)*",
+        "isPrimarySource": true,
+        "note": null
+      },
+      "real-ck-20191-q29": {
+        "examId": "ck-20191",
+        "semester": "20191",
+        "materialId": "exam-ck-20191",
+        "originalQuestionNumber": "Q29",
+        "page": 13,
+        "markedAnswerObserved": "BOTH filled black radio dot AND red hand-drawn circle on option 2 (`1-n; n-m; đệ quy; 1-1`)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    }
+  }
+]

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300">
+  <defs>
+    <style>
+  .bg { fill: #FAF8F3; }
+  .box { fill: #FFFFFF; stroke: #1E242B; stroke-width: 1.8; }
+  .box-accent { fill: #F4F7F4; stroke: #14532D; stroke-width: 2; }
+  .oval { fill: #FFFFFF; stroke: #1E242B; stroke-width: 1.6; }
+  .oval-inner { fill: none; stroke: #1E242B; stroke-width: 1.4; }
+  .diamond { fill: #FFFFFF; stroke: #1E242B; stroke-width: 1.7; stroke-linejoin: round; }
+  .edge { fill: none; stroke: #1E242B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .edge-arrow { fill: none; stroke: #1E242B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cyl { fill: #FFFFFF; stroke: #1E242B; stroke-width: 1.7; }
+  .label {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .label-bold {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 15.5px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .label-sm {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 13.5px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .card-label {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #14532D;
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+    paint-order: stroke;
+    stroke: #FAF8F3;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+  .role-label {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #475569;
+    font-size: 12.5px;
+    font-style: italic;
+    text-anchor: middle;
+    dominant-baseline: central;
+    paint-order: stroke;
+    stroke: #FAF8F3;
+    stroke-width: 4px;
+  }
+  .pk-line { stroke: #1E242B; stroke-width: 1.3; }
+  .math-op {
+    font-family: "STIXGeneral", "Cambria Math", "Apple Symbols", "DejaVu Sans", "Arial Unicode MS", serif;
+    fill: #1E242B;
+    font-size: 24px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .math-sub {
+    font-family: "JetBrains Mono", "Menlo", "Helvetica Neue", Arial, sans-serif;
+    fill: #14532D;
+    font-size: 14px;
+    font-weight: 600;
+    text-anchor: start;
+    dominant-baseline: central;
+  }
+  .tbl-title {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", Arial, sans-serif;
+    fill: #14532D;
+    font-size: 15px;
+    font-weight: 700;
+    text-anchor: start;
+    dominant-baseline: central;
+  }
+  .tbl-frame { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.3; }
+  .tbl-head-bg { fill: #EFECE3; stroke: #CBD5E1; stroke-width: 1.1; }
+  .tbl-cell-bg { fill: #FFFFFF; stroke: #E2DDD2; stroke-width: 1; }
+  .tbl-head-txt {
+    font-family: "JetBrains Mono", "Menlo", "Helvetica Neue", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .tbl-cell-txt {
+    font-family: "JetBrains Mono", "Menlo", "Helvetica Neue", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 13.5px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .tbl-left-txt {
+    font-family: "Be Vietnam Pro", "Helvetica Neue", "Arial Unicode MS", Arial, sans-serif;
+    fill: #1E242B;
+    font-size: 13px;
+    text-anchor: start;
+    dominant-baseline: central;
+  }
+  .tbl-null {
+    font-family: "JetBrains Mono", "Menlo", monospace;
+    fill: #64748B;
+    font-size: 12.5px;
+    font-style: italic;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+</style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="760" height="300" rx="8"/>
+  <line class="edge" x1="170.0" y1="185.0" x2="115.0" y2="75.0"/>
+  <line class="edge" x1="170.0" y1="185.0" x2="235.0" y2="75.0"/>
+  <line class="edge" x1="170.0" y1="185.0" x2="170.0" y2="260.0"/>
+  <line class="edge" x1="170.0" y1="185.0" x2="590.0" y2="185.0"/>
+  <line class="edge" x1="590.0" y1="185.0" x2="535.0" y2="75.0"/>
+  <line class="edge" x1="590.0" y1="185.0" x2="655.0" y2="75.0"/>
+  <line class="edge" x1="590.0" y1="185.0" x2="590.0" y2="260.0"/>
+  <rect class="box" x="105.0" y="163.0" width="130.0" height="44.0" rx="2"/>
+  <text class="label-bold" x="170.0" y="185.0">Khách hàng</text>
+  <polygon class="diamond" points="380.0,151.0 436.0,185.0 380.0,219.0 324.0,185.0"/>
+  <text class="label-sm" x="380.0" y="185.0">Lập</text>
+  <rect class="box" x="527.0" y="163.0" width="126.0" height="44.0" rx="2"/>
+  <text class="label-bold" x="590.0" y="185.0">Hóa đơn</text>
+  <ellipse class="oval" cx="115.0" cy="70.0" rx="56.0" ry="22.0"/>
+  <text class="label" x="115.0" y="70.0">MãKH</text>
+  <line class="pk-line" x1="98.6" y1="79.5" x2="131.4" y2="79.5"/>
+  <ellipse class="oval" cx="235.0" cy="70.0" rx="56.0" ry="22.0"/>
+  <text class="label" x="235.0" y="70.0">TênKH</text>
+  <ellipse class="oval" cx="170.0" cy="260.0" rx="58.0" ry="22.0"/>
+  <text class="label" x="170.0" y="260.0">Địa chỉ</text>
+  <ellipse class="oval" cx="535.0" cy="70.0" rx="56.0" ry="22.0"/>
+  <text class="label" x="535.0" y="70.0">MãHĐ</text>
+  <line class="pk-line" x1="518.6" y1="79.5" x2="551.4" y2="79.5"/>
+  <ellipse class="oval" cx="655.0" cy="70.0" rx="62.0" ry="22.0"/>
+  <text class="label" x="655.0" y="70.0">Ngày lập</text>
+  <ellipse class="oval" cx="590.0" cy="260.0" rx="56.0" ry="22.0"/>
+  <text class="label" x="590.0" y="260.0">MãKH</text>
+  <text class="card-label" x="282.0" y="168.0">1</text>
+  <text class="card-label" x="480.0" y="168.0">N</text>
+</svg>

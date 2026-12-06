@@ -585,7 +585,7 @@
       "shift": null,
       "questionNumber": "Câu 5",
       "isSynthetic": false,
-      "note": "Đề trang 5 chỉ định khóa chính AB. Các khóa ứng viên thực tế gồm AB, AC, BC nên mọi vế trái (AB, BC, AC) đều là siêu khóa -> đạt BCNF theo định nghĩa tổng quát (hoặc 3NF nếu xét theo thang 1NF-3NF trong slide C4.pdf).",
+      "note": "Đề mẫu GK2 trang 5; đề chỉ định trước khóa chính AB để học viên kiểm tra các điều kiện dạng chuẩn.",
       "materialId": "exam-khang-gk",
       "page": 5,
       "derivedFrom": null
@@ -785,7 +785,7 @@
       "shift": null,
       "questionNumber": "Câu 6",
       "isSynthetic": false,
-      "note": "Chú ý thứ tự phép tách trang 5 là (ADEH, CEG, ABC) nên chỉ số hàng toàn a khác trang 4.",
+      "note": "Chú ý thứ tự lược đồ con trang 5 là (ADEH, CEG, ABC) — khác với trang 4 là (ADEH, ABC, CEG).",
       "materialId": "exam-khang-gk",
       "page": 5,
       "derivedFrom": null
