@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "description": "Official DB Studio Real-Exam-Mastery Final Theory Bank (100% MCQ, verified, 0 pending/rejected)",
+  "batches": [
+    {
+      "batchId": "real-tier1-2025",
+      "file": "real/real-tier1-2025.json",
+      "title": "Đề thi thật Cuối kỳ 2025 (Tier 1)",
+      "questionCount": 67,
+      "verifiedCount": 67,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "real-tier2-2022-2024",
+      "file": "real/real-tier2-2022-2024.json",
+      "title": "Đề thi thật Cuối kỳ 2022–2024 (Tier 2)",
+      "questionCount": 73,
+      "verifiedCount": 73,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "real-tier3-2019-2020",
+      "file": "real/real-tier3-2019-2020.json",
+      "title": "Đề thi thật Cuối kỳ 2019–2020 (Tier 3)",
+      "questionCount": 27,
+      "verifiedCount": 27,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "variants-mcq",
+      "file": "variants-mcq.json",
+      "title": "Biến thể luyện tập trắc nghiệm trọng tâm",
+      "questionCount": 84,
+      "verifiedCount": 84,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    },
+    {
+      "batchId": "supplements-mcq",
+      "file": "supplements-mcq.json",
+      "title": "Câu bổ trợ kiến thức nền tảng (MCQ)",
+      "questionCount": 27,
+      "verifiedCount": 27,
+      "pendingCount": 0,
+      "rejectedCount": 0
+    }
+  ],
+  "archiveBatch": {
+    "batchId": "legacy-archive",
+    "file": "legacy-archive.json",
+    "title": "Lưu trữ câu hỏi cũ đã gộp/thay thế",
+    "questionCount": 15
+  },
+  "summary": {
+    "totalRecords": 278,
+    "realCanonicalCount": 167,
+    "variantsMcqCount": 84,
+    "supplementsMcqCount": 27,
+    "archivedLegacyCount": 15,
+    "byStatus": {
+      "verified": 278,
+      "pending": 0,
+      "rejected": 0
+    }
+  }
+}

@@ -1,0 +1,3163 @@
+[
+  {
+    "id": "create-table",
+    "name": "Tạo bảng với PK và FK (CREATE TABLE)",
+    "category": "DDL",
+    "whenToUse": "Khi cần định nghĩa bảng, khóa chính đơn hoặc ghép và khóa ngoại tới bảng cha.",
+    "template": "CREATE TABLE <TenBang> (\n  <Cot1> <KieuDuLieu> NOT NULL,\n  <Cot2> <KieuDuLieu>,\n  PRIMARY KEY (<CotKhoaChinh>)\n);\n\n-- Khóa chính ghép: PRIMARY KEY (<CotA>, <CotB>)\n-- Khóa ngoại: FOREIGN KEY (<CotFK>) REFERENCES <BangCha>(<CotPK>)",
+    "lookupKeywords": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "group": "Thiết kế bảng",
+    "level": "cơ bản",
+    "learningOrder": 170,
+    "description": "CREATE TABLE định nghĩa cột và ràng buộc. Khóa chính đơn nhận diện bằng một cột; khóa chính ghép cần cả bộ cột để nhận diện duy nhất; khóa ngoại tham chiếu khóa ở bảng cha.",
+    "recognitionKeywords": [
+      "CREATE TABLE",
+      "PRIMARY KEY",
+      "FOREIGN KEY",
+      "khóa chính kép"
+    ],
+    "syntaxExplanation": "Tạo bảng cha trước bảng con. Cột FK và cột được tham chiếu cần kiểu dữ liệu tương thích; khóa chính mặc định NOT NULL. Chọn PK ghép khi chỉ một tổ hợp cột mới duy nhất.",
+    "exampleContext": "Schema minh họa DangKyHoc: bảng cha SinhVien(MASV) và HocPhan(MAHP) đã tồn tại; bảng mới lưu mỗi sinh viên đăng ký một học phần trong kỳ/năm.",
+    "exampleSql": "CREATE TABLE DangKyHoc (\n  MASV VARCHAR(10) NOT NULL,\n  MAHP VARCHAR(10) NOT NULL,\n  NamHoc VARCHAR(9) NOT NULL,\n  HocKy TINYINT NOT NULL,\n  Diem DECIMAL(4,2) NULL,\n  PRIMARY KEY (MASV, MAHP, NamHoc, HocKy),\n  FOREIGN KEY (MASV) REFERENCES SinhVien(MASV),\n  FOREIGN KEY (MAHP) REFERENCES HocPhan(MAHP)\n);",
+    "exampleExplanation": "Tạo bảng liên kết. Bộ bốn cột trong khóa chính ngăn nhập trùng một lần đăng ký nhưng vẫn cho phép học lại ở kỳ khác.",
+    "expectedResult": "Tạo thành công bảng DangKyHoc với PK ghép bốn cột và hai FK tới SinhVien, HocPhan.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Tạo bảng con trước bảng cha khiến REFERENCES chưa tồn tại.",
+      "Để kiểu/độ dài của cột FK không tương thích với khóa được tham chiếu."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-1",
+        "title": "Huongdanthuchanh_So1.pdf",
+        "pages": [
+          18
+        ],
+        "section": "1.2.2 Tạo bảng mới"
+      },
+      {
+        "materialId": "slide-it3090-04",
+        "title": "04_structured_query_language.pdf",
+        "pages": [
+          14,
+          15,
+          20
+        ],
+        "section": "2.1–2.2 CREATE TABLE & Constraints"
+      }
+    ],
+    "sqlServerNote": "SQL Server dùng NVARCHAR(...) và IDENTITY(1,1); trên MySQL 8.4 dùng VARCHAR(...) với utf8mb4 và AUTO_INCREMENT."
+  },
+  {
+    "id": "select-basics",
+    "name": "Đọc dữ liệu với SELECT, FROM và alias",
+    "category": "Truy vấn cơ bản",
+    "group": "Truy vấn cơ bản",
+    "level": "cơ bản",
+    "learningOrder": 10,
+    "description": "SELECT chỉ định cột cần xem; FROM chọn bảng; alias đặt tên ngắn cho bảng/cột.",
+    "whenToUse": "Khi đề yêu cầu liệt kê một số thuộc tính từ một bảng.",
+    "lookupKeywords": [
+      "select",
+      "from",
+      "as"
+    ],
+    "recognitionKeywords": [
+      "SELECT",
+      "FROM",
+      "AS",
+      "bí danh"
+    ],
+    "template": "SELECT <DanhSachCot>\nFROM <TenBang> AS <bi_danh>;",
+    "templateKind": "template",
+    "syntaxExplanation": "SELECT liệt kê cột; FROM chỉ nguồn dữ liệu. AS đặt alias, thường có thể bỏ AS cho alias bảng.",
+    "exampleContext": "Schema QuanLyDiem có SINHVIEN(MASV, TENSV, KHOA); dòng SV001 có tên Nguyễn Thị Linh.",
+    "exampleSql": "SELECT sv.MASV, sv.TENSV AS Ten\nFROM SINHVIEN AS sv;",
+    "exampleExplanation": "Alias sv giúp xác định cột thuộc bảng nào; Ten là tên cột hiển thị.",
+    "expectedResult": "SV001 | Nguyễn Thị Linh.",
+    "explanation": "SELECT liệt kê cột; FROM chỉ nguồn dữ liệu. AS đặt alias, thường có thể bỏ AS cho alias bảng.",
+    "commonMistakes": [
+      "Tên cột trùng giữa nhiều bảng cần ghi kèm alias để tránh mơ hồ.",
+      "SELECT * khó kiểm soát thứ tự/cột thừa khi đề yêu cầu danh sách cụ thể."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-2",
+        "title": "IT3090_Lab2 (1).pdf",
+        "pages": [
+          4,
+          6
+        ],
+        "section": "Truy vấn dữ liệu cơ bản"
+      },
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          13,
+          14,
+          16
+        ],
+        "section": "2.1 SELECT & Alias"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Kết quả",
+      "columns": [
+        "MASV",
+        "Ten"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "Nguyễn Thị Linh"
+        ],
+        [
+          "SV002",
+          "Lê Thị Hạnh"
+        ],
+        [
+          "SV003",
+          "Trần Minh Quang"
+        ]
+      ]
+    },
+    "sqlServerNote": "Cả SQL Server và MySQL 8.4 đều dùng AS cho alias; MySQL có thể cho phép alias ở GROUP BY/ORDER BY nhưng vẫn nên lặp lại biểu thức chuẩn."
+  },
+  {
+    "id": "insert-into",
+    "name": "Thêm dữ liệu mẫu (INSERT INTO)",
+    "category": "DML",
+    "whenToUse": "Khi đề yêu cầu nhập dữ liệu ban đầu hoặc thêm bản ghi mới.",
+    "template": "INSERT INTO <TenBang> (<Cot1>, <Cot2>, ...)\nVALUES\n  (<GiaTri1>, <GiaTri2>, ...),\n  (<GiaTri3>, <GiaTri4>, ...);",
+    "lookupKeywords": [
+      "insert-into",
+      "foreign-key"
+    ],
+    "group": "Thêm và nhập dữ liệu",
+    "level": "cơ bản",
+    "learningOrder": 180,
+    "description": "INSERT thêm một hay nhiều dòng vào bảng; giá trị phải đúng thứ tự cột, kiểu dữ liệu và ràng buộc.",
+    "recognitionKeywords": [
+      "INSERT INTO",
+      "VALUES",
+      "thêm bản ghi"
+    ],
+    "syntaxExplanation": "Ghi rõ danh sách cột để câu lệnh không phụ thuộc thứ tự cột trong bảng. Nhập bảng cha trước bảng con để khóa ngoại hợp lệ.",
+    "exampleContext": "SINHVIEN(MASV, TENSV, KHOA); SV004 chưa tồn tại.",
+    "exampleSql": "INSERT INTO SINHVIEN (MASV, TENSV, KHOA)\nVALUES ('SV004', 'Phạm An', 'K64');",
+    "exampleExplanation": "Một VALUES tạo một dòng. Chuỗi đặt trong nháy đơn.",
+    "expectedResult": "Bảng SINHVIEN có thêm MASV = SV004, TENSV = Phạm An, KHOA = K64.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Thứ tự giá trị VALUES không khớp danh sách cột đã ghi.",
+      "Chèn mã đã tồn tại hoặc mã cha chưa có khiến vi phạm khóa chính/khóa ngoại."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "slide-it3090-04",
+        "title": "04_structured_query_language.pdf",
+        "pages": [
+          27
+        ],
+        "section": "3.1 Insertion"
+      },
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          33
+        ],
+        "section": "INSERT INTO"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "SINHVIEN sau INSERT",
+      "columns": [
+        "MASV",
+        "TENSV",
+        "KHOA"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "Nguyễn Thị Linh",
+          "K64"
+        ],
+        [
+          "SV002",
+          "Lê Thị Hạnh",
+          "K63"
+        ],
+        [
+          "SV004",
+          "Phạm An",
+          "K64"
+        ]
+      ]
+    },
+    "sqlServerNote": "Chuỗi Unicode ở SQL Server thường gắn tiền tố N'...'; trên MySQL 8.4 cấu hình utf8mb4 nhận trực tiếp chuỗi '...'."
+  },
+  {
+    "id": "where-conditions",
+    "name": "Lọc dòng với WHERE và toán tử so sánh",
+    "category": "Truy vấn cơ bản",
+    "group": "Truy vấn cơ bản",
+    "level": "cơ bản",
+    "learningOrder": 20,
+    "description": "WHERE giữ lại các dòng thỏa điều kiện so sánh.",
+    "whenToUse": "Khi đề có điều kiện bằng, khác, lớn hơn hoặc nhỏ hơn.",
+    "lookupKeywords": [
+      "where",
+      "so-sánh",
+      "bằng"
+    ],
+    "recognitionKeywords": [
+      "WHERE",
+      "=",
+      "<>",
+      ">=",
+      "<="
+    ],
+    "template": "SELECT <Cot>\nFROM <Bang>\nWHERE <Cot> >= <GiaTri>;",
+    "templateKind": "template",
+    "syntaxExplanation": "Chuỗi đặt trong nháy đơn; số không cần nháy. <> nghĩa là khác.",
+    "exampleContext": "SINHVIEN(MASV, TENSV, KHOA); SV001 thuộc K64 và SV002 thuộc K63.",
+    "exampleSql": "SELECT MASV, TENSV\nFROM SINHVIEN\nWHERE KHOA = 'K64';",
+    "exampleExplanation": "Điều kiện được áp dụng cho từng dòng trước khi trả kết quả.",
+    "expectedResult": "SV001 | Nguyễn Thị Linh.",
+    "explanation": "Chuỗi đặt trong nháy đơn; số không cần nháy. <> nghĩa là khác.",
+    "commonMistakes": [
+      "Dùng = NULL thay vì IS NULL không tìm được giá trị thiếu.",
+      "Quên ngoặc khi ghép AND với OR làm thay đổi phạm vi điều kiện."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          17
+        ],
+        "section": "2.1.3 Mệnh đề WHERE"
+      },
+      {
+        "materialId": "slide-it3090-04",
+        "title": "04_structured_query_language.pdf",
+        "pages": [
+          31,
+          33
+        ],
+        "section": "3.4 Condition Expression"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Kết quả lọc K64",
+      "columns": [
+        "MASV",
+        "TENSV"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "Nguyễn Thị Linh"
+        ],
+        [
+          "SV003",
+          "Trần Minh Quang"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "check-constraint",
+    "name": "Ràng buộc CHECK (ALTER TABLE ... ADD CONSTRAINT)",
+    "category": "DDL / Constraint",
+    "whenToUse": "Khi một giá trị phải thuộc miền hợp lệ độc lập với thời gian hoặc bảng khác.",
+    "template": "ALTER TABLE <TenBang>\nADD CONSTRAINT chk_<ten> CHECK (<DieuKien>);",
+    "lookupKeywords": [
+      "check-constraint",
+      "alter-table"
+    ],
+    "group": "Ràng buộc dữ liệu",
+    "level": "trung bình",
+    "learningOrder": 190,
+    "description": "CHECK từ chối giá trị mới nếu biểu thức kiểm tra là FALSE.",
+    "recognitionKeywords": [
+      "CHECK",
+      "ALTER TABLE",
+      "miền giá trị"
+    ],
+    "syntaxExplanation": "CHECK tĩnh phù hợp cho điểm từ 0 đến 10; điều kiện dựa trên CURDATE hoặc bảng khác nên dùng Trigger.",
+    "exampleContext": "DIEMHP(DIEM DECIMAL(4,2)); điểm theo quy ước của ví dụ nằm trong 0–10.",
+    "exampleSql": "ALTER TABLE DIEMHP\nADD CONSTRAINT chk_diem_0_10 CHECK (DIEM BETWEEN 0 AND 10);",
+    "exampleExplanation": "ALTER TABLE bổ sung ràng buộc; BETWEEN bao gồm cả 0 và 10.",
+    "expectedResult": "CSDL từ chối điểm nhỏ hơn 0 hoặc lớn hơn 10.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "CHECK trả UNKNOWN khi biểu thức có NULL; thêm NOT NULL nếu NULL cũng không hợp lệ.",
+      "Dùng hàm thời gian không tất định hoặc tham chiếu bảng khác trong CHECK MySQL; chuyển sang trigger phù hợp."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-3",
+        "title": "IT3090_Lab3 (1).pdf",
+        "pages": [
+          9
+        ],
+        "section": "Ràng buộc kiểm tra CHECK"
+      },
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          35,
+          38
+        ],
+        "section": "3.2.1 Ràng buộc CHECK"
+      }
+    ],
+    "sqlServerNote": "CHECK hoạt động thật từ MySQL 8.0.16+. Nếu phiên bản cũ bị bỏ qua thầm lặng, nhưng sandbox DB Studio dùng MySQL 8.4 nên CHECK được kiểm tra nghiêm ngặt."
+  },
+  {
+    "id": "logical-operators",
+    "name": "Kết hợp điều kiện AND, OR, NOT, IN, BETWEEN, LIKE",
+    "category": "Lọc và tìm kiếm",
+    "group": "Lọc và tìm kiếm",
+    "level": "cơ bản",
+    "learningOrder": 30,
+    "description": "Toán tử logic ghép hoặc đảo điều kiện; IN rút gọn nhiều phép bằng, BETWEEN kiểm tra khoảng bao gồm hai đầu.",
+    "whenToUse": "Khi đề có nhiều tiêu chí hoặc từ khóa “một trong”, “trong khoảng”, “có chứa”.",
+    "lookupKeywords": [
+      "and",
+      "or",
+      "not",
+      "in",
+      "between",
+      "like"
+    ],
+    "recognitionKeywords": [
+      "AND",
+      "OR",
+      "NOT",
+      "IN",
+      "BETWEEN",
+      "LIKE"
+    ],
+    "template": "WHERE <DieuKien1> AND/OR <DieuKien2>\n-- IN (...), BETWEEN ... AND ..., LIKE ...",
+    "templateKind": "template",
+    "syntaxExplanation": "AND yêu cầu mọi vế đúng; OR chỉ cần một vế đúng. Dùng ngoặc khi trộn AND/OR vì AND được ưu tiên hơn OR. LIKE dùng % và _.",
+    "exampleContext": "SINHVIEN có SV001 Nguyễn Thị Linh thuộc K64 và SV002 Lê Thị Hạnh thuộc K63.",
+    "exampleSql": "SELECT MASV, TENSV\nFROM SINHVIEN\nWHERE KHOA IN ('K64', 'K63')\n  AND TENSV LIKE 'Nguyen%';",
+    "exampleExplanation": "IN khớp khoa thuộc danh sách; LIKE Nguyen% giữ tên có tiền tố Nguyen trong dữ liệu minh họa không dấu.",
+    "expectedResult": "SV001 | Nguyễn Thị Linh.",
+    "explanation": "AND yêu cầu mọi vế đúng; OR chỉ cần một vế đúng. Dùng ngoặc khi trộn AND/OR vì AND được ưu tiên hơn OR. LIKE dùng % và _.",
+    "commonMistakes": [
+      "AND có độ ưu tiên cao hơn OR; dùng ngoặc để thể hiện nhóm điều kiện.",
+      "BETWEEN bao gồm cả hai biên, khác điều kiện khoảng nửa mở."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          11,
+          17
+        ],
+        "section": "Toán tử logic & LIKE/IN/BETWEEN"
+      },
+      {
+        "materialId": "slide-khang-c3",
+        "title": "Co so du lieu C3.pdf",
+        "pages": [
+          46
+        ],
+        "section": "Biểu diễn điều kiện lựa chọn"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Kết quả AND + IN + LIKE",
+      "columns": [
+        "MASV",
+        "TENSV"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "Nguyễn Thị Linh"
+        ]
+      ]
+    },
+    "sqlServerNote": "Mặc định MySQL so sánh VARCHAR theo collation utf8mb4_0900_ai_ci (không phân biệt hoa/thường và dấu ở một số collation nếu dùng _ai_). Dùng BINARY hoặc _bin khi cần chính xác từng ký tự."
+  },
+  {
+    "id": "inner-join",
+    "name": "Kết nối nhiều bảng (INNER JOIN) & lọc điều kiện",
+    "category": "SELECT / JOIN",
+    "whenToUse": "Khi kết quả cần cột lấy từ nhiều bảng có quan hệ.",
+    "template": "SELECT DISTINCT <BangA>.<Cot1>, <BangB>.<Cot2>\nFROM <BangA>\nJOIN <BangB> ON <BangA>.<Khoa> = <BangB>.<Khoa>\nWHERE <DieuKienLoc>;",
+    "lookupKeywords": [
+      "inner-join",
+      "distinct",
+      "where"
+    ],
+    "group": "Kết nối bảng",
+    "level": "cơ bản",
+    "learningOrder": 200,
+    "description": "JOIN ghép các dòng thỏa điều kiện ON; INNER JOIN chỉ giữ cặp có dữ liệu ở cả hai bên.",
+    "recognitionKeywords": [
+      "JOIN",
+      "ON",
+      "khóa ngoại"
+    ],
+    "syntaxExplanation": "Nối DangKyHoc với SinhVien qua MASV và với HocPhan qua MAHP. Dùng alias để viết gọn, đặt điều kiện lọc trong WHERE.",
+    "exampleContext": "SINHVIEN(SV001, Nguyễn Thị Linh); HOCPHAN(HP003, Giải tích 2); DIEMHP có dòng (SV001, HP003, 1).",
+    "exampleSql": "SELECT sv.TENSV, hp.TENHP\nFROM DIEMHP AS d\nJOIN SINHVIEN AS sv ON sv.MASV = d.MASV\nJOIN HOCPHAN AS hp ON hp.MAHP = d.MAHP\nWHERE d.MASV = 'SV001';",
+    "exampleExplanation": "DIEMHP nối với SINHVIEN qua MASV và HOCPHAN qua MAHP. WHERE giới hạn sinh viên cần xem.",
+    "expectedResult": "Nguyễn Thị Linh | Giải tích 2.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Bỏ điều kiện nối khóa ngoại với khóa chính tạo tích Descartes.",
+      "Nối hai bảng qua cột tên không duy nhất có thể ghép nhầm dòng."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-2",
+        "title": "IT3090_Lab2 (1).pdf",
+        "pages": [
+          7,
+          8
+        ],
+        "section": "Cấu trúc truy vấn Join"
+      },
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          12,
+          17
+        ],
+        "section": "1.1 Joins operators"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      },
+      {
+        "name": "HOCPHAN",
+        "columns": [
+          "MAHP",
+          "TENHP",
+          "SOTINCHI"
+        ],
+        "rows": [
+          [
+            "HP001",
+            "Cơ sở dữ liệu",
+            3
+          ],
+          [
+            "HP002",
+            "Giải tích 2",
+            3
+          ],
+          [
+            "HP003",
+            "Cấu trúc dữ liệu",
+            4
+          ]
+        ]
+      },
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Kết quả JOIN",
+      "columns": [
+        "TENSV",
+        "TENHP"
+      ],
+      "rows": [
+        [
+          "Nguyễn Thị Linh",
+          "Giải tích 2"
+        ],
+        [
+          "Nguyễn Thị Linh",
+          "Cấu trúc dữ liệu"
+        ]
+      ]
+    },
+    "sqlServerNote": "Thứ tự kết nối rõ ràng bằng JOIN ... ON chuẩn ANSI hoạt động giống nhau giữa T-SQL và MySQL 8.4.",
+    "visualDiagram": "Bảng A (d) ──[d.MASV = sv.MASV]──▶ Chỉ giữ cặp khớp ở CẢ hai bảng"
+  },
+  {
+    "id": "null-check",
+    "name": "Kiểm tra giá trị thiếu với IS NULL",
+    "category": "Lọc và tìm kiếm",
+    "group": "Lọc và tìm kiếm",
+    "level": "cơ bản",
+    "learningOrder": 40,
+    "description": "NULL biểu thị giá trị chưa biết/không có; không thể so sánh bằng dấu =.",
+    "whenToUse": "Khi tìm cột chưa nhập hoặc đã có giá trị.",
+    "lookupKeywords": [
+      "is-null",
+      "is-not-null",
+      "giá-trị-thiếu"
+    ],
+    "recognitionKeywords": [
+      "NULL",
+      "IS NULL",
+      "IS NOT NULL"
+    ],
+    "template": "SELECT <Cot> FROM <Bang>\nWHERE <Cot> IS NULL;",
+    "templateKind": "template",
+    "syntaxExplanation": "Dùng IS NULL hoặc IS NOT NULL. Phép so sánh thường với NULL cho kết quả UNKNOWN nên WHERE không giữ dòng đó.",
+    "exampleContext": "SINHVIEN(MASV, EMAIL); SV001 có EMAIL NULL, SV002 có lth@gmail.com.",
+    "exampleSql": "SELECT MASV\nFROM SINHVIEN\nWHERE EMAIL IS NULL;",
+    "exampleExplanation": "Chỉ dòng SV001 có email thiếu được giữ.",
+    "expectedResult": "SV001.",
+    "explanation": "Dùng IS NULL hoặc IS NOT NULL. Phép so sánh thường với NULL cho kết quả UNKNOWN nên WHERE không giữ dòng đó.",
+    "commonMistakes": [
+      "NULL không bằng bất kỳ giá trị nào kể cả NULL; dùng IS NULL/IS NOT NULL.",
+      "COUNT(cột) bỏ qua NULL còn COUNT(*) vẫn đếm dòng."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          20
+        ],
+        "section": "Kiểm tra giá trị NULL"
+      },
+      {
+        "materialId": "slide-it3090-04",
+        "title": "04_structured_query_language.pdf",
+        "pages": [
+          36,
+          37
+        ],
+        "section": "3.5–3.6 NULL & Truth-values"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "SV thiếu EMAIL",
+      "columns": [
+        "MASV"
+      ],
+      "rows": [
+        [
+          "SV001"
+        ]
+      ]
+    },
+    "sqlServerNote": "SQL Server có hàm ISNULL(a, b); trên MySQL 8.4 nên dùng IFNULL(a, b) hoặc chuẩn SQL COALESCE(a, b)."
+  },
+  {
+    "id": "left-join-null",
+    "name": "Tìm đối tượng không có dữ liệu liên quan (LEFT JOIN ... IS NULL)",
+    "category": "SELECT / JOIN",
+    "whenToUse": "Khi cần tìm đối tượng chưa có bản ghi liên quan.",
+    "template": "SELECT <BangCha>.<Cot>\nFROM <BangCha>\nLEFT JOIN <BangCon> ON <BangCha>.<PK> = <BangCon>.<FK>\nWHERE <BangCon>.<FK> IS NULL;",
+    "lookupKeywords": [
+      "left-join",
+      "is-null"
+    ],
+    "group": "Kết nối bảng",
+    "level": "trung bình",
+    "learningOrder": 210,
+    "description": "LEFT JOIN giữ mọi dòng bên trái; cột bên phải nhận NULL khi không khớp.",
+    "recognitionKeywords": [
+      "LEFT JOIN",
+      "IS NULL",
+      "chưa có"
+    ],
+    "syntaxExplanation": "Kiểm tra cột khóa ngoại bên phải IS NULL để tìm sinh viên chưa đăng ký. Không đặt điều kiện của bảng phải trong WHERE nếu muốn giữ dòng chưa khớp.",
+    "exampleContext": "SINHVIEN có SV001 và SV002; DIEMHP chỉ có dòng của SV001.",
+    "exampleSql": "SELECT sv.MASV, sv.TENSV\nFROM SINHVIEN AS sv\nLEFT JOIN DIEMHP AS d ON d.MASV = sv.MASV\nWHERE d.MASV IS NULL;",
+    "exampleExplanation": "SV001 có điểm nên bị loại; SV002 không có dòng DIEMHP nên cột d.MASV là NULL.",
+    "expectedResult": "SV002 | Lê Thị Hạnh.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Điều kiện bảng phải trong WHERE có thể loại dòng không khớp và biến LEFT JOIN thành INNER JOIN.",
+      "Kiểm tra cột khóa phía phải có IS NULL, không kiểm tra cột luôn nullable tùy ý."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          26,
+          27
+        ],
+        "section": "Phép nối ngoài trái LEFT JOIN"
+      },
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          18,
+          19
+        ],
+        "section": "1.1 OUTER JOINS"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      },
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "SV chưa có điểm nào",
+      "columns": [
+        "MASV",
+        "TENSV"
+      ],
+      "rows": [
+        [
+          "SV003",
+          "Trần Minh Quang"
+        ]
+      ]
+    },
+    "sqlServerNote": "SQL Server cũ hay dùng toán tử *=; MySQL 8.4 chỉ hỗ trợ cú pháp chuẩn LEFT JOIN ... ON ... WHERE cột_phải IS NULL.",
+    "visualDiagram": "Bảng trái (SINHVIEN) ──LEFT JOIN──▶ Bảng phải (DIEMHP)\nGiữ MỌI dòng trái ──▶ Lọc WHERE d.MASV IS NULL ──▶ Còn phần trái KHÔNG khớp!"
+  },
+  {
+    "id": "distinct",
+    "name": "Loại dòng trùng với DISTINCT",
+    "category": "Truy vấn cơ bản",
+    "group": "Truy vấn cơ bản",
+    "level": "cơ bản",
+    "learningOrder": 50,
+    "description": "DISTINCT loại các dòng trùng nhau trong các cột được chọn.",
+    "whenToUse": "Khi cần danh sách giá trị duy nhất hoặc đếm đối tượng khác nhau.",
+    "lookupKeywords": [
+      "distinct",
+      "duy-nhất",
+      "khác-nhau"
+    ],
+    "recognitionKeywords": [
+      "DISTINCT",
+      "không trùng"
+    ],
+    "template": "SELECT DISTINCT <Cot1>, <Cot2>\nFROM <Bang>;",
+    "templateKind": "template",
+    "syntaxExplanation": "DISTINCT xét tổ hợp toàn bộ cột SELECT. COUNT(DISTINCT cot) đếm giá trị khác nhau, bỏ qua NULL.",
+    "exampleContext": "DIEMHP có SV001 ở hai học phần, SV002 ở một học phần.",
+    "exampleSql": "SELECT DISTINCT MASV\nFROM DIEMHP;",
+    "exampleExplanation": "Hai dòng SV001 được gộp vì cột kết quả giống nhau.",
+    "expectedResult": "SV001; SV002.",
+    "explanation": "DISTINCT xét tổ hợp toàn bộ cột SELECT. COUNT(DISTINCT cot) đếm giá trị khác nhau, bỏ qua NULL.",
+    "commonMistakes": [
+      "DISTINCT áp dụng trên toàn bộ bộ cột SELECT, không riêng một cột bất kỳ.",
+      "Dùng DISTINCT để che lỗi JOIN làm nhân bản dòng thay vì sửa điều kiện nối."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          15
+        ],
+        "section": "Loại bỏ dòng trùng DISTINCT"
+      },
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          37,
+          38
+        ],
+        "section": "1.6 Eliminating Duplicates"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "MASV duy nhất",
+      "columns": [
+        "MASV"
+      ],
+      "rows": [
+        [
+          "SV001"
+        ],
+        [
+          "SV002"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "group-by-having",
+    "name": "Nhóm và lọc nhóm (GROUP BY + HAVING)",
+    "category": "Aggregation",
+    "whenToUse": "Khi cần đếm/tính tổng cho từng nhóm rồi đặt ngưỡng cho kết quả nhóm.",
+    "template": "SELECT <CotNhom>, COUNT(DISTINCT <CotDem>) AS <Alias>\nFROM <Bang>\nWHERE <LocTruocKhiNhom>\nGROUP BY <CotNhom>\nHAVING COUNT(DISTINCT <CotDem>) >= <Nguong>;",
+    "lookupKeywords": [
+      "group-by",
+      "having",
+      "count-distinct"
+    ],
+    "group": "Thống kê và gom nhóm",
+    "level": "trung bình",
+    "learningOrder": 220,
+    "description": "GROUP BY gom dòng theo khóa; HAVING lọc nhóm sau khi tính tổng hợp.",
+    "recognitionKeywords": [
+      "GROUP BY",
+      "HAVING",
+      "COUNT"
+    ],
+    "syntaxExplanation": "WHERE lọc dòng trước khi nhóm; HAVING lọc kết quả của COUNT/SUM/AVG.",
+    "exampleContext": "DIEMHP có SV001 với mã HP001, HP002 và SV002 với HP001.",
+    "exampleSql": "SELECT MASV, COUNT(DISTINCT MAHP) AS SoHocPhan\nFROM DIEMHP\nGROUP BY MASV\nHAVING COUNT(DISTINCT MAHP) >= 2;",
+    "exampleExplanation": "Đếm học phần khác nhau theo từng sinh viên; chỉ giữ nhóm có ít nhất hai học phần.",
+    "expectedResult": "SV001 | 2.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Điều kiện dòng thường đặt ở WHERE, điều kiện trên COUNT/SUM đặt ở HAVING.",
+      "ONLY_FULL_GROUP_BY yêu cầu cột không tổng hợp xuất hiện trong GROUP BY hoặc được xác định hợp lệ."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-2",
+        "title": "IT3090_Lab2 (1).pdf",
+        "pages": [
+          9,
+          10,
+          11
+        ],
+        "section": "GROUP BY & HAVING"
+      },
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          29,
+          30
+        ],
+        "section": "Hàm gộp & HAVING"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "SV học >= 2 học phần",
+      "columns": [
+        "MASV",
+        "SoHocPhan"
+      ],
+      "rows": [
+        [
+          "SV001",
+          2
+        ]
+      ]
+    },
+    "sqlServerNote": "MySQL 8.4 bật ONLY_FULL_GROUP_BY: mọi cột trong SELECT không nằm trong hàm gộp bắt buộc phải có mặt trong GROUP BY (giống SQL Server).",
+    "visualDiagram": "FROM/JOIN ─▶ WHERE (lọc từng dòng) ─▶ GROUP BY (gom nhóm) ─▶ HAVING (lọc từng nhóm) ─▶ SELECT ─▶ ORDER BY ─▶ LIMIT"
+  },
+  {
+    "id": "order-limit",
+    "name": "Sắp xếp và giới hạn kết quả",
+    "category": "Truy vấn cơ bản",
+    "group": "Truy vấn cơ bản",
+    "level": "cơ bản",
+    "learningOrder": 60,
+    "description": "ORDER BY sắp kết quả; LIMIT giới hạn số dòng được trả về.",
+    "whenToUse": "Khi đề yêu cầu mới nhất, cao nhất hoặc lấy top N.",
+    "lookupKeywords": [
+      "order-by",
+      "limit",
+      "sắp-xếp"
+    ],
+    "recognitionKeywords": [
+      "ORDER BY",
+      "ASC",
+      "DESC",
+      "LIMIT",
+      "top"
+    ],
+    "template": "SELECT <Cot> FROM <Bang>\nORDER BY <Cot> ASC|DESC\nLIMIT <SoDong>;",
+    "templateKind": "template",
+    "syntaxExplanation": "ASC tăng dần (mặc định); DESC giảm dần. Thêm cột phụ làm thứ tự ổn định khi giá trị chính trùng.",
+    "exampleContext": "SINHVIEN có SV001 Nguyễn Thị Linh và SV002 Lê Thị Hạnh.",
+    "exampleSql": "SELECT MASV, TENSV\nFROM SINHVIEN\nORDER BY TENSV ASC, MASV ASC\nLIMIT 1;",
+    "exampleExplanation": "Sắp tên tăng dần, dùng mã làm tiêu chí phụ, rồi lấy dòng đầu.",
+    "expectedResult": "SV002 | Lê Thị Hạnh.",
+    "explanation": "ASC tăng dần (mặc định); DESC giảm dần. Thêm cột phụ làm thứ tự ổn định khi giá trị chính trùng.",
+    "commonMistakes": [
+      "LIMIT không tự xử lý tất cả đồng hạng; cần MAX/subquery hoặc RANK khi đề yêu cầu mọi đồng hạng.",
+      "Thứ tự kết quả không ổn định nếu thiếu khóa phụ trong ORDER BY."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-2",
+        "title": "IT3090_Lab2 (1).pdf",
+        "pages": [
+          5,
+          6
+        ],
+        "section": "TOP (SQL Server) vs LIMIT (MySQL)"
+      },
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          21
+        ],
+        "section": "Sắp xếp kết quả ORDER BY"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Dòng đầu theo TENSV ASC",
+      "columns": [
+        "MASV",
+        "TENSV"
+      ],
+      "rows": [
+        [
+          "SV002",
+          "Lê Thị Hạnh"
+        ]
+      ]
+    },
+    "sqlServerNote": "SQL Server viết SELECT TOP N ... ORDER BY ...; MySQL 8.4 KHÔNG có TOP mà đặt LIMIT N [OFFSET M] ở cuối câu lệnh sau ORDER BY."
+  },
+  {
+    "id": "conditional-aggregation",
+    "name": "Thống kê có điều kiện (SUM(CASE WHEN ...)) & LEFT JOIN",
+    "category": "Aggregation",
+    "whenToUse": "Khi cần thống kê nhiều trạng thái hoặc tính tỷ lệ theo từng nhóm.",
+    "template": "SELECT a.<CotNhom>,\n       COUNT(b.<PK>) AS total_count,\n       SUM(CASE WHEN b.<TrangThai> = 'approved' THEN 1 ELSE 0 END) AS approved_count,\n       ROUND(SUM(CASE WHEN b.<TrangThai> = 'approved' THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(b.<PK>), 0), 2) AS pct\nFROM <BangCha> a\nLEFT JOIN <BangCon> b ON a.<PK> = b.<FK>\nGROUP BY a.<CotNhom>;",
+    "lookupKeywords": [
+      "group-by",
+      "left-join",
+      "case-when",
+      "percentage-rounding"
+    ],
+    "group": "Thống kê và gom nhóm",
+    "level": "nâng cao",
+    "learningOrder": 230,
+    "description": "SUM(CASE...) đếm các dòng thỏa điều kiện trong mỗi nhóm; LEFT JOIN vẫn giữ nhóm không có dòng con.",
+    "recognitionKeywords": [
+      "SUM(CASE WHEN)",
+      "LEFT JOIN",
+      "tỷ lệ"
+    ],
+    "syntaxExplanation": "COUNT(dk.MASV) đếm dòng thật, còn COUNT(*) với LEFT JOIN có thể đếm cả dòng mở rộng rỗng. Mẫu tỷ lệ dùng NULLIF để tránh chia 0; kết quả NULL nghĩa là chưa có lượt nào, không phải 0%.",
+    "exampleContext": "SINHVIEN gồm SV001 và SV002. DIEMHP của SV001 có điểm 8.5 và 4.0; SV002 chưa có dòng điểm.",
+    "exampleSql": "SELECT sv.MASV,\n       COUNT(d.MAHP) AS Tong,\n       SUM(CASE WHEN d.DIEM >= 5 THEN 1 ELSE 0 END) AS Dat,\n       ROUND(100.0 * SUM(CASE WHEN d.DIEM >= 5 THEN 1 ELSE 0 END) / NULLIF(COUNT(d.MAHP), 0), 2) AS TyLeDat\nFROM SINHVIEN AS sv\nLEFT JOIN DIEMHP AS d ON d.MASV = sv.MASV\nGROUP BY sv.MASV;",
+    "exampleExplanation": "NULLIF(tong, 0) biến mẫu số 0 thành NULL để phép chia an toàn. SV002 chưa có điểm nên tỷ lệ chưa xác định; chỉ COALESCE thành 0 nếu đề quy ước như vậy.",
+    "expectedResult": "SV001 | 2 | 1 | 50.00; SV002 | 0 | 0 | NULL.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Điều kiện của CASE sai nhánh sẽ cộng nhầm nhóm; kiểm tra giá trị trả về của từng nhánh.",
+      "LEFT JOIN có thể tạo NULL ở bảng phải; COUNT(*) không tương đương COUNT(khóa)."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          29,
+          31,
+          32
+        ],
+        "section": "1.4–1.5 Aggregation & NULLs"
+      },
+      {
+        "materialId": "lab-slide-2",
+        "title": "IT3090_Lab2 (1).pdf",
+        "pages": [
+          9
+        ],
+        "section": "Gom nhóm có điều kiện"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      },
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Tỷ lệ đạt theo từng SV",
+      "columns": [
+        "MASV",
+        "Tong",
+        "Dat",
+        "TyLeDat"
+      ],
+      "rows": [
+        [
+          "SV001",
+          2,
+          1,
+          "50.00"
+        ],
+        [
+          "SV002",
+          0,
+          0,
+          null
+        ]
+      ]
+    },
+    "sqlServerNote": "Phép chia số nguyên trong SQL Server 5/2 trả về 2; trong MySQL 5/2 trả về 2.5000 (trừ khi dùng DIV). Luôn dùng NULLIF(COUNT(...), 0) để tránh chia cho 0."
+  },
+  {
+    "id": "mysql-data-types",
+    "name": "Chọn kiểu dữ liệu MySQL",
+    "category": "Thiết kế bảng",
+    "group": "Thiết kế bảng",
+    "level": "cơ bản",
+    "learningOrder": 70,
+    "description": "Kiểu cột quyết định miền giá trị và cách MySQL lưu/so sánh dữ liệu.",
+    "whenToUse": "Khi tạo bảng hoặc cần chọn kiểu cho mã, tiền, ngày và trạng thái.",
+    "lookupKeywords": [
+      "kiểu-dữ-liệu",
+      "varchar",
+      "decimal",
+      "date"
+    ],
+    "recognitionKeywords": [
+      "INT",
+      "DECIMAL",
+      "VARCHAR",
+      "DATE",
+      "DATETIME",
+      "kiểu dữ liệu"
+    ],
+    "template": "<TenCot> INT | VARCHAR(n) | DECIMAL(p,s) | DATE | DATETIME",
+    "templateKind": "template",
+    "syntaxExplanation": "Dùng DECIMAL cho điểm/tiền cần chính xác; VARCHAR cho mã có số 0 đầu; DATE chỉ ngày; DATETIME có cả giờ.",
+    "exampleContext": "Ví dụ tạo bảng minh họa ViDuKieu; câu CREATE bên dưới khai báo cấu trúc nên không cần dữ liệu đầu vào.",
+    "exampleSql": "CREATE TABLE ViDuKieu (\n  MASV VARCHAR(10) PRIMARY KEY,\n  HoTen VARCHAR(100) NOT NULL,\n  NgaySinh DATE,\n  ThoiDiemTao DATETIME,\n  Diem DECIMAL(4,2)\n);",
+    "exampleExplanation": "VARCHAR giữ số 0 đầu của mã; DECIMAL(4,2) lưu tối đa hai chữ số thập phân.",
+    "expectedResult": "Bảng tạo được với mã dạng văn bản, ngày và điểm đúng kiểu.",
+    "explanation": "Dùng DECIMAL cho điểm/tiền cần chính xác; VARCHAR cho mã có số 0 đầu; DATE chỉ ngày; DATETIME có cả giờ.",
+    "commonMistakes": [
+      "Không dùng FLOAT cho số cần chính xác tuyệt đối.",
+      "Không dùng YEAR hoặc INT thay DATE khi cần so sánh ngày đầy đủ."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          9
+        ],
+        "section": "Kiểu dữ liệu chuỗi/số/ngày"
+      },
+      {
+        "materialId": "slide-khang-c3",
+        "title": "Co so du lieu C3.pdf",
+        "pages": [
+          33
+        ],
+        "section": "Quy ước kiểu dữ liệu"
+      }
+    ],
+    "sqlServerNote": "Thay DATETIME2 / MONEY / BIT / NVARCHAR trong SQL Server bằng DATETIME / DECIMAL(15,2) / TINYINT(1) / VARCHAR CHARACTER SET utf8mb4 trong MySQL."
+  },
+  {
+    "id": "top-n-ties",
+    "name": "Tìm lớn nhất / nhỏ nhất có xử lý đồng hạng (MAX + Subquery)",
+    "category": "Subquery / Ties",
+    "whenToUse": "Khi đề yêu cầu cao nhất/nhiều nhất và phải lấy đủ đối tượng đồng hạng.",
+    "template": "SELECT <CotNhom>, SUM(<Cot>) AS Tong\nFROM <Bang>\nGROUP BY <CotNhom>\nHAVING SUM(<Cot>) = (\n  SELECT MAX(t.Tong)\n  FROM (\n    SELECT SUM(<Cot>) AS Tong\n    FROM <Bang>\n    GROUP BY <CotNhom>\n  ) t\n);",
+    "lookupKeywords": [
+      "top-n",
+      "ties",
+      "having",
+      "group-by"
+    ],
+    "group": "Thống kê và gom nhóm",
+    "level": "nâng cao",
+    "learningOrder": 240,
+    "description": "Tìm giá trị tổng hợp lớn nhất rồi trả mọi nhóm có giá trị bằng mức đó để không bỏ đồng hạng.",
+    "recognitionKeywords": [
+      "MAX",
+      "GROUP BY",
+      "đồng hạng"
+    ],
+    "syntaxExplanation": "Truy vấn trong cùng tính tổng theo sinh viên; truy vấn ngoài so sánh với MAX.",
+    "exampleContext": "DIEMHP có tổng điểm SV001 = 15.5 và SV002 = 9.5.",
+    "exampleSql": "WITH TongDiem AS (\n  SELECT MASV, SUM(DIEM) AS Tong\n  FROM DIEMHP\n  GROUP BY MASV\n)\nSELECT MASV, Tong\nFROM TongDiem\nWHERE Tong = (SELECT MAX(Tong) FROM TongDiem);",
+    "exampleExplanation": "CTE tính mỗi tổng một lần; điều kiện bằng MAX giữ mọi dòng đồng hạng.",
+    "expectedResult": "SV001 | 15.5.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "LIMIT 1 loại các dòng đồng hạng khi đề yêu cầu tất cả giá trị cực đại/cực tiểu.",
+      "Tập dùng tính MAX/MIN phải có cùng bộ lọc năm/vòng với kết quả chính."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-2",
+        "title": "IT3090_Lab2 (1).pdf",
+        "pages": [
+          5,
+          6
+        ],
+        "section": "Xử lý Top N đồng hạng"
+      },
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          20,
+          21
+        ],
+        "section": "1.2 Subquery scalar MAX"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Top tổng điểm cao nhất",
+      "columns": [
+        "MASV",
+        "Tong"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "12.50"
+        ]
+      ]
+    },
+    "sqlServerNote": "SQL Server có SELECT TOP 1 WITH TIES; MySQL 8.4 dùng CTE + WHERE val = (SELECT MAX(val)...) hoặc DENSE_RANK() OVER (...) để giữ đủ dòng đồng hạng."
+  },
+  {
+    "id": "table-constraints",
+    "name": "Khóa chính, khóa ngoại và ràng buộc cột",
+    "category": "Thiết kế bảng",
+    "group": "Thiết kế bảng",
+    "level": "trung bình",
+    "learningOrder": 80,
+    "description": "PRIMARY KEY định danh dòng DIEMHP theo MASV, MAHP và LANHOC; FOREIGN KEY liên kết bảng; NOT NULL, UNIQUE, DEFAULT quy định giá trị cột.",
+    "whenToUse": "Khi thiết kế lược đồ và bảo đảm dữ liệu hợp lệ.",
+    "lookupKeywords": [
+      "primary-key",
+      "foreign-key",
+      "not-null",
+      "unique",
+      "default"
+    ],
+    "recognitionKeywords": [
+      "PRIMARY KEY",
+      "FOREIGN KEY",
+      "NOT NULL",
+      "UNIQUE",
+      "DEFAULT",
+      "khóa kép"
+    ],
+    "template": "<Cot> <Kieu> [NOT NULL] [UNIQUE] [DEFAULT ...],\nPRIMARY KEY (<Cot1>, <Cot2>),\nFOREIGN KEY (<Cot>) REFERENCES <BangCha>(<PK>)",
+    "templateKind": "template",
+    "syntaxExplanation": "Khóa chính gồm MASV, MAHP, LANHOC để phân biệt nhiều lần học. FK tham chiếu PK/UNIQUE tương thích kiểu; UNIQUE ngăn trùng; DEFAULT cấp giá trị nếu INSERT bỏ cột.",
+    "exampleContext": "Schema QuanLyDiem: SINHVIEN(MASV) và HOCPHAN(MAHP) là bảng cha; DIEMHP nhận lần học theo MASV, MAHP, LANHOC.",
+    "exampleSql": "CREATE TABLE DIEMHP (\n  MASV VARCHAR(10) NOT NULL,\n  MAHP VARCHAR(10) NOT NULL,\n  LANHOC INT NOT NULL,\n  DIEM DECIMAL(4,2),\n  HOCKY INT,\n  NAMHOC VARCHAR(20),\n  PRIMARY KEY (MASV, MAHP, LANHOC),\n  FOREIGN KEY (MASV) REFERENCES SINHVIEN(MASV),\n  FOREIGN KEY (MAHP) REFERENCES HOCPHAN(MAHP)\n);",
+    "exampleExplanation": "Khóa chính kép ba cột ngăn lặp cùng một lần học; hai khóa ngoại bảo đảm mã sinh viên và học phần tồn tại.",
+    "expectedResult": "Mỗi dòng có MASV và MAHP tồn tại; bộ (MASV, MAHP, LANHOC) không trùng.",
+    "explanation": "Khóa chính có thể gồm nhiều cột; mọi cột PK đều NOT NULL. FK tham chiếu PK/UNIQUE tương thích kiểu dữ liệu. UNIQUE ngăn trùng; DEFAULT cấp giá trị khi bỏ cột khỏi INSERT.",
+    "commonMistakes": [
+      "Cột tham chiếu phải là khóa/index phù hợp và cùng kiểu với cột FK.",
+      "PK không cho phép NULL; UNIQUE có quy tắc NULL khác PK trong MySQL."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          35,
+          36,
+          37
+        ],
+        "section": "3.2 Các loại ràng buộc PK/FK"
+      },
+      {
+        "materialId": "slide-it3090-04",
+        "title": "04_structured_query_language.pdf",
+        "pages": [
+          19,
+          20,
+          21
+        ],
+        "section": "2.2 Constraints"
+      }
+    ]
+  },
+  {
+    "id": "not-exists",
+    "name": "Truy vấn phủ định 'chưa từng / không có' (NOT EXISTS)",
+    "category": "Subquery / Negation",
+    "whenToUse": "Khi tìm đối tượng chưa từng có một sự kiện thỏa điều kiện.",
+    "template": "SELECT a.<Cot>\nFROM <BangA> a\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM <BangB> b\n  WHERE b.<FK> = a.<PK> AND <DieuKien>\n);",
+    "lookupKeywords": [
+      "not-exists",
+      "subquery"
+    ],
+    "group": "Truy vấn con",
+    "level": "trung bình",
+    "learningOrder": 250,
+    "description": "NOT EXISTS đúng khi truy vấn con tương quan không trả về dòng nào.",
+    "recognitionKeywords": [
+      "NOT EXISTS",
+      "chưa từng",
+      "không có"
+    ],
+    "syntaxExplanation": "Truy vấn con tham chiếu MASV của dòng ngoài. NOT EXISTS không bị bẫy NULL như NOT IN.",
+    "exampleContext": "SINHVIEN có SV001 và SV002; DIEMHP chỉ có dòng thuộc SV001.",
+    "exampleSql": "SELECT sv.MASV, sv.TENSV\nFROM SINHVIEN AS sv\nWHERE NOT EXISTS (\n  SELECT 1 FROM DIEMHP AS d\n  WHERE d.MASV = sv.MASV\n);",
+    "exampleExplanation": "Với SV001 truy vấn con tìm thấy dòng nên bị loại; SV002 không có dòng nên được giữ.",
+    "expectedResult": "SV002 | Lê Thị Hạnh.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Tương quan subquery phải tham chiếu đúng mã dòng ngoài; thiếu điều kiện tương quan khiến kết quả rỗng/sai.",
+      "NOT IN có thể cho kết quả bất ngờ khi tập con chứa NULL; NOT EXISTS an toàn hơn."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          23
+        ],
+        "section": "1.2 Sub-queries: EXISTS"
+      },
+      {
+        "materialId": "slide-khang-c3",
+        "title": "Co so du lieu C3.pdf",
+        "pages": [
+          62
+        ],
+        "section": "Kiểm tra tồn tại EXISTS"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      },
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "SV chưa có dòng điểm",
+      "columns": [
+        "MASV",
+        "TENSV"
+      ],
+      "rows": [
+        [
+          "SV002",
+          "Lê Thị Hạnh"
+        ]
+      ]
+    },
+    "visualDiagram": "Với mỗi dòng ngoài `sv`:\n  Kiểm tra tập trong (WHERE d.MASV = sv.MASV)\n  └─ Rỗng? ─▶ TRUE (giữ `sv`)\n  └─ Có >=1 dòng? ─▶ FALSE (bỏ `sv`, an toàn với NULL!)"
+  },
+  {
+    "id": "alter-table",
+    "name": "Sửa cấu trúc với ALTER TABLE",
+    "category": "Thiết kế bảng",
+    "group": "Thiết kế bảng",
+    "level": "trung bình",
+    "learningOrder": 90,
+    "description": "ALTER TABLE thay đổi cấu trúc bảng: thêm, sửa kiểu hoặc xóa cột.",
+    "whenToUse": "Khi đề yêu cầu bổ sung thuộc tính hoặc đổi định nghĩa cột hiện tại.",
+    "lookupKeywords": [
+      "alter-table",
+      "add",
+      "modify",
+      "drop-column"
+    ],
+    "recognitionKeywords": [
+      "ALTER TABLE",
+      "ADD",
+      "MODIFY",
+      "DROP COLUMN"
+    ],
+    "template": "ALTER TABLE <Bang> ADD COLUMN <Cot> <Kieu>;\nALTER TABLE <Bang> MODIFY COLUMN <Cot> <Kieu>;\nALTER TABLE <Bang> DROP COLUMN <Cot>;",
+    "templateKind": "template",
+    "syntaxExplanation": "ADD COLUMN thêm cột; MODIFY COLUMN thay kiểu/thuộc tính; DROP COLUMN xóa cột và dữ liệu của cột đó. Kiểm tra phụ thuộc trước khi xóa.",
+    "exampleContext": "SINHVIEN(MASV, TENSV); cần thêm EMAIL có thể để trống.",
+    "exampleSql": "ALTER TABLE SINHVIEN\nADD COLUMN EMAIL VARCHAR(120) NULL;",
+    "exampleExplanation": "Thêm EMAIL cho mọi dòng hiện tại; giá trị ban đầu là NULL.",
+    "expectedResult": "SINHVIEN có thêm cột EMAIL.",
+    "explanation": "ADD COLUMN thêm cột; MODIFY COLUMN thay kiểu/thuộc tính; DROP COLUMN xóa cột và dữ liệu của cột đó. Kiểm tra phụ thuộc trước khi xóa.",
+    "commonMistakes": [
+      "Đổi kiểu/đổi tên cột có thể thất bại nếu dữ liệu hiện có không chuyển đổi được.",
+      "Tên constraint cần duy nhất trong phạm vi MySQL yêu cầu và nên ổn định để quản lý."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "slide-it3090-04",
+        "title": "04_structured_query_language.pdf",
+        "pages": [
+          22,
+          23
+        ],
+        "section": "2.3 Modifying Relation Schema"
+      },
+      {
+        "materialId": "slide-khang-c3",
+        "title": "Co so du lieu C3.pdf",
+        "pages": [
+          38,
+          39,
+          40
+        ],
+        "section": "Thêm/xóa/sửa cột & ràng buộc"
+      }
+    ],
+    "sqlServerNote": "Sửa kiểu cột trong SQL Server là ALTER TABLE ... ALTER COLUMN col TYPE; MySQL dùng ALTER TABLE ... MODIFY COLUMN col TYPE."
+  },
+  {
+    "id": "relational-division",
+    "name": "Phép chia SQL ('tham gia tất cả / đăng ký mọi ...')",
+    "category": "Relational Division",
+    "whenToUse": "Khi đề có từ mọi, tất cả hoặc đủ từng đối tượng trong một danh sách.",
+    "template": "SELECT a.<PK>, a.<Ten>\nFROM <BangA> a\nWHERE NOT EXISTS (\n  SELECT 1 FROM <BangDich> d WHERE <DieuKienTapDich>\n    AND NOT EXISTS (\n      SELECT 1 FROM <BangNoi> ab\n      WHERE ab.<FK_A> = a.<PK> AND ab.<FK_D> = d.<PK_D>\n    )\n);",
+    "lookupKeywords": [
+      "relational-division",
+      "count-distinct",
+      "having"
+    ],
+    "group": "Truy vấn con",
+    "level": "nâng cao",
+    "learningOrder": 260,
+    "description": "So sánh số học phần khác nhau sinh viên đã đăng ký với số học phần trong tập đích để diễn đạt “tất cả”.",
+    "recognitionKeywords": [
+      "tất cả",
+      "mọi",
+      "COUNT DISTINCT"
+    ],
+    "syntaxExplanation": "COUNT(DISTINCT dk.MAHP) khử trùng mã học phần trước khi đếm; phép so sánh chỉ đúng khi mỗi phần tử đích được đếm nhất quán. Nếu tập đích rỗng, phép bằng 0 không trả các sinh viên không có đăng ký; dùng double NOT EXISTS nếu đề quy ước chấp nhận mọi sinh viên khi tập đích rỗng.",
+    "exampleContext": "Tập đích gồm HP001, HP003 trong HOCPHAN; SV001 có điểm cả hai học phần, SV002 chỉ có HP001.",
+    "exampleSql": "SELECT sv.MASV, sv.TENSV\nFROM SINHVIEN AS sv\nWHERE NOT EXISTS (\n  SELECT 1 FROM HOCPHAN AS hp\n  WHERE hp.MAHP IN ('HP001', 'HP003')\n    AND NOT EXISTS (\n      SELECT 1 FROM DIEMHP AS d\n      WHERE d.MASV = sv.MASV AND d.MAHP = hp.MAHP\n    )\n);",
+    "exampleExplanation": "Với từng học phần đích, truy vấn trong tìm học phần sinh viên chưa có điểm. Chỉ giữ sinh viên không thiếu học phần nào. Nếu tập đích rỗng, NOT EXISTS ngoài đúng cho mọi sinh viên.",
+    "expectedResult": "SV001 | Nguyễn Thị Linh.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Tập đối tượng cần phủ phải loại bỏ chính đối tượng đang xét nếu tự ghép.",
+      "Phân biệt “mọi đối tượng” với chỉ các đối tượng đã xuất hiện trong quan hệ giao dịch."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "slide-khang-c3",
+        "title": "Co so du lieu C3.pdf",
+        "pages": [
+          23,
+          24
+        ],
+        "section": "Phép chia trong ĐSQH & SQL"
+      },
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          23
+        ],
+        "section": "Phủ định kép NOT EXISTS"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      },
+      {
+        "name": "HOCPHAN",
+        "columns": [
+          "MAHP",
+          "TENHP",
+          "SOTINCHI"
+        ],
+        "rows": [
+          [
+            "HP001",
+            "Cơ sở dữ liệu",
+            3
+          ],
+          [
+            "HP002",
+            "Giải tích 2",
+            3
+          ],
+          [
+            "HP003",
+            "Cấu trúc dữ liệu",
+            4
+          ]
+        ]
+      },
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "SV học đủ cả HP001 & HP003",
+      "columns": [
+        "MASV",
+        "TENSV"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "Nguyễn Thị Linh"
+        ]
+      ]
+    },
+    "visualDiagram": "Đọc ngược \"SV học TẤT CẢ môn thuộc tập S\":\n  KHÔNG tồn tại (môn hp thuộc S)\n    mà SV CHƯA có dòng điểm (NOT EXISTS DIEMHP(sv, hp))"
+  },
+  {
+    "id": "update-delete-basics",
+    "name": "Cập nhật và xóa dòng cơ bản",
+    "category": "Thay đổi dữ liệu",
+    "group": "Thay đổi dữ liệu",
+    "level": "cơ bản",
+    "learningOrder": 100,
+    "description": "UPDATE đổi giá trị dòng; DELETE xóa dòng thỏa WHERE.",
+    "whenToUse": "Khi đề yêu cầu sửa một thuộc tính hoặc xóa bản ghi cụ thể.",
+    "lookupKeywords": [
+      "update",
+      "delete",
+      "set",
+      "where"
+    ],
+    "recognitionKeywords": [
+      "UPDATE",
+      "DELETE",
+      "SET",
+      "WHERE"
+    ],
+    "template": "UPDATE <Bang> SET <Cot> = <GiaTri> WHERE <DieuKien>;\nDELETE FROM <Bang> WHERE <DieuKien>;",
+    "templateKind": "template",
+    "syntaxExplanation": "UPDATE dùng SET để gán cột; DELETE FROM xóa dòng. WHERE giới hạn phạm vi; trước khi chạy có thể chạy SELECT với cùng điều kiện để xem dòng bị tác động.",
+    "exampleContext": "SINHVIEN có SV001 với EMAIL NULL; không có SV999.",
+    "exampleSql": "UPDATE SINHVIEN SET EMAIL = 'linh@example.com' WHERE MASV = 'SV001';\nDELETE FROM SINHVIEN WHERE MASV = 'SV999';",
+    "exampleExplanation": "Câu đầu cập nhật SV001; câu sau không xóa dòng nào vì SV999 không tồn tại.",
+    "expectedResult": "EMAIL của SV001 thành linh@example.com; không thay đổi dòng nếu SV999 không tồn tại.",
+    "explanation": "UPDATE dùng SET để gán cột; DELETE FROM xóa dòng. WHERE giới hạn phạm vi; trước khi chạy có thể chạy SELECT với cùng điều kiện để xem dòng bị tác động.",
+    "commonMistakes": [
+      "UPDATE/DELETE thiếu WHERE theo khóa có thể tác động toàn bảng.",
+      "MySQL safe update hoặc giới hạn khóa có thể từ chối câu lệnh không định danh dòng."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-2",
+        "title": "IT3090_Lab2 (1).pdf",
+        "pages": [
+          3
+        ],
+        "section": "Xóa, sửa dữ liệu UPDATE/DELETE"
+      },
+      {
+        "materialId": "slide-it3090-04",
+        "title": "04_structured_query_language.pdf",
+        "pages": [
+          28
+        ],
+        "section": "3.2 Deletion, Update"
+      }
+    ],
+    "sqlServerNote": "MySQL mặc định bật SAFE_UPDATES ở một số client nên DELETE/UPDATE không có WHERE theo PK có thể bị cảnh báo; trong bài thi luôn ghi rõ WHERE."
+  },
+  {
+    "id": "date-functions",
+    "name": "Hàm ngày tháng trong MySQL (YEAR, MONTH, DATE_SUB)",
+    "category": "Date / Time",
+    "whenToUse": "Khi lọc năm, tháng hoặc một khoảng ngày/giờ có thể chứa cả thời điểm trong ngày cuối.",
+    "template": "WHERE <CotDateTime> >= '2025-01-01'\n  AND <CotDateTime> < '2026-01-01'\n-- Ngày hiện tại thay đổi theo thời điểm chạy: CURDATE()\n-- Bộ đề có mốc cố định: dùng literal ngày cụ thể.",
+    "lookupKeywords": [
+      "date-functions",
+      "date-range"
+    ],
+    "group": "Ngày và thời gian",
+    "level": "trung bình",
+    "learningOrder": 270,
+    "description": "DATE chỉ lưu ngày; DATETIME lưu ngày và giờ. Với khoảng thời gian, dùng cận dưới có lấy và cận trên loại trừ.",
+    "recognitionKeywords": [
+      "DATE",
+      "DATETIME",
+      "CURDATE",
+      "khoảng ngày"
+    ],
+    "syntaxExplanation": "Điều kiện >= ngày bắt đầu AND < ngày kế tiếp an toàn với DATETIME. CURDATE() thay đổi theo ngày chạy; đề thi có mốc cố định thì dùng ngày literal để kết quả ổn định.",
+    "exampleContext": "SINHVIEN.NGAYSINH có kiểu DATE. Nếu cần lọc thời điểm, dùng bảng minh họa LICHTHI(NGAYGIO DATETIME) với giá trị 2025-06-10 09:00:00 và 2025-06-11 00:00:00.",
+    "exampleSql": "SELECT NGAYGIO\nFROM LICHTHI\nWHERE NGAYGIO >= '2025-06-10'\n  AND NGAYGIO < '2025-06-11';",
+    "exampleExplanation": "Khoảng nửa mở lấy mọi thời điểm trong ngày 10/06, loại nửa đêm ngày 11/06. DATE chỉ lưu ngày; DATETIME có giờ. CURDATE() thay đổi theo ngày chạy; bộ đề có mốc cố định thì dùng literal.",
+    "expectedResult": "Có 2025-06-10 09:00:00; không có dòng 2025-06-11 00:00:00.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "YEAR/MONTH bỏ phần ngày/giờ; nếu cần khoảng thời gian chính xác nên dùng biên ngày.",
+      "Hàm trên cột ngày trong WHERE có thể hạn chế dùng index; lọc khoảng nửa mở khi phù hợp."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-3",
+        "title": "IT3090_Lab3 (1).pdf",
+        "pages": [
+          6
+        ],
+        "section": "Hàm xử lý ngày giờ"
+      },
+      {
+        "materialId": "lab-guide-3",
+        "title": "Huongdanthuchanh_So3.pdf",
+        "pages": [
+          6,
+          7
+        ],
+        "section": "1.3 Các hàm ngày tháng"
+      }
+    ],
+    "sqlServerNote": "CẢNH BÁO ĐỔI CHIỀU: SQL Server dùng DATEPART(year, d) và DATEDIFF(day, d1, d2); MySQL dùng YEAR(d), DATEDIFF(d2, d1) (ngày sau trừ ngày trước!) và DATE_SUB(CURDATE(), INTERVAL 30 DAY) thay GETDATE()."
+  },
+  {
+    "id": "aggregate-functions",
+    "name": "Hàm tổng hợp COUNT, SUM, AVG, MIN, MAX",
+    "category": "Thống kê và gom nhóm",
+    "group": "Thống kê và gom nhóm",
+    "level": "trung bình",
+    "learningOrder": 110,
+    "description": "Hàm tổng hợp tính một giá trị từ nhiều dòng.",
+    "whenToUse": "Khi đề yêu cầu đếm, tổng, trung bình, nhỏ nhất hoặc lớn nhất.",
+    "lookupKeywords": [
+      "count",
+      "sum",
+      "avg",
+      "min",
+      "max"
+    ],
+    "recognitionKeywords": [
+      "COUNT",
+      "SUM",
+      "AVG",
+      "MIN",
+      "MAX"
+    ],
+    "template": "SELECT COUNT(*), SUM(<Cot>), AVG(<Cot>), MIN(<Cot>), MAX(<Cot>)\nFROM <Bang>;",
+    "templateKind": "template",
+    "syntaxExplanation": "COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM/AVG bỏ NULL. Không nhóm thì thường trả một dòng cho toàn tập.",
+    "exampleContext": "DIEMHP.DIEM gồm 8, 10, NULL.",
+    "exampleSql": "SELECT COUNT(*) AS SoDong, COUNT(DIEM) AS SoDiem, AVG(DIEM) AS DiemTB, MIN(DIEM) AS ThapNhat, MAX(DIEM) AS CaoNhat\nFROM DIEMHP;",
+    "exampleExplanation": "COUNT(*) là 3; COUNT(DIEM) là 2; AVG bỏ NULL nên bằng 9.",
+    "expectedResult": "3 | 2 | 9 | 8 | 10.",
+    "explanation": "COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM/AVG bỏ NULL. Không nhóm thì thường trả một dòng cho toàn tập.",
+    "commonMistakes": [
+      "COUNT(*) đếm dòng còn COUNT(cột) bỏ qua NULL.",
+      "SUM/AVG trên tập rỗng hoặc toàn NULL có thể ra NULL; dùng COALESCE khi đề yêu cầu 0."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          29
+        ],
+        "section": "Hàm thống kê SUM/AVG/COUNT/MIN/MAX"
+      },
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          28,
+          29,
+          31
+        ],
+        "section": "1.4 Aggregation & NULL"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Thống kê bỏ qua NULL",
+      "columns": [
+        "SoDong",
+        "SoDiem",
+        "DiemTB",
+        "ThapNhat",
+        "CaoNhat"
+      ],
+      "rows": [
+        [
+          3,
+          2,
+          "9.00",
+          "8.00",
+          "10.00"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "time-overlap",
+    "name": "Kiểm tra giao nhau hai khoảng thời gian (Time Overlap)",
+    "category": "Date / Time",
+    "whenToUse": "Khi kiểm tra lịch đặt phòng, bàn hoặc ca làm có trùng nhau không.",
+    "template": "WHERE r.reservation_date = p_date\n  AND r.state IN ('booked', 'checked-in')\n  AND NOT (r.out_time <= p_in_time OR r.in_time >= p_out_time)\n-- Tương đương: r.in_time < p_out_time AND r.out_time > p_in_time",
+    "lookupKeywords": [
+      "time-overlap",
+      "stored-procedure"
+    ],
+    "group": "Ngày và thời gian",
+    "level": "nâng cao",
+    "learningOrder": 280,
+    "description": "Hai khoảng nửa mở [bắt đầu, kết thúc) giao nhau khi mỗi khoảng bắt đầu trước lúc khoảng kia kết thúc.",
+    "recognitionKeywords": [
+      "khoảng thời gian",
+      "giao nhau",
+      "overlap"
+    ],
+    "syntaxExplanation": "Hai khoảng không giao nhau nếu một khoảng kết thúc trước hoặc đúng lúc khoảng kia bắt đầu. Phủ định điều kiện không giao nhau để lấy giao nhau.",
+    "exampleContext": "DatBan(Ngay DATE, BatDau TIME, KetThuc TIME, TrangThai VARCHAR(20)); có lịch ngày 2025-06-10 từ 09:00 đến 10:00, trạng thái 'booked'. Cần kiểm tra khoảng 09:30–10:30.",
+    "exampleSql": "SELECT 1\nFROM DatBan AS d\nWHERE d.Ngay = '2025-06-10'\n  AND d.TrangThai = 'booked'\n  AND d.KetThuc > '09:30:00'\n  AND d.BatDau < '10:30:00';",
+    "exampleExplanation": "Lịch 09:00–10:00 giao với yêu cầu 09:30–10:30. Hai khoảng chỉ chạm biên thì không tính là trùng.",
+    "expectedResult": "Có một dòng 1 báo lịch bị trùng.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Hai khoảng chạm biên được coi giao nhau hay không tùy dùng < hay <= theo quy ước.",
+      "Khoảng cần kiểm tra cả hai cặp đầu-cuối; chỉ so thời điểm bắt đầu là chưa đủ."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-3",
+        "title": "IT3090_Lab3 (1).pdf",
+        "pages": [
+          6
+        ],
+        "section": "So sánh khoảng thời gian"
+      }
+    ],
+    "visualDiagram": "Hai khoảng [A1, A2] và [B1, B2] giao nhau (nếu nửa mở/đóng nghiêm ngặt) khi:\n  A2 > B1  AND  A1 < B2\n(Khoảng cũ kết thúc SAU giờ bắt đầu mới  VÀ  bắt đầu TRƯỚC giờ kết thúc mới)"
+  },
+  {
+    "id": "subqueries-basics",
+    "name": "Truy vấn con cơ bản",
+    "category": "Truy vấn con",
+    "group": "Truy vấn con",
+    "level": "trung bình",
+    "learningOrder": 120,
+    "description": "Truy vấn con là SELECT nằm trong một truy vấn khác, thường tạo giá trị so sánh hoặc tập khóa.",
+    "whenToUse": "Khi điều kiện cần so với kết quả của một phép tính/truy vấn khác.",
+    "lookupKeywords": [
+      "subquery",
+      "truy-vấn-con",
+      "in",
+      "exists"
+    ],
+    "recognitionKeywords": [
+      "subquery",
+      "truy vấn con",
+      "IN",
+      "MAX"
+    ],
+    "template": "SELECT ... WHERE <Cot> > (SELECT AVG(<Cot>) FROM <Bang>);",
+    "templateKind": "template",
+    "syntaxExplanation": "Truy vấn con vô hướng trả một giá trị; IN nhận tập giá trị. EXISTS kiểm tra có dòng phù hợp.",
+    "exampleContext": "DIEMHP có điểm SV001 = 8, SV002 = 10; điểm trung bình là 9.",
+    "exampleSql": "SELECT MASV, DIEM\nFROM DIEMHP\nWHERE DIEM > (SELECT AVG(DIEM) FROM DIEMHP);",
+    "exampleExplanation": "Truy vấn con tính trung bình 9; truy vấn ngoài lấy điểm lớn hơn 9.",
+    "expectedResult": "SV002 | 10.",
+    "explanation": "Truy vấn con vô hướng trả một giá trị; IN nhận tập giá trị. EXISTS kiểm tra có dòng phù hợp.",
+    "commonMistakes": [
+      "Scalar subquery phải trả tối đa một dòng; nhiều dòng gây lỗi.",
+      "Subquery tương quan cần alias riêng để không tham chiếu nhầm cột ngoài/trong."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-3",
+        "title": "IT3090_Lab3 (1).pdf",
+        "pages": [
+          7,
+          8
+        ],
+        "section": "Truy vấn con trong SELECT/FROM/WHERE"
+      },
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          20,
+          21,
+          22,
+          26
+        ],
+        "section": "1.2 Sub-queries"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Điểm > trung bình",
+      "columns": [
+        "MASV",
+        "DIEM"
+      ],
+      "rows": [
+        [
+          "SV002",
+          "10.00"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "stored-procedure",
+    "name": "Stored Procedure có tham số IN (MySQL 8.4)",
+    "category": "Stored Procedure",
+    "whenToUse": "Khi cần đóng gói truy vấn có đầu vào để dùng nhiều lần.",
+    "template": "DELIMITER //\nCREATE PROCEDURE <TenProc>(IN p_id VARCHAR(20))\nBEGIN\n  SELECT ...\n  FROM ...\n  WHERE ... = p_id;\nEND //\nDELIMITER ;",
+    "lookupKeywords": [
+      "stored-procedure",
+      "delimiter"
+    ],
+    "group": "Stored Procedure",
+    "level": "trung bình",
+    "learningOrder": 290,
+    "description": "Procedure lưu một khối lệnh có thể gọi lại; tham số IN nhận giá trị đầu vào.",
+    "recognitionKeywords": [
+      "CREATE PROCEDURE",
+      "IN",
+      "CALL"
+    ],
+    "syntaxExplanation": "DELIMITER chỉ đổi ký tự kết thúc câu lệnh ở client mysql; không đưa dòng DELIMITER vào thân procedure.",
+    "exampleContext": "Ví dụ độc lập với schema minh họa riêng: SinhVien(MASV, HoTen) có dòng (SV001, An). Tên cột/bảng này chỉ dùng trong ví dụ và khác dataset QuanLyDiem của DB Studio, nơi dùng SINHVIEN(MASV, TENSV).",
+    "exampleSql": "DELIMITER //\nCREATE PROCEDURE TimSinhVien(IN p_masv VARCHAR(10))\nBEGIN\n  SELECT MASV, HoTen FROM SinhVien WHERE MASV = p_masv;\nEND //\nDELIMITER ;\nCALL TimSinhVien('SV001');",
+    "exampleExplanation": "IN p_masv nhận mã truyền khi CALL; SELECT trong procedure trả tập kết quả.",
+    "expectedResult": "Một dòng SV001 | An từ schema minh họa SinhVien; ví dụ không dùng bảng thực tế QuanLyDiem.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Đặt DELIMITER bên trong thân procedure hoặc quên khôi phục delimiter ở client.",
+      "Tham chiếu sai tên cột/schema: ví dụ này dùng HoTen và SV001; QuanLyDiem dùng TENSV và MASV SV001."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-4",
+        "title": "IT3090_Lab4.pdf",
+        "pages": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "section": "1. Stored Procedure & Thực thi"
+      }
+    ],
+    "sqlServerNote": "SQL Server dùng CREATE PROC @p INT AS BEGIN ... EXEC usp; MySQL 8.4 dùng DELIMITER // + CREATE PROCEDURE p(IN p_id INT) BEGIN ... END// + gọi bằng CALL p(...).",
+    "visualDiagram": "DELIMITER // (tạm đổi dấu kết thúc khỏi `;`)\nCREATE PROCEDURE Ten(IN vào, OUT ra, INOUT hai_chieu)\nBEGIN ... END //\nDELIMITER ;  ──▶ Gọi: CALL Ten(val, @kq, @bien);"
+  },
+  {
+    "id": "union",
+    "name": "Ghép kết quả với UNION",
+    "category": "Truy vấn tập hợp",
+    "group": "Truy vấn tập hợp",
+    "level": "trung bình",
+    "learningOrder": 130,
+    "description": "UNION nối các dòng từ hai SELECT tương thích; UNION loại dòng trùng, UNION ALL giữ trùng.",
+    "whenToUse": "Khi cần ghép cùng loại dữ liệu đến từ nhiều truy vấn.",
+    "lookupKeywords": [
+      "union",
+      "union-all",
+      "ghép-kết-quả"
+    ],
+    "recognitionKeywords": [
+      "UNION",
+      "UNION ALL"
+    ],
+    "template": "<SELECT cùng số cột>\nUNION [ALL]\n<SELECT cùng số cột>;",
+    "templateKind": "template",
+    "syntaxExplanation": "Hai SELECT cần cùng số cột và kiểu dữ liệu tương thích; tên cột kết quả lấy từ SELECT đầu. ORDER BY đặt cuối toàn bộ UNION.",
+    "exampleContext": "SINHVIEN có SV001 thuộc K64 và SV002 thuộc K63.",
+    "exampleSql": "SELECT MASV FROM SINHVIEN WHERE KHOA = 'K64'\nUNION\nSELECT MASV FROM SINHVIEN WHERE KHOA = 'K63';",
+    "exampleExplanation": "UNION ghép hai tập mã sinh viên và loại mã lặp nếu một người thỏa cả hai nhánh.",
+    "expectedResult": "SV001; SV002.",
+    "explanation": "Hai SELECT cần cùng số cột và kiểu dữ liệu tương thích; tên cột kết quả lấy từ SELECT đầu. ORDER BY đặt cuối toàn bộ UNION.",
+    "commonMistakes": [
+      "Hai SELECT phải có cùng số cột và kiểu tương thích theo vị trí.",
+      "UNION loại trùng; dùng UNION ALL nếu cần giữ tất cả dòng."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-guide-2",
+        "title": "Huongdanthuchanh_So2.pdf",
+        "pages": [
+          22,
+          23
+        ],
+        "section": "Toán tử UNION"
+      },
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          27
+        ],
+        "section": "1.3 Union of Queries"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Hợp K64 và K63",
+      "columns": [
+        "MASV"
+      ],
+      "rows": [
+        [
+          "SV001"
+        ],
+        [
+          "SV002"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "update-join",
+    "name": "Cập nhật dữ liệu có điều kiện từ bảng khác (UPDATE + EXISTS/JOIN)",
+    "category": "DML / UPDATE",
+    "whenToUse": "Khi cần thay đổi cột theo điều kiện ghép với bảng khác hoặc chính bảng đó.",
+    "template": "UPDATE <BangMucTieu> AS m\nJOIN <BangLienQuan> AS c ON c.<PK> = m.<FK>\nSET m.<CotCanCapNhat> = <GiaTriMoi>\nWHERE <DieuKienTrenBangMucTieu>;\n-- Nếu phải đọc lại bảng m trong subquery, kiểm tra giới hạn MySQL ERROR 1093; dùng self JOIN hoặc derived table.",
+    "lookupKeywords": [
+      "update",
+      "exists",
+      "inner-join"
+    ],
+    "group": "Cập nhật dữ liệu",
+    "level": "nâng cao",
+    "learningOrder": 300,
+    "description": "UPDATE ... JOIN cập nhật dòng đích dựa trên dữ liệu ở bảng liên quan.",
+    "recognitionKeywords": [
+      "UPDATE JOIN",
+      "SET",
+      "ERROR 1093"
+    ],
+    "syntaxExplanation": "MySQL báo ERROR 1093 nếu subquery đọc trực tiếp bảng đang được cập nhật trong một số dạng lệnh. Dùng self JOIN hoặc derived table đã vật hóa/được bọc phù hợp; luôn giới hạn dòng bằng WHERE.",
+    "exampleContext": "SINHVIEN(MASV, KHOA) có SV001 thuộc K64; DIEMHP có một dòng của SV001 với DIEM NULL.",
+    "exampleSql": "UPDATE DIEMHP AS d\nJOIN SINHVIEN AS sv ON sv.MASV = d.MASV\nSET d.DIEM = 0\nWHERE d.DIEM IS NULL AND sv.KHOA = 'K64';",
+    "exampleExplanation": "Cập nhật điểm chưa có cho sinh viên K64; ví dụ này không đọc lại DangKyHoc qua subquery nên tránh lỗi 1093.",
+    "expectedResult": "Dòng đăng ký thỏa điều kiện có Diem = 0.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Điều kiện JOIN và WHERE phải định danh đúng dòng đích, tránh cập nhật nhiều hàng không liên quan.",
+      "MySQL multi-table UPDATE có cú pháp khác UPDATE ... FROM của SQL Server."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-2",
+        "title": "IT3090_Lab2 (1).pdf",
+        "pages": [
+          3,
+          8
+        ],
+        "section": "Cập nhật nhiều bảng kết nối"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      },
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "DIEMHP sau UPDATE JOIN",
+      "columns": [
+        "MASV",
+        "MAHP",
+        "DIEM"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "HP001",
+          "0.00"
+        ]
+      ]
+    },
+    "sqlServerNote": "SQL Server viết UPDATE d SET ... FROM DIEMHP d JOIN SINHVIEN sv ON ...; MySQL 8.4 đặt JOIN TRƯỚC SET: UPDATE DIEMHP d JOIN SINHVIEN sv ON ... SET ...."
+  },
+  {
+    "id": "case-when",
+    "name": "Rẽ nhánh giá trị với CASE WHEN",
+    "category": "Biểu thức điều kiện",
+    "group": "Biểu thức điều kiện",
+    "level": "trung bình",
+    "learningOrder": 140,
+    "description": "CASE trả giá trị khác nhau tùy điều kiện, có thể dùng trong SELECT, ORDER BY hoặc tổng hợp.",
+    "whenToUse": "Khi cần phân loại dòng hoặc đếm theo điều kiện.",
+    "lookupKeywords": [
+      "case-when",
+      "then",
+      "else",
+      "end"
+    ],
+    "recognitionKeywords": [
+      "CASE WHEN",
+      "THEN",
+      "ELSE"
+    ],
+    "template": "CASE WHEN <DieuKien> THEN <GiaTri>\n     WHEN <DieuKien> THEN <GiaTri>\n     ELSE <GiaTri> END",
+    "templateKind": "template",
+    "syntaxExplanation": "Điều kiện được xét từ trên xuống; nhánh đầu đúng sẽ được chọn. CASE không tự coi NULL là 0: so sánh DIEM với NULL cho kết quả UNKNOWN và có thể rơi vào ELSE. Chỉ xếp “chưa đạt” cho NULL nếu đề yêu cầu rõ; có thể thêm WHEN DIEM IS NULL THEN ... với trạng thái riêng.",
+    "exampleContext": "DIEMHP.DIEM trong ví dụ: SV001 có điểm 8.5; SV002 có DIEM = NULL (chưa nhập điểm).",
+    "exampleSql": "SELECT MASV,\n       CASE WHEN DIEM IS NULL THEN 'Chua nhap'\n            WHEN DIEM >= 8 THEN 'Gioi'\n            WHEN DIEM >= 5 THEN 'Dat'\n            ELSE 'Chua dat' END AS XepLoai\nFROM DIEMHP;",
+    "exampleExplanation": "Điểm NULL được phân loại riêng là Chua nhap, không bị xem mặc định là điểm không đạt.",
+    "expectedResult": "Dòng có DIEM NULL hiện Chua nhap; điểm 8.5 hiện Gioi.",
+    "explanation": "Điều kiện được xét từ trên xuống; nhánh đầu đúng sẽ được chọn. ELSE nên có để xác định trường hợp còn lại.",
+    "commonMistakes": [
+      "Bỏ qua NULL rồi để ELSE gán nhãn không đạt dù đề không quy định cách hiểu đó.",
+      "Thứ tự ngưỡng sai có thể khiến nhánh thấp hơn bị nhánh cao hơn che khuất."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          29,
+          30
+        ],
+        "section": "Biểu thức phân loại trong SELECT/GROUP BY"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Phân loại điểm",
+      "columns": [
+        "MASV",
+        "XepLoai"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "Gioi"
+        ],
+        [
+          "SV002",
+          "Chua nhap"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "delete-subquery",
+    "name": "Xóa dữ liệu theo điều kiện nhóm (DELETE + Subquery)",
+    "category": "DML / DELETE",
+    "whenToUse": "Khi cần xóa theo điều kiện tổng hợp hoặc tập khóa.",
+    "template": "DELETE FROM <Bang>\nWHERE <DieuKienDon>\n  AND <Khoa> IN (\n    SELECT <Khoa> FROM (\n      SELECT <Khoa>\n      FROM <Bang>\n      WHERE <DieuKienNhom>\n      GROUP BY <Khoa>\n      HAVING COUNT(DISTINCT <Cot>) >= <Nguong>\n    ) t\n  );",
+    "lookupKeywords": [
+      "delete",
+      "subquery",
+      "having"
+    ],
+    "group": "Xóa dữ liệu",
+    "level": "nâng cao",
+    "learningOrder": 310,
+    "description": "DELETE xóa các dòng thỏa điều kiện; có thể chọn khóa cần xóa bằng truy vấn con.",
+    "recognitionKeywords": [
+      "DELETE",
+      "IN",
+      "subquery"
+    ],
+    "syntaxExplanation": "Kiểm tra khóa con và điều kiện trước khi xóa. Nếu subquery đọc lại chính bảng mục tiêu trong MySQL, bọc qua derived table.",
+    "exampleContext": "DIEMHP có hai dòng của SV002, các lần học có LANHOC 1 và 2; cần xóa điểm của SV002 có LANHOC nhỏ nhất.",
+    "exampleSql": "DELETE FROM DIEMHP\nWHERE MASV = 'SV002'\n  AND LANHOC IN (\n    SELECT LANHOC FROM (\n      SELECT MIN(LANHOC) AS LANHOC FROM DIEMHP WHERE MASV = 'SV002'\n    ) AS ds\n  );",
+    "exampleExplanation": "Derived table ds cách ly truy vấn đọc DIEMHP khỏi lệnh DELETE. Điều kiện MASV giới hạn thao tác ở SV002.",
+    "expectedResult": "Dòng điểm SV002 có LANHOC 1 bị xóa; dòng lần học 2 giữ nguyên.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Kiểm tra tập con trước khi DELETE; điều kiện tương quan sai có thể xóa quá rộng.",
+      "MySQL hạn chế target table trong subquery cùng bảng; dùng derived table phù hợp."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "slide-it3090-04",
+        "title": "04_structured_query_language.pdf",
+        "pages": [
+          28
+        ],
+        "section": "DELETE với điều kiện lồng nhau"
+      }
+    ],
+    "sqlServerNote": "MySQL báo lỗi 1093 (You can't specify target table for update in FROM clause) nếu subquery đọc trực tiếp bảng đang DELETE/UPDATE — phải bọc qua bảng dẫn xuất (...) AS tmp hoặc dùng DELETE t FROM t JOIN ...."
+  },
+  {
+    "id": "procedure-control-flow",
+    "name": "IF và WHILE trong Procedure",
+    "category": "Stored Procedure",
+    "group": "Stored Procedure",
+    "level": "nâng cao",
+    "learningOrder": 150,
+    "description": "IF chọn nhánh; WHILE lặp khi điều kiện còn đúng bên trong Stored Procedure.",
+    "whenToUse": "Khi đề yêu cầu kiểm tra tham số, lặp tính toán hoặc phát thông báo.",
+    "lookupKeywords": [
+      "if",
+      "while",
+      "procedure",
+      "declare"
+    ],
+    "recognitionKeywords": [
+      "IF",
+      "ELSEIF",
+      "WHILE",
+      "Procedure"
+    ],
+    "template": "IF <DieuKien> THEN ... ELSE ... END IF;\nWHILE <DieuKien> DO ... END WHILE;",
+    "templateKind": "template",
+    "syntaxExplanation": "MySQL dùng IF ... THEN ... ELSE ... END IF; WHILE ... DO ... END WHILE. Cần cập nhật biến vòng lặp để tránh lặp vô hạn.",
+    "exampleContext": "Thủ tục tăng p_i từ 1 đến p_n và cộng dồn tổng.",
+    "exampleSql": "DELIMITER //\nCREATE PROCEDURE TongN(IN p_n INT, OUT p_tong INT)\nBEGIN\n  DECLARE p_i INT DEFAULT 1;\n  SET p_tong = 0;\n  WHILE p_i <= p_n DO\n    SET p_tong = p_tong + p_i;\n    SET p_i = p_i + 1;\n  END WHILE;\nEND //\nDELIMITER ;\nCALL TongN(3, @tong);\nSELECT @tong;",
+    "exampleExplanation": "Vòng lặp cộng 1 + 2 + 3 rồi trả kết quả qua OUT.",
+    "expectedResult": "@tong = 6.",
+    "explanation": "MySQL dùng IF ... THEN ... ELSE ... END IF; WHILE ... DO ... END WHILE. Cần cập nhật biến vòng lặp để tránh lặp vô hạn.",
+    "commonMistakes": [
+      "WHILE cần cập nhật biến lặp để chắc chắn tiến tới điều kiện dừng.",
+      "DECLARE biến phải đặt đầu block BEGIN trước câu lệnh thực thi."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-4",
+        "title": "IT3090_Lab4.pdf",
+        "pages": [
+          10,
+          12
+        ],
+        "section": "1.c Cấu trúc rẽ nhánh & lặp"
+      }
+    ],
+    "sqlServerNote": "T-SQL dùng WHILE @i <= @n BEGIN ... END; MySQL bắt buộc khai báo biến bằng DECLARE đầu khối BEGIN, không có @ trước biến cục bộ, và vòng lặp dùng WHILE ... DO ... END WHILE;."
+  },
+  {
+    "id": "create-view",
+    "name": "Tạo khung nhìn (CREATE OR REPLACE VIEW)",
+    "category": "VIEW",
+    "whenToUse": "Khi cần tái sử dụng một phép nối/báo cáo.",
+    "template": "CREATE OR REPLACE VIEW <TenView> AS\nSELECT <Cot1>, <Cot2>\nFROM <BangA>\nJOIN <BangB> ON <DieuKien>\nWHERE <Loc>;",
+    "lookupKeywords": [
+      "create-view",
+      "view",
+      "select"
+    ],
+    "group": "VIEW và chỉ mục",
+    "level": "trung bình",
+    "learningOrder": 320,
+    "description": "VIEW lưu định nghĩa SELECT để truy vấn như một bảng ảo; dữ liệu vẫn đến từ bảng gốc.",
+    "recognitionKeywords": [
+      "CREATE VIEW",
+      "AS",
+      "khung nhìn"
+    ],
+    "syntaxExplanation": "Đặt alias rõ cho cột tính toán; VIEW không tự lưu bản sao kết quả.",
+    "exampleContext": "SINHVIEN(MASV, TENSV), DIEMHP(MASV, MAHP, DIEM); SV001 có một dòng điểm.",
+    "exampleSql": "CREATE OR REPLACE VIEW KetQuaSinhVien AS\nSELECT sv.MASV, sv.TENSV, d.MAHP, d.DIEM\nFROM SINHVIEN AS sv\nJOIN DIEMHP AS d ON d.MASV = sv.MASV;\n\nSELECT * FROM KetQuaSinhVien WHERE MASV = 'SV001';",
+    "exampleExplanation": "Tạo lại định nghĩa KetQuaSinhVien rồi truy vấn như bảng. VIEW lưu câu SELECT, không lưu bản sao dữ liệu.",
+    "expectedResult": "Một dòng cho mỗi lần học của SV001, có tên sinh viên và điểm.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Tên cột đầu ra của view phải rõ ràng, đặc biệt với biểu thức hoặc cột trùng tên.",
+      "ORDER BY trong view không đảm bảo thứ tự khi SELECT view; sắp xếp ở truy vấn gọi."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-3",
+        "title": "IT3090_Lab3 (1).pdf",
+        "pages": [
+          10
+        ],
+        "section": "Tạo View (CREATE VIEW)"
+      },
+      {
+        "materialId": "slide-it3090-13s",
+        "title": "13_Security.pdf",
+        "pages": [
+          5,
+          9
+        ],
+        "section": "1.1–1.3 View definition & Updatable views"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      },
+      {
+        "name": "DIEMHP",
+        "columns": [
+          "MASV",
+          "MAHP",
+          "LANHOC",
+          "DIEM"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "HP002",
+            1,
+            "8.50"
+          ],
+          [
+            "SV001",
+            "HP003",
+            1,
+            "4.00"
+          ],
+          [
+            "SV002",
+            "HP001",
+            2,
+            "10.00"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "KetQuaSinhVien (SV001)",
+      "columns": [
+        "MASV",
+        "TENSV",
+        "MAHP",
+        "DIEM"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "Nguyễn Thị Linh",
+          "HP002",
+          "8.50"
+        ],
+        [
+          "SV001",
+          "Nguyễn Thị Linh",
+          "HP003",
+          "4.00"
+        ]
+      ]
+    },
+    "sqlServerNote": "MySQL không hỗ trợ ORDER BY không kèm LIMIT hiệu lực bên trong VIEW như một số tùy chọn T-SQL TOP 100 PERCENT; luôn ORDER BY khi SELECT từ VIEW.",
+    "visualDiagram": "Lệnh CREATE VIEW chỉ lưu CÂU TRUY VẤN định nghĩa (không nhân bản dữ liệu)\n  └─ Mỗi lần SELECT * FROM View -> chạy câu SELECT gốc mới nhất!"
+  },
+  {
+    "id": "procedure-variables",
+    "name": "Biến, CALL và tham số OUT/INOUT",
+    "category": "Stored Procedure",
+    "group": "Stored Procedure",
+    "level": "nâng cao",
+    "learningOrder": 160,
+    "description": "Biến cục bộ dùng DECLARE; biến session có tiền tố @ và tồn tại sau khi procedure kết thúc.",
+    "whenToUse": "Khi cần lưu kết quả trung gian hoặc nhận giá trị trả từ Procedure.",
+    "lookupKeywords": [
+      "declare",
+      "set",
+      "call",
+      "out",
+      "inout"
+    ],
+    "recognitionKeywords": [
+      "DECLARE",
+      "SET",
+      "CALL",
+      "OUT",
+      "INOUT"
+    ],
+    "template": "DECLARE v_tong INT DEFAULT 0;\nSET v_tong = <BieuThuc>;\nCALL <TenProc>(@bien);\nSELECT @bien;",
+    "templateKind": "template",
+    "syntaxExplanation": "Gán biến bằng SET. OUT truyền kết quả ra biến @; INOUT truyền giá trị vào rồi nhận giá trị mới. SELECT biến session để xem sau CALL.",
+    "exampleContext": "Procedure nhận INOUT p_dem và cộng thêm một.",
+    "exampleSql": "DELIMITER //\nCREATE PROCEDURE TangDem(INOUT p_dem INT)\nBEGIN\n  SET p_dem = p_dem + 1;\nEND //\nDELIMITER ;\nSET @dem = 4;\nCALL TangDem(@dem);\nSELECT @dem;",
+    "exampleExplanation": "CALL đưa @dem vào procedure; giá trị mới được ghi ngược lại biến.",
+    "expectedResult": "@dem = 5.",
+    "explanation": "Gán biến bằng SET. OUT truyền kết quả ra biến @; INOUT truyền giá trị vào rồi nhận giá trị mới. SELECT biến session để xem sau CALL.",
+    "commonMistakes": [
+      "DECLARE phải nằm đầu block, trước SET/SELECT.",
+      "OUT cần biến nhận khi CALL; giá trị khởi đầu INOUT phải được truyền rõ."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-4",
+        "title": "IT3090_Lab4.pdf",
+        "pages": [
+          11,
+          12
+        ],
+        "section": "Khai báo biến trong Stored Procedure"
+      }
+    ],
+    "sqlServerNote": "Trong MySQL, biến cục bộ phải DECLARE trước các câu lệnh thực thi và phân biệt rõ với biến phiên (@bien)."
+  },
+  {
+    "id": "create-trigger",
+    "name": "Tạo Trigger kiểm tra hoặc tự động tính cột (MySQL 8.4)",
+    "category": "TRIGGER",
+    "whenToUse": "Khi cần kiểm tra quy tắc phụ thuộc dòng mới/cũ hoặc chặn dữ liệu bằng SIGNAL.",
+    "template": "DELIMITER //\nCREATE TRIGGER <TenTrigger>\nBEFORE INSERT ON <TenBang>\nFOR EACH ROW\nBEGIN\n  IF <DieuKienViPham> THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '<ThongBaoLoi>';\n  END IF;\n  -- Hoặc tính cột: SET NEW.<Cot> = ...;\nEND //\nDELIMITER ;",
+    "lookupKeywords": [
+      "trigger",
+      "signal",
+      "before-insert",
+      "before-update"
+    ],
+    "group": "Trigger và quy tắc nghiệp vụ",
+    "level": "nâng cao",
+    "learningOrder": 330,
+    "description": "Trigger chạy tự động khi có thao tác INSERT/UPDATE/DELETE trên một bảng.",
+    "recognitionKeywords": [
+      "CREATE TRIGGER",
+      "BEFORE INSERT",
+      "SIGNAL"
+    ],
+    "syntaxExplanation": "Dùng BEFORE INSERT khi kiểm tra dòng mới; BEFORE UPDATE khi giá trị có thể bị sửa; dùng cả hai để quy tắc luôn được giữ.",
+    "exampleContext": "DIEMHP(MASV, MAHP, LANHOC, DIEM); DIEM phải nằm từ 0 đến 10. Trong thực tế, điều kiện tĩnh này nên dùng CHECK.",
+    "exampleSql": "DELIMITER //\nCREATE TRIGGER trg_diem_insert\nBEFORE INSERT ON DIEMHP\nFOR EACH ROW\nBEGIN\n  IF NEW.DIEM < 0 OR NEW.DIEM > 10 THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Diem phai tu 0 den 10';\n  END IF;\nEND //\nDELIMITER ;",
+    "exampleExplanation": "NEW.DIEM là giá trị sắp ghi. Với điều kiện tĩnh này nên ưu tiên CHECK; Trigger minh họa khi cần thông báo/logic nghiệp vụ đặc thù.",
+    "expectedResult": "Chèn điểm ngoài khoảng bị từ chối với SQLSTATE 45000.",
+    "templateKind": "template",
+    "explanation": "BEFORE INSERT kiểm tra dòng mới; nếu quy tắc phải đúng cả sau khi sửa thì tạo thêm BEFORE UPDATE. Ưu tiên CHECK cho điều kiện tĩnh.",
+    "commonMistakes": [
+      "INSERT dùng NEW, DELETE dùng OLD; UPDATE thường cần so sánh cả hai.",
+      "Trigger MySQL chạy từng dòng và không được trả result set bằng SELECT/PRINT."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-4",
+        "title": "IT3090_Lab4.pdf",
+        "pages": [
+          15,
+          17,
+          23
+        ],
+        "section": "2.b Cú pháp Trigger (MySQL) & SIGNAL"
+      },
+      {
+        "materialId": "slide-it3090-13t",
+        "title": "13_Constraints_and_Triggers.pdf",
+        "pages": [
+          24,
+          26
+        ],
+        "section": "3.1–3.2 ECA Rules & Trigger Syntax"
+      }
+    ],
+    "sqlServerNote": "SQL Server dùng bảng ảo inserted/deleted và RAISERROR; MySQL dùng BEFORE|AFTER ... FOR EACH ROW, tham chiếu từng dòng NEW.col / OLD.col và báo lỗi bằng SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '...'.",
+    "visualDiagram": "Sự kiện (INSERT | UPDATE | DELETE)\n  ├─ BEFORE: kiểm tra / sửa `NEW.col` hoặc `SIGNAL SQLSTATE '45000'` chặn thao tác\n  └─ AFTER : ghi log / cập nhật bảng phụ dùng `NEW.col` & `OLD.col`"
+  },
+  {
+    "id": "unique-index",
+    "name": "Kiểm tra trùng lặp & Tạo chỉ mục duy nhất (CREATE UNIQUE INDEX)",
+    "category": "DDL / Index",
+    "whenToUse": "Khi thuộc tính như email phải duy nhất sau khi dữ liệu hiện hữu đã được làm sạch.",
+    "template": "-- 1. Kiểm tra trùng lặp trước:\nSELECT <Cot>, COUNT(*) AS SoLan\nFROM <TenBang>\nGROUP BY <Cot>\nHAVING COUNT(*) > 1;\n\n-- 2. Tạo UNIQUE INDEX:\nCREATE UNIQUE INDEX idx_<ten> ON <TenBang>(<Cot>);",
+    "lookupKeywords": [
+      "unique-index",
+      "create-index",
+      "having"
+    ],
+    "group": "VIEW và chỉ mục",
+    "level": "trung bình",
+    "learningOrder": 340,
+    "description": "UNIQUE INDEX ngăn các giá trị khóa bị lặp theo cột hoặc nhóm cột.",
+    "recognitionKeywords": [
+      "UNIQUE INDEX",
+      "GROUP BY",
+      "trùng"
+    ],
+    "syntaxExplanation": "Truy vấn HAVING COUNT(*) > 1 trước để phát hiện dữ liệu cản trở tạo chỉ mục. MySQL cho phép nhiều NULL trong unique index một cột.",
+    "exampleContext": "SINHVIEN(EMAIL); các email hiện tại không trùng.",
+    "exampleSql": "CREATE UNIQUE INDEX uq_sinhvien_email ON SINHVIEN(EMAIL);",
+    "exampleExplanation": "Từ thời điểm tạo chỉ mục, các email trùng không NULL không thể được thêm.",
+    "expectedResult": "Tạo chỉ mục thành công nếu dữ liệu hiện tại không có giá trị trùng.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Dữ liệu trùng hiện hữu làm CREATE UNIQUE INDEX thất bại; dò và xử lý trước.",
+      "UNIQUE cho phép nhiều NULL trong MySQL; thêm NOT NULL nếu chỉ cho một giá trị bắt buộc."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "slide-it3090-10",
+        "title": "10_storage_index.pdf",
+        "pages": [
+          27
+        ],
+        "section": "3.6 Creating Index"
+      }
+    ]
+  },
+  {
+    "id": "string-functions",
+    "name": "Xử lý chuỗi & khớp mẫu (LIKE, REGEXP, CONCAT)",
+    "category": "String Functions",
+    "whenToUse": "Khi cần tìm mẫu hoặc biến đổi chuỗi: nối, lấy tiền tố/hậu tố/đoạn con, đo độ dài, bỏ khoảng trắng, đổi hoa thường.",
+    "template": "SELECT CONCAT(<Chuoi1>, <Chuoi2>),\n       LEFT(<Chuoi>, <SoKyTu>), RIGHT(<Chuoi>, <SoKyTu>),\n       SUBSTRING(<Chuoi>, <ViTri>, <SoKyTu>),\n       CHAR_LENGTH(<Chuoi>), LENGTH(<Chuoi>),\n       TRIM(<Chuoi>), UPPER(<Chuoi>), LOWER(<Chuoi>)\nFROM <TenBang>;",
+    "lookupKeywords": [
+      "like",
+      "regexp",
+      "string-functions"
+    ],
+    "group": "Chuỗi và mẫu tìm kiếm",
+    "level": "cơ bản",
+    "learningOrder": 350,
+    "description": "Hàm chuỗi MySQL nối và trích đoạn chuỗi, đo độ dài, chuẩn hóa khoảng trắng và kiểu chữ. LIKE/REGEXP dùng để khớp mẫu; chúng không thay thế các hàm biến đổi chuỗi.",
+    "recognitionKeywords": [
+      "LIKE",
+      "%",
+      "_",
+      "REGEXP"
+    ],
+    "syntaxExplanation": "LEFT/RIGHT lấy số ký tự từ hai đầu; SUBSTRING dùng vị trí bắt đầu từ 1. LENGTH đếm byte theo charset (UTF-8 tiếng Việt thường nhiều byte), CHAR_LENGTH đếm ký tự. TRIM bỏ khoảng trắng hai đầu; UPPER/LOWER đổi hoa/thường.",
+    "exampleContext": "Schema QuanLyDiem: SINHVIEN(TENSV, EMAIL); TENSV có tên tiếng Việt và EMAIL có thể NULL.",
+    "exampleSql": "SELECT CONCAT(TENSV, ' <', LOWER(TRIM(EMAIL)), '>') AS HoSo,\n       LEFT(TENSV, 3) AS Dau, RIGHT(TENSV, 3) AS Cuoi,\n       SUBSTRING(TENSV, 1, 5) AS DoanTen,\n       LENGTH(TENSV) AS SoByte, CHAR_LENGTH(TENSV) AS SoKyTu,\n       UPPER(TENSV) AS TenHoa\nFROM SINHVIEN\nWHERE EMAIL IS NOT NULL;",
+    "exampleExplanation": "Với TENSV tiếng Việt, LENGTH cho số byte còn CHAR_LENGTH cho số ký tự theo charset; TRIM dọn khoảng trắng ngoài trước khi LOWER.",
+    "expectedResult": "Mỗi sinh viên có email hiện một chuỗi ghép cùng phần đầu/cuối/đoạn tên, số byte, số ký tự và tên viết hoa.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Dùng LENGTH để đếm ký tự tiếng Việt UTF-8; dùng CHAR_LENGTH khi cần số ký tự.",
+      "SUBSTRING bắt đầu ở vị trí 1 trong MySQL; bỏ TRIM có thể giữ khoảng trắng đầu/cuối dữ liệu."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-3",
+        "title": "IT3090_Lab3 (1).pdf",
+        "pages": [
+          5
+        ],
+        "section": "Hàm xử lý chuỗi (LEN vs CHAR_LENGTH)"
+      },
+      {
+        "materialId": "lab-guide-3",
+        "title": "Huongdanthuchanh_So3.pdf",
+        "pages": [
+          4,
+          5
+        ],
+        "section": "1.2 SUBSTRING, LEFT/RIGHT, UPPER/LOWER"
+      }
+    ],
+    "sqlServerNote": "SQL Server dùng LEN(s) (đếm ký tự) và phép + để nối chuỗi; MySQL dùng CONCAT(a, b) để nối chuỗi, CHAR_LENGTH(s) đếm ký tự, còn LENGTH(s) trong UTF-8 đếm SỐ BYTE!"
+  },
+  {
+    "id": "self-join",
+    "name": "Tự kết nối bảng (Self JOIN)",
+    "category": "SELECT / JOIN",
+    "whenToUse": "Khi tìm cặp dòng cùng nhóm hoặc quan hệ cấp trên/cấp dưới trong một bảng.",
+    "template": "SELECT a.<Cot>, b.<Cot>\nFROM <Bang> a\nJOIN <Bang> b ON a.<KhoaNhom> = b.<KhoaNhom> AND a.<PK> < b.<PK>;",
+    "lookupKeywords": [
+      "self-join",
+      "inner-join"
+    ],
+    "group": "Kết nối bảng",
+    "level": "trung bình",
+    "learningOrder": 360,
+    "description": "Self JOIN đặt hai alias cho cùng bảng để so sánh hai dòng riêng biệt.",
+    "recognitionKeywords": [
+      "self join",
+      "cùng nhóm",
+      "cặp"
+    ],
+    "syntaxExplanation": "Điều kiện a.MASV < b.MASV loại dòng ghép với chính nó và tránh cặp đảo chiều.",
+    "exampleContext": "SINHVIEN có SV001 và SV003 cùng KHOA K64.",
+    "exampleSql": "SELECT a.MASV, b.MASV, a.KHOA\nFROM SINHVIEN AS a\nJOIN SINHVIEN AS b ON a.KHOA = b.KHOA AND a.MASV < b.MASV;",
+    "exampleExplanation": "Hai alias đại diện hai sinh viên; phép so sánh < tạo đúng một cặp cho mỗi cặp cùng khoa.",
+    "expectedResult": "SV001 | SV003 | K64.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Mỗi vai trò của cùng bảng cần alias khác nhau.",
+      "Điều kiện ghép tự thân cần loại cặp phản chiếu hoặc dòng tự ghép nếu nghiệp vụ không cần."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "slide-it3090-05",
+        "title": "05_structured_query_language - part 2.pdf",
+        "pages": [
+          15,
+          16
+        ],
+        "section": "1.1 Self-join"
+      }
+    ],
+    "inputTables": [
+      {
+        "name": "SINHVIEN",
+        "columns": [
+          "MASV",
+          "TENSV",
+          "KHOA",
+          "EMAIL"
+        ],
+        "rows": [
+          [
+            "SV001",
+            "Nguyễn Thị Linh",
+            "K64",
+            null
+          ],
+          [
+            "SV002",
+            "Lê Thị Hạnh",
+            "K63",
+            "hanh@hust.edu.vn"
+          ],
+          [
+            "SV003",
+            "Trần Minh Quang",
+            "K64",
+            "quang@hust.edu.vn"
+          ]
+        ]
+      }
+    ],
+    "outputTable": {
+      "name": "Cặp SV cùng khóa (a < b)",
+      "columns": [
+        "MASV_a",
+        "MASV_b",
+        "KHOA"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "SV003",
+          "K64"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "procedure-out-inout",
+    "name": "Stored Procedure với IN, OUT, INOUT & IF/WHILE",
+    "category": "Stored Procedure",
+    "whenToUse": "Khi đề yêu cầu tham số đầu vào/đầu ra hoặc tính kết quả rồi trả cho nơi gọi.",
+    "template": "DELIMITER //\nCREATE PROCEDURE <TenProc>(IN p_n INT, OUT p_kq INT, INOUT p_dem INT)\nBEGIN\n  SET p_kq = p_n * p_n;\n  SET p_dem = p_dem + 1;\nEND //\nDELIMITER ;\nSET @dem = 4;\nCALL <TenProc>(3, @kq, @dem);\nSELECT @kq, @dem;",
+    "lookupKeywords": [
+      "stored-procedure",
+      "out-param",
+      "if-else",
+      "while"
+    ],
+    "group": "Stored Procedure",
+    "level": "nâng cao",
+    "learningOrder": 370,
+    "description": "OUT trả giá trị do procedure tạo; INOUT nhận giá trị ban đầu rồi cập nhật chính biến đó.",
+    "recognitionKeywords": [
+      "OUT",
+      "INOUT",
+      "SET",
+      "CALL"
+    ],
+    "syntaxExplanation": "Trong procedure gán OUT/INOUT bằng SET. CALL truyền biến session có @; sau CALL dùng SELECT @bien để xem kết quả. IF rẽ nhánh, WHILE lặp khi điều kiện còn đúng.",
+    "exampleContext": "Procedure nhận số n; tính bình phương và tăng biến INOUT thêm 1.",
+    "exampleSql": "DELIMITER //\nCREATE PROCEDURE TinhTong(IN p_n INT, OUT p_binhPhuong INT, INOUT p_dem INT)\nBEGIN\n  SET p_binhPhuong = p_n * p_n;\n  SET p_dem = p_dem + 1;\nEND //\nDELIMITER ;\nSET @dem = 4;\nCALL TinhTong(3, @bp, @dem);\nSELECT @bp AS BinhPhuong, @dem AS Dem;",
+    "exampleExplanation": "IN p_n nhận 3; OUT @bp nhận 9; INOUT @dem bắt đầu 4 và được tăng thành 5.",
+    "expectedResult": "BinhPhuong | Dem = 9 | 5.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "OUT chỉ mang kết quả ra; cần gán trong procedure trước khi kết thúc.",
+      "Khai báo biến cục bộ bằng DECLARE trước mọi lệnh chạy trong block."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-4",
+        "title": "IT3090_Lab4.pdf",
+        "pages": [
+          6,
+          8
+        ],
+        "section": "Tham số đầu ra OUT / INOUT"
+      }
+    ],
+    "sqlServerNote": "SQL Server gắn OUTPUT cả khi khai báo lẫn lúc EXEC; MySQL tách IN, OUT, INOUT ở phần định nghĩa và gọi CALL proc(3, @outVar, @inoutVar);."
+  },
+  {
+    "id": "business-rule-check",
+    "name": "Kiểm tra ràng buộc nghiệp vụ (CHECK / Trigger với CURDATE)",
+    "category": "DDL / Constraint",
+    "whenToUse": "Dùng CHECK cho khoảng/quan hệ cột ổn định; dùng Trigger cho quy tắc động cần từ chối thao tác.",
+    "template": "-- Quy tắc tĩnh trên cùng dòng: CHECK\nALTER TABLE <Bang> ADD CONSTRAINT chk_<ten> CHECK (<CotA> <= <CotB>);\n\n-- Quy tắc động: tạo BEFORE INSERT và BEFORE UPDATE nếu trường có thể đổi\nDELIMITER //\nCREATE TRIGGER trg_<ten>_bi BEFORE INSERT ON <Bang>\nFOR EACH ROW BEGIN\n  IF NEW.<CotNgay> < CURDATE() THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ngay khong hop le';\n  END IF;\nEND //\nDELIMITER ;",
+    "lookupKeywords": [
+      "check-constraint",
+      "trigger",
+      "curdate"
+    ],
+    "group": "Trigger và quy tắc nghiệp vụ",
+    "level": "nâng cao",
+    "learningOrder": 380,
+    "description": "CHECK diễn đạt ràng buộc tĩnh trên dòng; Trigger kiểm tra quy tắc cần ngày hiện tại hoặc dữ liệu bảng khác.",
+    "recognitionKeywords": [
+      "CHECK",
+      "BEFORE INSERT",
+      "BEFORE UPDATE",
+      "CURDATE"
+    ],
+    "syntaxExplanation": "BEFORE INSERT kiểm tra giá trị mới lúc thêm; BEFORE UPDATE cũng cần nếu cột có thể bị sửa. CHECK không phù hợp cho quy tắc cần CURDATE hay đọc bảng khác.",
+    "exampleContext": "PHIEUMUON(NGAYMUON DATE, NGAYHENTRA DATE) là bảng minh họa riêng: ngày hẹn trả phải sau ngày mượn. Quy tắc cần so với ngày hiện tại phải dùng Trigger.",
+    "exampleSql": "ALTER TABLE PHIEUMUON\nADD CONSTRAINT chk_ngay_tra CHECK (NGAYHENTRA >= NGAYMUON);",
+    "exampleExplanation": "So sánh hai cột cùng dòng là quy tắc tĩnh nên CHECK phù hợp. Nếu ngày trả phải >= CURDATE(), tạo BEFORE INSERT và BEFORE UPDATE.",
+    "expectedResult": "Dòng có ngày trả trước ngày mượn bị từ chối.",
+    "templateKind": "template",
+    "commonMistakes": [
+      "Quy tắc phụ thuộc ngày hiện tại không phù hợp CHECK MySQL; dùng trigger khi cần cập nhật theo thời gian.",
+      "Kiểm tra trigger cả INSERT và UPDATE nếu dữ liệu có thể vi phạm qua cả hai đường."
+    ],
+    "sourceReferences": [
+      {
+        "materialId": "lab-slide-3",
+        "title": "IT3090_Lab3 (1).pdf",
+        "pages": [
+          9
+        ],
+        "section": "Ràng buộc toàn vẹn CHECK vs Trigger"
+      },
+      {
+        "materialId": "slide-it3090-13t",
+        "title": "13_Constraints_and_Triggers.pdf",
+        "pages": [
+          18
+        ],
+        "section": "2.4 Tuple-based CHECK constraints"
+      }
+    ],
+    "sqlServerNote": "Từ MySQL 8.0.16 CHECK đa cột cùng 1 bảng hoạt động đầy đủ; nhưng nếu quy tắc kiểm tra vượt sang bảng khác (kiểu bảng cha–con/tổng hợp), MySQL vẫn cần TRIGGER vì MySQL không hỗ trợ CREATE ASSERTION hay subquery trong CHECK."
+  }
+]

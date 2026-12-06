@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "ch3",
+  "chapterTitle": "Chương 3: Đại số Quan hệ & SQL Lý thuyết",
+  "topics": [
+    {
+      "topicId": "k-ch3-ra-basics",
+      "file": "ra-basics.json",
+      "order": 1,
+      "title": "Các phép toán Đại số Quan hệ cơ bản (Tập hợp, Chọn, Chiếu)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Đại số Quan hệ"
+    },
+    {
+      "topicId": "k-ch3-ra-join-division",
+      "file": "ra-join-division.json",
+      "order": 2,
+      "title": "Phép Kết nối (Join) & Phép Chia (Division)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Đại số Quan hệ"
+    },
+    {
+      "topicId": "k-ch3-sql-ddl-dml",
+      "file": "sql-ddl-dml.json",
+      "order": 3,
+      "title": "SQL DDL & DML (Định nghĩa và Thao tác Dữ liệu)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Ngôn ngữ SQL"
+    },
+    {
+      "topicId": "k-ch3-sql-queries",
+      "file": "sql-queries.json",
+      "order": 4,
+      "title": "Truy vấn SQL (SELECT, GROUP BY, Subquery, NULL)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Ngôn ngữ SQL"
+    }
+  ]
+}

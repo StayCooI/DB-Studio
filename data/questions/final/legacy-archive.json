@@ -1,0 +1,893 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-02",
+    "chapterId": "ch1-2",
+    "topic": "Mô hình dữ liệu",
+    "type": "single_choice",
+    "prompt": "Trong mô hình dữ liệu quan hệ (Relational Model), một bộ (tuple) tương ứng với khái niệm nào trong bảng dữ liệu chuẩn?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Một dòng (bản ghi) trong bảng"
+      },
+      {
+        "id": "opt-b",
+        "text": "Một cột (thuộc tính) trong bảng"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tập hợp tất cả các miền giá trị hợp lệ"
+      },
+      {
+        "id": "opt-d",
+        "text": "Một ràng buộc khóa ngoài giữa hai bảng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nhớ lại cặp thuật ngữ: Relation = Bảng, Attribute = Cột, Tuple = ?",
+      "level2": "Mỗi tuple chứa giá trị cho từng thuộc tính của một đối tượng cụ thể.",
+      "solution": "Trong mô hình quan hệ, quan hệ (relation) tương ứng với bảng, thuộc tính (attribute) tương ứng với cột, còn bộ (tuple) tương ứng với **một dòng (bản ghi)** trong bảng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-data-models"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Mô hình dữ liệu",
+    "topicIds": [
+      "k-ch12-data-models"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-04",
+    "chapterId": "ch1-2",
+    "topic": "Chuyển đổi ER sang Quan hệ (M:N)",
+    "type": "single_choice",
+    "prompt": "Khi chuyển đổi một mối liên kết nhiều–nhiều ($M:N$) giữa hai tập thực thể `SinhVien(MaSV, HoTen)` và `MonHoc(MaMH, TenMH)` có kèm thuộc tính liên kết `Diem` sang mô hình quan hệ, cách chuyển chuẩn xác là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tạo một bảng quan hệ mới chứa khóa chính của cả `SinhVien` và `MonHoc` làm khóa chính (tổ hợp) cùng thuộc tính `Diem`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Đặt `MaMH` và `Diem` làm khóa ngoài trong bảng `SinhVien`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Gộp hai bảng `SinhVien` và `MonHoc` thành một bảng duy nhất"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ lưu `Diem` trong bảng `MonHoc` và bỏ qua `MaSV`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Một sinh viên học nhiều môn và một môn có nhiều sinh viên học.",
+      "level2": "Liên kết M:N không thể gộp vào một bên mà không gây dư thừa/đa trị; bắt buộc tách bảng trung gian.",
+      "solution": "Mối liên kết $M:N$ luôn phải chuyển thành **một quan hệ (bảng) mới**, có khóa chính gồm khóa chính của hai thực thể tham gia (`MaSV`, `MaMH`) và chứa các thuộc tính của liên kết (`Diem`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Chuyển đổi ER sang Quan hệ (M:N)",
+    "topicIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-09",
+    "chapterId": "ch1-2",
+    "topic": "Tổng quan DBMS",
+    "type": "single_choice",
+    "prompt": "Hệ quản trị CSDL (DBMS) giải quyết nhược điểm nào của hệ thống lưu trữ tệp truyền thống (File-processing system)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Dư thừa và không nhất quán dữ liệu, phụ thuộc chặt giữa chương trình và dữ liệu"
+      },
+      {
+        "id": "opt-b",
+        "text": "Loại bỏ hoàn toàn nhu cầu thiết kế cấu trúc dữ liệu"
+      },
+      {
+        "id": "opt-c",
+        "text": "Giúp dữ liệu không cần sao lưu dự phòng"
+      },
+      {
+        "id": "opt-d",
+        "text": "Cho phép mọi người dùng đọc toàn bộ dữ liệu mà không cần phân quyền"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nhớ lại các hạn chế của lưu trữ tệp rời rạc ở Chương 1.",
+      "level2": "Lưu trữ tệp rời rạc gây trùng lặp (redundancy), mâu thuẫn (inconsistency) và khó chia sẻ đồng thời.",
+      "solution": "DBMS khắc phục tình trạng **dư thừa/mâu thuẫn dữ liệu**, cô lập chương trình khỏi cấu trúc lưu trữ vật lý và hỗ trợ truy cập đồng thời, bảo mật, phục hồi."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-db-overview"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-db-overview"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Tổng quan DBMS",
+    "topicIds": [
+      "k-ch12-db-overview"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-17",
+    "chapterId": "ch1-2",
+    "topic": "Ràng buộc tham gia toàn bộ",
+    "type": "single_choice",
+    "prompt": "Trong sơ đồ ER, ký hiệu **đường nối đôi (double line)** từ tập thực thể `DonHang` tới mối liên kết `DatHang` biểu thị điều gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tham gia toàn bộ (Total Participation): mọi `DonHang` đều phải tham gia liên kết `DatHang`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tham gia tùy chọn (Partial Participation)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Liên kết nhiều–nhiều ($M:N$)"
+      },
+      {
+        "id": "opt-d",
+        "text": "`DonHang` là tập thực thể yếu"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phân biệt đường đơn (partial) và đường đôi (total).",
+      "level2": "Mỗi thực thể trong `DonHang` bắt buộc phải tham gia vào ít nhất một liên kết `DatHang`.",
+      "solution": "Đường nối đôi biểu thị **ràng buộc tham gia toàn bộ (Total Participation)**: mọi thực thể `DonHang` đều phải tham gia vào liên kết `DatHang`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-model"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Ràng buộc tham gia toàn bộ",
+    "topicIds": [
+      "k-ch12-er-model"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-05",
+    "chapterId": "ch3",
+    "topic": "SQL — Logic 3 giá trị (NULL)",
+    "type": "single_choice",
+    "prompt": "Trong SQL, biểu thức so sánh `NULL = NULL` trả về giá trị chân lý nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`UNKNOWN` (không phải `TRUE`)"
+      },
+      {
+        "id": "opt-b",
+        "text": "`TRUE`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`FALSE`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Báo lỗi cú pháp SQL"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "SQL dùng logic 3 giá trị: `TRUE`, `FALSE`, `UNKNOWN`.",
+      "level2": "Để kiểm tra giá trị rỗng phải dùng `IS NULL`, không dùng `= NULL`.",
+      "solution": "Vì `NULL` biểu thị giá trị chưa biết, mọi phép so sánh `=`, `<>`, `<` với `NULL` đều trả về `UNKNOWN` (bị loại bởi `WHERE`). Phải dùng `IS NULL`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "SQL — Logic 3 giá trị (NULL)",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-12",
+    "chapterId": "ch3",
+    "topic": "Đại số quan hệ — Phép chiếu",
+    "type": "single_choice",
+    "prompt": "Phép chiếu $\\pi_L(R)$ trong đại số quan hệ thuần túy (mô hình tập hợp) có đặc điểm nào sau đây?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tự động loại bỏ các bộ trùng lặp trong kết quả (khác với `SELECT` mặc định trong SQL)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Giữ nguyên toàn bộ các bộ trùng lặp giống `SELECT` không có `DISTINCT`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Luôn làm tăng số lượng bộ của quan hệ $R$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ áp dụng được cho bảng có đúng 2 cột"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Đại số quan hệ dựa trên lý thuyết tập hợp (set), còn SQL dựa trên đa tập (bag/multiset).",
+      "level2": "Trong tập hợp không tồn tại hai phần tử giống hệt nhau.",
+      "solution": "Vì đại số quan hệ là mô hình tập hợp, phép chiếu $\\pi_L(R)$ **tự động loại bỏ các bộ trùng lặp**, tương đương `SELECT DISTINCT` trong SQL."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Đại số quan hệ — Phép chiếu",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-20",
+    "chapterId": "ch3",
+    "topic": "SQL — Quy tắc GROUP BY",
+    "type": "single_choice",
+    "prompt": "Trong SQL chuẩn (chế độ strict `ONLY_FULL_GROUP_BY`), câu lệnh `SELECT MaLop, HoTen, COUNT(*) FROM SinhVien GROUP BY MaLop;` bị lỗi vì sao?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`HoTen` không nằm trong `GROUP BY` và không nằm trong hàm gộp"
+      },
+      {
+        "id": "opt-b",
+        "text": "Không được dùng `COUNT(*)` chung với `GROUP BY`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`MaLop` không thể đứng đầu danh sách `SELECT`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Thiếu mệnh đề `ORDER BY`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Mỗi cột trong `SELECT` không nằm trong hàm gộp phải xuất hiện ở `GROUP BY`.",
+      "level2": "`HoTen` không nằm trong `GROUP BY` và cũng không được bọc bởi hàm gộp.",
+      "solution": "Cột `HoTen` không nằm trong `GROUP BY` và không nằm trong hàm gộp (`COUNT`, `MAX`, ...), nên mỗi nhóm `MaLop` có nhiều `HoTen` khác nhau không xác định được."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "SQL — Quy tắc GROUP BY",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-04",
+    "chapterId": "ch4",
+    "topic": "Phủ tối thiểu (Minimal Cover)",
+    "type": "single_choice",
+    "prompt": "Cho tập PTH $F = \\{A \\to BC, B \\to C, A \\to B, AB \\to C\\}$. Đâu là **phủ tối thiểu** của $F$?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$\\{A \\to B, B \\to C\\}$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$\\{A \\to B, A \\to C, B \\to C\\}$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\{A \\to BC, B \\to C\\}$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$\\{A \\to B, AB \\to C\\}$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thực hiện 3 bước: tách vế phải, loại bỏ thuộc tính dư ở vế trái, loại bỏ PTH dư thừa.",
+      "level2": "Sau khi tách: $A \\to B, A \\to C, B \\to C, AB \\to C$. Trong $AB \\to C$, $A$ dư vì $B \\to C$. Sau đó $A \\to C$ dư vì $A \\to B$ và $B \\to C$.",
+      "solution": "Tách vế phải được $\\{A \\to B, A \\to C, B \\to C, AB \\to C\\}$. Loại bỏ thuộc tính dư ở $AB \\to C$ còn $B \\to C$. Loại bỏ PTH dư $A \\to C$ (suy ra từ $A \\to B, B \\to C$). Phủ tối thiểu còn lại là $\\{A \\to B, B \\to C\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:minimal-cover"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by computeMinimalCover in src/engine/fd.ts."
+    },
+    "title": "Phủ tối thiểu (Minimal Cover)",
+    "topicIds": [
+      "k-ch4-minimal-cover"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-11",
+    "chapterId": "ch4",
+    "topic": "Tương đương hai tập PTH",
+    "type": "single_choice",
+    "prompt": "Hai tập phụ thuộc hàm $F$ và $G$ trên cùng lược đồ $R$ được gọi là **tương đương** ($F \\equiv G$) khi nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$F^+ = G^+$ (mọi PTH trong $F$ đều suy ra được từ $G$ và ngược lại)"
+      },
+      {
+        "id": "opt-b",
+        "text": "$F$ và $G$ có số lượng phụ thuộc hàm bằng nhau"
+      },
+      {
+        "id": "opt-c",
+        "text": "$F \\subseteq G$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tất cả các vế trái trong $F$ và $G$ đều là khóa chính"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Hai tập PTH tương đương khi chúng sinh ra cùng một tập bao đóng PTH.",
+      "level2": "Kiểm tra $F \\subseteq G^+$ và $G \\subseteq F^+$.",
+      "solution": "$F \\equiv G$ khi và chỉ khi $F^+ = G^+$, tức là mọi PTH trong $F$ đều thuộc $G^+$ và mọi PTH trong $G$ đều thuộc $F^+$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-equivalence"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:fd-equivalence"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Tương đương hai tập PTH",
+    "topicIds": [
+      "k-ch4-equivalence"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-14",
+    "chapterId": "ch4",
+    "topic": "Kiểm tra suy dẫn PTH",
+    "type": "single_choice",
+    "prompt": "Cho tập PTH $F = \\{A \\to B, B \\to C, CD \\to E\\}$. Phụ thuộc hàm nào sau đây **thuộc $F^+$** (suy dẫn được từ $F$)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$AD \\to E$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$C \\to A$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$B \\to D$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$E \\to A$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tính bao đóng của vế trái từng phương án dưới $F$.",
+      "level2": "$(AD)^+ = \\{A, B, C, D, E\\}$ chứa $E$.",
+      "solution": "Tính $(AD)^+$ dưới $F$: $A \\to B \\to C$, kết hợp $D$ có $CD \\to E$, nên $(AD)^+ = ABCDE \\supseteq E$. Vậy $AD \\to E \\in F^+$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure",
+      "k-ch4-armstrong"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-closure"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by isFdEntailed."
+    },
+    "title": "Kiểm tra suy dẫn PTH",
+    "topicIds": [
+      "k-ch4-closure",
+      "k-ch4-armstrong"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-04",
+    "chapterId": "ch6",
+    "topic": "Chỉ mục — Hash vs B+Tree",
+    "type": "single_choice",
+    "prompt": "Loại chỉ mục nào phù hợp nhất cho truy vấn tìm kiếm theo **khoảng giá trị** (ví dụ `WHERE Luong BETWEEN 1000 AND 2000`)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Chỉ mục B+Tree"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ mục Băm (Hash Index)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không loại chỉ mục nào hỗ trợ truy vấn khoảng"
+      },
+      {
+        "id": "opt-d",
+        "text": "Heap File không có chỉ mục"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Hàm băm phân tán ngẫu nhiên các khóa nên không bảo toàn thứ tự.",
+      "level2": "Các nút lá của B+Tree được sắp xếp tăng dần và nối với nhau thành danh sách liên kết.",
+      "solution": "**B+Tree** lưu khóa có thứ tự và các nút lá liên kết tuần tự nhau, rất hiệu quả cho cả tìm kiếm bằng (`=`) và tìm kiếm khoảng (`BETWEEN`, `>`, `<`). Hash Index chỉ tốt cho tìm kiếm bằng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Chỉ mục — Hash vs B+Tree",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-05",
+    "chapterId": "ch6",
+    "topic": "Giao dịch — Tính chất ACID",
+    "type": "multiple_choice",
+    "prompt": "Chọn TẤT CẢ các cặp tính chất **ACID** và cơ chế/ý nghĩa tương ứng ĐÚNG:",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "**Atomicity (Nguyên tố)**: Giao dịch hoặc thực hiện toàn bộ, hoặc hủy bỏ hoàn toàn (all-or-nothing)"
+      },
+      {
+        "id": "opt-b",
+        "text": "**Durability (Bền vững)**: Dữ liệu của giao dịch đã `COMMIT` không bị mất ngay cả khi hệ thống sập nguồn"
+      },
+      {
+        "id": "opt-c",
+        "text": "**Isolation (Cô lập)**: Các giao dịch chạy đồng thời không nhìn thấy trạng thái trung gian sai lệch của nhau"
+      },
+      {
+        "id": "opt-d",
+        "text": "**Consistency (Nhất quán)**: Cho phép giao dịch vi phạm ràng buộc khóa chính miễn là chạy nhanh"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-c"
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra định nghĩa 4 chữ cái A-C-I-D.",
+      "level2": "Consistency yêu cầu CSDL chuyển từ trạng thái hợp lệ này sang trạng thái hợp lệ khác (không vi phạm ràng buộc).",
+      "solution": "Atomicity (all-or-nothing), Durability (bền vững sau COMMIT) và Isolation (cô lập khi chạy đồng thời) đều đúng. Consistency bắt buộc bảo toàn mọi ràng buộc toàn vẹn, không bao giờ cho phép vi phạm khóa chính."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-transactions-recovery"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    },
+    "title": "Giao dịch — Tính chất ACID",
+    "topicIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-12",
+    "chapterId": "ch6",
+    "topic": "Bảo mật — Thu hồi quyền (REVOKE CASCADE)",
+    "type": "single_choice",
+    "prompt": "Giả sử `Admin` cấp quyền `SELECT` trên bảng `SinhVien` cho `UserA` với `WITH GRANT OPTION`, sau đó `UserA` cấp tiếp quyền đó cho `UserB`. Khi `Admin` chạy `REVOKE SELECT ON SinhVien FROM UserA CASCADE;`, điều gì xảy ra?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Cả `UserA` và `UserB` đều bị thu hồi quyền `SELECT` (nếu `UserB` không được cấp từ nguồn độc lập khác)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ `UserA` mất quyền, `UserB` vẫn giữ nguyên quyền"
+      },
+      {
+        "id": "opt-c",
+        "text": "Hệ thống báo lỗi từ chối thu hồi quyền của `UserA`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Bảng `SinhVien` bị xóa khỏi cơ sở dữ liệu"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`CASCADE` trong `REVOKE` lan truyền việc thu hồi quyền theo cây cấp phát.",
+      "level2": "Ngược với `CASCADE`, `RESTRICT` sẽ từ chối lệnh `REVOKE` nếu quyền đó đã được cấp tiếp cho người khác.",
+      "solution": "Tùy chọn `CASCADE` khiến DBMS **thu hồi dây chuyền** quyền của `UserA` và mọi quyền phụ thuộc mà `UserA` đã cấp tiếp cho `UserB`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-it3090-13s",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-security-views"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Bảo mật — Thu hồi quyền (REVOKE CASCADE)",
+    "topicIds": [
+      "k-ch6-security-views"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-13",
+    "chapterId": "ch6",
+    "topic": "Khung nhìn (View)",
+    "type": "single_choice",
+    "prompt": "Phát biểu nào sau đây ĐÚNG về **Khung nhìn ảo (Virtual View)** trong SQL?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Lưu định nghĩa câu truy vấn `SELECT`, không lưu dữ liệu vật lý riêng (trừ Materialized View)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Luôn cho phép `INSERT`, `UPDATE`, `DELETE` bất kể có chứa `GROUP BY` hay `DISTINCT`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tự động sao chép toàn bộ dữ liệu bảng gốc sang một bảng vật lý mới"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không thể dùng trong mệnh đề `FROM` của một câu truy vấn khác"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "View chuẩn chỉ là một truy vấn được đặt tên.",
+      "level2": "View có `GROUP BY`, `DISTINCT`, hàm gộp hoặc `JOIN` phức tạp thường không cập nhật trực tiếp được.",
+      "solution": "Virtual View chỉ lưu **định nghĩa truy vấn**, dữ liệu được tính động từ bảng cơ sở khi truy vấn View."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-13s",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-security-views"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Khung nhìn (View)",
+    "topicIds": [
+      "k-ch6-security-views"
+    ],
+    "bankRole": "archived"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-18",
+    "chapterId": "ch6",
+    "topic": "Lưu trữ — Clustered vs Non-Clustered Index",
+    "type": "single_choice",
+    "prompt": "Một bảng dữ liệu vật lý có thể có tối đa bao nhiêu **Clustered Index** (chỉ mục gom cụm quyết định thứ tự lưu trữ vật lý của các bản ghi)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tối đa 1"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tối đa 2"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không giới hạn"
+      },
+      {
+        "id": "opt-d",
+        "text": "Bằng số lượng cột của bảng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Các bản ghi vật lý trên đĩa chỉ có thể được sắp xếp theo một thứ tự duy nhất.",
+      "level2": "Non-Clustered Index có thể tạo nhiều cái, còn Clustered Index chỉ có 1.",
+      "solution": "Vì dữ liệu vật lý của một bảng chỉ có thể sắp xếp theo một thứ tự duy nhất trên đĩa, mỗi bảng chỉ có **tối đa 1 Clustered Index**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    },
+    "title": "Lưu trữ — Clustered vs Non-Clustered Index",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "bankRole": "archived"
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch3-sql-ddl-dml",
+  "topicId": "k-ch3-sql-ddl-dml",
+  "chapterId": "ch3",
+  "chapterTitle": "Chương 3: Đại số Quan hệ & SQL Lý thuyết",
+  "sectionGroup": "Ngôn ngữ SQL",
+  "order": 3,
+  "examPriority": "core_exam",
+  "title": "SQL DDL & DML (Định nghĩa và Thao tác Dữ liệu)",
+  "summary": "CREATE/ALTER/DROP TABLE, ràng buộc khóa chính/ngoại/CHECK, INSERT/UPDATE/DELETE và hành động tham chiếu.",
+  "keywords": [
+    "ddl",
+    "dml",
+    "create table",
+    "alter table",
+    "drop table",
+    "foreign key"
+  ],
+  "learningObjectives": [
+    "Phân biệt DDL (`CREATE`, `ALTER`, `DROP`) và DML (`INSERT`, `UPDATE`, `DELETE`, `SELECT`).",
+    "Nhận biết lỗi cú pháp `CREATE TABLE`, `ALTER TABLE ADD CONSTRAINT`, `DROP TABLE`."
+  ],
+  "prerequisites": [
+    "k-ch12-data-models"
+  ],
+  "intuitiveExplanation": "DDL (Data Definition Language) tạo và sửa cấu trúc bảng/ràng buộc, còn DML (Data Manipulation Language) thêm, sửa, xóa và truy vấn dữ liệu bên trong bảng.",
+  "formalDefinition": {
+    "text": "- **Tạo bảng**: `CREATE TABLE T (col TYPE PRIMARY KEY, fk TYPE, FOREIGN KEY (fk) REFERENCES P(pk) ON DELETE CASCADE);`\n- **Sửa bảng**: `ALTER TABLE T ADD col TYPE;` hoặc `ALTER TABLE T ADD CONSTRAINT fk_name FOREIGN KEY ...;`\n- **Xóa bảng**: `DROP TABLE T;` (xóa cả cấu trúc lẫn dữ liệu; khác `DELETE FROM T` chỉ xóa dòng).",
+    "formulas": []
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch3-drop-vs-delete",
+      "title": "Ví dụ: Phân biệt DROP TABLE và DELETE",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Lệnh nào xóa hoàn toàn định nghĩa bảng `SinhVien` khỏi CSDL?",
+      "steps": [
+        "`DELETE FROM SinhVien` chỉ xóa các dòng dữ liệu, bảng vẫn tồn tại.",
+        "`DROP TABLE SinhVien` xóa cả cấu trúc bảng và dữ liệu."
+      ],
+      "conclusion": "Dùng `DROP TABLE SinhVien;`.",
+      "verificationNote": "Đối chiếu 04_structured_query_language.pdf."
+    },
+    {
+      "id": "ex-ch3-sql-fk-insert",
+      "title": "Ví dụ: Tạo bảng có khóa ngoại và thêm dữ liệu chuẩn SQL",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Tạo bảng `DangKy(MaSV, MaHP)` tham chiếu `SinhVien(MaSV)` và thêm 1 dòng dữ liệu.",
+      "steps": [
+        "Khai báo `FOREIGN KEY (MaSV) REFERENCES SinhVien(MaSV)` rõ ràng (tránh viết inline `REFERENCES` không có `FOREIGN KEY` vì MySQL InnoDB bỏ qua).",
+        "Dùng `INSERT INTO DangKy (MaSV, MaHP) VALUES ('20220001', 'IT3090');` (chuẩn SQL dùng `VALUES`)."
+      ],
+      "conclusion": "Bảng có ràng buộc toàn vẹn tham chiếu đầy đủ và dữ liệu chèn hợp lệ.",
+      "verificationNote": "Đối chiếu Co so du lieu C3.pdf & SPEC-02 MySQL 8.4."
+    }
+  ],
+  "commonMistakes": [
+    "Nhầm `DELETE TABLE` (sai cú pháp) với `DROP TABLE`.",
+    "Đặt khóa ngoại tham chiếu đến cột không phải `PRIMARY KEY` hoặc `UNIQUE` ở bảng cha.",
+    "Dùng `DELETE FROM` không có `WHERE` làm xóa toàn bộ dữ liệu trong bảng nhưng vẫn giữ cấu trúc bảng (khác với `DROP TABLE`)."
+  ],
+  "quickRevision": {
+    "definition": "DDL: CREATE / ALTER / DROP; DML: SELECT / INSERT / UPDATE / DELETE.",
+    "formulas": [],
+    "algorithmSteps": [],
+    "keyTips": [
+      "DROP TABLE xóa bảng; DELETE chỉ xóa dữ liệu.",
+      "ON DELETE CASCADE tự động xóa dòng con khi dòng cha bị xóa."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-it3090-04",
+      "title": "04_structured_query_language.pdf",
+      "pages": [
+        14,
+        19,
+        20,
+        22,
+        24,
+        27,
+        28
+      ],
+      "contentType": "slide_course",
+      "note": "CREATE TABLE, CHECK, FOREIGN KEY, ALTER/DROP TABLE và INSERT/DELETE/UPDATE."
+    },
+    {
+      "materialId": "slide-khang-c3",
+      "title": "Co so du lieu C3.pdf",
+      "pages": [
+        34,
+        37,
+        38,
+        67,
+        68,
+        69
+      ],
+      "contentType": "slide_course",
+      "note": "Cú pháp DDL/DML SQL theo slide Chương 3."
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch3-sql-queries",
+    "k-ch6-integrity-triggers"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch3-06",
+    "final-auth-ch3-13"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu 04_structured_query_language.pdf."
+  }
+}
