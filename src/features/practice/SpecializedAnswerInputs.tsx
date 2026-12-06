@@ -89,7 +89,7 @@ export function AttributeClosureInput({
         <div className="section-label" style={{ marginBottom: 0 }}>
           Chọn nhanh thuộc tính hoặc nhập trực tiếp
         </div>
-        <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--accent)', fontWeight: 600 }}>
+        <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--accent-text)', fontWeight: 600 }}>
           Đã chọn: {'{' + (selected.length > 0 ? selected.join(', ') : '∅') + '}'}
         </span>
       </div>
@@ -151,7 +151,7 @@ export function CandidateKeyInput({
         <div className="section-label" style={{ marginBottom: 0 }}>
           Chọn tập thuộc tính tạo thành 1 khóa tối thiểu
         </div>
-        <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--accent)', fontWeight: 600 }}>
+        <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--accent-text)', fontWeight: 600 }}>
           Khóa đang nhập: {selected.length > 0 ? selected.join(', ') : '(chưa nhập)'}
         </span>
       </div>
@@ -402,7 +402,7 @@ export function FdListStructuredInput({
               value={row.lhs}
               onChange={(e) => handleRowChange(idx, 'lhs', e.target.value)}
             />
-            <span className="font-mono" style={{ fontWeight: 700, color: 'var(--accent)', flexShrink: 0 }}>
+            <span className="font-mono" style={{ fontWeight: 700, color: 'var(--accent-text)', flexShrink: 0 }}>
               →
             </span>
             <input
@@ -547,12 +547,12 @@ export function ClosureCardinalityOrderInput({
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <GripVertical size={15} style={{ color: 'var(--text-secondary)' }} aria-hidden="true" />
-                <span className="font-mono" style={{ fontWeight: 700, minWidth: 26 }}>
-                  {label}
+                <span style={{ fontWeight: 700, minWidth: 26 }}>
+                  <MathText text={`$${label.replace(/^([A-Za-z]+)_?(\d+)$/, '$1_{$2}')}$`} inline />
                 </span>
                 {setDef && (
-                  <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                    = ({setDef.attributes.join(', ')})⁺
+                  <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                    <MathText text={`$= (${setDef.attributes.join(', ')})^+$`} inline />
                   </span>
                 )}
               </div>
@@ -622,9 +622,6 @@ export function NormalFormInput({
             Đề chỉ định khóa chính:{' '}
             <strong className="font-mono">{question.declaredPrimaryKey.join('')}</strong>.
           </span>
-        )}
-        {question.source.note && (
-          <div style={{ marginTop: 4 }}>{question.source.note}</div>
         )}
       </div>
 

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch12-er-to-relational",
+  "topicId": "k-ch12-er-to-relational",
+  "chapterId": "ch1-2",
+  "chapterTitle": "Chương 1–2: Tổng quan CSDL & Mô hình ER",
+  "sectionGroup": "Mô hình Thực thể – Liên kết",
+  "order": 4,
+  "examPriority": "core_exam",
+  "title": "Chuyển đổi sơ đồ ER sang Lược đồ Quan hệ",
+  "summary": "7 quy tắc chuẩn chuyển tập thực thể mạnh/yếu, thuộc tính đa trị, liên kết 1-1, 1-n, m-n sang các bảng quan hệ.",
+  "keywords": [
+    "chuyen doi er",
+    "er sang quan he",
+    "lien ket 1-n",
+    "lien ket m-n",
+    "thuoc tinh da tri"
+  ],
+  "learningObjectives": [
+    "Áp dụng đúng quy tắc chuyển thực thể mạnh, thực thể yếu và thuộc tính đa trị.",
+    "Chuyển liên kết 1-n (gộp khóa ngoại sang bên n, hoặc tạo bảng mới theo quy ước slide C1-2 tr.66) và liên kết m-n (luôn tạo bảng mới)."
+  ],
+  "prerequisites": [
+    "k-ch12-er-model"
+  ],
+  "intuitiveExplanation": "Sau khi thiết kế sơ đồ ER, bước thiết kế logic chuyển từng thành phần ER thành các lược đồ quan hệ (bảng) kèm khóa chính và khóa ngoại.",
+  "formalDefinition": {
+    "text": "Quy tắc chuyển chuẩn:\n1. **Thực thể mạnh $E$**: tạo bảng $E$ với các thuộc tính đơn và khóa chính của $E$.\n2. **Thực thể yếu $W$** (phụ thuộc $E$): tạo bảng $W$ gồm thuộc tính của $W$ + khóa chính của $E$; khóa chính $W$ = $\\text{PK}(E) \\cup \\text{PartialKey}(W)$.\n3. **Thuộc tính đa trị $A$ của $E$**: tách thành bảng riêng $R(\\text{PK}(E), A)$ với khóa chính là cả $(\\text{PK}(E), A)$.\n4. **Liên kết $1:N$**: đặt $\\text{PK}(\\text{bên } 1)$ làm khóa ngoại trong bảng bên $N$ (kèm thuộc tính của liên kết nếu có). *Lưu ý*: Slide `C1-2.pdf` tr.66 cũng nêu phương án tạo bảng mới cho liên kết $1:N$ nếu muốn tách biệt hoàn toàn.\n5. **Liên kết $M:N$**: bắt buộc tạo bảng mới gồm $\\text{PK}(E_1), \\text{PK}(E_2)$ và thuộc tính liên kết; khóa chính là $(\\text{PK}(E_1), \\text{PK}(E_2))$.",
+    "formulas": [
+      {
+        "label": "Khóa bảng liên kết M:N",
+        "latex": "\\text{PK}(R_{M:N}) = \\text{PK}(E_1) \\cup \\text{PK}(E_2)"
+      }
+    ]
+  },
+  "methodOrAlgorithm": {
+    "name": "Quy trình chuyển ER sang Quan hệ",
+    "steps": [
+      {
+        "step": "Bước 1: Chuyển mọi tập thực thể mạnh thành bảng."
+      },
+      {
+        "step": "Bước 2: Chuyển thực thể yếu (ghép PK thực thể chủ)."
+      },
+      {
+        "step": "Bước 3: Chuyển liên kết 1-1, 1-n (gộp FK hoặc tách bảng) và m-n (tách bảng)."
+      },
+      {
+        "step": "Bước 4: Tách bảng riêng cho mọi thuộc tính đa trị."
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch12-er-map",
+      "title": "Ví dụ: Chuyển liên kết M:N có thuộc tính",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "`SinhVien(MaSV, HoTen)` đăng ký `MonHoc(MaMH, TenMH)` với thuộc tính `Diem` trên liên kết `DangKy` (M:N). Kết quả có mấy bảng?",
+      "steps": [
+        "Thực thể mạnh `SinhVien(MaSV, HoTen)`.",
+        "Thực thể mạnh `MonHoc(MaMH, TenMH)`.",
+        "Liên kết M:N tạo bảng `DangKy(MaSV, MaMH, Diem)` với PK `(MaSV, MaMH)`."
+      ],
+      "conclusion": "Tổng cộng 3 bảng.",
+      "verificationNote": "Đối chiếu Co so du lieu C1-2.pdf tr.65–68."
+    },
+    {
+      "id": "ex-ch12-er-map-multivalue",
+      "title": "Ví dụ: Chuyển đổi thuộc tính đa trị và mối liên kết N-M",
+      "origin": "slide_example",
+      "difficulty": "intermediate",
+      "problem": "Thực thể `NhanVien(MaNV, HoTen, {KyNang})` có thuộc tính đa trị `KyNang`, và liên kết N-M `ThamGia(NgayBatDau)` với `DuAn(MaDA, TenDA)`. Cần tạo bao nhiêu bảng?",
+      "steps": [
+        "2 thực thể mạnh `NhanVien`, `DuAn` -> 2 bảng.",
+        "Thuộc tính đa trị `KyNang` tách thành 1 bảng `NV_KyNang(MaNV, KyNang)` với khóa chính `(MaNV, KyNang)`.",
+        "Liên kết N-M `ThamGia` tách thành 1 bảng `ThamGia(MaNV, MaDA, NgayBatDau)` với khóa chính `(MaNV, MaDA)`."
+      ],
+      "conclusion": "Tổng cộng tạo thành **4 bảng**.",
+      "verificationNote": "Đối chiếu Co so du lieu C1-2.pdf tr.65–70."
+    }
+  ],
+  "commonMistakes": [
+    "Gộp khóa ngoại của liên kết 1-n vào nhầm bảng bên 1 (gây lặp/đa trị).",
+    "Quên tách bảng riêng cho thuộc tính đa trị.",
+    "Gộp thuộc tính đa trị thành một chuỗi phân cách bởi dấu phẩy trong bảng gốc (vi phạm 1NF)."
+  ],
+  "quickRevision": {
+    "definition": "M:N và thuộc tính đa trị luôn tạo bảng mới; 1:N đưa PK bên 1 sang làm FK bên N.",
+    "formulas": [
+      {
+        "label": "Khóa bảng liên kết M:N",
+        "latex": "\\text{PK}(R_{M:N}) = \\text{PK}(E_1) \\cup \\text{PK}(E_2)"
+      }
+    ],
+    "algorithmSteps": [
+      "Bước 1: Chuyển mọi tập thực thể mạnh thành bảng.",
+      "Bước 2: Chuyển thực thể yếu (ghép PK thực thể chủ).",
+      "Bước 3: Chuyển liên kết 1-1, 1-n (gộp FK hoặc tách bảng) và m-n (tách bảng).",
+      "Bước 4: Tách bảng riêng cho mọi thuộc tính đa trị."
+    ],
+    "keyTips": [
+      "Đếm số bảng: đếm thực thể mạnh + thực thể yếu + liên kết M:N + thuộc tính đa trị."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c12",
+      "title": "Co so du lieu C1-2.pdf",
+      "pages": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "contentType": "slide_course",
+      "note": "6 bước biến đổi ER sang sơ đồ quan hệ: thực thể yếu, 1-1, 1-n, n-n, thuộc tính đa trị."
+    },
+    {
+      "materialId": "slide-it3090-06",
+      "title": "06_entity_relationship_model.pdf",
+      "pages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "contentType": "slide_course",
+      "note": "Mục 3 Mapping from ERD to relational schema (tr.22–28)."
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch12-er-model"
+  ],
+  "relatedQuestionIds": [
+    "final-syn-mc-01"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C1-2.pdf tr.65–68."
+  }
+}

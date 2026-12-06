@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch6-transactions-recovery",
+  "topicId": "k-ch6-transactions-recovery",
+  "chapterId": "ch6",
+  "chapterTitle": "Chương 6: Bảo mật, Toàn vẹn, Giao dịch & Lưu trữ",
+  "sectionGroup": "Giao dịch & Phục hồi",
+  "order": 3,
+  "examPriority": "core_exam",
+  "title": "Giao dịch (ACID), Điều khiển Đồng thời & Phục hồi",
+  "summary": "4 tính chất ACID, dị thường đồng thời, khóa 2 pha (2PL), mức cô lập SQL và phục hồi Undo/Redo + Checkpoint.",
+  "keywords": [
+    "giao dich",
+    "transaction",
+    "acid",
+    "2pl",
+    "deadlock",
+    "undo",
+    "redo",
+    "checkpoint"
+  ],
+  "learningObjectives": [
+    "Giải thích chính xác 4 tính chất `ACID` (Atomicity, Consistency, Isolation, Durability).",
+    "Phân biệt 4 dị thường đồng thời: Lost Update, Dirty Read, Unrepeatable Read, Phantom Read.",
+    "Hiểu giao thức khóa 2 pha (`2PL` với `LS`/`LX`), deadlock và cơ chế phục hồi `Undo`/`Redo` dùng nhật ký (Log)."
+  ],
+  "prerequisites": [
+    "k-ch6-integrity-triggers"
+  ],
+  "intuitiveExplanation": "Giao dịch (Transaction) là một đơn vị công việc logic: hoặc thực hiện trọn vẹn (`COMMIT`), hoặc hủy bỏ hoàn toàn (`ROLLBACK`). Khi nhiều người dùng truy cập đồng thời hoặc máy gặp sự cố mất điện, DBMS dùng khóa/mức cô lập và nhật ký (Log) để giữ tính đúng đắn.",
+  "formalDefinition": {
+    "text": "- **ACID**:\n  - **Atomicity (Nguyên tố)**: tất cả hoặc không có gì (do Recovery Manager bảo đảm).\n  - **Consistency (Nhất quán)**: chuyển CSDL từ trạng thái hợp lệ này sang trạng thái hợp lệ khác.\n  - **Isolation (Cô lập)**: giao dịch chạy đồng thời không can thiệp sai lệch lẫn nhau (do Concurrency Control).\n  - **Durability (Bền vững)**: kết quả đã `COMMIT` không bị mất kể cả khi sập nguồn.\n- **Khóa 2 pha (2PL)**: giai đoạn *Growing* (chỉ xin khóa, không nhả) và *Shrinking* (chỉ nhả khóa, không xin thêm) — bảo đảm lịch khả tuần tự xung đột, nhưng có thể gây **Deadlock**.",
+    "formulas": []
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch6-undo-redo",
+      "title": "Ví dụ: Khi nào Undo, khi nào Redo?",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Sau sự cố mất điện, giao dịch $T_1$ đã `COMMIT` trước khi sập nhưng dữ liệu chưa kịp ghi xuống đĩa; $T_2$ đang chạy dở chưa `COMMIT`. Hệ thống làm gì?",
+      "steps": [
+        "$T_1$ đã `COMMIT` nên phải bảo đảm Durability → thực hiện **Redo**.",
+        "$T_2$ chưa `COMMIT` nên phải bảo đảm Atomicity → thực hiện **Undo**."
+      ],
+      "conclusion": "**Redo** $T_1$, **Undo** $T_2$.",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.65–74."
+    },
+    {
+      "id": "ex-ch6-acid-dirty-read",
+      "title": "Ví dụ: Hiện tượng Dirty Read và mức cô lập ngăn chặn",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Giao tác $T_1$ cập nhật số dư từ 100 lên 200 (chưa `COMMIT`), $T_2$ đọc được 200, sau đó $T_1$ `ROLLBACK`. Hiện tượng gì xảy ra?",
+      "steps": [
+        "$T_2$ đã đọc dữ liệu chưa được xác nhận (`uncommitted`) của $T_1$ — đây là **Dirty Read**.",
+        "Mức `READ UNCOMMITTED` cho phép Dirty Read.",
+        "Từ mức `READ COMMITTED` trở lên (`REPEATABLE READ`, `SERIALIZABLE`) đều ngăn chặn được Dirty Read."
+      ],
+      "conclusion": "Hiện tượng Dirty Read; ngăn chặn bằng `READ COMMITTED` trở lên.",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.52–60."
+    }
+  ],
+  "commonMistakes": [
+    "Nhầm lẫn `Dirty Read` (đọc dữ liệu chưa commit của giao dịch khác) với `Unrepeatable Read` (đọc lại cùng 1 dòng thấy giá trị khác do giao dịch khác đã commit sửa đổi).",
+    "Nhầm lẫn giữa Dirty Read (đọc dữ liệu chưa commit), Non-repeatable Read (đọc lại cùng 1 dòng thấy giá trị đổi) và Phantom Read (đọc lại thấy xuất hiện dòng mới).",
+    "Cho rằng `COMMIT` chỉ có tác dụng hiển thị dữ liệu mà quên tính bền vững (Durability) qua Undo/Redo Log."
+  ],
+  "quickRevision": {
+    "definition": "ACID (Atomicity, Consistency, Isolation, Durability); 2PL bảo đảm khả tuần tự; Log hỗ trợ Undo (chưa commit) và Redo (đã commit).",
+    "formulas": [],
+    "algorithmSteps": [],
+    "keyTips": [
+      "READ UNCOMMITTED cho phép cả Dirty Read.",
+      "SERIALIZABLE ngăn cả Phantom Read."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c56",
+      "title": "Co so du lieu C5-6.pdf",
+      "pages": [
+        51,
+        52,
+        55,
+        62,
+        64,
+        65,
+        66,
+        67
+      ],
+      "contentType": "slide_course",
+      "note": "Mục 6.4 Giao dịch: khái niệm (tr.52), ACID (tr.55), trạng thái (tr.62) & dị thường đồng thời (tr.64–67)."
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch6-storage-indexing"
+  ],
+  "relatedQuestionIds": [
+    "final-syn-mc-05",
+    "final-syn-short-05"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C5-6.pdf tr.45–74."
+  }
+}

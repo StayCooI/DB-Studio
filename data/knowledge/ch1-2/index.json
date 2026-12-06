@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "ch1-2",
+  "chapterTitle": "Chương 1–2: Tổng quan CSDL & Mô hình ER",
+  "topics": [
+    {
+      "topicId": "k-ch12-db-overview",
+      "file": "db-overview.json",
+      "order": 1,
+      "title": "Cơ sở dữ liệu, DBMS & Kiến trúc 3 mức trừu tượng",
+      "examPriority": "supporting_knowledge",
+      "sectionGroup": "Tổng quan CSDL"
+    },
+    {
+      "topicId": "k-ch12-data-models",
+      "file": "data-models.json",
+      "order": 2,
+      "title": "Mô hình dữ liệu & Mô hình Quan hệ",
+      "examPriority": "core_exam",
+      "sectionGroup": "Mô hình dữ liệu"
+    },
+    {
+      "topicId": "k-ch12-er-model",
+      "file": "er-model.json",
+      "order": 3,
+      "title": "Mô hình Thực thể – Liên kết (ER)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Mô hình Thực thể – Liên kết"
+    },
+    {
+      "topicId": "k-ch12-er-to-relational",
+      "file": "er-to-relational.json",
+      "order": 4,
+      "title": "Chuyển đổi sơ đồ ER sang Lược đồ Quan hệ",
+      "examPriority": "core_exam",
+      "sectionGroup": "Mô hình Thực thể – Liên kết"
+    }
+  ]
+}

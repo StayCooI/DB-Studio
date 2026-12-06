@@ -607,7 +607,7 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
                               style={{
                                 fontSize: 'var(--text-xs)',
                                 fontWeight: rowAllA ? 700 : 500,
-                                color: rowAllA ? 'var(--accent)' : undefined,
+                                color: rowAllA ? 'var(--accent-text)' : undefined,
                                 whiteSpace: 'nowrap',
                               }}
                             >
@@ -632,7 +632,7 @@ export function KnowledgeInteractivePanel({ demo }: KnowledgeInteractivePanelPro
                                     color: changed
                                       ? 'var(--warning-fg)'
                                       : isA
-                                        ? 'var(--accent)'
+                                        ? 'var(--accent-text)'
                                         : 'var(--text-secondary)',
                                     fontWeight: isA || changed ? 600 : 400,
                                   }}
