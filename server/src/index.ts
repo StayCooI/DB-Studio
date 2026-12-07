@@ -1,93 +1,77 @@
 import process from 'node:process';
-import { loadDataServiceConfig } from './config.ts';
-import { openAndMigrateDatabase } from './db/migrations.ts';
-import { buildDataServiceServer } from './http/app.ts';
-import { ProcessLock } from './instanceLock.ts';
-import { ensureDataDirectories } from './paths.ts';
-import { LearningDataRepository } from './repository.ts';
+import { loadServerConfig } from './config.ts';
+import { buildSqlRunnerApp } from './http/app.ts';
+import { MysqlConnectionManager } from './mysql/connectionManager.ts';
+import { SandboxRegistry } from './sandbox/sandboxRegistry.ts';
 
-async function main(): Promise<void> {
-  const config = loadDataServiceConfig();
-  ensureDataDirectories(config.paths);
+async function main() {
+  const config = loadServerConfig();
+  const connectionManager = new MysqlConnectionManager(config);
+  const sandboxRegistry = new SandboxRegistry(config, connectionManager);
 
-  const lock = new ProcessLock(config.paths.lockFilePath, config.paths.platform);
-  lock.acquire({
-    host: config.httpHost,
-    port: config.httpPort,
-    dataDir: config.paths.dataDir,
-  });
+  sandboxRegistry.acquireInstanceLock();
 
-  let opened: Awaited<ReturnType<typeof openAndMigrateDatabase>> | null = null;
-  let app: ReturnType<typeof buildDataServiceServer> | null = null;
+  let app: ReturnType<typeof buildSqlRunnerApp> | null = null;
   let shuttingDown = false;
+  const closeApp = async () => { await app?.close(); };
 
   const shutdown = async (signal: string) => {
-    if (shuttingDown) return;
-    shuttingDown = true;
-    console.log(`[DB Studio Data] Received ${signal}, shutting down cleanly...`);
+    console.log(`[SQL Runner] Received ${signal}, draining and cleaning up sandboxes...`);
     try {
-      if (app) {
-        await app.close();
-      }
-      if (opened?.db.isOpen) {
-        opened.db.close();
-      }
+      await closeApp();
+      await sandboxRegistry.destroyAllSandboxes();
+    } catch (err) {
+      console.error('[SQL Runner] Cleanup failed:', err instanceof Error ? err.message : String(err));
+      process.exitCode = 1;
     } finally {
-      lock.release();
+      sandboxRegistry.releaseInstanceLock();
     }
-    process.exit(0);
+    process.exit(process.exitCode ?? 0);
   };
 
-  process.on('SIGINT', () => {
-    void shutdown('SIGINT');
-  });
-  process.on('SIGTERM', () => {
-    void shutdown('SIGTERM');
-  });
-  process.on('exit', () => {
-    lock.release();
-  });
+  let requestShutdown: (signal: string) => void = () => {};
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP', 'disconnect'] as const) {
+    process.on(signal, () => requestShutdown(signal));
+  }
+  if (process.env.DBSTUDIO_RELEASE === '1' && !process.connected) {
+    sandboxRegistry.releaseInstanceLock();
+    throw new Error('Thiếu launcher DB Studio.');
+  }
+  const startup = async () => {
+    const health = await connectionManager.checkHealth();
+    if (!health.available) throw new Error('Không xác minh được MySQL DB Studio. Kiểm tra cấu hình và log MySQL.');
+    if (shuttingDown) return;
+
+    const reconciled = await sandboxRegistry.reconcileAbandonedSandboxes();
+    if (reconciled > 0) {
+      console.log(`[SQL Runner] Cleaned up ${reconciled} abandoned sandbox(es) from previous run.`);
+    }
+    if (shuttingDown) return;
+
+    sandboxRegistry.startExpirySweep();
+    app = buildSqlRunnerApp({ config, connectionManager, sandboxRegistry });
+    await app.listen({ host: config.httpHost, port: config.httpPort });
+    if (!shuttingDown && process.connected) process.send?.('ready');
+    console.log(`[SQL Runner] Listening on http://${config.httpHost}:${config.httpPort} | MySQL ready (v${health.version})`);
+  };
 
   try {
-    opened = await openAndMigrateDatabase({
-      dbFilePath: config.paths.dbFilePath,
-      backupsDir: config.paths.backupsDir,
-      platform: config.paths.platform,
-    });
-
-    const repo = new LearningDataRepository({
-      db: opened.db,
-      paths: config.paths,
-      schemaStatus: opened.schemaStatus,
-      schemaVersion: opened.schemaVersion,
-      supportedSchemaVersion: opened.supportedSchemaVersion,
-      schemaMessage: opened.schemaMessage,
-    });
-
-    app = buildDataServiceServer(config, repo);
-    const bound = await app.listen();
-    console.log(
-      `[DB Studio Data] Listening on http://${bound.host}:${bound.port} | dataDir=${config.paths.dataDir} | schema=v${opened.schemaVersion} (${opened.schemaStatus})`,
-    );
+    const starting = startup();
+    requestShutdown = (signal) => {
+      if (shuttingDown) return;
+      shuttingDown = true;
+      void starting.then(() => shutdown(signal)).catch(() => {});
+    };
+    await starting;
   } catch (err) {
-    if (opened?.db.isOpen) {
-      opened.db.close();
-    }
-    lock.release();
-    const code = (err as { code?: string })?.code;
-    if (code === 'EADDRINUSE') {
-      throw new Error(
-        `Cổng ${config.httpHost}:${config.httpPort} đang được sử dụng bởi tiến trình khác. DB Studio không tự động đổi cổng hoặc tắt tiến trình khác để bảo toàn dữ liệu.`,
-      );
-    }
+    await closeApp().catch(() => {});
+    await sandboxRegistry.destroyAllSandboxes().catch(() => {});
+    sandboxRegistry.releaseInstanceLock();
     throw err;
   }
 }
 
 main().catch((err) => {
-  console.error(
-    '[DB Studio Data] Startup failed:',
-    err instanceof Error ? err.message : String(err),
-  );
+  console.error('[SQL Runner] Failed to start:', err instanceof Error ? err.message : String(err));
   process.exit(1);
 });

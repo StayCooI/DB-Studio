@@ -15,13 +15,17 @@ import type {
   KnowledgeSourceReference,
   LessonProgressRecord,
 } from '@/types/spec';
-import { KNOWLEDGE_BY_ID, matchesKnowledgeSearch } from '@/data/knowledgeLibrary';
+import { ALL_KNOWLEDGE_BY_ID, matchesKnowledgeSearch } from '@/data/knowledgeLibrary';
+import { CH4_BY_ID } from '@/data/questionBank';
+import { FINAL_THEORY_BY_ID } from '@/data/finalTheoryBank';
 import { Button } from '@/components/ui/Button';
+import { DocumentReferenceGroup } from '@/components/ui/DocumentReferenceCard';
 import { FeedbackMessage, StatusIndicator } from '@/components/ui/FeedbackAndNav';
 import { KatexFormula, MathText } from '@/components/ui/MathText';
 import { Drawer } from '@/components/ui/Overlay';
 import { ChaseSubscriptCell } from '@/features/practice/SpecializedAnswerInputs';
 import { KnowledgeInteractivePanel } from './KnowledgeInteractivePanel';
+import { buildKnowledgeArticleSections } from './knowledgeArticleSections';
 
 interface KnowledgeLibraryScreenProps {
   articles: KnowledgeArticle[];
@@ -44,7 +48,7 @@ const PRIORITY_META: Record<
 };
 
 const SOURCE_TYPE_META: Record<
-  KnowledgeSourceReference['contentType'],
+  NonNullable<KnowledgeSourceReference['contentType']>,
   { label: string; tone: 'info' | 'neutral' | 'warning' }
 > = {
   slide_course: { label: 'Theo slide môn học', tone: 'info' },
@@ -67,6 +71,7 @@ export function KnowledgeLibraryScreen({
   onReturnToPractice,
 }: KnowledgeLibraryScreenProps) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [chapterFilter, setChapterFilter] = useState<string>('all');
   const [priorityFilter, setPriorityFilter] = useState<'all' | KnowledgeExamPriority>('all');
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
 
@@ -76,15 +81,22 @@ export function KnowledgeLibraryScreen({
 
   const activeArticle =
     articles.find((a) => a.id === activeArticleId) ?? articles[0];
+  const totalReadCount = useMemo(
+    () => articles.filter((a) => Boolean(lessonProgress?.[a.id]?.markedReadAt)).length,
+    [articles, lessonProgress],
+  );
 
   const filteredArticles = useMemo(() => {
     return articles.filter((article) => {
+      if (chapterFilter !== 'all' && article.chapterId !== chapterFilter) {
+        return false;
+      }
       if (priorityFilter !== 'all' && article.examPriority !== priorityFilter) {
         return false;
       }
       return matchesKnowledgeSearch(article, searchQuery);
     });
-  }, [articles, priorityFilter, searchQuery]);
+  }, [articles, chapterFilter, priorityFilter, searchQuery]);
 
   const groupedArticles = useMemo(() => {
     const groups: { groupName: string; items: KnowledgeArticle[] }[] = [];
@@ -181,23 +193,34 @@ export function KnowledgeLibraryScreen({
     );
   }
 
-  const priorityMeta = PRIORITY_META[activeArticle.examPriority];
+  const priorityMeta =
+    activeArticle.examPriority === 'core_exam' && activeArticle.chapterId !== 'ch4'
+      ? { ...PRIORITY_META.core_exam, label: 'Trọng tâm thi' }
+      : PRIORITY_META[activeArticle.examPriority];
 
-  const tocSections = [
-    { id: 'sec-objectives', label: 'Mục tiêu' },
-    { id: 'sec-intuitive', label: 'Bản chất' },
-    { id: 'sec-formal', label: 'Định nghĩa & Công thức' },
-    ...(activeArticle.methodOrAlgorithm ? [{ id: 'sec-method', label: 'Thuật toán' }] : []),
-    ...(activeArticle.workedExamples.length > 0 ? [{ id: 'sec-examples', label: 'Ví dụ' }] : []),
-    ...(activeArticle.interactiveDemo ? [{ id: 'sec-interactive', label: 'Thử nghiệm' }] : []),
-    { id: 'sec-mistakes', label: 'Lỗi thường gặp' },
-    ...(activeArticle.examAnswerTemplate ? [{ id: 'sec-template', label: 'Mẫu trình bày' }] : []),
-    { id: 'sec-revision', label: 'Ôn nhanh' },
-    { id: 'sec-sources', label: 'Nguồn & Liên kết' },
-  ];
+  const { tocSections, headingById } = buildKnowledgeArticleSections(activeArticle);
 
   const renderTocFilterControls = () => (
     <div className="library-sidebar-controls">
+      <div className="library-priority-pills" role="group" aria-label="Lọc theo chương" style={{ marginBottom: '0.45rem' }}>
+        {[
+          { id: 'all', label: `Tất cả (${articles.length})` },
+          { id: 'ch1-2', label: 'Ch.1–2' },
+          { id: 'ch3', label: 'Ch.3' },
+          { id: 'ch4', label: 'Ch.4' },
+          { id: 'ch5', label: 'Ch.5' },
+          { id: 'ch6', label: 'Ch.6' },
+        ].map((ch) => (
+          <button
+            key={ch.id}
+            type="button"
+            className={`library-filter-pill ${chapterFilter === ch.id ? 'library-filter-pill--active' : ''}`.trim()}
+            onClick={() => setChapterFilter(ch.id)}
+          >
+            {ch.label}
+          </button>
+        ))}
+      </div>
       <div className="library-search-wrap">
         <Search size={15} className="library-search-icon" aria-hidden="true" />
         <input
@@ -272,7 +295,10 @@ export function KnowledgeLibraryScreen({
                     </span>
                     <span className="library-topic-text">
                       <span>{article.title}</span>
-                      <span className="library-topic-sub">{pMeta.shortLabel}</span>
+                      <span className="library-topic-sub">
+                        {pMeta.shortLabel}
+                        {lessonProgress?.[article.id]?.markedReadAt ? ' · Đã đọc ✓' : ''}
+                      </span>
                     </span>
                   </button>
                 );
@@ -288,9 +314,9 @@ export function KnowledgeLibraryScreen({
       <div className="library-header-bar">
         <div className="library-header-inner">
           <div style={{ minWidth: 0 }}>
-            <h1 style={{ fontSize: '1.35rem' }}>Thư viện kiến thức · Chương 4</h1>
+            <h1 style={{ fontSize: '1.35rem' }}>Thư viện kiến thức · CSDL (Ch.1–6)</h1>
             <p className="library-header-subtitle">
-              Hệ thống lý thuyết, thuật toán 1–5, ví dụ kiểm chứng bằng FD Engine và mẫu trình bày thi GK2.
+              Hệ thống lý thuyết môn Cơ sở dữ liệu (Ch.1–6), thuật toán Ch.4 kiểm chứng bằng FD Engine và ví dụ đối chiếu slide HUST.
             </p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -315,7 +341,11 @@ export function KnowledgeLibraryScreen({
                 </span>
               </Button>
             )}
-            <StatusIndicator tone="info" label={`${articles.length} chủ đề · Chương 4`} dot={false} />
+            <StatusIndicator
+              tone={totalReadCount > 0 ? 'success' : 'info'}
+              label={`Đã đọc ${totalReadCount}/${articles.length} bài`}
+              dot={false}
+            />
           </div>
         </div>
       </div>
@@ -393,9 +423,30 @@ export function KnowledgeLibraryScreen({
           >
             <p style={{ color: 'var(--text-secondary)' }}>{activeArticle.summary}</p>
 
-          {/* A. Mục tiêu & B. Cần biết trước */}
+            {activeArticle.sourceReferences.length > 0 && (
+              <DocumentReferenceGroup
+                title="Tài liệu gốc cần đọc (Bấm số trang để mở đúng slide)"
+                mode="library"
+                collapsible
+                defaultOpen
+                compact
+                items={activeArticle.sourceReferences.map((ref) => {
+                  const meta = ref.contentType ? SOURCE_TYPE_META[ref.contentType] : SOURCE_TYPE_META.slide_course;
+                  return {
+                    materialId: ref.materialId,
+                    title: ref.title,
+                    pages: ref.pages,
+                    badgeLabel: meta.label,
+                    badgeTone: meta.tone,
+                    note: ref.note,
+                  };
+                })}
+              />
+            )}
+
+          {/* Mục tiêu & Cần biết trước */}
           <section id="sec-objectives" className="library-section">
-            <div className="section-label">A. Mục tiêu học tập</div>
+            <div className="section-label">{headingById['sec-objectives']}</div>
             <ul className="library-bullet-list">
               {activeArticle.learningObjectives.map((obj, idx) => (
                 <li key={idx}>
@@ -405,11 +456,11 @@ export function KnowledgeLibraryScreen({
             </ul>
 
             {activeArticle.prerequisites.length > 0 && (
-              <div style={{ marginTop: '0.85rem' }}>
-                <div className="section-label">B. Kiến thức cần biết trước</div>
+              <div id="sec-prerequisites" style={{ marginTop: '0.85rem' }}>
+                <div className="section-label">{headingById['sec-prerequisites']}</div>
                 <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                   {activeArticle.prerequisites.map((preId) => {
-                    const pre = KNOWLEDGE_BY_ID[preId];
+                    const pre = ALL_KNOWLEDGE_BY_ID[preId];
                     if (!pre) return null;
                     return (
                       <Button
@@ -429,15 +480,15 @@ export function KnowledgeLibraryScreen({
             )}
           </section>
 
-          {/* C. Giải thích bản chất */}
+          {/* Giải thích bản chất */}
           <section id="sec-intuitive" className="library-section">
-            <div className="section-label">C. Giải thích bản chất (Trực quan)</div>
+            <div className="section-label">{headingById['sec-intuitive']}</div>
             <MathText text={activeArticle.intuitiveExplanation} />
           </section>
 
-          {/* D. Định nghĩa chính thức & Công thức */}
+          {/* Định nghĩa chính thức & Công thức */}
           <section id="sec-formal" className="library-section">
-            <div className="section-label">D. Định nghĩa chính xác & Ký hiệu</div>
+            <div className="section-label">{headingById['sec-formal']}</div>
             <MathText text={activeArticle.formalDefinition.text} />
 
             {activeArticle.formalDefinition.formulas.length > 0 && (
@@ -456,10 +507,10 @@ export function KnowledgeLibraryScreen({
             )}
           </section>
 
-          {/* E. Phương pháp / Thuật toán */}
+          {/* Phương pháp / Thuật toán */}
           {activeArticle.methodOrAlgorithm && (
             <section id="sec-method" className="library-section">
-              <div className="section-label">E. Phương pháp / Thuật toán</div>
+              <div className="section-label">{headingById['sec-method']}</div>
               <h3 style={{ marginBottom: '0.6rem' }}>{activeArticle.methodOrAlgorithm.name}</h3>
 
               {(activeArticle.methodOrAlgorithm.input ||
@@ -522,10 +573,10 @@ export function KnowledgeLibraryScreen({
             </section>
           )}
 
-          {/* F. Ví dụ minh họa từng bước */}
+          {/* Ví dụ minh họa từng bước */}
           {activeArticle.workedExamples.length > 0 && (
             <section id="sec-examples" className="library-section">
-              <div className="section-label">F. Ví dụ minh họa từng bước</div>
+              <div className="section-label">{headingById['sec-examples']}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {activeArticle.workedExamples.map((ex) => (
                   <div key={ex.id} className="library-example-box">
@@ -635,9 +686,9 @@ export function KnowledgeLibraryScreen({
                                                 whiteSpace: cIdx === 0 ? 'nowrap' : undefined,
                                                 color:
                                                   cIdx > 0 && isA
-                                                    ? 'var(--accent)'
+                                                    ? 'var(--accent-text)'
                                                     : cIdx === 0 && rowAllA
-                                                      ? 'var(--accent)'
+                                                      ? 'var(--accent-text)'
                                                       : undefined,
                                                 backgroundColor:
                                                   cIdx > 0 && rowAllA
@@ -737,9 +788,9 @@ export function KnowledgeLibraryScreen({
             </section>
           )}
 
-          {/* G. Lỗi thường gặp */}
+          {/* Lỗi thường gặp */}
           <section id="sec-mistakes" className="library-section">
-            <div className="section-label">G. Lỗi thường gặp & Cách tránh mất điểm</div>
+            <div className="section-label">{headingById['sec-mistakes']}</div>
             <ul className="library-bullet-list" style={{ color: 'var(--text-secondary)' }}>
               {activeArticle.commonMistakes.map((m, idx) => (
                 <li key={idx}>
@@ -749,10 +800,10 @@ export function KnowledgeLibraryScreen({
             </ul>
           </section>
 
-          {/* H. Mẫu trình bày trên giấy thi */}
+          {/* Mẫu trình bày trên giấy thi */}
           {activeArticle.examAnswerTemplate && (
             <section id="sec-template" className="library-section">
-              <div className="section-label">H. Mẫu trình bày bài làm trên giấy</div>
+              <div className="section-label">{headingById['sec-template']}</div>
               <div className="library-template-box">
                 <div style={{ fontWeight: 600, marginBottom: '0.45rem' }}>
                   {activeArticle.examAnswerTemplate.scenario}
@@ -773,9 +824,9 @@ export function KnowledgeLibraryScreen({
             </section>
           )}
 
-          {/* I. Tóm tắt ôn nhanh */}
+          {/* Tóm tắt ôn nhanh */}
           <section id="sec-revision" className="library-section">
-            <div className="section-label">I. Tóm tắt ôn nhanh</div>
+            <div className="section-label">{headingById['sec-revision']}</div>
             <div className="library-formula-box">
               <MathText text={activeArticle.quickRevision.definition} />
               {activeArticle.quickRevision.keyTips.length > 0 && (
@@ -790,37 +841,16 @@ export function KnowledgeLibraryScreen({
             </div>
           </section>
 
-          {/* Nguồn tham chiếu & Liên kết */}
+          {/* Phạm vi kiến thức & Luyện tập liên quan */}
           <section id="sec-sources" className="library-section">
-            <div className="section-label">Nguồn tài liệu & Phạm vi kiến thức</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              {activeArticle.sourceReferences.map((ref) => {
-                const sMeta = SOURCE_TYPE_META[ref.contentType];
-                return (
-                  <div key={ref.materialId} className="library-source-row">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-                      <StatusIndicator tone={sMeta.tone} label={sMeta.label} dot={false} />
-                      <strong>{ref.title}</strong>
-                      <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                        (Trang {ref.pages.join(', ')})
-                      </span>
-                    </div>
-                    {ref.note && (
-                      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: 3 }}>
-                        {ref.note}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            <div className="section-label">Phạm vi kiến thức & Luyện tập liên quan</div>
 
             {activeArticle.relatedTopicIds.length > 0 && (
               <div style={{ marginTop: '0.95rem' }}>
                 <div className="section-label">Chủ đề liên quan</div>
                 <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
                   {activeArticle.relatedTopicIds.map((relId) => {
-                    const rel = KNOWLEDGE_BY_ID[relId];
+                    const rel = ALL_KNOWLEDGE_BY_ID[relId];
                     if (!rel) return null;
                     return (
                       <Button
@@ -840,20 +870,24 @@ export function KnowledgeLibraryScreen({
             )}
 
             {activeArticle.relatedQuestionIds.length > 0 && (
-              <div style={{ marginTop: '0.95rem' }}>
-                <div className="section-label">J. Bài luyện tập liên quan</div>
+              <div id="sec-practice" style={{ marginTop: '0.95rem' }}>
+                <div className="section-label">{headingById['sec-practice']}</div>
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  {activeArticle.relatedQuestionIds.map((qId) => (
-                    <Button
-                      key={qId}
-                      variant="primary"
-                      size="sm"
-                      onClick={() => onOpenQuestion(qId)}
-                    >
-                      <span>Mở bài luyện tập ({qId})</span>
-                      <ArrowRight size={14} />
-                    </Button>
-                  ))}
+                  {activeArticle.relatedQuestionIds.map((qId) => {
+                    const qObj = CH4_BY_ID[qId] ?? FINAL_THEORY_BY_ID[qId];
+                    const qTitle = qObj?.title ?? 'Bài luyện tập liên quan';
+                    return (
+                      <Button
+                        key={qId}
+                        variant="accent"
+                        size="sm"
+                        onClick={() => onOpenQuestion(qId)}
+                      >
+                        <span>{qTitle}</span>
+                        <ArrowRight size={14} />
+                      </Button>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -895,7 +929,7 @@ export function KnowledgeLibraryScreen({
       <Drawer
         open={mobileTocOpen}
         onClose={() => setMobileTocOpen(false)}
-        title="Mục lục Chương 4"
+        title="Mục lục Thư viện Kiến thức"
         subtitle={`${articles.length} chủ đề · Chọn bài học`}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>

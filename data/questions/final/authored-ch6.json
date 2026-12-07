@@ -1,0 +1,1400 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-01",
+    "chapterId": "ch6",
+    "topic": "Lưu trữ — Heap vs Sorted vs Hash",
+    "type": "single_choice",
+    "prompt": "Trong tổ chức tệp vật lý, loại tổ chức tệp nào cho phép **chèn bản ghi mới nhanh nhất** (chỉ ghi nối vào trang cuối cùng), nhưng tìm kiếm theo điều kiện bất kỳ phải quét tuần tự toàn bộ tệp?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tệp đống (Heap File / Unordered File)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tệp có thứ tự (Sorted / Sequential File)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tệp chỉ mục B+Tree"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tệp băm tĩnh (Static Hash File)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Bản ghi không cần sắp xếp theo khóa khi chèn.",
+      "level2": "Heap file lưu bản ghi theo thứ tự chèn.",
+      "solution": "**Tệp đống (Heap File)** chèn bản ghi mới rất nhanh (O(1) vào trang cuối còn chỗ) vì không duy trì thứ tự, nhưng tìm kiếm đòi hỏi quét tuyến tính."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-02",
+    "chapterId": "ch6",
+    "topic": "Chỉ mục — Dense vs Sparse",
+    "type": "single_choice",
+    "prompt": "Sự khác biệt chính xác giữa **Chỉ mục dày đặc (Dense Index)** và **Chỉ mục thưa (Sparse Index)** là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Dense Index có một mục chỉ mục cho mỗi bản ghi dữ liệu; Sparse Index chỉ có một mục cho mỗi khối (block) dữ liệu"
+      },
+      {
+        "id": "opt-b",
+        "text": "Sparse Index bắt buộc phải lớn hơn Dense Index về dung lượng"
+      },
+      {
+        "id": "opt-c",
+        "text": "Sparse Index áp dụng được cho cả tệp dữ liệu chưa sắp xếp (Heap File)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Dense Index không thể dùng cho khóa chính"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Sparse Index chỉ lưu khóa đầu tiên của mỗi block, nên dữ liệu gốc phải được sắp xếp theo khóa đó.",
+      "level2": "Dense Index trỏ tới từng bản ghi nên tốn nhiều dung lượng hơn nhưng áp dụng được cả khi tệp không sắp xếp.",
+      "solution": "**Dense Index** lưu con trỏ cho mọi bản ghi, còn **Sparse Index** chỉ lưu một mục đại diện cho mỗi block (yêu cầu tệp dữ liệu đã sắp xếp theo khóa chỉ mục)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-03",
+    "chapterId": "ch6",
+    "topic": "B+Tree — Cấu trúc nút",
+    "type": "numeric_answer",
+    "prompt": "Một nút trong của cây **B+Tree** có bậc $m = 5$ (tối đa $5$ con trỏ con). Số khóa tối đa có thể chứa trong một nút đó là bao nhiêu?",
+    "answer": {
+      "value": 4,
+      "tolerance": 0,
+      "unit": "khóa"
+    },
+    "hints": {
+      "level1": "Một nút có tối đa $m$ con trỏ con thì chứa tối đa $m - 1$ giá trị khóa.",
+      "level2": "$5 - 1 = 4$.",
+      "solution": "Trong B+Tree bậc $m$, mỗi nút có tối đa $m$ con trỏ nhánh con và **$m - 1$ khóa**. Với $m = 5$, số khóa tối đa là $5 - 1 = 4$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-04",
+    "chapterId": "ch6",
+    "topic": "Chỉ mục — Hash vs B+Tree",
+    "type": "single_choice",
+    "prompt": "Loại chỉ mục nào phù hợp nhất cho truy vấn tìm kiếm theo **khoảng giá trị** (ví dụ `WHERE Luong BETWEEN 1000 AND 2000`)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Chỉ mục B+Tree"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ mục Băm (Hash Index)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không loại chỉ mục nào hỗ trợ truy vấn khoảng"
+      },
+      {
+        "id": "opt-d",
+        "text": "Heap File không có chỉ mục"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Hàm băm phân tán ngẫu nhiên các khóa nên không bảo toàn thứ tự.",
+      "level2": "Các nút lá của B+Tree được sắp xếp tăng dần và nối với nhau thành danh sách liên kết.",
+      "solution": "**B+Tree** lưu khóa có thứ tự và các nút lá liên kết tuần tự nhau, rất hiệu quả cho cả tìm kiếm bằng (`=`) và tìm kiếm khoảng (`BETWEEN`, `>`, `<`). Hash Index chỉ tốt cho tìm kiếm bằng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-05",
+    "chapterId": "ch6",
+    "topic": "Giao dịch — Tính chất ACID",
+    "type": "multiple_choice",
+    "prompt": "Chọn TẤT CẢ các cặp tính chất **ACID** và cơ chế/ý nghĩa tương ứng ĐÚNG:",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "**Atomicity (Nguyên tố)**: Giao dịch hoặc thực hiện toàn bộ, hoặc hủy bỏ hoàn toàn (all-or-nothing)"
+      },
+      {
+        "id": "opt-b",
+        "text": "**Durability (Bền vững)**: Dữ liệu của giao dịch đã `COMMIT` không bị mất ngay cả khi hệ thống sập nguồn"
+      },
+      {
+        "id": "opt-c",
+        "text": "**Isolation (Cô lập)**: Các giao dịch chạy đồng thời không nhìn thấy trạng thái trung gian sai lệch của nhau"
+      },
+      {
+        "id": "opt-d",
+        "text": "**Consistency (Nhất quán)**: Cho phép giao dịch vi phạm ràng buộc khóa chính miễn là chạy nhanh"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-c"
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra định nghĩa 4 chữ cái A-C-I-D.",
+      "level2": "Consistency yêu cầu CSDL chuyển từ trạng thái hợp lệ này sang trạng thái hợp lệ khác (không vi phạm ràng buộc).",
+      "solution": "Atomicity (all-or-nothing), Durability (bền vững sau COMMIT) và Isolation (cô lập khi chạy đồng thời) đều đúng. Consistency bắt buộc bảo toàn mọi ràng buộc toàn vẹn, không bao giờ cho phép vi phạm khóa chính."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-transactions-recovery"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-06",
+    "chapterId": "ch6",
+    "topic": "Dị thường đồng thời (Concurrency Anomalies)",
+    "type": "single_choice",
+    "prompt": "Giao dịch $T_1$ đọc một dòng dữ liệu (giá trị `X = 100`). Trong lúc $T_1$ chưa kết thúc, $T_2$ cập nhật `X = 200` và `COMMIT`. Sau đó $T_1$ đọc lại `X` một lần nữa và nhận được `200` (khác lần đầu). Hiện tượng này là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Unrepeatable Read (Đọc không lặp lại)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Dirty Read (Đọc dữ liệu bẩn)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Lost Update (Mất cập nhật)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Phantom Read (Đọc bóng ma)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "$T_2$ đã `COMMIT` trước khi $T_1$ đọc lại, nên đây không phải Dirty Read.",
+      "level2": "Cùng một dòng dữ liệu được đọc 2 lần trong $T_1$ nhưng cho 2 giá trị khác nhau.",
+      "solution": "Vì $T_2$ đã `COMMIT` nên $T_1$ không đọc dữ liệu bẩn; việc đọc lại cùng một dòng nhưng nhận giá trị khác là **Unrepeatable Read**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-transactions-recovery"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-07",
+    "chapterId": "ch6",
+    "topic": "Đồ thị phụ thuộc (Precedence Graph)",
+    "type": "single_choice",
+    "prompt": "Xét lịch biểu $S$: $R_1(A), W_2(A), R_2(B), W_1(B)$. Kết luận nào sau đây ĐÚNG về tính khả tuần tự xung đột (Conflict-Serializability) của $S$?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$S$ KHÔNG khả tuần tự xung đột vì đồ thị phụ thuộc có chu trình $T_1 \\to T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$S$ khả tuần tự xung đột và tương đương lịch tuần tự $T_1 \\to T_2$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$S$ khả tuần tự xung đột và tương đương lịch tuần tự $T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Đồ thị phụ thuộc không có cạnh nào"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tìm các cặp thao tác xung đột trên $A$ và trên $B$.",
+      "level2": "Trên $A$: $R_1(A)$ trước $W_2(A) \\Rightarrow T_1 \\to T_2$. Trên $B$: $R_2(B)$ trước $W_1(B) \\Rightarrow T_2 \\to T_1$.",
+      "solution": "Đồ thị phụ thuộc có cả cung $T_1 \\to T_2$ (do xung đột trên $A$) và $T_2 \\to T_1$ (do xung đột trên $B$), tạo thành **chu trình** nên $S$ **không** khả tuần tự xung đột."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng bằng đồ thị phụ thuộc."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-08",
+    "chapterId": "ch6",
+    "topic": "Đồ thị phụ thuộc — Lịch khả tuần tự",
+    "type": "single_choice",
+    "prompt": "Xét lịch biểu $S$: $R_1(X), W_1(X), R_2(X), R_1(Y), W_2(Y)$. Lịch biểu $S$ tương đương xung đột với lịch tuần tự nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$T_1 \\to T_2$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không khả tuần tự xung đột"
+      },
+      {
+        "id": "opt-d",
+        "text": "Cả $T_1 \\to T_2$ và $T_2 \\to T_1$ đều sai"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra các cặp xung đột trên $X$ và $Y$.",
+      "level2": "Trên $X$: $W_1(X)$ trước $R_2(X) \\Rightarrow T_1 \\to T_2$. Trên $Y$: $R_1(Y)$ trước $W_2(Y) \\Rightarrow T_1 \\to T_2$.",
+      "solution": "Mọi cung xung đột đều có hướng $T_1 \\to T_2$ và không có chu trình. Vậy $S$ khả tuần tự xung đột và tương đương với **$T_1 \\to T_2$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng bằng đồ thị phụ thuộc."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-09",
+    "chapterId": "ch6",
+    "topic": "Khóa 2 pha (2PL) & Deadlock",
+    "type": "single_choice",
+    "prompt": "Phát biểu nào sau đây ĐÚNG về **Giao thức khóa 2 pha (Two-Phase Locking — 2PL)**?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Bảo đảm mọi lịch biểu hợp lệ đều khả tuần tự xung đột, nhưng vẫn có thể xảy ra Deadlock"
+      },
+      {
+        "id": "opt-b",
+        "text": "Loại bỏ hoàn toàn khả năng xảy ra Deadlock"
+      },
+      {
+        "id": "opt-c",
+        "text": "Cho phép giao dịch xin thêm khóa mới sau khi đã nhả một khóa bất kỳ"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ sử dụng khóa đọc (`LS`), không bao giờ dùng khóa ghi (`LX`)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "2PL gồm 2 pha: Growing (chỉ xin khóa) và Shrinking (chỉ nhả khóa).",
+      "level2": "Nếu $T_1$ giữ $A$ xin $B$, $T_2$ giữ $B$ xin $A$ thì cả hai đều đang ở pha Growing nhưng vẫn bị kẹt (Deadlock).",
+      "solution": "2PL bảo đảm tính **khả tuần tự xung đột**, nhưng **không** tự ngăn được Deadlock (cần cơ chế phát hiện/phá vỡ hoặc phòng tránh Deadlock riêng)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-10",
+    "chapterId": "ch6",
+    "topic": "Mức cô lập SQL — So sánh dị thường",
+    "type": "single_choice",
+    "prompt": "Trong chuẩn ANSI SQL, mức cô lập nào ngăn chặn được `Dirty Read` nhưng **vẫn có thể xảy ra** `Unrepeatable Read` và `Phantom Read`?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`READ COMMITTED`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`READ UNCOMMITTED`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`REPEATABLE READ`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`SERIALIZABLE`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`READ UNCOMMITTED` không ngăn được cả `Dirty Read`.",
+      "level2": "`REPEATABLE READ` ngăn được cả `Dirty Read` và `Unrepeatable Read`.",
+      "solution": "`READ COMMITTED` chỉ cho phép đọc dữ liệu đã xác nhận (ngăn `Dirty Read`), nhưng không giữ khóa đọc đến cuối giao dịch nên vẫn gặp `Unrepeatable Read` và `Phantom Read`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery",
+      "k-ch6-concurrency-schedules"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-transactions-recovery"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-11",
+    "chapterId": "ch6",
+    "topic": "Phục hồi dữ liệu — Undo/Redo & Checkpoint",
+    "type": "structured_answer",
+    "prompt": "Cho đoạn nhật ký (Log) theo thứ tự thời gian:\n1. `<START T1>`\n2. `<T1, A, 10, 20>`\n3. `<COMMIT T1>`\n4. `<START T2>`\n5. `<CHECKPOINT (T2)>`\n6. `<T2, B, 50, 80>`\n7. `<START T3>`\n8. `<COMMIT T2>`\n9. `<T3, C, 5, 15>`\n*(Hệ thống mất điện ngay sau bước 9)*. Hãy xác định giao dịch nào cần **Bỏ qua**, **REDO**, và **UNDO**.",
+    "answer": {
+      "referenceAnswer": "Bỏ qua T1 (đã COMMIT trước CHECKPOINT); REDO T2 (đã COMMIT sau CHECKPOINT); UNDO T3 (chưa COMMIT khi mất điện, khôi phục C = 5).",
+      "rubric": [
+        "Xác định đúng T1 đã COMMIT trước CHECKPOINT nên không cần xử lý lại.",
+        "Xác định đúng T2 cần REDO (B = 80).",
+        "Xác định đúng T3 chưa COMMIT nên cần UNDO (C = 5)."
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra vị trí `<COMMIT>` của từng giao dịch so với `<CHECKPOINT>` và thời điểm sập nguồn.",
+      "level2": "$T_1$ commit trước checkpoint; $T_2$ commit sau checkpoint; $T_3$ chưa commit.",
+      "solution": "- **$T_1$**: Đã `<COMMIT T1>` trước `<CHECKPOINT>`, dữ liệu đã ghi xuống đĩa $\\Rightarrow$ **Bỏ qua**.\n- **$T_2$**: Đang chạy tại checkpoint và đã `<COMMIT T2>` sau checkpoint $\\Rightarrow$ **REDO** ($B = 80$).\n- **$T_3$**: Chưa `<COMMIT>` lúc mất điện $\\Rightarrow$ **UNDO** ($C = 5$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-logging-checkpoint"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-logging-checkpoint"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập cho Self-Check."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-12",
+    "chapterId": "ch6",
+    "topic": "Bảo mật — Thu hồi quyền (REVOKE CASCADE)",
+    "type": "single_choice",
+    "prompt": "Giả sử `Admin` cấp quyền `SELECT` trên bảng `SinhVien` cho `UserA` với `WITH GRANT OPTION`, sau đó `UserA` cấp tiếp quyền đó cho `UserB`. Khi `Admin` chạy `REVOKE SELECT ON SinhVien FROM UserA CASCADE;`, điều gì xảy ra?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Cả `UserA` và `UserB` đều bị thu hồi quyền `SELECT` (nếu `UserB` không được cấp từ nguồn độc lập khác)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ `UserA` mất quyền, `UserB` vẫn giữ nguyên quyền"
+      },
+      {
+        "id": "opt-c",
+        "text": "Hệ thống báo lỗi từ chối thu hồi quyền của `UserA`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Bảng `SinhVien` bị xóa khỏi cơ sở dữ liệu"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`CASCADE` trong `REVOKE` lan truyền việc thu hồi quyền theo cây cấp phát.",
+      "level2": "Ngược với `CASCADE`, `RESTRICT` sẽ từ chối lệnh `REVOKE` nếu quyền đó đã được cấp tiếp cho người khác.",
+      "solution": "Tùy chọn `CASCADE` khiến DBMS **thu hồi dây chuyền** quyền của `UserA` và mọi quyền phụ thuộc mà `UserA` đã cấp tiếp cho `UserB`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-it3090-13s",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-security-views"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-13",
+    "chapterId": "ch6",
+    "topic": "Khung nhìn (View)",
+    "type": "single_choice",
+    "prompt": "Phát biểu nào sau đây ĐÚNG về **Khung nhìn ảo (Virtual View)** trong SQL?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Lưu định nghĩa câu truy vấn `SELECT`, không lưu dữ liệu vật lý riêng (trừ Materialized View)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Luôn cho phép `INSERT`, `UPDATE`, `DELETE` bất kể có chứa `GROUP BY` hay `DISTINCT`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tự động sao chép toàn bộ dữ liệu bảng gốc sang một bảng vật lý mới"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không thể dùng trong mệnh đề `FROM` của một câu truy vấn khác"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "View chuẩn chỉ là một truy vấn được đặt tên.",
+      "level2": "View có `GROUP BY`, `DISTINCT`, hàm gộp hoặc `JOIN` phức tạp thường không cập nhật trực tiếp được.",
+      "solution": "Virtual View chỉ lưu **định nghĩa truy vấn**, dữ liệu được tính động từ bảng cơ sở khi truy vấn View."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-13s",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-security-views"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-14",
+    "chapterId": "ch6",
+    "topic": "Toàn vẹn — Trigger (ECA)",
+    "type": "short_answer",
+    "prompt": "Mô hình hoạt động của Trigger trong cơ sở dữ liệu gồm 3 thành phần **ECA**. Chữ **E** trong ECA là viết tắt của từ tiếng Anh nào?",
+    "answer": {
+      "acceptedAnswers": [
+        "Event"
+      ],
+      "caseSensitive": false
+    },
+    "hints": {
+      "level1": "E = Sự kiện (`INSERT`, `UPDATE`, `DELETE`), C = Điều kiện (`Condition`), A = Hành động (`Action`).",
+      "level2": "Từ tiếng Anh nghĩa là 'Sự kiện'.",
+      "solution": "Mô hình **ECA** viết tắt của **Event** (Sự kiện) – **Condition** (Điều kiện) – **Action** (Hành động)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-integrity-triggers"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-integrity-triggers"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Không lộ đáp án trong prompt."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-15",
+    "chapterId": "ch6",
+    "topic": "Trạng thái giao dịch",
+    "type": "single_choice",
+    "prompt": "Ngay sau khi giao dịch thực hiện xong câu lệnh cuối cùng nhưng chưa hoàn tất việc ghi nhật ký/dữ liệu ra đĩa để xác nhận bền vững, giao dịch đang ở trạng thái nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Partially Committed"
+      },
+      {
+        "id": "opt-b",
+        "text": "Active"
+      },
+      {
+        "id": "opt-c",
+        "text": "Committed"
+      },
+      {
+        "id": "opt-d",
+        "text": "Aborted"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Trạng thái trung gian giữa `Active` và `Committed`.",
+      "level2": "Nếu bước ghi xác nhận thành công mới chuyển sang `Committed`, nếu lỗi sẽ chuyển sang `Failed`.",
+      "solution": "Sau khi chạy xong lệnh cuối cùng, giao dịch vào trạng thái **`Partially Committed`** trước khi được xác nhận hẳn sang `Committed`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-logging-checkpoint",
+      "k-ch6-transactions-recovery"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-logging-checkpoint"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-16",
+    "chapterId": "ch6",
+    "topic": "Tổ chức tệp băm (Hash File)",
+    "type": "numeric_answer",
+    "prompt": "Một tệp băm tĩnh có $B = 10$ bucket (đánh số $0..9$) với hàm băm $h(k) = k \\bmod 10$. Khóa $k = 247$ sẽ được ánh xạ vào bucket số mấy?",
+    "answer": {
+      "value": 7,
+      "tolerance": 0,
+      "unit": "bucket"
+    },
+    "hints": {
+      "level1": "Tính phần dư của $247$ khi chia cho $10$.",
+      "level2": "$247 \\bmod 10 = 7$.",
+      "solution": "Áp dụng hàm băm $h(247) = 247 \\bmod 10 = 7$, nên bản ghi được đặt vào **bucket 7**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-17",
+    "chapterId": "ch6",
+    "topic": "Toàn vẹn — CHECK vs Trigger",
+    "type": "single_choice",
+    "prompt": "Ràng buộc nào nên dùng khi muốn kiểm tra giá trị của **một cột trong chính dòng đang chèn/sửa** (ví dụ `Diem >= 0 AND Diem <= 10`)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Ràng buộc `CHECK` trên bảng"
+      },
+      {
+        "id": "opt-b",
+        "text": "Trigger `AFTER DELETE`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Lệnh `GRANT SELECT`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ mục `UNIQUE`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Không nên dùng Trigger cho những ràng buộc miền giá trị đơn giản mà `CHECK` đã hỗ trợ.",
+      "level2": "`CHECK (Diem BETWEEN 0 AND 10)`.",
+      "solution": "Ràng buộc **`CHECK`** là cách chuẩn, gọn và tối ưu nhất để kiểm tra điều kiện trên các cột của cùng một dòng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-integrity-triggers"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-integrity-triggers"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-18",
+    "chapterId": "ch6",
+    "topic": "Lưu trữ — Clustered vs Non-Clustered Index",
+    "type": "single_choice",
+    "prompt": "Một bảng dữ liệu vật lý có thể có tối đa bao nhiêu **Clustered Index** (chỉ mục gom cụm quyết định thứ tự lưu trữ vật lý của các bản ghi)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tối đa 1"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tối đa 2"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không giới hạn"
+      },
+      {
+        "id": "opt-d",
+        "text": "Bằng số lượng cột của bảng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Các bản ghi vật lý trên đĩa chỉ có thể được sắp xếp theo một thứ tự duy nhất.",
+      "level2": "Non-Clustered Index có thể tạo nhiều cái, còn Clustered Index chỉ có 1.",
+      "solution": "Vì dữ liệu vật lý của một bảng chỉ có thể sắp xếp theo một thứ tự duy nhất trên đĩa, mỗi bảng chỉ có **tối đa 1 Clustered Index**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-19",
+    "chapterId": "ch6",
+    "topic": "Tệp băm — Khối tràn (Overflow Block)",
+    "type": "numeric_answer",
+    "prompt": "Một tệp băm tĩnh có $4$ bucket ($0, 1, 2, 3$), mỗi bucket chứa tối đa $2$ bản ghi (nếu đầy sẽ tạo thêm khối tràn). Với hàm băm $h(k) = k \\bmod 4$, khi chèn lần lượt các khóa $\\{4, 8, 12, 5, 9, 1\\}$, cần tạo thêm bao nhiêu **khối tràn (overflow block)**?",
+    "answer": {
+      "value": 2,
+      "tolerance": 0,
+      "unit": "khối tràn"
+    },
+    "hints": {
+      "level1": "Tính $k \\bmod 4$ cho từng khóa: `{4, 8, 12}` vào bucket 0; `{5, 9, 1}` vào bucket 1.",
+      "level2": "Mỗi bucket chứa tối đa 2 bản ghi, nên phần tử thứ 3 ở bucket 0 và bucket 1 phải sang khối tràn.",
+      "solution": "Bucket 0 nhận `4, 8` (đầy) và `12` → cần **1 khối tràn**. Bucket 1 nhận `5, 9` (đầy) và `1` → cần **1 khối tràn**. Tổng cộng cần **2 khối tràn**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-20",
+    "chapterId": "ch6",
+    "topic": "B+Tree — Số khóa tối thiểu ở nút trong",
+    "type": "numeric_answer",
+    "prompt": "Một cây **B+Tree** có bậc $m = 6$ (mỗi nút có tối đa $6$ con trỏ con). Một nút trong **không phải nút gốc** phải chứa **tối thiểu** bao nhiêu khóa?",
+    "answer": {
+      "value": 2,
+      "tolerance": 0,
+      "unit": "khóa"
+    },
+    "hints": {
+      "level1": "Nút trong khác gốc có tối thiểu $\\lceil m/2 \\rceil$ con trỏ con.",
+      "level2": "Số khóa tối thiểu bằng số con trỏ con tối thiểu trừ 1: $\\lceil 6/2 \\rceil - 1 = 3 - 1$.",
+      "solution": "Với B+Tree bậc $m=6$, mỗi nút trong (khác gốc) có tối thiểu $\\lceil 6/2 \\rceil = 3$ con trỏ con, tương ứng tối thiểu $3 - 1 = 2$ khóa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-21",
+    "chapterId": "ch6",
+    "topic": "Chỉ mục — Tính số block chỉ mục",
+    "type": "numeric_answer",
+    "prompt": "Một tệp dữ liệu có thứ tự gồm $100$ block, mỗi block chứa $10$ bản ghi ($1.000$ bản ghi). Nếu mỗi block chỉ mục chứa được $50$ mục `(khóa, con trỏ)`, thì một **Chỉ mục thưa (Sparse Index)** 1 cấp cần bao nhiêu block?",
+    "answer": {
+      "value": 2,
+      "tolerance": 0,
+      "unit": "block"
+    },
+    "hints": {
+      "level1": "Sparse Index chỉ có 1 mục cho mỗi block dữ liệu ($100$ mục).",
+      "level2": "$\\lceil 100 / 50 \\rceil$.",
+      "solution": "Sparse Index có $100$ mục (1 mục/block dữ liệu). Mỗi block chỉ mục chứa $50$ mục, nên cần $\\lceil 100 / 50 \\rceil = 2$ block."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-22",
+    "chapterId": "ch6",
+    "topic": "Đồ thị phụ thuộc 3 giao dịch (Không chu trình)",
+    "type": "single_choice",
+    "prompt": "Xét lịch biểu $S$ gồm 3 giao dịch: $W_1(A), R_2(A), W_2(B), R_3(B), W_3(C)$. Thứ tự tuần tự tương đương của $S$ là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$T_1 \\to T_2 \\to T_3$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$T_3 \\to T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$T_2 \\to T_1 \\to T_3$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không khả tuần tự xung đột"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tìm các cung xung đột trên $A$ và $B$.",
+      "level2": "Trên $A$: $W_1(A) \\to R_2(A)$ ($T_1 \\to T_2$). Trên $B$: $W_2(B) \\to R_3(B)$ ($T_2 \\to T_3$).",
+      "solution": "Đồ thị phụ thuộc chỉ có các cung $T_1 \\to T_2 \\to T_3$ (không chu trình), nên $S$ tương đương tuần tự với **$T_1 \\to T_2 \\to T_3$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-23",
+    "chapterId": "ch6",
+    "topic": "Đồ thị phụ thuộc 3 giao dịch (Có chu trình)",
+    "type": "single_choice",
+    "prompt": "Xét lịch biểu $S$: $R_1(A), W_2(A), R_2(B), W_3(B), R_3(C), W_1(C)$. Kết luận nào ĐÚNG?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$S$ không khả tuần tự xung đột vì có chu trình $T_1 \\to T_2 \\to T_3 \\to T_1$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$S$ tương đương tuần tự $T_1 \\to T_2 \\to T_3$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$S$ tương đương tuần tự $T_3 \\to T_2 \\to T_1$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Các thao tác trên $A, B, C$ không gây xung đột"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra xung đột trên $A, B, C$.",
+      "level2": "Trên $A$: $T_1 \\to T_2$; trên $B$: $T_2 \\to T_3$; trên $C$: $T_3 \\to T_1$.",
+      "solution": "Đồ thị phụ thuộc tạo thành chu trình 3 đỉnh $T_1 \\to T_2 \\to T_3 \\to T_1$, nên $S$ **không khả tuần tự xung đột**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-24",
+    "chapterId": "ch6",
+    "topic": "Strict 2PL & Cascading Rollback",
+    "type": "single_choice",
+    "prompt": "Giao thức **Strict 2PL (Khóa 2 pha chặt)** bổ sung điều kiện nào so với Basic 2PL để tránh hiện tượng **cuộn ngược dây chuyền (Cascading Rollback)**?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Giữ toàn bộ khóa ghi (`LX`) cho đến khi giao dịch `COMMIT` hoặc `ABORT`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Nhả khóa `LX` ngay sau khi vừa ghi xong"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không cho phép dùng khóa đọc (`LS`)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tự động hủy mọi giao dịch chạy quá 1 giây"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Vấn đề xảy ra khi $T_2$ đọc dữ liệu mà $T_1$ đã ghi nhưng $T_1$ chưa `COMMIT`.",
+      "level2": "Giữ khóa ghi (`LX`) cho đến khi giao dịch `COMMIT` hoặc `ABORT`.",
+      "solution": "**Strict 2PL** yêu cầu giữ mọi **khóa độc quyền (`LX`)** cho đến khi giao dịch kết thúc (`COMMIT` hoặc `ABORT`), ngăn không cho giao dịch khác đọc dữ liệu chưa xác nhận."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-25",
+    "chapterId": "ch6",
+    "topic": "Deadlock & Wait-For Graph",
+    "type": "single_choice",
+    "prompt": "Trong kỹ thuật phát hiện Deadlock bằng **đồ thị chờ đợi (Wait-For Graph)**, hệ thống kết luận có Deadlock xảy ra khi nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Đồ thị Wait-For Graph xuất hiện chu trình"
+      },
+      {
+        "id": "opt-b",
+        "text": "Có ít nhất 2 giao dịch cùng xin khóa đọc `LS` trên một mục dữ liệu"
+      },
+      {
+        "id": "opt-c",
+        "text": "Đồ thị không có cạnh nào"
+      },
+      {
+        "id": "opt-d",
+        "text": "Một giao dịch vừa thực hiện `COMMIT`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Cung $T_i \\to T_j$ nghĩa là $T_i$ đang chờ khóa mà $T_j$ đang giữ.",
+      "level2": "Nếu $T_1$ chờ $T_2$ và $T_2$ chờ $T_1$, đồ thị xuất hiện chu trình.",
+      "solution": "Deadlock xảy ra khi và chỉ khi **Wait-For Graph xuất hiện chu trình** (một tập giao dịch chờ đợi vòng tròn lẫn nhau)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-concurrency-schedules"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-concurrency-schedules"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-26",
+    "chapterId": "ch6",
+    "topic": "Write-Ahead Logging (WAL)",
+    "type": "single_choice",
+    "prompt": "Nguyên tắc **Write-Ahead Logging (WAL)** trong phục hồi dữ liệu yêu cầu điều gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phải ghi bản ghi nhật ký xuống đĩa trước khi ghi trang dữ liệu đã sửa xuống đĩa"
+      },
+      {
+        "id": "opt-b",
+        "text": "Ghi trang dữ liệu xuống đĩa trước rồi mới ghi nhật ký"
+      },
+      {
+        "id": "opt-c",
+        "text": "Chỉ ghi nhật ký sau khi hệ thống khởi động lại"
+      },
+      {
+        "id": "opt-d",
+        "text": "Xóa toàn bộ nhật ký trước khi `COMMIT`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phải ghi nhật ký trước khi ghi dữ liệu thật xuống đĩa.",
+      "level2": "Nếu mất điện sau khi ghi trang dữ liệu mà chưa có log, hệ thống không thể Undo.",
+      "solution": "WAL bắt buộc **bản ghi nhật ký (log record)** phải được ghi an toàn xuống đĩa **trước** khi trang dữ liệu tương ứng được ghi xuống đĩa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-logging-checkpoint"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-logging-checkpoint"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-27",
+    "chapterId": "ch6",
+    "topic": "View với WITH CHECK OPTION",
+    "type": "single_choice",
+    "prompt": "Khi tạo khung nhìn `CREATE VIEW SV_CNTT AS SELECT * FROM SinhVien WHERE MaKhoa = 'CNTT' WITH CHECK OPTION;`, tác dụng của `WITH CHECK OPTION` là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Từ chối các lệnh `INSERT`/`UPDATE` qua View nếu bản ghi mới không thỏa mãn điều kiện `MaKhoa = 'CNTT'`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Cho phép xóa toàn bộ bảng `SinhVien` qua View"
+      },
+      {
+        "id": "opt-c",
+        "text": "Biến View thành bảng vật lý (Materialized View)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tự động cấp quyền `SELECT` cho mọi người dùng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Ngăn không cho chèn hoặc sửa dòng qua View làm dòng đó rơi ra ngoài điều kiện của View.",
+      "level2": "Ví dụ `INSERT` một sinh viên `MaKhoa = 'Dien'` qua `SV_CNTT` sẽ bị từ chối.",
+      "solution": "`WITH CHECK OPTION` kiểm tra mọi thao tác `INSERT`/`UPDATE` thực hiện qua View phải thỏa mãn điều kiện `WHERE` (`MaKhoa = 'CNTT'`), nếu không sẽ từ chối."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-it3090-13s",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-security-views"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-28",
+    "chapterId": "ch6",
+    "topic": "Phục hồi đa giao dịch với Checkpoint (Tự luận)",
+    "type": "structured_answer",
+    "contentRevision": 2,
+    "prompt": "Cho nhật ký Undo/Redo: `<START T1>`, `<T1, A, 1, 2>`, `<COMMIT T1>`, `<START T2>`, `<T2, B, 5, 9>`, `<START CKPT (T2)>`, `<START T3>`, `<T3, C, 10, 20>`, `<END CKPT>`, `<COMMIT T2>`, `<START T4>`, `<T4, D, 7, 8>` rồi hệ thống mất điện. Hãy xác định giao dịch nào cần **Bỏ qua**, **REDO**, và **UNDO**.",
+    "answer": {
+      "referenceAnswer": "Bỏ qua T1 (đã COMMIT trước CKPT); REDO T2 (đã COMMIT sau END CKPT); UNDO T3 và T4 (chưa COMMIT khi mất điện, khôi phục C=10, D=7).",
+      "rubric": [
+        "Bỏ qua T1.",
+        "REDO T2.",
+        "UNDO T3 và T4."
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra trạng thái COMMIT của $T_1, T_2, T_3, T_4$ so với `<START CKPT>`, `<END CKPT>` và thời điểm sập nguồn.",
+      "level2": "$T_1$ đã commit trước `<START CKPT>`; $T_2$ commit sau `<END CKPT>`; $T_3, T_4$ chưa commit.",
+      "solution": "- **$T_1$**: Đã `<COMMIT T1>` trước `<START CKPT (T2)>`, dữ liệu đã ghi xuống đĩa $\\Rightarrow$ **Bỏ qua**.\n- **$T_2$**: Đã `<COMMIT T2>` sau `<END CKPT>` $\\Rightarrow$ **REDO** ($B = 9$).\n- **$T_3, T_4$**: Chưa commit khi mất điện $\\Rightarrow$ **UNDO** ($D = 7, C = 10$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-logging-checkpoint"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-logging-checkpoint"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  }
+]

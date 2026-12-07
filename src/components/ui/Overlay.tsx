@@ -70,6 +70,14 @@ interface DrawerProps {
   subtitle?: string;
   children: ReactNode;
   footer?: ReactNode;
+  width?: number;
+  resizable?: boolean;
+  minWidth?: number;
+  maxWidth?: number;
+  dragging?: boolean;
+  onResizePointerDown?: (e: React.PointerEvent<HTMLButtonElement>) => void;
+  onResizeKeyDown?: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
+  onResizeReset?: () => void;
 }
 
 export function Drawer({
@@ -79,6 +87,14 @@ export function Drawer({
   subtitle,
   children,
   footer,
+  width,
+  resizable = false,
+  minWidth = 300,
+  maxWidth = 760,
+  dragging = false,
+  onResizePointerDown,
+  onResizeKeyDown,
+  onResizeReset,
 }: DrawerProps) {
   const drawerRef = useRef<HTMLElement>(null);
 
@@ -108,7 +124,28 @@ export function Drawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <aside ref={drawerRef} tabIndex={-1} className="ui-drawer">
+      <aside
+        ref={drawerRef}
+        tabIndex={-1}
+        className="ui-drawer"
+        style={resizable && width ? { width: `${width}px`, maxWidth: '94vw' } : undefined}
+      >
+        {resizable && (
+          <button
+            type="button"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Kéo để thay đổi chiều rộng ngăn kiến thức"
+            aria-valuemin={minWidth}
+            aria-valuemax={maxWidth}
+            aria-valuenow={width}
+            className={`ui-drawer-resize-handle ${dragging ? 'ui-drawer-resize-handle--dragging' : ''}`.trim()}
+            onPointerDown={onResizePointerDown}
+            onKeyDown={onResizeKeyDown}
+            onDoubleClick={onResizeReset}
+            title="Kéo hoặc dùng mũi tên Trái/Phải để chỉnh độ rộng (nhấp đúp để đặt lại)"
+          />
+        )}
         <div className="ui-drawer-header">
           <div>
             {subtitle && (

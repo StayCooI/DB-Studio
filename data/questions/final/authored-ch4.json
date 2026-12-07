@@ -1,0 +1,1027 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-01",
+    "chapterId": "ch4",
+    "topic": "Hệ tiên đề Armstrong",
+    "type": "multiple_choice",
+    "prompt": "Chọn TẤT CẢ các quy tắc suy dẫn **HỢP LỆ** đối với phụ thuộc hàm (PTH):",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phản xạ (Reflexivity): Nếu $Y \\subseteq X$ thì $X \\to Y$"
+      },
+      {
+        "id": "opt-b",
+        "text": "Bắc cầu (Transitivity): Nếu $X \\to Y$ và $Y \\to Z$ thì $X \\to Z$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tách vế trái (Left Decomposition): Nếu $XY \\to Z$ thì $X \\to Z$ và $Y \\to Z$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tách vế phải (Right Decomposition): Nếu $X \\to YZ$ thì $X \\to Y$ và $X \\to Z$"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-d"
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra 3 tiên đề Armstrong (Phản xạ, Tăng trưởng, Bắc cầu) và các luật dẫn xuất hợp lệ.",
+      "level2": "Không được phép tách vế trái: từ $(MaSV, MaMH) \\to Diem$ KHÔNG suy ra $MaSV \\to Diem$.",
+      "solution": "Phản xạ ($Y \\subseteq X \\Rightarrow X \\to Y$), Bắc cầu ($X \\to Y,\\; Y \\to Z \\Rightarrow X \\to Z$) và Tách vế phải ($X \\to YZ \\Rightarrow X \\to Y,\\; X \\to Z$) đều hợp lệ. Tách vế trái là sai (ví dụ $AB \\to C$ không suy ra $A \\to C$ hay $B \\to C$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-armstrong"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:armstrong"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-02",
+    "chapterId": "ch4",
+    "topic": "Bao đóng tập thuộc tính",
+    "type": "short_answer",
+    "prompt": "Cho lược đồ quan hệ $R(M, N, P, Q, K)$ và tập PTH $F = \\{M \\to N, NP \\to Q, Q \\to K\\}$. Hãy tính bao đóng $(MP)^+$ (viết liền các chữ cái in hoa, ví dụ `ABCD`).",
+    "contentRevision": 2,
+    "answer": {
+      "acceptedAnswers": [
+        "MNPQK",
+        "KMNPQ"
+      ],
+      "caseSensitive": false,
+      "semanticMatch": "attribute_set"
+    },
+    "hints": {
+      "level1": "Bắt đầu với $(MP)^+ = \\{M, P\\}$, lặp lại việc áp dụng các PTH có vế trái nằm trong tập hiện tại.",
+      "level2": "$M \\to N \\Rightarrow \\{M,N,P\\}$; $NP \\to Q \\Rightarrow \\{M,N,P,Q\\}$; $Q \\to K \\Rightarrow \\{M,N,P,Q,K\\}$.",
+      "solution": "Khởi tạo $X = \\{M, P\\}$. Áp dụng $M \\to N$ được $\\{M, N, P\\}$; áp dụng $NP \\to Q$ được $\\{M, N, P, Q\\}$; áp dụng $Q \\to K$ được $\\{M, N, P, Q, K\\}$. Vậy $(MP)^+ = MNPQK$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-closure"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by computeClosure."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-03",
+    "chapterId": "ch4",
+    "topic": "Tìm tất cả khóa ứng viên",
+    "type": "numeric_answer",
+    "prompt": "Cho lược đồ quan hệ $R(A, B, C, D)$ và tập PTH $F = \\{A \\to B, B \\to C, C \\to A\\}$. Lược đồ $R$ có bao nhiêu **khóa ứng viên**?",
+    "answer": {
+      "value": 3,
+      "tolerance": 0,
+      "unit": "khóa"
+    },
+    "hints": {
+      "level1": "Thuộc tính $D$ không xuất hiện ở vế phải của bất kỳ PTH nào nên $D$ bắt buộc phải có mặt trong mọi khóa.",
+      "level2": "Xét bao đóng của $AD$, $BD$, $CD$: $(AD)^+ = (BD)^+ = (CD)^+ = ABCD$.",
+      "solution": "Vì $D$ không ở vế phải, mọi khóa đều phải chứa $D$. Kiểm tra: $(AD)^+ = ABCD$, $(BD)^+ = ABCD$, $(CD)^+ = ABCD$. Vậy có đúng **3 khóa ứng viên**: $AD, BD, CD$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-keys",
+      "k-ch4-candidate-keys"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:all-candidate-keys"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by findAllCandidateKeys in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-04",
+    "chapterId": "ch4",
+    "topic": "Phủ tối thiểu (Minimal Cover)",
+    "type": "single_choice",
+    "prompt": "Cho tập PTH $F = \\{A \\to BC, B \\to C, A \\to B, AB \\to C\\}$. Đâu là **phủ tối thiểu** của $F$?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$\\{A \\to B, B \\to C\\}$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$\\{A \\to B, A \\to C, B \\to C\\}$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\{A \\to BC, B \\to C\\}$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$\\{A \\to B, AB \\to C\\}$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thực hiện 3 bước: tách vế phải, loại bỏ thuộc tính dư ở vế trái, loại bỏ PTH dư thừa.",
+      "level2": "Sau khi tách: $A \\to B, A \\to C, B \\to C, AB \\to C$. Trong $AB \\to C$, $A$ dư vì $B \\to C$. Sau đó $A \\to C$ dư vì $A \\to B$ và $B \\to C$.",
+      "solution": "Tách vế phải được $\\{A \\to B, A \\to C, B \\to C, AB \\to C\\}$. Loại bỏ thuộc tính dư ở $AB \\to C$ còn $B \\to C$. Loại bỏ PTH dư $A \\to C$ (suy ra từ $A \\to B, B \\to C$). Phủ tối thiểu còn lại là $\\{A \\to B, B \\to C\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:minimal-cover"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by computeMinimalCover in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-05",
+    "chapterId": "ch4",
+    "topic": "Dạng chuẩn 2NF",
+    "type": "single_choice",
+    "prompt": "Cho lược đồ $R(A, B, C, D)$ với khóa ứng viên duy nhất là $AB$ và tập PTH $F = \\{AB \\to C, B \\to D\\}$. Dạng chuẩn cao nhất mà $R$ đạt được là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1NF (chưa đạt 2NF)"
+      },
+      {
+        "id": "opt-b",
+        "text": "2NF (chưa đạt 3NF)"
+      },
+      {
+        "id": "opt-c",
+        "text": "3NF (chưa đạt BCNF)"
+      },
+      {
+        "id": "opt-d",
+        "text": "BCNF"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra xem có thuộc tính không khóa nào phụ thuộc bộ phận vào khóa $AB$ hay không.",
+      "level2": "$D$ là thuộc tính không khóa, và $B \\to D$ với $B \\subsetneq AB$.",
+      "solution": "Thuộc tính không khóa $D$ phụ thuộc hàm bộ phận vào tập con thực sự $B$ của khóa $AB$ ($B \\to D$). Do đó $R$ vi phạm 2NF và chỉ đạt tối đa **1NF**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-2nf",
+      "k-ch4-1nf"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:normal-form-2nf"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by analyzeNormalForms in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-06",
+    "chapterId": "ch4",
+    "topic": "Dạng chuẩn 3NF vs BCNF",
+    "type": "single_choice",
+    "prompt": "Cho lược đồ $R(A, B, C)$ với tập PTH $F = \\{AB \\to C, C \\to B\\}$. Dạng chuẩn cao nhất của $R$ là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "3NF (nhưng chưa đạt BCNF)"
+      },
+      {
+        "id": "opt-b",
+        "text": "BCNF"
+      },
+      {
+        "id": "opt-c",
+        "text": "2NF (chưa đạt 3NF)"
+      },
+      {
+        "id": "opt-d",
+        "text": "1NF (chưa đạt 2NF)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tìm các khóa ứng viên của $R$: $AB$ và $AC$.",
+      "level2": "Xét PTH $C \\to B$: $C$ không là siêu khóa (vi phạm BCNF), nhưng $B$ là thuộc tính khóa (thỏa 3NF).",
+      "solution": "Các khóa ứng viên là $AB$ và $AC$, nên cả $A, B, C$ đều là thuộc tính khóa. Mọi PTH đều có vế phải là thuộc tính khóa nên $R$ đạt **3NF**, nhưng $C \\to B$ có vế trái $C$ không là siêu khóa nên $R$ **chưa đạt BCNF**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-3nf",
+      "k-ch4-nf"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:normal-form-bcnf"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by analyzeNormalForms in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-07",
+    "chapterId": "ch4",
+    "topic": "Tách không mất thông tin (Lossless Join)",
+    "type": "single_choice",
+    "prompt": "Cho lược đồ $R(A, B, C)$ với $F = \\{A \\to B\\}$. Phép tách $R$ thành $R_1(A, B)$ và $R_2(A, C)$ có tính chất nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Kết nối không mất thông tin (Lossless) và bảo toàn phụ thuộc hàm"
+      },
+      {
+        "id": "opt-b",
+        "text": "Mất thông tin (Lossy) nhưng bảo toàn phụ thuộc hàm"
+      },
+      {
+        "id": "opt-c",
+        "text": "Kết nối không mất thông tin nhưng mất phụ thuộc hàm"
+      },
+      {
+        "id": "opt-d",
+        "text": "Vừa mất thông tin vừa mất phụ thuộc hàm"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra điều kiện tách đôi không mất thông tin: $(R_1 \\cap R_2) \\to R_1$ hoặc $(R_1 \\cap R_2) \\to R_2$.",
+      "level2": "$R_1 \\cap R_2 = \\{A\\}$, và $A \\to AB = R_1$ thuộc $F^+$.",
+      "solution": "Giao của hai lược đồ là $A$, và $A \\to B$ suy ra $A \\to R_1$, nên phép tách **không mất thông tin**. Đồng thời PTH $A \\to B$ nằm trọn trong $R_1(A, B)$ nên **bảo toàn phụ thuộc hàm**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:lossless-join"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by checkLosslessJoin in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-08",
+    "chapterId": "ch4",
+    "topic": "Thuật toán Chase",
+    "type": "single_choice",
+    "prompt": "Khi chạy thuật toán **Chase** trên bảng gồm $k$ dòng (tương ứng $k$ quan hệ con trong phép tách), ta kết luận phép tách **kết nối không mất thông tin** khi nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Xuất hiện ít nhất một dòng gồm toàn các ký hiệu $a_i$ (không còn bất kỳ $b_{ij}$ nào)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tất cả các cột đều có ít nhất một giá trị $b_{ij}$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Hai dòng đầu tiên giống hệt nhau hoàn toàn"
+      },
+      {
+        "id": "opt-d",
+        "text": "Số lượng ký hiệu $a_i$ giảm dần về 0"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Ký hiệu $a_j$ đại diện cho giá trị thuộc tính của bộ gốc $t$.",
+      "level2": "Khi một dòng toàn $a_1, a_2, \\dots, a_n$, nghĩa là phép join tái tạo được đúng bộ gốc.",
+      "solution": "Theo thuật toán Chase, phép tách là **lossless join** khi và chỉ khi sau khi áp dụng tất cả các PTH trong $F$, bảng xuất hiện **ít nhất một dòng toàn các ký hiệu $a_i$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:chase"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-09",
+    "chapterId": "ch4",
+    "topic": "So sánh 3NF và BCNF",
+    "type": "single_choice",
+    "prompt": "Phát biểu nào sau đây ĐÚNG về khả năng tách lược đồ bất kỳ về **3NF** so với **BCNF**?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Mọi lược đồ đều tách được về 3NF vừa không mất thông tin vừa bảo toàn PTH; còn BCNF luôn không mất thông tin nhưng có thể không bảo toàn PTH"
+      },
+      {
+        "id": "opt-b",
+        "text": "Mọi lược đồ đều tách được về BCNF vừa không mất thông tin vừa bảo toàn PTH"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tách về 3NF luôn làm mất thông tin"
+      },
+      {
+        "id": "opt-d",
+        "text": "BCNF yếu hơn 3NF (mọi lược đồ 3NF đều là BCNF)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nhớ lại định lý tổng hợp 3NF (Synthesis) và tách BCNF.",
+      "level2": "BCNF chặt hơn 3NF, nên đôi khi phải đánh đổi tính bảo toàn phụ thuộc hàm.",
+      "solution": "Thuật toán tổng hợp **3NF** luôn đảm bảo **cả lossless join và dependency preservation**. Thuật toán tách **BCNF** đảm bảo **lossless join** nhưng **không phải lúc nào cũng bảo toàn PTH**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-decomposition-bcnf"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:synthesis-3nf"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-10",
+    "chapterId": "ch4",
+    "topic": "Tổng hợp 3NF",
+    "type": "structured_answer",
+    "prompt": "Cho lược đồ $R(A, B, C, D)$ với phủ tối thiểu $F = \\{A \\to B, B \\to C, C \\to D\\}$. Hãy thực hiện **thuật toán tổng hợp 3NF** để tách $R$ thành các lược đồ con đạt 3NF, bảo toàn PTH và không mất thông tin.",
+    "answer": {
+      "referenceAnswer": "R1(A, B), R2(B, C), R3(C, D). Vì A là khóa duy nhất của R và đã nằm trong R1(A, B) nên không cần thêm bảng khóa.",
+      "rubric": [
+        "Tạo R1(A, B), R2(B, C), R3(C, D) tương ứng 3 PTH trong phủ tối thiểu.",
+        "Xác định khóa của R là A.",
+        "Kiểm tra thấy A đã có mặt (chính là R1 hoặc chứa trong R1) nên không cần tạo thêm lược đồ chứa khóa."
+      ]
+    },
+    "hints": {
+      "level1": "Mỗi PTH $X \\to Y$ trong phủ tối thiểu tạo thành một lược đồ $XY$.",
+      "level2": "Kiểm tra xem có lược đồ con nào đã chứa một khóa ứng viên của $R$ chưa.",
+      "solution": "Bước 1: Tạo 3 lược đồ từ $F$: $R_1(A, B)$, $R_2(B, C)$, $R_3(C, D)$.\nBước 2: Khóa ứng viên duy nhất của $R$ là $A$, đã nằm trong $R_1(A, B)$.\nKết luận: Phép tách gồm **$R_1(A, B), R_2(B, C), R_3(C, D)$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:synthesis-3nf"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by synthesize3NF in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-11",
+    "chapterId": "ch4",
+    "topic": "Tương đương hai tập PTH",
+    "type": "single_choice",
+    "prompt": "Hai tập phụ thuộc hàm $F$ và $G$ trên cùng lược đồ $R$ được gọi là **tương đương** ($F \\equiv G$) khi nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$F^+ = G^+$ (mọi PTH trong $F$ đều suy ra được từ $G$ và ngược lại)"
+      },
+      {
+        "id": "opt-b",
+        "text": "$F$ và $G$ có số lượng phụ thuộc hàm bằng nhau"
+      },
+      {
+        "id": "opt-c",
+        "text": "$F \\subseteq G$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tất cả các vế trái trong $F$ và $G$ đều là khóa chính"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Hai tập PTH tương đương khi chúng sinh ra cùng một tập bao đóng PTH.",
+      "level2": "Kiểm tra $F \\subseteq G^+$ và $G \\subseteq F^+$.",
+      "solution": "$F \\equiv G$ khi và chỉ khi $F^+ = G^+$, tức là mọi PTH trong $F$ đều thuộc $G^+$ và mọi PTH trong $G$ đều thuộc $F^+$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-equivalence"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:fd-equivalence"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-12",
+    "chapterId": "ch4",
+    "topic": "Chiếu tập PTH",
+    "type": "short_answer",
+    "prompt": "Cho $R(A, B, C)$ và $F = \\{A \\to B, B \\to C\\}$. Khi chiếu $F$ lên tập thuộc tính $R_1 = \\{A, C\\}$, phụ thuộc hàm không tầm thường nào được giữ lại trong $F_{R_1}$ (viết dạng `X -> Y`)?",
+    "contentRevision": 2,
+    "answer": {
+      "acceptedAnswers": [
+        "A -> C",
+        "A->C"
+      ],
+      "caseSensitive": false,
+      "semanticMatch": "single_fd"
+    },
+    "hints": {
+      "level1": "Tính bao đóng của các tập con khác rỗng của $\\{A, C\\}$ dưới $F$, rồi giao với $\\{A, C\\}$.",
+      "level2": "$A^+ = \\{A, B, C\\} \\Rightarrow A^+ \\cap \\{A, C\\} = \\{A, C\\} \\Rightarrow A \\to C$.",
+      "solution": "Dưới $F$, $A^+ = \\{A, B, C\\}$. Giao với $R_1 = \\{A, C\\}$ cho ta $A \\to C$. Còn $C^+ = \\{C\\}$ chỉ cho PTH tầm thường. Vậy $F_{R_1} = \\{A \\to C\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-projection"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn kiểm chứng bằng FD Engine.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:fd-projection"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by projectFDs in src/engine/fd.ts."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-13",
+    "chapterId": "ch4",
+    "topic": "Thuộc tính khóa vs Không khóa",
+    "type": "numeric_answer",
+    "prompt": "Cho lược đồ $R(A, B, C, D, E)$ và $F = \\{A \\to B, B \\to C, C \\to A, D \\to E\\}$. Lược đồ $R$ có bao nhiêu **thuộc tính khóa** (prime attributes)?",
+    "answer": {
+      "value": 4,
+      "tolerance": 0,
+      "unit": "thuộc tính"
+    },
+    "hints": {
+      "level1": "$D$ không ở vế phải nên $D$ thuộc mọi khóa; $E$ suy ra từ $D$.",
+      "level2": "Các khóa ứng viên là $AD, BD, CD$, nên tập thuộc tính khóa là $\\{A, B, C, D\\}$.",
+      "solution": "Các khóa ứng viên là $AD, BD, CD$. Hợp của tất cả các khóa ứng viên là $\\{A, B, C, D\\}$ → có **4 thuộc tính khóa** (chỉ $E$ là không khóa)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-keys"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-keys"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by findAllCandidateKeys."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-14",
+    "chapterId": "ch4",
+    "topic": "Kiểm tra suy dẫn PTH",
+    "type": "single_choice",
+    "prompt": "Cho tập PTH $F = \\{A \\to B, B \\to C, CD \\to E\\}$. Phụ thuộc hàm nào sau đây **thuộc $F^+$** (suy dẫn được từ $F$)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$AD \\to E$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$C \\to A$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$B \\to D$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$E \\to A$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tính bao đóng của vế trái từng phương án dưới $F$.",
+      "level2": "$(AD)^+ = \\{A, B, C, D, E\\}$ chứa $E$.",
+      "solution": "Tính $(AD)^+$ dưới $F$: $A \\to B \\to C$, kết hợp $D$ có $CD \\to E$, nên $(AD)^+ = ABCDE \\supseteq E$. Vậy $AD \\to E \\in F^+$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure",
+      "k-ch4-armstrong"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-closure"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by isFdEntailed."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-15",
+    "chapterId": "ch4",
+    "topic": "Tương đương tập PTH",
+    "type": "single_choice",
+    "prompt": "Cho $F = \\{A \\to B, B \\to C, A \\to C\\}$ và $G = \\{A \\to B, B \\to C\\}$. Nhận xét nào ĐÚNG?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$F$ và $G$ tương đương ($F \\equiv G$)"
+      },
+      {
+        "id": "opt-b",
+        "text": "$F$ chứa nhiều thông tin hơn $G$ ($G^+ \\subsetneq F^+$)"
+      },
+      {
+        "id": "opt-c",
+        "text": "$G$ chứa nhiều thông tin hơn $F$ ($F^+ \\subsetneq G^+$)"
+      },
+      {
+        "id": "opt-d",
+        "text": "$F$ và $G$ không liên quan nhau"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra $A \\to C$ có suy ra từ $G$ bằng bắc cầu không.",
+      "level2": "Từ $A \\to B$ và $B \\to C$ suy ra $A \\to C$, nên $F^+ = G^+$.",
+      "solution": "Vì $A \\to C$ suy dẫn được từ $G$ theo luật bắc cầu nên $F \\equiv G$ ($F^+ = G^+$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-equivalence"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-equivalence"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by areFdSetsEquivalent."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-16",
+    "chapterId": "ch4",
+    "topic": "Dạng chuẩn 2NF vs 3NF",
+    "type": "single_choice",
+    "prompt": "Cho lược đồ $R(A, B, C, D)$ với khóa ứng viên duy nhất là $A$ và tập PTH $F = \\{A \\to B, B \\to C, A \\to D\\}$. Dạng chuẩn cao nhất của $R$ là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "2NF (chưa đạt 3NF)"
+      },
+      {
+        "id": "opt-b",
+        "text": "1NF (chưa đạt 2NF)"
+      },
+      {
+        "id": "opt-c",
+        "text": "3NF (chưa đạt BCNF)"
+      },
+      {
+        "id": "opt-d",
+        "text": "BCNF"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Khóa $A$ chỉ có 1 thuộc tính nên không thể có phụ thuộc bộ phận (auto 2NF).",
+      "level2": "Xét $B \\to C$: $B$ không là siêu khóa và $C$ không là thuộc tính khóa (phụ thuộc bắc cầu).",
+      "solution": "Vì khóa chỉ có 1 thuộc tính $A$, $R$ tự động đạt **2NF**. Tuy nhiên $B \\to C$ là phụ thuộc bắc cầu vi phạm 3NF, nên dạng chuẩn cao nhất là **2NF**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-2nf",
+      "k-ch4-3nf"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-3nf"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by evaluateNormalForms."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-17",
+    "chapterId": "ch4",
+    "topic": "Tách BCNF và bảo toàn PTH",
+    "type": "single_choice",
+    "prompt": "Cho lược đồ $R(A, B, C)$ với $F = \\{AB \\to C, C \\to B\\}$. Khi tách $R$ về BCNF bằng cách tách theo PTH vi phạm $C \\to B$ thành $R_1(C, B)$ và $R_2(C, A)$, tính chất nào xảy ra?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Đạt BCNF và không mất thông tin, nhưng mất phụ thuộc hàm $AB \\to C$"
+      },
+      {
+        "id": "opt-b",
+        "text": "Đạt BCNF, không mất thông tin và bảo toàn toàn bộ PTH"
+      },
+      {
+        "id": "opt-c",
+        "text": "Bị mất thông tin (Lossy)"
+      },
+      {
+        "id": "opt-d",
+        "text": "$R_1$ và $R_2$ vẫn chưa đạt BCNF"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra $R_1 \\cap R_2 = C$ (lossless) và kiểm tra xem $AB \\to C$ có nằm trọn trong $R_1$ hay $R_2$ không.",
+      "level2": "Cả $R_1(C, B)$ và $R_2(C, A)$ đều không chứa đủ $AB \\to C$.",
+      "solution": "Phép tách đạt BCNF và **không mất thông tin** (vì $C \\to B$), nhưng **không bảo toàn PTH** $AB \\to C$ (không nằm trọn trong $R_1$ hay $R_2$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-decomposition-bcnf",
+      "k-ch4-dep-preservation"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-decomposition-bcnf"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by testDependencyPreservation."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-18",
+    "chapterId": "ch4",
+    "topic": "Kiểm tra tách mất thông tin (Lossy)",
+    "type": "single_choice",
+    "prompt": "Cho lược đồ $R(A, B, C)$ với $F = \\{A \\to C\\}$. Phép tách $R$ thành $R_1(A, B)$ và $R_2(B, C)$ có kết nối không mất thông tin hay không?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Mất thông tin (Lossy Join)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Không mất thông tin (Lossless Join)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không mất thông tin và bảo toàn PTH"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không xác định được"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Giao $R_1 \\cap R_2 = \\{B\\}$.",
+      "level2": "Tính $B^+$ dưới $F = \\{A \\to C\\}$: $B^+ = \\{B\\}$, không suy ra được $R_1$ hay $R_2$.",
+      "solution": "Vì $R_1 \\cap R_2 = \\{B\\}$ không phải siêu khóa của $R_1$ cũng không phải siêu khóa của $R_2$ ($B^+ = \\{B\\}$), phép tách này **mất thông tin (Lossy)**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-lossless-join"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-lossless-join"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by testLosslessJoinChase."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-19",
+    "chapterId": "ch4",
+    "topic": "Phủ tối thiểu vs Phủ không dư",
+    "type": "single_choice",
+    "prompt": "Điểm khác biệt bắt buộc của **Phủ tối thiểu (Minimal Cover)** so với một **Phủ không dư (Non-redundant Cover)** bất kỳ là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phủ tối thiểu yêu cầu thêm vế phải chỉ gồm 1 thuộc tính và vế trái không chứa thuộc tính dư thừa"
+      },
+      {
+        "id": "opt-b",
+        "text": "Phủ tối thiểu cho phép vế phải có nhiều thuộc tính"
+      },
+      {
+        "id": "opt-c",
+        "text": "Phủ tối thiểu luôn có số PTH nhiều hơn tập gốc"
+      },
+      {
+        "id": "opt-d",
+        "text": "Hai khái niệm này hoàn toàn đồng nhất"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phủ tối thiểu yêu cầu 3 điều kiện: vế phải 1 thuộc tính, vế trái không dư, không có PTH dư.",
+      "level2": "Phủ không dư chỉ yêu cầu không có PTH dư, chưa chắc đã tách vế phải hoặc tối giản vế trái.",
+      "solution": "Phủ tối thiểu bắt buộc vế phải chỉ có **1 thuộc tính**, vế trái **không có thuộc tính dư**, và **không có PTH dư**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover",
+      "k-ch4-non-redundant"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-minimal-cover"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-20",
+    "chapterId": "ch4",
+    "topic": "Phân tích BCNF cho lược đồ 4 thuộc tính",
+    "type": "single_choice",
+    "prompt": "Cho $R(A, B, C, D)$ với $F = \\{AB \\to C, C \\to D\\}$. Khóa ứng viên duy nhất là $AB$. Những PTH nào vi phạm BCNF?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Chỉ $C \\to D$ vi phạm BCNF"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ $AB \\to C$ vi phạm BCNF"
+      },
+      {
+        "id": "opt-c",
+        "text": "Cả $AB \\to C$ và $C \\to D$ đều vi phạm BCNF"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không có PTH nào vi phạm BCNF (đạt BCNF)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Một PTH $X \\to Y$ (không tầm thường) vi phạm BCNF nếu $X$ KHÔNG phải siêu khóa.",
+      "level2": "$AB$ là siêu khóa ($AB \\to C$ thỏa), còn $C$ không là siêu khóa ($C \\to D$ vi phạm).",
+      "solution": "Vì khóa duy nhất là $AB$, $AB$ là siêu khóa nên $AB \\to C$ thỏa BCNF. Ngược lại $C^+ = \\{C, D\\} \\neq ABCD$, nên $C \\to D$ **vi phạm BCNF**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-nf"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-nf"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "fd_engine",
+      "verifiedByEngine": true,
+      "notes": "Verified by evaluateNormalForms."
+    }
+  }
+]
