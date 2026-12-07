@@ -12,22 +12,17 @@ Status: Phase 0 Discovery & Compact Spec (baseline date: `2026-12-02`).
 Dates must be stored in editable user settings (`IndexedDB`), defaulting relative to baseline `2026-12-02`:
 1. **Midterm 2 (+7 days, default `2026-12-09`)**: Theory Midterm 2 (Thầy Khang), strictly Chapter 4 (Relational DB Design & Functional Dependencies), closed-book.
 2. **Final Lab (+14 days, default `2026-12-16`)**: MySQL Workbench Practical Exam, open paper materials (`được mang tài liệu giấy`), includes A4 printable Cheat Sheet support.
-3. **Final Theory (+30 days, default `2027-01-01`)**: Full-course written/MCQ final exam covering all chapters.
+3. **Final Theory (+30 days, default `2027-01-01`)**: Full-course computer-based exam covering all chapters (confirmed primarily MCQ; may include answer-input questions; exact input format, count, duration, and scoring policy remain unconfirmed).
 
-### Distribution & Persistence Strategy (Updated in Phase 5.0.1)
-- **Cloudflare Pages / Hosted Web / Cloud Sync / Auth (`CANCELED`)**: Officially canceled by Product Owner decision in Phase 5.0.1. Do not deploy hosted web variants, Supabase, Firebase, Cloud Sync, or user accounts.
-- **Local Distribution via GitHub Releases (Active)**: Cross-platform local distribution (macOS, Windows, Linux) with zero operational cost, serving the UI at `http://localhost:5173` (`strictPort`) paired with a loopback-only Local Data Service (`127.0.0.1:3101`) persisting user learning data in an OS-independent persistent SQLite database (`DBStudio/learning-data.sqlite`). IndexedDB (`dbstudio_cache_v5` + preserved legacy `dbstudio_phase1`) provides offline cache, outbox recovery, and automatic idempotent migration. See [docs/DATA_STORAGE.md](DATA_STORAGE.md).
-- **Local MySQL Mode (SQL Lab)**: Same frontend paired with the dedicated local MySQL Runner (`127.0.0.1:3100`) executing and grading SQL submissions against an isolated real **MySQL 8.x** sandbox (never replaced by SQLite).
-
-### Legacy Dual Usage Modes (Historical Reference — Static Hosted Web CANCELED)
-1. ~~Static Web (Shareable Link)~~ *(CANCELED — replaced by local offline GitHub Releases).*
-2. **Local MySQL Mode**: Retained for SQL Lab (`feature/sql-lab`).
+### Dual Usage Modes (Single Codebase)
+1. **Static Web (Shareable Link)**: Zero-backend browser app deployable to static hosting so classmates can open a single URL and practice all theory, Chapter 4 algorithmic grading, SQL authoring with self-check rubrics, mock exams, mistake notebook, and A4 Cheat Sheet.
+2. **Local MySQL Mode**: Same frontend paired with a local Node.js backend executing and grading SQL submissions against an isolated real **MySQL 8.x** sandbox.
 
 ---
 
 ## SPEC-02: Verified Exam Requirements
 
-Grounded in `docs/MATERIAL_INVENTORY.md` (`48` valid files, `45` PDFs / `1,034` pages, `3` raster images, `0` unreadable) and Phase 0 sample verification:
+Grounded in `docs/MATERIAL_INVENTORY.md` (`76` valid files, `60` PDFs / `1,232` pages, `8` raster images, `1` DOCX, `2` SQL, `4` TXT, `1` `.bak`, `0` unreadable; `2` exact SHA-256 duplicates excluded from `Data bổ sung cho dự án.zip`) and Phase 0 / Phase 0.1 verification:
 
 ### 1. Midterm 2 — Chapter 4 (Priority 1)
 - **Primary sources**: `Co so du lieu C4.pdf` (55 pages, `pdf_mixed`) and `Database - giữa kì thầy Khang.pdf` (8 pages, `pdf_scan`).
@@ -50,7 +45,7 @@ Grounded in `docs/MATERIAL_INVENTORY.md` (`48` valid files, `45` PDFs / `1,034` 
   - Decomposition into `3NF` (lossless + dependency-preserving) and `BCNF` (lossless).
 
 ### 2. Final Lab — MySQL Workbench (Priority 2)
-- **Primary sources**: 5 lab exercises, 5 lab final exams (`20202`, `20211`, `20212`, `20242`, `20252`), 3 lab midterms (`20251.jpg`, `20252`, `20261`), 2 unclassified lab exam images, and 4 schema-exam PDFs (`QLBongDa.pdf`, `QLDA.pdf`, `QLKhachHang.pdf`, `QLPhiCo.pdf`).
+- **Primary sources**: 9 lab exercise PDFs (`Baitapthuchanh_So1` both editions, `So2..4`, `CSDL lab02/03`, `IT3090_Lab2..4`), 3 lab guides (`Huongdanthuchanh_So1..3`), 6 lab final exams (`20202`, `20211`, `20212`, `20242`, `20252`, `Exam_Grade_easy.pdf` 60-min `QuanLyDiem_MSSV`), 3 lab midterms (`20251.jpg`, `20252`, `20261`), 2 unclassified lab exam images, 6 reference T-SQL solution scripts (`Dapanthamkhao1/2.sql`, `Key Lab CSDL - TVH 20202/lab1..4.txt`), 4 schema-exam PDFs (`QLBongDa.pdf`, `QLDA.pdf`, `QLKhachHang.pdf`, `QLPhiCo.pdf`), and `QuanLyBongDa.bak` (SQL Server 2012 MTF backup matching `QLBongDa` tables, `pending` inspection).
 - **Required SQL capabilities**:
   - DDL & constraints: `CREATE TABLE`, `PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `UNIQUE`, `NOT NULL`, `ALTER TABLE`.
   - Queries: `SELECT`, `INNER/LEFT/RIGHT JOIN`, `GROUP BY`, `HAVING`.
@@ -65,7 +60,19 @@ Grounded in `docs/MATERIAL_INVENTORY.md` (`48` valid files, `45` PDFs / `1,034` 
   - All schemas, seed scripts, and reference solutions MUST be normalized to **MySQL 8.4** (`FOREIGN KEY (...) REFERENCES ...`, backticks `` `...` ``, `CHAR_LENGTH()`, `REGEXP`, `YYYY-MM-DD`) and executed on real MySQL before `verified` status.
 
 ### 3. Final Theory — Full Course (Priority 3)
-- **Primary sources**: Thầy Khang slides (`C1-2` 75p, `C3` 71p, `C4` 55p, `C5-6` 99p), `it3090(e)_15 slide hust` (11 decks present: `01_02` through `08`, `10`, `11`, `13_Constraints_and_Triggers`, `13_Security`), 9 theory final exams (`20191`–`20252`, all `pdf_scan`), and 5 theory midterms (`Kim Anh`, `Oanh`, `Trinh`, `Khang`, `Phương`).
+- **Primary sources**: Thầy Khang slides (`C1-2` 75p, `C3` 71p, `C4` 55p, `C5-6` 99p), `it3090(e)_15 slide hust` (11 decks present), 15 theory final exams/photos (`20191`–`20252`, `Moodle-CK.pdf`, `K53`, `K56-v1`, `K55` photos), 8 theory midterms (`Kim Anh`, `Oanh`, `Trinh`, `Khang`, `Phương`, `GK20171`, `K55 GK`, `IMG_7138.JPG` = 2021.2 GK2), and 3 online MCQ reference files (`co-so-du-lieu_nguyen-hong-phuong_trac-nghiem-csdl` DOCX + PDF, `on-tn-loan.pdf`).
+- **Final Exam Format — Confirmed vs Unconfirmed (Phase 0.1)**:
+  - **Confirmed (Product Owner)**:
+    - Cuối kỳ lớp lý thuyết thi **trên máy tính**.
+    - Hình thức **chủ yếu là trắc nghiệm** (tương đồng giao diện Moodle Quiz trong `Moodle-CK.pdf`).
+    - Có khả năng xuất hiện **một số câu yêu cầu nhập đáp án** (không mặc định toàn bộ đề là single-choice).
+  - **Unconfirmed (Chưa xác nhận — không suy diễn)**:
+    - Dạng câu nhập đáp án cụ thể (`numeric_answer`, `short_answer`, hay `structured_answer`).
+    - Số lượng câu hỏi chính xác (trong ảnh `Moodle-CK.pdf` ngày `3/1/2020` có 30 câu, nhưng cấu trúc đề kỳ hiện tại chưa xác nhận).
+    - Thời lượng thi chính thức và cách tính điểm chi tiết (trọng số, làm tròn, điểm trừ nếu có).
+- **Phase 4 Required Capabilities (Design Target — Not Yet Implemented in UI)**:
+  - Hỗ trợ đầy đủ `single_choice`, `multiple_choice`, `numeric_answer`, `short_answer`, `structured_answer` (khi phù hợp nội dung đề), và câu hỏi kèm hình ảnh, sơ đồ ER hoặc bảng dữ liệu.
+  - Mock Exam cuối kỳ hướng tới trải nghiệm thi trên máy tính: question navigator, timer, flag for review (`Đặt cờ`), autosave, submit confirmation, và answer input tương ứng từng loại câu hỏi.
 - **Verified topic coverage**:
   - Ch.1–2: Database concepts, hierarchical/network/relational/OO models, ER modeling & ER-to-Relational mapping.
   - Ch.3: Relational Algebra (set ops, $\sigma, \pi, \times, \bowtie$, outer join, division, schema/degree/cardinality of expressions) & SQL.
@@ -86,10 +93,12 @@ Grounded in `docs/MATERIAL_INVENTORY.md` (`48` valid files, `45` PDFs / `1,034` 
   - **KaTeX** for mathematical/RA/FD notation; print stylesheet (`@media print`) for A4 Cheat Sheet.
   - Zero backend required for theory, zero user accounts, zero paid AI APIs.
 - **Local MySQL Backend (Local MySQL Mode)**:
-  - Node.js + Fastify + `mysql2` (ESM/TypeScript).
-  - Connects ONLY to a dedicated isolated sandbox MySQL instance/database with a non-root least-privilege grader user.
-  - Provides dataset reset, query execution with timeout & row limits, multi-question `-- Question n` parser/runner, and automated SQL grading (`SPEC-07`).
-  - Cross-platform startup scripts (`scripts/dev-local.sh` / npm scripts) supporting local MySQL 8.4 (already installed on host at `/usr/local/mysql/bin/mysqld` v8.4.11) plus an optional `docker-compose.yml` template for environments with Docker.
+  - Node.js + Fastify + `mysql2` (ESM/TypeScript under `server/` + shared contract in `shared/sqlLabContract.ts`).
+  - Connects ONLY to a dedicated isolated sandbox MySQL 8.4.11 instance (`127.0.0.1:33070`, `.local-mysql/data`, `--no-defaults`, `--mysqlx=0`, `--local-infile=0`, `--secure-file-priv=NULL`, `--skip-log-bin`, `--log-bin-trust-function-creators=1` so triggers/routines run without `SUPER`) — completely separate from the host's main MySQL (`3306`).
+  - Account separation: `dbstudio_prov` (provisioner) + 24 pre-provisioned 1-to-1 isolated slots (`dbstudio_sbx_01..24` bound to `dbs_stu_01..24`), giving zero global privileges (`FILE`, `PROCESS`, `SUPER`, `SYSTEM_USER`, `CREATE USER`, `GRANT OPTION`, `SHUTDOWN`) to any runtime account while guaranteeing MySQL kernel-level cross-sandbox isolation.
+  - Lifecycle & concurrency hardening (Phase 3.1.1): atomic synchronous slot reservation (`FREE | ALLOCATING | READY | EXECUTING | INSPECTING | RESETTING | DESTROYING | QUARANTINED`), monotonic per-slot `generation` counter guarding connections/callbacks, `InstanceLock` (`runner.lock.json`) preventing multi-process pool contention, manifest-verified startup reconciliation, quarantine + explicit recovery on cleanup/cancellation failure, and graceful drain on shutdown.
+  - Execution & schema budgets: per-statement `SQL_QUERY_TIMEOUT_MS` (default 3s) + monotonic total script budget `SQL_MAX_SCRIPT_DURATION_MS` (default 15s, distinguishing `statement_timeout` vs `script_deadline` with non-rollback warning), strict JSON-measured `SQL_MAX_RESPONSE_BYTES` (default 512 KB, zero artificial floor), ordered multiple result sets (`extraResultSets` + `getAllResultSets()` preserving empty leading result sets), and bounded `getSchema` inspection (20 tables / 64 cols / 10 sample rows, `rowCount: null` on budget/timeout); automated SQL grading (`SPEC-07`) remains Phase 3.2.
+  - Cross-platform startup scripts (`scripts/mysql-sandbox.mjs`, `scripts/dev-local.sh`, npm scripts) supporting local MySQL 8.4 (`/usr/local/mysql/bin/mysqld` v8.4.11) plus an optional `docker-compose.yml` template for environments with Docker in Phase 5.
 - **Explicit Non-Goals (MVP)**:
   - No SQLite pretending to be MySQL in MVP. If a browser SQLite fallback is ever added later, UI must clearly label compatibility caveats and never record it as official MySQL grading.
   - No Electron, Tauri, microservices, authentication, or cloud database.
@@ -123,8 +132,8 @@ Grounded in `docs/MATERIAL_INVENTORY.md` (`48` valid files, `45` PDFs / `1,034` 
 1. **30-Day Roadmap (`/`)**: Dynamic countdown to the 3 configurable exam dates, daily study plan segmented by milestone (Days 1–7 GK2 Ch.4, Days 8–14 Lab MySQL, Days 15–30 Final Theory), mastery indicators.
 2. **Practice Split Workspace (`/practice/...`)**: Resizable `45% / 55%` split pane (problem statement + source badge + 3-level progressive hints on left; interactive answer workspace on right), top/side **Question Navigation**, slide-over **Knowledge Drawer** for quick theory lookup without leaving the problem.
 3. **SQL Lab Workspace (`/sql/...`)**: Resizable split with schema/ER summary + sample rows + question requirements on left; **Monaco Editor** (`-- Question n` multi-question script or single-question mode), mode indicator (`Local MySQL Connected` vs `Static Self-Check`), execution result table / diff / rubric checklist on right.
-4. **Knowledge Library (`/library`)**: Structured notes synced with HUST slides (`C1-2`, `C3`, `C4`, `C5-6`, `it3090(e)`), search, interactive examples, linked practice questions. On desktop (`> 960px`), uses locked viewport shell (`100dvh`) with independent scrollable TOC and lesson content panes (`overscroll-behavior-y: contain`) plus pinned lesson header/section chips; on mobile (`<= 960px`), uses single main scroll with a slide-over TOC drawer.
-5. **Mock Exam (`/mock-exam`)**: Timed exam simulator matching real formats (e.g., Khang 7+1 GK2, Lab 65-min SQL script, Final Theory mixed), score breakdown, review mode.
+4. **Knowledge Library (`/library`)**: Structured notes synced with HUST slides (`C1-2`, `C3`, `C4`, `C5-6`, `it3090(e)`), search, interactive examples, linked practice questions.
+5. **Mock Exam (`/mock-exam`)**: Timed exam simulator matching real formats (e.g., Khang 7+1 GK2, Lab 65-min SQL script, Final Theory computer-based simulator with question navigator, deadline timer, flag for review, autosave, submit confirmation, and per-type answer inputs), score breakdown, review mode.
 6. **Mistake Notebook (`/mistakes`)**: Auto-captured wrong/flagged attempts from IndexedDB with error tags, notes, and spaced retry queue.
 7. **A4 Cheat Sheet (`/cheat-sheet`)**: Dense, clean, `@media print`-tuned multi-column A4 reference sheet for the open-paper Lab exam (SQL syntax, MySQL 8 vs SQL Server gotchas, Top-1/ties, division, triggers/procedures, FD quick rules).
 
@@ -175,8 +184,8 @@ export interface BaseQuestion {
 }
 ```
 
-### Discriminated Union by `type` (Minimum 15 Types)
-Every `Question` is `BaseQuestion & PayloadByType`:
+### Discriminated Union by `type` (15 Core Types + Phase 4 Final Extensions)
+Every `Question` is `BaseQuestion & PayloadByType` (optional backward-compatible metadata on `BaseQuestion`: `sourceReliability`, `alternateMaterialIds`, `sourceMarkedAnswer`, `discrepancyNote`, `deduplicatedFrom`, `mediaAttachments`, `tableData`):
 
 1. `attribute_closure`:
    - `relation: { attributes: string[]; fds: FD[] }`, `targetSet: string[]`
@@ -220,7 +229,16 @@ Every `Question` is `BaseQuestion & PayloadByType`:
 14. `multiple_choice`:
     - `options: { id: string; text: string }[]`
     - `answer: { correctOptionIds: string[] }` | grading: exact option ID set match.
-15. `sql`:
+15. `numeric_answer` *(Phase 4 extension)*:
+    - `inputHint?: string`
+    - `answer: { value: number; tolerance?: number; unit?: string }`
+16. `short_answer` *(Phase 4 extension)*:
+    - `inputHint?: string`
+    - `answer: { acceptedAnswers: string[]; caseSensitive?: boolean; trimWhitespace?: boolean }`
+17. `structured_answer` *(Phase 4 extension)*:
+    - `expectedFormat: string`
+    - `answer: { referenceAnswer: unknown; sampleSteps?: string[] }`
+18. `sql`:
     - `datasetId: string`
     - `questionDelimiterIndex?: number` (for `-- Question n` multi-question scripts)
     - `mysqlVersion: "8.4"`
@@ -275,10 +293,7 @@ Knowledge lessons are stored as small per-topic JSON modules indexed by `data/kn
 - **Phase 2**: FD Engine unit & property tests passing (`100%` match on `C4.pdf` examples + Khang GK2 pages 4, 5, 8); verified Chapter 4 question batches; interactive GK2 practice & mock exam working fully offline in Static Web.
 - **Phase 3**: Normalized MySQL 8.4 datasets & Lab exams (`20202`–`20252`, `QL*`) tested on real MySQL 8.4.11; Local Fastify runner with sandbox isolation & timeout tests; Static SQL editor + self-check rubric; A4 Cheat Sheet print test.
 - **Phase 4**: Full Final Theory notes & verified question bank across Ch.1–6; 30-day roadmap & full mock exam complete.
-- **Phase 5.0 (Cloudflare Pages / Cloud Sync)**: **CANCELED** by Product Owner decision (no hosted web, no Supabase/Firebase, no Cloud Sync, no Auth).
-- **Phase 5.0.1 (Persistent Local Storage & Upgrade Safety — Active)**: OS-independent persistent `DBStudio/` data directory, `node:sqlite` (`learning-data.sqlite`) + Local Data Service (`127.0.0.1:3101`), automatic idempotent IndexedDB migration (`http://localhost:5173`), cross-browser sync, revision conflict detection, `.dbstudio` backup/restore, mock exam cross-browser safety, and upgrade folder-deletion safety.
-- **Phase 5.0.2 (Public v0.1.0 released)**: GitHub Releases cross-platform packaging, bundled official Node.js `v24.22.3` (`SHA-256` verified), OS launchers (`Start-DB-Studio.bat`/`.command`/`.sh`), GK2 release profile, SemVer update checker, and storage safety audit (`8.A` cross-tab `opId`/`tabId`, `8.B` replace-import `importToken` reconciliation, `8.C` `ProcessLock` release verification). Native runtime verification is complete for macOS ARM64; other targets await CI/native smoke.
-- **Phase 5 (Original)**: ~~static deployment config~~ *(CANCELED)* -> Replaced by Phase 5.0.1 + 5.0.2 local distribution QA & verification.
+- **Phase 5**: Production static build (`vite build`), link-share smoke test, security audit (no `materials/` PDFs in `dist/`, no root DB creds), documentation sync.
 
 ---
 
@@ -287,9 +302,9 @@ Knowledge lessons are stored as small per-topic JSON modules indexed by `data/kn
 - **Static Distribution**: `dist/` contains only frontend code, local fonts, KaTeX assets, verified JSON question/knowledge batches, and normalized SQL seed text for display. Original PDFs/images in `materials/` and `_extracted/` MUST NEVER be copied into `public/` or `dist/`.
 - **Copyright Guard**: Do not publish raw scanned exam PDFs online. Question items include structured `source` attribution without redistributing copyrighted slide/exam PDFs.
 - **MySQL Sandbox Hardening**:
-  - Dedicated MySQL user (e.g. `dbstudio_grader`) granted privileges ONLY on `dbstudio_sandbox*` schemas.
-  - `MAX_EXECUTION_TIME` / query timeout (e.g., 3s per statement), `max_execution_time` + connection-level row limit, forbidden `DROP DATABASE` outside sandbox prefix, forbidden `FILE`, `SUPER`, `SHUTDOWN`, `GRANT OPTION`.
-  - Backend refuses to bind to `0.0.0.0` by default (`127.0.0.1` local only) and rejects startup if configured with `root` DB credentials unless explicit override is never allowed (`root` hard-blocked).
+  - Dedicated non-root provisioner (`dbstudio_prov`) and per-slot student accounts (`dbs_stu_01..24`) granted privileges ONLY on their assigned `dbstudio_sbx_XX` schema on the isolated DB Studio MySQL instance (`127.0.0.1:33070`).
+  - `MAX_EXECUTION_TIME` + server-side `KILL QUERY`/`KILL` cancellation, streaming row limit (`SQL_MAX_ROWS`) & response byte budget (`SQL_MAX_RESPONSE_BYTES`), forbidden `DROP DATABASE` outside owned manifest/slots, forbidden `FILE`, `PROCESS`, `SUPER`, `SYSTEM_USER`, `CREATE USER`, `GRANT OPTION`, `SHUTDOWN`.
+  - Backend refuses to bind to `0.0.0.0` (`127.0.0.1` local only), enforces strict `Host` + local `Origin` allowlist (no CORS wildcard), requires `X-DBStudio-Session` + per-sandbox `X-Sandbox-Token`, and hard-blocks `root`/system DB credentials and ports `3306`/`33060`.
 
 ---
 
@@ -300,10 +315,7 @@ Knowledge lessons are stored as small per-topic JSON modules indexed by `data/kn
 - **Phase 2**: Midterm 2 MVP (Chapter 4 FD Engine + tests + verified Khang GK2 & C4 question bank + interactive solver/grader + GK2 mock exam + mistake notebook).
 - **Phase 3**: SQL Lab & Cheat Sheet (MySQL 8.4 dataset normalization, Fastify + `mysql2` isolated runner, Monaco SQL workspace with `-- Question n`, static rubric mode, A4 Cheat Sheet).
 - **Phase 4**: Final Theory (OCR/visual verification of final exams & remaining chapters, Ch.1–6 knowledge library, full 30-day roadmap & final mock exam).
-- **Phase 5.0**: ~~Cloudflare Pages / Cloud Sync~~ (**CANCELED** by Product Owner).
-- **Phase 5.0.1**: Persistent local SQLite storage, Local Data Service (`127.0.0.1:3101`), automatic IndexedDB migration, cross-browser sync, `.dbstudio` backup/restore, and upgrade safety.
-- **Phase 5.0.1.1**: Storage Safety Patch — outbox monotonic sequencing (`opSeq`), transactional conflict/outbox persistence, `datasetEpoch` fencing across reset/replace, lost-response reset reconciliation, destructive confirmation guards, and cross-platform `ProcessLock` mutex/token hardening.
-- **Phase 5.0.2**: Cross-platform GitHub Releases packaging, OS launchers, GK2 Edition profile, SemVer update checker, and storage safety audit (`8.A`/`8.B`/`8.C`) — released publicly as [`v0.1.0`](https://github.com/StayCooI/DB-Studio/releases/tag/v0.1.0); awaiting native CI verification for the remaining targets.
+- **Phase 5**: Product Polish & Distribution (static deployment config, local launcher scripts + Docker Compose template, end-to-end QA & verification).
 
 ### Phase 1 Implementation Plan (Next)
 1. Initialize Vite + React + TypeScript project (`frontend/` or root workspace — confirm single clean layout with `apps/web` + `apps/sql-runner` + `data/` or root Vite + `server/`). Recommended: `apps/web` (Vite + React + TS), `apps/runner` (Phase 3 Fastify), `packages/shared` (types/contract), `data/` (JSON batches + SQL datasets).

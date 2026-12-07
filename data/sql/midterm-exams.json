@@ -1,0 +1,5023 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-a",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần A — ER Diagram",
+    "points": 1.0,
+    "title": "A — Vẽ sơ đồ ER & chuyển sang mô hình quan hệ (Self-Check)",
+    "prompt": "**Original (EN):** Draw an entity-relationship diagram for the above problem, and then transform it into relational model.\n\n**Dịch (VI):** Vẽ sơ đồ thực thể - liên kết (ER) cho bài toán quản lý học tập và chuyển sang mô hình quan hệ (`Students`, `Subjects`, `Enrollments`).",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Mô hình quan hệ:\n-- Students(student_id PK, full_name, date_of_birth, gender, hometown)\n-- Subjects(subject_code PK, subject_name, credits, factor)\n-- Enrollments(student_id PK/FK, subject_code PK/FK, midterm_score, final_score)",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-a-r1",
+        "criterion": "Xác định 2 thực thể mạnh Students, Subjects và liên kết N-M Enrollments có 2 thuộc tính midterm_score, final_score."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "A",
+      "isSynthetic": true,
+      "note": "120 phút, được phép sử dụng tài liệu giấy. Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Liên kết N-M giữa `Students` và `Subjects` chuyển thành bảng `Enrollments`.",
+      "level2": "Khóa chính `Enrollments` là `(student_id, subject_code)`.",
+      "solution": "2 bảng thực thể + 1 bảng liên kết N-M."
+    },
+    "openBookGuide": {
+      "patternSummary": "Chuyển đổi sơ đồ ER sang mô hình quan hệ.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Xác định thực thể `Students`, `Subjects`.",
+        "Chuyển liên kết N-M thành bảng `Enrollments`."
+      ],
+      "commonMistakes": [
+        "Quên thuộc tính `midterm_score`, `final_score` trên liên kết N-M."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Self-Check: không thể kiểm chứng tự động trực tiếp trên MySQL sandbox."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-b",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần B — DDL",
+    "points": 1.0,
+    "title": "B — Tạo 3 bảng Students, Subjects, Enrollments",
+    "prompt": "**Original (EN):** Use SQL data definition language to create the above tables with their primary key and foreign key constraints.\n\n**Dịch (VI):** Dùng DDL tạo 3 bảng `Students`, `Subjects`, `Enrollments` với đầy đủ khóa chính, khóa ngoại và `CHECK (factor BETWEEN 0.5 AND 1)`.",
+    "datasetId": "lms-20212-empty",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE Students (student_id VARCHAR(20) PRIMARY KEY, full_name VARCHAR(80) NOT NULL, date_of_birth DATE NOT NULL, gender VARCHAR(10) NOT NULL, hometown VARCHAR(80) NOT NULL);\nCREATE TABLE Subjects (subject_code VARCHAR(20) PRIMARY KEY, subject_name VARCHAR(80) NOT NULL, credits INT NOT NULL, factor DECIMAL(3,2) NOT NULL CHECK (factor BETWEEN 0.50 AND 1.00));\nCREATE TABLE Enrollments (student_id VARCHAR(20) NOT NULL, subject_code VARCHAR(20) NOT NULL, midterm_score DECIMAL(4,2) NOT NULL, final_score DECIMAL(4,2) NOT NULL, PRIMARY KEY (student_id, subject_code), CONSTRAINT fk_enr_stu FOREIGN KEY (student_id) REFERENCES Students(student_id), CONSTRAINT fk_enr_sub FOREIGN KEY (subject_code) REFERENCES Subjects(subject_code));",
+    "testCaseIds": [
+      "tc-lms-20212-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-b-r1",
+        "criterion": "Tạo Students, Subjects trước; Enrollments sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "B",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` với PK đơn/kép và 2 FK.",
+      "level2": "Thêm `CHECK (factor BETWEEN 0.50 AND 1.00)`.",
+      "solution": "Tạo 3 bảng LMS."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo bảng có liên kết N-M.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `Students`, `Subjects`.",
+        "Tạo `Enrollments` (PK kép + 2 FK)."
+      ],
+      "commonMistakes": [
+        "Sai thứ tự tạo bảng."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "Students",
+          "pk": [
+            "student_id"
+          ],
+          "columns": [
+            {
+              "name": "student_id",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "full_name",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "date_of_birth",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "gender",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "hometown",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Subjects",
+          "pk": [
+            "subject_code"
+          ],
+          "columns": [
+            {
+              "name": "subject_code",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "subject_name",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "credits",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "factor",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Enrollments",
+          "pk": [
+            "student_id",
+            "subject_code"
+          ],
+          "columns": [
+            {
+              "name": "student_id",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "subject_code",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "midterm_score",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "final_score",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "student_id",
+              "refTable": "Students",
+              "refColumn": "student_id"
+            },
+            {
+              "column": "subject_code",
+              "refTable": "Subjects",
+              "refColumn": "subject_code"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-c1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "where"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.1 — Sinh viên quê 'Los Alamos, California'",
+    "prompt": "**Original (EN):** Giving information about students whose hometown is in `'Los Alamos, California'`.\n\n**Dịch (VI):** Tìm thông tin sinh viên có quê quán `'Los Alamos, California'`.",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT student_id, full_name, date_of_birth, gender, hometown FROM Students WHERE hometown = 'Los Alamos, California';",
+    "testCaseIds": [
+      "tc-lms-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-c1-r1",
+        "criterion": "Lọc `hometown = 'Los Alamos, California'`."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "C1",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Lọc `hometown = 'Los Alamos, California'`.",
+      "level2": "Kiểm tra tên bảng và tên cột khớp lược đồ LMS.",
+      "solution": "SELECT student_id, full_name, date_of_birth, gender, hometown FROM Students WHERE hometown = 'Los Alamos, California';"
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc `hometown = 'Los Alamos, California'`.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Viết `SELECT ... FROM ... WHERE ...` đúng điều kiện."
+      ],
+      "commonMistakes": [
+        "Sai tên cột hoặc giá trị chuỗi."
+      ],
+      "lookupKeywords": [
+        "where"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-c2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.2 — Tổng số sinh viên nữ ('Female')",
+    "prompt": "**Original (EN):** Indicate the total number of `'Female'` students.\n\n**Dịch (VI):** Cho biết tổng số sinh viên có giới tính `'Female'`.",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COUNT(*) AS TotalFemale FROM Students WHERE gender = 'Female';",
+    "testCaseIds": [
+      "tc-lms-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-c2-r1",
+        "criterion": "Dùng `COUNT(*)` với `WHERE gender = 'Female'`."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "C2",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `COUNT(*)` với `WHERE gender = 'Female'`.",
+      "level2": "Kiểm tra tên bảng và tên cột khớp lược đồ LMS.",
+      "solution": "SELECT COUNT(*) AS TotalFemale FROM Students WHERE gender = 'Female';"
+    },
+    "openBookGuide": {
+      "patternSummary": "Dùng `COUNT(*)` với `WHERE gender = 'Female'`.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Viết `SELECT ... FROM ... WHERE ...` đúng điều kiện."
+      ],
+      "commonMistakes": [
+        "Sai tên cột hoặc giá trị chuỗi."
+      ],
+      "lookupKeywords": [
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-c3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.3 — Số môn sinh viên '20171234' đã đăng ký",
+    "prompt": "**Original (EN):** How many subjects did the student with ID `'20171234'` enroll?\n\n**Dịch (VI):** Sinh viên mã `'20171234'` đã đăng ký bao nhiêu môn học?",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COUNT(*) AS SubjectCount FROM Enrollments WHERE student_id = '20171234';",
+    "testCaseIds": [
+      "tc-lms-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-c3-r1",
+        "criterion": "Đếm số dòng trong `Enrollments` của `'20171234'`."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "C3",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Đếm số dòng trong `Enrollments` của `'20171234'`.",
+      "level2": "Kiểm tra tên bảng và tên cột khớp lược đồ LMS.",
+      "solution": "SELECT COUNT(*) AS SubjectCount FROM Enrollments WHERE student_id = '20171234';"
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm số dòng trong `Enrollments` của `'20171234'`.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Viết `SELECT ... FROM ... WHERE ...` đúng điều kiện."
+      ],
+      "commonMistakes": [
+        "Sai tên cột hoặc giá trị chuỗi."
+      ],
+      "lookupKeywords": [
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-c4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.4 — Danh sách sinh viên học môn 'IT3290E'",
+    "prompt": "**Original (EN):** Provide a list of students studying a subject with the code `'IT3290E'`.\n\n**Dịch (VI):** Liệt kê danh sách sinh viên học môn `'IT3290E'`.",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.student_id, s.full_name, s.date_of_birth, s.gender, s.hometown FROM Students s JOIN Enrollments e ON s.student_id = e.student_id WHERE e.subject_code = 'IT3290E';",
+    "testCaseIds": [
+      "tc-lms-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-c4-r1",
+        "criterion": "JOIN `Students` và `Enrollments`, lọc `'IT3290E'`."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "C4",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `Students` và `Enrollments`, lọc `'IT3290E'`.",
+      "level2": "Kiểm tra tên bảng và tên cột khớp lược đồ LMS.",
+      "solution": "SELECT s.student_id, s.full_name, s.date_of_birth, s.gender, s.hometown FROM Students s JOIN Enrollments e ON s.student_id = e.student_id WHERE e.subject_code = 'IT3290E';"
+    },
+    "openBookGuide": {
+      "patternSummary": "JOIN `Students` và `Enrollments`, lọc `'IT3290E'`.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Viết `SELECT ... FROM ... WHERE ...` đúng điều kiện."
+      ],
+      "commonMistakes": [
+        "Sai tên cột hoặc giá trị chuỗi."
+      ],
+      "lookupKeywords": [
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-c5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.5 — Tính điểm môn 'IT3290E' của sinh viên '20194881'",
+    "prompt": "**Original (EN):** Calculating the `'IT3290E'` subject score of student whose ID is `'20194881'`.\n\n**Dịch (VI):** Tính điểm môn `'IT3290E'` của sinh viên `'20194881'` (`Factor * Final + (1 - Factor) * Midterm`).",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT ROUND(sub.factor * e.final_score + (1 - sub.factor) * e.midterm_score, 2) AS SubjectScore FROM Enrollments e JOIN Subjects sub ON e.subject_code = sub.subject_code WHERE e.student_id = '20194881' AND e.subject_code = 'IT3290E';",
+    "testCaseIds": [
+      "tc-lms-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-c5-r1",
+        "criterion": "JOIN `Enrollments` với `Subjects` để lấy `factor`."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "C5",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `Enrollments` với `Subjects` để lấy `factor`.",
+      "level2": "Kiểm tra tên bảng và tên cột khớp lược đồ LMS.",
+      "solution": "SELECT ROUND(sub.factor * e.final_score + (1 - sub.factor) * e.midterm_score, 2) AS SubjectScore FROM Enrollments e JOIN Subjects sub ON e.subject_code = sub.subject_code WHERE e.student_id = '20194881' AND e.subject_code = 'IT3290E';"
+    },
+    "openBookGuide": {
+      "patternSummary": "JOIN `Enrollments` với `Subjects` để lấy `factor`.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Viết `SELECT ... FROM ... WHERE ...` đúng điều kiện."
+      ],
+      "commonMistakes": [
+        "Sai tên cột hoặc giá trị chuỗi."
+      ],
+      "lookupKeywords": [
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-c6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-view"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.6 — View bảng điểm môn 'IT3290E'",
+    "prompt": "**Original (EN):** Create a view containing the following information: `studentID`, `student's full name`, `subject grade` for subject code `'IT3290E'`.\n\n**Dịch (VI):** Tạo View chứa `student_id`, `full_name`, `subject_grade` của môn `'IT3290E'`.",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE OR REPLACE VIEW v_it3290e_grades AS\nSELECT s.student_id, s.full_name,\n       ROUND(sub.factor * e.final_score + (1 - sub.factor) * e.midterm_score, 2) AS subject_grade\nFROM Students s\nJOIN Enrollments e ON s.student_id = e.student_id\nJOIN Subjects sub ON e.subject_code = sub.subject_code\nWHERE e.subject_code = 'IT3290E';",
+    "testCaseIds": [
+      "tc-lms-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-c6-r1",
+        "criterion": "CREATE OR REPLACE VIEW v_it3290e_grades AS ..."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "C.6",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE OR REPLACE VIEW` nối 3 bảng và lọc `'IT3290E'`.",
+      "level2": "Tính `factor * final + (1 - factor) * midterm`.",
+      "solution": "Tạo View điểm môn `'IT3290E'`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo View tính điểm tổng kết.",
+      "patternIds": [
+        "create-view"
+      ],
+      "stepByStep": [
+        "Khai báo `CREATE OR REPLACE VIEW`.",
+        "JOIN 3 bảng và lọc `'IT3290E'`."
+      ],
+      "commonMistakes": [
+        "Quên JOIN `Subjects` để lấy `factor`."
+      ],
+      "lookupKeywords": [
+        "create-view"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "viewSpec": {
+      "querySql": "SELECT * FROM v_it3290e_grades;"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-c7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.7 — Procedure danh sách sinh viên & điểm theo mã môn",
+    "prompt": "**Original (EN):** Create a stored procedure that takes as an input a subject code parameter, the procedure will display the list of students taking that subject and the student's grades for that subject.\n\n**Dịch (VI):** Tạo Stored Procedure nhận tham số mã môn học, hiển thị danh sách sinh viên và điểm của sinh viên ở môn đó.",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_subject_grades(IN p_subject_code VARCHAR(20))\nBEGIN\n  SELECT s.student_id, s.full_name,\n         ROUND(sub.factor * e.final_score + (1 - sub.factor) * e.midterm_score, 2) AS subject_grade\n  FROM Students s\n  JOIN Enrollments e ON s.student_id = e.student_id\n  JOIN Subjects sub ON e.subject_code = sub.subject_code\n  WHERE e.subject_code = p_subject_code;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-lms-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-c7-r1",
+        "criterion": "Procedure nhận 1 tham số IN p_subject_code."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "C.7",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `IN p_subject_code VARCHAR(20)`.",
+      "level2": "JOIN 3 bảng và lọc `e.subject_code = p_subject_code`.",
+      "solution": "Procedure trả về `student_id, full_name, subject_grade`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure có tham số `IN`.",
+      "patternIds": [
+        "stored-procedure"
+      ],
+      "stepByStep": [
+        "Khai báo `CREATE PROCEDURE ...(IN p_code VARCHAR(20))`.",
+        "Truy vấn lọc theo `p_code`."
+      ],
+      "commonMistakes": [
+        "Hardcode `'IT3290E'` thay vì dùng tham số."
+      ],
+      "lookupKeywords": [
+        "stored-procedure"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 1,
+      "invocations": [
+        {
+          "label": "Môn IT3290E",
+          "callArgsSql": [
+            "'IT3290E'"
+          ],
+          "expectedResultSetSql": "SELECT s.student_id, s.full_name, ROUND(sub.factor * e.final_score + (1 - sub.factor) * e.midterm_score, 2) AS subject_grade FROM Students s JOIN Enrollments e ON s.student_id = e.student_id JOIN Subjects sub ON e.subject_code = sub.subject_code WHERE e.subject_code = 'IT3290E';"
+        },
+        {
+          "label": "Môn IT3011E",
+          "callArgsSql": [
+            "'IT3011E'"
+          ],
+          "expectedResultSetSql": "SELECT s.student_id, s.full_name, ROUND(sub.factor * e.final_score + (1 - sub.factor) * e.midterm_score, 2) AS subject_grade FROM Students s JOIN Enrollments e ON s.student_id = e.student_id JOIN Subjects sub ON e.subject_code = sub.subject_code WHERE e.subject_code = 'IT3011E';"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-c8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "trigger"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.8 — Trigger cập nhật factor >= 0.5",
+    "prompt": "**Original (EN):** Create a trigger for updating the factor of the subject, requiring the input factor not less than `0.5`: if the input number is greater than `0.5`, it will be updated, otherwise the old value remains unchanged.\n\n**Dịch (VI):** Tạo Trigger khi `UPDATE` cột `factor` của `Subjects`: nếu giá trị mới `<= 0.5` (hoặc `< 0.5`) thì giữ nguyên giá trị cũ (`SET NEW.factor = OLD.factor`).",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_subjects_factor_update\nBEFORE UPDATE ON Subjects\nFOR EACH ROW\nBEGIN\n  IF NEW.factor <= 0.50 THEN\n    SET NEW.factor = OLD.factor;\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-lms-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-c8-r1",
+        "criterion": "BEFORE UPDATE ON Subjects: nếu NEW.factor <= 0.50 thì SET NEW.factor = OLD.factor."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "C.8",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BEFORE UPDATE` Trigger để có thể gán `SET NEW.factor = OLD.factor`.",
+      "level2": "Kiểm tra `NEW.factor <= 0.50`.",
+      "solution": "Trigger `BEFORE UPDATE ON Subjects` giữ nguyên `OLD.factor` khi `<= 0.5`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger `BEFORE UPDATE` điều chỉnh giá trị `NEW` trước khi ghi.",
+      "patternIds": [
+        "create-trigger"
+      ],
+      "stepByStep": [
+        "Tạo Trigger `BEFORE UPDATE ON Subjects`.",
+        "Nếu `NEW.factor <= 0.50` thì `SET NEW.factor = OLD.factor`."
+      ],
+      "commonMistakes": [
+        "Dùng `AFTER UPDATE` sẽ không sửa được `NEW.factor`."
+      ],
+      "lookupKeywords": [
+        "trigger"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "Subjects",
+      "expectedEvent": "UPDATE",
+      "probes": [
+        {
+          "label": "Cập nhật factor = 0.80 (> 0.5) thành công",
+          "sql": "UPDATE Subjects SET factor = 0.80 WHERE subject_code = 'IT3290E';",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT factor FROM Subjects WHERE subject_code = 'IT3290E';",
+          "expectedDataSql": "SELECT 0.80 AS factor;"
+        },
+        {
+          "label": "Cập nhật factor = 0.30 (<= 0.5) giữ nguyên giá trị cũ 0.60",
+          "sql": "UPDATE Subjects SET factor = 0.30 WHERE subject_code = 'IT3011E';",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT factor FROM Subjects WHERE subject_code = 'IT3011E';",
+          "expectedDataSql": "SELECT 0.60 AS factor;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-lms-c9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "delete"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.9 — Xóa toàn bộ dữ liệu liên quan đến sinh viên '20141000'",
+    "prompt": "**Original (EN):** Delete all data related to the student with ID `'20141000'`.\n\n**Dịch (VI):** Xóa toàn bộ dữ liệu liên quan đến sinh viên mã `'20141000'`.",
+    "datasetId": "lms-20212-synthetic",
+    "datasetName": "LMS_20212 (Synthetic)",
+    "questionDelimiterIndex": 11,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELETE FROM Enrollments WHERE student_id = '20141000';\nDELETE FROM Students WHERE student_id = '20141000';",
+    "testCaseIds": [
+      "tc-lms-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-lms-c9-r1",
+        "criterion": "Xóa ở Enrollments trước (hoặc nhờ ON DELETE CASCADE), sau đó xóa ở Students."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — LMS)",
+      "year": "2021",
+      "shift": "20212-GK-LMS",
+      "questionNumber": "C.9",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 5,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Xóa bảng con `Enrollments` rồi xóa bảng cha `Students`.",
+      "level2": "Giữ nguyên các sinh viên khác.",
+      "solution": "DELETE FROM Enrollments ...; DELETE FROM Students ...;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Xóa dữ liệu liên quan ở nhiều bảng theo thứ tự FK.",
+      "patternIds": [
+        "delete-subquery"
+      ],
+      "stepByStep": [
+        "`DELETE FROM Enrollments WHERE student_id = '20141000'`.",
+        "`DELETE FROM Students WHERE student_id = '20141000'`."
+      ],
+      "commonMistakes": [
+        "Quên điều kiện `WHERE` làm xóa sạch bảng."
+      ],
+      "lookupKeywords": [
+        "delete"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "dml_snapshot",
+      "requiredTables": [
+        "Students",
+        "Subjects",
+        "Enrollments"
+      ],
+      "verifyQueries": [
+        {
+          "label": "Enrollments còn lại",
+          "sql": "SELECT student_id, subject_code FROM Enrollments ORDER BY student_id, subject_code;"
+        },
+        {
+          "label": "Students còn lại",
+          "sql": "SELECT student_id, full_name FROM Students ORDER BY student_id;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-a",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần A — ER Diagram",
+    "points": 1.0,
+    "title": "A — Vẽ sơ đồ ER & chuyển sang mô hình quan hệ (Self-Check)",
+    "prompt": "**Original (EN):** Draw an entity-relationship diagram for the above problem, and then transform it into relational model.\n\n**Dịch (VI):** Vẽ sơ đồ ER cho bài toán quản lý bán sách (`Books`, `Orders`, `OrderDetails`) và chuyển sang mô hình quan hệ.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Books(book_code PK, book_title, year_of_publication, unit_price, stock_quantity)\n-- Orders(order_number PK, customer_name, customer_phone, customer_address, date_of_purchase)\n-- OrderDetails(order_number PK/FK, book_code PK/FK, quantity)",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-a-r1",
+        "criterion": "2 thực thể Books, Orders và liên kết N-M OrderDetails có thuộc tính quantity."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "A",
+      "isSynthetic": true,
+      "note": "120 phút, được phép sử dụng tài liệu giấy. Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chuyển liên kết N-M giữa `Books` và `Orders` thành bảng `OrderDetails`.",
+      "level2": "Thêm thuộc tính `quantity`.",
+      "solution": "3 bảng quan hệ."
+    },
+    "openBookGuide": {
+      "patternSummary": "Chuyển đổi ER sang quan hệ.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Xác định `Books`, `Orders`.",
+        "Tạo `OrderDetails(order_number, book_code, quantity)`."
+      ],
+      "commonMistakes": [
+        "Quên thuộc tính `quantity`."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Self-Check: không thể kiểm chứng tự động trực tiếp trên MySQL sandbox."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-b",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần B — DDL",
+    "points": 1.0,
+    "title": "B — Tạo 3 bảng Books, Orders, OrderDetails",
+    "prompt": "**Original (EN):** Use SQL data definition language to create the above tables with their primary key and foreign key constraints.\n\n**Dịch (VI):** Dùng DDL tạo 3 bảng `Books`, `Orders`, `OrderDetails` với đầy đủ PK và FK.",
+    "datasetId": "bookstore-20212-empty",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE Books (book_code VARCHAR(20) PRIMARY KEY, book_title VARCHAR(120) NOT NULL, year_of_publication INT NOT NULL, unit_price DECIMAL(10,2) NOT NULL, stock_quantity INT NOT NULL);\nCREATE TABLE Orders (order_number VARCHAR(20) PRIMARY KEY, customer_name VARCHAR(80) NOT NULL, customer_phone VARCHAR(20) NOT NULL, customer_address VARCHAR(120) NOT NULL, date_of_purchase DATE NOT NULL);\nCREATE TABLE OrderDetails (order_number VARCHAR(20) NOT NULL, book_code VARCHAR(20) NOT NULL, quantity INT NOT NULL, PRIMARY KEY (order_number, book_code), CONSTRAINT fk_od_ord FOREIGN KEY (order_number) REFERENCES Orders(order_number), CONSTRAINT fk_od_bk FOREIGN KEY (book_code) REFERENCES Books(book_code));",
+    "testCaseIds": [
+      "tc-bookstore-20212-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-b-r1",
+        "criterion": "Tạo Books, Orders trước; OrderDetails sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "B",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "PK kép trên `OrderDetails`.",
+      "solution": "Tạo 3 bảng Bookstore."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 3 bảng bán sách.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `Books`, `Orders`.",
+        "Tạo `OrderDetails`."
+      ],
+      "commonMistakes": [
+        "Sai thứ tự tạo bảng."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "Books",
+          "pk": [
+            "book_code"
+          ],
+          "columns": [
+            {
+              "name": "book_code",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "book_title",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "year_of_publication",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "unit_price",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "stock_quantity",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Orders",
+          "pk": [
+            "order_number"
+          ],
+          "columns": [
+            {
+              "name": "order_number",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "customer_name",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "customer_phone",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "customer_address",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "date_of_purchase",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "OrderDetails",
+          "pk": [
+            "order_number",
+            "book_code"
+          ],
+          "columns": [
+            {
+              "name": "order_number",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "book_code",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "quantity",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "order_number",
+              "refTable": "Orders",
+              "refColumn": "order_number"
+            },
+            {
+              "column": "book_code",
+              "refTable": "Books",
+              "refColumn": "book_code"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-c1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "where"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.1 — Sách xuất bản năm 2021",
+    "prompt": "**Original (EN):** List books published in `2021`.\n\n**Dịch (VI):** Liệt kê các sách xuất bản năm `2021`.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT book_code, book_title, year_of_publication, unit_price, stock_quantity FROM Books WHERE year_of_publication = 2021;",
+    "testCaseIds": [
+      "tc-bookstore-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-c1-r1",
+        "criterion": "WHERE year_of_publication = 2021."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "C1",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "WHERE year_of_publication = 2021.",
+      "level2": "Kiểm tra tên bảng và tên cột khớp lược đồ Bookstore.",
+      "solution": "SELECT book_code, book_title, year_of_publication, unit_price, stock_quantity FROM Books WHERE year_of_publication = 2021;"
+    },
+    "openBookGuide": {
+      "patternSummary": "WHERE year_of_publication = 2021.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Viết `SELECT ... FROM ... WHERE ...`."
+      ],
+      "commonMistakes": [
+        "Sai tên cột hoặc mốc năm."
+      ],
+      "lookupKeywords": [
+        "where"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-c2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "where"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.2 — Thông tin đơn hàng số '1234'",
+    "prompt": "**Original (EN):** Print information about the order with order-number `'1234'`.\n\n**Dịch (VI):** In thông tin đơn hàng `'1234'`.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT order_number, customer_name, customer_phone, customer_address, date_of_purchase FROM Orders WHERE order_number = '1234';",
+    "testCaseIds": [
+      "tc-bookstore-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-c2-r1",
+        "criterion": "WHERE order_number = '1234'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "C2",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "WHERE order_number = '1234'.",
+      "level2": "Kiểm tra tên bảng và tên cột khớp lược đồ Bookstore.",
+      "solution": "SELECT order_number, customer_name, customer_phone, customer_address, date_of_purchase FROM Orders WHERE order_number = '1234';"
+    },
+    "openBookGuide": {
+      "patternSummary": "WHERE order_number = '1234'.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Viết `SELECT ... FROM ... WHERE ...`."
+      ],
+      "commonMistakes": [
+        "Sai tên cột hoặc mốc năm."
+      ],
+      "lookupKeywords": [
+        "where"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-c3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.3 — Khách hàng mua sách 'Gone with the wind'",
+    "prompt": "**Original (EN):** List information about customers who bought the book with the title `'Gone with the wind'`.\n\n**Dịch (VI):** Liệt kê khách hàng đã mua sách `'Gone with the wind'`.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT DISTINCT o.customer_name, o.customer_phone, o.customer_address FROM Orders o JOIN OrderDetails od ON o.order_number = od.order_number JOIN Books b ON od.book_code = b.book_code WHERE b.book_title = 'Gone with the wind';",
+    "testCaseIds": [
+      "tc-bookstore-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-c3-r1",
+        "criterion": "JOIN 3 bảng và lọc `book_title = 'Gone with the wind'`."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "C3",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 3 bảng và lọc `book_title = 'Gone with the wind'`.",
+      "level2": "Kiểm tra tên bảng và tên cột khớp lược đồ Bookstore.",
+      "solution": "SELECT DISTINCT o.customer_name, o.customer_phone, o.customer_address FROM Orders o JOIN OrderDetails od ON o.order_number = od.order_number JOIN Books b ON od.book_code = b.book_code WHERE b.book_title = 'Gone with the wind';"
+    },
+    "openBookGuide": {
+      "patternSummary": "JOIN 3 bảng và lọc `book_title = 'Gone with the wind'`.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Viết `SELECT ... FROM ... WHERE ...`."
+      ],
+      "commonMistakes": [
+        "Sai tên cột hoặc mốc năm."
+      ],
+      "lookupKeywords": [
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-c4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "where"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.4 — Sách đã xuất bản từ 10 năm trở lên (mốc năm 2022)",
+    "prompt": "**Original (EN):** Show information about books which have published for ten years so far.\n\n**Dịch (VI):** Hiển thị các sách đã xuất bản từ `10` năm trở lên *(tính tại năm thi 2022: `2022 - year_of_publication >= 10`)*.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT book_code, book_title, year_of_publication, unit_price, stock_quantity FROM Books WHERE (2022 - year_of_publication) >= 10;",
+    "testCaseIds": [
+      "tc-bookstore-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-c4-r1",
+        "criterion": "Lọc (2022 - year_of_publication) >= 10."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "C4",
+      "isSynthetic": true,
+      "note": "Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Lọc (2022 - year_of_publication) >= 10.",
+      "level2": "Kiểm tra tên bảng và tên cột khớp lược đồ Bookstore.",
+      "solution": "SELECT book_code, book_title, year_of_publication, unit_price, stock_quantity FROM Books WHERE (2022 - year_of_publication) >= 10;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc (2022 - year_of_publication) >= 10.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Viết `SELECT ... FROM ... WHERE ...`."
+      ],
+      "commonMistakes": [
+        "Sai tên cột hoặc mốc năm."
+      ],
+      "lookupKeywords": [
+        "where"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-c5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "trigger"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.5 — Trigger kiểm tra số lượng đặt <= tồn kho",
+    "prompt": "**Original (EN):** Write a trigger to ensure that the number of book in the order must not be greater than the number of book in the store.\n\n**Dịch (VI):** Tạo Trigger kiểm tra `OrderDetails.quantity <= Books.stock_quantity` khi đặt hàng; nếu vượt quá thì báo lỗi và hủy thao tác.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_od_check_stock\nBEFORE INSERT ON OrderDetails\nFOR EACH ROW\nBEGIN\n  DECLARE v_stock INT;\n  SELECT stock_quantity INTO v_stock FROM Books WHERE book_code = NEW.book_code;\n  IF NEW.quantity > v_stock THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số lượng đặt vượt quá tồn kho';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-bookstore-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-c5-r1",
+        "criterion": "BEFORE INSERT ON OrderDetails kiểm tra NEW.quantity > v_stock thì SIGNAL SQLSTATE '45000'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "C.5",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `SELECT stock_quantity INTO v_stock FROM Books` trong Trigger.",
+      "level2": "Dùng `SIGNAL SQLSTATE '45000'` để chặn.",
+      "solution": "Trigger `BEFORE INSERT ON OrderDetails`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger kiểm tra tồn kho ở bảng cha trước khi chèn chi tiết.",
+      "patternIds": [
+        "create-trigger"
+      ],
+      "stepByStep": [
+        "Tạo Trigger `BEFORE INSERT ON OrderDetails`.",
+        "Đọc `stock_quantity` từ `Books`.",
+        "Nếu `NEW.quantity > v_stock` thì `SIGNAL SQLSTATE '45000'`."
+      ],
+      "commonMistakes": [
+        "Quên `DECLARE v_stock INT`."
+      ],
+      "lookupKeywords": [
+        "trigger"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "OrderDetails",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Đặt <= tồn kho hợp lệ",
+          "sql": "INSERT INTO OrderDetails VALUES ('1235', 'B04', 3);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Đặt > tồn kho bị chặn",
+          "sql": "INSERT INTO OrderDetails VALUES ('1235', 'B04', 99);",
+          "expectSuccess": false,
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-c6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.6 — Tổng doanh thu từ khách hàng SĐT '0912552709'",
+    "prompt": "**Original (EN):** Print the total revenue derived from the customer with phone number `'0912552709'`.\n\n**Dịch (VI):** Tính tổng doanh thu thu được từ khách hàng có số điện thoại `'0912552709'`.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COALESCE(SUM(od.quantity * b.unit_price), 0) AS TotalRevenue\nFROM Orders o\nJOIN OrderDetails od ON o.order_number = od.order_number\nJOIN Books b ON od.book_code = b.book_code\nWHERE o.customer_phone = '0912552709';",
+    "testCaseIds": [
+      "tc-bookstore-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-c6-r1",
+        "criterion": "SUM(od.quantity * b.unit_price) với WHERE o.customer_phone = '0912552709'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "C.6",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 3 bảng `Orders`, `OrderDetails`, `Books`.",
+      "level2": "Lọc `customer_phone = '0912552709'`.",
+      "solution": "Tính `SUM(od.quantity * b.unit_price)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tính tổng doanh thu từ chi tiết đơn hàng.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc `o.customer_phone = '0912552709'`.",
+        "Tính `SUM(od.quantity * b.unit_price)`."
+      ],
+      "commonMistakes": [
+        "Quên nhân với `b.unit_price`."
+      ],
+      "lookupKeywords": [
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-c7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-view",
+      "group-by",
+      "having"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.7 — View khách hàng tổng mua năm 2021 > 2000",
+    "prompt": "**Original (EN):** Create a view containing customer information including names, phone numbers, and addresses of customers that the total turnover of their buying in `2021` is greater than `\\$2,000`.\n\n**Dịch (VI):** Tạo View thông tin khách hàng (`customer_name`, `customer_phone`, `customer_address`) có tổng giá trị mua năm `2021` lớn hơn `2000`.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE OR REPLACE VIEW v_vip_customers_2021 AS\nSELECT o.customer_name, o.customer_phone, o.customer_address\nFROM Orders o\nJOIN OrderDetails od ON o.order_number = od.order_number\nJOIN Books b ON od.book_code = b.book_code\nWHERE YEAR(o.date_of_purchase) = 2021\nGROUP BY o.customer_name, o.customer_phone, o.customer_address\nHAVING SUM(od.quantity * b.unit_price) > 2000;",
+    "testCaseIds": [
+      "tc-bookstore-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-c7-r1",
+        "criterion": "CREATE OR REPLACE VIEW ... GROUP BY ... HAVING SUM(od.quantity * b.unit_price) > 2000."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "C.7",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE OR REPLACE VIEW` kết hợp `GROUP BY` + `HAVING`.",
+      "level2": "Lọc `YEAR(date_of_purchase) = 2021`.",
+      "solution": "Tạo View lọc khách hàng có tổng mua > 2000 năm 2021."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo View có `GROUP BY` và `HAVING`.",
+      "patternIds": [
+        "create-view",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc năm `2021`.",
+        "Nhóm theo thông tin khách và `HAVING SUM(...) > 2000`."
+      ],
+      "commonMistakes": [
+        "Dùng `WHERE` thay cho `HAVING`."
+      ],
+      "lookupKeywords": [
+        "create-view",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "viewSpec": {
+      "querySql": "SELECT * FROM v_vip_customers_2021;"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-c8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.8 — Stored Procedure tính tích số lượng * đơn giá",
+    "prompt": "**Original (EN):** Create a stored procedure that takes as an input a quantity, a unit-price, and returns the product of these two parameters.\n\n**Dịch (VI):** Tạo Stored Procedure nhận 2 tham số đầu vào `quantity`, `unit_price` và trả về tích của chúng *(hỗ trợ `OUT` hoặc `SELECT`)*.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_calc_total(IN p_qty INT, IN p_price DECIMAL(10,2), OUT p_total DECIMAL(12,2))\nBEGIN\n  SET p_total = p_qty * p_price;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-bookstore-20212-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-c8-r1",
+        "criterion": "Nhận 2 tham số IN (quantity, unit_price) và 1 tham số OUT p_total."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "C.8",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khai báo `IN p_qty INT, IN p_price DECIMAL(10,2), OUT p_total DECIMAL(12,2)`.",
+      "level2": "Gán `SET p_total = p_qty * p_price;`.",
+      "solution": "Procedure tính tích 2 tham số trả qua `OUT`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure với tham số `IN` và `OUT`.",
+      "patternIds": [
+        "procedure-out-inout"
+      ],
+      "stepByStep": [
+        "Khai báo 2 `IN` và 1 `OUT`.",
+        "Tính `SET p_total = p_qty * p_price;`."
+      ],
+      "commonMistakes": [
+        "Quên từ khóa `OUT`."
+      ],
+      "lookupKeywords": [
+        "stored-procedure"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 2,
+      "expectedOutParams": 1,
+      "invocations": [
+        {
+          "label": "3 * 500 = 1500",
+          "callArgsSql": [
+            "3",
+            "500"
+          ],
+          "outParamCount": 1,
+          "expectedOutValues": [
+            1500
+          ]
+        },
+        {
+          "label": "5 * 1200 = 6000",
+          "callArgsSql": [
+            "5",
+            "1200"
+          ],
+          "outParamCount": 1,
+          "expectedOutValues": [
+            6000
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20212-bs-c9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần C — SQL",
+    "points": 0.8,
+    "title": "C.9 — Sao lưu toàn bộ CSDL ra file trên ổ D (Self-Check)",
+    "prompt": "**Original (EN):** Write the command to entirely back up the database into 1 file saving on D drive.\n\n**Dịch (VI):** Viết lệnh sao lưu toàn bộ CSDL ra 1 file lưu ở ổ D. *(Self-Check: SQL Server dùng `BACKUP DATABASE ... TO DISK = 'D:\\...'`, MySQL dùng `mysqldump` ngoài shell nên không chạy được trong sandbox SQL)*.",
+    "datasetId": "bookstore-20212-synthetic",
+    "datasetName": "Bookstore_20212 (Synthetic)",
+    "questionDelimiterIndex": 11,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- SQL Server (theo đề gốc):\nBACKUP DATABASE BookstoreDB TO DISK = 'D:\\BookstoreDB.bak' WITH FORMAT;\n\n-- Tương đương trong MySQL (chạy ở Terminal/Shell):\n-- mysqldump -u root -p BookstoreDB > D:\\BookstoreDB.sql",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "gk20212-bs-c9-r1",
+        "criterion": "Ghi rõ lệnh BACKUP DATABASE của SQL Server và lệnh mysqldump tương đương của MySQL."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20212 (IT3290E — Bookstore)",
+      "year": "2021",
+      "shift": "20212-GK-Bookstore",
+      "questionNumber": "C.9",
+      "isSynthetic": true,
+      "note": "Self-Check vì lệnh BACKUP DATABASE là cú pháp SQL Server và bị cấm trong sandbox MySQL.",
+      "materialId": "lab-ck-20212",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "SQL Server dùng `BACKUP DATABASE <ten_db> TO DISK = 'D:\\...'`.",
+      "level2": "MySQL dùng công cụ dòng lệnh `mysqldump`.",
+      "solution": "Ghi đúng cú pháp `BACKUP DATABASE` và đối chiếu `mysqldump`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Phân biệt sao lưu cấp DBMS giữa SQL Server và MySQL.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Viết `BACKUP DATABASE ... TO DISK = 'D:\\...'`.",
+        "Ghi chú `mysqldump` cho MySQL."
+      ],
+      "commonMistakes": [
+        "Nhầm `BACKUP DATABASE` chạy được trong MySQL."
+      ],
+      "lookupKeywords": [
+        "backup"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Self-Check: không thể kiểm chứng tự động trực tiếp trên MySQL sandbox."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-a",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần A — DDL",
+    "points": 1.0,
+    "title": "A — Tạo 3 bảng Candidate, Test, Take",
+    "prompt": "Dùng DDL tạo 3 bảng `Candidate`, `Test`, `Take` với đầy đủ khóa chính và khóa ngoại theo sơ đồ đề bài.",
+    "datasetId": "english-20251-empty",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE Candidate (CandidateID INT PRIMARY KEY, FullName VARCHAR(40) NOT NULL, DoB DATE NOT NULL, Gender VARCHAR(8) NOT NULL, Email VARCHAR(50) NOT NULL, Phone VARCHAR(10) NOT NULL);\nCREATE TABLE Test (TestID INT PRIMARY KEY, Batch INT NOT NULL, TestDay DATE NOT NULL, Location VARCHAR(40) NOT NULL);\nCREATE TABLE Take (CandidateID INT NOT NULL, TestID INT NOT NULL, Listening FLOAT NOT NULL, Reading FLOAT NOT NULL, Writing FLOAT NOT NULL, Speaking FLOAT NOT NULL, OverallBandScore FLOAT NULL, PRIMARY KEY (CandidateID, TestID), CONSTRAINT fk_tk_cand FOREIGN KEY (CandidateID) REFERENCES Candidate(CandidateID), CONSTRAINT fk_tk_test FOREIGN KEY (TestID) REFERENCES Test(TestID));",
+    "testCaseIds": [
+      "tc-english-20251-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-a-r1",
+        "criterion": "Tạo Candidate, Test trước; Take (PK kép + 2 FK) sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "A",
+      "isSynthetic": true,
+      "note": "Thời gian 80 phút. Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tạo 2 bảng cha trước rồi tạo bảng nối có PK kép và 2 FK.",
+      "level2": "Khớp tên cột và kiểu dữ liệu.",
+      "solution": "CREATE TABLE Candidate (CandidateID INT PRIMARY KEY, FullName VARCHAR(40) NOT NULL, DoB DATE NOT NULL, Gender VARCHAR(8) NOT NULL, Email VARCHAR(50) NOT NULL, Phone VARCHAR(10) NOT NULL);\nCREATE TABLE Test (TestID INT PRIMARY KEY, Batch INT NOT NULL, TestDay DATE NOT NULL, Location VARCHAR(40) NOT NULL);\nCREATE TABLE Take (CandidateID INT NOT NULL, TestID INT NOT NULL, Listening FLOAT NOT NULL, Reading FLOAT NOT NULL, Writing FLOAT NOT NULL, Speaking FLOAT NOT NULL, OverallBandScore FLOAT NULL, PRIMARY KEY (CandidateID, TestID), CONSTRAINT fk_tk_cand FOREIGN KEY (CandidateID) REFERENCES Candidate(CandidateID), CONSTRAINT fk_tk_test FOREIGN KEY (TestID) REFERENCES Test(TestID));"
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 3 bảng chuẩn (2 thực thể + 1 liên kết N-M).",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `Candidate` và `Test`.",
+        "Tạo `Take` có PK kép `(CandidateID, TestID)`."
+      ],
+      "commonMistakes": [
+        "Sai thứ tự tạo bảng."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "Candidate",
+          "pk": [
+            "CandidateID"
+          ],
+          "columns": [
+            {
+              "name": "CandidateID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "FullName",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "DoB",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "Gender",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "Email",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "Phone",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Test",
+          "pk": [
+            "TestID"
+          ],
+          "columns": [
+            {
+              "name": "TestID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "Batch",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "TestDay",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "Location",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Take",
+          "pk": [
+            "CandidateID",
+            "TestID"
+          ],
+          "columns": [
+            {
+              "name": "CandidateID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "TestID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "Listening",
+              "compatTypes": [
+                "float",
+                "double",
+                "decimal"
+              ]
+            },
+            {
+              "name": "Reading",
+              "compatTypes": [
+                "float",
+                "double",
+                "decimal"
+              ]
+            },
+            {
+              "name": "Writing",
+              "compatTypes": [
+                "float",
+                "double",
+                "decimal"
+              ]
+            },
+            {
+              "name": "Speaking",
+              "compatTypes": [
+                "float",
+                "double",
+                "decimal"
+              ]
+            },
+            {
+              "name": "OverallBandScore",
+              "compatTypes": [
+                "float",
+                "double",
+                "decimal"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "CandidateID",
+              "refTable": "Candidate",
+              "refColumn": "CandidateID"
+            },
+            {
+              "column": "TestID",
+              "refTable": "Test",
+              "refColumn": "TestID"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "date-functions"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.1 — Candidate sinh năm 2006",
+    "prompt": "Cho biết thông tin các `Candidate` sinh vào năm `2006`.",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT * FROM Candidate WHERE YEAR(DoB) = 2006;",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b1-r1",
+        "criterion": "WHERE YEAR(DoB) = 2006."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.1",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `YEAR(DoB)`.",
+      "level2": "`YEAR(DoB) = 2006`.",
+      "solution": "SELECT * FROM Candidate WHERE YEAR(DoB) = 2006;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc theo năm sinh bằng `YEAR()`.",
+      "patternIds": [
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn bảng `Candidate`.",
+        "Lọc `YEAR(DoB) = 2006`."
+      ],
+      "commonMistakes": [
+        "So sánh chuỗi `DoB = '2006'`."
+      ],
+      "lookupKeywords": [
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.2 — Số lượng Candidate giới tính 'Female'",
+    "prompt": "Có bao nhiêu `Candidate` giới tính là `'Female'`?",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COUNT(*) AS SoLuongFemale FROM Candidate WHERE Gender = 'Female';",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b2-r1",
+        "criterion": "COUNT(*) với WHERE Gender = 'Female'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.2",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `COUNT(*)`.",
+      "level2": "Lọc `Gender = 'Female'`.",
+      "solution": "SELECT COUNT(*) FROM Candidate WHERE Gender = 'Female';"
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm số bản ghi thỏa điều kiện.",
+      "patternIds": [
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Đếm từ `Candidate`.",
+        "Lọc `Gender = 'Female'`."
+      ],
+      "commonMistakes": [
+        "Dùng `SUM` thay cho `COUNT`."
+      ],
+      "lookupKeywords": [
+        "count"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "count-distinct"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.3 — Số người tham dự đợt (Batch) thứ 25",
+    "prompt": "Đợt (`Batch`) lần thứ `25` có bao nhiêu người tham dự?",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COUNT(DISTINCT tk.CandidateID) AS SoLuongThamDu\nFROM Take tk\nJOIN Test ts ON tk.TestID = ts.TestID\nWHERE ts.Batch = 25;",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b3-r1",
+        "criterion": "JOIN Take với Test, lọc Batch = 25, dùng COUNT(DISTINCT CandidateID)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.3",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `Take` và `Test`.",
+      "level2": "Dùng `COUNT(DISTINCT tk.CandidateID)`.",
+      "solution": "Lọc `ts.Batch = 25` và đếm không trùng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm đối tượng tham gia qua bảng liên kết.",
+      "patternIds": [
+        "inner-join",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `Take` với `Test`.",
+        "Lọc `Batch = 25`.",
+        "Đếm `COUNT(DISTINCT CandidateID)`."
+      ],
+      "commonMistakes": [
+        "Quên `DISTINCT` nếu một đợt có nhiều buổi."
+      ],
+      "lookupKeywords": [
+        "count-distinct"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.4 — Mã Candidate tham gia ít nhất 3 đợt",
+    "prompt": "Cho biết mã (`CandidateID`) đã tham gia ít nhất `3` đợt.",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT CandidateID\nFROM Take\nGROUP BY CandidateID\nHAVING COUNT(TestID) >= 3;",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b4-r1",
+        "criterion": "GROUP BY CandidateID HAVING COUNT(TestID) >= 3."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.4",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nhóm theo `CandidateID` trên bảng `Take`.",
+      "level2": "Dùng `HAVING COUNT(TestID) >= 3`.",
+      "solution": "GROUP BY CandidateID HAVING COUNT(TestID) >= 3."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc nhóm theo số lần tham gia (`HAVING COUNT >= k`).",
+      "patternIds": [
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Chọn từ `Take`.",
+        "Nhóm theo `CandidateID`.",
+        "Lọc `HAVING COUNT(TestID) >= 3`."
+      ],
+      "commonMistakes": [
+        "Đặt `COUNT >= k` trong `WHERE`."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "trigger"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.5 — Trigger tự động tính OverallBandScore khi INSERT vào Take",
+    "prompt": "Tạo một Trigger tự động tính và điền `OverallBandScore` bằng trung bình cộng 4 cột (`Listening`, `Reading`, `Writing`, `Speaking`) khi nhập dữ liệu vào bảng `Take`.",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_gk20251_eng_calc\nBEFORE INSERT ON Take\nFOR EACH ROW\nBEGIN\n  SET NEW.OverallBandScore = (NEW.Listening + NEW.Reading + NEW.Writing + NEW.Speaking) / 4;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b5-r1",
+        "criterion": "Dùng BEFORE INSERT ON Take và SET NEW.OverallBandScore = (...)/4."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.5",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BEFORE INSERT` Trigger để gán trực tiếp `SET NEW.<col> = ...` (không cần UPDATE lại bảng).",
+      "level2": "Tính trung bình cộng 4 cột chia `4`.",
+      "solution": "SET NEW.OverallBandScore = (NEW.Listening + NEW.Reading + NEW.Writing + NEW.Speaking) / 4;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger `BEFORE INSERT` tự động tính cột dẫn xuất.",
+      "patternIds": [
+        "create-trigger"
+      ],
+      "stepByStep": [
+        "Tạo Trigger `BEFORE INSERT ON Take`.",
+        "Gán `SET NEW.OverallBandScore = (NEW.Listening + NEW.Reading + NEW.Writing + NEW.Speaking) / 4`."
+      ],
+      "commonMistakes": [
+        "Dùng `AFTER INSERT` + `UPDATE` trên chính bảng đó gây lỗi MySQL 1442 (mutating table)."
+      ],
+      "lookupKeywords": [
+        "trigger"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "Take",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "INSERT tự tính OverallBandScore",
+          "sql": "INSERT INTO Take (CandidateID, TestID, Listening, Reading, Writing, Speaking) VALUES (2, 102, 7.0, 8.0, 7.0, 8.0);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT OverallBandScore FROM Take WHERE CandidateID = 2 AND TestID = 102;",
+          "expectedDataSql": "SELECT 7.5 AS OverallBandScore;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-view"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.6 — View thông tin đợt thứ 28",
+    "prompt": "Tạo một khung nhìn (`VIEW`) chứa thông tin: `CandidateID`, `FullName`, `Gender`, `DoB`, 4 cột điểm, `OverallBandScore`, `TestDay` của đợt thứ `28`.",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE OR REPLACE VIEW v_gk20251_eng_round28 AS\nSELECT a.CandidateID, a.FullName, a.Gender, a.DoB,\n       r.Listening, r.Reading, r.Writing, r.Speaking, r.OverallBandScore, i.TestDay\nFROM Candidate a\nJOIN Take r ON a.CandidateID = r.CandidateID\nJOIN Test i ON r.TestID = i.TestID\nWHERE i.Batch = 28;",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b6-r1",
+        "criterion": "JOIN 3 bảng và lọc Batch = 28."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.6",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE OR REPLACE VIEW` nối 3 bảng.",
+      "level2": "Lọc `i.Batch = 28`.",
+      "solution": "View hiển thị đầy đủ 10 cột của đợt thi."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo View báo cáo kết hợp 3 bảng.",
+      "patternIds": [
+        "create-view",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc `Batch = 28`."
+      ],
+      "commonMistakes": [
+        "Thiếu cột trong View."
+      ],
+      "lookupKeywords": [
+        "create-view"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "viewSpec": {
+      "querySql": "SELECT * FROM v_gk20251_eng_round28;"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.7 — Stored Procedure xem kết quả theo CandidateID",
+    "prompt": "Tạo Stored Procedure nhận tham số đầu vào là `CandidateID`, hiển thị toàn bộ kết quả của `Candidate` này trong các đợt.",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_gk20251_eng_res(IN p_id INT)\nBEGIN\n  SELECT r.CandidateID, r.TestID, i.Batch, i.TestDay,\n         r.Listening, r.Reading, r.Writing, r.Speaking, r.OverallBandScore\n  FROM Take r\n  JOIN Test i ON r.TestID = i.TestID\n  WHERE r.CandidateID = p_id;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b7-r1",
+        "criterion": "Procedure nhận IN p_id INT và lọc r.CandidateID = p_id."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.7",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khai báo `IN p_id INT`.",
+      "level2": "JOIN `Take` và `Test`, lọc `r.CandidateID = p_id`.",
+      "solution": "Procedure trả kết quả của mã đầu vào."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure nhận tham số `IN`.",
+      "patternIds": [
+        "stored-procedure"
+      ],
+      "stepByStep": [
+        "Khai báo `IN p_id INT`.",
+        "Truy vấn bảng `Take` lọc theo `p_id`."
+      ],
+      "commonMistakes": [
+        "Hardcode ID thay vì dùng tham số."
+      ],
+      "lookupKeywords": [
+        "stored-procedure"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 1,
+      "invocations": [
+        {
+          "label": "CandidateID = 1",
+          "callArgsSql": [
+            "1"
+          ],
+          "expectedResultSetSql": "SELECT r.CandidateID, r.TestID, i.Batch, i.TestDay, r.Listening, r.Reading, r.Writing, r.Speaking, r.OverallBandScore FROM Take r JOIN Test i ON r.TestID = i.TestID WHERE r.CandidateID = 1;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "unique-index"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.8 — Kiểm tra trùng Email & Tạo UNIQUE INDEX trên Candidate",
+    "prompt": "Đánh chỉ mục duy nhất (`UNIQUE INDEX`) cho trường `Email` của bảng `Candidate`, chú ý kiểm tra xem có trùng email trước khi đánh chỉ mục.",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE UNIQUE INDEX idx_candidate_email ON Candidate(Email);",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b8-r1",
+        "criterion": "Kiểm tra trùng Email bằng GROUP BY Email HAVING COUNT(*) > 1, sau đó CREATE UNIQUE INDEX trên Candidate(Email)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.8",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kiểm tra trùng trước bằng `GROUP BY Email HAVING COUNT(*) > 1`.",
+      "level2": "Tạo `CREATE UNIQUE INDEX ... ON ...(Email)`.",
+      "solution": "CREATE UNIQUE INDEX idx_candidate_email ON Candidate(Email);"
+    },
+    "openBookGuide": {
+      "patternSummary": "Kiểm tra trùng lặp trước khi tạo `UNIQUE INDEX`.",
+      "patternIds": [
+        "unique-index"
+      ],
+      "stepByStep": [
+        "Chạy `SELECT Email, COUNT(*) FROM ... GROUP BY Email HAVING COUNT(*) > 1`.",
+        "Chạy `CREATE UNIQUE INDEX`."
+      ],
+      "commonMistakes": [
+        "Tạo `INDEX` thường không có `UNIQUE`."
+      ],
+      "lookupKeywords": [
+        "unique-index"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "Candidate",
+      "mustExistCheckMetadata": false,
+      "probes": [
+        {
+          "label": "Email trùng bị chặn bởi UNIQUE INDEX",
+          "sql": "INSERT INTO Candidate VALUES (99,'Dup','2000-01-01','Male','anh@hust.edu.vn','0999999999');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1062
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "date-functions"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.9 — Hàm bảng lọc theo StartDate, EndDate (Chuyển thể MySQL Procedure)",
+    "prompt": "Viết hàm bảng nhận 2 tham số `StartDate`, `EndDate` kiểu `DATE`, trả về danh sách `CandidateID`, `FullName`, `OverallBandScore` trong khoảng thời gian đó. *(Lưu ý MySQL 8.4: MySQL không hỗ trợ Table-Valued Function như SQL Server, nên chuyển thể chuẩn sang Stored Procedure nhận 2 tham số `DATE`)*.",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_gk20251_eng_range(IN p_start DATE, IN p_end DATE)\nBEGIN\n  SELECT a.CandidateID, a.FullName, r.OverallBandScore\n  FROM Candidate a\n  JOIN Take r ON a.CandidateID = r.CandidateID\n  JOIN Test i ON r.TestID = i.TestID\n  WHERE i.TestDay BETWEEN p_start AND p_end;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b9-r1",
+        "criterion": "Chuyển Table-Valued Function (SQL Server) sang Stored Procedure (IN p_start DATE, IN p_end DATE) trong MySQL 8.4."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.9",
+      "isSynthetic": true,
+      "note": "MySQL không có Table-Valued Function; dùng Stored Procedure thay thế.",
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "MySQL không hỗ trợ `RETURNS TABLE` trong `FUNCTION`, hãy viết `CREATE PROCEDURE (IN p_start DATE, IN p_end DATE)`.",
+      "level2": "Lọc `BETWEEN p_start AND p_end`.",
+      "solution": "Procedure trả danh sách trong khoảng ngày."
+    },
+    "openBookGuide": {
+      "patternSummary": "Chuyển thể Table-Valued Function sang Stored Procedure trong MySQL.",
+      "patternIds": [
+        "stored-procedure",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Khai báo `CREATE PROCEDURE ...(IN p_start DATE, IN p_end DATE)`.",
+        "JOIN 3 bảng và lọc `BETWEEN p_start AND p_end`."
+      ],
+      "commonMistakes": [
+        "Dùng cú pháp `CREATE FUNCTION ... RETURNS TABLE` gây lỗi cú pháp MySQL."
+      ],
+      "lookupKeywords": [
+        "stored-procedure"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 2,
+      "invocations": [
+        {
+          "label": "Khoảng 2025-01-01 đến 2025-04-30",
+          "callArgsSql": [
+            "'2025-01-01'",
+            "'2025-04-30'"
+          ],
+          "expectedResultSetSql": "SELECT a.CandidateID, a.FullName, r.OverallBandScore FROM Candidate a JOIN Take r ON a.CandidateID = r.CandidateID JOIN Test i ON r.TestID = i.TestID WHERE i.TestDay BETWEEN '2025-01-01' AND '2025-04-30';"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20251-eng-b10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "delete"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.10 — Xóa toàn bộ dữ liệu liên quan đến TestID = 200",
+    "prompt": "Xóa toàn bộ dữ liệu liên quan đến `TestID = 200` khỏi CSDL.",
+    "datasetId": "english-20251-synthetic",
+    "datasetName": "EnglishTest_20251 (Synthetic)",
+    "questionDelimiterIndex": 11,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELETE FROM Take WHERE TestID = 200;\nDELETE FROM Test WHERE TestID = 200;",
+    "testCaseIds": [
+      "tc-english-20251-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20251-eng-b10-r1",
+        "criterion": "Xóa ở Take trước, rồi xóa ở Test."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20251 (Đề: Luyện Khí Tầng 12)",
+      "year": "2025",
+      "shift": "20251",
+      "questionNumber": "B.10",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20251",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Xóa bảng con `Take` trước bảng cha `Test`.",
+      "level2": "Kiểm tra không xóa nhầm bản ghi khác.",
+      "solution": "DELETE FROM Take WHERE TestID = 200; DELETE FROM Test WHERE TestID = 200;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Xóa dữ liệu liên quan theo thứ tự khóa ngoại.",
+      "patternIds": [
+        "delete-subquery"
+      ],
+      "stepByStep": [
+        "`DELETE FROM Take WHERE TestID = 200`.",
+        "`DELETE FROM Test WHERE TestID = 200`."
+      ],
+      "commonMistakes": [
+        "Xóa bảng cha trước bảng con gây lỗi FK."
+      ],
+      "lookupKeywords": [
+        "delete"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "dml_snapshot",
+      "requiredTables": [
+        "Candidate",
+        "Test",
+        "Take"
+      ],
+      "verifyQueries": [
+        {
+          "label": "Take còn lại",
+          "sql": "SELECT CandidateID, TestID FROM Take ORDER BY CandidateID, TestID;"
+        },
+        {
+          "label": "Test còn lại",
+          "sql": "SELECT TestID FROM Test ORDER BY TestID;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-a",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần A — DDL",
+    "points": 1.0,
+    "title": "A — Tạo 3 bảng Applicant, Interview, Result",
+    "prompt": "Dùng DDL tạo 3 bảng `Applicant`, `Interview`, `Result` với đầy đủ khóa chính và khóa ngoại theo sơ đồ đề bài.",
+    "datasetId": "interview-20252-empty",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE Applicant (ApplicantID INT PRIMARY KEY, FullName VARCHAR(40) NOT NULL, Gender VARCHAR(8) NOT NULL, DoB DATE NOT NULL, Email VARCHAR(50) NOT NULL, Position VARCHAR(30) NOT NULL);\nCREATE TABLE Interview (InterviewID INT PRIMARY KEY, RoundNo INT NOT NULL, InterviewDate DATE NOT NULL, Room VARCHAR(20) NOT NULL);\nCREATE TABLE Result (ApplicantID INT NOT NULL, InterviewID INT NOT NULL, Knowledge DECIMAL(3,1) NOT NULL, ProblemSolving DECIMAL(3,1) NOT NULL, Communication DECIMAL(3,1) NOT NULL, Professionalism DECIMAL(3,1) NOT NULL, FinalScore DECIMAL(3,1) NULL, PRIMARY KEY (ApplicantID, InterviewID), CONSTRAINT fk_rs_app FOREIGN KEY (ApplicantID) REFERENCES Applicant(ApplicantID), CONSTRAINT fk_rs_int FOREIGN KEY (InterviewID) REFERENCES Interview(InterviewID));",
+    "testCaseIds": [
+      "tc-interview-20252-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-a-r1",
+        "criterion": "Tạo Applicant, Interview trước; Result (PK kép + 2 FK) sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "A",
+      "isSynthetic": true,
+      "note": "Thời gian 70 phút. Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tạo 2 bảng cha trước rồi tạo bảng nối có PK kép và 2 FK.",
+      "level2": "Khớp tên cột và kiểu dữ liệu.",
+      "solution": "CREATE TABLE Applicant (ApplicantID INT PRIMARY KEY, FullName VARCHAR(40) NOT NULL, Gender VARCHAR(8) NOT NULL, DoB DATE NOT NULL, Email VARCHAR(50) NOT NULL, Position VARCHAR(30) NOT NULL);\nCREATE TABLE Interview (InterviewID INT PRIMARY KEY, RoundNo INT NOT NULL, InterviewDate DATE NOT NULL, Room VARCHAR(20) NOT NULL);\nCREATE TABLE Result (ApplicantID INT NOT NULL, InterviewID INT NOT NULL, Knowledge DECIMAL(3,1) NOT NULL, ProblemSolving DECIMAL(3,1) NOT NULL, Communication DECIMAL(3,1) NOT NULL, Professionalism DECIMAL(3,1) NOT NULL, FinalScore DECIMAL(3,1) NULL, PRIMARY KEY (ApplicantID, InterviewID), CONSTRAINT fk_rs_app FOREIGN KEY (ApplicantID) REFERENCES Applicant(ApplicantID), CONSTRAINT fk_rs_int FOREIGN KEY (InterviewID) REFERENCES Interview(InterviewID));"
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 3 bảng chuẩn (2 thực thể + 1 liên kết N-M).",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `Applicant` và `Interview`.",
+        "Tạo `Result` có PK kép `(ApplicantID, InterviewID)`."
+      ],
+      "commonMistakes": [
+        "Sai thứ tự tạo bảng."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "Applicant",
+          "pk": [
+            "ApplicantID"
+          ],
+          "columns": [
+            {
+              "name": "ApplicantID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "FullName",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "Gender",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "DoB",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "Email",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "Position",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interview",
+          "pk": [
+            "InterviewID"
+          ],
+          "columns": [
+            {
+              "name": "InterviewID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "RoundNo",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "InterviewDate",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "Room",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Result",
+          "pk": [
+            "ApplicantID",
+            "InterviewID"
+          ],
+          "columns": [
+            {
+              "name": "ApplicantID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "InterviewID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "Knowledge",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "ProblemSolving",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "Communication",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "Professionalism",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "FinalScore",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "ApplicantID",
+              "refTable": "Applicant",
+              "refColumn": "ApplicantID"
+            },
+            {
+              "column": "InterviewID",
+              "refTable": "Interview",
+              "refColumn": "InterviewID"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "date-functions"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.1 — Applicant sinh năm 1999",
+    "prompt": "Cho biết thông tin các `Applicant` sinh vào năm `1999`.",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT * FROM Applicant WHERE YEAR(DoB) = 1999;",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b1-r1",
+        "criterion": "WHERE YEAR(DoB) = 1999."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.1",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `YEAR(DoB)`.",
+      "level2": "`YEAR(DoB) = 1999`.",
+      "solution": "SELECT * FROM Applicant WHERE YEAR(DoB) = 1999;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc theo năm sinh bằng `YEAR()`.",
+      "patternIds": [
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn bảng `Applicant`.",
+        "Lọc `YEAR(DoB) = 1999`."
+      ],
+      "commonMistakes": [
+        "So sánh chuỗi `DoB = '2006'`."
+      ],
+      "lookupKeywords": [
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.2 — Số lượng Applicant giới tính 'Female'",
+    "prompt": "Có bao nhiêu `Applicant` giới tính là `'Female'`?",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COUNT(*) AS SoLuongFemale FROM Applicant WHERE Gender = 'Female';",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b2-r1",
+        "criterion": "COUNT(*) với WHERE Gender = 'Female'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.2",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `COUNT(*)`.",
+      "level2": "Lọc `Gender = 'Female'`.",
+      "solution": "SELECT COUNT(*) FROM Applicant WHERE Gender = 'Female';"
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm số bản ghi thỏa điều kiện.",
+      "patternIds": [
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Đếm từ `Applicant`.",
+        "Lọc `Gender = 'Female'`."
+      ],
+      "commonMistakes": [
+        "Dùng `SUM` thay cho `COUNT`."
+      ],
+      "lookupKeywords": [
+        "count"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "count-distinct"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.3 — Số người tham dự đợt (RoundNo) thứ 5",
+    "prompt": "Đợt (`RoundNo`) lần thứ `5` có bao nhiêu người tham dự?",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COUNT(DISTINCT tk.ApplicantID) AS SoLuongThamDu\nFROM Result tk\nJOIN Interview ts ON tk.InterviewID = ts.InterviewID\nWHERE ts.RoundNo = 5;",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b3-r1",
+        "criterion": "JOIN Result với Interview, lọc RoundNo = 5, dùng COUNT(DISTINCT ApplicantID)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.3",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `Result` và `Interview`.",
+      "level2": "Dùng `COUNT(DISTINCT tk.ApplicantID)`.",
+      "solution": "Lọc `ts.RoundNo = 5` và đếm không trùng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm đối tượng tham gia qua bảng liên kết.",
+      "patternIds": [
+        "inner-join",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `Result` với `Interview`.",
+        "Lọc `RoundNo = 5`.",
+        "Đếm `COUNT(DISTINCT ApplicantID)`."
+      ],
+      "commonMistakes": [
+        "Quên `DISTINCT` nếu một đợt có nhiều buổi."
+      ],
+      "lookupKeywords": [
+        "count-distinct"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.4 — Mã Applicant tham gia ít nhất 3 đợt",
+    "prompt": "Cho biết mã (`ApplicantID`) đã tham gia ít nhất `3` đợt.",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT ApplicantID\nFROM Result\nGROUP BY ApplicantID\nHAVING COUNT(InterviewID) >= 3;",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b4-r1",
+        "criterion": "GROUP BY ApplicantID HAVING COUNT(InterviewID) >= 3."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.4",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nhóm theo `ApplicantID` trên bảng `Result`.",
+      "level2": "Dùng `HAVING COUNT(InterviewID) >= 3`.",
+      "solution": "GROUP BY ApplicantID HAVING COUNT(InterviewID) >= 3."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc nhóm theo số lần tham gia (`HAVING COUNT >= k`).",
+      "patternIds": [
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Chọn từ `Result`.",
+        "Nhóm theo `ApplicantID`.",
+        "Lọc `HAVING COUNT(InterviewID) >= 3`."
+      ],
+      "commonMistakes": [
+        "Đặt `COUNT >= k` trong `WHERE`."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "trigger"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.5 — Trigger tự động tính FinalScore khi INSERT vào Result",
+    "prompt": "Tạo một Trigger tự động tính và điền `FinalScore` bằng trung bình cộng 4 cột (`Knowledge`, `ProblemSolving`, `Communication`, `Professionalism`) khi nhập dữ liệu vào bảng `Result`.",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_gk20252_int_calc\nBEFORE INSERT ON Result\nFOR EACH ROW\nBEGIN\n  SET NEW.FinalScore = (NEW.Knowledge + NEW.ProblemSolving + NEW.Communication + NEW.Professionalism) / 4;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b5-r1",
+        "criterion": "Dùng BEFORE INSERT ON Result và SET NEW.FinalScore = (...)/4."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.5",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BEFORE INSERT` Trigger để gán trực tiếp `SET NEW.<col> = ...` (không cần UPDATE lại bảng).",
+      "level2": "Tính trung bình cộng 4 cột chia `4`.",
+      "solution": "SET NEW.FinalScore = (NEW.Knowledge + NEW.ProblemSolving + NEW.Communication + NEW.Professionalism) / 4;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger `BEFORE INSERT` tự động tính cột dẫn xuất.",
+      "patternIds": [
+        "create-trigger"
+      ],
+      "stepByStep": [
+        "Tạo Trigger `BEFORE INSERT ON Result`.",
+        "Gán `SET NEW.FinalScore = (NEW.Knowledge + NEW.ProblemSolving + NEW.Communication + NEW.Professionalism) / 4`."
+      ],
+      "commonMistakes": [
+        "Dùng `AFTER INSERT` + `UPDATE` trên chính bảng đó gây lỗi MySQL 1442 (mutating table)."
+      ],
+      "lookupKeywords": [
+        "trigger"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "Result",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "INSERT tự tính FinalScore",
+          "sql": "INSERT INTO Result (ApplicantID, InterviewID, Knowledge, ProblemSolving, Communication, Professionalism) VALUES (2, 502, 8.0, 8.0, 9.0, 9.0);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT FinalScore FROM Result WHERE ApplicantID = 2 AND InterviewID = 502;",
+          "expectedDataSql": "SELECT 8.5 AS FinalScore;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-view"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.6 — View thông tin đợt thứ 7",
+    "prompt": "Tạo một khung nhìn (`VIEW`) chứa thông tin: `ApplicantID`, `FullName`, `Gender`, `DoB`, 4 cột điểm, `FinalScore`, `InterviewDate` của đợt thứ `7`.",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE OR REPLACE VIEW v_gk20252_int_round7 AS\nSELECT a.ApplicantID, a.FullName, a.Gender, a.DoB,\n       r.Knowledge, r.ProblemSolving, r.Communication, r.Professionalism, r.FinalScore, i.InterviewDate\nFROM Applicant a\nJOIN Result r ON a.ApplicantID = r.ApplicantID\nJOIN Interview i ON r.InterviewID = i.InterviewID\nWHERE i.RoundNo = 7;",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b6-r1",
+        "criterion": "JOIN 3 bảng và lọc RoundNo = 7."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.6",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE OR REPLACE VIEW` nối 3 bảng.",
+      "level2": "Lọc `i.RoundNo = 7`.",
+      "solution": "View hiển thị đầy đủ 10 cột của đợt thi."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo View báo cáo kết hợp 3 bảng.",
+      "patternIds": [
+        "create-view",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc `RoundNo = 7`."
+      ],
+      "commonMistakes": [
+        "Thiếu cột trong View."
+      ],
+      "lookupKeywords": [
+        "create-view"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "viewSpec": {
+      "querySql": "SELECT * FROM v_gk20252_int_round7;"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.7 — Stored Procedure xem kết quả theo ApplicantID",
+    "prompt": "Tạo Stored Procedure nhận tham số đầu vào là `ApplicantID`, hiển thị toàn bộ kết quả của `Applicant` này trong các đợt.",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_gk20252_int_res(IN p_id INT)\nBEGIN\n  SELECT r.ApplicantID, r.InterviewID, i.RoundNo, i.InterviewDate,\n         r.Knowledge, r.ProblemSolving, r.Communication, r.Professionalism, r.FinalScore\n  FROM Result r\n  JOIN Interview i ON r.InterviewID = i.InterviewID\n  WHERE r.ApplicantID = p_id;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b7-r1",
+        "criterion": "Procedure nhận IN p_id INT và lọc r.ApplicantID = p_id."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.7",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khai báo `IN p_id INT`.",
+      "level2": "JOIN `Result` và `Interview`, lọc `r.ApplicantID = p_id`.",
+      "solution": "Procedure trả kết quả của mã đầu vào."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure nhận tham số `IN`.",
+      "patternIds": [
+        "stored-procedure"
+      ],
+      "stepByStep": [
+        "Khai báo `IN p_id INT`.",
+        "Truy vấn bảng `Result` lọc theo `p_id`."
+      ],
+      "commonMistakes": [
+        "Hardcode ID thay vì dùng tham số."
+      ],
+      "lookupKeywords": [
+        "stored-procedure"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 1,
+      "invocations": [
+        {
+          "label": "ApplicantID = 1",
+          "callArgsSql": [
+            "1"
+          ],
+          "expectedResultSetSql": "SELECT r.ApplicantID, r.InterviewID, i.RoundNo, i.InterviewDate, r.Knowledge, r.ProblemSolving, r.Communication, r.Professionalism, r.FinalScore FROM Result r JOIN Interview i ON r.InterviewID = i.InterviewID WHERE r.ApplicantID = 1;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "unique-index"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.8 — Kiểm tra trùng Email & Tạo UNIQUE INDEX trên Applicant",
+    "prompt": "Đánh chỉ mục duy nhất (`UNIQUE INDEX`) cho trường `Email` của bảng `Applicant`, chú ý kiểm tra xem có trùng email trước khi đánh chỉ mục.",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE UNIQUE INDEX idx_applicant_email ON Applicant(Email);",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b8-r1",
+        "criterion": "Kiểm tra trùng Email bằng GROUP BY Email HAVING COUNT(*) > 1, sau đó CREATE UNIQUE INDEX trên Applicant(Email)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.8",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kiểm tra trùng trước bằng `GROUP BY Email HAVING COUNT(*) > 1`.",
+      "level2": "Tạo `CREATE UNIQUE INDEX ... ON ...(Email)`.",
+      "solution": "CREATE UNIQUE INDEX idx_applicant_email ON Applicant(Email);"
+    },
+    "openBookGuide": {
+      "patternSummary": "Kiểm tra trùng lặp trước khi tạo `UNIQUE INDEX`.",
+      "patternIds": [
+        "unique-index"
+      ],
+      "stepByStep": [
+        "Chạy `SELECT Email, COUNT(*) FROM ... GROUP BY Email HAVING COUNT(*) > 1`.",
+        "Chạy `CREATE UNIQUE INDEX`."
+      ],
+      "commonMistakes": [
+        "Tạo `INDEX` thường không có `UNIQUE`."
+      ],
+      "lookupKeywords": [
+        "unique-index"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "Applicant",
+      "mustExistCheckMetadata": false,
+      "probes": [
+        {
+          "label": "Email trùng bị chặn bởi UNIQUE INDEX",
+          "sql": "INSERT INTO Applicant VALUES (99,'Dup','Male','2000-01-01','lan@corp.vn','Dev');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1062
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "date-functions"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.9 — Hàm bảng lọc theo StartDate, EndDate (Chuyển thể MySQL Procedure)",
+    "prompt": "Viết hàm bảng nhận 2 tham số `StartDate`, `EndDate` kiểu `DATE`, trả về danh sách `ApplicantID`, `FullName`, `FinalScore` trong khoảng thời gian đó. *(Lưu ý MySQL 8.4: MySQL không hỗ trợ Table-Valued Function như SQL Server, nên chuyển thể chuẩn sang Stored Procedure nhận 2 tham số `DATE`)*.",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_gk20252_int_range(IN p_start DATE, IN p_end DATE)\nBEGIN\n  SELECT a.ApplicantID, a.FullName, r.FinalScore\n  FROM Applicant a\n  JOIN Result r ON a.ApplicantID = r.ApplicantID\n  JOIN Interview i ON r.InterviewID = i.InterviewID\n  WHERE i.InterviewDate BETWEEN p_start AND p_end;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b9-r1",
+        "criterion": "Chuyển Table-Valued Function (SQL Server) sang Stored Procedure (IN p_start DATE, IN p_end DATE) trong MySQL 8.4."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.9",
+      "isSynthetic": true,
+      "note": "MySQL không có Table-Valued Function; dùng Stored Procedure thay thế.",
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "MySQL không hỗ trợ `RETURNS TABLE` trong `FUNCTION`, hãy viết `CREATE PROCEDURE (IN p_start DATE, IN p_end DATE)`.",
+      "level2": "Lọc `BETWEEN p_start AND p_end`.",
+      "solution": "Procedure trả danh sách trong khoảng ngày."
+    },
+    "openBookGuide": {
+      "patternSummary": "Chuyển thể Table-Valued Function sang Stored Procedure trong MySQL.",
+      "patternIds": [
+        "stored-procedure",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Khai báo `CREATE PROCEDURE ...(IN p_start DATE, IN p_end DATE)`.",
+        "JOIN 3 bảng và lọc `BETWEEN p_start AND p_end`."
+      ],
+      "commonMistakes": [
+        "Dùng cú pháp `CREATE FUNCTION ... RETURNS TABLE` gây lỗi cú pháp MySQL."
+      ],
+      "lookupKeywords": [
+        "stored-procedure"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 2,
+      "invocations": [
+        {
+          "label": "Khoảng 2025-01-01 đến 2025-04-30",
+          "callArgsSql": [
+            "'2025-01-01'",
+            "'2025-04-30'"
+          ],
+          "expectedResultSetSql": "SELECT a.ApplicantID, a.FullName, r.FinalScore FROM Applicant a JOIN Result r ON a.ApplicantID = r.ApplicantID JOIN Interview i ON r.InterviewID = i.InterviewID WHERE i.InterviewDate BETWEEN '2025-01-01' AND '2025-04-30';"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-int-b10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "delete"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.10 — Xóa toàn bộ dữ liệu liên quan đến InterviewID = 610",
+    "prompt": "Xóa toàn bộ dữ liệu liên quan đến `InterviewID = 610` khỏi CSDL.",
+    "datasetId": "interview-20252-synthetic",
+    "datasetName": "Interview_20252 (Synthetic)",
+    "questionDelimiterIndex": 11,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELETE FROM Result WHERE InterviewID = 610;\nDELETE FROM Interview WHERE InterviewID = 610;",
+    "testCaseIds": [
+      "tc-interview-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-int-b10-r1",
+        "criterion": "Xóa ở Result trước, rồi xóa ở Interview."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 1: Applicant / Interview)",
+      "year": "2025",
+      "shift": "20252-De1",
+      "questionNumber": "B.10",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Xóa bảng con `Result` trước bảng cha `Interview`.",
+      "level2": "Kiểm tra không xóa nhầm bản ghi khác.",
+      "solution": "DELETE FROM Result WHERE InterviewID = 610; DELETE FROM Interview WHERE InterviewID = 610;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Xóa dữ liệu liên quan theo thứ tự khóa ngoại.",
+      "patternIds": [
+        "delete-subquery"
+      ],
+      "stepByStep": [
+        "`DELETE FROM Result WHERE InterviewID = 610`.",
+        "`DELETE FROM Interview WHERE InterviewID = 610`."
+      ],
+      "commonMistakes": [
+        "Xóa bảng cha trước bảng con gây lỗi FK."
+      ],
+      "lookupKeywords": [
+        "delete"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "dml_snapshot",
+      "requiredTables": [
+        "Applicant",
+        "Interview",
+        "Result"
+      ],
+      "verifyQueries": [
+        {
+          "label": "Result còn lại",
+          "sql": "SELECT ApplicantID, InterviewID FROM Result ORDER BY ApplicantID, InterviewID;"
+        },
+        {
+          "label": "Interview còn lại",
+          "sql": "SELECT InterviewID FROM Interview ORDER BY InterviewID;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-a",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table"
+    ],
+    "section": "Phần A — DDL",
+    "points": 1.0,
+    "title": "A — Tạo 3 bảng Learner, TestEvent, TakePart",
+    "prompt": "Dùng DDL tạo 3 bảng `Learner`, `TestEvent`, `TakePart` với đầy đủ khóa chính và khóa ngoại theo sơ đồ đề bài.",
+    "datasetId": "testevent-20252-empty",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE Learner (LearnerID INT PRIMARY KEY, FullName VARCHAR(40) NOT NULL, Gender VARCHAR(8) NOT NULL, DoB DATE NOT NULL, Email VARCHAR(50) NOT NULL, Organization VARCHAR(40) NOT NULL);\nCREATE TABLE TestEvent (EventID INT PRIMARY KEY, Batch INT NOT NULL, TestDate DATE NOT NULL, Location VARCHAR(40) NOT NULL);\nCREATE TABLE TakePart (LearnerID INT NOT NULL, EventID INT NOT NULL, WordSkill DECIMAL(3,1) NOT NULL CHECK (WordSkill BETWEEN 0 AND 10), ExcelSkill DECIMAL(3,1) NOT NULL CHECK (ExcelSkill BETWEEN 0 AND 10), Presentation DECIMAL(3,1) NOT NULL CHECK (Presentation BETWEEN 0 AND 10), OnlineCollab DECIMAL(3,1) NOT NULL CHECK (OnlineCollab BETWEEN 0 AND 10), OverallScore DECIMAL(3,1) NULL, PRIMARY KEY (LearnerID, EventID), CONSTRAINT fk_tp_lrn FOREIGN KEY (LearnerID) REFERENCES Learner(LearnerID), CONSTRAINT fk_tp_tev FOREIGN KEY (EventID) REFERENCES TestEvent(EventID));",
+    "testCaseIds": [
+      "tc-testevent-20252-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-a-r1",
+        "criterion": "Tạo Learner, TestEvent trước; TakePart (PK kép + 2 FK) sau."
+      },
+      {
+        "id": "gk20252-lrn-a-r2",
+        "criterion": "Khai báo đầy đủ CHECK (0 <= diem <= 10) cho 4 cột điểm kỹ năng trong TakePart."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "A",
+      "isSynthetic": true,
+      "note": "Thời gian 70 phút. Dữ liệu mô phỏng (Synthetic).",
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tạo 2 bảng cha trước rồi tạo bảng nối có PK kép và 2 FK.",
+      "level2": "Khớp tên cột và kiểu dữ liệu.",
+      "solution": "CREATE TABLE Learner (LearnerID INT PRIMARY KEY, FullName VARCHAR(40) NOT NULL, Gender VARCHAR(8) NOT NULL, DoB DATE NOT NULL, Email VARCHAR(50) NOT NULL, Organization VARCHAR(40) NOT NULL);\nCREATE TABLE TestEvent (EventID INT PRIMARY KEY, Batch INT NOT NULL, TestDate DATE NOT NULL, Location VARCHAR(40) NOT NULL);\nCREATE TABLE TakePart (LearnerID INT NOT NULL, EventID INT NOT NULL, WordSkill DECIMAL(3,1) NOT NULL CHECK (WordSkill BETWEEN 0 AND 10), ExcelSkill DECIMAL(3,1) NOT NULL CHECK (ExcelSkill BETWEEN 0 AND 10), Presentation DECIMAL(3,1) NOT NULL CHECK (Presentation BETWEEN 0 AND 10), OnlineCollab DECIMAL(3,1) NOT NULL CHECK (OnlineCollab BETWEEN 0 AND 10), OverallScore DECIMAL(3,1) NULL, PRIMARY KEY (LearnerID, EventID), CONSTRAINT fk_tp_lrn FOREIGN KEY (LearnerID) REFERENCES Learner(LearnerID), CONSTRAINT fk_tp_tev FOREIGN KEY (EventID) REFERENCES TestEvent(EventID));"
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 3 bảng chuẩn (2 thực thể + 1 liên kết N-M).",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `Learner` và `TestEvent`.",
+        "Tạo `TakePart` có PK kép `(LearnerID, EventID)`."
+      ],
+      "commonMistakes": [
+        "Sai thứ tự tạo bảng."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "Learner",
+          "pk": [
+            "LearnerID"
+          ],
+          "columns": [
+            {
+              "name": "LearnerID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "FullName",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "Gender",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "DoB",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "Email",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "Organization",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TestEvent",
+          "pk": [
+            "EventID"
+          ],
+          "columns": [
+            {
+              "name": "EventID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "Batch",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "TestDate",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "Location",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TakePart",
+          "pk": [
+            "LearnerID",
+            "EventID"
+          ],
+          "columns": [
+            {
+              "name": "LearnerID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "EventID",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "WordSkill",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "ExcelSkill",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "Presentation",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "OnlineCollab",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            },
+            {
+              "name": "OverallScore",
+              "compatTypes": [
+                "decimal",
+                "float",
+                "double"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "LearnerID",
+              "refTable": "Learner",
+              "refColumn": "LearnerID"
+            },
+            {
+              "column": "EventID",
+              "refTable": "TestEvent",
+              "refColumn": "EventID"
+            }
+          ]
+        }
+      ]
+    },
+    "discrepancyNote": "Đề gốc trang 2 dùng CHAR cho cột chuỗi và quy định điểm trong [0, 10]; đáp án mẫu bổ sung CHECK (... BETWEEN 0 AND 10) trên MySQL 8.4 (bộ chấm chấp nhận cả CHAR/VARCHAR và kiểm tra PK/FK qua schemaSpec)."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "date-functions"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.1 — Learner sinh năm 2005",
+    "prompt": "Cho biết thông tin các `Learner` sinh vào năm `2005`.",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT * FROM Learner WHERE YEAR(DoB) = 2005;",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b1-r1",
+        "criterion": "WHERE YEAR(DoB) = 2005."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.1",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `YEAR(DoB)`.",
+      "level2": "`YEAR(DoB) = 2005`.",
+      "solution": "SELECT * FROM Learner WHERE YEAR(DoB) = 2005;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc theo năm sinh bằng `YEAR()`.",
+      "patternIds": [
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn bảng `Learner`.",
+        "Lọc `YEAR(DoB) = 2005`."
+      ],
+      "commonMistakes": [
+        "So sánh chuỗi `DoB = '2006'`."
+      ],
+      "lookupKeywords": [
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.2 — Số lượng Learner giới tính 'Female'",
+    "prompt": "Có bao nhiêu `Learner` giới tính là `'Female'`?",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COUNT(*) AS SoLuongFemale FROM Learner WHERE Gender = 'Female';",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b2-r1",
+        "criterion": "COUNT(*) với WHERE Gender = 'Female'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.2",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `COUNT(*)`.",
+      "level2": "Lọc `Gender = 'Female'`.",
+      "solution": "SELECT COUNT(*) FROM Learner WHERE Gender = 'Female';"
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm số bản ghi thỏa điều kiện.",
+      "patternIds": [
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Đếm từ `Learner`.",
+        "Lọc `Gender = 'Female'`."
+      ],
+      "commonMistakes": [
+        "Dùng `SUM` thay cho `COUNT`."
+      ],
+      "lookupKeywords": [
+        "count"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "count-distinct"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.3 — Số người tham dự đợt (Batch) thứ 14",
+    "prompt": "Đợt (`Batch`) lần thứ `14` có bao nhiêu người tham dự?",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COUNT(DISTINCT tk.LearnerID) AS SoLuongThamDu\nFROM TakePart tk\nJOIN TestEvent ts ON tk.EventID = ts.EventID\nWHERE ts.Batch = 14;",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b3-r1",
+        "criterion": "JOIN TakePart với TestEvent, lọc Batch = 14, dùng COUNT(DISTINCT LearnerID)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.3",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `TakePart` và `TestEvent`.",
+      "level2": "Dùng `COUNT(DISTINCT tk.LearnerID)`.",
+      "solution": "Lọc `ts.Batch = 14` và đếm không trùng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm đối tượng tham gia qua bảng liên kết.",
+      "patternIds": [
+        "inner-join",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `TakePart` với `TestEvent`.",
+        "Lọc `Batch = 14`.",
+        "Đếm `COUNT(DISTINCT LearnerID)`."
+      ],
+      "commonMistakes": [
+        "Quên `DISTINCT` nếu một đợt có nhiều buổi."
+      ],
+      "lookupKeywords": [
+        "count-distinct"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.4 — Mã Learner tham gia ít nhất 2 đợt",
+    "prompt": "Cho biết mã (`LearnerID`) đã tham gia ít nhất `2` đợt.",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT LearnerID\nFROM TakePart\nGROUP BY LearnerID\nHAVING COUNT(EventID) >= 2;",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b4-r1",
+        "criterion": "GROUP BY LearnerID HAVING COUNT(EventID) >= 2."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.4",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nhóm theo `LearnerID` trên bảng `TakePart`.",
+      "level2": "Dùng `HAVING COUNT(EventID) >= 2`.",
+      "solution": "GROUP BY LearnerID HAVING COUNT(EventID) >= 2."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc nhóm theo số lần tham gia (`HAVING COUNT >= k`).",
+      "patternIds": [
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Chọn từ `TakePart`.",
+        "Nhóm theo `LearnerID`.",
+        "Lọc `HAVING COUNT(EventID) >= 2`."
+      ],
+      "commonMistakes": [
+        "Đặt `COUNT >= k` trong `WHERE`."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "trigger"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.5 — Trigger tự động tính OverallScore khi INSERT vào TakePart",
+    "prompt": "Tạo một Trigger tự động tính và điền `OverallScore` bằng trung bình cộng 4 cột (`WordSkill`, `ExcelSkill`, `Presentation`, `OnlineCollab`) khi nhập dữ liệu vào bảng `TakePart`.",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_gk20252_lrn_calc\nBEFORE INSERT ON TakePart\nFOR EACH ROW\nBEGIN\n  SET NEW.OverallScore = (NEW.WordSkill + NEW.ExcelSkill + NEW.Presentation + NEW.OnlineCollab) / 4;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b5-r1",
+        "criterion": "Dùng BEFORE INSERT ON TakePart và SET NEW.OverallScore = (...)/4."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.5",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BEFORE INSERT` Trigger để gán trực tiếp `SET NEW.<col> = ...` (không cần UPDATE lại bảng).",
+      "level2": "Tính trung bình cộng 4 cột chia `4`.",
+      "solution": "SET NEW.OverallScore = (NEW.WordSkill + NEW.ExcelSkill + NEW.Presentation + NEW.OnlineCollab) / 4;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger `BEFORE INSERT` tự động tính cột dẫn xuất.",
+      "patternIds": [
+        "create-trigger"
+      ],
+      "stepByStep": [
+        "Tạo Trigger `BEFORE INSERT ON TakePart`.",
+        "Gán `SET NEW.OverallScore = (NEW.WordSkill + NEW.ExcelSkill + NEW.Presentation + NEW.OnlineCollab) / 4`."
+      ],
+      "commonMistakes": [
+        "Dùng `AFTER INSERT` + `UPDATE` trên chính bảng đó gây lỗi MySQL 1442 (mutating table)."
+      ],
+      "lookupKeywords": [
+        "trigger"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "TakePart",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "INSERT tự tính OverallScore",
+          "sql": "INSERT INTO TakePart (LearnerID, EventID, WordSkill, ExcelSkill, Presentation, OnlineCollab) VALUES (2, 272, 8.0, 8.0, 9.0, 9.0);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT OverallScore FROM TakePart WHERE LearnerID = 2 AND EventID = 272;",
+          "expectedDataSql": "SELECT 8.5 AS OverallScore;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-view"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.6 — View thông tin đợt thứ 11",
+    "prompt": "Tạo một khung nhìn (`VIEW`) chứa thông tin: `LearnerID`, `FullName`, `Gender`, `DoB`, 4 cột điểm, `OverallScore`, `TestDate` của đợt thứ `11`.",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE OR REPLACE VIEW v_gk20252_lrn_round11 AS\nSELECT a.LearnerID, a.FullName, a.Gender, a.DoB,\n       r.WordSkill, r.ExcelSkill, r.Presentation, r.OnlineCollab, r.OverallScore, i.TestDate\nFROM Learner a\nJOIN TakePart r ON a.LearnerID = r.LearnerID\nJOIN TestEvent i ON r.EventID = i.EventID\nWHERE i.Batch = 11;",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b6-r1",
+        "criterion": "JOIN 3 bảng và lọc Batch = 11."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.6",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE OR REPLACE VIEW` nối 3 bảng.",
+      "level2": "Lọc `i.Batch = 11`.",
+      "solution": "View hiển thị đầy đủ 10 cột của đợt thi."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo View báo cáo kết hợp 3 bảng.",
+      "patternIds": [
+        "create-view",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc `Batch = 11`."
+      ],
+      "commonMistakes": [
+        "Thiếu cột trong View."
+      ],
+      "lookupKeywords": [
+        "create-view"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "viewSpec": {
+      "querySql": "SELECT * FROM v_gk20252_lrn_round11;"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.7 — Stored Procedure xem kết quả theo LearnerID",
+    "prompt": "Tạo Stored Procedure nhận tham số đầu vào là `LearnerID`, hiển thị toàn bộ kết quả của `Learner` này trong các đợt.",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_gk20252_lrn_res(IN p_id INT)\nBEGIN\n  SELECT r.LearnerID, r.EventID, i.Batch, i.TestDate,\n         r.WordSkill, r.ExcelSkill, r.Presentation, r.OnlineCollab, r.OverallScore\n  FROM TakePart r\n  JOIN TestEvent i ON r.EventID = i.EventID\n  WHERE r.LearnerID = p_id;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b7-r1",
+        "criterion": "Procedure nhận IN p_id INT và lọc r.LearnerID = p_id."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.7",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khai báo `IN p_id INT`.",
+      "level2": "JOIN `TakePart` và `TestEvent`, lọc `r.LearnerID = p_id`.",
+      "solution": "Procedure trả kết quả của mã đầu vào."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure nhận tham số `IN`.",
+      "patternIds": [
+        "stored-procedure"
+      ],
+      "stepByStep": [
+        "Khai báo `IN p_id INT`.",
+        "Truy vấn bảng `TakePart` lọc theo `p_id`."
+      ],
+      "commonMistakes": [
+        "Hardcode ID thay vì dùng tham số."
+      ],
+      "lookupKeywords": [
+        "stored-procedure"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 1,
+      "invocations": [
+        {
+          "label": "LearnerID = 1",
+          "callArgsSql": [
+            "1"
+          ],
+          "expectedResultSetSql": "SELECT r.LearnerID, r.EventID, i.Batch, i.TestDate, r.WordSkill, r.ExcelSkill, r.Presentation, r.OnlineCollab, r.OverallScore FROM TakePart r JOIN TestEvent i ON r.EventID = i.EventID WHERE r.LearnerID = 1;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "unique-index"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.8 — Kiểm tra trùng Email & Tạo UNIQUE INDEX trên Learner",
+    "prompt": "Đánh chỉ mục duy nhất (`UNIQUE INDEX`) cho trường `Email` của bảng `Learner`, chú ý kiểm tra xem có trùng email trước khi đánh chỉ mục.",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE UNIQUE INDEX idx_learner_email ON Learner(Email);",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b8-r1",
+        "criterion": "Kiểm tra trùng Email bằng GROUP BY Email HAVING COUNT(*) > 1, sau đó CREATE UNIQUE INDEX trên Learner(Email)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.8",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kiểm tra trùng trước bằng `GROUP BY Email HAVING COUNT(*) > 1`.",
+      "level2": "Tạo `CREATE UNIQUE INDEX ... ON ...(Email)`.",
+      "solution": "CREATE UNIQUE INDEX idx_learner_email ON Learner(Email);"
+    },
+    "openBookGuide": {
+      "patternSummary": "Kiểm tra trùng lặp trước khi tạo `UNIQUE INDEX`.",
+      "patternIds": [
+        "unique-index"
+      ],
+      "stepByStep": [
+        "Chạy `SELECT Email, COUNT(*) FROM ... GROUP BY Email HAVING COUNT(*) > 1`.",
+        "Chạy `CREATE UNIQUE INDEX`."
+      ],
+      "commonMistakes": [
+        "Tạo `INDEX` thường không có `UNIQUE`."
+      ],
+      "lookupKeywords": [
+        "unique-index"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "Learner",
+      "mustExistCheckMetadata": false,
+      "probes": [
+        {
+          "label": "Email trùng bị chặn bởi UNIQUE INDEX",
+          "sql": "INSERT INTO Learner VALUES (99,'Dup','Male','2000-01-01','thao@edu.vn','HUST');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1062
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "date-functions"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.9 — Hàm bảng lọc theo StartDate, EndDate (Chuyển thể MySQL Procedure)",
+    "prompt": "Viết hàm bảng nhận 2 tham số `StartDate`, `EndDate` kiểu `DATE`, trả về danh sách `LearnerID`, `FullName`, `OverallScore` trong khoảng thời gian đó. *(Lưu ý MySQL 8.4: MySQL không hỗ trợ Table-Valued Function như SQL Server, nên chuyển thể chuẩn sang Stored Procedure nhận 2 tham số `DATE`)*.",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_gk20252_lrn_range(IN p_start DATE, IN p_end DATE)\nBEGIN\n  SELECT a.LearnerID, a.FullName, r.OverallScore\n  FROM Learner a\n  JOIN TakePart r ON a.LearnerID = r.LearnerID\n  JOIN TestEvent i ON r.EventID = i.EventID\n  WHERE i.TestDate BETWEEN p_start AND p_end;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b9-r1",
+        "criterion": "Chuyển Table-Valued Function (SQL Server) sang Stored Procedure (IN p_start DATE, IN p_end DATE) trong MySQL 8.4."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.9",
+      "isSynthetic": true,
+      "note": "MySQL không có Table-Valued Function; dùng Stored Procedure thay thế.",
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "MySQL không hỗ trợ `RETURNS TABLE` trong `FUNCTION`, hãy viết `CREATE PROCEDURE (IN p_start DATE, IN p_end DATE)`.",
+      "level2": "Lọc `BETWEEN p_start AND p_end`.",
+      "solution": "Procedure trả danh sách trong khoảng ngày."
+    },
+    "openBookGuide": {
+      "patternSummary": "Chuyển thể Table-Valued Function sang Stored Procedure trong MySQL.",
+      "patternIds": [
+        "stored-procedure",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Khai báo `CREATE PROCEDURE ...(IN p_start DATE, IN p_end DATE)`.",
+        "JOIN 3 bảng và lọc `BETWEEN p_start AND p_end`."
+      ],
+      "commonMistakes": [
+        "Dùng cú pháp `CREATE FUNCTION ... RETURNS TABLE` gây lỗi cú pháp MySQL."
+      ],
+      "lookupKeywords": [
+        "stored-procedure"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 2,
+      "invocations": [
+        {
+          "label": "Khoảng 2025-01-01 đến 2025-04-30",
+          "callArgsSql": [
+            "'2025-01-01'",
+            "'2025-04-30'"
+          ],
+          "expectedResultSetSql": "SELECT a.LearnerID, a.FullName, r.OverallScore FROM Learner a JOIN TakePart r ON a.LearnerID = r.LearnerID JOIN TestEvent i ON r.EventID = i.EventID WHERE i.TestDate BETWEEN '2025-01-01' AND '2025-04-30';"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gk20252-lrn-b10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "delete"
+    ],
+    "section": "Phần B — SQL",
+    "points": 0.9,
+    "title": "B.10 — Xóa toàn bộ dữ liệu liên quan đến EventID = 275",
+    "prompt": "Xóa toàn bộ dữ liệu liên quan đến `EventID = 275` khỏi CSDL.",
+    "datasetId": "testevent-20252-synthetic",
+    "datasetName": "TestEvent_20252 (Synthetic)",
+    "questionDelimiterIndex": 11,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELETE FROM TakePart WHERE EventID = 275;\nDELETE FROM TestEvent WHERE EventID = 275;",
+    "testCaseIds": [
+      "tc-testevent-20252-synthetic"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "gk20252-lrn-b10-r1",
+        "criterion": "Xóa ở TakePart trước, rồi xóa ở TestEvent."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL — Kỳ 20252 (Đề 2: Learner / TestEvent)",
+      "year": "2025",
+      "shift": "20252-De2",
+      "questionNumber": "B.10",
+      "isSynthetic": true,
+      "note": null,
+      "materialId": "lab-gk-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Xóa bảng con `TakePart` trước bảng cha `TestEvent`.",
+      "level2": "Kiểm tra không xóa nhầm bản ghi khác.",
+      "solution": "DELETE FROM TakePart WHERE EventID = 275; DELETE FROM TestEvent WHERE EventID = 275;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Xóa dữ liệu liên quan theo thứ tự khóa ngoại.",
+      "patternIds": [
+        "delete-subquery"
+      ],
+      "stepByStep": [
+        "`DELETE FROM TakePart WHERE EventID = 275`.",
+        "`DELETE FROM TestEvent WHERE EventID = 275`."
+      ],
+      "commonMistakes": [
+        "Xóa bảng cha trước bảng con gây lỗi FK."
+      ],
+      "lookupKeywords": [
+        "delete"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "dml_snapshot",
+      "requiredTables": [
+        "Learner",
+        "TestEvent",
+        "TakePart"
+      ],
+      "verifyQueries": [
+        {
+          "label": "TakePart còn lại",
+          "sql": "SELECT LearnerID, EventID FROM TakePart ORDER BY LearnerID, EventID;"
+        },
+        {
+          "label": "TestEvent còn lại",
+          "sql": "SELECT EventID FROM TestEvent ORDER BY EventID;"
+        }
+      ]
+    }
+  }
+]

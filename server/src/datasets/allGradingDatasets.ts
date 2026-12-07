@@ -1,0 +1,26 @@
+import { CK20202_GRADING_DATASETS_BY_ID } from './ck20202.ts';
+import { CK20211_GRADING_DATASETS_BY_ID } from './ck20211.ts';
+import { CK20212_GRADING_DATASETS_BY_ID } from './ck20212.ts';
+import { CLUB_MEMBERSHIP_GRADING_DATASETS_BY_ID } from './clubMembership.ts';
+import { DANGKYHOC_GRADING_DATASETS_BY_ID } from './dangKyHoc.ts';
+import type { SqlDatasetDefinition } from './fixtureQlbd.ts';
+import { MIDTERM_EXAMS_GRADING_DATASETS_BY_ID } from './midtermExams.ts';
+import { QLBONGDA_GRADING_DATASETS_BY_ID } from './qlBongDaGrading.ts';
+import { QLNHASACH_GRADING_DATASETS_BY_ID } from './qlNhaSach.ts';
+import { GRADING_DATASETS_BY_ID as QUANLYDIEM_GRADING_DATASETS_BY_ID } from './quanLyDiemGrading.ts';
+import { RESTAURANT_GRADING_DATASETS_BY_ID } from './restaurantReservation.ts';
+import { SAMPLE_EXAMS_GRADING_DATASETS_BY_ID } from './sampleExams.ts';
+
+export const ALL_GRADING_DATASETS_BY_ID: Record<string, SqlDatasetDefinition> = {
+  ...QUANLYDIEM_GRADING_DATASETS_BY_ID,
+  ...QLBONGDA_GRADING_DATASETS_BY_ID,
+  ...QLNHASACH_GRADING_DATASETS_BY_ID,
+  ...DANGKYHOC_GRADING_DATASETS_BY_ID,
+  ...RESTAURANT_GRADING_DATASETS_BY_ID,
+  ...CLUB_MEMBERSHIP_GRADING_DATASETS_BY_ID,
+  ...CK20202_GRADING_DATASETS_BY_ID,
+  ...CK20211_GRADING_DATASETS_BY_ID,
+  ...CK20212_GRADING_DATASETS_BY_ID,
+  ...SAMPLE_EXAMS_GRADING_DATASETS_BY_ID,
+  ...MIDTERM_EXAMS_GRADING_DATASETS_BY_ID,
+};

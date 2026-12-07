@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch12-data-models",
+  "topicId": "k-ch12-data-models",
+  "chapterId": "ch1-2",
+  "chapterTitle": "Chương 1–2: Tổng quan CSDL & Mô hình ER",
+  "sectionGroup": "Mô hình dữ liệu",
+  "order": 2,
+  "examPriority": "core_exam",
+  "title": "Mô hình dữ liệu & Mô hình Quan hệ",
+  "summary": "Các mô hình dữ liệu cổ điển/hiện đại, khái niệm quan hệ, bậc, lực lượng, khóa chính, khóa ngoại và toàn vẹn tham chiếu.",
+  "keywords": [
+    "mo hinh quan he",
+    "luoc do quan he",
+    "bac",
+    "luc luong",
+    "khoa chinh",
+    "khoa ngoai"
+  ],
+  "learningObjectives": [
+    "Phân biệt các mô hình dữ liệu: phân cấp (cây), mạng (đồ thị), quan hệ (bảng), hướng đối tượng.",
+    "Xác định đúng bậc (degree/arity = số thuộc tính) và lực lượng (cardinality = số bộ) của một quan hệ.",
+    "Phát biểu quy tắc toàn vẹn thực thể (Entity Integrity) và toàn vẹn tham chiếu (Referential Integrity)."
+  ],
+  "prerequisites": [
+    "k-ch12-db-overview"
+  ],
+  "intuitiveExplanation": "Mô hình quan hệ (Codd, 1970) biểu diễn dữ liệu dưới dạng các bảng hai chiều (quan hệ). Mỗi cột là một thuộc tính gắn với miền giá trị nguyên tố, mỗi dòng là một bộ (tuple). Thứ tự dòng và cột không quan trọng về mặt lý thuyết.",
+  "formalDefinition": {
+    "text": "Cho lược đồ quan hệ $R(A_1, A_2, \\dots, A_n)$:\n- **Bậc (Degree)**: $n$ (số thuộc tính).\n- **Lực lượng (Cardinality)**: $|r|$ (số bộ hiện có trong thể hiện $r$).\n- **Toàn vẹn thực thể**: thuộc tính khóa chính không được nhận giá trị `NULL`.\n- **Toàn vẹn tham chiếu**: giá trị khóa ngoại ở bảng con phải bằng một giá trị khóa chính hiện có ở bảng cha, hoặc nhận giá trị `NULL` (nếu cho phép).",
+    "formulas": [
+      {
+        "label": "Quan hệ là tập con tích Đề-các",
+        "latex": "r(R) \\subseteq \\text{Dom}(A_1) \\times \\text{Dom}(A_2) \\times \\dots \\times \\text{Dom}(A_n)"
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch12-degree-card",
+      "title": "Ví dụ: Tính bậc và lực lượng",
+      "origin": "custom_example",
+      "difficulty": "basic",
+      "problem": "Bảng `SinhVien(MaSV, HoTen, NgaySinh, MaLop)` hiện có 45 dòng. Bậc và lực lượng là bao nhiêu?",
+      "steps": [
+        "Đếm số thuộc tính: `MaSV, HoTen, NgaySinh, MaLop` gồm 4 cột.",
+        "Đếm số bộ (dòng dữ liệu): 45 dòng."
+      ],
+      "conclusion": "Bậc = $4$, lực lượng = $45$.",
+      "verificationNote": "Chuẩn mô hình quan hệ (01_02_Introduction_RDB.pdf)."
+    },
+    {
+      "id": "ex-ch12-rel-key",
+      "title": "Ví dụ: Phân biệt Siêu khóa, Khóa ứng viên và Khóa chính",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cho bảng `SinhVien(MaSV, CCCD, HoTen, Lop)` với `MaSV` và `CCCD` đều là duy nhất. Liệt kê khóa ứng viên và chọn khóa chính.",
+      "steps": [
+        "Cả `{MaSV}` và `{CCCD}` đều xác định duy nhất một sinh viên và không chứa thuộc tính dư thừa -> là 2 khóa ứng viên.",
+        "`{MaSV, HoTen}` là siêu khóa nhưng không phải khóa ứng viên vì dư thừa `HoTen`.",
+        "Chọn `{MaSV}` làm khóa chính (Primary Key); `{CCCD}` trở thành khóa thay thế (Alternate Key)."
+      ],
+      "conclusion": "Khóa ứng viên: `{MaSV}`, `{CCCD}`; Khóa chính: `MaSV`.",
+      "verificationNote": "Đối chiếu Co so du lieu C1-2.pdf tr.40–45."
+    }
+  ],
+  "commonMistakes": [
+    "Đảo ngược bậc (số cột) và lực lượng (số dòng).",
+    "Cho rằng khóa ngoại không bao giờ được NULL (thực tế khóa ngoại được phép NULL nếu không có ràng buộc NOT NULL).",
+    "Cho rằng một bảng có thể có nhiều hơn một khóa chính (thực tế chỉ có tối đa 1 Primary Key, các khóa ứng viên còn lại là Alternate Key)."
+  ],
+  "quickRevision": {
+    "definition": "Quan hệ là tập hợp các bộ; bậc = số cột, lực lượng = số dòng; khóa chính cấm NULL, khóa ngoại phải khớp khóa chính cha hoặc NULL.",
+    "formulas": [
+      {
+        "label": "Quan hệ là tập con tích Đề-các",
+        "latex": "r(R) \\subseteq \\text{Dom}(A_1) \\times \\text{Dom}(A_2) \\times \\dots \\times \\text{Dom}(A_n)"
+      }
+    ],
+    "algorithmSteps": [],
+    "keyTips": [
+      "Siêu khóa chứa khóa ứng viên; khóa chính là một khóa ứng viên được chọn.",
+      "Mối liên hệ giữa bảng cha và con thể hiện qua khóa ngoại."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-it3090-01",
+      "title": "01_02_Introduction_RDB.pdf",
+      "pages": [
+        36,
+        39,
+        46,
+        48,
+        52
+      ],
+      "contentType": "slide_course",
+      "note": "Mục 4 Relational Data Model: quan hệ, khóa, miền giá trị và toàn vẹn tham chiếu (tr.36–52)."
+    },
+    {
+      "materialId": "slide-khang-c12",
+      "title": "Co so du lieu C1-2.pdf",
+      "pages": [
+        34,
+        44,
+        46,
+        49
+      ],
+      "contentType": "slide_course",
+      "note": "Chương 2 Tổng quan mô hình dữ liệu & mô hình quan hệ (tr.34–49)."
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch12-db-overview",
+    "k-ch12-er-model"
+  ],
+  "relatedQuestionIds": [
+    "real-ck-20241-q9",
+    "final-auth-ch12-06",
+    "final-auth-ch12-11",
+    "final-auth-ch12-18"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu 01_02_Introduction_RDB.pdf."
+  }
+}
