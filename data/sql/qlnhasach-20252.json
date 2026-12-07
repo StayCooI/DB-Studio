@@ -1,0 +1,1140 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Phần A",
+    "points": 1,
+    "title": "Câu 1 — Tạo cấu trúc 4 bảng QLNhaSach & Sơ đồ quan hệ",
+    "prompt": "Tạo lập cơ sở dữ liệu `QLNhaSach_MaSV` gồm 4 bảng:\n- `SACH(MASACH, TENSACH, TACGIA, THELOAI, GIABIA, NXB)` — PK: `MASACH`\n- `DOCGIA(MADG, HOTEN, DCHI, SODT, NGSINH, LOAI)` — PK: `MADG`\n- `HOADON(SOHD, NGAYHD, MADG)` — PK: `SOHD`, FK: `MADG`\n- `CTHOADON(SOHD, MASACH, SOLUONG)` — PK: `(SOHD, MASACH)`, FK: `SOHD`, `MASACH`\n\nĐưa ra sơ đồ quan hệ (Diagrams) giữa các bảng.\n\n*Lưu ý MySQL 8.4*: Trong sandbox, chỉ cần viết `CREATE TABLE ...` (không chạy `CREATE DATABASE`/`USE`). Phần ER Diagram tự kiểm tra ở tab Self-Check.",
+    "datasetId": "qlnhasach-empty",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE SACH (\n  MASACH VARCHAR(10) PRIMARY KEY,\n  TENSACH VARCHAR(200) NOT NULL,\n  TACGIA VARCHAR(100),\n  THELOAI VARCHAR(50),\n  GIABIA DECIMAL(10, 0),\n  NXB VARCHAR(100)\n);\n\nCREATE TABLE DOCGIA (\n  MADG VARCHAR(10) PRIMARY KEY,\n  HOTEN VARCHAR(100) NOT NULL,\n  DCHI VARCHAR(200),\n  SODT VARCHAR(15),\n  NGSINH DATE,\n  LOAI VARCHAR(10)\n);\n\nCREATE TABLE HOADON (\n  SOHD VARCHAR(10) PRIMARY KEY,\n  NGAYHD DATE,\n  MADG VARCHAR(10),\n  CONSTRAINT fk_hd_dg FOREIGN KEY (MADG) REFERENCES DOCGIA(MADG)\n);\n\nCREATE TABLE CTHOADON (\n  SOHD VARCHAR(10),\n  MASACH VARCHAR(10),\n  SOLUONG INT,\n  PRIMARY KEY (SOHD, MASACH),\n  CONSTRAINT fk_ct_hd FOREIGN KEY (SOHD) REFERENCES HOADON(SOHD),\n  CONSTRAINT fk_ct_sach FOREIGN KEY (MASACH) REFERENCES SACH(MASACH)\n);",
+    "testCaseIds": [
+      "tc-qlnhasach-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q1-r1",
+        "criterion": "Tạo đủ 4 bảng SACH, DOCGIA, HOADON, CTHOADON đúng tên cột và kiểu dữ liệu."
+      },
+      {
+        "id": "qlns-20252-q1-r2",
+        "criterion": "Khai báo đúng khóa chính đơn (SACH, DOCGIA, HOADON) và khóa chính kép (SOHD, MASACH) cho CTHOADON."
+      },
+      {
+        "id": "qlns-20252-q1-r3",
+        "criterion": "Khai báo khóa ngoại tường minh FOREIGN KEY (...) REFERENCES ... và kiểm tra sơ đồ quan hệ (EER Diagram) khi đi thi."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Đây là câu DDL tạo bảng (`CREATE TABLE`). Tạo bảng cha (`SACH`, `DOCGIA`) trước bảng con (`HOADON`, `CTHOADON`).",
+      "level2": "Trong MySQL InnoDB, không viết `MASACH NVARCHAR(10) REFERENCES ...` inline mà phải viết `FOREIGN KEY (...) REFERENCES ...` ở cuối bảng.",
+      "solution": "Tạo 4 bảng theo thứ tự `SACH`, `DOCGIA`, `HOADON`, `CTHOADON` với `PRIMARY KEY` và `FOREIGN KEY` tường minh."
+    },
+    "openBookGuide": {
+      "patternSummary": "Dạng bài DDL tạo cấu trúc CSDL: cần tạo 4 bảng theo thứ tự bảng cha trước, bảng con sau để không lỗi FK. `CTHOADON` có khóa chính kép `(SOHD, MASACH)`.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Xác định 2 bảng độc lập không có FK: `SACH` và `DOCGIA`.",
+        "Tạo bảng `HOADON` tham chiếu `DOCGIA(MADG)`.",
+        "Tạo bảng `CTHOADON` với `PRIMARY KEY (SOHD, MASACH)` và 2 FK trỏ tới `HOADON` và `SACH`.",
+        "Chạy thử trên MySQL để xác nhận không lỗi cú pháp."
+      ],
+      "commonMistakes": [
+        "Viết `REFERENCES` inline trên cột trong MySQL: InnoDB sẽ bỏ qua không tạo FK thật.",
+        "Tạo `CTHOADON` trước `HOADON` hoặc `SACH` gây lỗi `errno 150`.",
+        "Dùng `NVARCHAR` thay vì `VARCHAR` (MySQL vẫn nhận nhưng chuẩn là `VARCHAR` UTF-8)."
+      ],
+      "lookupKeywords": [
+        "create-table",
+        "primary-key",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "SACH",
+          "pk": [
+            "MASACH"
+          ],
+          "columns": [
+            {
+              "name": "MASACH",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENSACH",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "TACGIA",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "THELOAI",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "GIABIA",
+              "compatTypes": [
+                "decimal",
+                "numeric",
+                "int",
+                "bigint",
+                "double",
+                "float"
+              ]
+            },
+            {
+              "name": "NXB",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DOCGIA",
+          "pk": [
+            "MADG"
+          ],
+          "columns": [
+            {
+              "name": "MADG",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "HOTEN",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "DCHI",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "SODT",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NGSINH",
+              "compatTypes": [
+                "date",
+                "datetime",
+                "timestamp"
+              ]
+            },
+            {
+              "name": "LOAI",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HOADON",
+          "pk": [
+            "SOHD"
+          ],
+          "columns": [
+            {
+              "name": "SOHD",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NGAYHD",
+              "compatTypes": [
+                "date",
+                "datetime",
+                "timestamp"
+              ]
+            },
+            {
+              "name": "MADG",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MADG",
+              "refTable": "DOCGIA",
+              "refColumn": "MADG"
+            }
+          ]
+        },
+        {
+          "name": "CTHOADON",
+          "pk": [
+            "SOHD",
+            "MASACH"
+          ],
+          "columns": [
+            {
+              "name": "SOHD",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MASACH",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SOLUONG",
+              "compatTypes": [
+                "int",
+                "integer",
+                "smallint",
+                "tinyint",
+                "mediumint",
+                "bigint"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "SOHD",
+              "refTable": "HOADON",
+              "refColumn": "SOHD"
+            },
+            {
+              "column": "MASACH",
+              "refTable": "SACH",
+              "refColumn": "MASACH"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into",
+      "foreign-key",
+      "date-functions"
+    ],
+    "section": "Phần A",
+    "points": 1,
+    "title": "Câu 2 — Nhập ít nhất 2 bản ghi cho mỗi bảng",
+    "prompt": "Nhập dữ liệu vào 4 bảng (`SACH`, `DOCGIA`, `HOADON`, `CTHOADON`), mỗi bảng **ít nhất 2 bản ghi** hợp lệ (không bắt buộc nhập đủ 40 dòng mẫu).",
+    "datasetId": "qlnhasach-schema-only",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO SACH (MASACH, TENSACH, TACGIA, THELOAI, GIABIA, NXB) VALUES\n  ('S001', 'Lập trình Python cơ bản', 'Nguyễn Văn A', 'IT', 150000, 'NXB Trẻ'),\n  ('S002', 'Toán cao cấp tập 1', 'Trần Thị B', 'Toán', 85000, 'NXB GD');\n\nINSERT INTO DOCGIA (MADG, HOTEN, DCHI, SODT, NGSINH, LOAI) VALUES\n  ('DG001', 'Nguyễn Minh Khoa', '12 Lê Lợi, HN', '0912345678', '2000-03-05', 'SV'),\n  ('DG002', 'Trần Thu Hương', '34 Bà Triệu, HN', '0923456789', '1999-07-12', 'SV');\n\nINSERT INTO HOADON (SOHD, NGAYHD, MADG) VALUES\n  ('HD001', '2022-03-10', 'DG001'),\n  ('HD002', '2022-03-15', 'DG002');\n\nINSERT INTO CTHOADON (SOHD, MASACH, SOLUONG) VALUES\n  ('HD001', 'S001', 2),\n  ('HD002', 'S002', 3);",
+    "testCaseIds": [
+      "tc-qlnhasach-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q2-r1",
+        "criterion": "Nhập bảng cha (SACH, DOCGIA) trước bảng con (HOADON, CTHOADON)."
+      },
+      {
+        "id": "qlns-20252-q2-r2",
+        "criterion": "Mỗi bảng có ít nhất 2 bản ghi hợp lệ về kiểu dữ liệu, ngày tháng YYYY-MM-DD và khóa ngoại."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20252",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Đây là câu DML `INSERT INTO`. Nhập theo thứ tự `SACH`, `DOCGIA` -> `HOADON` -> `CTHOADON`.",
+      "level2": "Định dạng ngày trong MySQL là `'YYYY-MM-DD'` (ví dụ `'2000-03-05'`), không dùng `'05/03/2000'`.",
+      "solution": "Dùng `INSERT INTO <TenBang> (...) VALUES (...), (...);` cho cả 4 bảng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Dạng bài DML nhập dữ liệu khởi tạo: cần chèn ít nhất 2 dòng hợp lệ vào mỗi bảng, tuân thủ thứ tự khóa ngoại.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn ít nhất 2 dòng vào `SACH` và 2 dòng vào `DOCGIA`.",
+        "Chèn ít nhất 2 dòng vào `HOADON` tham chiếu `MADG` vừa tạo.",
+        "Chèn ít nhất 2 dòng vào `CTHOADON` tham chiếu `SOHD` và `MASACH` vừa tạo."
+      ],
+      "commonMistakes": [
+        "Chèn `HOADON` hoặc `CTHOADON` trước khi có dữ liệu ở `DOCGIA` / `SACH`.",
+        "Nhập ngày kiểu `dd/mm/yyyy` khiến MySQL báo lỗi `Incorrect date value`."
+      ],
+      "lookupKeywords": [
+        "insert-into",
+        "foreign-key",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 2,
+      "tables": [
+        {
+          "name": "SACH",
+          "pk": [
+            "MASACH"
+          ]
+        },
+        {
+          "name": "DOCGIA",
+          "pk": [
+            "MADG"
+          ]
+        },
+        {
+          "name": "HOADON",
+          "pk": [
+            "SOHD"
+          ],
+          "fks": [
+            {
+              "column": "MADG",
+              "refTable": "DOCGIA",
+              "refColumn": "MADG"
+            }
+          ]
+        },
+        {
+          "name": "CTHOADON",
+          "pk": [
+            "SOHD",
+            "MASACH"
+          ],
+          "fks": [
+            {
+              "column": "SOHD",
+              "refTable": "HOADON",
+              "refColumn": "SOHD"
+            },
+            {
+              "column": "MASACH",
+              "refTable": "SACH",
+              "refColumn": "MASACH"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "distinct",
+      "date-functions"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "Câu 3 — Độc giả mua sách thể loại IT trong năm 2022",
+    "prompt": "Hiển thị thông tin độc giả (`MADG`, `HOTEN`, `DCHI`, `SODT`) đã mua ít nhất một cuốn sách thuộc thể loại `\"IT\"` trong năm `2022`.",
+    "datasetId": "qlnhasach-full",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT DISTINCT dg.MADG, dg.HOTEN, dg.DCHI, dg.SODT\nFROM DOCGIA dg\nJOIN HOADON hd ON dg.MADG = hd.MADG\nJOIN CTHOADON ct ON hd.SOHD = ct.SOHD\nJOIN SACH s ON ct.MASACH = s.MASACH\nWHERE YEAR(hd.NGAYHD) = 2022\n  AND s.THELOAI = 'IT';",
+    "testCaseIds": [
+      "tc-qlnhasach-full",
+      "tc-qlnhasach-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q3-r1",
+        "criterion": "Kết nối đủ 4 bảng DOCGIA -> HOADON -> CTHOADON -> SACH."
+      },
+      {
+        "id": "qlns-20252-q3-r2",
+        "criterion": "Lọc YEAR(NGAYHD) = 2022 và THELOAI = 'IT', dùng DISTINCT để tránh lặp độc giả mua nhiều hóa đơn."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng truy vấn `INNER JOIN` nhiều bảng có lọc điều kiện và loại trùng.",
+      "level2": "Cần nối `DOCGIA` -> `HOADON` -> `CTHOADON` -> `SACH`, lọc `YEAR(NGAYHD) = 2022` và `THELOAI = 'IT'`.",
+      "solution": "Dùng `SELECT DISTINCT dg.MADG, dg.HOTEN, dg.DCHI, dg.SODT` với 3 phép `JOIN` và `WHERE`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm **độc giả** (`DOCGIA`) thỏa điều kiện về **sách** (`SACH`) và **thời gian hóa đơn** (`HOADON`). Cần `JOIN` cả 4 bảng, lọc ở `WHERE`, và dùng `DISTINCT` vì một độc giả có thể mua nhiều lần.",
+      "patternIds": [
+        "inner-join",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Xác định bảng chứa thông tin cần trả về: `DOCGIA`.",
+        "Nối `DOCGIA` -> `HOADON` (lấy `NGAYHD`) -> `CTHOADON` -> `SACH` (lấy `THELOAI`).",
+        "Đặt điều kiện lọc đơn dòng trong `WHERE`: `YEAR(hd.NGAYHD) = 2022 AND s.THELOAI = 'IT'`.",
+        "Thêm `DISTINCT` ở `SELECT` để mỗi độc giả chỉ xuất hiện 1 lần."
+      ],
+      "commonMistakes": [
+        "Quên `DISTINCT` khiến độc giả `DG001` (mua nhiều hóa đơn sách IT năm 2022) bị lặp dòng.",
+        "Dùng `HAVING` cho điều kiện `THELOAI = 'IT'` dù không `GROUP BY`."
+      ],
+      "lookupKeywords": [
+        "inner-join",
+        "distinct",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "date-functions",
+      "where"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "Câu 4 — Hóa đơn của độc giả loại SV trong năm 2023",
+    "prompt": "Đưa ra thông tin hóa đơn (`SOHD`, `NGAYHD`, `HOTEN`, `DCHI`) của các độc giả thuộc loại `\"SV\"` trong năm `2023`.",
+    "datasetId": "qlnhasach-full",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT hd.SOHD, hd.NGAYHD, dg.HOTEN, dg.DCHI\nFROM HOADON hd\nJOIN DOCGIA dg ON hd.MADG = dg.MADG\nWHERE YEAR(hd.NGAYHD) = 2023\n  AND dg.LOAI = 'SV';",
+    "testCaseIds": [
+      "tc-qlnhasach-full",
+      "tc-qlnhasach-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q4-r1",
+        "criterion": "Nối HOADON với DOCGIA qua MADG."
+      },
+      {
+        "id": "qlns-20252-q4-r2",
+        "criterion": "Lọc YEAR(NGAYHD) = 2023 và LOAI = 'SV'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng truy vấn `INNER JOIN` 2 bảng `HOADON` và `DOCGIA`.",
+      "level2": "Lọc trong `WHERE`: `YEAR(hd.NGAYHD) = 2023` và `dg.LOAI = 'SV'`.",
+      "solution": "JOIN `HOADON` với `DOCGIA` theo `MADG`, chọn 4 cột đề yêu cầu."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm **hóa đơn** (`HOADON`) kèm tên, địa chỉ **độc giả** (`DOCGIA`). Chỉ cần 2 bảng `HOADON` và `DOCGIA`, lọc trực tiếp ở `WHERE`, không cần `GROUP BY` hay `DISTINCT` vì `SOHD` là khóa chính.",
+      "patternIds": [
+        "inner-join",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn bảng chính `HOADON` và nối với `DOCGIA` qua `MADG`.",
+        "Lọc `YEAR(hd.NGAYHD) = 2023` và `dg.LOAI = 'SV'`.",
+        "Trả về đúng 4 cột `SOHD, NGAYHD, HOTEN, DCHI`."
+      ],
+      "commonMistakes": [
+        "JOIN thêm `CTHOADON` không cần thiết làm nhân bản số dòng hóa đơn.",
+        "Viết nhầm `NGSINH` thay vì `NGAYHD` khi lọc năm 2023."
+      ],
+      "lookupKeywords": [
+        "inner-join",
+        "date-functions",
+        "where"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "Câu 5 — Sách bán nhiều nhất trong năm 2022 (xử lý đồng hạng)",
+    "prompt": "Đưa ra danh sách sách (`MASACH`, `TENSACH`, `GIABIA`, `THELOAI`) bán nhiều nhất trong năm `2022` (tính theo tổng `SOLUONG` bán ra, xử lý đồng hạng).",
+    "datasetId": "qlnhasach-full",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.MASACH, s.TENSACH, s.GIABIA, s.THELOAI\nFROM SACH s\nJOIN CTHOADON ct ON s.MASACH = ct.MASACH\nJOIN HOADON hd ON ct.SOHD = hd.SOHD\nWHERE YEAR(hd.NGAYHD) = 2022\nGROUP BY s.MASACH, s.TENSACH, s.GIABIA, s.THELOAI\nHAVING SUM(ct.SOLUONG) = (\n  SELECT MAX(TongSL)\n  FROM (\n    SELECT SUM(ct2.SOLUONG) AS TongSL\n    FROM CTHOADON ct2\n    JOIN HOADON hd2 ON ct2.SOHD = hd2.SOHD\n    WHERE YEAR(hd2.NGAYHD) = 2022\n    GROUP BY ct2.MASACH\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlnhasach-full",
+      "tc-qlnhasach-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q5-r1",
+        "criterion": "Tính tổng SUM(SOLUONG) theo từng sách trong năm 2022."
+      },
+      {
+        "id": "qlns-20252-q5-r2",
+        "criterion": "Dùng HAVING SUM(SOLUONG) = (SELECT MAX(...)) hoặc >= ALL(...) để giữ đủ các sách đồng hạng."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "5",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng bài `Top-N có đồng hạng`: tổng hợp theo sách (`GROUP BY`) rồi so sánh với `MAX` bằng `HAVING`.",
+      "level2": "Không dùng `ORDER BY ... LIMIT 1` vì sẽ làm mất các cuốn sách có cùng tổng số lượng lớn nhất.",
+      "solution": "Dùng `GROUP BY s.MASACH, ...` kết hợp `HAVING SUM(ct.SOLUONG) = (SELECT MAX(TongSL) FROM (...))`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm **sách** bán nhiều nhất năm `2022` (`GROUP BY` + `SUM(SOLUONG)`). Dấu hiệu 'nhiều nhất' + 'danh sách' bắt buộc xử lý **đồng hạng** bằng `HAVING SUM(...) = (SELECT MAX(...))` hoặc `>= ALL (...)`.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Nối `SACH` -> `CTHOADON` -> `HOADON` và lọc `YEAR(hd.NGAYHD) = 2022` ở `WHERE`.",
+        "Nhóm theo `s.MASACH, s.TENSACH, s.GIABIA, s.THELOAI`.",
+        "Viết truy vấn con tính `SUM(ct2.SOLUONG)` theo `MASACH` năm 2022 rồi lấy `MAX(TongSL)`.",
+        "Đặt điều kiện `HAVING SUM(ct.SOLUONG) = (...)` để lấy tất cả sách đạt mức tối đa."
+      ],
+      "commonMistakes": [
+        "Dùng `LIMIT 1` làm rớt sách đồng hạng khi có 2 sách cùng tổng số lượng cao nhất.",
+        "Quên lọc `YEAR(NGAYHD) = 2022` trong truy vấn con tính `MAX`, dẫn đến lấy nhầm tổng cả năm 2023.",
+        "Dùng `COUNT(*)` thay vì `SUM(SOLUONG)`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties",
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having",
+      "inner-join"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "Câu 6 — Độc giả mua từ 2 cuốn 'Lập trình Python cơ bản' trở lên",
+    "prompt": "Đưa ra danh sách độc giả (`MADG`, `HOTEN`, `DCHI`, `SODT`, `NGSINH`) mua từ `2` cuốn `\"Lập trình Python cơ bản\"` trở lên tại nhà sách.",
+    "datasetId": "qlnhasach-full",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT dg.MADG, dg.HOTEN, dg.DCHI, dg.SODT, dg.NGSINH\nFROM DOCGIA dg\nJOIN HOADON hd ON dg.MADG = hd.MADG\nJOIN CTHOADON ct ON hd.SOHD = ct.SOHD\nJOIN SACH s ON ct.MASACH = s.MASACH\nWHERE s.TENSACH = 'Lập trình Python cơ bản'\nGROUP BY dg.MADG, dg.HOTEN, dg.DCHI, dg.SODT, dg.NGSINH\nHAVING SUM(ct.SOLUONG) >= 2;",
+    "testCaseIds": [
+      "tc-qlnhasach-full",
+      "tc-qlnhasach-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q6-r1",
+        "criterion": "Lọc TENSACH = 'Lập trình Python cơ bản' ở WHERE."
+      },
+      {
+        "id": "qlns-20252-q6-r2",
+        "criterion": "GROUP BY theo độc giả và HAVING SUM(SOLUONG) >= 2 (cộng dồn qua nhiều hóa đơn)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "6",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `GROUP BY + HAVING` tính tổng số lượng sách đã mua theo từng độc giả.",
+      "level2": "Lọc tên sách ở `WHERE`, cộng tổng `SUM(ct.SOLUONG)` ở `HAVING >= 2`.",
+      "solution": "JOIN 4 bảng, `WHERE s.TENSACH = 'Lập trình Python cơ bản'`, `GROUP BY` độc giả, `HAVING SUM(ct.SOLUONG) >= 2`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm **độc giả** có tổng số lượng mua >= 2 cuốn cho một đầu sách cụ thể. Lọc tên sách thuộc `WHERE`, tổng hợp số lượng (`SUM(SOLUONG) >= 2`) thuộc `HAVING`.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Nối 4 bảng `DOCGIA`, `HOADON`, `CTHOADON`, `SACH`.",
+        "Lọc `s.TENSACH = 'Lập trình Python cơ bản'` tại `WHERE`.",
+        "Nhóm theo `dg.MADG, dg.HOTEN, dg.DCHI, dg.SODT, dg.NGSINH`.",
+        "Lọc nhóm tại `HAVING SUM(ct.SOLUONG) >= 2`."
+      ],
+      "commonMistakes": [
+        "Viết `ct.SOLUONG >= 2` trong `WHERE`: sẽ bỏ sót độc giả mua 1 cuốn ở hóa đơn này và 1 cuốn ở hóa đơn khác.",
+        "Dùng `COUNT(*)` thay vì `SUM(ct.SOLUONG)`."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having",
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "not-exists",
+      "subquery"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "Câu 7 — Độc giả chưa từng mua sách thể loại KHTN",
+    "prompt": "Đưa ra thông tin các độc giả (`MADG`, `HOTEN`, `DCHI`, `SODT`) chưa từng mua sách thuộc thể loại `\"KHTN\"`.",
+    "datasetId": "qlnhasach-full",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT dg.MADG, dg.HOTEN, dg.DCHI, dg.SODT\nFROM DOCGIA dg\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM HOADON hd\n  JOIN CTHOADON ct ON hd.SOHD = ct.SOHD\n  JOIN SACH s ON ct.MASACH = s.MASACH\n  WHERE hd.MADG = dg.MADG\n    AND s.THELOAI = 'KHTN'\n);",
+    "testCaseIds": [
+      "tc-qlnhasach-full",
+      "tc-qlnhasach-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q7-r1",
+        "criterion": "Bao gồm cả độc giả chưa mua hóa đơn nào lẫn độc giả chỉ mua thể loại khác KHTN."
+      },
+      {
+        "id": "qlns-20252-q7-r2",
+        "criterion": "Dùng NOT EXISTS (hoặc LEFT JOIN / NOT IN an toàn NULL) để kiểm tra phủ định."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "7",
+      "isSynthetic": false,
+      "note": "Trang 2 đề gốc không in rõ '(1đ)' ở câu 7, nhưng Phần B ghi tổng 8đ cho 8 câu (câu 3–10) và trang 4 đáp án ghi Câu 5 (1đ) tương ứng; do đó câu 7 được tính 1 điểm.",
+      "materialId": "lab-ck-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `truy vấn phủ định` ('chưa từng mua'). Dùng `NOT EXISTS` là an toàn nhất.",
+      "level2": "Trong truy vấn con của `NOT EXISTS`, tìm xem độc giả `dg.MADG` có hóa đơn nào chứa sách `THELOAI = 'KHTN'` không.",
+      "solution": "SELECT từ `DOCGIA dg WHERE NOT EXISTS (SELECT 1 FROM HOADON hd JOIN CTHOADON ct ... WHERE hd.MADG = dg.MADG AND s.THELOAI = 'KHTN')`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm **độc giả** 'chưa từng mua' sách KHTN — dấu hiệu điển hình của **truy vấn phủ định (`NOT EXISTS`)**. Không dùng `WHERE s.THELOAI <> 'KHTN'` vì sẽ lấy nhầm người vừa mua IT vừa mua KHTN và bỏ sót người chưa mua gì.",
+      "patternIds": [
+        "not-exists"
+      ],
+      "stepByStep": [
+        "Chọn bảng ngoài là `DOCGIA dg`.",
+        "Viết `WHERE NOT EXISTS (...)` kiểm tra tập hóa đơn của chính độc giả `hd.MADG = dg.MADG`.",
+        "Trong subquery, nối `HOADON -> CTHOADON -> SACH` với điều kiện `s.THELOAI = 'KHTN'`."
+      ],
+      "commonMistakes": [
+        "Dùng `WHERE s.THELOAI <> 'KHTN'`: sai ngữ nghĩa (người mua cả IT và KHTN vẫn lọt vào kết quả).",
+        "Dùng `NOT IN` khi cột subquery có khả năng chứa `NULL` sẽ làm cả truy vấn trả về rỗng."
+      ],
+      "lookupKeywords": [
+        "not-exists",
+        "subquery"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "not-exists",
+      "date-functions",
+      "subquery"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "Câu 8 — Sách không bán năm 2022 nhưng có bán năm 2023",
+    "prompt": "Đưa ra thông tin các sách (`MASACH`, `TENSACH`, `THELOAI`, `GIABIA`) không bán được trong năm `2022` nhưng có bán trong năm `2023`.",
+    "datasetId": "qlnhasach-full",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.MASACH, s.TENSACH, s.THELOAI, s.GIABIA\nFROM SACH s\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM CTHOADON ct\n  JOIN HOADON hd ON ct.SOHD = hd.SOHD\n  WHERE ct.MASACH = s.MASACH\n    AND YEAR(hd.NGAYHD) = 2022\n)\nAND EXISTS (\n  SELECT 1\n  FROM CTHOADON ct\n  JOIN HOADON hd ON ct.SOHD = hd.SOHD\n  WHERE ct.MASACH = s.MASACH\n    AND YEAR(hd.NGAYHD) = 2023\n);",
+    "testCaseIds": [
+      "tc-qlnhasach-full",
+      "tc-qlnhasach-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q8-r1",
+        "criterion": "Kết hợp 2 điều kiện trên cùng sách: không có trong hóa đơn 2022 (NOT EXISTS) VÀ có trong hóa đơn 2023 (EXISTS)."
+      },
+      {
+        "id": "qlns-20252-q8-r2",
+        "criterion": "Không dùng WHERE YEAR(NGAYHD) <> 2022 AND YEAR(NGAYHD) = 2023 trên phép JOIN phẳng."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "8",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `giao trừ tập hợp`: thỏa điều kiện năm 2023 (`EXISTS` / `IN`) và không thỏa năm 2022 (`NOT EXISTS` / `NOT IN`).",
+      "level2": "Tách thành 2 subquery độc lập gắn với `s.MASACH` cho năm 2022 và 2023.",
+      "solution": "Dùng `WHERE NOT EXISTS (... YEAR = 2022) AND EXISTS (... YEAR = 2023)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm **sách** thuộc tập (bán năm 2023) TRỪ tập (bán năm 2022). Dùng kết hợp `EXISTS` (năm 2023) và `NOT EXISTS` (năm 2022).",
+      "patternIds": [
+        "not-exists",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn bảng `SACH s`.",
+        "Điều kiện 1: `NOT EXISTS` bản ghi `CTHOADON JOIN HOADON` của `s.MASACH` có `YEAR(NGAYHD) = 2022`.",
+        "Điều kiện 2: `AND EXISTS` bản ghi `CTHOADON JOIN HOADON` của `s.MASACH` có `YEAR(NGAYHD) = 2023`."
+      ],
+      "commonMistakes": [
+        "Nối phẳng `SACH JOIN CTHOADON JOIN HOADON` rồi lọc `YEAR <> 2022 AND YEAR = 2023`: sách bán cả 2 năm (như `S001`, `S008`) vẫn lọt vào qua hóa đơn 2023!"
+      ],
+      "lookupKeywords": [
+        "not-exists",
+        "date-functions",
+        "subquery"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "count-distinct",
+      "group-by",
+      "having"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "Câu 9 — Độc giả VIP trong năm 2023",
+    "prompt": "Đưa ra thông tin độc giả VIP (`MADG`, `HOTEN`, `DCHI`, `TongSoLanMua`, `TongTienHoaDon`) trong năm `2023`. Độc giả VIP là người có tổng tiền `> 1.000.000đ` và tổng số lần mua `> 3` *(mỗi lần mua tương ứng 1 số hóa đơn)*.",
+    "datasetId": "qlnhasach-full",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT dg.MADG, dg.HOTEN, dg.DCHI,\n       COUNT(DISTINCT hd.SOHD) AS TongSoLanMua,\n       SUM(s.GIABIA * ct.SOLUONG) AS TongTienHoaDon\nFROM DOCGIA dg\nJOIN HOADON hd ON dg.MADG = hd.MADG\nJOIN CTHOADON ct ON hd.SOHD = ct.SOHD\nJOIN SACH s ON ct.MASACH = s.MASACH\nWHERE YEAR(hd.NGAYHD) = 2023\nGROUP BY dg.MADG, dg.HOTEN, dg.DCHI\nHAVING SUM(s.GIABIA * ct.SOLUONG) > 1000000\n   AND COUNT(DISTINCT hd.SOHD) > 3;",
+    "testCaseIds": [
+      "tc-qlnhasach-full",
+      "tc-qlnhasach-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q9-r1",
+        "criterion": "Tính số lần mua bằng COUNT(DISTINCT hd.SOHD), KHÔNG dùng COUNT(*) vì 1 hóa đơn có nhiều chi tiết sách."
+      },
+      {
+        "id": "qlns-20252-q9-r2",
+        "criterion": "Tính tổng tiền bằng SUM(s.GIABIA * ct.SOLUONG) và lọc điều kiện VIP trong HAVING."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "9",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `GROUP BY + HAVING` với 2 phép tổng hợp (`COUNT(DISTINCT SOHD)` và `SUM(GIABIA * SOLUONG)`).",
+      "level2": "Lọc `YEAR(hd.NGAYHD) = 2023` ở `WHERE`; lọc `SUM(...) > 1000000 AND COUNT(DISTINCT hd.SOHD) > 3` ở `HAVING`.",
+      "solution": "JOIN 4 bảng, lọc năm 2023, `GROUP BY` độc giả, dùng `COUNT(DISTINCT hd.SOHD)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê **độc giả VIP** năm 2023. Điểm mấu chốt: 1 hóa đơn có nhiều dòng `CTHOADON`, nên số lần mua PHẢI dùng `COUNT(DISTINCT hd.SOHD)` thay vì `COUNT(*)`.",
+      "patternIds": [
+        "group-by-having",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Nối 4 bảng `DOCGIA -> HOADON -> CTHOADON -> SACH`.",
+        "Lọc `YEAR(hd.NGAYHD) = 2023` ở `WHERE`.",
+        "Nhóm theo `dg.MADG, dg.HOTEN, dg.DCHI`.",
+        "Tính `COUNT(DISTINCT hd.SOHD)` và `SUM(s.GIABIA * ct.SOLUONG)`.",
+        "Đặt cả 2 ngưỡng `> 1000000` và `> 3` vào `HAVING`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(*)` hoặc `COUNT(hd.SOHD)` không có `DISTINCT`: 1 hóa đơn có 4 sách sẽ bị đếm nhầm thành 4 lần mua.",
+        "Đưa hàm `SUM(...)` hoặc `COUNT(...)` vào `WHERE` thay vì `HAVING`."
+      ],
+      "lookupKeywords": [
+        "count-distinct",
+        "group-by",
+        "having",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "qlns-20252-q10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "alter-table"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "Câu 10 — Ràng buộc CHECK số điện thoại DOCGIA",
+    "prompt": "Tạo ràng buộc kiểm tra số điện thoại (`SODT`) trong bảng `DOCGIA` phải có **đúng 10 chữ số** và **bắt đầu bằng chữ số `'0'`**.\n\n*Lưu ý MySQL 8.4*: Cột `SODT` cho phép `NULL` theo thiết kế bảng nên dùng `SODT IS NULL OR SODT REGEXP '^0[0-9]{9}$'` (MySQL `CHECK` tự bỏ qua `NULL` nhưng viết tường minh giúp rõ ràng hơn; không dùng `LIKE '0[0-9]...'` kiểu SQL Server vì MySQL `LIKE` không hỗ trợ `[0-9]`).",
+    "datasetId": "qlnhasach-seeded-no-check",
+    "datasetName": "QLNhaSach (CK 20252)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE DOCGIA\nADD CONSTRAINT chk_docgia_sodt\nCHECK (SODT IS NULL OR SODT REGEXP '^0[0-9]{9}$');",
+    "testCaseIds": [
+      "tc-qlnhasach-seeded-no-check"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "qlns-20252-q10-r1",
+        "criterion": "Dùng ALTER TABLE DOCGIA ADD CONSTRAINT ... CHECK (...)."
+      },
+      {
+        "id": "qlns-20252-q10-r2",
+        "criterion": "Dùng `REGEXP '^0[0-9]{9}$'` (MySQL không hỗ trợ pattern `[0-9]` trong `LIKE` như SQL Server)."
+      },
+      {
+        "id": "qlns-20252-q10-r3",
+        "criterion": "Chấp nhận số bắt đầu bằng 0 đủ 10 chữ số (và NULL theo schema), từ chối 9 số, 11 số, ký tự chữ hoặc không bắt đầu bằng 0."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — QLNhaSach (Kỳ 20252)",
+      "year": "2025",
+      "shift": "20252",
+      "questionNumber": "10",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20252",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng DDL thêm ràng buộc `CHECK` bằng `ALTER TABLE DOCGIA ADD CONSTRAINT ...`.",
+      "level2": "Trong MySQL 8.4, dùng `REGEXP '^0[0-9]{9}$'` (hoặc `CHAR_LENGTH(SODT) = 10 AND SODT REGEXP '^0[0-9]+$'`).",
+      "solution": "`ALTER TABLE DOCGIA ADD CONSTRAINT chk_docgia_sodt CHECK (SODT REGEXP '^0[0-9]{9}$');`"
+    },
+    "openBookGuide": {
+      "patternSummary": "Thêm ràng buộc định dạng chuỗi trên cột `SODT` của `DOCGIA`. Trong MySQL, `LIKE` chỉ có `%` và `_` (không có `[0-9]` như SQL Server), nên phải dùng `REGEXP '^0[0-9]{9}$'`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE DOCGIA ADD CONSTRAINT <ten_rang_buoc>`.",
+        "Viết biểu thức `CHECK (SODT REGEXP '^0[0-9]{9}$')` (có thể thêm `SODT IS NULL OR ...`).",
+        "Kiểm tra thử với giá trị hợp lệ (`'0912345678'`) và không hợp lệ (`'1234567890'`, `'091234567'`, `'09123abcde'`)."
+      ],
+      "commonMistakes": [
+        "Chép nguyên `LIKE '0[0-9][0-9]...'` từ SQL Server: trong MySQL dấu `[` được hiểu là ký tự `[` nghĩa đen, làm mọi số điện thoại hợp lệ bị từ chối!",
+        "Quên neo đầu `^` và cuối `$` trong `REGEXP`, dẫn đến chuỗi 11 ký tự `'01234567899'` vẫn khớp."
+      ],
+      "lookupKeywords": [
+        "check-constraint",
+        "alter-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chuyển đổi từ SQL Server sang MySQL 8.4 và kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "DOCGIA",
+      "requiredRowCounts": {
+        "DOCGIA": 6,
+        "SACH": 8,
+        "HOADON": 10,
+        "CTHOADON": 16
+      },
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Chấp nhận số điện thoại hợp lệ 10 chữ số bắt đầu bằng 0",
+          "sql": "INSERT INTO DOCGIA (MADG, HOTEN, DCHI, SODT, NGSINH, LOAI) VALUES ('DG_OK1', 'Test OK', 'HN', '0987654321', '2000-01-01', 'SV');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Chấp nhận NULL theo schema DOCGIA",
+          "sql": "INSERT INTO DOCGIA (MADG, HOTEN, DCHI, SODT, NGSINH, LOAI) VALUES ('DG_OK2', 'Test NULL', 'HN', NULL, '2000-01-01', 'SV');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Từ chối số không bắt đầu bằng 0",
+          "sql": "INSERT INTO DOCGIA (MADG, HOTEN, DCHI, SODT, NGSINH, LOAI) VALUES ('DG_BAD1', 'Test Bad 1', 'HN', '1987654321', '2000-01-01', 'SV');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        },
+        {
+          "label": "Từ chối số có 9 chữ số (thiếu độ dài)",
+          "sql": "INSERT INTO DOCGIA (MADG, HOTEN, DCHI, SODT, NGSINH, LOAI) VALUES ('DG_BAD2', 'Test Bad 2', 'HN', '098765432', '2000-01-01', 'SV');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        },
+        {
+          "label": "Từ chối số có 11 chữ số hoặc chứa chữ cái",
+          "sql": "INSERT INTO DOCGIA (MADG, HOTEN, DCHI, SODT, NGSINH, LOAI) VALUES ('DG_BAD3', 'Test Bad 3', 'HN', '09876543210', '2000-01-01', 'SV');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,1120 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-a1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Part A",
+    "points": 1,
+    "title": "A.1 — Create RestaurantReservationDB tables & Diagram",
+    "prompt": "**Original (EN):** Create a database named `RestaurantReservationDB_<StudentID>` with the tables:\n- `Table(table_id, seating_capacity, floor)` — PK: `table_id`\n- `Customer(customer_id, customer_name, phone, birthday)` — PK: `customer_id`\n- `Reservation(reservation_id, customer_id, requested_seats, reservation_date, in_time, out_time, state)` — PK: `reservation_id`, FK: `customer_id`\n- `Reservation_table(reservation_id, table_id)` — PK: `(reservation_id, table_id)`, FK: `reservation_id`, `table_id`\n\nDefine the structure of the tables and provide a diagram showing the relationships between them.\n\n**Dịch & Giải thích (VI):** Tạo 4 bảng trên và vẽ sơ đồ quan hệ. Lưu ý trong MySQL, `Table` là **từ khóa SQL (reserved keyword)** nên bắt buộc bọc trong dấu backtick `` `Table` ``.",
+    "datasetId": "restaurant-empty",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE `Table` (\n  table_id VARCHAR(10) PRIMARY KEY,\n  seating_capacity INT NOT NULL,\n  floor INT NOT NULL\n);\n\nCREATE TABLE Customer (\n  customer_id VARCHAR(10) PRIMARY KEY,\n  customer_name VARCHAR(100) NOT NULL,\n  phone VARCHAR(20),\n  birthday DATE\n);\n\nCREATE TABLE Reservation (\n  reservation_id VARCHAR(10) PRIMARY KEY,\n  customer_id VARCHAR(10) NOT NULL,\n  requested_seats INT NOT NULL,\n  reservation_date DATE NOT NULL,\n  in_time TIME NOT NULL,\n  out_time TIME NOT NULL,\n  state VARCHAR(20) NOT NULL,\n  CONSTRAINT fk_res_cust FOREIGN KEY (customer_id) REFERENCES Customer(customer_id)\n);\n\nCREATE TABLE Reservation_table (\n  reservation_id VARCHAR(10),\n  table_id VARCHAR(10),\n  PRIMARY KEY (reservation_id, table_id),\n  CONSTRAINT fk_rt_res FOREIGN KEY (reservation_id) REFERENCES Reservation(reservation_id),\n  CONSTRAINT fk_rt_tbl FOREIGN KEY (table_id) REFERENCES `Table`(table_id)\n);",
+    "testCaseIds": [
+      "tc-restaurant-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-a1-r1",
+        "criterion": "Bọc tên bảng `Table` bằng backtick trong MySQL 8.4."
+      },
+      {
+        "id": "rr-20242-a1-r2",
+        "criterion": "Tạo đủ 4 bảng với đúng PK đơn/kép và 3 khóa ngoại tường minh."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "A.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "`Table` là từ khóa SQL nên phải viết `` `Table` `` (backtick) trong MySQL.",
+      "level2": "Tạo `` `Table` `` và `Customer` trước, rồi `Reservation`, cuối cùng là `Reservation_table`.",
+      "solution": "Dùng ``CREATE TABLE `Table` (...)`` và khai báo `FOREIGN KEY` tường minh cho `Reservation` và `Reservation_table`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo 4 bảng `RestaurantReservationDB`. Điểm đặc biệt: tên bảng `Table` trùng từ khóa SQL nên trong MySQL phải dùng backtick `` `Table` `` (khác với `[Table]` trong SQL Server).",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `` `Table` `` với PK `table_id` và `Customer` với PK `customer_id`.",
+        "Tạo `Reservation` với `DATE` cho `reservation_date` và `TIME` cho `in_time, out_time`.",
+        "Tạo `Reservation_table` với `PRIMARY KEY (reservation_id, table_id)` và 2 FK."
+      ],
+      "commonMistakes": [
+        "Viết `CREATE TABLE Table (...)` không có backtick gây lỗi cú pháp SQL.",
+        "Dùng `[Table]` kiểu SQL Server trong MySQL (MySQL không hỗ trợ ngoặc vuông cho identifier)."
+      ],
+      "lookupKeywords": [
+        "create-table",
+        "primary-key",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "Table",
+          "pk": [
+            "table_id"
+          ],
+          "columns": [
+            {
+              "name": "table_id",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "seating_capacity",
+              "compatTypes": [
+                "int",
+                "integer",
+                "smallint",
+                "tinyint",
+                "mediumint",
+                "bigint"
+              ]
+            },
+            {
+              "name": "floor",
+              "compatTypes": [
+                "int",
+                "integer",
+                "smallint",
+                "tinyint"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Customer",
+          "pk": [
+            "customer_id"
+          ],
+          "columns": [
+            {
+              "name": "customer_id",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "customer_name",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "phone",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "birthday",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Reservation",
+          "pk": [
+            "reservation_id"
+          ],
+          "columns": [
+            {
+              "name": "reservation_id",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "customer_id",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "requested_seats",
+              "compatTypes": [
+                "int",
+                "integer",
+                "smallint",
+                "tinyint",
+                "mediumint",
+                "bigint"
+              ]
+            },
+            {
+              "name": "reservation_date",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "in_time",
+              "compatTypes": [
+                "time",
+                "datetime"
+              ]
+            },
+            {
+              "name": "out_time",
+              "compatTypes": [
+                "time",
+                "datetime"
+              ]
+            },
+            {
+              "name": "state",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "customer_id",
+              "refTable": "Customer",
+              "refColumn": "customer_id"
+            }
+          ]
+        },
+        {
+          "name": "Reservation_table",
+          "pk": [
+            "reservation_id",
+            "table_id"
+          ],
+          "columns": [
+            {
+              "name": "reservation_id",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "table_id",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "reservation_id",
+              "refTable": "Reservation",
+              "refColumn": "reservation_id"
+            },
+            {
+              "column": "table_id",
+              "refTable": "Table",
+              "refColumn": "table_id"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-a2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into",
+      "foreign-key"
+    ],
+    "section": "Part A",
+    "points": 1,
+    "title": "A.2 — Insert sample data (at least one record per table)",
+    "prompt": "**Original (EN):** Insert sample data into each table *(at least one record per table)*.\n\n**Dịch (VI):** Nhập dữ liệu mẫu vào cả 4 bảng, mỗi bảng ít nhất 1 bản ghi.",
+    "datasetId": "restaurant-schema-only",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO `Table` (table_id, seating_capacity, floor) VALUES\n  ('T1', 2, 1);\n\nINSERT INTO Customer (customer_id, customer_name, phone, birthday) VALUES\n  ('C001', 'Trần Thị Nhung', '0901334987', '2000-05-05');\n\nINSERT INTO Reservation (reservation_id, customer_id, requested_seats, reservation_date, in_time, out_time, state) VALUES\n  ('R001', 'C001', 2, '2025-05-30', '16:30:00', '20:00:00', 'completed');\n\nINSERT INTO Reservation_table (reservation_id, table_id) VALUES\n  ('R001', 'T1');",
+    "testCaseIds": [
+      "tc-restaurant-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-a2-r1",
+        "criterion": "Chèn đúng thứ tự `Table`, `Customer` -> `Reservation` -> `Reservation_table`."
+      },
+      {
+        "id": "rr-20242-a2-r2",
+        "criterion": "Định dạng ngày `YYYY-MM-DD` và giờ `HH:MM:SS` hợp lệ."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "A.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `INSERT INTO` cho 4 bảng, nhớ bọc `` `Table` `` bằng backtick.",
+      "level2": "Nhập `Table` và `Customer` trước, rồi `Reservation`, rồi `Reservation_table`.",
+      "solution": "Chèn 1 bản ghi hợp lệ cho mỗi bảng `` `Table` ``, `Customer`, `Reservation`, `Reservation_table`."
+    },
+    "openBookGuide": {
+      "patternSummary": "DML `INSERT INTO`: chú ý dùng backtick cho `` `Table` `` và đúng định dạng `DATE` (`'2025-05-30'`) / `TIME` (`'16:30:00'`).",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn ít nhất 1 dòng vào `` `Table` `` và `Customer`.",
+        "Chèn ít nhất 1 dòng vào `Reservation` tham chiếu `customer_id`.",
+        "Chèn ít nhất 1 dòng vào `Reservation_table` tham chiếu `reservation_id` và `table_id`."
+      ],
+      "commonMistakes": [
+        "Quên backtick khi viết `INSERT INTO Table ...`."
+      ],
+      "lookupKeywords": [
+        "insert-into",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "Table",
+          "pk": [
+            "table_id"
+          ]
+        },
+        {
+          "name": "Customer",
+          "pk": [
+            "customer_id"
+          ]
+        },
+        {
+          "name": "Reservation",
+          "pk": [
+            "reservation_id"
+          ],
+          "fks": [
+            {
+              "column": "customer_id",
+              "refTable": "Customer",
+              "refColumn": "customer_id"
+            }
+          ]
+        },
+        {
+          "name": "Reservation_table",
+          "pk": [
+            "reservation_id",
+            "table_id"
+          ],
+          "fks": [
+            {
+              "column": "reservation_id",
+              "refTable": "Reservation",
+              "refColumn": "reservation_id"
+            },
+            {
+              "column": "table_id",
+              "refTable": "Table",
+              "refColumn": "table_id"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "alter-table"
+    ],
+    "section": "Part B",
+    "points": 1,
+    "title": "B.1 — CHECK constraint on Reservation.state",
+    "prompt": "**Original (EN):** Modify the `Reservation` table to ensure that the `state` column only allows the following values: `'booked'`, `'checked-in'`, `'completed'`, `'cancelled'`, `'no-show'`.\n\n**Dịch (VI):** Sửa bảng `Reservation` để thêm ràng buộc `CHECK` đảm bảo cột `state` chỉ nhận 5 giá trị hợp lệ trên.",
+    "datasetId": "restaurant-seeded-no-check",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE Reservation\nADD CONSTRAINT chk_reservation_state\nCHECK (state IN ('booked', 'checked-in', 'completed', 'cancelled', 'no-show'));",
+    "testCaseIds": [
+      "tc-restaurant-seeded-no-check"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-b1-r1",
+        "criterion": "Dùng ALTER TABLE Reservation ADD CONSTRAINT ... CHECK (state IN (...))."
+      },
+      {
+        "id": "rr-20242-b1-r2",
+        "criterion": "Đủ 5 giá trị: 'booked', 'checked-in', 'completed', 'cancelled', 'no-show'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `ALTER TABLE Reservation ADD CONSTRAINT ... CHECK (...)`.",
+      "level2": "Liệt kê đủ 5 chuỗi trong `IN ('booked', 'checked-in', 'completed', 'cancelled', 'no-show')`.",
+      "solution": "ALTER TABLE Reservation ADD CONSTRAINT chk_reservation_state CHECK (state IN ('booked', 'checked-in', 'completed', 'cancelled', 'no-show'));"
+    },
+    "openBookGuide": {
+      "patternSummary": "Thêm ràng buộc miền giá trị cho cột `state` bằng `ALTER TABLE ... ADD CONSTRAINT ... CHECK (state IN (...))`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE Reservation ADD CONSTRAINT chk_reservation_state`.",
+        "Viết `CHECK (state IN ('booked', 'checked-in', 'completed', 'cancelled', 'no-show'))`."
+      ],
+      "commonMistakes": [
+        "Viết thiếu dấu gạch ngang trong `'checked-in'` hoặc `'no-show'`."
+      ],
+      "lookupKeywords": [
+        "check-constraint",
+        "alter-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "Reservation",
+      "requiredRowCounts": {
+        "Reservation": 6,
+        "Customer": 6,
+        "Table": 8,
+        "Reservation_table": 10
+      },
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Accept valid state 'checked-in'",
+          "sql": "INSERT INTO Reservation (reservation_id, customer_id, requested_seats, reservation_date, in_time, out_time, state) VALUES ('R901', 'C001', 2, '2025-06-12', '18:00:00', '20:00:00', 'checked-in');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Reject invalid state 'pending'",
+          "sql": "INSERT INTO Reservation (reservation_id, customer_id, requested_seats, reservation_date, in_time, out_time, state) VALUES ('R902', 'C001', 2, '2025-06-12', '18:00:00', '20:00:00', 'pending');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "date-functions",
+      "where"
+    ],
+    "section": "Part B",
+    "points": 1,
+    "title": "B.2 — Reservations scheduled for June 10, 2025",
+    "prompt": "**Original (EN):** Write a query to find all reservations (`reservation_id`, `customer_id`, `requested_seats`, `in_time`, `out_time`, `state`) scheduled for June 10, 2025.\n\n**Dịch (VI):** Tìm tất cả các lượt đặt bàn vào ngày `2025-06-10`.",
+    "datasetId": "restaurant-full",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT reservation_id, customer_id, requested_seats, in_time, out_time, state\nFROM Reservation\nWHERE reservation_date = '2025-06-10';",
+    "testCaseIds": [
+      "tc-restaurant-full",
+      "tc-restaurant-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-b2-r1",
+        "criterion": "Lọc reservation_date = '2025-06-10'."
+      },
+      {
+        "id": "rr-20242-b2-r2",
+        "criterion": "Trả về đúng 6 cột theo thứ tự đề yêu cầu."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Truy vấn `SELECT` đơn giản trên bảng `Reservation` với điều kiện `WHERE` theo ngày.",
+      "level2": "So sánh `reservation_date = '2025-06-10'`.",
+      "solution": "SELECT reservation_id, customer_id, requested_seats, in_time, out_time, state FROM Reservation WHERE reservation_date = '2025-06-10';"
+    },
+    "openBookGuide": {
+      "patternSummary": "Truy vấn lọc đơn giản trên 1 bảng `Reservation` theo ngày cụ thể `'2025-06-10'`.",
+      "patternIds": [
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn bảng `Reservation`.",
+        "Lọc `WHERE reservation_date = '2025-06-10'`.",
+        "Chọn đúng 6 cột `reservation_id, customer_id, requested_seats, in_time, out_time, state`."
+      ],
+      "commonMistakes": [
+        "Viết ngày theo định dạng `'10/06/2025'` thay vì `'2025-06-10'`."
+      ],
+      "lookupKeywords": [
+        "date-functions",
+        "where"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "date-functions",
+      "top-n"
+    ],
+    "section": "Part B",
+    "points": 1,
+    "title": "B.3 — Customer with nearest upcoming birthday in current month",
+    "prompt": "**Original (EN):** Find the customer (`customer_id`, `customer_name`, `phone`, `birthday`) whose birthday is in the current month and is the nearest upcoming birthday from today's date.\n\n**Dịch & Quy ước mốc thời gian (VI):** Tìm khách hàng có sinh nhật trong tháng hiện tại và sắp tới gần nhất tính từ ngày hôm nay *(bao gồm cả trường hợp đồng hạng cùng ngày sinh nhật gần nhất)*. **Lưu ý chấm bài trong DB Studio:** hệ thống dùng mốc ngày cố định `'2025-06-10'` (ngày đặt bàn của đề) nên bài làm cần dùng `'2025-06-10'` thay cho `CURDATE()` để khớp bộ test; khi thi thực tế có thể thay `'2025-06-10'` bằng `CURDATE()`.",
+    "datasetId": "restaurant-full",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT customer_id, customer_name, phone, birthday\nFROM Customer\nWHERE MONTH(birthday) = MONTH('2025-06-10')\n  AND DAY(birthday) = (\n    SELECT MIN(DAY(birthday))\n    FROM Customer\n    WHERE MONTH(birthday) = MONTH('2025-06-10')\n      AND DAY(birthday) >= DAY('2025-06-10')\n  );",
+    "testCaseIds": [
+      "tc-restaurant-full",
+      "tc-restaurant-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-b3-r1",
+        "criterion": "Lọc cùng tháng với mốc ngày ('2025-06-10') và ngày sinh >= ngày mốc (khi thi thực tế thay bằng CURDATE())."
+      },
+      {
+        "id": "rr-20242-b3-r2",
+        "criterion": "Xử lý đồng hạng bằng MIN(DAY(birthday)) thay vì LIMIT 1."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.3",
+      "isSynthetic": false,
+      "note": "Sử dụng mốc ngày cố định '2025-06-10' (ngày đặt bàn trong đề) thay cho CURDATE() để đảm bảo chấm tự động ổn định theo thời gian và xử lý đồng hạng bằng MIN(DAY(birthday)).",
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `hàm ngày tháng` (`MONTH()`, `DAY()`) kết hợp tìm giá trị nhỏ nhất có xử lý đồng hạng.",
+      "level2": "So sánh `MONTH(birthday) = MONTH('2025-06-10')` và `DAY(birthday) = (SELECT MIN(DAY(birthday)) ...)` với `DAY(birthday) >= DAY('2025-06-10')`. Dùng `'2025-06-10'` khi chấm trong DB Studio (thay bằng `CURDATE()` khi thi thật).",
+      "solution": "Lọc `MONTH(birthday) = MONTH('2025-06-10')` và `DAY(birthday) = (SELECT MIN(DAY(birthday)) FROM Customer WHERE MONTH(birthday) = MONTH('2025-06-10') AND DAY(birthday) >= DAY('2025-06-10'))`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm sinh nhật sắp tới gần nhất trong tháng (có xử lý đồng hạng): tách `MONTH(birthday)` và `DAY(birthday)` vì `birthday` chứa năm sinh. Trong DB Studio dùng mốc `'2025-06-10'`; khi thi thực tế thay `'2025-06-10'` bằng `CURDATE()`.",
+      "patternIds": [
+        "date-functions",
+        "top-n-ties"
+      ],
+      "stepByStep": [
+        "Lọc `MONTH(birthday) = MONTH('2025-06-10')` để lấy người sinh trong tháng.",
+        "Tìm ngày sinh nhật nhỏ nhất chưa qua bằng subquery `MIN(DAY(birthday))` với điều kiện `DAY(birthday) >= DAY('2025-06-10')`.",
+        "So sánh `DAY(birthday) = (...)` để giữ đủ tất cả khách hàng đồng hạng nếu trùng ngày sinh."
+      ],
+      "commonMistakes": [
+        "So sánh trực tiếp `birthday >= '2025-06-10'`: luôn rỗng vì năm sinh là 1988–2002!",
+        "Dùng `ORDER BY DAY(birthday) ASC LIMIT 1` sẽ bỏ sót khách hàng nếu có nhiều người cùng ngày sinh nhật gần nhất.",
+        "Dùng `CURDATE()` khi chấm trong DB Studio sẽ lệch ngày tham chiếu `'2025-06-10'` của bộ test."
+      ],
+      "lookupKeywords": [
+        "date-functions",
+        "top-n"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "count-distinct",
+      "group-by",
+      "having"
+    ],
+    "section": "Part B",
+    "points": 1,
+    "title": "B.4 — Reservations assigned to tables on multiple floors",
+    "prompt": "**Original (EN):** Retrieve all reservations (`reservation_id`, `customer_id`, `requested_seats`) that were assigned to tables located on multiple floors of the restaurant.\n\n**Dịch (VI):** Lấy các lượt đặt bàn được xếp vào các bàn nằm trên từ `2` tầng trở lên.",
+    "datasetId": "restaurant-full",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT r.reservation_id, r.customer_id, r.requested_seats\nFROM Reservation r\nJOIN Reservation_table rt ON r.reservation_id = rt.reservation_id\nJOIN `Table` t ON rt.table_id = t.table_id\nGROUP BY r.reservation_id, r.customer_id, r.requested_seats\nHAVING COUNT(DISTINCT t.floor) > 1;",
+    "testCaseIds": [
+      "tc-restaurant-full",
+      "tc-restaurant-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-b4-r1",
+        "criterion": "Nối Reservation -> Reservation_table -> `Table`."
+      },
+      {
+        "id": "rr-20242-b4-r2",
+        "criterion": "Dùng HAVING COUNT(DISTINCT t.floor) > 1 (không dùng COUNT(t.floor) > 1)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `GROUP BY + HAVING COUNT(DISTINCT t.floor) > 1`.",
+      "level2": "Nhớ bọc `` `Table` `` bằng backtick khi JOIN.",
+      "solution": "GROUP BY r.reservation_id, r.customer_id, r.requested_seats HAVING COUNT(DISTINCT t.floor) > 1;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm lượt đặt bàn có bàn ở **nhiều tầng khác nhau**: nhóm theo `reservation_id` và đếm `COUNT(DISTINCT t.floor) > 1` (vì 1 lượt đặt có thể ghép 2 bàn cùng tầng 1).",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Nối `Reservation -> Reservation_table -> Table`.",
+        "Nhóm theo `r.reservation_id, r.customer_id, r.requested_seats`.",
+        "Lọc `HAVING COUNT(DISTINCT t.floor) > 1`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(t.floor) > 1` hoặc `COUNT(*) > 1`: các lượt ghép 2 bàn ở cùng tầng 1 (`R002`, `R004`, `R006`) sẽ bị đếm nhầm!"
+      ],
+      "lookupKeywords": [
+        "count-distinct",
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "not-exists",
+      "date-functions",
+      "date-range"
+    ],
+    "section": "Part B",
+    "points": 1,
+    "title": "B.5 — Customers with no reservation in the last 6 months",
+    "prompt": "**Original (EN):** List all customers (`customer_id`) [who] have not made a reservation in the last 6 months.\n\n**Dịch & Quy ước (VI):** Liệt kê `customer_id` của khách hàng không đặt bàn trong 6 tháng gần nhất (gồm cả khách chưa từng đặt bàn lần nào). **Lưu ý chấm bài trong DB Studio:** dùng mốc ngày cố định `'2025-06-10'` thay cho `CURDATE()` để khớp bộ test; khi thi thực tế thay `'2025-06-10'` bằng `CURDATE()`.",
+    "datasetId": "restaurant-full",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT c.customer_id\nFROM Customer c\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM Reservation r\n  WHERE r.customer_id = c.customer_id\n    AND r.reservation_date >= DATE_SUB('2025-06-10', INTERVAL 6 MONTH)\n    AND r.reservation_date <= '2025-06-10'\n);",
+    "testCaseIds": [
+      "tc-restaurant-full",
+      "tc-restaurant-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-b5-r1",
+        "criterion": "Bao gồm cả khách hàng chưa từng đặt bàn (như C006) lẫn khách chỉ đặt bàn trước 6 tháng."
+      },
+      {
+        "id": "rr-20242-b5-r2",
+        "criterion": "Dùng NOT EXISTS kết hợp DATE_SUB('2025-06-10', INTERVAL 6 MONTH)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.5",
+      "isSynthetic": false,
+      "note": "Sử dụng mốc cố định '2025-06-10' để kiểm thử ổn định giữa khách đặt trong 6 tháng gần nhất và khách đặt trước 6 tháng / chưa từng đặt.",
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `truy vấn phủ định` (`NOT EXISTS`) kết hợp khoảng thời gian 6 tháng.",
+      "level2": "Phải xuất phát từ bảng `Customer` (không phải `Reservation`) để giữ cả khách chưa từng đặt bàn.",
+      "solution": "SELECT c.customer_id FROM Customer c WHERE NOT EXISTS (SELECT 1 FROM Reservation r WHERE r.customer_id = c.customer_id AND r.reservation_date >= DATE_SUB('2025-06-10', INTERVAL 6 MONTH));"
+    },
+    "openBookGuide": {
+      "patternSummary": "Phân biệt 'khách chưa từng đặt bàn' và 'khách không đặt trong 6 tháng gần nhất': cả hai đều phải xuất phát từ `Customer` và dùng `NOT EXISTS` trên `Reservation` trong cửa sổ 6 tháng (`DATE_SUB('2025-06-10', INTERVAL 6 MONTH)`).",
+      "patternIds": [
+        "not-exists",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn bảng ngoài `Customer c`.",
+        "Viết `WHERE NOT EXISTS (...)` kiểm tra `Reservation r` của `c.customer_id`.",
+        "Lọc khoảng 6 tháng: `r.reservation_date >= DATE_SUB('2025-06-10', INTERVAL 6 MONTH)`."
+      ],
+      "commonMistakes": [
+        "Truy vấn từ bảng `Reservation` với `reservation_date < ...`: bỏ sót khách chưa từng đặt bàn (`C006`) và lấy nhầm khách có đặt bàn trong 6 tháng gần nhất nếu họ cũng có đơn cũ."
+      ],
+      "lookupKeywords": [
+        "not-exists",
+        "date-functions",
+        "date-range"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "not-exists",
+      "group-by",
+      "having"
+    ],
+    "section": "Part B",
+    "points": 1,
+    "title": "B.6 — Customers who have completed all of their reservations",
+    "prompt": "**Original (EN):** List all customers (`customer_id`) who have completed all of their reservations.\n\n**Dịch (VI):** Liệt kê `customer_id` của khách hàng đã hoàn thành (`state = 'completed'`) tất cả các lượt đặt bàn của họ (có ít nhất 1 lượt đặt bàn và không có lượt nào khác `'completed'`).",
+    "datasetId": "restaurant-full",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT c.customer_id\nFROM Customer c\nWHERE EXISTS (\n  SELECT 1\n  FROM Reservation r\n  WHERE r.customer_id = c.customer_id\n)\nAND NOT EXISTS (\n  SELECT 1\n  FROM Reservation r\n  WHERE r.customer_id = c.customer_id\n    AND r.state <> 'completed'\n);",
+    "testCaseIds": [
+      "tc-restaurant-full",
+      "tc-restaurant-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-b6-r1",
+        "criterion": "Kiểm tra khách có ít nhất 1 lượt đặt bàn (EXISTS) VÀ không có lượt nào có state <> 'completed' (NOT EXISTS)."
+      },
+      {
+        "id": "rr-20242-b6-r2",
+        "criterion": "Không chỉ lọc WHERE state = 'completed' (sẽ lấy nhầm khách có 1 đơn completed và 1 đơn booked)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.6",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `lượng từ phổ dụng` ('tất cả đơn của họ đều completed'): dùng `EXISTS` + `NOT EXISTS (state <> 'completed')`.",
+      "level2": "Hoặc dùng `GROUP BY customer_id HAVING COUNT(*) = SUM(CASE WHEN state = 'completed' THEN 1 ELSE 0 END)`.",
+      "solution": "Dùng `EXISTS` (có ít nhất 1 reservation) kết hợp `NOT EXISTS (... AND state <> 'completed')`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm khách hàng có **mọi lượt đặt bàn** đều ở trạng thái `'completed'`. Có 2 cách chuẩn: (1) `EXISTS` + `NOT EXISTS (state <> 'completed')`, hoặc (2) `GROUP BY r.customer_id HAVING COUNT(*) = SUM(CASE WHEN r.state = 'completed' THEN 1 ELSE 0 END)`.",
+      "patternIds": [
+        "not-exists",
+        "conditional-aggregation"
+      ],
+      "stepByStep": [
+        "Đảm bảo khách có ít nhất 1 lượt đặt bàn (`EXISTS`).",
+        "Loại bỏ khách có bất kỳ lượt đặt nào có `state <> 'completed'` (`NOT EXISTS`)."
+      ],
+      "commonMistakes": [
+        "Viết `WHERE r.state = 'completed'`: khách có 1 đơn `'completed'` và 1 đơn `'booked'` vẫn bị lọt vào kết quả!",
+        "Chỉ dùng `NOT EXISTS (state <> 'completed')` mà không kiểm tra `EXISTS`: khách chưa từng đặt bàn (`C006`) cũng bị lọt vào."
+      ],
+      "lookupKeywords": [
+        "not-exists",
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having",
+      "inner-join"
+    ],
+    "section": "Part B",
+    "points": 1,
+    "title": "B.7 — Reservations where assigned table capacity exceeds requested_seats by > 30%",
+    "prompt": "**Original (EN):** List all reservations where the total seating capacity of the assigned tables exceeds the number of requested seats by more than 30%.\n\n**Dịch (VI):** Liệt kê các lượt đặt bàn có tổng sức chứa các bàn được xếp vượt quá `requested_seats` **hơn 30%** (`SUM(seating_capacity) > 1.3 * requested_seats`).",
+    "datasetId": "restaurant-full",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT r.reservation_id, r.customer_id, r.requested_seats,\n       SUM(t.seating_capacity) AS total_capacity\nFROM Reservation r\nJOIN Reservation_table rt ON r.reservation_id = rt.reservation_id\nJOIN `Table` t ON rt.table_id = t.table_id\nGROUP BY r.reservation_id, r.customer_id, r.requested_seats\nHAVING SUM(t.seating_capacity) > r.requested_seats * 1.3;",
+    "testCaseIds": [
+      "tc-restaurant-full",
+      "tc-restaurant-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-b7-r1",
+        "criterion": "Tính tổng sức chứa các bàn được xếp bằng SUM(t.seating_capacity)."
+      },
+      {
+        "id": "rr-20242-b7-r2",
+        "criterion": "So sánh vượt hơn 30%: HAVING SUM(t.seating_capacity) > r.requested_seats * 1.3 (dấu >, không dùng >=)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.7",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `GROUP BY + HAVING` so sánh tổng sức chứa với `1.3 * requested_seats`.",
+      "level2": "Nối `Reservation -> Reservation_table -> Table`, nhóm theo `r.reservation_id, ...` và lọc `HAVING SUM(t.seating_capacity) > r.requested_seats * 1.3`.",
+      "solution": "SELECT r.reservation_id, r.customer_id, r.requested_seats, SUM(t.seating_capacity) AS total_capacity ... HAVING SUM(t.seating_capacity) > r.requested_seats * 1.3;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Tính tổng sức chứa các bàn được gán cho mỗi lượt đặt (`SUM(t.seating_capacity)`) và kiểm tra vượt quá `requested_seats` hơn 30% (`> 1.3 * requested_seats`).",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Nối `Reservation -> Reservation_table -> Table`.",
+        "Nhóm theo `r.reservation_id, r.customer_id, r.requested_seats`.",
+        "Đặt điều kiện `HAVING SUM(t.seating_capacity) > r.requested_seats * 1.3`."
+      ],
+      "commonMistakes": [
+        "Dùng `>=` thay vì `>` (đề ghi *more than 30%*).",
+        "So sánh từng bàn riêng lẻ thay vì cộng tổng `SUM(t.seating_capacity)` khi một lượt đặt được xếp nhiều bàn."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having",
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rr-20242-b8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "time-overlap",
+      "date-functions"
+    ],
+    "section": "Part B",
+    "points": 1,
+    "title": "B.8 — Stored Procedure checking table availability",
+    "prompt": "**Original (EN):** Create a stored procedure that takes the following input parameters: `table_id`, `reservation_date`, `in_time`, `out_time`. If the table is available at that time, print `\"The table <table_id> is available\"`, otherwise print `\"The table <table_id> is reserved\"`.\n\n**Dịch & Lưu ý MySQL 8.4 (VI):**\n- Trong MySQL 8.4 không có `PRINT` như SQL Server, dùng `SELECT CONCAT(...) AS message;` để trả kết quả.\n- Chỉ các lượt đặt ở trạng thái giữ chỗ (`state IN ('booked', 'checked-in')`) mới làm bàn bận; các lượt `'cancelled'`, `'completed'`, `'no-show'` vẫn cho phép đặt bàn.\n- Hai khoảng thời gian `[in1, out1)` và `[in2, out2)` giao nhau khi `in1 < out2 AND out1 > in2` (chạm biên `17:00-19:00` và `19:00-21:30` không bị trùng).",
+    "datasetId": "restaurant-full",
+    "datasetName": "RestaurantReservationDB (CK 20242)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_CheckTableAvailability(\n  IN p_table_id VARCHAR(10),\n  IN p_reservation_date DATE,\n  IN p_in_time TIME,\n  IN p_out_time TIME\n)\nBEGIN\n  IF EXISTS (\n    SELECT 1\n    FROM Reservation r\n    JOIN Reservation_table rt ON r.reservation_id = rt.reservation_id\n    WHERE rt.table_id = p_table_id\n      AND r.reservation_date = p_reservation_date\n      AND r.state IN ('booked', 'checked-in')\n      AND r.in_time < p_out_time\n      AND r.out_time > p_in_time\n  ) THEN\n    SELECT CONCAT('The table ', p_table_id, ' is reserved') AS message;\n  ELSE\n    SELECT CONCAT('The table ', p_table_id, ' is available') AS message;\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-restaurant-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "rr-20242-b8-r1",
+        "criterion": "Khai báo đúng 4 tham số IN: table_id, reservation_date, in_time, out_time."
+      },
+      {
+        "id": "rr-20242-b8-r2",
+        "criterion": "Kiểm tra giao nhau thời gian r.in_time < p_out_time AND r.out_time > p_in_time (không trùng khi chạm biên)."
+      },
+      {
+        "id": "rr-20242-b8-r3",
+        "criterion": "Chỉ tính các lượt đặt có state IN ('booked', 'checked-in') là đang giữ bàn."
+      },
+      {
+        "id": "rr-20242-b8-r4",
+        "criterion": "Dùng SELECT CONCAT(...) thay cho PRINT trong MySQL 8.4."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — RestaurantReservationDB (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.8",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `Stored Procedure` kiểm tra **giao nhau khoảng thời gian (`Time Overlap`)** trên trạng thái giữ bàn.",
+      "level2": "Hai khoảng `[A, B)` và `[C, D)` giao nhau khi `A < D AND B > C`. Trạng thái bận là `state IN ('booked', 'checked-in')`.",
+      "solution": "Dùng `IF EXISTS (SELECT 1 FROM Reservation r JOIN Reservation_table rt ... WHERE rt.table_id = p_table_id AND r.reservation_date = p_reservation_date AND r.state IN ('booked', 'checked-in') AND r.in_time < p_out_time AND r.out_time > p_in_time) THEN SELECT CONCAT('The table ', p_table_id, ' is reserved'); ELSE SELECT CONCAT('The table ', p_table_id, ' is available'); END IF;`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure kiểm tra bàn trống theo khung giờ. Cần 3 điều kiện chuẩn: (1) đúng `table_id` và `reservation_date`, (2) `state IN ('booked', 'checked-in')`, (3) giao nhau thời gian `r.in_time < p_out_time AND r.out_time > p_in_time`.",
+      "patternIds": [
+        "stored-procedure",
+        "time-overlap"
+      ],
+      "stepByStep": [
+        "Khai báo 4 tham số `IN`: `p_table_id VARCHAR(10)`, `p_reservation_date DATE`, `p_in_time TIME`, `p_out_time TIME`.",
+        "Kiểm tra `EXISTS` bản ghi `Reservation JOIN Reservation_table` trùng ngày, trùng bàn, `state IN ('booked', 'checked-in')`, và `r.in_time < p_out_time AND r.out_time > p_in_time`.",
+        "Nếu `EXISTS` trả về `CONCAT('The table ', p_table_id, ' is reserved')`, ngược lại trả về `'... is available'`."
+      ],
+      "commonMistakes": [
+        "Dùng `<=` và `>=` khi kiểm tra giao nhau thời gian: làm trường hợp chạm biên (`17:00-19:00` vs `19:00-21:30`) bị báo nhầm là đã đặt.",
+        "Quên lọc `state IN ('booked', 'checked-in')`: khiến các đơn đã `'cancelled'` hoặc `'no-show'` vẫn khóa bàn!",
+        "Dùng `PRINT` của SQL Server (MySQL không hỗ trợ `PRINT`)."
+      ],
+      "lookupKeywords": [
+        "stored-procedure",
+        "time-overlap",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 4,
+      "expectedOutParams": 0,
+      "invocations": [
+        {
+          "label": "Giao nhau với R004 (T4, 2025-06-10, 19:30-21:00, booked) -> reserved",
+          "callArgsSql": [
+            "'T4'",
+            "'2025-06-10'",
+            "'19:30:00'",
+            "'21:00:00'"
+          ],
+          "expectedResultSetSql": "SELECT 'The table T4 is reserved' AS message;"
+        },
+        {
+          "label": "Chạm biên R004 (T4, 2025-06-10, 17:00-19:00) -> available",
+          "callArgsSql": [
+            "'T4'",
+            "'2025-06-10'",
+            "'17:00:00'",
+            "'19:00:00'"
+          ],
+          "expectedResultSetSql": "SELECT 'The table T4 is available' AS message;"
+        },
+        {
+          "label": "Không giao nhau (T4, 2025-06-10, 12:00-14:00) -> available",
+          "callArgsSql": [
+            "'T4'",
+            "'2025-06-10'",
+            "'12:00:00'",
+            "'14:00:00'"
+          ],
+          "expectedResultSetSql": "SELECT 'The table T4 is available' AS message;"
+        },
+        {
+          "label": "Trùng giờ với R001 nhưng state = cancelled (T7, 2025-05-29, 15:00-16:00) -> available",
+          "callArgsSql": [
+            "'T7'",
+            "'2025-05-29'",
+            "'15:00:00'",
+            "'16:00:00'"
+          ],
+          "expectedResultSetSql": "SELECT 'The table T7 is available' AS message;"
+        }
+      ]
+    }
+  }
+]

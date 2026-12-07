@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch3-sql-queries",
+  "topicId": "k-ch3-sql-queries",
+  "chapterId": "ch3",
+  "chapterTitle": "Chương 3: Đại số Quan hệ & SQL Lý thuyết",
+  "sectionGroup": "Ngôn ngữ SQL",
+  "order": 4,
+  "examPriority": "core_exam",
+  "title": "Truy vấn SQL (SELECT, GROUP BY, Subquery, NULL)",
+  "summary": "Thứ tự thực thi SELECT-FROM-WHERE-GROUP BY-HAVING-ORDER BY, hàm gộp, truy vấn lồng và logic 3 giá trị NULL.",
+  "keywords": [
+    "select",
+    "group by",
+    "having",
+    "subquery",
+    "null",
+    "exists"
+  ],
+  "learningObjectives": [
+    "Nắm vững thứ tự thực thi logic: `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY`.",
+    "Phân biệt `WHERE` (lọc trước khi gom nhóm) và `HAVING` (lọc sau khi gom nhóm).",
+    "Hiểu bẫy `NULL` với `= NULL`, `>= ALL` và `NOT IN`."
+  ],
+  "prerequisites": [
+    "k-ch3-sql-ddl-dml"
+  ],
+  "intuitiveExplanation": "SQL là ngôn ngữ khai báo: bạn mô tả *cần lấy gì*, DBMS tự quyết định *cách thực thi*. Tuy nhiên khi viết và đọc đề trắc nghiệm, cần nhớ thứ tự đánh giá logic để tránh lỗi dùng bí danh (alias) hoặc hàm gộp sai chỗ.",
+  "formalDefinition": {
+    "text": "- **Quy tắc `GROUP BY`**: mọi cột xuất hiện ở `SELECT` không nằm trong hàm gộp (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) bắt buộc phải có mặt trong `GROUP BY`.\n- **Logic 3 giá trị (`TRUE`, `FALSE`, `UNKNOWN`)**: mọi phép so sánh với `NULL` (`x = NULL`, `x <> NULL`) đều trả về `UNKNOWN`; phải dùng `IS NULL` / `IS NOT NULL`.\n- **Bẫy `NOT IN` / `>= ALL` với `NULL`**: nếu tập con trả về có chứa `NULL`, `x NOT IN (..., NULL)` và `x >= ALL (..., NULL)` có thể trả về rỗng/UNKNOWN.",
+    "formulas": []
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch3-where-having",
+      "title": "Ví dụ: Lỗi dùng hàm gộp trong WHERE",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Vì sao câu lệnh `SELECT MaLop, COUNT(*) FROM SinhVien WHERE COUNT(*) > 30 GROUP BY MaLop;` bị lỗi?",
+      "steps": [
+        "`WHERE` chạy trước `GROUP BY` nên tại thời điểm đó chưa có các nhóm để tính `COUNT(*)`.",
+        "Điều kiện trên hàm gộp phải đặt trong `HAVING`."
+      ],
+      "conclusion": "Sửa thành `... GROUP BY MaLop HAVING COUNT(*) > 30;`.",
+      "verificationNote": "Đối chiếu 05_structured_query_language - part 2.pdf."
+    },
+    {
+      "id": "ex-ch3-sql-group-having",
+      "title": "Ví dụ: Phân biệt WHERE và HAVING trong truy vấn gom nhóm",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Liệt kê mã lớp có từ 30 sinh viên trở lên (chỉ tính sinh viên có `CPA >= 2.0`).",
+      "steps": [
+        "Dùng `WHERE CPA >= 2.0` để lọc từng sinh viên **trước khi** gom nhóm.",
+        "Dùng `GROUP BY MaLop` để gom theo từng lớp.",
+        "Dùng `HAVING COUNT(*) >= 30` để lọc các nhóm **sau khi** đã đếm."
+      ],
+      "conclusion": "`SELECT MaLop, COUNT(*) FROM SinhVien WHERE CPA >= 2.0 GROUP BY MaLop HAVING COUNT(*) >= 30;`",
+      "verificationNote": "Đối chiếu Co so du lieu C3.pdf tr.52–58."
+    }
+  ],
+  "commonMistakes": [
+    "Viết `WHERE col = NULL` thay vì `WHERE col IS NULL`.",
+    "Dùng `HAVING` cho điều kiện lọc từng dòng đơn lẻ khi có thể lọc sớm bằng `WHERE`.",
+    "Đặt hàm gộp (`COUNT`, `AVG`, `SUM`) trực tiếp trong mệnh đề `WHERE` — SQL sẽ báo lỗi cú pháp."
+  ],
+  "quickRevision": {
+    "definition": "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY; kiểm tra NULL bằng IS NULL.",
+    "formulas": [],
+    "algorithmSteps": [],
+    "keyTips": [
+      "COUNT(*) đếm cả dòng NULL; COUNT(col) bỏ qua NULL.",
+      "Không đặt hàm gộp trong WHERE."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-it3090-05",
+      "title": "05_structured_query_language - part 2.pdf",
+      "pages": [
+        12,
+        18,
+        20,
+        22,
+        23,
+        27,
+        28,
+        32,
+        34
+      ],
+      "contentType": "slide_course",
+      "note": "JOIN, OUTER JOIN, Subquery, IN/EXISTS, Aggregate functions, GROUP BY & HAVING."
+    },
+    {
+      "materialId": "slide-it3090-04",
+      "title": "04_structured_query_language.pdf",
+      "pages": [
+        30,
+        33,
+        36,
+        37
+      ],
+      "contentType": "slide_course",
+      "note": "SELECT-FROM-WHERE, NULL và bảng chân trị logic 3 giá trị (TRUE/FALSE/UNKNOWN)."
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch3-sql-ddl-dml",
+    "k-ch5-query-processing"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch3-04",
+    "real-ck-20231-p1-q8",
+    "final-auth-ch3-07",
+    "final-auth-ch3-08",
+    "final-auth-ch3-10",
+    "final-auth-ch3-11",
+    "final-auth-ch3-19",
+    "real-ck-20231-p1-q12",
+    "final-auth-ch3-21",
+    "final-auth-ch3-22"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu 05_structured_query_language - part 2.pdf."
+  }
+}
