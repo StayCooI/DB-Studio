@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch12-er-model",
+  "topicId": "k-ch12-er-model",
+  "chapterId": "ch1-2",
+  "chapterTitle": "Chương 1–2: Tổng quan CSDL & Mô hình ER",
+  "sectionGroup": "Mô hình Thực thể – Liên kết",
+  "order": 3,
+  "examPriority": "core_exam",
+  "title": "Mô hình Thực thể – Liên kết (ER)",
+  "summary": "Tập thực thể mạnh/yếu, phân loại thuộc tính, liên kết 1-1 / 1-n / n-n và ràng buộc tham gia.",
+  "keywords": [
+    "er",
+    "thuc the yeu",
+    "thuoc tinh da tri",
+    "ban so",
+    "tham gia toan phan"
+  ],
+  "learningObjectives": [
+    "Phân biệt tập thực thể mạnh và tập thực thể yếu (tồn tại phụ thuộc thực thể chủ, có khóa bộ phận).",
+    "Phân biệt thuộc tính đơn, phức hợp, đa trị và suy diễn.",
+    "Xác định đúng bản số (1-1, 1-n, m-n) và ràng buộc tham gia toàn phần / bán phần."
+  ],
+  "prerequisites": [
+    "k-ch12-data-models"
+  ],
+  "intuitiveExplanation": "Mô hình ER dùng ở bước thiết kế mức khái niệm để mô tả thế giới thực bằng Thực thể (hình chữ nhật), Thuộc tính (hình elip) và Liên kết (hình thoi) trước khi chuyển sang các bảng quan hệ.",
+  "formalDefinition": {
+    "text": "- **Tập thực thể yếu**: không đủ thuộc tính tạo khóa chính riêng; phụ thuộc liên kết xác định với thực thể chủ.\n- **Thuộc tính đa trị**: một thực thể có thể có nhiều giá trị (ví dụ `SoDienThoai`).\n- **Bản số liên kết nhị phân**: $1:1$, $1:N$, $M:N$.\n- **Tham gia toàn phần (Total)**: mọi thực thể đều phải tham gia liên kết (đường nối kép hoặc min-card $\\ge 1$).",
+    "formulas": [
+      {
+        "label": "Ký hiệu (min, max)",
+        "latex": "(0, 1),\\ (1, 1),\\ (0, n),\\ (1, n)"
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch12-weak-entity",
+      "title": "Ví dụ: Thực thể yếu Phòng trong Khách sạn",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Mỗi `KhachSan(MaKS, TenKS)` có nhiều `Phong(SoPhong, Tang)`. `SoPhong` chỉ duy nhất trong từng khách sạn. `Phong` là thực thể gì?",
+      "steps": [
+        "`SoPhong` không thể phân biệt hai phòng ở hai khách sạn khác nhau nếu đứng một mình.",
+        "Khóa của `Phong` phải ghép `(MaKS, SoPhong)`."
+      ],
+      "conclusion": "`Phong` là **tập thực thể yếu**, `SoPhong` là khóa bộ phận.",
+      "verificationNote": "Đối chiếu Co so du lieu C1-2.pdf & 06_entity_relationship_model.pdf."
+    },
+    {
+      "id": "ex-ch12-weak-entity",
+      "title": "Ví dụ: Nhận diện Tập thực thể yếu trong bài toán Nhân viên - Thân nhân",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Mỗi nhân viên (`MaNV`) có nhiều thân nhân (`TenTN, NgaySinh, QuanHe`). Hai nhân viên khác nhau có thể có thân nhân trùng tên. Mô hình hóa `ThanNhan` thế nào?",
+      "steps": [
+        "`ThanNhan` không có thuộc tính khóa riêng để phân biệt trên toàn CSDL.",
+        "`ThanNhan` chỉ phân biệt được khi đi kèm `MaNV` của thực thể chủ `NhanVien`.",
+        "Vẽ `ThanNhan` bằng hình chữ nhật nét đôi (thực thể yếu), liên kết định danh nét đôi và gạch chân nét đứt `TenTN` (khóa bộ phận)."
+      ],
+      "conclusion": "`ThanNhan` là thực thể yếu phụ thuộc vào `NhanVien` với khóa bộ phận `TenTN`.",
+      "verificationNote": "Đối chiếu Co so du lieu C1-2.pdf tr.58–62."
+    }
+  ],
+  "commonMistakes": [
+    "Nhầm lẫn thuộc tính đa trị (nhiều giá trị cho 1 thực thể) với thuộc tính phức hợp (gồm nhiều thành phần con như DiaChi -> SoNha, Duong, Quan).",
+    "Nhầm khóa bộ phận (partial key) của thực thể yếu là khóa chính độc lập.",
+    "Quên rằng thực thể yếu luôn có tham gia toàn phần (nét đôi) vào mối liên kết định danh với thực thể chủ."
+  ],
+  "quickRevision": {
+    "definition": "ER gồm thực thể mạnh/yếu, thuộc tính đơn/phức hợp/đa trị/suy diễn và liên kết 1-1, 1-n, m-n.",
+    "formulas": [
+      {
+        "label": "Ký hiệu (min, max)",
+        "latex": "(0, 1),\\ (1, 1),\\ (0, n),\\ (1, n)"
+      }
+    ],
+    "algorithmSteps": [],
+    "keyTips": [
+      "Thực thể yếu luôn tham gia toàn phần vào liên kết xác định.",
+      "Thuộc tính của liên kết m-n không thể gộp vào một bên thực thể."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-it3090-06",
+      "title": "06_entity_relationship_model.pdf",
+      "pages": [
+        8,
+        10,
+        11,
+        14,
+        15,
+        17
+      ],
+      "contentType": "slide_course",
+      "note": "Thực thể, thuộc tính (đơn, đa trị, dẫn xuất), khóa và các kiểu liên kết 1-1/1-n/n-m/đệ quy."
+    },
+    {
+      "materialId": "slide-khang-c12",
+      "title": "Co so du lieu C1-2.pdf",
+      "pages": [
+        52,
+        54,
+        57,
+        58,
+        59
+      ],
+      "contentType": "slide_course",
+      "note": "Mô hình thực thể liên kết ER theo slide thầy Khang."
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch12-er-to-relational"
+  ],
+  "relatedQuestionIds": [
+    "final-syn-short-01"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu 06_entity_relationship_model.pdf."
+  }
+}

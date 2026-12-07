@@ -1,0 +1,2220 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Phần 1 — DDL",
+    "points": 1.0,
+    "title": "1 — Tạo CSDL Quản lý chuyến bay (4 bảng)",
+    "prompt": "Tạo 4 bảng `NHANVIEN`, `MAYBAY`, `CHUYENBAY`, `CHITIETCHUYENBAY` với đầy đủ khóa chính và khóa ngoại.",
+    "datasetId": "ck20211-01-empty",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE NHANVIEN (\n  MaNV VARCHAR(10) NOT NULL, HoTen VARCHAR(50) NOT NULL, NhiemVu VARCHAR(30) NOT NULL, Luong_Gio INT NOT NULL,\n  CONSTRAINT pk_nv211 PRIMARY KEY (MaNV)\n);\nCREATE TABLE MAYBAY (\n  MaMB VARCHAR(10) NOT NULL, TenMB VARCHAR(50) NOT NULL, SoKhach INT NOT NULL,\n  CONSTRAINT pk_mb211 PRIMARY KEY (MaMB)\n);\nCREATE TABLE CHUYENBAY (\n  MaCB VARCHAR(10) NOT NULL, MaMB VARCHAR(10) NOT NULL, NoiXP VARCHAR(50) NOT NULL, NoiDen VARCHAR(50) NOT NULL,\n  SoKhach INT NOT NULL, NgayBay DATE NOT NULL, SoGioBay DOUBLE NOT NULL,\n  CONSTRAINT pk_cb211 PRIMARY KEY (MaCB),\n  CONSTRAINT fk_cb211_mb FOREIGN KEY (MaMB) REFERENCES MAYBAY(MaMB)\n);\nCREATE TABLE CHITIETCHUYENBAY (\n  MaCB VARCHAR(10) NOT NULL, MaNV VARCHAR(10) NOT NULL,\n  CONSTRAINT pk_ctcb211 PRIMARY KEY (MaCB, MaNV),\n  CONSTRAINT fk_ctcb211_cb FOREIGN KEY (MaCB) REFERENCES CHUYENBAY(MaCB),\n  CONSTRAINT fk_ctcb211_nv FOREIGN KEY (MaNV) REFERENCES NHANVIEN(MaNV)\n);",
+    "testCaseIds": [
+      "tc-ck20211-01-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q1-r1",
+        "criterion": "Tạo NHANVIEN, MAYBAY trước; CHUYENBAY và CHITIETCHUYENBAY sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "1",
+      "isSynthetic": false,
+      "note": "90 phút. Sinh viên không sử dụng tài liệu.",
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` với PK đơn/kép và 3 FK.",
+      "level2": "Tạo bảng cha trước bảng con.",
+      "solution": "Tạo 4 bảng theo thứ tự FK."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 4 bảng có PK kép ở bảng nối.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `NHANVIEN` và `MAYBAY`.",
+        "Tạo `CHUYENBAY` (FK -> `MAYBAY`) và `CHITIETCHUYENBAY` (PK kép + 2 FK)."
+      ],
+      "commonMistakes": [
+        "Đặt sai thứ tự tạo bảng gây lỗi FK."
+      ],
+      "lookupKeywords": [
+        "create-table",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MaNV"
+          ],
+          "columns": [
+            {
+              "name": "MaNV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "HoTen",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NhiemVu",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "Luong_Gio",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MAYBAY",
+          "pk": [
+            "MaMB"
+          ],
+          "columns": [
+            {
+              "name": "MaMB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TenMB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SoKhach",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CHUYENBAY",
+          "pk": [
+            "MaCB"
+          ],
+          "columns": [
+            {
+              "name": "MaCB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MaMB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NoiXP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NoiDen",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SoKhach",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "NgayBay",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "SoGioBay",
+              "compatTypes": [
+                "double",
+                "float",
+                "decimal"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaMB",
+              "refTable": "MAYBAY",
+              "refColumn": "MaMB"
+            }
+          ]
+        },
+        {
+          "name": "CHITIETCHUYENBAY",
+          "pk": [
+            "MaCB",
+            "MaNV"
+          ],
+          "columns": [
+            {
+              "name": "MaCB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MaNV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaCB",
+              "refTable": "CHUYENBAY",
+              "refColumn": "MaCB"
+            },
+            {
+              "column": "MaNV",
+              "refTable": "NHANVIEN",
+              "refColumn": "MaNV"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q2-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.3,
+    "title": "2.1 — Chuyến bay: Nơi XP khác Nơi đến",
+    "prompt": "Bảng `CHUYENBAY`: Nơi xuất phát (`NoiXP`) phải khác Nơi đến (`NoiDen`).",
+    "datasetId": "ck20211-01-full",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE CHUYENBAY ADD CONSTRAINT chk_cb_noixp_noiden CHECK (NoiXP <> NoiDen);",
+    "testCaseIds": [
+      "tc-ck20211-01-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q2-1-r1",
+        "criterion": "CHECK (NoiXP <> NoiDen)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "2.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `ALTER TABLE CHUYENBAY ADD CONSTRAINT ... CHECK (NoiXP <> NoiDen)`.",
+      "level2": "So sánh khác nhau `<>` hoặc `!=`.",
+      "solution": "CHECK (NoiXP <> NoiDen)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc so sánh hai cột trên cùng dòng.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE CHUYENBAY`.",
+        "Thêm `CHECK (NoiXP <> NoiDen)`."
+      ],
+      "commonMistakes": [
+        "So sánh nhầm dấu `=`."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "CHUYENBAY",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "NoiXP != NoiDen hợp lệ",
+          "sql": "INSERT INTO CHUYENBAY VALUES ('C9','BL750','Hà Nội','Đà Nẵng',350,'2021-10-10',2);",
+          "expectSuccess": true
+        },
+        {
+          "label": "NoiXP = NoiDen bị chặn",
+          "sql": "INSERT INTO CHUYENBAY VALUES ('C8','BL750','Hà Nội','Hà Nội',350,'2021-10-10',2);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q2-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.3,
+    "title": "2.2 — Máy bay: Số khách tối đa >= 350",
+    "prompt": "Bảng `MAYBAY`: số khách tối đa của máy bay (`SoKhach`) `>= 350`.",
+    "datasetId": "ck20211-01-schema-only",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE MAYBAY ADD CONSTRAINT chk_mb_sokhach CHECK (SoKhach >= 350);",
+    "testCaseIds": [
+      "tc-ck20211-01-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q2-2-r1",
+        "criterion": "CHECK (SoKhach >= 350)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "2.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `ALTER TABLE MAYBAY ADD CONSTRAINT ... CHECK (SoKhach >= 350)`.",
+      "level2": "Dùng `>= 350`.",
+      "solution": "CHECK (SoKhach >= 350)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc ngưỡng dưới bằng `CHECK`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK (SoKhach >= 350)` trên `MAYBAY`."
+      ],
+      "commonMistakes": [
+        "Dùng `> 350` làm loại mất giá trị 350."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "MAYBAY",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "SoKhach = 350 hợp lệ",
+          "sql": "INSERT INTO MAYBAY VALUES ('M1','Airbus',350);",
+          "expectSuccess": true
+        },
+        {
+          "label": "SoKhach = 349 bị chặn",
+          "sql": "INSERT INTO MAYBAY VALUES ('M2','Airbus',349);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q2-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.4,
+    "title": "2.3 — Nhân viên: Nhiệm vụ và Lương giờ >= 100",
+    "prompt": "Bảng `NHANVIEN`: `NhiemVu` là `'Cơ trưởng'`, `'Phó cơ trưởng'`, `'Tiếp viên'`; `Luong_Gio >= 100`.",
+    "datasetId": "ck20211-01-schema-only",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE NHANVIEN ADD CONSTRAINT chk_nv_nv_luong CHECK (NhiemVu IN ('Cơ trưởng', 'Phó cơ trưởng', 'Tiếp viên') AND Luong_Gio >= 100);",
+    "testCaseIds": [
+      "tc-ck20211-01-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q2-3-r1",
+        "criterion": "CHECK NhiemVu IN (...) AND Luong_Gio >= 100."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "2.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `IN (...)` và `>= 100` trong `CHECK`.",
+      "level2": "Nhớ viết đúng tiếng Việt có dấu.",
+      "solution": "CHECK (NhiemVu IN ('Cơ trưởng', 'Phó cơ trưởng', 'Tiếp viên') AND Luong_Gio >= 100)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Kết hợp danh sách giá trị `IN` và ngưỡng số trong `CHECK`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK` kiểm tra `NhiemVu IN (...)` và `Luong_Gio >= 100`."
+      ],
+      "commonMistakes": [
+        "Thiếu dấu tiếng Việt hoặc dùng `> 100`."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "NHANVIEN",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Hợp lệ",
+          "sql": "INSERT INTO NHANVIEN VALUES ('N1','An','Cơ trưởng',100);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Sai nhiệm vụ bị chặn",
+          "sql": "INSERT INTO NHANVIEN VALUES ('N2','Binh','Kỹ sư',150);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        },
+        {
+          "label": "Lương < 100 bị chặn",
+          "sql": "INSERT INTO NHANVIEN VALUES ('N3','Cuong','Tiếp viên',99);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into",
+      "foreign-key"
+    ],
+    "section": "Phần 3 — DML",
+    "points": 2.0,
+    "title": "3 — Nhập dữ liệu vào 4 bảng",
+    "prompt": "Nhập dữ liệu cho 4 bảng `NHANVIEN`, `MAYBAY`, `CHUYENBAY`, `CHITIETCHUYENBAY` theo trang 2 (ít nhất 1 bản ghi hợp lệ mỗi bảng).",
+    "datasetId": "ck20211-01-schema-only",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO NHANVIEN VALUES ('NV0001', 'Hoàng Long', 'Cơ trưởng', 150);\nINSERT INTO MAYBAY VALUES ('BL750', 'Airbus A320', 450);\nINSERT INTO CHUYENBAY VALUES ('CB0001', 'BL750', 'TP HCM', 'HÀ NỘI', 340, '2021-10-10', 5.5);\nINSERT INTO CHITIETCHUYENBAY VALUES ('CB0001', 'NV0001');",
+    "testCaseIds": [
+      "tc-ck20211-01-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q3-r1",
+        "criterion": "Chèn NHANVIEN, MAYBAY trước; CHUYENBAY và CHITIETCHUYENBAY sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn bảng cha trước bảng con.",
+      "level2": "Định dạng ngày `'YYYY-MM-DD'`.",
+      "solution": "Chèn 4 bảng theo thứ tự FK."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập dữ liệu tuân thủ PK/FK.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn `NHANVIEN`, `MAYBAY`.",
+        "Chèn `CHUYENBAY` rồi `CHITIETCHUYENBAY`."
+      ],
+      "commonMistakes": [
+        "Chèn sai thứ tự FK."
+      ],
+      "lookupKeywords": [
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MaNV"
+          ]
+        },
+        {
+          "name": "MAYBAY",
+          "pk": [
+            "MaMB"
+          ]
+        },
+        {
+          "name": "CHUYENBAY",
+          "pk": [
+            "MaCB"
+          ]
+        },
+        {
+          "name": "CHITIETCHUYENBAY",
+          "pk": [
+            "MaCB",
+            "MaNV"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q4-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "group-by",
+      "string-functions"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.1 — Cơ trưởng máy bay Airbus tháng 10/2021",
+    "prompt": "Đưa ra `MaNV`, `HoTen`, `NhiemVu`, `SoChuyenBay`, `TongSoKhach` của những `'Cơ trưởng'` điều hành máy bay có tên `'Airbus...'` có ngày bay trong tháng `10/2021`.",
+    "datasetId": "ck20211-01-full",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MaNV, nv.HoTen, nv.NhiemVu,\n       COUNT(cb.MaCB) AS SoChuyenBay,\n       SUM(cb.SoKhach) AS TongSoKhach\nFROM NHANVIEN nv\nJOIN CHITIETCHUYENBAY ct ON nv.MaNV = ct.MaNV\nJOIN CHUYENBAY cb ON ct.MaCB = cb.MaCB\nJOIN MAYBAY mb ON cb.MaMB = mb.MaMB\nWHERE nv.NhiemVu = 'Cơ trưởng'\n  AND mb.TenMB LIKE 'Airbus%'\n  AND YEAR(cb.NgayBay) = 2021 AND MONTH(cb.NgayBay) = 10\nGROUP BY nv.MaNV, nv.HoTen, nv.NhiemVu;",
+    "testCaseIds": [
+      "tc-ck20211-01-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q4-1-r1",
+        "criterion": "JOIN 4 bảng."
+      },
+      {
+        "id": "ck20211-01-q4-1-r2",
+        "criterion": "Lọc NhiemVu = 'Cơ trưởng', TenMB LIKE 'Airbus%', tháng 10/2021."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "4.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng + `LIKE 'Airbus%'` + `GROUP BY`.",
+      "level2": "Lọc `YEAR(NgayBay)=2021 AND MONTH(NgayBay)=10`.",
+      "solution": "GROUP BY `nv.MaNV, nv.HoTen, nv.NhiemVu` và đếm chuyến + tổng khách."
+    },
+    "openBookGuide": {
+      "patternSummary": "JOIN nhiều bảng kết hợp lọc chuỗi và tháng/năm.",
+      "patternIds": [
+        "inner-join",
+        "string-functions",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 4 bảng.",
+        "Lọc `Cơ trưởng`, `Airbus%`, tháng 10/2021.",
+        "Nhóm theo nhân viên."
+      ],
+      "commonMistakes": [
+        "Dùng `=` thay vì `LIKE 'Airbus%'`."
+      ],
+      "lookupKeywords": [
+        "like",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q4-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.2 — Máy bay có tiền công nhân viên nhiều nhất tháng 10,11/2021",
+    "prompt": "Đưa ra máy bay có số tiền công cho nhân viên nhiều nhất trong tháng `10, 11/2021`: `MaMB`, `TenMB`, `SoKhachChuan`, `TongSoNhanVienBay`, `SoKhachThucTe`, `TienCong` (`SoGioBay * Luong_Gio`). *(Hỗ trợ đồng hạng)*.",
+    "datasetId": "ck20211-01-full",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT mb.MaMB, mb.TenMB, mb.SoKhach AS SoKhachChuan,\n       COUNT(ct.MaNV) AS TongSoNhanVienBay,\n       SUM(cb.SoKhach) AS SoKhachThucTe,\n       SUM(cb.SoGioBay * nv.Luong_Gio) AS TienCong\nFROM MAYBAY mb\nJOIN CHUYENBAY cb ON mb.MaMB = cb.MaMB\nJOIN CHITIETCHUYENBAY ct ON cb.MaCB = ct.MaCB\nJOIN NHANVIEN nv ON ct.MaNV = nv.MaNV\nWHERE YEAR(cb.NgayBay) = 2021 AND MONTH(cb.NgayBay) IN (10, 11)\nGROUP BY mb.MaMB, mb.TenMB, mb.SoKhach\nHAVING SUM(cb.SoGioBay * nv.Luong_Gio) = (\n  SELECT MAX(t.TC) FROM (\n    SELECT SUM(cb2.SoGioBay * nv2.Luong_Gio) AS TC\n    FROM CHUYENBAY cb2\n    JOIN CHITIETCHUYENBAY ct2 ON cb2.MaCB = ct2.MaCB\n    JOIN NHANVIEN nv2 ON ct2.MaNV = nv2.MaNV\n    WHERE YEAR(cb2.NgayBay) = 2021 AND MONTH(cb2.NgayBay) IN (10, 11)\n    GROUP BY cb2.MaMB\n  ) t\n);",
+    "testCaseIds": [
+      "tc-ck20211-01-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q4-2-r1",
+        "criterion": "Lọc tháng IN (10, 11) năm 2021."
+      },
+      {
+        "id": "ck20211-01-q4-2-r2",
+        "criterion": "Dùng HAVING = (SELECT MAX(...)) để xử lý đồng hạng."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "4.2",
+      "isSynthetic": false,
+      "note": "Chú ý: nếu 1 máy bay có nhiều chuyến, SoKhachThucTe cần tính đúng hoặc không bị nhân bản khi JOIN chi tiết; trên dữ liệu gốc mỗi máy bay chỉ có 1 chuyến trong T10-11.",
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng và lọc `MONTH(NgayBay) IN (10, 11)`.",
+      "level2": "Dùng `HAVING` so sánh với `MAX` từ subquery.",
+      "solution": "Tính `SUM(cb.SoGioBay * nv.Luong_Gio)` theo `MaMB`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Top N đồng hạng theo tổng tiền công trên nhiều bảng.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 4 bảng.",
+        "Lọc tháng 10, 11 năm 2021.",
+        "Nhóm theo máy bay và lọc `HAVING = MAX`."
+      ],
+      "commonMistakes": [
+        "Quên lọc `YEAR(NgayBay) = 2021`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q4-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.3 — Nhân viên có số chuyến bay >= 3 năm 2021",
+    "prompt": "Đưa ra danh sách nhân viên có số chuyến bay `>= 3` trong năm `2021`: `MaNV`, `HoTen`, `SoChuyenBay`, `TongSoGioBay`, `TongTienCong`.",
+    "datasetId": "ck20211-01-full",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MaNV, nv.HoTen,\n       COUNT(cb.MaCB) AS SoChuyenBay,\n       SUM(cb.SoGioBay) AS TongSoGioBay,\n       SUM(cb.SoGioBay * nv.Luong_Gio) AS TongTienCong\nFROM NHANVIEN nv\nJOIN CHITIETCHUYENBAY ct ON nv.MaNV = ct.MaNV\nJOIN CHUYENBAY cb ON ct.MaCB = cb.MaCB\nWHERE YEAR(cb.NgayBay) = 2021\nGROUP BY nv.MaNV, nv.HoTen\nHAVING COUNT(cb.MaCB) >= 3;",
+    "testCaseIds": [
+      "tc-ck20211-01-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q4-3-r1",
+        "criterion": "Lọc YEAR(cb.NgayBay) = 2021."
+      },
+      {
+        "id": "ck20211-01-q4-3-r2",
+        "criterion": "HAVING COUNT(cb.MaCB) >= 3."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "4.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `NHANVIEN`, `CHITIETCHUYENBAY`, `CHUYENBAY`.",
+      "level2": "Dùng `HAVING COUNT(cb.MaCB) >= 3`.",
+      "solution": "Nhóm theo `nv.MaNV, nv.HoTen` và lọc `HAVING >= 3`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc nhóm theo số lượng bản ghi (`HAVING COUNT >= 3`).",
+      "patternIds": [
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc năm `2021`.",
+        "Nhóm và lọc `HAVING COUNT(cb.MaCB) >= 3`."
+      ],
+      "commonMistakes": [
+        "Đưa điều kiện `COUNT >= 3` vào `WHERE`."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q5-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "string-functions"
+    ],
+    "section": "Phần 5 — Stored Procedure",
+    "points": 1.0,
+    "title": "5.1 — Procedure SELECT máy bay Airbus",
+    "prompt": "Tạo Stored Procedure thực hiện `SELECT` các máy bay có tên `'Airbus...'` (`MaMB`, `TenMB`, `SoKhach`).",
+    "datasetId": "ck20211-01-full",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_select_airbus()\nBEGIN\n  SELECT MaMB, TenMB, SoKhach\n  FROM MAYBAY\n  WHERE TenMB LIKE 'Airbus%';\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-ck20211-01-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q5-1-r1",
+        "criterion": "Procedure không tham số."
+      },
+      {
+        "id": "ck20211-01-q5-1-r2",
+        "criterion": "SELECT từ MAYBAY WHERE TenMB LIKE 'Airbus%'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "5.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `DELIMITER // CREATE PROCEDURE ...() BEGIN SELECT ... END // DELIMITER ;`.",
+      "level2": "Lọc `TenMB LIKE 'Airbus%'`.",
+      "solution": "Procedure trả về bảng `MAYBAY` có `TenMB LIKE 'Airbus%'`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure không tham số trả kết quả SELECT.",
+      "patternIds": [
+        "stored-procedure",
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Khai báo `CREATE PROCEDURE ...()`.",
+        "Viết `SELECT ... FROM MAYBAY WHERE TenMB LIKE 'Airbus%'`."
+      ],
+      "commonMistakes": [
+        "Quên `DELIMITER //`."
+      ],
+      "lookupKeywords": [
+        "stored-procedure"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi procedure",
+          "callArgsSql": [],
+          "expectedResultSetSql": "SELECT MaMB, TenMB, SoKhach FROM MAYBAY WHERE TenMB LIKE 'Airbus%';"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q5-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "insert-into"
+    ],
+    "section": "Phần 5 — Stored Procedure",
+    "points": 1.0,
+    "title": "5.2 — Procedure INSERT máy bay VN12345",
+    "prompt": "Tạo Stored Procedure thực hiện `INSERT` bảng `MAYBAY` với dữ liệu: `('VN12345', 'Vins 1236', 450)`.",
+    "datasetId": "ck20211-01-full",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_insert_maybay()\nBEGIN\n  INSERT INTO MAYBAY (MaMB, TenMB, SoKhach) VALUES ('VN12345', 'Vins 1236', 450);\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-ck20211-01-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q5-2-r1",
+        "criterion": "INSERT INTO MAYBAY VALUES ('VN12345', 'Vins 1236', 450)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "5.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Đặt câu lệnh `INSERT INTO MAYBAY ...` bên trong `BEGIN ... END`.",
+      "level2": "Kiểm tra đúng mã `'VN12345'`, tên `'Vins 1236'`, số khách `450`.",
+      "solution": "Procedure thực hiện `INSERT INTO MAYBAY`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure thực hiện thao tác DML `INSERT`.",
+      "patternIds": [
+        "stored-procedure",
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Tạo Procedure không tham số.",
+        "Viết `INSERT INTO MAYBAY VALUES ('VN12345', 'Vins 1236', 450)`."
+      ],
+      "commonMistakes": [
+        "Sai tên hoặc mã máy bay."
+      ],
+      "lookupKeywords": [
+        "stored-procedure",
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 0,
+      "invocations": [
+        {
+          "label": "Kiểm tra bản ghi VN12345 sau khi CALL",
+          "callArgsSql": [],
+          "verifyDataSql": "SELECT MaMB, TenMB, SoKhach FROM MAYBAY WHERE MaMB = 'VN12345';",
+          "expectedDataSql": "SELECT 'VN12345' AS MaMB, 'Vins 1236' AS TenMB, 450 AS SoKhach;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-01-q5-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "inner-join"
+    ],
+    "section": "Phần 5 — Stored Procedure",
+    "points": 1.0,
+    "title": "5.3 — Procedure thông tin phi hành đoàn máy bay Airbus",
+    "prompt": "Tạo Stored Procedure `SELECT` thông tin về máy bay `'Airbus...'` cùng danh sách phi hành đoàn (`MaNV`, `HoTen`, `NhiemVu`, `SoGioBay`, `TienCong`).",
+    "datasetId": "ck20211-01-full",
+    "datasetName": "QLChuyenBay_20211_De01",
+    "questionDelimiterIndex": 11,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_airbus_crew()\nBEGIN\n  SELECT nv.MaNV, nv.HoTen, nv.NhiemVu, cb.SoGioBay,\n         (cb.SoGioBay * nv.Luong_Gio) AS TienCong\n  FROM MAYBAY mb\n  JOIN CHUYENBAY cb ON mb.MaMB = cb.MaMB\n  JOIN CHITIETCHUYENBAY ct ON cb.MaCB = ct.MaCB\n  JOIN NHANVIEN nv ON ct.MaNV = nv.MaNV\n  WHERE mb.TenMB LIKE 'Airbus%';\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-ck20211-01-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-01-q5-3-r1",
+        "criterion": "JOIN 4 bảng, lọc TenMB LIKE 'Airbus%', tính TienCong = SoGioBay * Luong_Gio."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 01: Quản lý chuyến bay)",
+      "year": "2021",
+      "shift": "20211-De01",
+      "questionNumber": "5.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng bên trong Stored Procedure.",
+      "level2": "Tính `cb.SoGioBay * nv.Luong_Gio AS TienCong`.",
+      "solution": "Lọc `mb.TenMB LIKE 'Airbus%'` và trả về 5 cột phi hành đoàn."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure truy vấn JOIN nhiều bảng.",
+      "patternIds": [
+        "stored-procedure",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Tạo Procedure.",
+        "JOIN `MAYBAY`, `CHUYENBAY`, `CHITIETCHUYENBAY`, `NHANVIEN`.",
+        "Lọc `TenMB LIKE 'Airbus%'`."
+      ],
+      "commonMistakes": [
+        "Thiếu cột `TienCong` hoặc quên `LIKE 'Airbus%'`."
+      ],
+      "lookupKeywords": [
+        "stored-procedure",
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi procedure",
+          "callArgsSql": [],
+          "expectedResultSetSql": "SELECT nv.MaNV, nv.HoTen, nv.NhiemVu, cb.SoGioBay, (cb.SoGioBay * nv.Luong_Gio) AS TienCong FROM MAYBAY mb JOIN CHUYENBAY cb ON mb.MaMB = cb.MaMB JOIN CHITIETCHUYENBAY ct ON cb.MaCB = ct.MaCB JOIN NHANVIEN nv ON ct.MaNV = nv.MaNV WHERE mb.TenMB LIKE 'Airbus%';"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Phần 1 — DDL",
+    "points": 1.0,
+    "title": "1 — Tạo CSDL Quản lý bán hàng (4 bảng)",
+    "prompt": "Tạo 4 bảng `DAILY`, `SANPHAM`, `HOADONXUAT`, `CHITIETHDXUAT` với đầy đủ khóa chính và khóa ngoại.",
+    "datasetId": "ck20211-02-empty",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE DAILY (\n  MaDL VARCHAR(10) NOT NULL, TenDL VARCHAR(50) NOT NULL, DiaChi VARCHAR(80) NOT NULL,\n  DienThoai VARCHAR(15) NOT NULL, Email VARCHAR(50) NOT NULL,\n  CONSTRAINT pk_dl211 PRIMARY KEY (MaDL)\n);\nCREATE TABLE SANPHAM (\n  MaSP VARCHAR(10) NOT NULL, TenSP VARCHAR(80) NOT NULL, DonGia DOUBLE NOT NULL,\n  CONSTRAINT pk_sp211 PRIMARY KEY (MaSP)\n);\nCREATE TABLE HOADONXUAT (\n  MaHD VARCHAR(10) NOT NULL, MaDL VARCHAR(10) NOT NULL, NgayLapHD DATE NOT NULL, SoTienTT DOUBLE NOT NULL,\n  CONSTRAINT pk_hdx211 PRIMARY KEY (MaHD),\n  CONSTRAINT fk_hdx211_dl FOREIGN KEY (MaDL) REFERENCES DAILY(MaDL)\n);\nCREATE TABLE CHITIETHDXUAT (\n  MaHD VARCHAR(10) NOT NULL, MaSP VARCHAR(10) NOT NULL, SoLuong INT NOT NULL,\n  CONSTRAINT pk_cthdx211 PRIMARY KEY (MaHD, MaSP),\n  CONSTRAINT fk_cthdx211_hd FOREIGN KEY (MaHD) REFERENCES HOADONXUAT(MaHD),\n  CONSTRAINT fk_cthdx211_sp FOREIGN KEY (MaSP) REFERENCES SANPHAM(MaSP)\n);",
+    "testCaseIds": [
+      "tc-ck20211-02-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q1-r1",
+        "criterion": "Tạo DAILY, SANPHAM trước; HOADONXUAT và CHITIETHDXUAT sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "1",
+      "isSynthetic": false,
+      "note": "90 phút. Sinh viên không sử dụng tài liệu.",
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "Đủ PK đơn/kép và 3 FK.",
+      "solution": "Tạo 4 bảng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 4 bảng bán hàng.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `DAILY` và `SANPHAM`.",
+        "Tạo `HOADONXUAT` và `CHITIETHDXUAT`."
+      ],
+      "commonMistakes": [
+        "Đặt sai thứ tự bảng gây lỗi FK."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "DAILY",
+          "pk": [
+            "MaDL"
+          ],
+          "columns": [
+            {
+              "name": "MaDL",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TenDL",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "DiaChi",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "DienThoai",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "Email",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SANPHAM",
+          "pk": [
+            "MaSP"
+          ],
+          "columns": [
+            {
+              "name": "MaSP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TenSP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "DonGia",
+              "compatTypes": [
+                "double",
+                "float",
+                "decimal",
+                "int"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HOADONXUAT",
+          "pk": [
+            "MaHD"
+          ],
+          "columns": [
+            {
+              "name": "MaHD",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MaDL",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NgayLapHD",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "SoTienTT",
+              "compatTypes": [
+                "double",
+                "float",
+                "decimal",
+                "int"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaDL",
+              "refTable": "DAILY",
+              "refColumn": "MaDL"
+            }
+          ]
+        },
+        {
+          "name": "CHITIETHDXUAT",
+          "pk": [
+            "MaHD",
+            "MaSP"
+          ],
+          "columns": [
+            {
+              "name": "MaHD",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MaSP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SoLuong",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaHD",
+              "refTable": "HOADONXUAT",
+              "refColumn": "MaHD"
+            },
+            {
+              "column": "MaSP",
+              "refTable": "SANPHAM",
+              "refColumn": "MaSP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q2-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "string-functions"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.3,
+    "title": "2.1 — Đại lý: Email có dạng *@gmail.com",
+    "prompt": "Bảng `DAILY`: `Email` phải có đuôi `@gmail.com`.",
+    "datasetId": "ck20211-02-schema-only",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE DAILY ADD CONSTRAINT chk_dl_email CHECK (Email LIKE '%@gmail.com');",
+    "testCaseIds": [
+      "tc-ck20211-02-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q2-1-r1",
+        "criterion": "CHECK (Email LIKE '%@gmail.com')."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "2.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `LIKE '%@gmail.com'` trong `CHECK`.",
+      "level2": "Không dùng `*@gmail.com` (ký tự đại diện trong SQL là `%`).",
+      "solution": "CHECK (Email LIKE '%@gmail.com')."
+    },
+    "openBookGuide": {
+      "patternSummary": "Kiểm tra hậu tố chuỗi trong `CHECK` bằng `LIKE`.",
+      "patternIds": [
+        "check-constraint",
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE DAILY ADD CONSTRAINT`.",
+        "Viết `CHECK (Email LIKE '%@gmail.com')`."
+      ],
+      "commonMistakes": [
+        "Dùng dấu `*` thay vì `%`."
+      ],
+      "lookupKeywords": [
+        "check-constraint",
+        "like"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "DAILY",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Email @gmail.com hợp lệ",
+          "sql": "INSERT INTO DAILY VALUES ('D1','A','HN','091','a@gmail.com');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Email @yahoo.com bị chặn",
+          "sql": "INSERT INTO DAILY VALUES ('D2','B','HN','092','b@yahoo.com');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q2-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.3,
+    "title": "2.2 — Sản phẩm: Đơn giá từ 300 đến 2500",
+    "prompt": "Bảng `SANPHAM`: `DonGia` từ `300` đến `2500`.",
+    "datasetId": "ck20211-02-schema-only",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE SANPHAM ADD CONSTRAINT chk_sp_dongia CHECK (DonGia BETWEEN 300 AND 2500);",
+    "testCaseIds": [
+      "tc-ck20211-02-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q2-2-r1",
+        "criterion": "CHECK (DonGia BETWEEN 300 AND 2500)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "2.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BETWEEN 300 AND 2500`.",
+      "level2": "Biên 300 và 2500 hợp lệ.",
+      "solution": "CHECK (DonGia BETWEEN 300 AND 2500)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc khoảng giá trị đóng `[300, 2500]`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK (DonGia BETWEEN 300 AND 2500)` trên `SANPHAM`."
+      ],
+      "commonMistakes": [
+        "Dùng `<` hoặc `>` làm mất biên."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "SANPHAM",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Biên 300 và 2500 hợp lệ",
+          "sql": "INSERT INTO SANPHAM VALUES ('S1','A',300),('S2','B',2500);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Ngoài biên 299 bị chặn",
+          "sql": "INSERT INTO SANPHAM VALUES ('S3','C',299);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q2-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.4,
+    "title": "2.3 — Chi tiết HDX: Số lượng từ 2 đến 15",
+    "prompt": "Bảng `CHITIETHDXUAT`: `SoLuong` từ `2` đến `15`.",
+    "datasetId": "ck20211-02-full",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE CHITIETHDXUAT ADD CONSTRAINT chk_cthdx_sl CHECK (SoLuong BETWEEN 2 AND 15);",
+    "testCaseIds": [
+      "tc-ck20211-02-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q2-3-r1",
+        "criterion": "CHECK (SoLuong BETWEEN 2 AND 15)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "2.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BETWEEN 2 AND 15`.",
+      "level2": "Biên 2 và 15 hợp lệ.",
+      "solution": "CHECK (SoLuong BETWEEN 2 AND 15)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc khoảng giá trị đóng `[2, 15]`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK (SoLuong BETWEEN 2 AND 15)` trên `CHITIETHDXUAT`."
+      ],
+      "commonMistakes": [
+        "Sai tên cột `SoLuong`."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "CHITIETHDXUAT",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "SoLuong = 2 hợp lệ",
+          "sql": "INSERT INTO CHITIETHDXUAT VALUES ('HD0008','SM3016',2);",
+          "expectSuccess": true
+        },
+        {
+          "label": "SoLuong = 1 bị chặn",
+          "sql": "INSERT INTO CHITIETHDXUAT VALUES ('HD0008','TA02N1',1);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into"
+    ],
+    "section": "Phần 3 — DML",
+    "points": 2.5,
+    "title": "3 — Nhập dữ liệu vào 4 bảng",
+    "prompt": "Nhập dữ liệu vào 4 bảng `DAILY`, `SANPHAM`, `HOADONXUAT`, `CHITIETHDXUAT` theo trang 4 (ít nhất 1 bản ghi hợp lệ mỗi bảng).",
+    "datasetId": "ck20211-02-schema-only",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO DAILY VALUES ('DL0001', 'CAFE HOANGNAM', '123, Hoàn Kiếm', '0914556677', 'namhv@gmail.com');\nINSERT INTO SANPHAM VALUES ('BMM018', 'Máy pha Cafe viên nén Hafele HE', 2445);\nINSERT INTO HOADONXUAT VALUES ('HD0001', 'DL0001', '2021-10-11', 12340);\nINSERT INTO CHITIETHDXUAT VALUES ('HD0001', 'BMM018', 3);",
+    "testCaseIds": [
+      "tc-ck20211-02-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q3-r1",
+        "criterion": "Chèn DAILY, SANPHAM trước; HOADONXUAT và CHITIETHDXUAT sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn bảng cha trước bảng con.",
+      "level2": "Định dạng ngày `'YYYY-MM-DD'`.",
+      "solution": "Chèn 4 bảng theo thứ tự FK."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập dữ liệu tuân thủ PK/FK.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn `DAILY`, `SANPHAM`.",
+        "Chèn `HOADONXUAT`, `CHITIETHDXUAT`."
+      ],
+      "commonMistakes": [
+        "Chèn sai thứ tự FK."
+      ],
+      "lookupKeywords": [
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "DAILY",
+          "pk": [
+            "MaDL"
+          ]
+        },
+        {
+          "name": "SANPHAM",
+          "pk": [
+            "MaSP"
+          ]
+        },
+        {
+          "name": "HOADONXUAT",
+          "pk": [
+            "MaHD"
+          ]
+        },
+        {
+          "name": "CHITIETHDXUAT",
+          "pk": [
+            "MaHD",
+            "MaSP"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q4-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "group-by",
+      "string-functions"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.15,
+    "title": "4.1 — Đại lý Hà Nội/TP HCM tháng 10,11/2021",
+    "prompt": "Đưa ra `MaDL`, `TenDL`, `SoHoaDon`, `TongTienPhaiThanhToan` của các đại lý có địa chỉ ở `Hà Nội` hoặc `TP HCM` trong tháng `10, 11/2021`.",
+    "datasetId": "ck20211-02-full",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT dl.MaDL, dl.TenDL, COUNT(hd.MaHD) AS SoHoaDon, SUM(hd.SoTienTT) AS TongTienPhaiThanhToan\nFROM DAILY dl\nJOIN HOADONXUAT hd ON dl.MaDL = hd.MaDL\nWHERE (dl.DiaChi LIKE '%Hà Nội%' OR dl.DiaChi LIKE '%TP HCM%')\n  AND YEAR(hd.NgayLapHD) = 2021 AND MONTH(hd.NgayLapHD) IN (10, 11)\nGROUP BY dl.MaDL, dl.TenDL;",
+    "testCaseIds": [
+      "tc-ck20211-02-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q4-1-r1",
+        "criterion": "Dùng LIKE '%Hà Nội%' OR LIKE '%TP HCM%' vì DiaChi chứa địa chỉ đầy đủ."
+      },
+      {
+        "id": "ck20211-02-q4-1-r2",
+        "criterion": "Lọc tháng 10, 11 năm 2021."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "4.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `DAILY` và `HOADONXUAT`, lọc `DiaChi LIKE ...` và tháng 10,11/2021.",
+      "level2": "Nhóm theo đại lý.",
+      "solution": "GROUP BY `dl.MaDL, dl.TenDL`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc chuỗi con trong địa chỉ bằng `LIKE '%...%'` kết hợp `GROUP BY`.",
+      "patternIds": [
+        "inner-join",
+        "string-functions",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `DAILY` và `HOADONXUAT`.",
+        "Lọc `DiaChi LIKE '%Hà Nội%' OR DiaChi LIKE '%TP HCM%'`.",
+        "Lọc tháng 10, 11/2021 và `GROUP BY`."
+      ],
+      "commonMistakes": [
+        "Dùng `dl.DiaChi = 'Hà Nội'` sẽ rỗng vì cột lưu số nhà + đường."
+      ],
+      "lookupKeywords": [
+        "like",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q4-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.15,
+    "title": "4.2 — Sản phẩm bán thu tiền cao nhất năm 2021",
+    "prompt": "Đưa ra sản phẩm bán thu được số tiền cao nhất năm `2021`: `MaSP`, `TenSP`, `SoLuong`, `ThanhTien` (`SUM(SoLuong) * DonGia`). *(Hỗ trợ đồng hạng)*.",
+    "datasetId": "ck20211-02-full",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT sp.MaSP, sp.TenSP, SUM(ct.SoLuong) AS SoLuong,\n       SUM(ct.SoLuong * sp.DonGia) AS ThanhTien\nFROM SANPHAM sp\nJOIN CHITIETHDXUAT ct ON sp.MaSP = ct.MaSP\nJOIN HOADONXUAT hd ON ct.MaHD = hd.MaHD\nWHERE YEAR(hd.NgayLapHD) = 2021\nGROUP BY sp.MaSP, sp.TenSP\nHAVING SUM(ct.SoLuong * sp.DonGia) = (\n  SELECT MAX(t.TT) FROM (\n    SELECT SUM(ct2.SoLuong * sp2.DonGia) AS TT\n    FROM SANPHAM sp2\n    JOIN CHITIETHDXUAT ct2 ON sp2.MaSP = ct2.MaSP\n    JOIN HOADONXUAT hd2 ON ct2.MaHD = hd2.MaHD\n    WHERE YEAR(hd2.NgayLapHD) = 2021\n    GROUP BY sp2.MaSP\n  ) t\n);",
+    "testCaseIds": [
+      "tc-ck20211-02-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q4-2-r1",
+        "criterion": "ThanhTien = SUM(ct.SoLuong * sp.DonGia)."
+      },
+      {
+        "id": "ck20211-02-q4-2-r2",
+        "criterion": "Dùng HAVING = (SELECT MAX(...))."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "4.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 3 bảng, lọc năm 2021, `GROUP BY sp.MaSP, sp.TenSP`.",
+      "level2": "Dùng `HAVING` so sánh với `MAX`.",
+      "solution": "Tính tổng số lượng và thành tiền theo `MaSP`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Top N đồng hạng theo doanh thu sản phẩm.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `SANPHAM`, `CHITIETHDXUAT`, `HOADONXUAT`.",
+        "Lọc `YEAR(NgayLapHD) = 2021`.",
+        "Lọc `HAVING = MAX`."
+      ],
+      "commonMistakes": [
+        "Quên lọc năm `2021`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q4-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.2,
+    "title": "4.3 — Đại lý có tổng số lượng sản phẩm >= 10 năm 2021",
+    "prompt": "Đưa ra danh sách đại lý có tổng số lượng sản phẩm đã mua `>= 10` trong năm `2021`: `MaDL`, `TenDL`, `TongSoSanPham`, `TongTienPhaiThanhToan`.",
+    "datasetId": "ck20211-02-full",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT dl.MaDL, dl.TenDL,\n       SUM(ct.SoLuong) AS TongSoSanPham,\n       SUM(ct.SoLuong * sp.DonGia) AS TongTienPhaiThanhToan\nFROM DAILY dl\nJOIN HOADONXUAT hd ON dl.MaDL = hd.MaDL\nJOIN CHITIETHDXUAT ct ON hd.MaHD = ct.MaHD\nJOIN SANPHAM sp ON ct.MaSP = sp.MaSP\nWHERE YEAR(hd.NgayLapHD) = 2021\nGROUP BY dl.MaDL, dl.TenDL\nHAVING SUM(ct.SoLuong) >= 10;",
+    "testCaseIds": [
+      "tc-ck20211-02-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q4-3-r1",
+        "criterion": "Lưu ý: không dùng SUM(hd.SoTienTT) khi đã JOIN CHITIETHDXUAT (sẽ bị nhân bản theo số dòng chi tiết); tính SUM(ct.SoLuong * sp.DonGia) hoặc tách subquery."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "4.3",
+      "isSynthetic": false,
+      "note": "Khi JOIN với CHITIETHDXUAT, dùng SUM(ct.SoLuong * sp.DonGia) để tránh lặp SoTienTT của HOADONXUAT.",
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng và lọc `HAVING SUM(ct.SoLuong) >= 10`.",
+      "level2": "Tránh nhân bản `hd.SoTienTT` khi JOIN chi tiết.",
+      "solution": "Nhóm theo `dl.MaDL, dl.TenDL` và lọc `HAVING SUM(ct.SoLuong) >= 10`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tránh nhân bản cột tổng ở bảng cha khi JOIN bảng chi tiết.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN `DAILY`, `HOADONXUAT`, `CHITIETHDXUAT`, `SANPHAM`.",
+        "Lọc năm 2021 và `HAVING SUM(ct.SoLuong) >= 10`."
+      ],
+      "commonMistakes": [
+        "Cộng `SUM(hd.SoTienTT)` sau khi JOIN `CHITIETHDXUAT` làm tổng tiền bị nhân lên nhiều lần."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q5-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "string-functions"
+    ],
+    "section": "Phần 5 — Stored Procedure",
+    "points": 0.65,
+    "title": "5.1 — Procedure SELECT sản phẩm '...pha Cafe...'",
+    "prompt": "Tạo Stored Procedure `SELECT` các sản phẩm có tên chứa `'pha Cafe'` (`MaSP`, `TenSP`, `DonGia`).",
+    "datasetId": "ck20211-02-full",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_select_pha_cafe()\nBEGIN\n  SELECT MaSP, TenSP, DonGia\n  FROM SANPHAM\n  WHERE TenSP LIKE '%pha Cafe%';\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-ck20211-02-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q5-1-r1",
+        "criterion": "WHERE TenSP LIKE '%pha Cafe%'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "5.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `LIKE '%pha Cafe%'` trong Stored Procedure.",
+      "level2": "Trả về `MaSP, TenSP, DonGia`.",
+      "solution": "Procedure lọc `TenSP LIKE '%pha Cafe%'`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure lọc chuỗi con bằng `LIKE`.",
+      "patternIds": [
+        "stored-procedure",
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Tạo Procedure không tham số.",
+        "Viết `SELECT MaSP, TenSP, DonGia FROM SANPHAM WHERE TenSP LIKE '%pha Cafe%'`."
+      ],
+      "commonMistakes": [
+        "Thiếu `%` ở đầu/cuối."
+      ],
+      "lookupKeywords": [
+        "stored-procedure",
+        "like"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi procedure",
+          "callArgsSql": [],
+          "expectedResultSetSql": "SELECT MaSP, TenSP, DonGia FROM SANPHAM WHERE TenSP LIKE '%pha Cafe%';"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q5-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "insert-into"
+    ],
+    "section": "Phần 5 — Stored Procedure",
+    "points": 0.65,
+    "title": "5.2 — Procedure INSERT đại lý DL0010",
+    "prompt": "Tạo Stored Procedure `INSERT` bảng `DAILY`: `('DL0010', 'Cafe HoaMai', 'hoamai@gmail.com', '0915227788', '123 -Đồ sơn -Hải phòng')`.",
+    "datasetId": "ck20211-02-no-dl0010",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_insert_daily()\nBEGIN\n  INSERT INTO DAILY (MaDL, TenDL, Email, DienThoai, DiaChi)\n  VALUES ('DL0010', 'Cafe HoaMai', 'hoamai@gmail.com', '0915227788', '123 -Đồ sơn -Hải phòng');\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-ck20211-02-no-dl0010"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q5-2-r1",
+        "criterion": "Chỉ định rõ danh sách cột khi INSERT vì thứ tự cột trong bảng là DiaChi, DienThoai, Email."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "5.2",
+      "isSynthetic": false,
+      "note": "Chấm trên dataset chưa có DL0010.",
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Ghi rõ tên cột `(MaDL, TenDL, Email, DienThoai, DiaChi)` trong `INSERT`.",
+      "level2": "Kiểm tra đúng thứ tự giá trị.",
+      "solution": "Procedure chèn `DL0010` vào `DAILY`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure `INSERT` chỉ định rõ danh sách cột.",
+      "patternIds": [
+        "stored-procedure",
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Tạo Procedure.",
+        "Viết `INSERT INTO DAILY (MaDL, TenDL, Email, DienThoai, DiaChi) VALUES (...)`."
+      ],
+      "commonMistakes": [
+        "Không ghi tên cột khiến `Email` và `DiaChi` bị đảo vị trí."
+      ],
+      "lookupKeywords": [
+        "stored-procedure",
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 0,
+      "invocations": [
+        {
+          "label": "Kiểm tra DL0010",
+          "callArgsSql": [],
+          "verifyDataSql": "SELECT MaDL, TenDL, Email, DienThoai FROM DAILY WHERE MaDL = 'DL0010';",
+          "expectedDataSql": "SELECT 'DL0010' AS MaDL, 'Cafe HoaMai' AS TenDL, 'hoamai@gmail.com' AS Email, '0915227788' AS DienThoai;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20211-02-q5-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "group-by"
+    ],
+    "section": "Phần 5 — Stored Procedure",
+    "points": 0.7,
+    "title": "5.3 — Procedure đại lý Hà Nội/TP HCM tháng 11/2021",
+    "prompt": "Tạo Stored Procedure `SELECT` thông tin đại lý có địa chỉ ở `Hà Nội` hoặc `TP HCM`: `MaDL`, `TenDL`, `TongSoLuong`, `TongTienPhaiThanhToan` của tháng `11` năm `2021`.",
+    "datasetId": "ck20211-02-full",
+    "datasetName": "QLBanHang_20211_De02",
+    "questionDelimiterIndex": 11,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_daily_t11_2021()\nBEGIN\n  SELECT dl.MaDL, dl.TenDL,\n         SUM(ct.SoLuong) AS TongSoLuong,\n         SUM(ct.SoLuong * sp.DonGia) AS TongTienPhaiThanhToan\n  FROM DAILY dl\n  JOIN HOADONXUAT hd ON dl.MaDL = hd.MaDL\n  JOIN CHITIETHDXUAT ct ON hd.MaHD = ct.MaHD\n  JOIN SANPHAM sp ON ct.MaSP = sp.MaSP\n  WHERE (dl.DiaChi LIKE '%Hà Nội%' OR dl.DiaChi LIKE '%TP HCM%')\n    AND YEAR(hd.NgayLapHD) = 2021 AND MONTH(hd.NgayLapHD) = 11\n  GROUP BY dl.MaDL, dl.TenDL;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-ck20211-02-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20211-02-q5-3-r1",
+        "criterion": "Lọc tháng 11 năm 2021 và địa chỉ Hà Nội hoặc TP HCM."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20211 (Đề 02: Quản lý bán hàng)",
+      "year": "2021",
+      "shift": "20211-De02",
+      "questionNumber": "5.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20211",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Kết hợp JOIN 4 bảng + lọc `DiaChi` + lọc tháng 11/2021 bên trong Procedure.",
+      "level2": "Nhóm theo `dl.MaDL, dl.TenDL`.",
+      "solution": "Procedure trả về tổng số lượng và tổng tiền tháng 11/2021."
+    },
+    "openBookGuide": {
+      "patternSummary": "Stored Procedure thống kê theo tháng và địa bàn.",
+      "patternIds": [
+        "stored-procedure",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Tạo Procedure.",
+        "JOIN 4 bảng, lọc `Hà Nội`/`TP HCM` và tháng 11/2021.",
+        "`GROUP BY dl.MaDL, dl.TenDL`."
+      ],
+      "commonMistakes": [
+        "Quên dấu ngoặc quanh `OR` ở điều kiện `DiaChi`."
+      ],
+      "lookupKeywords": [
+        "stored-procedure",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi procedure",
+          "callArgsSql": [],
+          "expectedResultSetSql": "SELECT dl.MaDL, dl.TenDL, SUM(ct.SoLuong) AS TongSoLuong, SUM(ct.SoLuong * sp.DonGia) AS TongTienPhaiThanhToan FROM DAILY dl JOIN HOADONXUAT hd ON dl.MaDL = hd.MaDL JOIN CHITIETHDXUAT ct ON hd.MaHD = ct.MaHD JOIN SANPHAM sp ON ct.MaSP = sp.MaSP WHERE (dl.DiaChi LIKE '%Hà Nội%' OR dl.DiaChi LIKE '%TP HCM%') AND YEAR(hd.NgayLapHD) = 2021 AND MONTH(hd.NgayLapHD) = 11 GROUP BY dl.MaDL, dl.TenDL;"
+        }
+      ]
+    }
+  }
+]

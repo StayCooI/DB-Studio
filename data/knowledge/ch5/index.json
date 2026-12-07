@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "ch5",
+  "chapterTitle": "Chương 5: Xử lý & Tối ưu hóa Truy vấn",
+  "topics": [
+    {
+      "topicId": "k-ch5-query-processing",
+      "file": "query-processing.json",
+      "order": 1,
+      "title": "Tổng quan Xử lý Truy vấn & Đánh giá Chi phí",
+      "examPriority": "core_exam",
+      "sectionGroup": "Xử lý Truy vấn"
+    },
+    {
+      "topicId": "k-ch5-ra-optimization",
+      "file": "ra-optimization.json",
+      "order": 2,
+      "title": "Biến đổi tương đương & Tối ưu Heuristic ĐSQH",
+      "examPriority": "core_exam",
+      "sectionGroup": "Tối ưu hóa Biểu thức ĐSQH"
+    },
+    {
+      "topicId": "k-ch5-join-cost-trees",
+      "file": "join-cost-trees.json",
+      "order": 3,
+      "title": "Cây truy vấn, Thứ tự Join & Ước lượng Kích thước / Chi phí",
+      "examPriority": "core_exam",
+      "sectionGroup": "Cây Truy vấn & Ước lượng Chi phí"
+    }
+  ]
+}
