@@ -13,6 +13,9 @@ from pathlib import Path
 import sys
 import unicodedata
 
+import zipfile
+import xml.etree.ElementTree as ET
+
 try:
     import fitz  # PyMuPDF
 except ImportError:
@@ -62,10 +65,8 @@ def classify_material(rel_nfc: str, ext: str) -> tuple[str, str]:
     lower = rel_nfc.lower()
     name = Path(rel_nfc).name.lower()
 
-    if ext in IMAGE_EXTS:
-        if "giữa kì" in name or "giua ki" in name:
-            return "image", "lab_midterm_image"
-        return "image", "lab_exam_image"
+    if "tài liệu trắc nghiệm tham khảo" in lower:
+        return "practice_mcq", "online_mcq_collection"
 
     if "slide lý thuyết" in lower:
         if "thầy khang" in lower:
@@ -73,12 +74,32 @@ def classify_material(rel_nfc: str, ext: str) -> tuple[str, str]:
         return "slide", "slide_it3090_hust"
 
     if "đề gki lý thuyết" in lower:
+        if ext in IMAGE_EXTS:
+            return "midterm_exam", "theory_midterm_image"
         return "midterm_exam", "theory_midterm"
 
     if "đề cuối kì lý thuyết" in lower:
+        if ext in IMAGE_EXTS:
+            return "final_exam", "theory_final_image"
         return "final_exam", "theory_final"
 
+    if ext in IMAGE_EXTS:
+        if "giữa kì" in name or "giua ki" in name:
+            return "image", "lab_midterm_image"
+        return "image", "lab_exam_image"
+
+    if "tài liệu lab/hướng dẫn thực hành" in lower:
+        return "lab", "lab_guide"
+
+    if "tài liệu lab/đáp án tham khảo" in lower:
+        return "lab_solution", "lab_reference_solution"
+
+    if "tài liệu lab/datasets" in lower or ext == ".bak":
+        return "dataset", "lab_database_backup"
+
     if "đề bài các buổi lab" in lower:
+        if name.startswith("it3090_lab"):
+            return "lab", "lab_slide"
         return "lab", "lab_exercise"
 
     if "đề thi cki lab" in lower:
@@ -86,7 +107,7 @@ def classify_material(rel_nfc: str, ext: str) -> tuple[str, str]:
             return "dataset", "lab_schema_dataset"
         if "giữa kì" in name or "giua ki" in name:
             return "midterm_exam", "lab_midterm"
-        if "thi thực hành" in name:
+        if "thi thực hành" in name or "exam_grade" in name:
             return "lab", "lab_final_exam"
         return "lab", "lab_other"
 
@@ -175,11 +196,44 @@ def format_size(size_bytes: int) -> str:
     return f"{size_bytes / (1024 * 1024):.2f} MB"
 
 
+def inspect_docx(path: Path) -> tuple[bool, int | None, str | None]:
+    try:
+        with zipfile.ZipFile(path, "r") as zf:
+            root = ET.fromstring(zf.read("word/document.xml"))
+            ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+            paras = [p for p in root.findall(".//w:p", ns) if any(t.text for t in p.findall(".//w:t", ns))]
+        return True, len(paras), None
+    except Exception as exc:
+        return False, None, f"{type(exc).__name__}: {exc}"
+
+
+def inspect_text_file(path: Path) -> tuple[bool, int | None, str | None]:
+    raw = path.read_bytes()
+    for enc in ("utf-8-sig", "utf-8", "cp1258", "latin-1"):
+        try:
+            txt = raw.decode(enc)
+            return True, len(txt.splitlines()), None
+        except UnicodeDecodeError:
+            continue
+    return False, None, "Unable to decode text file"
+
+
+def inspect_bak(path: Path) -> tuple[bool, str | None]:
+    header = path.read_bytes()[:4]
+    if header == b"TAPE":
+        return True, "SQL Server MTF backup (TAPE)"
+    return True, "Binary database backup"
+
+
 def scan_materials(materials_dir: Path, repo_root: Path) -> tuple[list[MaterialRecord], list[str]]:
     records: list[MaterialRecord] = []
     ignored_files: list[str] = []
 
-    all_paths = sorted(p for p in materials_dir.rglob("*") if p.is_file())
+    all_paths: list[Path] = []
+    for dirpath, _dirnames, filenames in os.walk(materials_dir, followlinks=True):
+        for fname in filenames:
+            all_paths.append(Path(dirpath) / fname)
+    all_paths.sort()
     for path in all_paths:
         rel_path = path.relative_to(repo_root).as_posix()
         rel_nfc = unicodedata.normalize("NFC", rel_path)
@@ -216,6 +270,21 @@ def scan_materials(materials_dir: Path, repo_root: Path) -> tuple[list[MaterialR
             readable, dims, error = inspect_image(path)
             media_type = "image_raster" if readable else "unreadable_image"
             status = "inventoried_needs_ocr" if readable else "unreadable"
+        elif ext == ".docx":
+            readable, para_cnt, error = inspect_docx(path)
+            media_type = "docx_text" if readable else "unreadable_docx"
+            dims = f"{para_cnt} paras" if para_cnt is not None else None
+            status = "inventoried_text_ready" if readable else "unreadable"
+        elif ext in {".sql", ".txt"}:
+            readable, line_cnt, error = inspect_text_file(path)
+            media_type = f"text_{ext.lstrip('.')}" if readable else "unreadable_text"
+            dims = f"{line_cnt} lines" if line_cnt is not None else None
+            status = "inventoried_text_ready" if readable else "unreadable"
+        elif ext == ".bak":
+            readable, bak_desc = inspect_bak(path)
+            media_type = "mssql_bak"
+            dims = bak_desc
+            status = "inventoried_pending_inspection"
         else:
             media_type = f"other_{ext.lstrip('.') or 'unknown'}"
             status = "inventoried_other"
@@ -375,8 +444,8 @@ def main() -> int:
     args = parser.parse_args()
 
     repo_root = Path.cwd()
-    materials_dir = (repo_root / args.materials_dir).resolve()
-    output_path = (repo_root / args.output).resolve()
+    materials_dir = Path(os.path.normpath(str(repo_root / args.materials_dir)))
+    output_path = Path(os.path.normpath(str(repo_root / args.output)))
 
     if not materials_dir.is_dir():
         print(f"ERROR: materials directory not found: {materials_dir}", file=sys.stderr)

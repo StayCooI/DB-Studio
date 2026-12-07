@@ -1,0 +1,208 @@
+[
+  {
+    "contextId": "ctx-20252-sc1",
+    "title": "Ngữ cảnh chung Đề 20252 (Câu 12–19): CSDL Nhóm Zalo",
+    "description": "Các bảng quản lý người dùng, nhóm Zalo, tham gia nhóm và bài đăng (thuộc tính gạch chân là khóa chính; in nghiêng là khóa ngoài).",
+    "schemaText": "- `NgườiDùng`($\\underline{\\text{MãND}}$, `HọTên`, `NămSinh`, `SốĐiệnThoại`)\n- `NhómZalo`($\\underline{\\text{MãNZ}}$, `TênNhóm`, `NgàyTạo`)\n- `ThamGia`($\\underline{\\textit{MãND}}$, $\\underline{\\textit{MãNZ}}$, `NgàyBắtĐầu`)\n- `BàiĐăng`($\\underline{\\text{MãBĐ}}$, *MãND*, `NộiDung`)",
+    "visualAssetIds": [],
+    "sourceMaterialIds": [
+      "exam-ck-20252"
+    ]
+  },
+  {
+    "contextId": "ctx-20251-sc1",
+    "title": "Ngữ cảnh chung Đề 20251 (Câu 1–7): CSDL Đào tạo Sinh viên",
+    "description": "Gạch chân là khóa chính; in nghiêng là khóa ngoài.",
+    "schemaText": "- `Khoa`($\\underline{\\text{MaKhoa}}$, `TenKhoa`)\n- `Lop`($\\underline{\\text{MaLop}}$, `TenLop`, *MaKhoa*)\n- `SinhVien`($\\underline{\\text{MaSV}}$, `HoTen`, `NgaySinh`, *MaLop*)\n- `DangKy`($\\underline{\\textit{MaSV}}$, $\\underline{\\text{MaMH}}$, $\\underline{\\text{HocKy}}$, $\\underline{\\text{NamHoc}}$, `Diem`)",
+    "visualAssetIds": [],
+    "sourceMaterialIds": [
+      "exam-ck-20251"
+    ]
+  },
+  {
+    "contextId": "ctx-20251-sc2",
+    "title": "Ngữ cảnh chung Đề 20251 (Câu 15–17): CSDL Nhân viên – Phòng ban",
+    "description": "Gạch chân là khóa chính; in nghiêng là khóa ngoài.",
+    "schemaText": "- `NhanVien`($\\underline{\\text{MaNV}}$, `TenNV`, `DiaChi`, `NamSinh`, *MaPhong*, *MaCV*)\n- `PhongBan`($\\underline{\\text{MaPhong}}$, `TenPhong`, `DiaChi`, `Tel`)\n- `CongViec`($\\underline{\\text{MaCV}}$, `TenCV`, `Cap`, `KinhPhi`)",
+    "visualAssetIds": [],
+    "sourceMaterialIds": [
+      "exam-ck-20251"
+    ]
+  },
+  {
+    "contextId": "ctx-sinhvien-lop-dangky-monhoc",
+    "title": "Ngữ cảnh chung CSDL Sinhvien – Lop – Dangky – Monhoc",
+    "description": "Lược đồ và 4 bảng dữ liệu dùng chung xuất hiện lặp lại trong các đề 20232, 20192, 20191.",
+    "schemaText": "- `Sinhvien`($\\underline{\\text{MaSV}}$, `HotenSV`, `Gioitinh`, `QueQuan`, *Malop*)\n- `Lop`($\\underline{\\text{Malop}}$, `Tenlop`, `Khoa`)\n- `Dangky`($\\underline{\\textit{MaSV}}$, $\\underline{\\textit{MaMH}}$, $\\underline{\\text{Hocky}}$, `Diem`)\n- `Monhoc`($\\underline{\\text{MaMH}}$, `TenMH`, `soTinChi`)",
+    "tableData": [
+      {
+        "name": "Sinhvien",
+        "columns": [
+          "MaSV",
+          "HotenSV",
+          "Gioi tinh",
+          "Quequan",
+          "Malop"
+        ],
+        "rows": [
+          [
+            "20110945",
+            "Hoang Van Hai",
+            "M",
+            "Ha Noi",
+            "TH02"
+          ],
+          [
+            "20111011",
+            "Do Duc Anh",
+            "M",
+            "Hai Phong",
+            "TH01"
+          ],
+          [
+            "20110949",
+            "Hoai An",
+            "F",
+            "Da Nang",
+            "TH01"
+          ],
+          [
+            "20111010",
+            "Nguyen Hoai",
+            "F",
+            "Ha Noi",
+            "NN01"
+          ]
+        ]
+      },
+      {
+        "name": "Lop",
+        "columns": [
+          "Malop",
+          "Tenlop",
+          "Khoa"
+        ],
+        "rows": [
+          [
+            "NN01",
+            "Ngoại ngữ - Anh 1",
+            55
+          ],
+          [
+            "TH02",
+            "Tin 2",
+            55
+          ],
+          [
+            "TH01",
+            "Tin 1",
+            56
+          ]
+        ]
+      },
+      {
+        "name": "Dangky",
+        "columns": [
+          "MaSV",
+          "MaMH",
+          "Hocky",
+          "Diem"
+        ],
+        "rows": [
+          [
+            "20110945",
+            "IT4322",
+            "20151",
+            9
+          ],
+          [
+            "20110945",
+            "TA0001",
+            "20152",
+            10
+          ],
+          [
+            "20110949",
+            "IT4321",
+            "20152",
+            8
+          ],
+          [
+            "20111010",
+            "TA0001",
+            "20151",
+            4
+          ],
+          [
+            "20111011",
+            "IT4322",
+            "20152",
+            null
+          ]
+        ]
+      },
+      {
+        "name": "Monhoc",
+        "columns": [
+          "MaMH",
+          "TenMH",
+          "SoTinChi"
+        ],
+        "rows": [
+          [
+            "TA0001",
+            "Tieng Anh",
+            4
+          ],
+          [
+            "IT4531",
+            "Toan roi rac",
+            3
+          ],
+          [
+            "IT4321",
+            "Co so du lieu",
+            3
+          ],
+          [
+            "IT4322",
+            "He phan tan",
+            2
+          ]
+        ]
+      }
+    ],
+    "visualAssetIds": [
+      "vis-tbl-sinhvien-dangky"
+    ],
+    "sourceMaterialIds": [
+      "exam-ck-20232",
+      "exam-ck-20192",
+      "exam-ck-20191"
+    ]
+  },
+  {
+    "contextId": "ctx-acc-object-permission",
+    "title": "Ngữ cảnh chung CSDL Acc – Object – Permission",
+    "description": "Lược đồ phân quyền tài khoản và đối tượng xuất hiện trong đề 20241, 20232, 20202, 20191.",
+    "schemaText": "- `Acc`($\\underline{\\text{AccID}}$, `Password`, *AccID_parent*)\n- `Object`($\\underline{\\text{ObjectID}}$, `name`, `type`, *AccID*)\n- `Permission`($\\underline{\\textit{AccID}}$, $\\underline{\\textit{ObjectID}}$, $\\underline{\\text{type}}$, `expired_date`)",
+    "visualAssetIds": [],
+    "sourceMaterialIds": [
+      "exam-ck-20241",
+      "exam-ck-20232",
+      "exam-ck-20202",
+      "exam-ck-20191"
+    ]
+  },
+  {
+    "contextId": "ctx-khachhang-nhachothue-hopdong",
+    "title": "Ngữ cảnh chung CSDL Kháchhàng – Nhàchothuê – Hợpđồng",
+    "description": "Lược đồ thuê nhà xuất hiện trong đề 20231 và 20192.",
+    "schemaText": "- `Kháchhàng`($\\underline{\\text{MãKH}}$, `Họtên`, `Sốđiệnthoại`, `Cơquan`)\n- `Nhàchothuê`($\\underline{\\text{MãN}}$, `Địachỉ`, `Giáthuê`, `Tênchủnhà`)\n- `Hợpđồng`($\\underline{\\textit{MãN}}$, $\\underline{\\textit{MãKH}}$, $\\underline{\\text{Ngàybắtđầu}}$, `Ngàykếtthúc`)",
+    "visualAssetIds": [],
+    "sourceMaterialIds": [
+      "exam-ck-20231",
+      "exam-ck-20192"
+    ]
+  }
+]

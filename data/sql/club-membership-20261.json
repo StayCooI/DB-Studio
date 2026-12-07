@@ -1,0 +1,1683 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "where",
+      "order-by"
+    ],
+    "section": "Exam 1 · Part A. Basic",
+    "points": 1,
+    "title": "Exam 1 · Q1 — Third-year students",
+    "prompt": "**Original (EN):** List all students in year 3, showing `student_id`, `full_name`, `faculty`. Sort by `full_name` ascending, then by `student_id` ascending.\n\n**Dịch (VI):** Liệt kê sinh viên năm 3 (`student_id, full_name, faculty`), sắp xếp theo `full_name` tăng dần, rồi `student_id` tăng dần.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT student_id, full_name, faculty\nFROM STUDENT\nWHERE year = 3\nORDER BY full_name ASC, student_id ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q1-r1",
+        "criterion": "Lọc year = 3."
+      },
+      {
+        "id": "cm-20261-e1-q1-r2",
+        "criterion": "Đúng thứ tự 3 cột và ORDER BY full_name ASC, student_id ASC."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q1",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Truy vấn cơ bản trên 1 bảng `STUDENT` với `WHERE year = 3`.",
+      "level2": "Thêm `ORDER BY full_name ASC, student_id ASC`.",
+      "solution": "SELECT student_id, full_name, faculty FROM STUDENT WHERE year = 3 ORDER BY full_name ASC, student_id ASC;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc đơn giản trên bảng `STUDENT` (`WHERE year = 3`) kèm sắp xếp nhiều cột (`ORDER BY`).",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Chọn bảng `STUDENT`.",
+        "Lọc `WHERE year = 3`.",
+        "Sắp xếp `ORDER BY full_name ASC, student_id ASC`."
+      ],
+      "commonMistakes": [
+        "Quên tiêu chí sắp xếp phụ `student_id ASC` khi trùng tên."
+      ],
+      "lookupKeywords": [
+        "where",
+        "order-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "date-range",
+      "order-by"
+    ],
+    "section": "Exam 1 · Part A. Basic",
+    "points": 1,
+    "title": "Exam 1 · Q2 — Pending registrations since March 2026",
+    "prompt": "**Original (EN):** List all registrations with status `pending` and a `registered_date` on or after `2026-03-01`. Show `full_name`, `club_name`, `registered_date`. Sort by `registered_date` descending, then by `full_name` ascending.\n\n**Dịch (VI):** Liệt kê các đăng ký `pending` từ ngày `2026-03-01` trở đi.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.full_name, c.club_name, m.registered_date\nFROM MEMBERSHIP m\nJOIN STUDENT s ON m.student_id = s.student_id\nJOIN CLUB c ON m.club_id = c.club_id\nWHERE m.status = 'pending'\n  AND m.registered_date >= '2026-03-01'\nORDER BY m.registered_date DESC, s.full_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q2-r1",
+        "criterion": "JOIN đủ 3 bảng MEMBERSHIP, STUDENT, CLUB."
+      },
+      {
+        "id": "cm-20261-e1-q2-r2",
+        "criterion": "Lọc status = 'pending' và registered_date >= '2026-03-01'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q2",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nối 3 bảng `MEMBERSHIP`, `STUDENT`, `CLUB` và lọc theo `status` + `registered_date`.",
+      "level2": "Dùng `>= '2026-03-01'` (vì đề ghi *on or after*).",
+      "solution": "JOIN 3 bảng, `WHERE m.status = 'pending' AND m.registered_date >= '2026-03-01'`, `ORDER BY m.registered_date DESC, s.full_name ASC`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Kết nối 3 bảng (`MEMBERSHIP` nối `STUDENT` và `CLUB`) với điều kiện ngày `>= '2026-03-01'` và sắp xếp kết hợp `DESC`/`ASC`.",
+      "patternIds": [
+        "inner-join",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Nối `MEMBERSHIP -> STUDENT` và `MEMBERSHIP -> CLUB`.",
+        "Lọc `m.status = 'pending' AND m.registered_date >= '2026-03-01'`.",
+        "Sắp xếp `ORDER BY m.registered_date DESC, s.full_name ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `>` thay vì `>=` cho mốc `'2026-03-01'`."
+      ],
+      "lookupKeywords": [
+        "inner-join",
+        "date-range",
+        "order-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having",
+      "inner-join"
+    ],
+    "section": "Exam 1 · Part A. Basic",
+    "points": 1,
+    "title": "Exam 1 · Q3 — Clubs with at least five approved members",
+    "prompt": "**Original (EN):** For each club, count the students whose registrations at that club have been `approved`. Only show clubs with at least `5` such students. Show `club_name`, `approved_count`. Sort by `approved_count` descending, then by `club_name` ascending.\n\n**Dịch (VI):** Đếm số sinh viên `approved` của mỗi CLB, chỉ lấy CLB có `>= 5` thành viên.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT c.club_name, COUNT(m.student_id) AS approved_count\nFROM CLUB c\nJOIN MEMBERSHIP m ON c.club_id = m.club_id\nWHERE m.status = 'approved'\nGROUP BY c.club_id, c.club_name\nHAVING COUNT(m.student_id) >= 5\nORDER BY approved_count DESC, c.club_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q3-r1",
+        "criterion": "Đặt alias approved_count chính xác."
+      },
+      {
+        "id": "cm-20261-e1-q3-r2",
+        "criterion": "Lọc status = 'approved' ở WHERE và COUNT >= 5 ở HAVING."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q3",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `JOIN + GROUP BY + HAVING COUNT(...) >= 5`.",
+      "level2": "Nhóm theo `c.club_id, c.club_name` để tránh gộp nhầm 2 CLB trùng tên (nếu có).",
+      "solution": "JOIN `CLUB` với `MEMBERSHIP`, `WHERE m.status = 'approved'`, `GROUP BY c.club_id, c.club_name`, `HAVING COUNT(m.student_id) >= 5`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê theo từng CLB và lọc ngưỡng `>= 5`: điều kiện `m.status = 'approved'` nằm ở `WHERE`, điều kiện `COUNT(...) >= 5` nằm ở `HAVING`.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Nối `CLUB` và `MEMBERSHIP`.",
+        "Lọc `m.status = 'approved'`.",
+        "Nhóm theo `c.club_id, c.club_name` và đặt `HAVING COUNT(m.student_id) >= 5`.",
+        "Sắp xếp `approved_count DESC, c.club_name ASC`."
+      ],
+      "commonMistakes": [
+        "Quên `WHERE m.status = 'approved'` nên đếm cả `pending`/`rejected`."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having",
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "not-exists",
+      "left-join"
+    ],
+    "section": "Exam 1 · Part A. Basic",
+    "points": 1,
+    "title": "Exam 1 · Q4 — Clubs with no approved registrations",
+    "prompt": "**Original (EN):** List all clubs that have no `approved` registration, including clubs with no registrations at all. Show `club_name`, `category`, `founded_date`. Sort by `club_name` ascending.\n\n**Dịch (VI):** Liệt kê các CLB chưa có đăng ký `approved` nào (kể cả CLB chưa có đăng ký nào).",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT c.club_name, c.category, c.founded_date\nFROM CLUB c\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM MEMBERSHIP m\n  WHERE m.club_id = c.club_id\n    AND m.status = 'approved'\n)\nORDER BY c.club_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q4-r1",
+        "criterion": "Dùng NOT EXISTS (hoặc LEFT JOIN ... AND m.status = 'approved' WHERE m.membership_id IS NULL)."
+      },
+      {
+        "id": "cm-20261-e1-q4-r2",
+        "criterion": "Giữ cả CLB chưa có đăng ký nào lẫn CLB chỉ có pending/rejected."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q4",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `truy vấn phủ định` (`NOT EXISTS` hoặc `LEFT JOIN ... IS NULL`).",
+      "level2": "Kiểm tra không tồn tại dòng `MEMBERSHIP` nào của `c.club_id` có `status = 'approved'`.",
+      "solution": "SELECT club_name, category, founded_date FROM CLUB c WHERE NOT EXISTS (SELECT 1 FROM MEMBERSHIP m WHERE m.club_id = c.club_id AND m.status = 'approved') ORDER BY c.club_name ASC;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm CLB **không có** đăng ký `approved` (kể cả CLB 0 đăng ký): dùng `NOT EXISTS` trên `MEMBERSHIP` với `m.status = 'approved'`.",
+      "patternIds": [
+        "not-exists",
+        "left-join-null"
+      ],
+      "stepByStep": [
+        "Chọn bảng `CLUB c`.",
+        "Dùng `WHERE NOT EXISTS (SELECT 1 FROM MEMBERSHIP m WHERE m.club_id = c.club_id AND m.status = 'approved')`.",
+        "Sắp xếp `ORDER BY c.club_name ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `JOIN MEMBERSHIP WHERE m.status <> 'approved'`: bỏ sót CLB 0 đăng ký (`Robotics Lab`) và lấy nhầm CLB có cả `approved` lẫn `rejected`!"
+      ],
+      "lookupKeywords": [
+        "not-exists",
+        "left-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "left-join",
+      "group-by",
+      "case-when"
+    ],
+    "section": "Exam 1 · Part B. Intermediate",
+    "points": 1,
+    "title": "Exam 1 · Q5 — Registration status report by club",
+    "prompt": "**Original (EN):** For each club, count its `approved`, `pending` and `rejected` registrations in three separate columns. Show `club_name`, `approved_count`, `pending_count`, `rejected_count`. Clubs with no registrations must show `0` in all three columns. Sort by `club_name` ascending.\n\n**Dịch (VI):** Báo cáo số lượng đăng ký theo 3 trạng thái cho từng CLB (CLB chưa có đăng ký hiện `0`).",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT c.club_name,\n       SUM(CASE WHEN m.status = 'approved' THEN 1 ELSE 0 END) AS approved_count,\n       SUM(CASE WHEN m.status = 'pending' THEN 1 ELSE 0 END) AS pending_count,\n       SUM(CASE WHEN m.status = 'rejected' THEN 1 ELSE 0 END) AS rejected_count\nFROM CLUB c\nLEFT JOIN MEMBERSHIP m ON c.club_id = m.club_id\nGROUP BY c.club_id, c.club_name\nORDER BY c.club_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q5-r1",
+        "criterion": "Dùng LEFT JOIN để giữ CLB có 0 đăng ký."
+      },
+      {
+        "id": "cm-20261-e1-q5-r2",
+        "criterion": "Dùng SUM(CASE WHEN m.status = ... THEN 1 ELSE 0 END) để trả về 0 thay vì NULL."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q5",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `Conditional Aggregation` (`SUM(CASE WHEN ... THEN 1 ELSE 0 END)`) kết hợp `LEFT JOIN`.",
+      "level2": "Không dùng `COUNT(CASE WHEN ...)` nếu thiếu `ELSE NULL`, nhưng `SUM(CASE WHEN ... THEN 1 ELSE 0 END)` luôn trả `0` khi không có dòng khớp.",
+      "solution": "LEFT JOIN `CLUB` với `MEMBERSHIP`, nhóm theo `c.club_id, c.club_name`, dùng 3 biểu thức `SUM(CASE WHEN ...)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Báo cáo chéo nhiều trạng thái trên cùng 1 bảng (`pivot` đếm theo điều kiện): dùng `LEFT JOIN` + `SUM(CASE WHEN m.status = '...' THEN 1 ELSE 0 END)`.",
+      "patternIds": [
+        "conditional-aggregation",
+        "left-join-null"
+      ],
+      "stepByStep": [
+        "`CLUB c LEFT JOIN MEMBERSHIP m ON c.club_id = m.club_id`.",
+        "`GROUP BY c.club_id, c.club_name`.",
+        "Tính 3 cột bằng `SUM(CASE WHEN m.status = '...' THEN 1 ELSE 0 END)`.",
+        "Sắp xếp `ORDER BY c.club_name ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `INNER JOIN` làm mất CLB chưa có đăng ký (`Robotics Lab`).",
+        "Dùng `COUNT(CASE WHEN ... THEN 1 ELSE 0 END)` (số `0` vẫn bị `COUNT` đếm là 1!)."
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "group-by",
+        "case-when"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "count-distinct",
+      "group-by",
+      "having"
+    ],
+    "section": "Exam 1 · Part B. Intermediate",
+    "points": 1,
+    "title": "Exam 1 · Q6 — Students participating in multiple club categories",
+    "prompt": "**Original (EN):** List students who have `approved` registrations in clubs belonging to at least two different categories. Show `full_name`, `faculty`, the number of distinct clubs (`club_count`) and the corresponding number of distinct categories (`category_count`). Sort by `category_count` descending, then by `full_name` ascending.\n\n**Dịch (VI):** Liệt kê sinh viên đã `approved` vào CLB thuộc ít nhất 2 `category` khác nhau.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.full_name, s.faculty,\n       COUNT(DISTINCT m.club_id) AS club_count,\n       COUNT(DISTINCT c.category) AS category_count\nFROM STUDENT s\nJOIN MEMBERSHIP m ON s.student_id = m.student_id\nJOIN CLUB c ON m.club_id = c.club_id\nWHERE m.status = 'approved'\nGROUP BY s.student_id, s.full_name, s.faculty\nHAVING COUNT(DISTINCT c.category) >= 2\nORDER BY category_count DESC, s.full_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q6-r1",
+        "criterion": "Lọc m.status = 'approved' ở WHERE."
+      },
+      {
+        "id": "cm-20261-e1-q6-r2",
+        "criterion": "Dùng COUNT(DISTINCT m.club_id) và COUNT(DISTINCT c.category) >= 2 ở HAVING."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q6",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `GROUP BY + HAVING COUNT(DISTINCT c.category) >= 2`.",
+      "level2": "Nối `STUDENT -> MEMBERSHIP -> CLUB`, lọc `m.status = 'approved'`.",
+      "solution": "GROUP BY s.student_id, s.full_name, s.faculty HAVING COUNT(DISTINCT c.category) >= 2 ORDER BY category_count DESC, s.full_name ASC;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm số CLB và số `category` phân biệt của mỗi sinh viên có đăng ký `approved`, lọc nhóm có `COUNT(DISTINCT c.category) >= 2`.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Nối `STUDENT -> MEMBERSHIP -> CLUB`.",
+        "Lọc `m.status = 'approved'`.",
+        "Nhóm theo `s.student_id, s.full_name, s.faculty`.",
+        "Lọc `HAVING COUNT(DISTINCT c.category) >= 2`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(c.category)` không có `DISTINCT`: SV tham gia 2 CLB cùng category sẽ bị đếm thành 2 category."
+      ],
+      "lookupKeywords": [
+        "count-distinct",
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "percentage-rounding",
+      "case-when",
+      "date-range"
+    ],
+    "section": "Exam 1 · Part B. Intermediate",
+    "points": 1,
+    "title": "Exam 1 · Q7 — Approval rate by club category in 2025",
+    "prompt": "**Original (EN):** For each club category (`category`), compute the total number of registrations made in 2025, the number of `approved` registrations among them, and the approval rate as a percentage rounded to two decimal places (e.g., 1/3 is `33.33`). Only count registrations with `registered_date` from `2025-01-01` to `2025-12-31` inclusive. Only show categories with at least one registration in this period. Show `category`, `total_count`, `approved_count`, `approved_percentage`. Sort by `approved_percentage` ascending, then by `category` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT c.category,\n       COUNT(*) AS total_count,\n       SUM(CASE WHEN m.status = 'approved' THEN 1 ELSE 0 END) AS approved_count,\n       ROUND(SUM(CASE WHEN m.status = 'approved' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS approved_percentage\nFROM CLUB c\nJOIN MEMBERSHIP m ON c.club_id = m.club_id\nWHERE m.registered_date BETWEEN '2025-01-01' AND '2025-12-31'\nGROUP BY c.category\nHAVING COUNT(*) >= 1\nORDER BY approved_percentage ASC, c.category ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q7-r1",
+        "criterion": "Lọc registered_date BETWEEN '2025-01-01' AND '2025-12-31'."
+      },
+      {
+        "id": "cm-20261-e1-q7-r2",
+        "criterion": "Tính phần trăm bằng * 100.0 / COUNT(*) và làm tròn ROUND(..., 2)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q7",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng thống kê tỷ lệ phần trăm theo nhóm (`GROUP BY c.category`) kết hợp `ROUND(..., 2)`.",
+      "level2": "Nhân `100.0` trước khi chia `COUNT(*)` để tránh chia nguyên, rồi dùng `ROUND(..., 2)`.",
+      "solution": "JOIN `CLUB` và `MEMBERSHIP`, `WHERE m.registered_date BETWEEN '2025-01-01' AND '2025-12-31'`, `GROUP BY c.category`, dùng `ROUND(SUM(...) * 100.0 / COUNT(*), 2)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tính tỷ lệ phần trăm `approved` trong năm 2025 theo từng `category`. Dùng `INNER JOIN` (chỉ lấy category có >= 1 đăng ký năm 2025) và `ROUND(approved_count * 100.0 / total_count, 2)`.",
+      "patternIds": [
+        "conditional-aggregation",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Nối `CLUB` và `MEMBERSHIP`.",
+        "Lọc `m.registered_date BETWEEN '2025-01-01' AND '2025-12-31'`.",
+        "Nhóm theo `c.category`.",
+        "Tính `COUNT(*)`, `SUM(CASE WHEN ...)`, `ROUND(... * 100.0 / COUNT(*), 2)`."
+      ],
+      "commonMistakes": [
+        "Quên lọc khoảng ngày năm 2025.",
+        "Không làm tròn 2 chữ số thập phân bằng `ROUND(..., 2)`."
+      ],
+      "lookupKeywords": [
+        "percentage-rounding",
+        "case-when",
+        "date-range"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Exam 1 · Part C. Advanced",
+    "points": 1,
+    "title": "Exam 1 · Q8 — Leading club in each category (with ties)",
+    "prompt": "**Original (EN):** For each club category (`category`), find the club or clubs in that category with the largest number of students whose registrations at that club have been `approved`. Only consider clubs with at least one `approved` registration. If several clubs are tied within a category, list all of them. Show `category`, `club_name`, `approved_count`. Sort by `category` ascending, then by `club_name` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "WITH club_counts AS (\n  SELECT c.category, c.club_id, c.club_name, COUNT(*) AS approved_count\n  FROM CLUB c\n  JOIN MEMBERSHIP m ON c.club_id = m.club_id\n  WHERE m.status = 'approved'\n  GROUP BY c.category, c.club_id, c.club_name\n)\nSELECT cc.category, cc.club_name, cc.approved_count\nFROM club_counts cc\nWHERE cc.approved_count = (\n  SELECT MAX(cc2.approved_count)\n  FROM club_counts cc2\n  WHERE cc2.category = cc.category\n)\nORDER BY cc.category ASC, cc.club_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q8-r1",
+        "criterion": "Tính số approved theo từng (category, club) rồi lấy MAX theo từng category (correlated subquery hoặc DENSE_RANK/RANK)."
+      },
+      {
+        "id": "cm-20261-e1-q8-r2",
+        "criterion": "Giữ đầy đủ các CLB đồng hạng trong cùng category."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q8",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `Top-1 theo từng nhóm có đồng hạng`: dùng `WITH` CTE + `MAX` theo nhóm (hoặc `RANK() OVER (PARTITION BY category ORDER BY approved_count DESC)`).",
+      "level2": "MySQL 8.4 hỗ trợ cả `WITH` CTE lẫn Window Function `RANK()`.",
+      "solution": "Tạo CTE đếm `approved_count` theo `(category, club_id, club_name)`, rồi lọc `approved_count = (SELECT MAX(...) FROM club_counts cc2 WHERE cc2.category = cc.category)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm CLB dẫn đầu **trong mỗi `category`** và giữ cả trường hợp **đồng hạng**. Dùng CTE + correlated `MAX` theo `category` hoặc `RANK() OVER (PARTITION BY category ORDER BY approved_count DESC) = 1`.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Đếm số `approved` của từng CLB (`WHERE m.status = 'approved'`).",
+        "Với mỗi `category`, tìm `MAX(approved_count)` (hoặc dùng `RANK() = 1`).",
+        "Trả về tất cả CLB đạt mức tối đa đó, sắp xếp `category ASC, club_name ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `ROW_NUMBER()` thay vì `RANK()`: làm mất CLB đồng hạng!",
+        "Dùng `MAX` toàn bảng thay vì `MAX` theo từng `category`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "relational-division",
+      "count-distinct",
+      "having"
+    ],
+    "section": "Exam 1 · Part C. Advanced",
+    "points": 1,
+    "title": "Exam 1 · Q9 — Faculties with participation across all club categories",
+    "prompt": "**Original (EN):** List the faculties whose students have `approved` registrations in clubs covering every distinct category present in table `CLUB`. Each category is counted only once per faculty. Show `faculty`, `category_count`. Sort by `faculty` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.faculty, COUNT(DISTINCT c.category) AS category_count\nFROM STUDENT s\nJOIN MEMBERSHIP m ON s.student_id = m.student_id\nJOIN CLUB c ON m.club_id = c.club_id\nWHERE m.status = 'approved'\nGROUP BY s.faculty\nHAVING COUNT(DISTINCT c.category) = (\n  SELECT COUNT(DISTINCT category)\n  FROM CLUB\n)\nORDER BY s.faculty ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q9-r1",
+        "criterion": "Đếm số category phân biệt của mỗi faculty bằng COUNT(DISTINCT c.category)."
+      },
+      {
+        "id": "cm-20261-e1-q9-r2",
+        "criterion": "So sánh bằng (SELECT COUNT(DISTINCT category) FROM CLUB)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q9",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `Phép chia SQL`: mỗi `faculty` phải phủ đủ mọi `category` trong bảng `CLUB`.",
+      "level2": "Nhóm theo `s.faculty`, đếm `COUNT(DISTINCT c.category)` và so sánh với `(SELECT COUNT(DISTINCT category) FROM CLUB)`.",
+      "solution": "JOIN `STUDENT -> MEMBERSHIP -> CLUB`, `WHERE m.status = 'approved'`, `GROUP BY s.faculty`, `HAVING COUNT(DISTINCT c.category) = (SELECT COUNT(DISTINCT category) FROM CLUB)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "**Phép chia SQL** theo `faculty` và `category`: `HAVING COUNT(DISTINCT c.category) = (SELECT COUNT(DISTINCT category) FROM CLUB)`.",
+      "patternIds": [
+        "relational-division",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Nối `STUDENT -> MEMBERSHIP -> CLUB` với `m.status = 'approved'`.",
+        "Nhóm theo `s.faculty`.",
+        "Lọc `HAVING COUNT(DISTINCT c.category) = (SELECT COUNT(DISTINCT category) FROM CLUB)`.",
+        "Sắp xếp `ORDER BY s.faculty ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `SELECT COUNT(*) FROM CLUB` (đếm số CLB = 8) thay vì `COUNT(DISTINCT category)` (đếm số thể loại = 4)!"
+      ],
+      "lookupKeywords": [
+        "relational-division",
+        "count-distinct",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e1-q10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "update",
+      "exists",
+      "inner-join"
+    ],
+    "section": "Exam 1 · Part C. Advanced",
+    "points": 1,
+    "title": "Exam 1 · Q10 — Enforcing the one-club-per-category rule (UPDATE)",
+    "prompt": "**Original (EN):** Under a new rule, each student may join only one club per category. A `pending` registration qualifies if the same student already has an `approved` registration in a different club of the same category as the club in the `pending` registration. Change the status of each qualifying `pending` registration to `rejected`.\n\n*Lưu ý MySQL 8.4*: MySQL không cho phép `UPDATE MEMBERSHIP` nếu truy vấn con `EXISTS` đọc trực tiếp từ `MEMBERSHIP` (`ERROR 1093`); cần bọc truy vấn con qua bảng dẫn xuất `(SELECT ... FROM MEMBERSHIP ...) AS app` hoặc dùng `UPDATE ... JOIN`.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 1)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "UPDATE MEMBERSHIP m\nJOIN CLUB c1 ON m.club_id = c1.club_id\nSET m.status = 'rejected'\nWHERE m.status = 'pending'\n  AND EXISTS (\n    SELECT 1\n    FROM (\n      SELECT m2.student_id, c2.category, m2.club_id\n      FROM MEMBERSHIP m2\n      JOIN CLUB c2 ON m2.club_id = c2.club_id\n      WHERE m2.status = 'approved'\n    ) AS app\n    WHERE app.student_id = m.student_id\n      AND app.category = c1.category\n      AND app.club_id <> m.club_id\n  );",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e1-q10-r1",
+        "criterion": "Chỉ cập nhật các dòng có status = 'pending', không làm thay đổi các dòng approved hoặc pending khác category."
+      },
+      {
+        "id": "cm-20261-e1-q10-r2",
+        "criterion": "Kiểm tra cùng student_id, cùng category, khác club_id và bản ghi kia có status = 'approved'."
+      },
+      {
+        "id": "cm-20261-e1-q10-r3",
+        "criterion": "Tránh lỗi ERROR 1093 của MySQL bằng derived table hoặc JOIN."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 1 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E1",
+      "questionNumber": "Q10",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng DML `UPDATE` có điều kiện `EXISTS` kiểm tra cùng `student_id` + cùng `category` + `status = 'approved'`.",
+      "level2": "Trong MySQL 8.4, bọc `SELECT ... FROM MEMBERSHIP m2 JOIN CLUB c2 ...` vào một derived table `FROM (...) AS app` để tránh lỗi `ERROR 1093`.",
+      "solution": "UPDATE `MEMBERSHIP m JOIN CLUB c1 ... SET m.status = 'rejected' WHERE m.status = 'pending' AND EXISTS (...)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Cập nhật (`UPDATE`) các đăng ký `pending` thành `rejected` nếu sinh viên đã `approved` ở CLB khác cùng `category`. Lưu ý đặc thù MySQL: phải bọc bảng `MEMBERSHIP` trong derived table khi dùng `EXISTS` bên trong `UPDATE`.",
+      "patternIds": [
+        "update-join"
+      ],
+      "stepByStep": [
+        "Nối `MEMBERSHIP m` với `CLUB c1` để biết `category` của đăng ký `pending`.",
+        "Lọc `m.status = 'pending'`.",
+        "Dùng `EXISTS` (bọc derived table) kiểm tra có bản ghi `approved` của cùng `m.student_id`, cùng `c1.category`, khác `m.club_id`.",
+        "Đặt `SET m.status = 'rejected'`."
+      ],
+      "commonMistakes": [
+        "Thiếu `WHERE m.status = 'pending'` làm ghi đè cả các đăng ký đã `approved`!",
+        "Truy vấn trực tiếp `FROM MEMBERSHIP` trong `UPDATE MEMBERSHIP` gây lỗi MySQL `ERROR 1093`."
+      ],
+      "lookupKeywords": [
+        "update",
+        "exists",
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    },
+    "stateSpec": {
+      "mode": "dml_snapshot",
+      "verifyQueries": [
+        {
+          "label": "Bảng MEMBERSHIP sau thực thi",
+          "sql": "SELECT membership_id, student_id, club_id, registered_date, status FROM MEMBERSHIP ORDER BY membership_id ASC;"
+        },
+        {
+          "label": "Bảo toàn bảng STUDENT",
+          "sql": "SELECT student_id, full_name, faculty, year FROM STUDENT ORDER BY student_id ASC;"
+        },
+        {
+          "label": "Bảo toàn bảng CLUB",
+          "sql": "SELECT club_id, club_name, category, founded_date FROM CLUB ORDER BY club_id ASC;"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "where",
+      "order-by"
+    ],
+    "section": "Exam 2 · Part A. Basic",
+    "points": 1,
+    "title": "Exam 2 · Q1 — First- and second-year Computer Science students",
+    "prompt": "**Original (EN):** List all students in the `'Computer Science'` faculty who are in year `1` or year `2`. Show `student_id`, `full_name`, `year`. Sort by `year` ascending, then by `full_name` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT student_id, full_name, year\nFROM STUDENT\nWHERE faculty = 'Computer Science'\n  AND year IN (1, 2)\nORDER BY year ASC, full_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q1-r1",
+        "criterion": "Lọc faculty = 'Computer Science' AND year IN (1, 2)."
+      },
+      {
+        "id": "cm-20261-e2-q1-r2",
+        "criterion": "Sắp xếp year ASC, full_name ASC."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q1",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Truy vấn `SELECT` đơn giản trên `STUDENT` với điều kiện `AND` và `IN (1, 2)`.",
+      "level2": "Thêm `ORDER BY year ASC, full_name ASC`.",
+      "solution": "SELECT student_id, full_name, year FROM STUDENT WHERE faculty = 'Computer Science' AND year IN (1, 2) ORDER BY year ASC, full_name ASC;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc đa điều kiện trên `STUDENT` (`faculty = 'Computer Science'` và `year IN (1, 2)`) kèm sắp xếp 2 cột.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Chọn bảng `STUDENT`.",
+        "Lọc `faculty = 'Computer Science' AND year IN (1, 2)`.",
+        "Sắp xếp `ORDER BY year ASC, full_name ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `OR` thay `AND` hoặc viết `year = 1 OR year = 2` không bọc ngoặc khi kết hợp `AND`."
+      ],
+      "lookupKeywords": [
+        "where",
+        "order-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "date-range",
+      "order-by"
+    ],
+    "section": "Exam 2 · Part A. Basic",
+    "points": 1,
+    "title": "Exam 2 · Q2 — Rejected registrations from September to December 2025",
+    "prompt": "**Original (EN):** List all registrations with status `rejected` and a `registered_date` from `2025-09-01` to `2025-12-31` inclusive. Show `full_name`, `faculty`, `club_name`, `registered_date`. Sort by `registered_date` ascending, then by `full_name` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.full_name, s.faculty, c.club_name, m.registered_date\nFROM MEMBERSHIP m\nJOIN STUDENT s ON m.student_id = s.student_id\nJOIN CLUB c ON m.club_id = c.club_id\nWHERE m.status = 'rejected'\n  AND m.registered_date BETWEEN '2025-09-01' AND '2025-12-31'\nORDER BY m.registered_date ASC, s.full_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q2-r1",
+        "criterion": "JOIN 3 bảng MEMBERSHIP, STUDENT, CLUB."
+      },
+      {
+        "id": "cm-20261-e2-q2-r2",
+        "criterion": "Lọc status = 'rejected' và registered_date BETWEEN '2025-09-01' AND '2025-12-31'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q2",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nối 3 bảng `MEMBERSHIP`, `STUDENT`, `CLUB` và lọc khoảng ngày bằng `BETWEEN`.",
+      "level2": "Sắp xếp `ORDER BY m.registered_date ASC, s.full_name ASC`.",
+      "solution": "JOIN 3 bảng, `WHERE m.status = 'rejected' AND m.registered_date BETWEEN '2025-09-01' AND '2025-12-31'`, `ORDER BY m.registered_date ASC, s.full_name ASC`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Kết nối 3 bảng với điều kiện `status = 'rejected'` và khoảng ngày `BETWEEN '2025-09-01' AND '2025-12-31'`.",
+      "patternIds": [
+        "inner-join",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Nối `MEMBERSHIP -> STUDENT` và `MEMBERSHIP -> CLUB`.",
+        "Lọc `m.status = 'rejected'` và `BETWEEN '2025-09-01' AND '2025-12-31'`.",
+        "Sắp xếp `registered_date ASC, full_name ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `< '2025-12-31'` làm sót ngày 31/12/2025."
+      ],
+      "lookupKeywords": [
+        "inner-join",
+        "date-range",
+        "order-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having",
+      "inner-join"
+    ],
+    "section": "Exam 2 · Part A. Basic",
+    "points": 1,
+    "title": "Exam 2 · Q3 — Faculties with at least five approved registrations",
+    "prompt": "**Original (EN):** For each faculty, count the `approved` registrations of students in that faculty. Only show faculties with at least `5` approved registrations. Show `faculty`, `approved_count`. Sort by `approved_count` descending, then by `faculty` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.faculty, COUNT(*) AS approved_count\nFROM STUDENT s\nJOIN MEMBERSHIP m ON s.student_id = m.student_id\nWHERE m.status = 'approved'\nGROUP BY s.faculty\nHAVING COUNT(*) >= 5\nORDER BY approved_count DESC, s.faculty ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q3-r1",
+        "criterion": "Đếm số lượt đăng ký approved theo từng faculty."
+      },
+      {
+        "id": "cm-20261-e2-q3-r2",
+        "criterion": "HAVING COUNT(*) >= 5 và đúng alias approved_count."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q3",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `JOIN + GROUP BY s.faculty + HAVING COUNT(*) >= 5`.",
+      "level2": "Lọc `m.status = 'approved'` ở `WHERE`.",
+      "solution": "SELECT s.faculty, COUNT(*) AS approved_count FROM STUDENT s JOIN MEMBERSHIP m ON s.student_id = m.student_id WHERE m.status = 'approved' GROUP BY s.faculty HAVING COUNT(*) >= 5 ORDER BY approved_count DESC, s.faculty ASC;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm tổng số đăng ký `approved` theo từng `faculty` và lọc `>= 5` bằng `HAVING`.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Nối `STUDENT` và `MEMBERSHIP`.",
+        "Lọc `m.status = 'approved'`.",
+        "Nhóm theo `s.faculty` và lọc `HAVING COUNT(*) >= 5`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(DISTINCT s.student_id)` khi đề hỏi số *approved registrations* (lượt đăng ký, không phải số SV phân biệt)."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having",
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "not-exists",
+      "left-join"
+    ],
+    "section": "Exam 2 · Part A. Basic",
+    "points": 1,
+    "title": "Exam 2 · Q4 — Students with no approved registration",
+    "prompt": "**Original (EN):** List all students who have no `approved` registration, including students who have never registered for any club. Show `student_id`, `full_name`, `faculty`, `year`. Sort by `full_name` ascending, then by `student_id` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.student_id, s.full_name, s.faculty, s.year\nFROM STUDENT s\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM MEMBERSHIP m\n  WHERE m.student_id = s.student_id\n    AND m.status = 'approved'\n)\nORDER BY s.full_name ASC, s.student_id ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q4-r1",
+        "criterion": "Dùng NOT EXISTS kiểm tra không có dòng approved của sinh viên đó."
+      },
+      {
+        "id": "cm-20261-e2-q4-r2",
+        "criterion": "Bao gồm cả sinh viên chưa từng đăng ký CLB nào."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q4",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `truy vấn phủ định` (`NOT EXISTS`).",
+      "level2": "Kiểm tra `NOT EXISTS (SELECT 1 FROM MEMBERSHIP m WHERE m.student_id = s.student_id AND m.status = 'approved')`.",
+      "solution": "SELECT student_id, full_name, faculty, year FROM STUDENT s WHERE NOT EXISTS (SELECT 1 FROM MEMBERSHIP m WHERE m.student_id = s.student_id AND m.status = 'approved') ORDER BY s.full_name ASC, s.student_id ASC;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm sinh viên **không có** đăng ký `approved` (kể cả chưa từng đăng ký): dùng `NOT EXISTS` từ bảng `STUDENT`.",
+      "patternIds": [
+        "not-exists",
+        "left-join-null"
+      ],
+      "stepByStep": [
+        "Chọn `STUDENT s`.",
+        "Viết `WHERE NOT EXISTS (SELECT 1 FROM MEMBERSHIP m WHERE m.student_id = s.student_id AND m.status = 'approved')`.",
+        "Sắp xếp `full_name ASC, student_id ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `JOIN MEMBERSHIP WHERE m.status <> 'approved'`: bỏ sót sinh viên chưa đăng ký gì và lấy nhầm SV có cả `approved` lẫn `pending`."
+      ],
+      "lookupKeywords": [
+        "not-exists",
+        "left-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "left-join",
+      "group-by",
+      "case-when"
+    ],
+    "section": "Exam 2 · Part B. Intermediate",
+    "points": 1,
+    "title": "Exam 2 · Q5 — Registration status report by student",
+    "prompt": "**Original (EN):** For each student, count their `approved`, `pending` and `rejected` registrations in three separate columns. Show `student_id`, `full_name`, `approved_count`, `pending_count`, `rejected_count`. Students with no registrations must show `0` in all three columns. Sort by `full_name` ascending, then by `student_id` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT s.student_id, s.full_name,\n       SUM(CASE WHEN m.status = 'approved' THEN 1 ELSE 0 END) AS approved_count,\n       SUM(CASE WHEN m.status = 'pending' THEN 1 ELSE 0 END) AS pending_count,\n       SUM(CASE WHEN m.status = 'rejected' THEN 1 ELSE 0 END) AS rejected_count\nFROM STUDENT s\nLEFT JOIN MEMBERSHIP m ON s.student_id = m.student_id\nGROUP BY s.student_id, s.full_name\nORDER BY s.full_name ASC, s.student_id ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q5-r1",
+        "criterion": "Dùng LEFT JOIN để giữ sinh viên chưa có đăng ký."
+      },
+      {
+        "id": "cm-20261-e2-q5-r2",
+        "criterion": "Dùng SUM(CASE WHEN m.status = ... THEN 1 ELSE 0 END)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q5",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `Conditional Aggregation` (`SUM(CASE WHEN ...)`) + `LEFT JOIN` từ `STUDENT`.",
+      "level2": "Nhóm theo `s.student_id, s.full_name` và sắp xếp `s.full_name ASC, s.student_id ASC`.",
+      "solution": "LEFT JOIN `STUDENT` với `MEMBERSHIP`, `GROUP BY s.student_id, s.full_name`, dùng 3 cột `SUM(CASE WHEN ...)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Báo cáo 3 cột trạng thái cho mỗi sinh viên (giữ cả SV 0 đăng ký với giá trị `0`): dùng `LEFT JOIN` + `SUM(CASE WHEN m.status = '...' THEN 1 ELSE 0 END)`.",
+      "patternIds": [
+        "conditional-aggregation",
+        "left-join-null"
+      ],
+      "stepByStep": [
+        "`STUDENT s LEFT JOIN MEMBERSHIP m ON s.student_id = m.student_id`.",
+        "`GROUP BY s.student_id, s.full_name`.",
+        "Tính 3 cột bằng `SUM(CASE WHEN ... THEN 1 ELSE 0 END)`.",
+        "Sắp xếp `s.full_name ASC, s.student_id ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `INNER JOIN` làm mất sinh viên chưa đăng ký CLB nào (`113`)."
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "group-by",
+        "case-when"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "count-distinct",
+      "group-by",
+      "having"
+    ],
+    "section": "Exam 2 · Part B. Intermediate",
+    "points": 1,
+    "title": "Exam 2 · Q6 — Cross-faculty clubs",
+    "prompt": "**Original (EN):** List clubs whose students with `approved` registrations come from at least three different faculties. Show `club_name`, the number of distinct students with `approved` registrations (`approved_count`) and the corresponding number of distinct faculties (`faculty_count`). Sort by `faculty_count` descending, then by `club_name` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT c.club_name,\n       COUNT(DISTINCT m.student_id) AS approved_count,\n       COUNT(DISTINCT s.faculty) AS faculty_count\nFROM CLUB c\nJOIN MEMBERSHIP m ON c.club_id = m.club_id\nJOIN STUDENT s ON m.student_id = s.student_id\nWHERE m.status = 'approved'\nGROUP BY c.club_id, c.club_name\nHAVING COUNT(DISTINCT s.faculty) >= 3\nORDER BY faculty_count DESC, c.club_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q6-r1",
+        "criterion": "Lọc m.status = 'approved'."
+      },
+      {
+        "id": "cm-20261-e2-q6-r2",
+        "criterion": "Dùng COUNT(DISTINCT s.faculty) >= 3 và đúng alias approved_count, faculty_count."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q6",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `GROUP BY + HAVING COUNT(DISTINCT s.faculty) >= 3`.",
+      "level2": "Nối `CLUB -> MEMBERSHIP -> STUDENT`, lọc `m.status = 'approved'`.",
+      "solution": "GROUP BY c.club_id, c.club_name HAVING COUNT(DISTINCT s.faculty) >= 3 ORDER BY faculty_count DESC, c.club_name ASC;"
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm CLB có thành viên `approved` đến từ `>= 3` khoa khác nhau: `COUNT(DISTINCT s.faculty) >= 3`.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Nối `CLUB -> MEMBERSHIP -> STUDENT`.",
+        "Lọc `m.status = 'approved'`.",
+        "Nhóm theo `c.club_id, c.club_name`.",
+        "Lọc `HAVING COUNT(DISTINCT s.faculty) >= 3`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(s.faculty)` thiếu `DISTINCT`."
+      ],
+      "lookupKeywords": [
+        "count-distinct",
+        "group-by",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "date-functions",
+      "percentage-rounding",
+      "group-by"
+    ],
+    "section": "Exam 2 · Part B. Intermediate",
+    "points": 1,
+    "title": "Exam 2 · Q7 — Monthly rejection rate in 2025",
+    "prompt": "**Original (EN):** For each month of 2025, compute the total number of registrations, the number of `rejected` registrations among them, and the rejection rate as a percentage rounded to two decimal places (e.g., 1/3 is `33.33`). Only count registrations with `registered_date` from `2025-01-01` to `2025-12-31` inclusive. Only show months with at least one registration. Show `month` (from 1 to 12), `total_count`, `rejected_count`, `rejected_percentage`. Sort by `month` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT MONTH(registered_date) AS month,\n       COUNT(*) AS total_count,\n       SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) AS rejected_count,\n       ROUND(SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS rejected_percentage\nFROM MEMBERSHIP\nWHERE registered_date BETWEEN '2025-01-01' AND '2025-12-31'\nGROUP BY MONTH(registered_date)\nHAVING COUNT(*) >= 1\nORDER BY month ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q7-r1",
+        "criterion": "Lấy tháng bằng MONTH(registered_date) AS month."
+      },
+      {
+        "id": "cm-20261-e2-q7-r2",
+        "criterion": "Lọc năm 2025 và làm tròn phần trăm ROUND(..., 2)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q7",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng thống kê theo tháng (`GROUP BY MONTH(registered_date)`) kết hợp tính phần trăm `ROUND(..., 2)`.",
+      "level2": "Lọc `registered_date BETWEEN '2025-01-01' AND '2025-12-31'` ở `WHERE`.",
+      "solution": "GROUP BY MONTH(registered_date) trên `MEMBERSHIP` năm 2025, dùng `ROUND(SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê tỷ lệ bị từ chối theo từng tháng trong năm 2025: nhóm theo `MONTH(registered_date)` và tính `ROUND(rejected_count * 100.0 / total_count, 2)`.",
+      "patternIds": [
+        "conditional-aggregation",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn bảng `MEMBERSHIP`.",
+        "Lọc `registered_date BETWEEN '2025-01-01' AND '2025-12-31'`.",
+        "Nhóm theo `MONTH(registered_date)`.",
+        "Tính `COUNT(*)`, `SUM(CASE WHEN status = 'rejected' ...)`, `ROUND(..., 2)` và sắp xếp `month ASC`."
+      ],
+      "commonMistakes": [
+        "Quên lọc năm 2025 làm gộp cả đăng ký tháng 1–4 năm 2026 vào tháng 1–4."
+      ],
+      "lookupKeywords": [
+        "date-functions",
+        "percentage-rounding",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Exam 2 · Part C. Advanced",
+    "points": 1,
+    "title": "Exam 2 · Q8 — Most active student in each faculty (with ties)",
+    "prompt": "**Original (EN):** For each faculty, find the student or students in that faculty with the highest number of distinct clubs in which they have an `approved` registration. Only consider students with at least one `approved` registration. If several students in a faculty are tied for the highest number, list all of them. Show `faculty`, `full_name`, `club_count`. Sort by `faculty` ascending, then by `full_name` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "WITH stu_counts AS (\n  SELECT s.faculty, s.student_id, s.full_name, COUNT(DISTINCT m.club_id) AS club_count\n  FROM STUDENT s\n  JOIN MEMBERSHIP m ON s.student_id = m.student_id\n  WHERE m.status = 'approved'\n  GROUP BY s.faculty, s.student_id, s.full_name\n)\nSELECT sc.faculty, sc.full_name, sc.club_count\nFROM stu_counts sc\nWHERE sc.club_count = (\n  SELECT MAX(sc2.club_count)\n  FROM stu_counts sc2\n  WHERE sc2.faculty = sc.faculty\n)\nORDER BY sc.faculty ASC, sc.full_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q8-r1",
+        "criterion": "Đếm số CLB approved phân biệt theo từng (faculty, student)."
+      },
+      {
+        "id": "cm-20261-e2-q8-r2",
+        "criterion": "Giữ đầy đủ các sinh viên đồng hạng cao nhất trong mỗi khoa."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q8",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `Top-1 theo từng nhóm có đồng hạng` (`WITH` CTE + `MAX` theo `faculty` hoặc `RANK() OVER (PARTITION BY faculty ORDER BY club_count DESC)`).",
+      "level2": "Lọc `m.status = 'approved'` và đếm `COUNT(DISTINCT m.club_id)`.",
+      "solution": "Tạo CTE `stu_counts` rồi lọc `sc.club_count = (SELECT MAX(sc2.club_count) FROM stu_counts sc2 WHERE sc2.faculty = sc.faculty)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm sinh viên năng nổ nhất **trong mỗi `faculty`** (có xử lý **đồng hạng**): dùng CTE + correlated `MAX` theo `faculty` hoặc `RANK() OVER (PARTITION BY faculty ...) = 1`.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Đếm `COUNT(DISTINCT m.club_id)` cho mỗi sinh viên có `m.status = 'approved'`.",
+        "Lọc những sinh viên có `club_count` bằng `MAX(club_count)` trong cùng `faculty`.",
+        "Sắp xếp `faculty ASC, full_name ASC`."
+      ],
+      "commonMistakes": [
+        "Dùng `ROW_NUMBER()` làm rớt sinh viên đồng hạng."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "relational-division",
+      "count-distinct",
+      "having"
+    ],
+    "section": "Exam 2 · Part C. Advanced",
+    "points": 1,
+    "title": "Exam 2 · Q9 — Clubs with members from all years of study",
+    "prompt": "**Original (EN):** List the clubs that have students with `approved` registrations from every distinct year of study present in table `STUDENT`. Each year of study is counted only once per club. Show `club_name`, `category`, `year_count`. Sort by `club_name` ascending.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT c.club_name, c.category, COUNT(DISTINCT s.year) AS year_count\nFROM CLUB c\nJOIN MEMBERSHIP m ON c.club_id = m.club_id\nJOIN STUDENT s ON m.student_id = s.student_id\nWHERE m.status = 'approved'\nGROUP BY c.club_id, c.club_name, c.category\nHAVING COUNT(DISTINCT s.year) = (\n  SELECT COUNT(DISTINCT year)\n  FROM STUDENT\n)\nORDER BY c.club_name ASC;",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q9-r1",
+        "criterion": "Đếm số năm học phân biệt bằng COUNT(DISTINCT s.year)."
+      },
+      {
+        "id": "cm-20261-e2-q9-r2",
+        "criterion": "So sánh bằng (SELECT COUNT(DISTINCT year) FROM STUDENT)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q9",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `Phép chia SQL`: mỗi CLB phải có thành viên `approved` từ mọi `year` xuất hiện trong `STUDENT`.",
+      "level2": "Nhóm theo `c.club_id, c.club_name, c.category`, `HAVING COUNT(DISTINCT s.year) = (SELECT COUNT(DISTINCT year) FROM STUDENT)`.",
+      "solution": "JOIN `CLUB -> MEMBERSHIP -> STUDENT`, `WHERE m.status = 'approved'`, `GROUP BY c.club_id, c.club_name, c.category`, `HAVING COUNT(DISTINCT s.year) = (SELECT COUNT(DISTINCT year) FROM STUDENT)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "**Phép chia SQL** theo `year` học: `HAVING COUNT(DISTINCT s.year) = (SELECT COUNT(DISTINCT year) FROM STUDENT)`.",
+      "patternIds": [
+        "relational-division",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Nối `CLUB -> MEMBERSHIP -> STUDENT` với `m.status = 'approved'`.",
+        "Nhóm theo `c.club_id, c.club_name, c.category`.",
+        "So sánh `COUNT(DISTINCT s.year) = (SELECT COUNT(DISTINCT year) FROM STUDENT)`."
+      ],
+      "commonMistakes": [
+        "Hardcode `= 4` thay vì `(SELECT COUNT(DISTINCT year) FROM STUDENT)` (sẽ sai nếu dữ liệu chỉ có 3 năm học khác nhau)."
+      ],
+      "lookupKeywords": [
+        "relational-division",
+        "count-distinct",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cm-20261-e2-q10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "delete",
+      "subquery",
+      "having"
+    ],
+    "section": "Exam 2 · Part C. Advanced",
+    "points": 1,
+    "title": "Exam 2 · Q10 — Enforcing the three-club limit (DELETE)",
+    "prompt": "**Original (EN):** Under the rules, each student may join at most three clubs. Delete all `pending` registrations belonging to students who already have `approved` registrations in at least `3` distinct clubs.\n\n*Lưu ý MySQL 8.4*: Trong MySQL, `DELETE FROM MEMBERSHIP` không được tham chiếu trực tiếp `MEMBERSHIP` trong subquery cùng cấp (`ERROR 1093`); phải bọc qua derived table `(SELECT student_id FROM (...) AS t)`.",
+    "datasetId": "club-membership-full",
+    "datasetName": "Club Membership (GK 20261 · Exam 2)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "exact",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELETE FROM MEMBERSHIP\nWHERE status = 'pending'\n  AND student_id IN (\n    SELECT student_id\n    FROM (\n      SELECT student_id\n      FROM MEMBERSHIP\n      WHERE status = 'approved'\n      GROUP BY student_id\n      HAVING COUNT(DISTINCT club_id) >= 3\n    ) AS eligible_students\n  );",
+    "testCaseIds": [
+      "tc-club-full",
+      "tc-club-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "cm-20261-e2-q10-r1",
+        "criterion": "Chỉ xóa các dòng có status = 'pending', giữ nguyên dòng approved và các pending của SV có < 3 CLB approved."
+      },
+      {
+        "id": "cm-20261-e2-q10-r2",
+        "criterion": "Bọc subquery trong derived table để tránh lỗi ERROR 1093 trên MySQL 8.4."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề GK Thực hành CSDL 20261 — Exam 2 (Club Membership)",
+      "year": "2026",
+      "shift": "20261-E2",
+      "questionNumber": "Q10",
+      "isSynthetic": false,
+      "note": "Đề thi thật GK 20261; sử dụng dữ liệu mô phỏng (synthetic/practice dataset) vì tài liệu gốc không kèm script INSERT.",
+      "materialId": "lab-gk-20261",
+      "page": 6,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng DML `DELETE` theo điều kiện nhóm `HAVING COUNT(DISTINCT club_id) >= 3`.",
+      "level2": "Trong MySQL 8.4, bọc subquery `SELECT student_id FROM MEMBERSHIP WHERE status = 'approved' GROUP BY student_id HAVING COUNT(DISTINCT club_id) >= 3` vào thêm một lớp `SELECT student_id FROM (...) AS t`.",
+      "solution": "DELETE FROM MEMBERSHIP WHERE status = 'pending' AND student_id IN (SELECT student_id FROM (SELECT student_id FROM MEMBERSHIP WHERE status = 'approved' GROUP BY student_id HAVING COUNT(DISTINCT club_id) >= 3) AS t);"
+    },
+    "openBookGuide": {
+      "patternSummary": "Xóa (`DELETE`) các đăng ký `pending` của sinh viên đã `approved >= 3` CLB. Lưu ý đặc thù MySQL: phải bọc subquery 2 lớp để tránh `ERROR 1093: You can't specify target table 'MEMBERSHIP' for update in FROM clause`.",
+      "patternIds": [
+        "delete-subquery",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Viết truy vấn tìm `student_id` đã `approved` ở `>= 3` CLB phân biệt.",
+        "Bọc vào derived table `SELECT student_id FROM (...) AS t`.",
+        "Viết `DELETE FROM MEMBERSHIP WHERE status = 'pending' AND student_id IN (...)`."
+      ],
+      "commonMistakes": [
+        "Thiếu `WHERE status = 'pending'` làm xóa nhầm cả các dòng `approved` của sinh viên!",
+        "Không bọc derived table khiến MySQL báo lỗi `ERROR 1093`."
+      ],
+      "lookupKeywords": [
+        "delete",
+        "subquery",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11 với dữ liệu mô phỏng và tập kiểm thử biên."
+    },
+    "stateSpec": {
+      "mode": "dml_snapshot",
+      "verifyQueries": [
+        {
+          "label": "Bảng MEMBERSHIP sau thực thi",
+          "sql": "SELECT membership_id, student_id, club_id, registered_date, status FROM MEMBERSHIP ORDER BY membership_id ASC;"
+        },
+        {
+          "label": "Bảo toàn bảng STUDENT",
+          "sql": "SELECT student_id, full_name, faculty, year FROM STUDENT ORDER BY student_id ASC;"
+        },
+        {
+          "label": "Bảo toàn bảng CLUB",
+          "sql": "SELECT club_id, club_name, category, founded_date FROM CLUB ORDER BY club_id ASC;"
+        }
+      ]
+    }
+  }
+]

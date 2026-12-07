@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "ch6",
+  "chapterTitle": "Chương 6: Bảo mật, Toàn vẹn, Giao dịch & Lưu trữ",
+  "topics": [
+    {
+      "topicId": "k-ch6-security-views",
+      "file": "security-views.json",
+      "order": 1,
+      "title": "Khung nhìn (View) & Phân quyền (GRANT / REVOKE)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Bảo mật & Phân quyền"
+    },
+    {
+      "topicId": "k-ch6-integrity-triggers",
+      "file": "integrity-triggers.json",
+      "order": 2,
+      "title": "Ràng buộc Toàn vẹn, CHECK & Trigger (ECA)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Toàn vẹn & Trigger"
+    },
+    {
+      "topicId": "k-ch6-transactions-recovery",
+      "file": "transactions-recovery.json",
+      "order": 3,
+      "title": "Giao dịch (ACID), Điều khiển Đồng thời & Phục hồi",
+      "examPriority": "core_exam",
+      "sectionGroup": "Giao dịch & Phục hồi"
+    },
+    {
+      "topicId": "k-ch6-storage-indexing",
+      "file": "storage-indexing.json",
+      "order": 6,
+      "title": "Tổ chức Tệp Vật lý, Băm (Hash) & Chỉ mục (B+Tree)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Lưu trữ Vật lý & Chỉ mục"
+    },
+    {
+      "topicId": "k-ch6-concurrency-schedules",
+      "file": "concurrency-schedules.json",
+      "order": 4,
+      "title": "Lịch biểu, Đồ thị phụ thuộc (Precedence Graph) & Khóa 2 pha (2PL)",
+      "examPriority": "core_exam",
+      "sectionGroup": "Điều khiển Đồng thời & Lịch biểu"
+    },
+    {
+      "topicId": "k-ch6-logging-checkpoint",
+      "file": "logging-checkpoint.json",
+      "order": 5,
+      "title": "Phục hồi dữ liệu: Nhật ký (Undo/Redo Log) & Checkpoint",
+      "examPriority": "core_exam",
+      "sectionGroup": "Phục hồi Dữ liệu"
+    }
+  ]
+}

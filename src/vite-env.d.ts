@@ -1,9 +1,10 @@
 /// <reference types="vite/client" />
 
-interface ImportMetaEnv {
-  readonly VITE_DATA_SERVICE_URL?: string;
+declare module 'monaco-editor/esm/vs/languages/definitions/_.contribution.js' {
+  export function registerLanguage(definition: { id: string; extensions: string[]; aliases: string[]; loader: () => Promise<unknown> }): void;
 }
 
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
+declare module 'monaco-editor/esm/vs/languages/definitions/mysql/mysql.js' {
+  export const conf: unknown;
+  export const language: unknown;
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DB Studio Design System — Ivory Studio (Light) & Obsidian Lab (Dark)
+   DB Studio Design System — Ivory Light & Ivory Dark
    Centralized CSS custom properties (SPEC-04). No ad-hoc component hex codes.
    ========================================================================== */
 
@@ -25,77 +25,108 @@
   --accent: #37664E;
   --accent-hover: #2C523F;
   --accent-fg: #FFFEFB;
+  --accent-text: #37664E;
   --accent-tint: #E8F0EB;
   --accent-border: #B9CEBF;
 
-  /* Semantic Status */
-  --success-fg: #285B3B;
-  --success-bg: #E7F0E6;
-  --success-border: #B7D3B6;
+  /* Semantic Status (high contrast >= 4.5:1) */
+  --success-fg: #185830;
+  --success-bg: #DCEFE2;
+  --success-border: #4D9668;
 
-  --error-fg: #963C32;
-  --error-bg: #F9E8E5;
-  --error-border: #E5B9B3;
+  --error-fg: #8E1F19;
+  --error-bg: #FCE2DF;
+  --error-border: #D46A62;
 
-  --warning-fg: #8A641C;
-  --warning-bg: #F8F0DC;
-  --warning-border: #E1CE9C;
+  --warning-fg: #7B4C08;
+  --warning-bg: #FBF0D4;
+  --warning-border: #D9A043;
 
-  --info-fg: #495D89;
-  --info-bg: #ECEEF5;
-  --info-border: #C4CCE0;
+  --missed-fg: #92400E;
+  --missed-bg: #FEF0D9;
+  --missed-border: #D97706;
+
+  --blank-fg: #4B5563;
+  --blank-bg: #EEF0F3;
+  --blank-border: #B5BCC4;
+
+  --infra-fg: #334E68;
+  --infra-bg: #E8EEF4;
+  --infra-border: #627D98;
+
+  --info-fg: #344D7D;
+  --info-bg: #E6ECF8;
+  --info-border: #99AEDB;
 
   /* Focus & Overlays */
   --focus-ring: #37664E;
   --backdrop: rgba(36, 40, 36, 0.28);
   --shadow-overlay: 0 8px 24px rgba(36, 40, 36, 0.08);
+  --visual-paper-bg: #FAF8F3;
+  --visual-paper-border: #D5D2C6;
 }
 
+[data-theme='ivory-dark'],
 [data-theme='obsidian'] {
   color-scheme: dark;
 
   /* Core Surfaces & Ink */
-  --bg-canvas: #101114;
-  --bg-surface: #191B20;
-  --bg-subtle: #21242B;
-  --bg-elevated: #1E2127;
-  --bg-code: #14161B;
+  --bg-canvas: #151716;
+  --bg-surface: #1C1F1D;
+  --bg-subtle: #232724;
+  --bg-elevated: #202421;
+  --bg-code: #181B19;
 
-  --text-primary: #E7E9EF;
-  --text-secondary: #959BA8;
-  --text-muted: #767C89;
+  --text-primary: #EDF0EB;
+  --text-secondary: #B0B9B2;
+  --text-muted: #869189;
 
-  --border-default: #2B2E36;
-  --border-strong: #3E434E;
+  --border-default: #2D332F;
+  --border-strong: #3E4741;
 
-  /* Accent */
-  --accent: #A49AF5;
-  --accent-hover: #B6AEF7;
-  --accent-fg: #101114;
-  --accent-tint: rgba(164, 154, 245, 0.14);
-  --accent-border: rgba(164, 154, 245, 0.36);
+  /* Forest Green Accent (Ivory Dark — consistent with Ivory Light) */
+  --accent: #315E4B;
+  --accent-hover: #3D735C;
+  --accent-fg: #FFFEFB;
+  --accent-text: #80B69B;
+  --accent-tint: #22352B;
+  --accent-border: #3E6B56;
 
-  /* Semantic Status */
-  --success-fg: #7BD49F;
-  --success-bg: rgba(123, 212, 159, 0.12);
-  --success-border: rgba(123, 212, 159, 0.3);
+  /* Semantic Status (high contrast Ivory Dark >= 4.5:1) */
+  --success-fg: #6EE7A0;
+  --success-bg: rgba(34, 197, 94, 0.22);
+  --success-border: rgba(74, 222, 128, 0.65);
 
-  --error-fg: #F09085;
-  --error-bg: rgba(240, 144, 133, 0.12);
-  --error-border: rgba(240, 144, 133, 0.32);
+  --error-fg: #FDA4AF;
+  --error-bg: rgba(239, 68, 68, 0.22);
+  --error-border: rgba(248, 113, 113, 0.65);
 
-  --warning-fg: #E6BC65;
-  --warning-bg: rgba(230, 188, 101, 0.12);
-  --warning-border: rgba(230, 188, 101, 0.32);
+  --warning-fg: #FCD34D;
+  --warning-bg: rgba(245, 158, 11, 0.20);
+  --warning-border: rgba(251, 191, 36, 0.60);
+
+  --missed-fg: #FDBA74;
+  --missed-bg: rgba(249, 115, 22, 0.22);
+  --missed-border: rgba(251, 146, 60, 0.65);
+
+  --blank-fg: #CBD5E1;
+  --blank-bg: rgba(148, 163, 184, 0.16);
+  --blank-border: rgba(148, 163, 184, 0.45);
+
+  --infra-fg: #A3B8CC;
+  --infra-bg: rgba(100, 130, 160, 0.20);
+  --infra-border: rgba(148, 175, 204, 0.55);
 
   --info-fg: #9EB1EA;
-  --info-bg: rgba(158, 177, 234, 0.12);
-  --info-border: rgba(158, 177, 234, 0.32);
+  --info-bg: rgba(158, 177, 234, 0.16);
+  --info-border: rgba(158, 177, 234, 0.45);
 
   /* Focus & Overlays */
-  --focus-ring: #A49AF5;
-  --backdrop: rgba(6, 7, 9, 0.62);
-  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --focus-ring: #80B69B;
+  --backdrop: rgba(8, 10, 9, 0.66);
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.44);
+  --visual-paper-bg: #FAF8F3;
+  --visual-paper-border: #D5D2C6;
 }
 
 :root {

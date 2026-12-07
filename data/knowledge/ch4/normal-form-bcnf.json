@@ -156,7 +156,7 @@
   ],
   "commonMistakes": [
     "**Cho rằng mọi lược đồ đạt 3NF đều đạt BCNF**: Sai! Khi có nhiều khóa ứng viên gối đầu nhau (như $AB$ và $AC$ trong Ví dụ 1), vẫn tồn tại lược đồ đạt 3NF nhưng chưa đạt BCNF.",
-    "**Tưởng BCNF yếu hơn 3NF**: Ngược lại, BCNF chặt hơn 3NF ($\text{BCNF} \\subset \\text{3NF}$); bất kỳ lược đồ nào đạt BCNF đều tự động đạt 3NF, 2NF, 1NF.",
+    "**Tưởng BCNF yếu hơn 3NF**: Ngược lại, BCNF chặt hơn 3NF ($\\\\text{BCNF} \\\\subset \\\\text{3NF}$); bất kỳ lược đồ nào đạt BCNF đều tự động đạt 3NF, 2NF, 1NF.",
     "**Chỉ kiểm tra dựa trên một khóa** trong câu hỏi dạng chuẩn cao nhất — dễ phân loại sai giữa 2NF, 3NF và BCNF."
   ],
   "examAnswerTemplate": {

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch6-integrity-triggers",
+  "topicId": "k-ch6-integrity-triggers",
+  "chapterId": "ch6",
+  "chapterTitle": "Chương 6: Bảo mật, Toàn vẹn, Giao dịch & Lưu trữ",
+  "sectionGroup": "Toàn vẹn & Trigger",
+  "order": 2,
+  "examPriority": "core_exam",
+  "title": "Ràng buộc Toàn vẹn, CHECK & Trigger (ECA)",
+  "summary": "Ràng buộc miền, thực thể, tham chiếu, CHECK, Assertion và Trigger theo mô hình Event–Condition–Action.",
+  "keywords": [
+    "rang buoc toan ven",
+    "check",
+    "assertion",
+    "trigger",
+    "eca"
+  ],
+  "learningObjectives": [
+    "Phân biệt phạm vi kiểm tra của `CHECK` (cột/bộ trên 1 bảng), `ASSERTION` (nhiều bảng) và `TRIGGER`.",
+    "Mô tả 3 thành phần ECA của Trigger: Event (`BEFORE/AFTER INSERT/UPDATE/DELETE`), Condition (`WHEN`), Action (`BEGIN...END`)."
+  ],
+  "prerequisites": [
+    "k-ch3-sql-ddl-dml"
+  ],
+  "intuitiveExplanation": "Ràng buộc toàn vẹn bảo đảm dữ liệu trong CSDL luôn hợp lệ về mặt ngữ nghĩa. Với các quy tắc phức tạp liên bảng hoặc cần tự động tính toán/ghi nhật ký khi dữ liệu thay đổi, ta dùng `TRIGGER`.",
+  "formalDefinition": {
+    "text": "- **Mô hình ECA của Trigger**:\n  - **Event**: `BEFORE | AFTER` + `INSERT | UPDATE | DELETE` trên bảng.\n  - **Condition**: điều kiện kiểm tra (dùng `NEW`, `OLD`).\n  - **Action**: khối lệnh thực thi (`FOR EACH ROW` hoặc `FOR EACH STATEMENT`).",
+    "formulas": []
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch6-trigger-old-new",
+      "title": "Ví dụ: Sử dụng OLD và NEW trong Trigger",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Trong trigger `BEFORE UPDATE`, làm sao truy cập giá trị trước và sau khi sửa?",
+      "steps": [
+        "`OLD.col` lưu giá trị trước khi cập nhật.",
+        "`NEW.col` lưu giá trị mới chuẩn bị ghi."
+      ],
+      "conclusion": "Dùng `OLD` và `NEW` (riêng `INSERT` chỉ có `NEW`, `DELETE` chỉ có `OLD`).",
+      "verificationNote": "Đối chiếu 13_Constraints_and_Triggers.pdf tr.22–28."
+    },
+    {
+      "id": "ex-ch6-trigger-eca",
+      "title": "Ví dụ: Cấu trúc ECA trong Trigger kiểm tra lương",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Viết mô hình ECA (Event - Condition - Action) cho trigger đảm bảo lương nhân viên không giảm khi `UPDATE`.",
+      "steps": [
+        "**Event**: `BEFORE UPDATE ON NhanVien FOR EACH ROW`.",
+        "**Condition**: `NEW.Luong < OLD.Luong`.",
+        "**Action**: Báo lỗi (`SIGNAL SQLSTATE '45000'`) hoặc gán lại `SET NEW.Luong = OLD.Luong`."
+      ],
+      "conclusion": "Trigger tự động thực thi quy tắc nghiệp vụ động mà `CHECK` tĩnh không làm được.",
+      "verificationNote": "Đối chiếu 13_Constraints_and_Triggers.pdf tr.25–32."
+    }
+  ],
+  "commonMistakes": [
+    "Dùng `OLD` trong trigger `INSERT` hoặc dùng `NEW` trong trigger `DELETE`.",
+    "Dùng `CHECK` cho ràng buộc liên bảng hoặc so sánh giá trị cũ/mới (`OLD` vs `NEW`) — những trường hợp này bắt buộc phải dùng Trigger.",
+    "Quên rằng `FOR EACH ROW` kích hoạt trên từng dòng bị tác động, còn `BEFORE`/`AFTER` quyết định thời điểm can thiệp."
+  ],
+  "quickRevision": {
+    "definition": "Trigger theo mô hình ECA (Event – Condition – Action); INSERT có NEW, DELETE có OLD, UPDATE có cả hai.",
+    "formulas": [],
+    "algorithmSteps": [],
+    "keyTips": [
+      "CHECK chỉ kiểm tra trên 1 bảng; Trigger xử lý được logic liên bảng."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-it3090-13t",
+      "title": "13_Constraints_and_Triggers.pdf",
+      "pages": [
+        9,
+        16,
+        22
+      ],
+      "contentType": "slide_course"
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch6-security-views",
+    "k-ch6-transactions-recovery"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch6-14",
+    "final-auth-ch6-17"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu 13_Constraints_and_Triggers.pdf."
+  }
+}

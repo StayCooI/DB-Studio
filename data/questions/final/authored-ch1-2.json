@@ -1,0 +1,928 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-01",
+    "chapterId": "ch1-2",
+    "topic": "Kiến trúc 3 mức & Độc lập dữ liệu",
+    "type": "single_choice",
+    "prompt": "Khi người quản trị cơ sở dữ liệu bổ sung một chỉ mục B+Tree trên cột `Email` của bảng `SinhVien` để tăng tốc độ tìm kiếm mà không làm thay đổi cấu trúc các bảng logic hay mã nguồn ứng dụng, tính chất nào đang được đảm bảo?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Độc lập dữ liệu vật lý (Physical Data Independence)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Độc lập dữ liệu logic (Logical Data Independence)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tính toàn vẹn thực thể (Entity Integrity)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tính bền vững giao dịch (Durability)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thay đổi ở mức lưu trữ vật lý (chỉ mục, phân vùng, cấu trúc tệp) thuộc loại độc lập dữ liệu nào?",
+      "level2": "Phân biệt: thay đổi lược đồ trong (internal/physical) không ảnh hưởng lược đồ khái niệm (conceptual) là độc lập dữ liệu vật lý.",
+      "solution": "Việc thêm chỉ mục B+Tree chỉ thay đổi cấu trúc lưu trữ ở mức vật lý (lược đồ trong) mà không làm thay đổi lược đồ khái niệm hay lược đồ ngoài. Đây chính là **Độc lập dữ liệu vật lý**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-db-overview"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-db-overview"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập, 1 đáp án đúng duy nhất."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-02",
+    "chapterId": "ch1-2",
+    "topic": "Mô hình dữ liệu",
+    "type": "single_choice",
+    "prompt": "Trong mô hình dữ liệu quan hệ (Relational Model), một bộ (tuple) tương ứng với khái niệm nào trong bảng dữ liệu chuẩn?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Một dòng (bản ghi) trong bảng"
+      },
+      {
+        "id": "opt-b",
+        "text": "Một cột (thuộc tính) trong bảng"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tập hợp tất cả các miền giá trị hợp lệ"
+      },
+      {
+        "id": "opt-d",
+        "text": "Một ràng buộc khóa ngoài giữa hai bảng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nhớ lại cặp thuật ngữ: Relation = Bảng, Attribute = Cột, Tuple = ?",
+      "level2": "Mỗi tuple chứa giá trị cho từng thuộc tính của một đối tượng cụ thể.",
+      "solution": "Trong mô hình quan hệ, quan hệ (relation) tương ứng với bảng, thuộc tính (attribute) tương ứng với cột, còn bộ (tuple) tương ứng với **một dòng (bản ghi)** trong bảng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-data-models"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-03",
+    "chapterId": "ch1-2",
+    "topic": "Mô hình ER — Thực thể yếu",
+    "type": "single_choice",
+    "prompt": "Phát biểu nào sau đây mô tả ĐÚNG nhất về **tập thực thể yếu (Weak Entity Set)** trong mô hình ER?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Không có đủ thuộc tính để tự tạo khóa chính duy nhất và phải dựa vào khóa của tập thực thể chủ (Identifying Entity Set)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ có một thuộc tính duy nhất và không bao giờ tham gia vào bất kỳ mối liên kết nào"
+      },
+      {
+        "id": "opt-c",
+        "text": "Luôn có bậc tham gia là tùy chọn (partial participation) trong liên kết định danh"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không thể chuyển đổi sang mô hình quan hệ bằng cách thêm khóa ngoài"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Ví dụ kinh điển: `ThanNhan` phụ thuộc vào `NhanVien`.",
+      "level2": "Thực thể yếu có khóa cục bộ (discriminator) kết hợp với khóa chính của thực thể chủ, và tham gia toàn bộ (total participation) vào liên kết định danh.",
+      "solution": "Tập thực thể yếu không có khóa chính độc lập mà dùng **khóa cục bộ (discriminator)** kết hợp với **khóa chính của tập thực thể chủ** thông qua liên kết định danh (tham gia toàn bộ)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-model"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-04",
+    "chapterId": "ch1-2",
+    "topic": "Chuyển đổi ER sang Quan hệ (M:N)",
+    "type": "single_choice",
+    "prompt": "Khi chuyển đổi một mối liên kết nhiều–nhiều ($M:N$) giữa hai tập thực thể `SinhVien(MaSV, HoTen)` và `MonHoc(MaMH, TenMH)` có kèm thuộc tính liên kết `Diem` sang mô hình quan hệ, cách chuyển chuẩn xác là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tạo một bảng quan hệ mới chứa khóa chính của cả `SinhVien` và `MonHoc` làm khóa chính (tổ hợp) cùng thuộc tính `Diem`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Đặt `MaMH` và `Diem` làm khóa ngoài trong bảng `SinhVien`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Gộp hai bảng `SinhVien` và `MonHoc` thành một bảng duy nhất"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ lưu `Diem` trong bảng `MonHoc` và bỏ qua `MaSV`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Một sinh viên học nhiều môn và một môn có nhiều sinh viên học.",
+      "level2": "Liên kết M:N không thể gộp vào một bên mà không gây dư thừa/đa trị; bắt buộc tách bảng trung gian.",
+      "solution": "Mối liên kết $M:N$ luôn phải chuyển thành **một quan hệ (bảng) mới**, có khóa chính gồm khóa chính của hai thực thể tham gia (`MaSV`, `MaMH`) và chứa các thuộc tính của liên kết (`Diem`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-05",
+    "chapterId": "ch1-2",
+    "topic": "Chuyển đổi ER sang Quan hệ (Đa trị)",
+    "type": "numeric_answer",
+    "prompt": "Cho tập thực thể `NhanVien(MaNV, HoTen, {SoDienThoai})` trong đó `MaNV` là khóa chính và `SoDienThoai` là thuộc tính **đa trị** (một nhân viên có thể có nhiều số điện thoại). Khi chuyển sang mô hình quan hệ chuẩn 1NF, cần tạo tối thiểu bao nhiêu bảng?",
+    "answer": {
+      "value": 2,
+      "tolerance": 0,
+      "unit": "bảng"
+    },
+    "hints": {
+      "level1": "Thuộc tính đa trị không thể lưu trực tiếp dưới dạng một cột đơn trị nếu muốn đạt 1NF.",
+      "level2": "Cần 1 bảng cho `NhanVien(MaNV, HoTen)` và 1 bảng riêng cho thuộc tính đa trị `NhanVien_SDT(MaNV, SoDienThoai)`.",
+      "solution": "Theo quy tắc chuyển đổi ER sang quan hệ, mỗi thuộc tính đa trị phải tách thành **1 bảng riêng** chứa khóa chính của thực thể chủ và giá trị thuộc tính đa trị. Do đó tổng cộng cần **2 bảng**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-06",
+    "chapterId": "ch1-2",
+    "topic": "Ràng buộc mô hình quan hệ",
+    "type": "multiple_choice",
+    "prompt": "Chọn TẤT CẢ các phát biểu ĐÚNG về **Khóa chính (Primary Key)** và **Khóa ngoài (Foreign Key)** trong mô hình quan hệ:",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thuộc tính thuộc khóa chính không được nhận giá trị `NULL` (Entity Integrity)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Giá trị của khóa ngoài (nếu khác `NULL`) phải khớp với một giá trị khóa chính/khóa duy nhất tồn tại ở bảng tham chiếu"
+      },
+      {
+        "id": "opt-c",
+        "text": "Một bảng có thể có nhiều hơn một khóa chính"
+      },
+      {
+        "id": "opt-d",
+        "text": "Khóa ngoài luôn bắt buộc phải là `NOT NULL` trong mọi trường hợp"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b"
+      ]
+    },
+    "hints": {
+      "level1": "Kiểm tra từng tính chất: Entity Integrity, Referential Integrity, số lượng PK trên 1 bảng, và tính bắt buộc của FK.",
+      "level2": "Một bảng chỉ có tối đa 1 khóa chính; khóa ngoài có thể `NULL` nếu liên kết là tùy chọn.",
+      "solution": "Khóa chính không được chứa `NULL` (Entity Integrity) và khóa ngoài khác `NULL` phải tham chiếu tới giá trị tồn tại ở bảng cha (Referential Integrity). Sai: mỗi bảng chỉ có tối đa 1 khóa chính, và khóa ngoài được phép `NULL` khi liên kết tùy chọn."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-data-models"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-07",
+    "chapterId": "ch1-2",
+    "topic": "Mô hình ER — Thuộc tính",
+    "type": "short_answer",
+    "prompt": "Thuộc tính có giá trị được tính toán từ các thuộc tính khác (ví dụ: `Tuoi` tính từ `NgaySinh` và ngày hiện tại) trong mô hình ER được gọi là thuộc tính gì (tiếng Việt hoặc tiếng Anh)?",
+    "answer": {
+      "acceptedAnswers": [
+        "thuộc tính suy diễn",
+        "suy diễn",
+        "derived attribute",
+        "derived"
+      ],
+      "caseSensitive": false
+    },
+    "hints": {
+      "level1": "Trong sơ đồ ER, thuộc tính này được vẽ bằng hình elip nét đứt.",
+      "level2": "Tên tiếng Anh là Derived Attribute.",
+      "solution": "Thuộc tính tính toán từ các thuộc tính khác gọi là **thuộc tính suy diễn (derived attribute)**, ký hiệu bằng hình elip nét đứt trong sơ đồ ER."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-model"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Không lộ đáp án trong prompt."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-08",
+    "chapterId": "ch1-2",
+    "topic": "Chuyển đổi ER sang Quan hệ (1:N)",
+    "type": "single_choice",
+    "prompt": "Với mối liên kết $1:N$ giữa `PhongBan(MaPB, TenPB)` (bên 1) và `NhanVien(MaNV, HoTen)` (bên N, tham gia toàn bộ), cách chuyển đổi tối ưu sang mô hình quan hệ là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thêm khóa chính `MaPB` của `PhongBan` vào bảng `NhanVien` làm khóa ngoài"
+      },
+      {
+        "id": "opt-b",
+        "text": "Thêm `MaNV` vào bảng `PhongBan` làm khóa ngoài"
+      },
+      {
+        "id": "opt-c",
+        "text": "Bắt buộc phải tạo thêm bảng thứ ba `PhongBan_NhanVien`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Xóa khóa chính `MaPB` khỏi bảng `PhongBan`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Mỗi nhân viên thuộc một phòng ban; một phòng ban có nhiều nhân viên.",
+      "level2": "Đưa khóa chính của bên 1 sang bên N làm khóa ngoài để giữ tính đơn trị.",
+      "solution": "Với liên kết $1:N$, ta đưa **khóa chính của bên 1 (`MaPB`) sang bên N (`NhanVien`) làm khóa ngoài** (và có thể đặt `NOT NULL` vì tham gia toàn bộ)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-09",
+    "chapterId": "ch1-2",
+    "topic": "Tổng quan DBMS",
+    "type": "single_choice",
+    "prompt": "Hệ quản trị CSDL (DBMS) giải quyết nhược điểm nào của hệ thống lưu trữ tệp truyền thống (File-processing system)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Dư thừa và không nhất quán dữ liệu, phụ thuộc chặt giữa chương trình và dữ liệu"
+      },
+      {
+        "id": "opt-b",
+        "text": "Loại bỏ hoàn toàn nhu cầu thiết kế cấu trúc dữ liệu"
+      },
+      {
+        "id": "opt-c",
+        "text": "Giúp dữ liệu không cần sao lưu dự phòng"
+      },
+      {
+        "id": "opt-d",
+        "text": "Cho phép mọi người dùng đọc toàn bộ dữ liệu mà không cần phân quyền"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nhớ lại các hạn chế của lưu trữ tệp rời rạc ở Chương 1.",
+      "level2": "Lưu trữ tệp rời rạc gây trùng lặp (redundancy), mâu thuẫn (inconsistency) và khó chia sẻ đồng thời.",
+      "solution": "DBMS khắc phục tình trạng **dư thừa/mâu thuẫn dữ liệu**, cô lập chương trình khỏi cấu trúc lưu trữ vật lý và hỗ trợ truy cập đồng thời, bảo mật, phục hồi."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-db-overview"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-db-overview"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-10",
+    "chapterId": "ch1-2",
+    "topic": "Chuyển đổi Thực thể yếu",
+    "type": "structured_answer",
+    "prompt": "Cho tập thực thể chủ `HoaDon(SoHD, NgayLap)` và tập thực thể yếu `ChiTietHD(STT, SoLuong, DonGia)` phụ thuộc vào `HoaDon` qua liên kết định danh `GomCo` (1:N). Hãy viết lược đồ quan hệ sau khi chuyển đổi, chỉ rõ **Khóa chính** và **Khóa ngoài**.",
+    "answer": {
+      "referenceAnswer": {
+        "HoaDon": "HoaDon(SoHD [PK], NgayLap)",
+        "ChiTietHD": "ChiTietHD(SoHD [PK, FK -> HoaDon.SoHD], STT [PK], SoLuong, DonGia)"
+      },
+      "rubric": [
+        "Giữ nguyên bảng HoaDon(SoHD, NgayLap) với PK là SoHD.",
+        "Bảng ChiTietHD có PK tổ hợp gồm (SoHD, STT).",
+        "ChiTietHD.SoHD là FK tham chiếu HoaDon.SoHD (thường kèm ON DELETE CASCADE)."
+      ]
+    },
+    "hints": {
+      "level1": "Thực thể yếu không thể tự xác định duy nhất chỉ bằng `STT`.",
+      "level2": "Khóa chính của bảng thực thể yếu = Khóa chính của thực thể chủ + Khóa cục bộ (discriminator).",
+      "solution": "Lược đồ quan hệ chuẩn:\n1. `HoaDon(SoHD, NgayLap)` — PK: `SoHD`.\n2. `ChiTietHD(SoHD, STT, SoLuong, DonGia)` — PK: `(SoHD, STT)`; FK: `SoHD` tham chiếu `HoaDon(SoHD)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational",
+      "k-ch12-er-model"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập cho Self-Check."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-11",
+    "chapterId": "ch1-2",
+    "topic": "Siêu khóa & Khóa ứng viên",
+    "type": "single_choice",
+    "prompt": "Phát biểu nào sau đây phân biệt ĐÚNG giữa **Siêu khóa (Superkey)** và **Khóa ứng viên (Candidate Key)**?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Khóa ứng viên là siêu khóa tối thiểu (không chứa tập con thực sự nào cũng là siêu khóa)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Mọi siêu khóa đều là khóa ứng viên"
+      },
+      {
+        "id": "opt-c",
+        "text": "Khóa ứng viên luôn chỉ gồm đúng 1 thuộc tính"
+      },
+      {
+        "id": "opt-d",
+        "text": "Siêu khóa không thể xác định duy nhất một bộ trong quan hệ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nếu $K$ là siêu khóa và bỏ đi bất kỳ thuộc tính nào của $K$ thì không còn là siêu khóa nữa.",
+      "level2": "Tính tối thiểu (minimality) là điểm phân biệt khóa ứng viên với siêu khóa bất kỳ.",
+      "solution": "**Khóa ứng viên** là **siêu khóa tối thiểu**: nó xác định duy nhất mỗi bộ và không có tập con thực sự nào của nó giữ được tính chất này."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-data-models"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-12",
+    "chapterId": "ch1-2",
+    "topic": "Chuyển đổi liên kết 1:1",
+    "type": "single_choice",
+    "prompt": "Khi chuyển đổi mối liên kết $1:1$ giữa hai tập thực thể $A$ (tham gia tùy chọn) và $B$ (tham gia toàn bộ), cách nào gọn và ít giá trị `NULL` nhất?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Đặt khóa chính của $A$ làm khóa ngoài (và `UNIQUE`) trong bảng $B$"
+      },
+      {
+        "id": "opt-b",
+        "text": "Đặt khóa chính của $B$ làm khóa ngoài trong bảng $A$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tạo thêm bảng thứ ba nối $A$ và $B$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không cần khóa ngoài vì quan hệ là 1:1"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Bên tham gia toàn bộ ($B$) luôn có đối tác bên $A$, còn bên $A$ có thể không có.",
+      "level2": "Đặt khóa ngoài ở bên tham gia toàn bộ sẽ tránh được các ô `NULL`.",
+      "solution": "Vì mọi thực thể $B$ đều tham gia liên kết, đặt khóa chính của $A$ vào $B$ (kèm ràng buộc `UNIQUE` và `NOT NULL`) giúp tránh phát sinh `NULL` như khi đặt ngược lại."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-13",
+    "chapterId": "ch1-2",
+    "topic": "Độc lập dữ liệu logic",
+    "type": "single_choice",
+    "prompt": "Khi thêm một cột mới vào bảng cơ sở mà các khung nhìn (View) và chương trình ứng dụng hiện có vẫn chạy bình thường không cần sửa lại, tính chất nào đang được đảm bảo?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Độc lập dữ liệu logic (Logical Data Independence)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Độc lập dữ liệu vật lý (Physical Data Independence)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Toàn vẹn tham chiếu (Referential Integrity)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tính nguyên tố (Atomicity)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thay đổi ở lược đồ khái niệm (logic) không ảnh hưởng lược đồ ngoài.",
+      "level2": "Phân biệt với độc lập vật lý (thay đổi chỉ mục/lưu trữ).",
+      "solution": "Thay đổi cấu trúc logic (bổ sung cột/tách bảng) mà không làm hỏng giao diện lược đồ ngoài là **Độc lập dữ liệu logic (Logical Data Independence)**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-db-overview"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-db-overview"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-14",
+    "chapterId": "ch1-2",
+    "topic": "Liên kết đệ quy (Recursive)",
+    "type": "single_choice",
+    "prompt": "Trong sơ đồ ER, mối liên kết `QuanLy(1:N)` nối từ tập thực thể `NhanVien(MaNV, HoTen)` về **chính nó** (một nhân viên quản lý nhiều nhân viên khác) khi chuyển sang mô hình quan hệ sẽ được biểu diễn như thế nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thêm cột `MaNguoiQL` vào chính bảng `NhanVien` làm khóa ngoài tham chiếu `NhanVien(MaNV)`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Bắt buộc tách thành 2 bảng `NhanVien` và `NguoiQuanLy` riêng biệt"
+      },
+      {
+        "id": "opt-c",
+        "text": "Xóa khóa chính `MaNV` khỏi bảng `NhanVien`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không thể biểu diễn liên kết đệ quy trong mô hình quan hệ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Không cần tạo thêm bảng mới cho liên kết 1:N.",
+      "level2": "Thêm một cột khóa ngoài trong chính bảng `NhanVien` tham chiếu tới `NhanVien(MaNV)`.",
+      "solution": "Liên kết đệ quy $1:N$ được chuyển bằng cách thêm cột `MaNguoiQL` ngay trong bảng `NhanVien` làm khóa ngoài tham chiếu tới `NhanVien(MaNV)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-15",
+    "chapterId": "ch1-2",
+    "topic": "Liên kết bậc 3 (Ternary)",
+    "type": "single_choice",
+    "prompt": "Khi chuyển đổi một mối liên kết bậc 3 (Ternary Relationship) giữa `NhaCungCap(MaNCC)`, `DuAn(MaDA)` và `VatTu(MaVT)` kèm thuộc tính `SoLuong` sang mô hình quan hệ, ta cần:",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tạo một bảng mới chứa khóa chính của cả 3 thực thể và thuộc tính `SoLuong`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ đưa `MaVT` vào bảng `DuAn`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Gộp cả 3 bảng thành 1 bảng duy nhất"
+      },
+      {
+        "id": "opt-d",
+        "text": "Bỏ qua thuộc tính `SoLuong`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Liên kết bậc 3 nối đồng thời 3 tập thực thể.",
+      "level2": "Tạo một bảng mới chứa khóa chính của cả 3 thực thể.",
+      "solution": "Mối liên kết bậc 3 được chuyển thành **một bảng quan hệ mới** có khóa chính tổ hợp `(MaNCC, MaDA, MaVT)` (hoặc tập khóa phù hợp) cùng thuộc tính `SoLuong`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-16",
+    "chapterId": "ch1-2",
+    "topic": "Thuộc tính phức hợp (Composite)",
+    "type": "single_choice",
+    "prompt": "Thuộc tính `DiaChi` gồm các thành phần con (`SoNha`, `TenDuong`, `QuanHuyen`, `ThanhPho`) trong mô hình ER thuộc loại nào, và khi chuyển sang bảng quan hệ chuẩn thì xử lý ra sao?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thuộc tính phức hợp; trải phẳng thành các cột đơn (`SoNha`, `TenDuong`, `QuanHuyen`, `ThanhPho`) trong bảng"
+      },
+      {
+        "id": "opt-b",
+        "text": "Thuộc tính đa trị; bắt buộc tách thành bảng riêng"
+      },
+      {
+        "id": "opt-c",
+        "text": "Thuộc tính suy diễn; không cần lưu trong bảng"
+      },
+      {
+        "id": "opt-d",
+        "text": "Khóa cục bộ của thực thể yếu"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thuộc tính có thể chia nhỏ thành nhiều thành phần con có nghĩa.",
+      "level2": "Trong mô hình quan hệ phẳng, ta trải phẳng thành các cột đơn tương ứng.",
+      "solution": "`DiaChi` là **thuộc tính phức hợp (Composite Attribute)**; khi chuyển sang mô hình quan hệ, ta tách thành các cột đơn (`SoNha`, `TenDuong`, `QuanHuyen`, `ThanhPho`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model",
+      "k-ch12-er-to-relational"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-model"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-17",
+    "chapterId": "ch1-2",
+    "topic": "Ràng buộc tham gia toàn bộ",
+    "type": "single_choice",
+    "prompt": "Trong sơ đồ ER, ký hiệu **đường nối đôi (double line)** từ tập thực thể `DonHang` tới mối liên kết `DatHang` biểu thị điều gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tham gia toàn bộ (Total Participation): mọi `DonHang` đều phải tham gia liên kết `DatHang`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tham gia tùy chọn (Partial Participation)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Liên kết nhiều–nhiều ($M:N$)"
+      },
+      {
+        "id": "opt-d",
+        "text": "`DonHang` là tập thực thể yếu"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phân biệt đường đơn (partial) và đường đôi (total).",
+      "level2": "Mỗi thực thể trong `DonHang` bắt buộc phải tham gia vào ít nhất một liên kết `DatHang`.",
+      "solution": "Đường nối đôi biểu thị **ràng buộc tham gia toàn bộ (Total Participation)**: mọi thực thể `DonHang` đều phải tham gia vào liên kết `DatHang`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-model"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-18",
+    "chapterId": "ch1-2",
+    "topic": "Khóa thay thế (Alternate Key)",
+    "type": "short_answer",
+    "prompt": "Trong một bảng có 3 khóa ứng viên (`MaSV`, `CCCD`, `Email`), nếu ta chọn `MaSV` làm Khóa chính (Primary Key) thì `CCCD` và `Email` được gọi chung là gì?",
+    "answer": {
+      "acceptedAnswers": [
+        "Alternate Key",
+        "khóa thay thế",
+        "khoa thay the"
+      ],
+      "caseSensitive": false
+    },
+    "hints": {
+      "level1": "Các khóa ứng viên còn lại sau khi đã chọn 1 làm Primary Key.",
+      "level2": "Tên tiếng Anh bắt đầu bằng `Alternate ...`.",
+      "solution": "Các khóa ứng viên không được chọn làm khóa chính được gọi là **Khóa thay thế (Alternate Key)**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-data-models"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  }
+]

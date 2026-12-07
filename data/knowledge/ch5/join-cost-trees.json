@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch5-join-cost-trees",
+  "topicId": "k-ch5-join-cost-trees",
+  "chapterId": "ch5",
+  "chapterTitle": "Chương 5: Xử lý & Tối ưu hóa Truy vấn",
+  "sectionGroup": "Cây Truy vấn & Ước lượng Chi phí",
+  "order": 3,
+  "examPriority": "core_exam",
+  "title": "Cây truy vấn, Thứ tự Join & Ước lượng Kích thước / Chi phí",
+  "summary": "Chọn thứ tự kết nối (join order), ước lượng kích thước quan hệ trung gian với giả thiết rõ ràng, thuật toán Join vật lý và Materialization vs Pipelining.",
+  "keywords": [
+    "cay truy van",
+    "query tree",
+    "join order",
+    "thu tu ket noi",
+    "chi phi",
+    "cost estimation",
+    "nested loop",
+    "sort merge",
+    "hash join",
+    "pipelining"
+  ],
+  "learningObjectives": [
+    "Biểu diễn và biến đổi cây truy vấn đại số quan hệ (Query Tree) từ SQL hoặc biểu thức ĐSQH.",
+    "So sánh chi phí và kích thước kết quả trung gian giữa các thứ tự kết nối khác nhau dưới các giả thiết rõ ràng (số bộ, độ chọn lọc, kích thước trang/block).",
+    "Phân biệt 4 thuật toán Join vật lý (Nested-Loop, Index Nested-Loop, Sort-Merge, Partition-Hash) và chiến lược Materialization vs Pipelining."
+  ],
+  "prerequisites": [
+    "k-ch5-query-processing",
+    "k-ch5-ra-optimization"
+  ],
+  "intuitiveExplanation": "Cùng một truy vấn kết nối 3 bảng $R \\bowtie S \\bowtie T$, việc chọn $(R \\bowtie S) \\bowtie T$ hay $R \\bowtie (S \\bowtie T)$ không làm thay đổi kết quả cuối cùng, nhưng có thể làm kích thước bảng trung gian chênh lệch hàng trăm lần. Bộ tối ưu hóa dựa trên chi phí (Cost-Based Optimizer) ước lượng số bộ và số lần đọc/ghi khối đĩa (I/O) để chọn cây truy vấn rẻ nhất.",
+  "formalDefinition": {
+    "text": "- **Ước lượng kích thước kết quả** (với giả thiết phân bố đều và độc lập):\n  - Phép chọn $\\sigma_{A=c}(R)$: $T(\\sigma_{A=c}(R)) \\approx \\frac{T(R)}{V(R, A)}$ (trong đó $T(R)$ là số bộ của $R$, $V(R, A)$ là số giá trị phân biệt của $A$).\n  - Phép kết nối $R \\bowtie_A S$: $T(R \\bowtie_A S) \\approx \\frac{T(R) \\cdot T(S)}{\\max(V(R, A), V(S, A))}$.\n- **Thuật toán Join vật lý** (với $B(R), B(S)$ là số block đĩa):\n  - **Nested-Loop Join**: $B(R) + B(R) \\cdot B(S)$ (hoặc $B(R) + \\lceil\\frac{B(R)}{M-1}\\rceil \\cdot B(S)$ với $M$ buffer).\n  - **Sort-Merge Join**: sắp xếp 2 bảng rồi trộn 1 lượt; hiệu quả khi dữ liệu đã sắp xếp hoặc kết nối bằng (`=`).\n  - **Partition-Hash Join**: băm 2 bảng thành $k$ phân vùng rồi join từng cặp phân vùng; chi phí xấp xỉ $3(B(R) + B(S))$ nếu vừa bộ nhớ.\n- **Materialization vs Pipelining**: Materialization ghi kết quả trung gian ra đĩa; Pipelining truyền trực tiếp bộ dữ liệu (tuple) từ toán tử dưới lên toán tử trên để giảm I/O.",
+    "formulas": [
+      {
+        "label": "Ước lượng kích thước Join tự nhiên",
+        "latex": "T(R \\bowtie_A S) \\approx \\frac{T(R) \\cdot T(S)}{\\max(V(R, A), V(S, A))}"
+      },
+      {
+        "label": "Ước lượng độ chọn lọc bằng",
+        "latex": "T(\\sigma_{A=c}(R)) \\approx \\frac{T(R)}{V(R, A)}"
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch5-join-order-size",
+      "title": "Ví dụ: So sánh kích thước trung gian theo thứ tự Join",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Cho 3 quan hệ với giả thiết: $R(A,B)$ có $T(R)=1.000$ bộ, $S(B,C)$ có $T(S)=10.000$ bộ, $U(C,D)$ có $T(U)=500$ bộ; $V(R,B)=100$, $V(S,B)=100$, $V(S,C)=500$, $V(U,C)=500$. So sánh số bộ trung gian của $(R \\bowtie S) \\bowtie U$ và $R \\bowtie (S \\bowtie U)$.",
+      "steps": [
+        "Thứ tự 1: $(R \\bowtie S) \\bowtie U$: $T(R \\bowtie S) \\approx \\frac{1.000 \\times 10.000}{\\max(100, 100)} = 100.000$ bộ trung gian.",
+        "Thứ tự 2: $R \\bowtie (S \\bowtie U)$: $T(S \\bowtie U) \\approx \\frac{10.000 \\times 500}{\\max(500, 500)} = 10.000$ bộ trung gian.",
+        "Thứ tự 2 tạo bảng trung gian nhỏ hơn 10 lần nên chi phí I/O thấp hơn."
+      ],
+      "conclusion": "Chọn $R \\bowtie (S \\bowtie U)$ (kết nối $S \\bowtie U$ trước).",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.12 và 11_query_processing.pdf tr.28–30."
+    },
+    {
+      "id": "ex-ch5-block-io-pushdown",
+      "title": "Ví dụ: Giảm chi phí I/O nhờ đẩy phép chọn trước Join",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Giả sử $B(\\text{SinhVien}) = 200$ block, $B(\\text{DangKy}) = 1.000$ block, điều kiện $\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien})$ giảm kích thước `SinhVien` còn $20$ block. So sánh chi phí Block Nested-Loop Join (giả sử mỗi lần đọc 1 block làm vòng ngoài) trước và sau khi đẩy $\\sigma$.",
+      "steps": [
+        "Chưa đẩy $\\sigma$: đọc `SinhVien` làm vòng ngoài tốn $200 + 200 \\times 1.000 = 200.200$ block I/O.",
+        "Sau khi đẩy $\\sigma$ xuống `SinhVien`: quét `SinhVien` (200 block) để lọc ra 20 block thỏa điều kiện, rồi join 20 block này với `DangKy`: $200 + (20 + 20 \\times 1.000) = 20.220$ block I/O."
+      ],
+      "conclusion": "Đẩy $\\sigma$ giúp giảm chi phí từ $200.200$ xuống $20.220$ block I/O (~10 lần).",
+      "verificationNote": "Đối chiếu 11_query_processing.pdf tr.21–30."
+    }
+  ],
+  "commonMistakes": [
+    "Tính kích thước Join mà quên chia cho $\\max(V(R, A), V(S, A))$ (nhầm với tích Đề-các $T(R) \\cdot T(S)$).",
+    "Cho rằng thứ tự Join luôn làm thay đổi kết quả logic của phép kết nối tự nhiên (thực tế kết quả logic không đổi nhờ tính kết hợp/giao hoán, chỉ chi phí thay đổi).",
+    "Nhầm lẫn giữa Materialization (ghi bảng trung gian ra đĩa) và Pipelining (truyền trực tiếp qua bộ nhớ)."
+  ],
+  "quickRevision": {
+    "definition": "Thứ tự Join giữ bảng trung gian nhỏ nhất; ước lượng Join dùng T(R)*T(S)/max(V(R,A),V(S,A)); Pipelining tránh ghi đĩa trung gian.",
+    "formulas": [
+      {
+        "label": "Kích thước Join",
+        "latex": "T(R \\bowtie_A S) \\approx \\frac{T(R) \\cdot T(S)}{\\max(V(R, A), V(S, A))}"
+      }
+    ],
+    "algorithmSteps": [
+      "Xác định bảng có điều kiện chọn lọc mạnh nhất hoặc kích thước nhỏ nhất.",
+      "Ước lượng số bộ trung gian cho từng thứ tự kết nối dựa trên giả thiết $T$ và $V$.",
+      "Chọn cây truy vấn có tổng kích thước trung gian và số block I/O nhỏ nhất."
+    ],
+    "keyTips": [
+      "Luôn nêu rõ giả thiết (phân bố đều, độc lập, số block/buffer) khi ước lượng chi phí.",
+      "Hash Join chỉ áp dụng tốt cho equi-join (kết nối bằng)."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c56",
+      "title": "Co so du lieu C5-6.pdf",
+      "pages": [
+        9,
+        12,
+        16,
+        25
+      ],
+      "contentType": "slide_course"
+    },
+    {
+      "materialId": "slide-it3090-11",
+      "title": "11_query_processing.pdf",
+      "pages": [
+        18,
+        21,
+        23,
+        24,
+        25,
+        28,
+        30
+      ],
+      "contentType": "slide_course"
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch5-query-processing",
+    "k-ch5-ra-optimization"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch5-05",
+    "final-auth-ch5-06",
+    "final-auth-ch5-07",
+    "final-auth-ch5-08",
+    "final-auth-ch5-09",
+    "final-auth-ch5-10",
+    "final-auth-ch5-11",
+    "final-auth-ch5-13",
+    "final-auth-ch5-15",
+    "final-auth-ch5-17"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C5-6.pdf tr.9–25 và 11_query_processing.pdf tr.18–30."
+  }
+}
