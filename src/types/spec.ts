@@ -48,13 +48,104 @@ export type QuestionType =
   | 'worked_solution'
   | 'single_choice'
   | 'multiple_choice'
+  | 'numeric_answer'
+  | 'short_answer'
+  | 'structured_answer'
   | 'sql';
+
+export type SourceReliability =
+  | 'verified_real_exam'
+  | 'verified_real_exam_photo'
+  | 'legacy_unverified_exam'
+  | 'online_practice_collection'
+  | 'lab_exercise'
+  | 'reference_solution'
+  | 'synthetic';
+
+export interface QuestionMediaAttachment {
+  id: string;
+  kind: 'image' | 'er_diagram' | 'table';
+  caption?: string;
+  assetRef?: string;
+  page?: number;
+  requiresVisualAsset?: boolean;
+}
+
+export interface QuestionTableData {
+  name?: string;
+  columns: string[];
+  rows: (string | number | null)[][];
+  caption?: string;
+}
 
 export interface WorkedSolutionRubricItem {
   id: string;
   description: string;
   points: number;
   autoCheckType?: 'minimal_cover' | 'candidate_key' | 'attribute_closure' | 'lossless_join';
+}
+
+export type FinalPriorityTier = 'S' | 'A' | 'B' | 'C';
+export type FinalBankRole = 'active_real' | 'active_variant' | 'optional_supplement' | 'archived';
+
+export interface QuestionSourceOccurrence {
+  examId: string;
+  semester: string;
+  materialId: string;
+  originalQuestionNumber: string;
+  page: number;
+  continuationPages?: number[];
+  markedAnswerObserved?: string | string[] | null;
+  isPrimarySource?: boolean;
+  note?: string | null;
+}
+
+export interface VisualAssetEntry {
+  assetId: string;
+  kind: 'er_diagram' | 'query_tree' | 'hash_diagram' | 'relation_table' | 'schema_table' | 'other';
+  title: string;
+  caption: string;
+  sourceMaterialId: string;
+  sourcePage: number;
+  cropBoxNormalized: [number, number, number, number];
+  originalPath: string;
+  reconstructedSvgPath: string;
+  pdfPath: string;
+  originalSha256: string;
+  svgSha256: string;
+  pdfSha256: string;
+  hasOriginalAnswerMarkings: boolean;
+  fidelityStatus: 'verified' | 'pending';
+  fidelityNotes: string;
+  questionIds: string[];
+}
+
+export interface SharedQuestionContext {
+  contextId: string;
+  title: string;
+  description: string;
+  schemaText: string;
+  tableData?: QuestionTableData[];
+  visualAssetIds?: string[];
+  sourceMaterialIds: string[];
+}
+
+export interface RealFinalExamManifest {
+  examId: string;
+  semester: string;
+  courseCode: string | null;
+  examCode: string | null;
+  title: string;
+  materialId: string;
+  durationMinutes: number | null;
+  originalTotalQuestions: number | null;
+  recoveredQuestionCount: number;
+  verifiedQuestionCount: number;
+  incompleteOrQuarantinedCount: number;
+  isCompleteExam: boolean;
+  orderedQuestionIds: string[];
+  completenessNote: string;
+  occurrencesByQuestionId: Record<string, QuestionSourceOccurrence>;
 }
 
 export interface BaseQuestion {
@@ -69,8 +160,29 @@ export interface BaseQuestion {
   difficulty?: 'basic' | 'exam' | 'advanced';
   officialPoints?: number | null;
   manualReviewNote?: string;
+  contentRevision?: number;
+  previousType?: QuestionType;
+  answerContractVersion?: number;
+  legacyMappedFromIds?: string[];
+  priorityTier?: FinalPriorityTier;
+  priorityEvidence?: string;
+  bankRole?: FinalBankRole;
+  independentExamFrequency?: number;
+  sourceOccurrences?: QuestionSourceOccurrence[];
+  sharedContextId?: string | null;
+  disableOptionShuffle?: boolean;
+  visualAssetIds?: string[];
+  optionVisualAssets?: Record<string, string>;
+  originalAnswerMarkingWarning?: string | null;
   rubric?: WorkedSolutionRubricItem[];
   source: QuestionSource;
+  sourceReliability?: SourceReliability;
+  alternateMaterialIds?: string[];
+  sourceMarkedAnswer?: string | string[] | null;
+  discrepancyNote?: string | null;
+  deduplicatedFrom?: string | null;
+  mediaAttachments?: QuestionMediaAttachment[];
+  tableData?: QuestionTableData[];
   hints: QuestionHints;
   relatedKnowledgeIds: string[];
   verification: QuestionVerification;
@@ -207,6 +319,44 @@ export interface MultipleChoiceQuestion extends BaseQuestion {
   answer: { correctOptionIds: string[] };
 }
 
+export interface NumericAnswerQuestion extends BaseQuestion {
+  type: 'numeric_answer';
+  inputHint?: string;
+  answer: {
+    value: number;
+    tolerance?: number;
+    unit?: string;
+  };
+}
+
+export interface ShortAnswerQuestion extends BaseQuestion {
+  type: 'short_answer';
+  inputHint?: string;
+  answer: {
+    acceptedAnswers: string[];
+    caseSensitive?: boolean;
+    trimWhitespace?: boolean;
+    semanticMatch?: 'attribute_set' | 'single_fd' | 'sql_expr';
+  };
+}
+
+export interface StructuredAnswerQuestion extends BaseQuestion {
+  type: 'structured_answer';
+  expectedFormat: string;
+  answer: {
+    referenceAnswer: unknown;
+    sampleSteps?: string[];
+  };
+}
+
+export type FinalTheoryQuestion =
+  | SingleChoiceQuestion
+  | MultipleChoiceQuestion
+  | NumericAnswerQuestion
+  | ShortAnswerQuestion
+  | StructuredAnswerQuestion
+  | WorkedSolutionQuestion;
+
 export type TheoryDemoQuestion =
   | AttributeClosureQuestion
   | CandidateKeysQuestion
@@ -316,11 +466,50 @@ export interface SqlTableSchema {
   sampleRows: Record<string, string | number | null>[];
 }
 
+export interface SqlOpenBookPattern {
+  id: string;
+  name: string;
+  category: string;
+  /** User-facing learning group; optional for backward-compatible legacy data. */
+  group?: string;
+  /** Learning level used for the lesson badge and optional filtering. */
+  level?: 'cơ bản' | 'trung bình' | 'nâng cao';
+  learningOrder?: number;
+  description?: string;
+  template: string;
+  templateKind?: 'template' | 'example';
+  whenToUse: string;
+  lookupKeywords: string[];
+  recognitionKeywords?: string[];
+  syntaxExplanation?: string;
+  exampleContext?: string;
+  exampleSql?: string;
+  exampleExplanation?: string;
+  expectedResult?: string;
+  explanation?: string;
+  commonMistakes?: string[];
+  inputTables?: QuestionTableData[];
+  outputTable?: QuestionTableData;
+  sqlServerNote?: string;
+  visualDiagram?: string;
+  sourceReferences?: KnowledgeSourceReference[];
+}
+
+export interface SqlOpenBookGuide {
+  patternSummary: string;
+  patternIds: string[];
+  stepByStep: string[];
+  commonMistakes: string[];
+  lookupKeywords: string[];
+}
+
 export interface SqlDemoQuestion extends BaseQuestion {
   type: 'sql';
   datasetId: string;
   datasetName: string;
   questionDelimiterIndex: number;
+  section?: string;
+  points?: number;
   mysqlVersion: '8.4';
   gradingMode: 'result_set' | 'schema' | 'state' | 'behavior';
   columnNamePolicy: 'exact' | 'case_insensitive' | 'ignore';
@@ -333,8 +522,9 @@ export interface SqlDemoQuestion extends BaseQuestion {
     columns: string[];
     rows: (string | number | null)[][];
     note: string;
-  };
+  } | null;
   schema: SqlTableSchema[];
+  openBookGuide?: SqlOpenBookGuide;
 }
 
 export type KnowledgeExamPriority = 'core_exam' | 'supporting_knowledge' | 'supplementary';
@@ -398,7 +588,8 @@ export interface KnowledgeSourceReference {
   materialId: string;
   title: string;
   pages: number[];
-  contentType: 'slide_course' | 'supplementary' | 'exam_scope';
+  contentType?: 'slide_course' | 'supplementary' | 'exam_scope';
+  section?: string;
   note?: string;
 }
 
@@ -498,14 +689,26 @@ export interface RoadmapDayDemo {
 export type AppRoute =
   | 'roadmap'
   | 'practice'
+  | 'final-practice'
+  | 'final-mock-exam'
   | 'sql'
+  | 'sql-library'
+  | 'sql-documents'
+  | 'sql-mock-exam'
   | 'library'
   | 'mock-exam'
   | 'mistakes'
   | 'cheat-sheet'
   | 'settings';
 
-export type ThemeMode = 'ivory' | 'obsidian';
+export type ThemeMode = 'ivory' | 'ivory-dark';
+
+export function normalizeThemeMode(raw: unknown): ThemeMode {
+  if (raw === 'ivory-dark' || raw === 'obsidian') {
+    return 'ivory-dark';
+  }
+  return 'ivory';
+}
 
 export interface ExamDatesConfig {
   gk2: string;
@@ -529,6 +732,19 @@ export interface DraftPreviousCheck {
   checkedAt: number;
 }
 
+export interface LegacyArchivedDraftAnswer {
+  legacyQuestionId: string;
+  targetQuestionId: string;
+  previousType: QuestionType;
+  migrationAction: string;
+  fromAnswerContractVersion: number;
+  toAnswerContractVersion: number;
+  answerInput: string;
+  lastCheckStatus?: DraftCheckStatus;
+  lastCheckMessage?: string;
+  archivedAt: string;
+}
+
 export interface QuestionDraft {
   questionId: string;
   answerInput: string;
@@ -541,6 +757,11 @@ export interface QuestionDraft {
   revealedHintLevel: 0 | 1 | 2 | 3;
   collapsedHints: Record<1 | 2 | 3, boolean>;
   bookmarked: boolean;
+  bookmarkedUpdatedAt?: number;
+  answerContractVersion?: number;
+  contentRevision?: number;
+  migratedFromContentVersion?: string;
+  legacyHistoricalAnswers?: LegacyArchivedDraftAnswer[];
   lastCheckStatus?: DraftCheckStatus;
   lastCheckMessage?: string;
   previousCheck?: DraftPreviousCheck;
@@ -548,19 +769,32 @@ export interface QuestionDraft {
 }
 
 export type MistakeReviewStatus = 'unresolved' | 'reviewing' | 'reviewed';
+export type ExamTrack = 'gk2' | 'sql_lab' | 'final_theory';
+export type SqlMistakeCategory =
+  | 'syntax_error'
+  | 'wrong_result'
+  | 'wrong_schema'
+  | 'wrong_data'
+  | 'wrong_constraint'
+  | 'wrong_behavior';
 
 export interface MistakeHistoryEntry {
   answer: string;
   feedback: string;
   timestamp: number;
   context: 'practice' | 'mock_exam';
+  sessionId?: string;
+  attemptKey?: string;
+  sqlErrorCategory?: SqlMistakeCategory;
 }
 
 export interface MistakeRecord {
   questionId: string;
+  examTrack?: ExamTrack;
+  sqlErrorCategory?: SqlMistakeCategory;
   sourceLabel: string;
   topicIds: string[];
-  questionType: Chapter4Question['type'];
+  questionType: QuestionType;
   difficulty: 'basic' | 'exam' | 'advanced';
   submittedAnswer: string;
   gradingFeedback: string;
@@ -570,6 +804,8 @@ export interface MistakeRecord {
   reviewStatus: MistakeReviewStatus;
   personalNote: string;
   lastPracticedCorrectAt?: number;
+  lastReattemptedAt?: number;
+  selfMarkedReviewedAt?: number;
 }
 
 export interface MockExamQuestionSnapshot {
@@ -625,6 +861,7 @@ export interface MockExamSession {
   examId: string;
   examTitle: string;
   isSynthetic: boolean;
+  accessMode?: 'strict_exam' | 'practice_with_source';
   status: 'in_progress' | 'submitted';
   durationMinutes: number;
   startedAt: number;
@@ -644,6 +881,7 @@ export interface LessonProgressRecord {
   articleId: string;
   openedAt: number;
   markedReadAt?: number;
+  markedReadUpdatedAt?: number;
 }
 
 export interface SqlDraft {
@@ -651,5 +889,111 @@ export interface SqlDraft {
   code: string;
   uploadedFileName?: string;
   checkedRubricIds: string[];
+  bookmarked?: boolean;
+  bookmarkedUpdatedAt?: number;
   updatedAt: number;
+  lastGradeStatus?: 'passed' | 'incorrect' | 'sql_error' | 'timeout' | 'system_error';
+  lastGradePassed?: boolean;
+  lastGradedAt?: number;
+  selfCheckConfirmed?: boolean;
+  selfCheckConfirmedAt?: number;
+}
+
+export interface FinalMockExamConfig {
+  chapterIds: string[];
+  questionCount: number;
+  durationMinutes: number;
+  includeInputTypes: boolean;
+  bankRoleFilter?: 'all' | 'active_real' | 'real_and_variants';
+}
+
+export interface FinalMockExamQuestionSnapshot {
+  questionId: string;
+  answerInput: string;
+  status: DraftCheckStatus | 'unanswered';
+  feedback: string;
+  isManualReview: boolean;
+  contentRevision?: number;
+}
+
+export interface FinalMockExamBreakdownEntry {
+  total: number;
+  correct: number;
+  incorrect: number;
+  blank: number;
+  manual: number;
+}
+
+export interface FinalMockExamSnapshotResult {
+  totalQuestions: number;
+  autoGradableTotal: number;
+  correctCount: number;
+  incorrectCount: number;
+  blankCount: number;
+  invalidInputCount: number;
+  manualReviewCount: number;
+  accuracyPercent: number | null;
+  elapsedSeconds: number;
+  byChapter: Record<string, FinalMockExamBreakdownEntry>;
+  byType: Record<string, FinalMockExamBreakdownEntry>;
+  perQuestion: Record<string, FinalMockExamQuestionSnapshot>;
+}
+
+export type FinalMockExamSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
+
+export interface FinalMockExamSession {
+  sessionId: string;
+  revision?: number;
+  mistakesSynced?: boolean;
+  presetId: string;
+  examTitle: string;
+  isConfigurableCustom: boolean;
+  accessMode?: 'strict_exam' | 'practice_with_source';
+  config: FinalMockExamConfig;
+  status: 'in_progress' | 'submitted';
+  durationMinutes: number;
+  startedAt: number;
+  deadlineAt: number;
+  submittedAt?: number;
+  orderedQuestionIds: string[];
+  activeQuestionId: string;
+  flaggedQuestionIds: string[];
+  answers: Record<string, string>;
+  selfAssessments?: Record<string, 'passed' | 'needs_review'>;
+  snapshot?: FinalMockExamSnapshotResult;
+}
+
+export interface PersonalDocumentRecord {
+  docId: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  sha256: string;
+  blob: Blob;
+  linkedMaterialId: string | null;
+  suggestedMaterialId?: string | null;
+  matchConfidence: 'exact_hash' | 'manual' | 'hash_mismatch_pending' | 'unlinked';
+  importedAt: number;
+  updatedAt: number;
+}
+
+export interface PersonalDocumentMetadata {
+  docId: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  sha256: string;
+  linkedMaterialId: string | null;
+  suggestedMaterialId?: string | null;
+  matchConfidence: 'exact_hash' | 'manual' | 'hash_mismatch_pending' | 'unlinked';
+  importedAt: number;
+  updatedAt: number;
+  deletedAt?: number;
+  diskStored?: boolean;
+}
+
+export interface PersonalDocTombstone {
+  docId: string;
+  sha256: string;
+  deletedAt: number;
 }

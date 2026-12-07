@@ -617,7 +617,6 @@ describe('Phase 2.3 Chapter 4 Question Bank Integrity & Verification', () => {
     for (const q of supplementary) {
       expect(q.verification.status).toBe('verified');
       expect(CH4_BY_ID[q.id]).toBeDefined();
-      // Never fabricate exam year from student cohort like K53/K55/K56
       if (q.source.year) {
         expect(q.source.year).not.toMatch(/^K\d+$/i);
       }

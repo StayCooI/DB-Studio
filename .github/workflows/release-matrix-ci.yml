@@ -1,0 +1,968 @@
+name: DB Studio Cross-Platform Release Matrix
+
+on:
+  push:
+    branches:
+      - 'release/v1.0.0-ci-round*'
+  workflow_dispatch:
+    inputs:
+      target_filter:
+        description: 'Build/verify target filter (all | macos-arm64 | windows-x64 | linux-x64)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - macos-arm64
+          - windows-x64
+          - linux-x64
+      run_clean_machine:
+        description: 'Run clean-machine-bootstrap job after build-and-verify'
+        required: false
+        default: true
+        type: boolean
+      startup_iterations:
+        description: 'Controlled runtime startup iterations (1..3; fails fast on any failure without masking)'
+        required: false
+        default: '1'
+        type: choice
+        options:
+          - '1'
+          - '2'
+          - '3'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-studio-release-matrix-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare-matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.expand.outputs.matrix }}
+      expected_targets: ${{ steps.expand.outputs.expected_targets }}
+      startup_iterations: ${{ steps.expand.outputs.startup_iterations }}
+      qualification_scope: ${{ steps.expand.outputs.qualification_scope }}
+      full_cross_platform: ${{ steps.expand.outputs.full_cross_platform }}
+      run_clean_machine: ${{ steps.expand.outputs.run_clean_machine }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Expand validated build matrix
+        id: expand
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TARGET_FILTER: ${{ inputs.target_filter || '' }}
+          INPUT_RUN_CLEAN_MACHINE: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.run_clean_machine) || 'true' }}
+          INPUT_STARTUP_ITERATIONS: ${{ inputs.startup_iterations || '' }}
+        run: |
+          set -euo pipefail
+          PLAN_JSON="$(node scripts/verify-ci-artifact.mjs plan \
+            --event-name "$EVENT_NAME" \
+            --ref-name "$REF_NAME" \
+            --target-filter "$INPUT_TARGET_FILTER" \
+            --run-clean-machine "$INPUT_RUN_CLEAN_MACHINE" \
+            --startup-iterations "$INPUT_STARTUP_ITERATIONS")"
+          node -e "
+            const fs = require('node:fs');
+            const plan = JSON.parse(process.argv[1]);
+            const lines = [
+              'matrix=' + JSON.stringify(plan.matrix),
+              'expected_targets=' + plan.expectedTargets.join(','),
+              'startup_iterations=' + String(plan.startupIterations),
+              'qualification_scope=' + plan.qualificationScope,
+              'full_cross_platform=' + String(plan.fullCrossPlatformQualification),
+              'run_clean_machine=' + String(plan.runCleanMachine),
+            ];
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, lines.join('\n') + '\n', 'utf8');
+          " "$PLAN_JSON"
+          echo "Resolved CI execution plan: ${PLAN_JSON}"
+
+  build-and-verify:
+    needs: prepare-matrix
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare-matrix.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Record qualification scope metadata
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+          QUALIFICATION_SCOPE: ${{ needs.prepare-matrix.outputs.qualification_scope }}
+          FULL_CROSS_PLATFORM: ${{ needs.prepare-matrix.outputs.full_cross_platform }}
+          STARTUP_ITERATIONS: ${{ needs.prepare-matrix.outputs.startup_iterations }}
+          SOURCE_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          node -e "
+            const fs = require('node:fs');
+            const payload = {
+              qualificationScope: process.env.QUALIFICATION_SCOPE,
+              fullCrossPlatformQualification: process.env.FULL_CROSS_PLATFORM === 'true',
+              startupIterations: Number(process.env.STARTUP_ITERATIONS),
+              target: process.env.TARGET_OS,
+              sourceSha: process.env.SOURCE_SHA,
+              runId: process.env.RUN_ID,
+              runAttempt: process.env.RUN_ATTEMPT,
+              refName: process.env.REF_NAME,
+            };
+            fs.writeFileSync(
+              'ci-logs/qualification-scope-' + process.env.TARGET_OS + '.json',
+              JSON.stringify(payload, null, 2) + '\n',
+              'utf8',
+            );
+          "
+
+      - name: Provision pinned MySQL 8.4.11 (POSIX — SHA-256 verified tarball)
+        if: matrix.target != 'windows-x64'
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          {
+            echo "Host OS: $(uname -a)"
+            echo "Node: $(node -v)"
+            echo "Provisioning mode: pinned official MySQL 8.4.11 archive verified against scripts/runtime-manifest.json"
+          } | tee ci-logs/environment.txt
+
+          read_spec() {
+            node -e "
+              const m = JSON.parse(require('node:fs').readFileSync('scripts/runtime-manifest.json', 'utf8'));
+              const s = m.targets[process.argv[1]].mysql;
+              console.log(s[process.argv[2]] ?? '');
+            " "$TARGET_OS" "$1"
+          }
+
+          MYSQL_URL="$(read_spec url)"
+          MYSQL_FALLBACK_URL="$(read_spec fallbackUrl)"
+          MYSQL_SHA="$(read_spec sha256)"
+          MYSQL_MD5="$(read_spec officialMd5)"
+          MYSQL_SIZE="$(read_spec sizeBytes)"
+          MYSQL_FILE="$(read_spec fileName)"
+          ARCHIVE_TMP="${RUNNER_TEMP}/${MYSQL_FILE}"
+          ARCHIVE_PART="${ARCHIVE_TMP}.part"
+          trap 'rm -f "$ARCHIVE_TMP" "$ARCHIVE_PART"' EXIT
+
+          node -e "
+            const allowed = new Set(['downloads.mysql.com', 'dev.mysql.com']);
+            for (const raw of process.argv.slice(1).filter(Boolean)) {
+              const u = new URL(raw);
+              if (u.protocol !== 'https:' || !allowed.has(u.hostname.toLowerCase())) {
+                throw new Error('Untrusted MySQL URL rejected: ' + raw);
+              }
+            }
+          " "$MYSQL_URL" "$MYSQL_FALLBACK_URL"
+
+          if [[ "$TARGET_OS" == "linux-x64" ]]; then
+            sudo apt-get update -y
+            DEBIAN_FRONTEND=noninteractive sudo apt-get install -y libaio1t64 libnuma1 curl xz-utils
+          fi
+
+          rm -f "$ARCHIVE_TMP" "$ARCHIVE_PART"
+          if ! curl --proto =https --proto-redir =https -fsSL --retry 2 --retry-delay 2 --connect-timeout 20 --max-time 300 "$MYSQL_URL" -o "$ARCHIVE_PART"; then
+            rm -f "$ARCHIVE_PART"
+            if [[ -n "$MYSQL_FALLBACK_URL" ]]; then
+              curl --proto =https --proto-redir =https -fsSL --retry 2 --retry-delay 2 --connect-timeout 20 --max-time 300 "$MYSQL_FALLBACK_URL" -o "$ARCHIVE_PART"
+            else
+              exit 1
+            fi
+          fi
+
+          ACTUAL_SIZE="$(wc -c < "$ARCHIVE_PART" | tr -d '[:space:]')"
+          test "$ACTUAL_SIZE" = "$MYSQL_SIZE"
+          echo "Verified sizeBytes=$ACTUAL_SIZE" | tee -a ci-logs/environment.txt
+
+          if command -v sha256sum >/dev/null 2>&1; then
+            echo "${MYSQL_SHA}  ${ARCHIVE_PART}" | sha256sum -c -
+            if [[ -n "$MYSQL_MD5" ]]; then
+              echo "${MYSQL_MD5}  ${ARCHIVE_PART}" | md5sum -c -
+            fi
+          else
+            echo "${MYSQL_SHA}  ${ARCHIVE_PART}" | shasum -a 256 -c -
+            if [[ -n "$MYSQL_MD5" ]]; then
+              GOT_MD5="$(md5 -q "$ARCHIVE_PART")"
+              test "$GOT_MD5" = "$MYSQL_MD5"
+            fi
+          fi
+          echo "Verified MySQL SHA-256=$MYSQL_SHA (fallback MD5=${MYSQL_MD5:-none})" | tee -a ci-logs/environment.txt
+          mv -f "$ARCHIVE_PART" "$ARCHIVE_TMP"
+
+          sudo rm -rf /usr/local/mysql
+          sudo mkdir -p /usr/local/mysql
+          if [[ "$MYSQL_FILE" == *.tar.xz ]]; then
+            sudo tar -xJf "$ARCHIVE_TMP" -C /usr/local/mysql --strip-components=1
+          else
+            sudo tar -xzf "$ARCHIVE_TMP" -C /usr/local/mysql --strip-components=1
+          fi
+          rm -f "$ARCHIVE_TMP"
+
+          if [[ "$TARGET_OS" == "linux-x64" ]]; then
+            NODE_BIN="$(command -v node)"
+            sudo "$NODE_BIN" -e "
+              import('./scripts/runtime-manager.mjs').then(({ ensureLinuxMysqlLibaioCompat }) => {
+                const res = ensureLinuxMysqlLibaioCompat('/usr/local/mysql');
+                console.log(JSON.stringify(res));
+                if (!res.ok) {
+                  console.error(res.reason || 'Failed libaio compatibility setup');
+                  process.exit(1);
+                }
+              });
+            " | tee ci-logs/mysql-libaio-compat.json
+            ldd /usr/local/mysql/bin/mysqld | tee ci-logs/mysqld-ldd.txt
+            if grep -q "not found" ci-logs/mysqld-ldd.txt; then
+              echo "ERROR: Missing shared libraries for /usr/local/mysql/bin/mysqld" >&2
+              exit 1
+            fi
+            readelf -d /usr/local/mysql/bin/mysqld | grep -E 'RPATH|RUNPATH' | tee -a ci-logs/environment.txt || true
+            if [[ -x /usr/local/mysql/bin/mysql ]]; then
+              ldd /usr/local/mysql/bin/mysql | tee ci-logs/mysql-client-ldd.txt
+              if grep -q "not found" ci-logs/mysql-client-ldd.txt; then
+                echo "ERROR: Missing shared libraries for /usr/local/mysql/bin/mysql" >&2
+                exit 1
+              fi
+              MYSQL_CLI_VER="$(/usr/local/mysql/bin/mysql --version)"
+              echo "$MYSQL_CLI_VER" | tee -a ci-logs/environment.txt
+              echo "$MYSQL_CLI_VER" | grep -q "8\.4\.11"
+            fi
+          fi
+
+          MYSQL_VER_OUT="$(/usr/local/mysql/bin/mysqld --no-defaults --version)"
+          echo "$MYSQL_VER_OUT" | tee -a ci-logs/environment.txt
+          echo "$MYSQL_VER_OUT" | grep -q "8\.4\.11"
+
+      - name: Provision pinned MySQL 8.4.11 (Windows x64 — SHA-256 & ZIP safety verified)
+        if: matrix.target == 'windows-x64'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+          New-Item -ItemType Directory -Force -Path 'ci-logs' | Out-Null
+
+          function Invoke-CheckedNative([scriptblock]$Cmd, [string]$Label) {
+            $global:LASTEXITCODE = 0
+            & $Cmd
+            if ($LASTEXITCODE -ne 0) {
+              throw "$Label exited with non-zero code $LASTEXITCODE"
+            }
+          }
+
+          $m = (Get-Content 'scripts\runtime-manifest.json' -Raw | ConvertFrom-Json).targets.'windows-x64'.mysql
+          $mysqlDir = 'C:\Program Files\MySQL\MySQL Server 8.4'
+          $zip = Join-Path $env:RUNNER_TEMP $m.fileName
+          $zipPart = "$zip.part"
+          $extractTmp = Join-Path $env:RUNNER_TEMP 'mysql-8.4.11-extract'
+          $allowedHosts = @('downloads.mysql.com', 'dev.mysql.com')
+
+          $nodeVerPre = Invoke-CheckedNative { & node -v } 'node -v'
+          @(
+            "Host OS: Windows $([Environment]::OSVersion.VersionString)",
+            "Node: $nodeVerPre",
+            "Provisioning mode: pinned official MySQL 8.4.11 ZIP via curl.exe HTTPS-only (expected size=$($m.sizeBytes), sha256=$($m.sha256))"
+          ) | Out-File -FilePath 'ci-logs\environment.txt' -Encoding utf8
+          "Starting MySQL $($m.version) provisioning on Windows x64" | Out-File -FilePath 'ci-logs\mysql-download.log' -Encoding utf8
+
+          foreach ($candidateUrl in @($m.url, $m.fallbackUrl)) {
+            if ([string]::IsNullOrWhiteSpace($candidateUrl)) { continue }
+            $parsed = [Uri]$candidateUrl
+            if ($parsed.Scheme -ne 'https' -or ($allowedHosts -notcontains $parsed.Host.ToLowerInvariant())) {
+              throw "Untrusted MySQL manifest URL rejected: $candidateUrl"
+            }
+          }
+
+          function Invoke-PinnedHttpsDownload([string]$Uri, [string]$DestPart, [string]$Label) {
+            if (Test-Path -LiteralPath $DestPart) { Remove-Item -LiteralPath $DestPart -Force }
+            $curlArgs = @(
+              '--proto', '=https',
+              '--proto-redir', '=https',
+              '-fsSL',
+              '--retry', '2',
+              '--retry-delay', '2',
+              '--connect-timeout', '20',
+              '--max-time', '300',
+              '-w', 'http_code=%{http_code} scheme=%{scheme} size_download=%{size_download} url_effective=%{url_effective}',
+              '-o', $DestPart,
+              $Uri
+            )
+            $meta = Invoke-CheckedNative { & curl.exe @curlArgs } $Label
+            $metaLine = ($meta | Out-String).Trim()
+            Add-Content -Path 'ci-logs\mysql-download.log' -Value "[$Label] $Uri -> $metaLine" -Encoding utf8
+            if ($metaLine -notmatch 'scheme=HTTPS' -or $metaLine -notmatch 'url_effective=https://') {
+              throw "$Label did not complete over HTTPS: $metaLine"
+            }
+          }
+
+          try {
+            if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
+            if (Test-Path -LiteralPath $zipPart) { Remove-Item -LiteralPath $zipPart -Force }
+
+            try {
+              Invoke-PinnedHttpsDownload -Uri $m.url -DestPart $zipPart -Label 'curl.exe primary MySQL'
+            } catch {
+              Add-Content -Path 'ci-logs\mysql-download.log' -Value "[primary failed] $($_.Exception.Message)" -Encoding utf8
+              if (Test-Path -LiteralPath $zipPart) { Remove-Item -LiteralPath $zipPart -Force -ErrorAction SilentlyContinue }
+              if ([string]::IsNullOrWhiteSpace($m.fallbackUrl)) { throw }
+              try {
+                Invoke-PinnedHttpsDownload -Uri $m.fallbackUrl -DestPart $zipPart -Label 'curl.exe fallback MySQL'
+              } catch {
+                Add-Content -Path 'ci-logs\mysql-download.log' -Value "[fallback failed] $($_.Exception.Message)" -Encoding utf8
+                if (Test-Path -LiteralPath $zipPart) { Remove-Item -LiteralPath $zipPart -Force -ErrorAction SilentlyContinue }
+                throw
+              }
+            }
+
+            $gotSize = (Get-Item -LiteralPath $zipPart).Length
+            if ($gotSize -ne [long]$m.sizeBytes) {
+              throw "MySQL archive size mismatch: $gotSize != $($m.sizeBytes)"
+            }
+            $gotSha = (Get-FileHash -LiteralPath $zipPart -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($gotSha -ne $m.sha256.ToLowerInvariant()) {
+              throw "MySQL SHA-256 mismatch: $gotSha != $($m.sha256)"
+            }
+            if ($m.officialMd5) {
+              $gotMd5 = (Get-FileHash -LiteralPath $zipPart -Algorithm MD5).Hash.ToLowerInvariant()
+              if ($gotMd5 -ne $m.officialMd5.ToLowerInvariant()) {
+                throw "MySQL MD5 mismatch: $gotMd5 != $($m.officialMd5)"
+              }
+            }
+
+            Move-Item -LiteralPath $zipPart -Destination $zip -Force
+            Add-Content -Path 'ci-logs\mysql-download.log' -Value "Verified size=$gotSize sha256=$gotSha" -Encoding utf8
+
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $zipHandle = [IO.Compression.ZipFile]::OpenRead($zip)
+            try {
+              foreach ($entry in $zipHandle.Entries) {
+                $norm = $entry.FullName.Replace('\', '/')
+                if ($norm.StartsWith('/') -or ($norm -match '^[A-Za-z]:') -or ($norm -match '(^|/)\.\.(/|$)')) {
+                  throw "Unsafe MySQL ZIP entry path: $($entry.FullName)"
+                }
+              }
+            } finally {
+              $zipHandle.Dispose()
+            }
+
+            if (Test-Path -LiteralPath $extractTmp) { Remove-Item -LiteralPath $extractTmp -Recurse -Force }
+            if (Test-Path -LiteralPath $mysqlDir) { Remove-Item -LiteralPath $mysqlDir -Recurse -Force }
+            New-Item -ItemType Directory -Force -Path 'C:\Program Files\MySQL', $extractTmp | Out-Null
+            Expand-Archive -LiteralPath $zip -DestinationPath $extractTmp -Force
+            $inner = Get-ChildItem -LiteralPath $extractTmp -Directory | Select-Object -First 1
+            if ($inner) {
+              Move-Item -LiteralPath $inner.FullName -Destination $mysqlDir -Force
+            } else {
+              Move-Item -LiteralPath $extractTmp -Destination $mysqlDir -Force
+            }
+
+            $verOut = Invoke-CheckedNative { & "$mysqlDir\bin\mysqld.exe" --no-defaults --version } 'mysqld --version'
+            if ("$verOut" -notmatch '8\.4\.11') {
+              throw "Unexpected mysqld version output: $verOut"
+            }
+            $clientVerOut = Invoke-CheckedNative { & "$mysqlDir\bin\mysql.exe" --version } 'mysql --version'
+            if ("$clientVerOut" -notmatch '8\.4\.11') {
+              throw "Unexpected mysql client version output: $clientVerOut"
+            }
+
+            Add-Content -Path 'ci-logs\environment.txt' -Value "Verified size=$gotSize sha256=$gotSha" -Encoding utf8
+            Add-Content -Path 'ci-logs\environment.txt' -Value "mysqld: $verOut" -Encoding utf8
+            Add-Content -Path 'ci-logs\environment.txt' -Value "mysql: $clientVerOut" -Encoding utf8
+          } finally {
+            if (Test-Path -LiteralPath $zipPart) { Remove-Item -LiteralPath $zipPart -Force -ErrorAction SilentlyContinue }
+            if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue }
+            if (Test-Path -LiteralPath $extractTmp) { Remove-Item -LiteralPath $extractTmp -Recurse -Force -ErrorAction SilentlyContinue }
+          }
+
+      - name: Install dependencies
+        run: npm ci --no-audit
+
+      - name: Typecheck, Lint, Unit Tests, Audit & Production Build
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          npm run typecheck 2>&1 | tee ci-logs/typecheck.log
+          npm run lint 2>&1 | tee ci-logs/lint.log
+          if [[ "$TARGET_OS" == "windows-x64" ]]; then
+            npm test -- --maxWorkers=2 2>&1 | tee ci-logs/unit-tests.log
+          else
+            npm test 2>&1 | tee ci-logs/unit-tests.log
+          fi
+          npm audit --omit=dev 2>&1 | tee ci-logs/audit.log
+          npm run build 2>&1 | tee ci-logs/build.log
+
+      - name: Package target release candidate
+        shell: bash
+        env:
+          DBSTUDIO_PACKAGE_OUTPUT: .release-output/ci-${{ matrix.target }}
+          DBSTUDIO_CANDIDATE_ID: ci-${{ matrix.target }}
+          DBSTUDIO_BUILD_SHA: ${{ github.sha }}
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          node scripts/package-release.mjs "$TARGET_OS"
+
+      - name: Unpack packaged RC archive into clean directory
+        if: matrix.target != 'windows-x64'
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          OUT_DIR=".release-output/ci-${TARGET_OS}"
+          UNPACK_DIR="${RUNNER_TEMP}/dbstudio-unpacked-${TARGET_OS}"
+          rm -rf "${UNPACK_DIR}"
+          mkdir -p "${UNPACK_DIR}"
+
+          if [[ "$TARGET_OS" == "linux-x64" ]]; then
+            tar -xzf "${OUT_DIR}/DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64-RC.tar.gz" -C "${UNPACK_DIR}"
+          else
+            ditto -x -k "${OUT_DIR}/DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64-RC.zip" "${UNPACK_DIR}"
+          fi
+
+          APP_DIR="${UNPACK_DIR}/DB-Studio-v1.0.0-Complete-Exam-Edition-${TARGET_OS}-RC"
+          test -f "${APP_DIR}/build-meta.json"
+          echo "UNPACKED_APP_DIR=${APP_DIR}" >> "${GITHUB_ENV}"
+
+      - name: Unpack packaged RC archive into clean directory (Windows)
+        if: matrix.target == 'windows-x64'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $outDir = '.release-output\ci-windows-x64'
+          $unpackDir = Join-Path $env:RUNNER_TEMP 'dbstudio-unpacked-windows-x64'
+          if (Test-Path -LiteralPath $unpackDir) { Remove-Item -LiteralPath $unpackDir -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $unpackDir | Out-Null
+          Expand-Archive -LiteralPath (Join-Path $outDir 'DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64-RC.zip') -DestinationPath $unpackDir -Force
+          $appDir = Join-Path $unpackDir 'DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64-RC'
+          if (-not (Test-Path -LiteralPath (Join-Path $appDir 'build-meta.json'))) {
+            throw "Missing build-meta.json in unpacked Windows RC: $appDir"
+          }
+          Add-Content -Path $env:GITHUB_ENV -Value "UNPACKED_APP_DIR=$appDir" -Encoding utf8
+
+      - name: Stage non-hidden RC artifact with allowlist and SHA-256
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+          EXT_NAME: ${{ matrix.archive_ext }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          ARCHIVE_PATH=".release-output/ci-${TARGET_OS}/DB-Studio-v1.0.0-Complete-Exam-Edition-${TARGET_OS}-RC.${EXT_NAME}"
+          node scripts/verify-ci-artifact.mjs stage \
+            --archive "$ARCHIVE_PATH" \
+            --unpacked-dir "$UNPACKED_APP_DIR" \
+            --stage-dir "rc-stage-${TARGET_OS}" \
+            --expected-sha "$EXPECTED_SHA" \
+            --expected-target "$TARGET_OS" \
+            | tee "ci-logs/artifact-stage-${TARGET_OS}.json"
+
+      - name: Verify unpacked runtime (identity, MySQL 8.4, progress, blobs, lock, preview)
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+          STARTUP_ITERATIONS: ${{ needs.prepare-matrix.outputs.startup_iterations }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          if [[ "$TARGET_OS" == "linux-x64" ]]; then
+            bash -n "${UNPACKED_APP_DIR}/START-DB-STUDIO.sh"
+            bash -n "${UNPACKED_APP_DIR}/scripts/setup-bootstrap.sh"
+          fi
+          node scripts/verify-unpacked-runtime.mjs \
+            --release-dir "${UNPACKED_APP_DIR}" \
+            --report-json "ci-logs/runtime-verification-${TARGET_OS}.json" \
+            --diagnostics-dir "ci-logs/runtime-diagnostics-${TARGET_OS}" \
+            --startup-iterations "${STARTUP_ITERATIONS}" \
+            2>&1 | tee "ci-logs/verify-unpacked-runtime-${TARGET_OS}.log"
+
+      - name: Run concurrency, recovery, bootstrap, upgrade, transport & platform release checks
+        shell: bash
+        env:
+          DBSTUDIO_TEST_RELEASE_DIR: ${{ env.UNPACKED_APP_DIR }}
+          DBSTUDIO_TEST_INIT_FILE: '1'
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          node --test tests/wp1-setup-lock-race.test.mjs 2>&1 | tee ci-logs/concurrency-tests.log
+          node --test tests/wp2-download-recovery.test.mjs 2>&1 | tee ci-logs/download-recovery.log
+          node --test tests/ci-artifact-transport.test.mjs tests/ci-remediation.test.mjs 2>&1 | tee ci-logs/ci-artifact-transport.log
+          node --test tests/windows-diagnostics-retention.test.mjs 2>&1 | tee ci-logs/windows-diagnostics-retention.log
+          for req_test in \
+            tests/wp1-setup-bootstrap.test.mjs \
+            tests/wp3-runtime-upgrade.test.mjs \
+            tests/wp3-profile-lock-race.test.mjs \
+            tests/wp2-progress-concurrency.test.ts \
+            tests/wp1-migration-reliability.test.ts \
+            tests/wp3-migration-upgrade-rollback.test.ts \
+            tests/sql-exam-grading-storage.test.ts \
+            tests/wave4-upgrade-and-persistence.test.ts \
+            tests/theme-migration.test.ts; do
+            test -f "$req_test" || { echo "ERROR: Missing CI test file $req_test" >&2; exit 1; }
+          done
+          # Note: the 6 Vitest storage/migration suites above execute in the earlier `npm test` step;
+          # run the 3 setup/bootstrap/profile-lock Node suites here without phantom test references.
+          node --test tests/wp1-setup-bootstrap.test.mjs tests/wp3-runtime-upgrade.test.mjs tests/wp3-profile-lock-race.test.mjs 2>&1 | tee ci-logs/setup-upgrade-tests.log
+          if [[ "$TARGET_OS" == "windows-x64" ]]; then
+            node --test tests/windows-release.test.mjs 2>&1 | tee ci-logs/release-tests.log
+          else
+            npm run test:release 2>&1 | tee ci-logs/release-tests.log
+          fi
+
+      - name: Install pinned Playwright Chromium for mandatory UI E2E smoke
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright@1.65.2
+          if [[ "$TARGET_OS" == "linux-x64" ]]; then
+            npx playwright install --with-deps chromium
+          else
+            npx playwright install chromium
+          fi
+
+      - name: Mandatory Browser Smoke Tests (16 E2E checks on unpacked RC)
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          node scripts/verify-browser-smoke.mjs \
+            --release-dir "${UNPACKED_APP_DIR}" \
+            --out-dir ci-logs \
+            --report-json "ci-logs/browser-smoke-${TARGET_OS}.json" \
+            2>&1 | tee "ci-logs/browser-smoke-${TARGET_OS}.log"
+
+      - name: Sanitize diagnostic logs prior to upload
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -d ci-logs ]]; then
+            find ci-logs \( -type l -o -name '.*' -o -name 'root.secret' -o -name 'shutdown.secret' -o -name 'provisioner.env' -o -name 'bootstrap.sql' -o -name '*.sql' -o -name 'mysql-initialize.log' -o -name 'sandbox-slots.json' -o -name 'user-progress.json' -o -name '*.env' -o -name '*.env.*' \) -delete
+          fi
+
+      - name: Upload verified RC archive artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-studio-rc-${{ matrix.target }}
+          retention-days: 14
+          if-no-files-found: error
+          include-hidden-files: false
+          path: |
+            rc-stage-${{ matrix.target }}/DB-Studio-v1.0.0-Complete-Exam-Edition-${{ matrix.target }}-RC.${{ matrix.archive_ext }}
+            rc-stage-${{ matrix.target }}/SHA256SUMS.txt
+            rc-stage-${{ matrix.target }}/build-meta.json
+
+      - name: Upload CI verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-studio-logs-${{ matrix.target }}
+          retention-days: 14
+          if-no-files-found: warn
+          include-hidden-files: false
+          path: ci-logs/
+
+  clean-machine-bootstrap:
+    needs: [prepare-matrix, build-and-verify]
+    if: always() && needs.prepare-matrix.result == 'success' && needs.prepare-matrix.outputs.run_clean_machine == 'true' && (needs.build-and-verify.result == 'success' || needs.build-and-verify.result == 'failure' || needs.build-and-verify.result == 'cancelled')
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare-matrix.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout clean verification scripts
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24 for test harness orchestration
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Prepare clean-machine download and log directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p rc-download clean-logs
+
+      - name: Download verified RC artifact
+        uses: actions/download-artifact@v4
+        with:
+          pattern: db-studio-rc-${{ matrix.target }}
+          merge-multiple: true
+          path: rc-download
+
+      - name: Verify downloaded RC allowlist, SHA-256 & source SHA before unpacking
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p clean-logs
+          node scripts/verify-ci-artifact.mjs verify-downloaded \
+            --download-dir rc-download \
+            --expected-sha "$EXPECTED_SHA" \
+            --expected-target "$TARGET_OS" \
+            --status-json "clean-logs/downloaded-artifact-${TARGET_OS}.json"
+
+      - name: Unpack RC in clean directory (POSIX)
+        if: matrix.target != 'windows-x64'
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          UNPACK_DIR="${RUNNER_TEMP}/clean-machine-${TARGET_OS}"
+          rm -rf "${UNPACK_DIR}"
+          mkdir -p "${UNPACK_DIR}"
+          if [[ "$TARGET_OS" == "linux-x64" ]]; then
+            sudo apt-get update -y
+            DEBIAN_FRONTEND=noninteractive sudo apt-get install -y libaio1t64 libnuma1 curl xz-utils iproute2 util-linux
+            tar -xzf rc-download/DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64-RC.tar.gz -C "${UNPACK_DIR}"
+          else
+            ditto -x -k rc-download/DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64-RC.zip "${UNPACK_DIR}"
+          fi
+          APP_DIR="${UNPACK_DIR}/DB-Studio-v1.0.0-Complete-Exam-Edition-${TARGET_OS}-RC"
+          node scripts/verify-ci-artifact.mjs verify-unpacked \
+            --download-dir rc-download \
+            --unpacked-app-dir "$APP_DIR" \
+            --expected-sha "$EXPECTED_SHA" \
+            --expected-target "$TARGET_OS" \
+            | tee "clean-logs/unpacked-artifact-${TARGET_OS}.json"
+          echo "CLEAN_APP_DIR=${APP_DIR}" >> "${GITHUB_ENV}"
+
+      - name: Unpack RC in clean directory (Windows)
+        if: matrix.target == 'windows-x64'
+        shell: pwsh
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $unpackDir = Join-Path $env:RUNNER_TEMP 'clean-machine-windows-x64'
+          if (Test-Path -LiteralPath $unpackDir) { Remove-Item -LiteralPath $unpackDir -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $unpackDir | Out-Null
+          Expand-Archive -LiteralPath 'rc-download\DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64-RC.zip' -DestinationPath $unpackDir -Force
+          $appDir = Join-Path $unpackDir 'DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64-RC'
+          & node scripts\verify-ci-artifact.mjs verify-unpacked `
+            --download-dir rc-download `
+            --unpacked-app-dir $appDir `
+            --expected-sha $env:EXPECTED_SHA `
+            --expected-target windows-x64 `
+            | Tee-Object -FilePath 'clean-logs\unpacked-artifact-windows-x64.json'
+          if ($LASTEXITCODE -ne 0) {
+            throw "verify-unpacked failed with exit code $LASTEXITCODE"
+          }
+          Add-Content -Path $env:GITHUB_ENV -Value "CLEAN_APP_DIR=$appDir" -Encoding utf8
+
+      - name: Clean-machine bootstrap & Seatbelt offline restart (macOS ARM64)
+        if: matrix.target == 'macos-arm64'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-clean-machine-states.mjs \
+            --release-dir "${CLEAN_APP_DIR}" \
+            --full-bootstrap \
+            --offline-verify-mode macos-sandbox-exec \
+            --report-json clean-logs/clean-machine-macos-arm64.json \
+            2>&1 | tee clean-logs/clean-machine-macos-arm64.log
+
+      - name: Clean-machine bootstrap & netns offline restart (Linux x64)
+        if: matrix.target == 'linux-x64'
+        shell: bash
+        run: |
+          set -euo pipefail
+          PERSIST_PROFILE="${RUNNER_TEMP}/Hồ Sơ Học Viên DB Studio Linux"
+          trap 'rm -rf "${PERSIST_PROFILE}"' EXIT
+          rm -rf "${PERSIST_PROFILE}"
+
+          node scripts/verify-clean-machine-states.mjs \
+            --release-dir "${CLEAN_APP_DIR}" \
+            --full-bootstrap \
+            --skip-restart \
+            --persist-profile "${PERSIST_PROFILE}" \
+            --offline-verify-mode none \
+            --report-json clean-logs/clean-machine-linux-phase1.json \
+            2>&1 | tee clean-logs/clean-machine-linux-x64.log
+
+          MYSQL_BIN_PATH="$(node -e "console.log(JSON.parse(require('node:fs').readFileSync(process.argv[1], 'utf8')).binaryPath)" "${PERSIST_PROFILE}/runtime/mysql/current.json")"
+          ldd "${MYSQL_BIN_PATH}" | tee clean-logs/managed-mysqld-ldd.txt
+          if grep -q "not found" clean-logs/managed-mysqld-ldd.txt; then
+            echo "ERROR: Missing shared library in managed mysqld (${MYSQL_BIN_PATH})" >&2
+            exit 1
+          fi
+
+          NODE_BIN="$(command -v node)"
+          RUNNER_USER="$(id -un)"
+          sudo unshare -n -- /bin/bash -euo pipefail -c '
+            ip link set lo up
+            exec runuser -u "$1" -- "$2" scripts/verify-clean-machine-states.mjs \
+              --release-dir "$3" \
+              --existing-profile "$4" \
+              --offline-verify-mode linux-unshare-net \
+              --report-json "$5"
+          ' _ "$RUNNER_USER" "$NODE_BIN" "$CLEAN_APP_DIR" "$PERSIST_PROFILE" "clean-logs/clean-machine-linux-offline.json" \
+            2>&1 | tee -a clean-logs/clean-machine-linux-x64.log
+
+      - name: Clean-machine bootstrap & Windows Firewall offline restart (Windows x64)
+        if: matrix.target == 'windows-x64'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+          New-Item -ItemType Directory -Force -Path 'clean-logs' | Out-Null
+
+          function Invoke-CheckedNative([scriptblock]$Cmd, [string]$Label, [switch]$Append) {
+            $global:LASTEXITCODE = 0
+            if ($Append) {
+              & $Cmd 2>&1 | Tee-Object -FilePath 'clean-logs\clean-machine-windows-x64.log' -Append
+            } else {
+              & $Cmd 2>&1 | Tee-Object -FilePath 'clean-logs\clean-machine-windows-x64.log'
+            }
+            if ($LASTEXITCODE -ne 0) {
+              throw "$Label exited with non-zero code $LASTEXITCODE"
+            }
+          }
+
+          $appDir = $env:CLEAN_APP_DIR
+          $unicodeFolder = "H" + [char]0x1ED3 + " S" + [char]0x01A1 + " H" + [char]0x1ECD + "c Vi" + [char]0x00EA + "n DB Studio Win"
+          function Test-AsciiShortPath([string]$TargetPath) {
+            $env:DBSTUDIO_PROBE_PROFILE = $TargetPath
+            try {
+              $global:LASTEXITCODE = 0
+              $raw = & cmd.exe /d /c 'for %I in ("%DBSTUDIO_PROBE_PROFILE%") do @echo %~sI' 2>$null | Select-Object -First 1
+              $short = if ($null -ne $raw) { ([string]$raw).Trim() } else { '' }
+              return ($short.Length -gt 0) -and ($short -notmatch '[^\x00-\x7F]') -and ($short -notmatch '\?') -and (Test-Path -LiteralPath $short)
+            } catch {
+              return $false
+            } finally {
+              Remove-Item Env:DBSTUDIO_PROBE_PROFILE -ErrorAction SilentlyContinue
+              $global:LASTEXITCODE = 0
+            }
+          }
+          function Resolve-CanonicalWindowsPath([string]$TargetPath) {
+            if (-not $TargetPath -or -not (Test-Path -LiteralPath $TargetPath)) { return $TargetPath }
+            try {
+              $global:LASTEXITCODE = 0
+              $resolved = & node -p "require('node:fs').realpathSync.native(process.argv[1])" $TargetPath 2>$null | Select-Object -First 1
+              if ($LASTEXITCODE -eq 0 -and $resolved -and ([string]$resolved).Trim()) {
+                return ([string]$resolved).Trim()
+              }
+            } catch {
+              return [IO.Path]::GetFullPath($TargetPath)
+            } finally {
+              $global:LASTEXITCODE = 0
+            }
+            return [IO.Path]::GetFullPath($TargetPath)
+          }
+          $winProfile = Join-Path $env:RUNNER_TEMP $unicodeFolder
+          if (Test-Path -LiteralPath $winProfile) { Remove-Item -LiteralPath $winProfile -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $winProfile | Out-Null
+          $shortPathStatus = 'runner_temp_ascii_8dot3'
+          if (-not (Test-AsciiShortPath $winProfile)) {
+            Remove-Item -LiteralPath $winProfile -Recurse -Force -ErrorAction SilentlyContinue
+            $rawSysTemp = [System.IO.Path]::GetTempPath().TrimEnd('\')
+            $sysTempRoot = (Resolve-CanonicalWindowsPath $rawSysTemp).TrimEnd('\')
+            $winProfile = Join-Path $sysTempRoot $unicodeFolder
+            if (Test-Path -LiteralPath $winProfile) { Remove-Item -LiteralPath $winProfile -Recurse -Force }
+            New-Item -ItemType Directory -Force -Path $winProfile | Out-Null
+            $shortPathStatus = if (Test-AsciiShortPath $winProfile) { 'system_temp_ascii_8dot3' } else { 'no_ascii_8dot3' }
+          }
+          Write-Host "[diag] winProfile=$winProfile"
+          Write-Host "[diag] shortPathStatus=$shortPathStatus"
+
+          $fwGroup = "DBStudio-CI-Offline-$($env:GITHUB_RUN_ID)-$($env:GITHUB_RUN_ATTEMPT)-$PID"
+          $origFwProfiles = @()
+          $modifiedFwProfiles = New-Object System.Collections.Generic.List[object]
+          try {
+            Invoke-CheckedNative {
+              & node scripts\verify-clean-machine-states.mjs `
+                --release-dir $appDir `
+                --full-bootstrap `
+                --skip-restart `
+                --persist-profile $winProfile `
+                --offline-verify-mode none `
+                --report-json 'clean-logs\clean-machine-win-phase1.json'
+            } 'clean-machine phase 1'
+
+            $origFwProfiles = @(Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, DefaultOutboundAction)
+            $origFwProfiles | Format-Table -AutoSize | Out-String |
+              Tee-Object -FilePath 'clean-logs\clean-machine-windows-x64.log' -Append
+
+            $nodePtr = Get-Content (Join-Path $winProfile 'runtime\node\current.json') -Raw | ConvertFrom-Json
+            $mysqlPtr = Get-Content (Join-Path $winProfile 'runtime\mysql\current.json') -Raw | ConvertFrom-Json
+            $programs = New-Object System.Collections.Generic.List[string]
+            $seenPrograms = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+            foreach ($cand in @(
+              [string]$nodePtr.binaryPath,
+              [string]$mysqlPtr.binaryPath,
+              (Get-Command node.exe -ErrorAction SilentlyContinue)?.Source,
+              (Get-Command powershell.exe -ErrorAction SilentlyContinue)?.Source,
+              (Get-Command pwsh.exe -ErrorAction SilentlyContinue)?.Source,
+              "$env:SystemRoot\System32\curl.exe",
+              "$env:SystemRoot\System32\bitsadmin.exe",
+              "$env:SystemRoot\System32\certutil.exe",
+              "$env:SystemRoot\System32\cmd.exe"
+            )) {
+              if ($cand -and (Test-Path -LiteralPath $cand)) {
+                $canonCand = Resolve-CanonicalWindowsPath $cand
+                foreach ($pVariant in @($canonCand, $cand)) {
+                  if ($pVariant -and $seenPrograms.Add($pVariant)) {
+                    $programs.Add($pVariant)
+                  }
+                }
+              }
+            }
+
+            $ipv4NonLoopback = @('0.0.0.0-126.255.255.255', '128.0.0.0-255.255.255.255')
+            $ipv6NonLoopback = @('::2-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff')
+            $idx = 0
+            foreach ($prog in $programs) {
+              $idx += 1
+              New-NetFirewallRule -Group $fwGroup -DisplayName "$fwGroup-v4-$idx" -Direction Outbound -Action Block -Profile Any -Program $prog -RemoteAddress $ipv4NonLoopback | Out-Null
+              New-NetFirewallRule -Group $fwGroup -DisplayName "$fwGroup-v6-$idx" -Direction Outbound -Action Block -Profile Any -Program $prog -RemoteAddress $ipv6NonLoopback | Out-Null
+            }
+
+            foreach ($fp in $origFwProfiles) {
+              if ([string]$fp.Enabled -ne 'True') {
+                $modifiedFwProfiles.Add($fp)
+                Set-NetFirewallProfile -Name $fp.Name -DefaultInboundAction Allow -DefaultOutboundAction Allow -Enabled True
+              }
+            }
+            Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, DefaultOutboundAction | Format-Table -AutoSize | Out-String |
+              Tee-Object -FilePath 'clean-logs\clean-machine-windows-x64.log' -Append
+
+            Invoke-CheckedNative -Append {
+              & node scripts\verify-clean-machine-states.mjs `
+                --release-dir $appDir `
+                --existing-profile $winProfile `
+                --skip-foreign-mysql `
+                --offline-verify-mode win-already-blocked `
+                --report-json 'clean-logs\clean-machine-win-offline.json'
+            } 'clean-machine phase 2 offline'
+          } finally {
+            Remove-NetFirewallRule -Group $fwGroup -ErrorAction SilentlyContinue
+            foreach ($fp in $modifiedFwProfiles) {
+              Set-NetFirewallProfile -Name $fp.Name -Enabled ([string]$fp.Enabled) -DefaultInboundAction ([string]$fp.DefaultInboundAction) -DefaultOutboundAction ([string]$fp.DefaultOutboundAction) -ErrorAction SilentlyContinue
+            }
+            if (Test-Path -LiteralPath $winProfile) { Remove-Item -LiteralPath $winProfile -Recurse -Force -ErrorAction SilentlyContinue }
+          }
+
+      - name: Sanitize clean-bootstrap logs prior to upload
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -d clean-logs ]]; then
+            find clean-logs \( -type l -o -name '.*' -o -name 'root.secret' -o -name 'shutdown.secret' -o -name 'provisioner.env' -o -name 'bootstrap.sql' -o -name '*.sql' -o -name 'mysql-initialize.log' -o -name 'sandbox-slots.json' -o -name 'user-progress.json' -o -name '*.env' -o -name '*.env.*' \) -delete
+          fi
+
+      - name: Upload clean-machine bootstrap logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-studio-clean-bootstrap-logs-${{ matrix.target }}
+          retention-days: 14
+          if-no-files-found: warn
+          include-hidden-files: false
+          path: clean-logs/
+
+  qualification-gate:
+    needs: [prepare-matrix, build-and-verify, clean-machine-bootstrap]
+    if: always() && needs.prepare-matrix.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout verification scripts
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Prepare qualification gate directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p gate-artifacts gate-logs
+
+      - name: Download uploaded CI artifacts for qualification evaluation
+        uses: actions/download-artifact@v4
+        with:
+          pattern: db-studio-*
+          path: gate-artifacts
+          merge-multiple: false
+
+      - name: Evaluate fail-closed qualification gate
+        shell: bash
+        env:
+          QUALIFICATION_SCOPE: ${{ needs.prepare-matrix.outputs.qualification_scope }}
+          EXPECTED_TARGETS: ${{ needs.prepare-matrix.outputs.expected_targets }}
+          EXPECTED_SHA: ${{ github.sha }}
+          BUILD_RESULT: ${{ needs.build-and-verify.result }}
+          CLEAN_MACHINE_RESULT: ${{ needs.clean-machine-bootstrap.result }}
+          CLEAN_MACHINE_ENABLED: ${{ needs.prepare-matrix.outputs.run_clean_machine }}
+        run: |
+          set -euo pipefail
+          node scripts/verify-ci-artifact.mjs gate \
+            --qualification-scope "$QUALIFICATION_SCOPE" \
+            --expected-targets "$EXPECTED_TARGETS" \
+            --expected-sha "$EXPECTED_SHA" \
+            --build-result "$BUILD_RESULT" \
+            --clean-machine-result "$CLEAN_MACHINE_RESULT" \
+            --clean-machine-enabled "$CLEAN_MACHINE_ENABLED" \
+            --artifacts-root gate-artifacts \
+            --report-json gate-logs/qualification-summary.json \
+            --step-summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload qualification summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-studio-qualification-summary
+          path: gate-logs/qualification-summary.json
+          retention-days: 14
+          if-no-files-found: warn
+          include-hidden-files: false

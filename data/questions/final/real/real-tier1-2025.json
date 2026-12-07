@@ -1,0 +1,5503 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q1",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-closure"
+    ],
+    "title": "Tính bao đóng (AB)+ trên tập phụ thuộc hàm cho trước",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDEGH), tập phụ thuộc hàm F\nF = {AB→H, BC→D, CD→H, AE→D, AB→E, BD→G}, kết quả tính (AB)⁺ là?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q1",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q1",
+      "materialId": "exam-ck-20252",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "ABCDEGH"
+      },
+      {
+        "id": "opt-b",
+        "text": "ABDEGH"
+      },
+      {
+        "id": "opt-c",
+        "text": "ABDEH"
+      },
+      {
+        "id": "opt-d",
+        "text": "ABEH"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Xuất phát từ `{A, B}`, áp dụng lần lượt các phụ thuộc có vế trái nằm trong tập hiện tại.",
+      "level2": "`AB→H` thêm `H`; `AB→E` thêm `E`; `AE→D` thêm `D`; `BD→G` thêm `G`. Kiểm tra xem `C` có suy ra được không.",
+      "solution": "`X_0 = AB` -> `AB→H,E` cho `ABEH` -> `AE→D` cho `ABDEH` -> `BD→G` cho `ABDEGH`. Không có phụ thuộc nào có `C` ở vế phải nên `(AB)^+ = ABDEGH`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q1)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q2",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-candidate-keys"
+    ],
+    "title": "Tìm khóa tối thiểu của R(ABCDEGHK)",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDEGHK), tập phụ thuộc hàm F\nF = {ABC → GH, AB → CH, BD → AGK, BEG → CK}, một khóa tối thiểu của R là?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q2",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q2",
+      "materialId": "exam-ck-20252",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "BDH"
+      },
+      {
+        "id": "opt-b",
+        "text": "BDEH"
+      },
+      {
+        "id": "opt-c",
+        "text": "BEH"
+      },
+      {
+        "id": "opt-d",
+        "text": "BDE"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Kiểm tra tập thuộc tính không bao giờ nằm ở vế phải (`U \\ RHS`).",
+      "level2": "`B, D, E` không có mặt ở vế phải của bất kỳ phụ thuộc nào, nên mọi khóa phải chứa `BDE`.",
+      "solution": "Ba thuộc tính `B, D, E` chỉ xuất hiện ở vế trái (không xuất hiện ở vế phải), nên `TN = BDE`. Kiểm tra: `BD→AGK` cho `A,G,K`; `AB→CH` cho `C,H`. Vậy `(BDE)^+ = ABCDEGHK = U` và `BDE` là khóa tối thiểu duy nhất."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q3",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-closure"
+    ],
+    "title": "Sắp xếp các bao đóng V1..V4 theo số lượng thuộc tính giảm dần",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDEGHK), tập phụ thuộc hàm\nF = {A→D, AB→DE, CE→G, AE→H, AD→E}, có V1 = (CDK)⁺, V2 = (AB)⁺, V3 = (AC)⁺, V4 = (AD)⁺, thứ tự sắp xếp các tập thuộc tính V1, V2, V3, V4 theo số lượng thuộc tính giảm dần là?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q3",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q3",
+      "materialId": "exam-ck-20252",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "V4, V3, V2, V1"
+      },
+      {
+        "id": "opt-b",
+        "text": "V3, V2, V4, V1"
+      },
+      {
+        "id": "opt-c",
+        "text": "V2, V1, V4, V3"
+      },
+      {
+        "id": "opt-d",
+        "text": "V1, V2, V3, V4"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Tính chính xác từng bao đóng `V1 = (CDK)+`, `V2 = (AB)+`, `V3 = (AC)+`, `V4 = (AD)+`.",
+      "level2": "Chú ý `AC` kích hoạt được `A→D`, rồi `AD→E`, rồi `CE→G`, rồi `AE→H`.",
+      "solution": "`V3 = (AC)^+ = ACDEGH` (6 thuộc tính); `V2 = (AB)^+ = ABDEH` (5); `V4 = (AD)^+ = ADEH` (4); `V1 = (CDK)^+ = CDK` (3). Thứ tự giảm dần: `V3, V2, V4, V1`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q3)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q4",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-minimal-cover"
+    ],
+    "title": "Tìm phủ tối thiểu của F = {A→D, BE→CD, C→A, E→B}",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDE) và tập phụ thuộc hàm\nF = {A→D, BE→CD, C→A, E→B}, phủ tối thiểu của F là?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q4",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q4",
+      "materialId": "exam-ck-20252",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "{A→D, E→B, E→C, E→D, C→A}"
+      },
+      {
+        "id": "opt-b",
+        "text": "{A→D, E→B, E→C, E→D}"
+      },
+      {
+        "id": "opt-c",
+        "text": "{A→D, E→B, E→C, C→A}"
+      },
+      {
+        "id": "opt-d",
+        "text": "{E→B, E→C, E→D, C→A}"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Trước tiên tách `BE→CD` thành `BE→C, BE→D`, sau đó rút gọn `B` nhờ `E→B`.",
+      "level2": "Sau khi có `{A→D, E→B, E→C, E→D, C→A}`, kiểm tra bắc cầu: từ `E→C`, `C→A`, `A→D` suy ra `E→D`!",
+      "solution": "Tách RHS rồi rút gọn LHS nhờ `E→B` được `{A→D, E→B, E→C, E→D, C→A}`. Tuy nhiên `E→D` là phụ thuộc dư thừa vì `E→C→A→D`. Loại `E→D` thu được phủ tối thiểu `{A→D, E→B, E→C, C→A}`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q4)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q5",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-2nf",
+      "k-ch4-3nf"
+    ],
+    "title": "Xác định dạng chuẩn cao nhất của R(ABCD) với F={AB→C, AC→B, BC→D}",
+    "prompt": "Cho sơ đồ quan hệ R(ABCD) và tập phụ thuộc hàm F = {AB→C, AC→B, BC→D}, hãy cho biết R ở dạng chuẩn cao nhất nào?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q5",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q5",
+      "materialId": "exam-ck-20252",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "dạng chuẩn 1"
+      },
+      {
+        "id": "opt-b",
+        "text": "dạng chuẩn 2"
+      },
+      {
+        "id": "opt-c",
+        "text": "dạng chuẩn 3"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Tìm tất cả các khóa tối thiểu của R trước (`A` phải nằm trong mọi khóa).",
+      "level2": "Hai khóa tối thiểu là `AB` và `AC` (thuộc tính khóa: `A, B, C`; không khóa: `D`). Xét `BC→D` với 2NF và 3NF!",
+      "solution": "Các khóa tối thiểu là `AB` và `AC`, nên thuộc tính không khóa duy nhất là `D`. `D` không phụ thuộc vào tập con thực sự của `AB` (`A+={A}, B+={B}`) hay `AC` (`A+={A}, C+={C}`), nên `R` đạt 2NF. Tuy nhiên `BC→D` có `BC` không chứa khóa nào và `D` là thuộc tính không khóa, nên `R` vi phạm 3NF. Dạng chuẩn cao nhất là `2NF`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-2nf",
+      "k-ch4-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q5)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q6",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "title": "Chạy thuật toán Chase kiểm tra bảo toàn dữ liệu trên R(ABCDEGH)",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDEGH), tập phụ thuộc hàm\nF = {A→D, AB→DE, CE→G, AE→H, AD→E},\nphép tách ρ = {R1(ADEH), R2(ABC), R3(CEG)}. Khi thực hiện kiểm tra tính bảo toàn dữ liệu (kẻ bảng và đổi giá trị theo thuật toán) thì có hàng số mấy toàn giá trị aⱼ (j = 1..7)?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q6",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "disableOptionShuffle": true,
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q6",
+      "materialId": "exam-ck-20252",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Hàng tương ứng với R1(ADEH)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Hàng tương ứng với R2(ABC)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Hàng tương ứng với R3(CEG)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không có hàng nào có toàn giá trị aⱼ (j = 1..7)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Bảng Chase ban đầu có 3 dòng tương ứng với `R1(ADEH)`, `R2(ABC)`, `R3(CEG)`.",
+      "level2": "Dòng 2 có `A, B, C` (mang `a1, a2, a3`): từ `A→D`, `AB→DE`, `AE→H`, `CE→G` dòng 2 lần lượt đổi hết sang `a_j`.",
+      "solution": "Trên bảng Chase, dòng 2 (`R2(ABC)`) khởi đầu có `A, B, C`: áp dụng `A→D` điền `a4` (dòng 2 khớp dòng 1 ở `A`); `AD→E` điền `a5`; `AE→H` điền `a7`; `CE→G` điền `a6`. Cuối cùng hàng 2 (`R2(ABC)`) mang toàn giá trị `a_1..a_7`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q6)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q7",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-projection",
+      "k-ch4-closure"
+    ],
+    "title": "Kiểm tra phụ thuộc hàm KHÔNG thuộc hình chiếu của F lên S(ABE)",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDEGH), tập phụ thuộc hàm\nF = {A→D, AB→DE, CE→G, AE→H, AD→E}, tập phụ thuộc hàm nào dưới đây không thuộc tập hình chiếu của F vào sơ đồ quan hệ con S(ABE)",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q7",
+        "page": 1,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q7",
+      "materialId": "exam-ck-20252",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "{A→E, AB→E}"
+      },
+      {
+        "id": "opt-b",
+        "text": "{A→E, B→E}"
+      },
+      {
+        "id": "opt-c",
+        "text": "{AB→E, AB→B}"
+      },
+      {
+        "id": "opt-d",
+        "text": "{AB→A, A→E}"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Một FD `X → Y` (với `X, Y ⊆ {A, B, E}`) thuộc hình chiếu `π_S(F)` khi và chỉ khi `X → Y ∈ F^+`.",
+      "level2": "Tính `(A)_F^+` và `(B)_F^+`: từ `B` có suy ra được `E` không?",
+      "solution": "Trong `F = {A→D, AB→DE, CE→G, AE→H, AD→E}`: `(A)^+ = ADEH` chứa `E` nên `A→E ∈ F^+`; ngược lại `(B)^+ = B` không chứa `E`, nên `B→E ∉ F^+` và không thể thuộc hình chiếu của `F` lên `S(ABE)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-projection",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q7)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q8",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "title": "Kiểm tra tính chất phép tách R(ABC) thành R1(AB) và R2(BC)",
+    "prompt": "Cho sơ đồ quan hệ R(ABC), tập phụ thuộc hàm F = {A→B, B→C, C→A}, tách R(ABC) thành hai sơ đồ quan hệ R₁(AB) và R₂(BC). Phép tách này là",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20202",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q8",
+        "page": 1,
+        "continuationPages": [
+          2
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20202",
+        "semester": "20202",
+        "materialId": "exam-ck-20202",
+        "originalQuestionNumber": "Q29",
+        "page": 21,
+        "markedAnswerObserved": "Red hand-painted dot over Option 4 (`Không bảo toàn tập phụ thuộc hàm`) radio button (Moodle status: `Not yet answered`; note: academically, `F1={A->B, B->A}` and `F2={B->C, C->B}` imply `C->A`, so the decomposition is actually both dependency-preserving and lossless — confirming the red dot is a student mark, not an official key).",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20202 Q29: Red hand-painted dot over Option 4 (`Không bảo toàn tập phụ thuộc hàm`) radio button (Moodle status: `Not yet answered`; note: academically, `F1={A->B, B->A}` and `F2={B->C, C->B}` imply `C->A`, so the decomposition is actually both dependency-preserving and lossless — confirming the red dot is a student mark, not an official key).) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20202 Q29: Red hand-painted dot over Option 4 (`Không bảo toàn tập phụ thuộc hàm`) radio button (Moodle status: `Not yet answered`; note: academically, `F1={A->B, B->A}` and `F2={B->C, C->B}` imply `C->A`, so the decomposition is actually both dependency-preserving and lossless — confirming the red dot is a student mark, not an official key).",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q8",
+      "materialId": "exam-ck-20252",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20202 Q29."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20202"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Mất mát thông tin và không bảo toàn tập phụ thuộc hàm"
+      },
+      {
+        "id": "opt-b",
+        "text": "Mất mát thông tin và bảo toàn tập phụ thuộc hàm"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không mất mát thông tin và không bảo toàn tập phụ thuộc hàm"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không mất mát thông tin và bảo toàn tập phụ thuộc hàm"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Giao của hai quan hệ con là `R1 ∩ R2 = B`. `B` có là khóa của `R1` hoặc `R2` không?",
+      "level2": "`B→C` nên `(B)^+ ⊇ BC = R2` (không mất mát); còn `C→A` có được bảo toàn qua `R1(AB)` và `R2(BC)` không?",
+      "solution": "Giao `R1 ∩ R2 = B → BC` nên phép tách không mất mát thông tin. Xét bảo toàn FD: `A→B` kiểm trên `R1(AB)`, `B→C` kiểm trên `R2(BC)`; riêng `C→A` có `(C)_{proj}^+`: dùng `C→B` (từ `R2`, chiếu từ `C→A→B`) và `B→A` (từ `R1`, chiếu từ `B→C→A`) suy ra `C→A`, nên bảo toàn tập phụ thuộc hàm."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q8)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q9",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-candidate-keys"
+    ],
+    "title": "Tìm tất cả các khóa tối thiểu của R(ABCDE) với F={AB→E, E→C, ABC→D, D→B}",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDE), tập phụ thuộc hàm\nF = {AB → E, E → C, ABC → D, D → B}, lựa chọn nào dưới đây chứa các khóa tối thiểu của R(ABCDE)?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q9",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q9",
+      "materialId": "exam-ck-20252",
+      "page": 2,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "AB, AD"
+      },
+      {
+        "id": "opt-b",
+        "text": "AD, AC"
+      },
+      {
+        "id": "opt-c",
+        "text": "AC, AB"
+      },
+      {
+        "id": "opt-d",
+        "text": "ED, AB"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`A` không xuất hiện ở vế phải nên mọi khóa đều phải chứa `A`.",
+      "level2": "Tính `(AB)^+` và `(AD)^+`; còn `AC` thì `(AC)^+ = AC` (không đủ).",
+      "solution": "`TN = {A}`. Thử các tổ hợp thêm từng thuộc tính: `(AB)^+ = ABCDE` (vì `AB→E→C`, `ABC→D`), `(AD)^+ = ADBEC = ABCDE` (vì `D→B`), còn `(AC)^+ = AC`, `(AE)^+ = AEC`. Vậy tập các khóa tối thiểu là `AB, AD`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q9)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q10",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "title": "Phân tách 3NF không mất mát thông tin và bảo toàn FD: R(ABCDE)",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDE), tập phụ thuộc hàm F = {A→BC, CD→E}. Phép tách về dạng chuẩn 3 không làm mất mát thông tin và bảo toàn tập phụ thuộc hàm là:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20241, 20232",
+    "bankRole": "active_real",
+    "independentExamFrequency": 3,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q10",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q3",
+        "page": 26,
+        "isPrimarySource": false,
+        "note": null
+      },
+      {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P1-p8",
+        "page": 8,
+        "markedAnswerObserved": "Option 2 has red UI radio dot + blue checkmark.",
+        "isPrimarySource": false,
+        "note": "Nửa trên trang p008 bị nét bút xanh che phương án 3 và khác nhẹ ký hiệu ở phương án 4; bản chuẩn xác lấy từ ck-20252 Q10 / ck-20241 P2-Q3."
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q10",
+      "materialId": "exam-ck-20252",
+      "page": 2,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20241 P2-Q3."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20241"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "r1(ABC), r2(CDE), r3(AD)"
+      },
+      {
+        "id": "opt-b",
+        "text": "r1(AB), r2(AC), r3(CE), r4(AD)"
+      },
+      {
+        "id": "opt-c",
+        "text": "r1(ABC), r2(CDE)"
+      },
+      {
+        "id": "opt-d",
+        "text": "r1(ABC), r2(CDE), r3(ACD)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tìm khóa tối thiểu của R trước (thuộc tính chỉ ở vế trái / không ở vế phải là `AD`).",
+      "level2": "Tổng hợp 3NF từ các FD `{A→BC, CD→E}` thu được `r1(ABC), r2(CDE)`, và phải bổ sung thêm một quan hệ chứa khóa `r3(AD)` để đảm bảo kết nối không mất mát thông tin.",
+      "solution": "Thuật toán tổng hợp 3NF cho `F = {A→BC, CD→E}` tạo `r1(ABC)` và `r2(CDE)`. Khóa duy nhất là `AD` chưa nằm trong quan hệ nào nên bổ sung `r3(AD)` để phép tách đạt 3NF, bảo toàn FD và không mất mát thông tin (thêm `r3(ACD)` thì dư `C` và khiến `r3(ACD)` vi phạm 2NF/3NF vì `A→C` với khóa `AD`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q10)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q11",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-equivalence",
+      "k-ch4-closure"
+    ],
+    "title": "Kiểm tra tính tương đương của hai tập phụ thuộc hàm G và H",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDEF) và hai tập phụ thuộc hàm:\nG = {AB→CE, D→EF, C→D, E→F}\nH = {AB→CD, D→EF, C→DF}\nPhát biểu nào đúng?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20241, 20232",
+    "bankRole": "active_real",
+    "independentExamFrequency": 3,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q11",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20241",
+        "semester": "20241",
+        "materialId": "exam-ck-20241",
+        "originalQuestionNumber": "P2-Q9",
+        "page": 33,
+        "isPrimarySource": false,
+        "note": null
+      },
+      {
+        "examId": "ck-20232",
+        "semester": "20232",
+        "materialId": "exam-ck-20232",
+        "originalQuestionNumber": "P2-Q13",
+        "page": 31,
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q11",
+      "materialId": "exam-ck-20252",
+      "page": 2,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20241 P2-Q9, ck-20232 P2-Q13."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20232",
+      "exam-ck-20241"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Bổ sung phụ thuộc hàm C→F vào tập G thì G tương đương H"
+      },
+      {
+        "id": "opt-b",
+        "text": "Bổ sung phụ thuộc hàm E→F vào tập H thì G tương đương H"
+      },
+      {
+        "id": "opt-c",
+        "text": "Bổ sung phụ thuộc hàm AB→E vào tập H thì G tương đương H"
+      },
+      {
+        "id": "opt-d",
+        "text": "Hai tập G và H tương đương nhau."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Kiểm tra lần lượt mọi FD của `H` xem có nằm trong `G^+` không, và mọi FD của `G` xem có nằm trong `H^+` không.",
+      "level2": "Từ `G` suy ra mọi FD của `H` (kể cả `C→DF` nhờ `C→D→EF`). Ngược lại từ `H` chưa suy ra được `E→F` vì `(E)_H^+ = E`.",
+      "solution": "Trong `G`, `(C)_G^+ = CDEF ⊇ DF`, `(AB)_G^+ = ABCDEF ⊇ CD`, `(D)_G^+ = DEF`, nên `G ⊨ H`. Ở chiều ngược lại, trong `H`, `(AB)_H^+ = ABCDEF` đã suy ra `CE`, nhưng `(E)_H^+ = E` nên `H ⊭ (E→F)`. Vì vậy bổ sung `E→F` vào `H` sẽ làm `H ∪ {E→F} ≡ G`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-equivalence",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q11)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q12",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "title": "Tối ưu heuristic đẩy phép chọn và thứ tự kết nối (Nhóm Zalo)",
+    "prompt": "Hãy tìm biểu thức đại số quan hệ tương đương và tối ưu hơn so với biểu thức sau:\nΠ_{HọTên, TênNhóm}(σ_{NămSinh=2007 ∧ NgàyTạo='30/06/2026'}(NgườiDùng * ThamGia * NhómZalo))",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q12",
+        "page": 2,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20252-sc1",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q12",
+      "materialId": "exam-ck-20252",
+      "page": 2,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Π_{HọTên, TênNhóm}(σ_{NămSinh=2007}(NgườiDùng) * ThamGia * σ_{NgàyTạo='30/06/2026'}(NhómZalo))"
+      },
+      {
+        "id": "opt-b",
+        "text": "Π_{HọTên, TênNhóm}(σ_{NămSinh=2007}(NgườiDùng * ThamGia) * σ_{NgàyTạo='30/06/2026'}(NhómZalo))"
+      },
+      {
+        "id": "opt-c",
+        "text": "Π_{HọTên, TênNhóm}(σ_{NămSinh=2007}(NgườiDùng) * σ_{NgàyTạo='30/06/2026'}(NhómZalo) * ThamGia)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Π_{HọTên, TênNhóm}(σ_{NămSinh=2007 ∧ NgàyTạo='30/06/2026'}(NgườiDùng * NhómZalo) * ThamGia)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Đẩy điều kiện chọn chỉ liên quan tới một bảng xuống sâu nhất có thể trước khi Join.",
+      "level2": "Tránh kết nối trực tiếp hai bảng không có thuộc tính chung vì sẽ tạo tích Đề-các khổng lồ.",
+      "solution": "Đẩy `σ_{NămSinh=2007}` xuống `NgườiDùng` và `σ_{NgàyTạo='30/06/2026'}` xuống `NhómZalo`, sau đó join tuần tự qua bảng nối `ThamGia` (tránh tích Đề-các `NgườiDùng * NhómZalo`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q12)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q14",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Truy vấn người dùng tham gia cả 'Hoàn Kiếm' và 'Đống Đa', trừ 'Tây Hồ'",
+    "prompt": "Câu truy vấn đưa ra (MãND, HọTên) các người dùng tham gia đồng thời cả hai nhóm có tên là ‘Hoàn Kiếm’ và ‘Đống Đa’, nhưng không tham gia nhóm ‘Tây Hồ’ là:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q14",
+        "page": 2,
+        "continuationPages": [
+          3
+        ],
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20252-sc1",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q14",
+      "materialId": "exam-ck-20252",
+      "page": 2,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT MãND, HọTên FROM NgườiDùng, ThamGia, NhómZalo WHERE NgườiDùng.MãND = ThamGia.MãND AND ThamGia.MãNZ = NhómZalo.MãNZ AND TênNhóm = ‘Hoàn Kiếm’ AND TênNhóm = ‘Đống Đa’ AND TênNhóm <> ‘Tây Hồ’"
+      },
+      {
+        "id": "opt-b",
+        "text": "(SELECT MãND, HọTên FROM NgườiDùng WHERE MãND in (SELECT MãND FROM ThamGia WHERE MãNZ in (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = ‘Hoàn Kiếm’))) UNION\n(SELECT MãND, HọTên FROM NgườiDùng WHERE MãND in (SELECT MãND FROM ThamGia WHERE MãNZ in (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = ‘Đống Đa’))) MINUS\n(SELECT MãND, HọTên FROM NgườiDùng WHERE MãND in (SELECT MãND FROM ThamGia WHERE MãNZ in (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = ‘Tây Hồ’)))"
+      },
+      {
+        "id": "opt-c",
+        "text": "(SELECT MãND, HọTên FROM NgườiDùng JOIN NhómZalo ON MãND = MãNZ WHERE TênNhóm = ‘Hoàn Kiếm’) INTERSECT\n(SELECT MãND, HọTên FROM NgườiDùng JOIN NhómZalo ON MãND = MãNZ WHERE TênNhóm = ‘Đống Đa’) MINUS\n(SELECT MãND, HọTên FROM NgườiDùng JOIN NhómZalo ON MãND = MãNZ WHERE TênNhóm = ‘Tây Hồ’)"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT MãND, HọTên FROM NgườiDùng WHERE MãND in (SELECT MãND FROM ThamGia NATURAL JOIN NhómZalo WHERE TênNhóm = ‘Hoàn Kiếm’) AND MãND in (SELECT MãND FROM ThamGia NATURAL JOIN NhómZalo WHERE TênNhóm = ‘Đống Đa’) AND MãND not in (SELECT MãND FROM ThamGia NATURAL JOIN NhómZalo WHERE TênNhóm = ‘Tây Hồ’)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Một dòng của `NhómZalo` không thể vừa có `TênNhóm = 'Hoàn Kiếm'` vừa có `TênNhóm = 'Đống Đa'` cùng lúc.",
+      "level2": "Kết hợp `MãND IN (...) AND MãND IN (...) AND MãND NOT IN (...)` (hoặc giao trước rồi trừ sau).",
+      "solution": "`WHERE MãND IN (... 'Hoàn Kiếm') AND MãND IN (... 'Đống Đa') AND MãND NOT IN (... 'Tây Hồ')` kiểm tra độc lập cả ba điều kiện theo từng nhóm. Câu gộp `TênNhóm = 'Hoàn Kiếm' AND TênNhóm = 'Đống Đa'` mâu thuẫn trên một dòng; câu dùng `UNION` lấy phép hợp thay vì giao; câu dùng `ON MãND = MãNZ` ghép nhầm hai cột khác khóa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q14)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q15",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Đếm số lượng thành viên của mỗi nhóm Zalo",
+    "prompt": "Câu truy vấn đưa ra mã nhóm Zalo và số lượng thành viên của mỗi nhóm Zalo là:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q15",
+        "page": 3,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20252-sc1",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q15",
+      "materialId": "exam-ck-20252",
+      "page": 3,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT MãNZ, SUM(MãND) FROM ThamGia GROUP BY MãNZ"
+      },
+      {
+        "id": "opt-b",
+        "text": "SELECT MãNZ, COUNT(MãNZ) FROM ThamGia GROUP BY MãNZ"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT MãNZ, COUNT(*) FROM NhómZalo GROUP BY MãNZ"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT MãNZ, SUM(*) FROM NhómZalo GROUP BY MãNZ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Mỗi cặp `(MãND, MãNZ)` trong `ThamGia` biểu diễn một thành viên tham gia một nhóm.",
+      "level2": "Dùng `COUNT(...)` thay vì `SUM(...)` và gom nhóm theo `MãNZ` trên bảng `ThamGia`.",
+      "solution": "Trên bảng `ThamGia`, gom theo `MãNZ` và dùng `COUNT(MãNZ)` (hoặc `COUNT(*)`) để đếm số lượt thành viên tham gia từng nhóm. Đếm trên `NhómZalo` chỉ luôn ra `1` vì `MãNZ` là khóa chính của `NhómZalo`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q15)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q16",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-ddl-dml",
+      "k-ch3-sql-queries"
+    ],
+    "title": "Xóa hoàn toàn nhóm Zalo 'Lĩnh Nam' mà không vi phạm khóa ngoài",
+    "prompt": "Đâu là lựa chọn hợp lý nhất cho phép xóa hoàn toàn nhóm Zalo có tên là ‘Lĩnh Nam’?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q16",
+        "page": 3,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20252-sc1",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q16",
+      "materialId": "exam-ck-20252",
+      "page": 3,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "DELETE FROM ThamGia WHERE MãNZ IN (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam');\nDELETE FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam';"
+      },
+      {
+        "id": "opt-b",
+        "text": "DELETE * FROM BàiĐăng WHERE MãND IN (SELECT MãND FROM ThamGia WHERE MãNZ in (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam'));\nDELETE FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam';"
+      },
+      {
+        "id": "opt-c",
+        "text": "DELETE FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam';"
+      },
+      {
+        "id": "opt-d",
+        "text": "DELETE * FROM NgườiDùng WHERE MãND IN (SELECT MãND FROM ThamGia WHERE MãNZ in (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam'));\nDELETE FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam';"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`ThamGia.MãNZ` tham chiếu khóa chính `NhómZalo.MãNZ`.",
+      "level2": "Phải xóa các bản ghi tham chiếu ở bảng con `ThamGia` trước khi xóa nhóm ở bảng cha `NhómZalo`, và `DELETE` chuẩn không có dấu `*`.",
+      "solution": "Xóa trước ở bảng con `ThamGia` với điều kiện `MãNZ IN (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam')`, sau đó mới xóa dòng ở `NhómZalo`. Cú pháp `DELETE * FROM ...` ở B và D sai chuẩn SQL, còn C bị lỗi khóa ngoài nếu nhóm đã có thành viên."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-ddl-dml",
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q16)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q17",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Đếm số thành viên bắt đầu tham gia nhóm 'Tây Hồ' trong năm 2026",
+    "prompt": "Câu truy vấn tính số thành viên bắt đầu tham gia nhóm có tên là ‘Tây Hồ’ từ đầu năm 2026 ? Giả sử year(<dữ liệu kiểu date>) là hàm trả ra năm của dữ liệu vào kiểu date.",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q17",
+        "page": 3,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20252-sc1",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q17",
+      "materialId": "exam-ck-20252",
+      "page": 3,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT count(MãND) FROM NhómZalo WHERE TênNhóm = 'Tây Hồ' AND YEAR(NgàyTạo) = 2026"
+      },
+      {
+        "id": "opt-b",
+        "text": "SELECT sum(MãND) FROM ThamGia WHERE MãNZ in (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = 'Tây Hồ' AND YEAR(NgàyBắtĐầu) = 2026)"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT count(MãND) FROM ThamGia WHERE MãNZ in (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = 'Tây Hồ' AND YEAR() = 2026)"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT count(MãND) FROM ThamGia WHERE MãNZ in (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = 'Tây Hồ') AND YEAR(NgàyBắtĐầu) = 2026"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Phân biệt `NgàyTạo` (của nhóm `NhómZalo`) với `NgàyBắtĐầu` (lúc thành viên vào nhóm trong `ThamGia`).",
+      "level2": "Cột `NgàyBắtĐầu` thuộc bảng `ThamGia`, còn `TênNhóm` thuộc bảng `NhómZalo`.",
+      "solution": "Câu đúng lọc `MãNZ IN (SELECT MãNZ FROM NhómZalo WHERE TênNhóm = 'Tây Hồ')` và lọc tiếp `YEAR(NgàyBắtĐầu) = 2026` ở bảng ngoài `ThamGia`, rồi đếm `count(MãND)`. Câu viết `sum(MãND)` và đặt `NgàyBắtĐầu` bên trong truy vấn con `NhómZalo` bị sai cả hàm lẫn bảng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q17)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q18",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Lấy MãNZ và TênNhóm của các nhóm mà người dùng '1756498' tham gia",
+    "prompt": "Câu truy vấn đưa ra danh sách (MãNZ, Tên Nhóm) của các nhóm Zalo mà người dùng với MãND = ‘1756498’ tham gia",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q18",
+        "page": 3,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20252-sc1",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q18",
+      "materialId": "exam-ck-20252",
+      "page": 3,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT (MãNZ, TênNhóm) FROM NhómZalo WHERE MãNZ in (SELECT MãNZ FROM ThamGia WHERE MãND = ‘1756498’)"
+      },
+      {
+        "id": "opt-b",
+        "text": "SELECT * FROM ThamGia WHERE MãND = ‘1756498’"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT (MãNZ, TênNhóm) FROM NhómZalo, ThamGia WHERE MãND = ‘1756498’"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT (MãNZ, TênNhóm) FROM NhómZalo NATURAL JOIN NgườiDùng WHERE MãND = ‘1756498’"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kiểm tra điều kiện kết nối bảng và danh sách cột trả về.",
+      "level2": "`NhómZalo` nối với `ThamGia` qua `MãNZ`; tránh câu `FROM NhómZalo, ThamGia` thiếu điều kiện kết nối (tích Đề-các) và tránh nối tự nhiên nhầm bảng `NgườiDùng` (không có `MãNZ`).",
+      "solution": "Truy vấn `SELECT (MãNZ, TênNhóm) FROM NhómZalo WHERE MãNZ in (SELECT MãNZ FROM ThamGia WHERE MãND = '1756498')` chọn đúng các nhóm người dùng tham gia. Lưu ý cú pháp: đề in `SELECT (MãNZ, TênNhóm)` theo ký hiệu bộ; khi chạy trên MySQL 8.4/SQL chuẩn cần bỏ dấu ngoặc đơn thành `SELECT MãNZ, TênNhóm`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q18)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q19",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Phát hiện lỗi thứ tự HAVING/GROUP BY và hàm gộp trong WHERE",
+    "prompt": "Câu lệnh nào cho phép lấy ra danh sách các nhóm được tạo trong tháng 6/2026 mà có số thành viên lớn hơn 500.",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q19",
+        "page": 3,
+        "continuationPages": [
+          4
+        ],
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20252-sc1",
+    "disableOptionShuffle": true,
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q19",
+      "materialId": "exam-ck-20252",
+      "page": 3,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT nz.MãNZ, nz.TênNhóm\nFROM NhómZalo nz JOIN ThamGia tg ON nz.MãNZ = tg.MãNZ\nWHERE nz.NgàyTạo >= '2026-06-01' AND nz.NgàyTạo < '2026-07-01'\nHAVING COUNT(*) > 500\nGROUP BY nz.MãNZ, nz.TênNhóm;"
+      },
+      {
+        "id": "opt-b",
+        "text": "*(p4 — note `COUNT(*) > 500` inside `WHERE`)*\nSELECT nz.MãNZ, nz.TênNhóm\nFROM NhómZalo nz JOIN ThamGia tg ON nz.MãNZ = tg.MãNZ\nWHERE nz.NgàyTạo >= '2026-06-01' AND nz.NgàyTạo < '2026-07-01' AND COUNT(*) > 500\nGROUP BY nz.MãNZ, nz.TênNhóm;"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT nz.MãNZ, nz.TênNhóm\nFROM NhómZalo nz JOIN ThamGia tg ON nz.MãNZ = tg.MãNZ\nWHERE nz.NgàyTạo >= '2026-06-01' AND nz.NgàyTạo < '2026-07-01'\nHAVING COUNT(*) > 500;"
+      },
+      {
+        "id": "opt-d",
+        "text": "`Không có đáp án đúng`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Kiểm tra thứ tự bắt buộc trong SQL (`WHERE` -> `GROUP BY` -> `HAVING`) và việc dùng `COUNT(*)` trong `WHERE`.",
+      "level2": "Cả 3 câu lệnh A, B, C đều vi phạm ngữ pháp hoặc ngữ nghĩa SQL tiêu chuẩn.",
+      "solution": "Ba câu SQL được cho đều lỗi: một câu đặt `HAVING` trước `GROUP BY` (sai thứ tự cú pháp); một câu đưa `COUNT(*) > 500` vào `WHERE`; một câu dùng `HAVING` nhưng thiếu `GROUP BY nz.MãNZ, nz.TênNhóm`. Vì vậy chọn `Không có đáp án đúng`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q19)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q20",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-db-overview"
+    ],
+    "title": "Ưu điểm cốt lõi của DBMS so với hệ thống xử lý tệp truyền thống",
+    "prompt": "So với hệ thống xử lý tệp truyền thống, ưu điểm quan trọng của hệ quản trị cơ sở dữ liệu là gì?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q20",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "legacyMappedFromIds": [
+      "final-auth-ch12-09"
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q20",
+      "materialId": "exam-ck-20252",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Dữ liệu được lưu trong nhiều tệp riêng biệt, mỗi chương trình ứng dụng tự quản lý cấu trúc tệp của mình."
+      },
+      {
+        "id": "opt-b",
+        "text": "Dữ liệu được quản lý tập trung hơn, giảm dư thừa, tăng khả năng chia sẻ, bảo đảm an toàn và toàn vẹn dữ liệu tốt hơn."
+      },
+      {
+        "id": "opt-c",
+        "text": "Mỗi ứng dụng phải tự viết toàn bộ chương trình kiểm tra quyền truy cập, sao lưu và phục hồi dữ liệu."
+      },
+      {
+        "id": "opt-d",
+        "text": "Dữ liệu không cần có cấu trúc rõ ràng, nên có thể lưu trữ tùy ý mà không cần mô hình dữ liệu."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "So sánh quản lý tệp phân tán theo từng ứng dụng với quản trị tập trung ở DBMS.",
+      "level2": "DBMS giúp giảm dư thừa, tăng tính chia sẻ, đảm bảo an toàn và toàn vẹn dữ liệu.",
+      "solution": "DBMS quản lý dữ liệu tập trung trên mô hình dữ liệu chuẩn hóa, giảm dư thừa/bất nhất quán, hỗ trợ chia sẻ đồng thời và cơ chế an toàn – toàn vẹn tập trung."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-db-overview"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q20)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q21",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-model"
+    ],
+    "title": "Đọc ý nghĩa bản số liên kết hai phía SinhViên — ĐăngKý — Lớp",
+    "prompt": "Trong ER: SinhViên —(1:N)→ ĐăngKý ←(N:1)— Lớp\nÝ nghĩa đúng là:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q21",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q20",
+        "page": 4,
+        "continuationPages": [
+          5
+        ],
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q20: B (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q20: B (blue circle)",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q21",
+      "materialId": "exam-ck-20252",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q20."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Mỗi sinh viên đăng ký đúng 1 lớp, mỗi lớp có nhiều sinh viên đăng ký"
+      },
+      {
+        "id": "opt-b",
+        "text": "Mỗi sinh viên đăng ký nhiều lớp, mỗi lớp có nhiều sinh viên đăng ký"
+      },
+      {
+        "id": "opt-c",
+        "text": "Mỗi lớp chỉ có 1 sinh viên đăng ký"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không biểu diễn được đăng ký học"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Đọc lần lượt từng chiều: một `SinhViên` nối với bao nhiêu `Lớp` qua `ĐăngKý`?",
+      "level2": "Trong ký hiệu `(1:N)` và `(N:1)` vào thực thể kết nối `ĐăngKý`, mỗi bên đều liên kết nhiều phía đối diện.",
+      "solution": "Thực thể liên kết `ĐăngKý` nối `1:N` với `SinhViên` (1 sinh viên có thể đăng ký nhiều lớp) và `N:1` với `Lớp` (1 lớp có nhiều sinh viên đăng ký), biểu diễn quan hệ N:M giữa sinh viên và lớp."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q21)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q22",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-model",
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Phát hiện lỗi mô hình hóa ER Khách hàng — Hóa đơn",
+    "prompt": "Cho sơ đồ ER sau:\n\nNhận xét nào sau đây hợp lý nhất?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q22",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q18",
+        "page": 4,
+        "markedAnswerObserved": "C (blue circle), D (magenta circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "visualAssetIds": [
+      "vis-er-khachhang-hoadon"
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q18: C (blue circle), D (magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q18: C (blue circle), D (magenta circle)",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q22",
+      "materialId": "exam-ck-20252",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q18."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Không cần liên kết \"Lập\" vì Hóa đơn không liên quan đến Khách hàng"
+      },
+      {
+        "id": "opt-b",
+        "text": "Hóa đơn nên là thuộc tính đa trị của Khách hàng"
+      },
+      {
+        "id": "opt-c",
+        "text": "Sơ đồ đúng chuẩn, không có lỗi"
+      },
+      {
+        "id": "opt-d",
+        "text": "Thuộc tính MãKH gắn vào thực thể Hóa đơn là dư thừa"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Trong mô hình ER chuẩn (mức khái niệm), có cần tự thêm thuộc tính khóa ngoài vào thực thể bên N không?",
+      "level2": "Mối liên kết 1:N `Lập` tự động sinh khóa ngoài `MãKH` khi chuyển sang mô hình quan hệ.",
+      "solution": "Trong sơ đồ ER mức khái niệm, việc vẽ sẵn thuộc tính `MãKH` gắn trực tiếp vào tập thực thể `Hóa đơn` là dư thừa vì khóa ngoài chỉ xuất hiện ở bước chuyển đổi liên kết 1:N `Lập` sang quan hệ."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model",
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q22)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q23",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Chuyển đổi sơ đồ ER nhiều–nhiều SinhVien — DangKy — MonHoc",
+    "prompt": "Cho sơ đồ:\n\nKhi chuyển sang mô hình quan hệ, cách nào sau đây là hợp lý nhất?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q23",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q13",
+        "page": 3,
+        "continuationPages": [
+          4
+        ],
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "visualAssetIds": [
+      "vis-er-sinhvien-monhoc"
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q13: A (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q13: A (blue circle)",
+    "legacyMappedFromIds": [
+      "final-auth-ch12-04"
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q23",
+      "materialId": "exam-ck-20252",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q13."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SinhVien($\\underline{\\text{MaSV}}$, HoTen)\nMonHoc($\\underline{\\text{MaMH}}$, TenMH)\nDangKy($\\underline{\\textit{MaSV, MaMH}}$, Diem)"
+      },
+      {
+        "id": "opt-b",
+        "text": "SinhVien($\\underline{\\text{MaSV}}$, HoTen, `*MaMH*`)\nMonHoc($\\underline{\\text{MaMH}}$, TenMH)"
+      },
+      {
+        "id": "opt-c",
+        "text": "SinhVien($\\underline{\\text{MaSV}}$, HoTen)\nMonHoc($\\underline{\\text{MaMH}}$, TenMH, `*MaSV*`)\nDangKy(Diem)"
+      },
+      {
+        "id": "opt-d",
+        "text": "SinhVien($\\underline{\\text{MaSV}}$, HoTen, Diem)\nMonHoc($\\underline{\\text{MaMH}}$, TenMH)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Liên kết M:N có thuộc tính riêng (`Diem`) bắt buộc chuyển thành bảng mới.",
+      "level2": "Khóa chính của bảng mới là tổ hợp khóa chính của hai thực thể tham gia (`MaSV, MaMH`).",
+      "solution": "Mối liên kết N:M `DangKy` có thuộc tính `Diem` phải tách thành bảng quan hệ riêng `DangKy(MaSV, MaMH, Diem)` với khóa chính tổ hợp `(MaSV, MaMH)` (cả hai đều là khóa ngoài)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q23)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q24",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-data-models"
+    ],
+    "title": "Nhận diện khóa chính và khóa ngoài trong lược đồ SinhVien – Lop – Khoa",
+    "prompt": "Cho các sơ đồ quan hệ sau:\nSinhVien($\\underline{\\text{MaSV}}$, HoTen, NgaySinh, `*MaLop*`)\nLop($\\underline{\\text{MaLop}}$, TenLop, `*MaKhoa*`)\nKhoa($\\underline{\\text{MaKhoa}}$, TenKhoa)\nPhát biểu nào sau đây là **đúng nhất**?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q24",
+        "page": 4,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q24",
+      "materialId": "exam-ck-20252",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SinhVien.MaLop là khóa chính của bảng SinhVien."
+      },
+      {
+        "id": "opt-b",
+        "text": "Lop.MaKhoa là khóa ngoài tham chiếu đến bảng Khoa."
+      },
+      {
+        "id": "opt-c",
+        "text": "Khoa.MaKhoa là khóa ngoài tham chiếu đến bảng Lop."
+      },
+      {
+        "id": "opt-d",
+        "text": "SinhVien.MaSV là khóa ngoài tham chiếu đến bảng Lop."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Quy ước đề thi: thuộc tính gạch chân là khóa chính, in nghiêng là khóa ngoài.",
+      "level2": "Kiểm tra xem ở mỗi bảng thuộc tính nào được gạch chân và thuộc tính nào in nghiêng.",
+      "solution": "Trong `Lop(MaLop, TenLop, MaKhoa)`, `MaKhoa` in nghiêng nên là khóa ngoài tham chiếu tới khóa chính `Khoa.MaKhoa`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q24)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q25",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Kiểm tra điều kiện sơ đồ của phép chia (S × T) ÷ R(ABCF)",
+    "prompt": "Cho quan hệ R(ABCF), S(BDEG), T(ACHK), hãy cho biết sơ đồ quan hệ của phép toán: (S × T) ÷ R",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q25",
+        "page": 4,
+        "continuationPages": [
+          5
+        ],
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "disableOptionShuffle": true,
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q25",
+      "materialId": "exam-ck-20252",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "ABCD"
+      },
+      {
+        "id": "opt-b",
+        "text": "EGHK"
+      },
+      {
+        "id": "opt-c",
+        "text": "BDEG"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không có đáp án đúng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Xác định tập thuộc tính của tích `S × T`, rồi kiểm tra điều kiện cần `attr(R) ⊆ attr(S × T)` của phép chia.",
+      "level2": "Quan sát kỹ danh sách thuộc tính của `R(ABCF)`: thuộc tính `F` có xuất hiện trong `S(BDEG)` hay `T(ACHK)` không?",
+      "solution": "`S × T` có tập thuộc tính `{A, B, C, D, E, G, H, K}`. Do `R(ABCF)` chứa thuộc tính `F` không nằm trong `attr(S × T)`, phép chia `(S × T) ÷ R` không thỏa điều kiện thuộc tính bị chia là tập con của số bị chia (và `ABCD` / `EGHK` / `BDEG` đều không đúng). Chọn 'Không có đáp án đúng'."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q25)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q26",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics",
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Sắp xếp bậc của các biểu thức đại số quan hệ (V1–V4)",
+    "prompt": "Cho các quan hệ R(ABCD), S(BDEG), T(ACHK), và các quan hệ V1 = (S * T)÷R, V2 = R * S, V3 = S * Π_{CHK}(T), V4 = Π_{AB}(R) * Π_{BD}(S) * Π_{CH}(T), hãy sắp xếp các quan hệ {V1, V2, V3, V4} theo thứ tự giảm dần về bậc.",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q26",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q26",
+      "materialId": "exam-ck-20252",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "V1, V2, V3, V4"
+      },
+      {
+        "id": "opt-b",
+        "text": "V2, V3, V4, V1"
+      },
+      {
+        "id": "opt-c",
+        "text": "V3, V2, V4, V1"
+      },
+      {
+        "id": "opt-d",
+        "text": "V4, V1, V3, V2"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Tính chính xác tập thuộc tính đầu ra của từng V1, V2, V3, V4 rồi đếm số thuộc tính.",
+      "level2": "Phép chia P ÷ Q bỏ toàn bộ thuộc tính của Q khỏi P; phép kết nối tự nhiên * giữ hợp tất cả thuộc tính.",
+      "solution": "V3 = S(BDEG) * T_{CHK} = {B,D,E,G,C,H,K} (bậc 7); V2 = R * S = {A,B,C,D,E,G} (bậc 6); V4 = {A,B}∪{B,D}∪{C,H} = {A,B,C,D,H} (bậc 5); V1 = {A,B,C,D,E,G,H,K} \\ {A,B,C,D} = {E,G,H,K} (bậc 4). Thứ tự giảm dần: V3, V2, V4, V1."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics",
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q26)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q27",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Tính kết quả (r * s) ÷ t trên bảng dữ liệu cho trước",
+    "prompt": "Cho 3 quan hệ r(ABC), s(DEC), t(DE)\n\nKết quả khi thực hiện biểu thức đại số quan hệ (r * s) ÷ t là",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q27",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "visualAssetIds": [
+      "vis-tbl-20252-q27"
+    ],
+    "tableData": [
+      {
+        "name": "r",
+        "columns": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            1,
+            5,
+            8
+          ],
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            6,
+            5,
+            7
+          ],
+          [
+            2,
+            6,
+            7
+          ]
+        ]
+      },
+      {
+        "name": "s",
+        "columns": [
+          "D",
+          "E",
+          "C"
+        ],
+        "rows": [
+          [
+            2,
+            3,
+            8
+          ],
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            6,
+            5,
+            7
+          ]
+        ]
+      },
+      {
+        "name": "t",
+        "columns": [
+          "D",
+          "E"
+        ],
+        "rows": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q27",
+      "materialId": "exam-ck-20252",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`(A  B  C)` / `1  5  8`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`(A  B  C)` / `6  5  7`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`(A  B  C)` / `9  9  9`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`(A  B  C)` / `6  5  7` and `2  6  7`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Bước 1 tính r * s (ghép theo cột chung C); bước 2 tìm các bộ (A,B,C) đi kèm đủ mọi bộ của t(D,E).",
+      "level2": "Trong t có 2 bộ (2,3) và (4,6); chỉ những giá trị C khớp với cả hai cặp (D,E) mới vượt qua phép chia.",
+      "solution": "r * s = {(1,5,8,2,3), (1,5,8,4,6), (6,5,7,6,5), (2,6,7,6,5)}. Chỉ có `(A,B,C) = (1,5,8)` liên kết với cả `(2,3)` và `(4,6)` trong `t`, nên `(r * s) ÷ t = {(1, 5, 8)}`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q27)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q28",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-data-models"
+    ],
+    "title": "Ý nghĩa loại toàn vẹn dữ liệu của khóa ngoài (Foreign Key)",
+    "prompt": "Cho hai bảng:\nSinhVien($\\underline{\\text{MaSV}}$,HoTen,`*MaLop*`)\nLop($\\underline{\\text{MaLop}}$,TenLop)\nTrong đó MaLop trong bảng SinhVien là khóa ngoài tham chiếu đến MaLop trong bảng Lop. Ràng buộc này chủ yếu nhằm đảm bảo loại toàn vẹn dữ liệu nào?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q28",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q28",
+      "materialId": "exam-ck-20252",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Toàn vẹn thực thể."
+      },
+      {
+        "id": "opt-b",
+        "text": "Toàn vẹn tham chiếu."
+      },
+      {
+        "id": "opt-c",
+        "text": "Toàn vẹn miền giá trị."
+      },
+      {
+        "id": "opt-d",
+        "text": "Toàn vẹn người dùng."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Khóa ngoài đảm bảo giá trị tham chiếu phải tồn tại bên bảng được tham chiếu (hoặc NULL).",
+      "level2": "Phân biệt Entity Integrity (khóa chính) với Referential Integrity (khóa ngoài).",
+      "solution": "Ràng buộc khóa ngoài (`MaLop` tham chiếu sang `Lop.MaLop`) nhằm đảm bảo toàn vẹn tham chiếu (Referential Integrity)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q28)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q29",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-security-views"
+    ],
+    "title": "Ý nghĩa cốt lõi của an toàn dữ liệu (Database Security) trong DBMS",
+    "prompt": "Trong hệ quản trị cơ sở dữ liệu, phát biểu nào sau đây thể hiện đúng nhất ý nghĩa của an toàn dữ liệu?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q29",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q29",
+      "materialId": "exam-ck-20252",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Đảm bảo dữ liệu luôn được lưu trữ ở dạng chuẩn 3NF."
+      },
+      {
+        "id": "opt-b",
+        "text": "Đảm bảo chỉ những người dùng được cấp quyền phù hợp mới có thể truy cập hoặc thao tác trên dữ liệu."
+      },
+      {
+        "id": "opt-c",
+        "text": "Đảm bảo mọi bảng đều phải có khóa chính và khóa ngoài."
+      },
+      {
+        "id": "opt-d",
+        "text": "Đảm bảo dữ liệu không bị dư thừa trong quá trình thiết kế cơ sở dữ liệu."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Phân biệt an toàn/bảo mật dữ liệu (Security/Access Control) với thiết kế lược đồ chuẩn (3NF) hay giảm dư thừa.",
+      "level2": "An toàn dữ liệu bảo vệ dữ liệu khỏi truy cập hoặc sửa đổi trái phép bằng phân quyền.",
+      "solution": "An toàn dữ liệu trong DBMS là việc kiểm soát truy cập, đảm bảo chỉ những người dùng được xác thực và cấp quyền phù hợp mới được đọc hoặc thao tác trên dữ liệu."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q29)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q30",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-security-views"
+    ],
+    "title": "Bản chất của khung nhìn ảo (VIEW) trong DBMS",
+    "prompt": "Trong hệ quản trị cơ sở dữ liệu, **khung nhìn — VIEW** — được hiểu đúng nhất là gì?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q30",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "legacyMappedFromIds": [
+      "final-auth-ch6-13"
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q30",
+      "materialId": "exam-ck-20252",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Một bảng vật lý được lưu riêng trên đĩa, luôn chứa bản sao đầy đủ dữ liệu từ các bảng gốc."
+      },
+      {
+        "id": "opt-b",
+        "text": "Một bảng ảo được định nghĩa bởi một câu truy vấn, cho phép người dùng xem hoặc thao tác với dữ liệu theo một góc nhìn nhất định từ một hoặc nhiều bảng."
+      },
+      {
+        "id": "opt-c",
+        "text": "Một loại chỉ mục đặc biệt dùng để tăng tốc mọi câu truy vấn SELECT."
+      },
+      {
+        "id": "opt-d",
+        "text": "Một cơ chế sao lưu dữ liệu tự động khi bảng gốc bị thay đổi."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "View thông thường có lưu dữ liệu bản sao vật lý tách biệt không?",
+      "level2": "View là bảng ảo được định nghĩa bởi câu truy vấn SELECT trên một hoặc nhiều bảng gốc.",
+      "solution": "Khung nhìn (View) chuẩn là một bảng ảo được định nghĩa từ câu lệnh truy vấn SELECT, cung cấp góc nhìn tùy biến mà không lưu bản sao dữ liệu vật lý riêng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q30)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q31",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-security-views"
+    ],
+    "title": "Cấp quyền SELECT kèm quyền cấp lại (WITH GRANT OPTION)",
+    "prompt": "Câu lệnh để người dùng uA có thể xem dữ liệu bảng KhachHang, và uA được phép cấp lại quyền đó cho người dùng khác là?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q31",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q28",
+        "page": 6,
+        "markedAnswerObserved": "B (blue circle), D (magenta circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q28: B (blue circle), D (magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q28: B (blue circle), D (magenta circle)",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q31",
+      "materialId": "exam-ck-20252",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q28."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "GRANT SELECT KhachHang TO uA;"
+      },
+      {
+        "id": "opt-b",
+        "text": "GRANT VIEW ON KhachHang TO uA WITH GRANT OPTION;"
+      },
+      {
+        "id": "opt-c",
+        "text": "GRANT SELECT ON KhachHang TO PUBLIC;"
+      },
+      {
+        "id": "opt-d",
+        "text": "GRANT SELECT ON KhachHang TO uA WITH GRANT OPTION;"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Cú pháp chuẩn là `GRANT <quyền> ON <bảng> TO <người dùng>`.",
+      "level2": "Mệnh đề cho phép chuyển tiếp quyền cho người khác là `WITH GRANT OPTION`.",
+      "solution": "Câu lệnh chuẩn: `GRANT SELECT ON KhachHang TO uA WITH GRANT OPTION;` (cần có `ON`, dùng `SELECT` chứ không phải `VIEW`, và chỉ định `TO uA`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q31)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q32",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-transactions-recovery",
+      "k-ch6-concurrency-schedules"
+    ],
+    "title": "Biện pháp tối ưu hiệu năng thiết kế giao dịch",
+    "prompt": "Biện pháp tăng hiệu quả tổng thể khi thiết kế giao dịch:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q32",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q29",
+        "page": 6,
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q29: A (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q29: A (blue circle)",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q32",
+      "materialId": "exam-ck-20252",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q29."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Giảm phạm vi và thời gian giữ khóa (lock)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Đặt nhập liệu người dùng bên trong transaction"
+      },
+      {
+        "id": "opt-c",
+        "text": "Luôn dùng mức SERIALIZABLE"
+      },
+      {
+        "id": "opt-d",
+        "text": "Đọc/ghi càng nhiều bản ghi càng tốt trong transaction"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Giao dịch giữ khóa quá lâu sẽ chặn hàng loạt giao dịch đồng thời khác.",
+      "level2": "Tránh nhập liệu người dùng hay truy cập dư thừa trong thân giao dịch để giảm thời gian giữ lock.",
+      "solution": "Thu hẹp phạm vi câu lệnh trong transaction giúp giảm phạm vi và thời gian giữ khóa (lock), nâng cao mức độ xử lý đồng thời và hiệu quả tổng thể của hệ thống."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery",
+      "k-ch6-concurrency-schedules"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q32)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q33",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "title": "Tính chất ACID ngăn nhìn thấy trạng thái trung gian",
+    "prompt": "Tính chất nào đảm bảo giao dịch không \"thấy\" trạng thái trung gian của giao dịch khác?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q33",
+        "page": 5,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q40",
+        "page": 7,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q40: C (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q40: C (blue circle)",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q33",
+      "materialId": "exam-ck-20252",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q40."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Atomicity"
+      },
+      {
+        "id": "opt-b",
+        "text": "Consistency"
+      },
+      {
+        "id": "opt-c",
+        "text": "Isolation"
+      },
+      {
+        "id": "opt-d",
+        "text": "Durability"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Đọc kỹ chữ 'không thấy trạng thái trung gian của giao dịch khác'.",
+      "level2": "Đây là tính chất ngăn đọc bẩn (Dirty Read) khi nhiều giao dịch chạy song song.",
+      "solution": "Tính cô lập (Isolation) đảm bảo hiệu ứng của các giao dịch chạy đồng thời giống như khi thực hiện tuần tự, không cho phép giao dịch khác thấy dữ liệu trung gian chưa commit."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-transactions-recovery"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q33)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q34",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization",
+      "k-ch3-ra-basics"
+    ],
+    "title": "Đọc cây toán tử đại số quan hệ Product ⋈ Supplier",
+    "prompt": "Cho cây toán tử:\n\nBiểu thức đúng với cây trên là:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q34",
+        "page": 5,
+        "continuationPages": [
+          6
+        ],
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q12",
+        "page": 3,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "visualAssetIds": [
+      "vis-qtree-product-supplier"
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q12: B (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q12: B (blue circle)",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q34",
+      "materialId": "exam-ck-20252",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q12."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "σ_{Price≥200}(π_{ProductName,Price}(Product ⋈_{SupplierID} Supplier))"
+      },
+      {
+        "id": "opt-b",
+        "text": "π_{ProductName,Price}(σ_{Price≥200}(Product ⋈_{SupplierID} Supplier))"
+      },
+      {
+        "id": "opt-c",
+        "text": "π_{ProductName,Price}(Product) ⋈_{SupplierID} σ_{Price≥200}(Supplier)"
+      },
+      {
+        "id": "opt-d",
+        "text": "σ_{Price≥200}(Product) ⋈_{SupplierID} π_{ProductName,Price}(Supplier)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Đọc cây toán tử từ lá dưới cùng đi lên nút gốc.",
+      "level2": "Phép kết nối thực hiện đầu tiên ở đáy, sau đó mới đến lọc chọn và cuối cùng là phép chiếu ở gốc.",
+      "solution": "Thứ tự từ dưới lên: đầu tiên thực hiện `Product ⋈_{SupplierID} Supplier`, tiếp theo chọn `σ_{Price≥200}(...)`, cuối cùng chiếu `π_{ProductName,Price}(...)` → biểu thức tương ứng là `π_{ProductName, Price}(σ_{Price≥200}(Product ⋈_{SupplierID} Supplier))`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization",
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q34)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q35",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-security-views"
+    ],
+    "title": "Thu hồi quyền SELECT kèm thu hồi dây chuyền (REVOKE ... CASCADE)",
+    "prompt": "Người dùng u1 từng được cấp quyền SELECT trên bảng KhachHang với tuỳ chọn \"WITH GRANT OPTION\", và đã cấp quyền này lại cho người khác. Lệnh nào cho phép thu hồi quyền SELECT từ u1 và từ các người dùng khác mà u1 đã cấp quyền?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q35",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q30",
+        "page": 6,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q30: C (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q30: C (blue circle)",
+    "legacyMappedFromIds": [
+      "final-auth-ch6-12"
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q35",
+      "materialId": "exam-ck-20252",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q30."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "REVOKE SELECT ON KhachHang FROM u1 WITH GRANT OPTION;"
+      },
+      {
+        "id": "opt-b",
+        "text": "DENY SELECT ON KhachHang TO u1;"
+      },
+      {
+        "id": "opt-c",
+        "text": "REVOKE SELECT ON KhachHang FROM u1 CASCADE;"
+      },
+      {
+        "id": "opt-d",
+        "text": "REMOVE SELECT ON KhachHang FROM u1;"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Để thu hồi quyền khỏi người dùng và tất cả người được họ cấp tiếp, dùng lệnh `REVOKE ... FROM ...`.",
+      "level2": "Bổ sung mệnh đề `CASCADE` trong chuẩn ANSI SQL để lan truyền thu hồi dây chuyền (khác `DENY` hay `REMOVE`).",
+      "solution": "`REVOKE SELECT ON KhachHang FROM u1 CASCADE;` thu hồi quyền `SELECT` từ `u1` và mọi người dùng khác nhận quyền gián tiếp qua `u1` (chuẩn ANSI SQL / PostgreSQL; lưu ý MySQL thu hồi mặc định hoặc không cần từ khóa `CASCADE`, còn `DENY` và `REMOVE` không phải chuẩn SQL)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q35)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q36",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Chọn loại chỉ mục phù hợp cho truy vấn khoảng BETWEEN trên A3",
+    "prompt": "Bảng R($\\underline{\\text{A1,A2}}$,A3) rất lớn. Truy vấn thường xuyên:\nSELECT * FROM R WHERE A3 BETWEEN 100 AND 200;\nChọn giải pháp hợp lý nhất:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q36",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q38",
+        "page": 7,
+        "markedAnswerObserved": "A (magenta circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q38: A (magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q38: A (magenta circle)",
+    "legacyMappedFromIds": [
+      "final-auth-ch6-04"
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q36",
+      "materialId": "exam-ck-20252",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q38."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Đánh Index B-tree trên A3"
+      },
+      {
+        "id": "opt-b",
+        "text": "Đánh Index hash trên A3"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không đánh index, dùng heap file"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ đánh index khóa chính (A1,A2)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Điều kiện `BETWEEN 100 AND 200` là truy vấn khoảng (range query), không phải so sánh bằng chính xác.",
+      "level2": "Hash index chỉ tối ưu truy vấn bằng (`=`), còn B-tree giữ thứ tự khóa nên quét khoảng hiệu quả.",
+      "solution": "Chỉ mục B-tree trên `A3` sắp xếp khóa theo thứ tự tăng dần nên tìm điểm đầu `100` rồi duyệt tuần tự lá tới `200` rất nhanh. Hash index không hỗ trợ truy vấn khoảng hiệu quả, còn chỉ mục khóa chính `(A1, A2)` không giúp lọc trên `A3`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q36)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q37",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "title": "Phát hiện lỗi cú pháp dấu chấm phẩy trong CREATE TABLE DonHang",
+    "prompt": "Trong câu lệnh tạo bảng sau, lỗi cú pháp nằm ở đâu?\n```sql\nCREATE TABLE DonHang(\nMaDH INT PRIMARY KEY,\nNgayDat DATE NOT NULL;\nMaKH CHAR(8)\n);\n```",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252, 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 2,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q37",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      },
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q11",
+        "page": 3,
+        "markedAnswerObserved": "D (blue circle)",
+        "isPrimarySource": false,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q11: D (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q11: D (blue circle)",
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q37",
+      "materialId": "exam-ck-20252",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Xuất hiện lặp lại trong: ck-20251 Q11."
+    },
+    "sourceReliability": "verified_real_exam",
+    "alternateMaterialIds": [
+      "exam-ck-20251"
+    ],
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thiếu dấu phẩy giữa các khai báo cột"
+      },
+      {
+        "id": "opt-b",
+        "text": "Thiếu NOT NULL cho MaKH"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không có lỗi"
+      },
+      {
+        "id": "opt-d",
+        "text": "Dấu chấm phẩy sau khai báo cột NgayDat"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Kiểm tra dấu phân cách giữa các khai báo cột bên trong cặp ngoặc `CREATE TABLE (...)`.",
+      "level2": "Cuối dòng `NgayDat DATE NOT NULL;` lại dùng dấu `;` thay vì dấu `,`.",
+      "solution": "Các khai báo cột trong `CREATE TABLE` phải phân tách bằng dấu phẩy `,`. Lỗi nằm ở dấu chấm phẩy `;` sau `NgayDat DATE NOT NULL;`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q37)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q38",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-security-views"
+    ],
+    "title": "Kiểm tra hiệu lực chuyển tiếp quyền khi cấp kèm WITH GRANT OPTION",
+    "prompt": "Cho bảng: SinhVien(MaSV, HoTen, Lop, DiemTB)\nNgười quản trị thực hiện các lệnh sau:\nGRANT SELECT, UPDATE(DiemTB) ON SinhVien TO GiangVien WITH GRANT OPTION;\nSau đó người dùng GiangVien thực hiện:\nGRANT SELECT ON SinhVien TO TroGiang;\nPhát biểu nào sau đây là **đúng nhất**?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q38",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "disableOptionShuffle": true,
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q38",
+      "materialId": "exam-ck-20252",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Lệnh thứ hai sai vì GiangVien chỉ được quyền sử dụng bảng, không được cấp quyền cho người khác."
+      },
+      {
+        "id": "opt-b",
+        "text": "Lệnh thứ hai đúng vì GiangVien được cấp quyền SELECT kèm theo WITH GRANT OPTION."
+      },
+      {
+        "id": "opt-c",
+        "text": "Lệnh thứ hai sai vì muốn cấp quyền cho người khác thì bắt buộc phải có quyền UPDATE trên tất cả các cột."
+      },
+      {
+        "id": "opt-d",
+        "text": "Lệnh thứ hai đúng, nhưng TroGiang sẽ tự động có cả quyền UPDATE(DiemTB)."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "`GiangVien` được nhận cả `SELECT` và `UPDATE(DiemTB)` kèm `WITH GRANT OPTION`.",
+      "level2": "Khi chuyển tiếp quyền, `GiangVien` có thể chọn cấp một phần quyền (chỉ `SELECT`) cho `TroGiang`.",
+      "solution": "Vì `GiangVien` được cấp `SELECT` kèm `WITH GRANT OPTION`, câu lệnh cấp lại `SELECT` cho `TroGiang` hoàn toàn hợp lệ và chỉ truyền đúng quyền `SELECT` (không tự cấp `UPDATE(DiemTB)`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q38)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q39",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "title": "Bậc và lực lượng của tích Đề-các R × S",
+    "prompt": "Cho quan hệ R có bậc m, lực lượng k, quan hệ S có bậc n, lực lượng h, phát biểu nào dưới đây là đúng về tích đề các R×S",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q39",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q39",
+      "materialId": "exam-ck-20252",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "R×S có bậc m*n và lực lượng k+h"
+      },
+      {
+        "id": "opt-b",
+        "text": "R×S có bậc max{m,n} và lực lượng k*h"
+      },
+      {
+        "id": "opt-c",
+        "text": "R×S có bậc m+n và lực lượng k+h"
+      },
+      {
+        "id": "opt-d",
+        "text": "R×S có bậc m+n và lực lượng k*h"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Tích Đề-các ghép từng cột của R với từng cột của S, và từng dòng của R với từng dòng của S.",
+      "level2": "Số cột cộng lại (m + n); số dòng nhân lên (k * h).",
+      "solution": "R × S nối mọi cặp bộ nên có bậc (số thuộc tính) bằng m + n và lực lượng (số bộ) bằng k × h."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q39)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20252-q40",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "title": "Biểu thức đại số quan hệ không tương đương với phép giao R ∩ S",
+    "prompt": "Cho hai quan hệ R và S khả hợp, biểu thức đại số quan hệ nào không tương đương với R∩S ?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20252",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20252",
+        "semester": "20252",
+        "materialId": "exam-ck-20252",
+        "originalQuestionNumber": "Q40",
+        "page": 6,
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "source": {
+      "exam": "ck-20252",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q40",
+      "materialId": "exam-ck-20252",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "R \\ (R \\ S)"
+      },
+      {
+        "id": "opt-b",
+        "text": "S \\ (S \\ R)"
+      },
+      {
+        "id": "opt-c",
+        "text": "(R ∪ S) \\ (R \\ S) \\ (S \\ R)"
+      },
+      {
+        "id": "opt-d",
+        "text": "R \\ R \\ S"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Nhớ nguyên tắc kết hợp trái của phép hiệu tập hợp `\\` và các đồng nhất thức giao qua hiệu.",
+      "level2": "Kiểm tra biểu thức `(R \\ R) \\ S`: hiệu của R với chính nó cho ra tập rỗng.",
+      "solution": "Phép hiệu kết hợp từ trái sang phải: `R \\ R \\ S = (R \\ R) \\ S = ∅ \\ S = ∅`, không tương đương với `R ∩ S`. Ba biểu thức còn lại đều bằng `R ∩ S`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20252 (Q40)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q1",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "title": "Cập nhật MaLop cho sinh viên 'SV001' trên bảng SinhVien",
+    "prompt": "Chọn câu lệnh SQL đúng để cập nhật mã lớp từ 'TT01A1' sang 'TT01A2' cho sinh viên có mã 'SV001'.",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q1",
+        "page": 1,
+        "markedAnswerObserved": "C (blue circle), D (magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20251-sc1",
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q1: C (blue circle), D (magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q1: C (blue circle), D (magenta circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q1",
+      "materialId": "exam-ck-20251",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "UPDATE Lop\nSET MaLop = 'TT01A2'\nWHERE MaSV = 'SV001';"
+      },
+      {
+        "id": "opt-b",
+        "text": "UPDATE SinhVien\nSET Lop = 'TT01A2'\nWHERE MaSV = 'SV001';"
+      },
+      {
+        "id": "opt-c",
+        "text": "UPDATE SinhVien sv\nJOIN Lop l ON sv.MaLop=l.MaLop\nSET sv.MaLop='TT01A2'\nWHERE sv.MaSV='SV001';"
+      },
+      {
+        "id": "opt-d",
+        "text": "UPDATE SinhVien\nSET MaLop = 'TT01A2'\nWHERE MaSV = 'SV001';"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Thuộc tính `MaLop` cần sửa nằm trên bảng nào cùng với `MaSV`?",
+      "level2": "`UPDATE SinhVien SET MaLop = 'TT01A2' WHERE MaSV = 'SV001';` chuẩn ANSI SQL và xử lý đúng kể cả khi `MaLop` ban đầu là `NULL`.",
+      "solution": "`UPDATE SinhVien SET MaLop = 'TT01A2' WHERE MaSV = 'SV001';` đúng cả về lược đồ (sửa khóa ngoài `MaLop` trong `SinhVien`, không sửa nhầm `Lop`) lẫn chuẩn SQL (còn `UPDATE SinhVien sv JOIN Lop l` dùng cú pháp riêng của MySQL và sẽ bỏ sót nếu `MaLop` ban đầu là `NULL`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q1)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q2",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Liệt kê MaSV và HoTen các sinh viên thuộc khoa có tên 'CNTT'",
+    "prompt": "Chọn câu lệnh SQL đúng để liệt kê mã sinh viên và họ tên các sinh viên thuộc khoa có tên 'CNTT'.",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q2",
+        "page": 1,
+        "markedAnswerObserved": "B (blue circle + magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20251-sc1",
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q2: B (blue circle + magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q2: B (blue circle + magenta circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q2",
+      "materialId": "exam-ck-20251",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv JOIN Khoa k ON sv.MaKhoa = k.MaKhoa\nWHERE k.TenKhoa = N'CNTT';"
+      },
+      {
+        "id": "opt-b",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv JOIN Lop l ON sv.MaLop = l.MaLop\nJOIN Khoa k ON l.MaKhoa = k.MaKhoa\nWHERE k.TenKhoa = N'CNTT';"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT MaSV, HoTen\nFROM SinhVien\nWHERE MaKhoa IN (SELECT MaKhoa FROM Khoa\nWHERE TenKhoa=N'CNTT');"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM Khoa k JOIN DangKy dk ON k.MaKhoa = dk.MaKhoa\nJOIN SinhVien sv ON dk.MaSV = sv.MaSV\nWHERE k.TenKhoa=N'CNTT';"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "`SinhVien` chỉ có `MaLop`, không có `MaKhoa`; thông tin khoa nằm qua bảng trung gian `Lop`.",
+      "level2": "Kết nối bắc cầu 3 bảng `SinhVien -> Lop -> Khoa` theo `MaLop` rồi `MaKhoa`.",
+      "solution": "Phải đi qua 3 bảng: `SinhVien sv JOIN Lop l ON sv.MaLop = l.MaLop JOIN Khoa k ON l.MaKhoa = k.MaKhoa WHERE k.TenKhoa = N'CNTT'`. Các câu lệnh join trực tiếp qua `sv.MaKhoa` hoặc `dk.MaKhoa` đều lỗi do `SinhVien` và `DangKy` không có cột `MaKhoa`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q3",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "title": "Xóa sinh viên 'SV001' an toàn khi không bật ON DELETE CASCADE",
+    "prompt": "Chọn câu lệnh SQL đúng để xóa sinh viên 'SV001' mà không vi phạm khóa ngoại (giả sử sinh viên này có thể đã có bản ghi trong DangKy, và không dùng tuỳ chọn ON DELETE CASCADE khi tạo bảng).",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q3",
+        "page": 1,
+        "markedAnswerObserved": "C (blue circle), D (magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20251-sc1",
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q3: C (blue circle), D (magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q3: C (blue circle), D (magenta circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q3",
+      "materialId": "exam-ck-20251",
+      "page": 1,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "DELETE FROM SinhVien\nWHERE MaSV = 'SV001';"
+      },
+      {
+        "id": "opt-b",
+        "text": "DELETE FROM DangKy\nWHERE MaSV = 'SV001';"
+      },
+      {
+        "id": "opt-c",
+        "text": "DELETE SinhVien\nFROM SinhVien sv\nJOIN DangKy dk ON sv.MaSV=dk.MaSV\nWHERE sv.MaSV='SV001';"
+      },
+      {
+        "id": "opt-d",
+        "text": "DELETE FROM DangKy\nWHERE MaSV = 'SV001';\nDELETE FROM SinhVien\nWHERE MaSV = 'SV001';"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "`DangKy.MaSV` tham chiếu tới `SinhVien.MaSV`.",
+      "level2": "Phải xóa ở bảng con `DangKy` trước rồi mới xóa bản ghi gốc ở `SinhVien`.",
+      "solution": "Thực hiện tuần tự hai lệnh: `DELETE FROM DangKy WHERE MaSV = 'SV001'; DELETE FROM SinhVien WHERE MaSV = 'SV001';` để vừa gỡ ràng buộc khóa ngoài vừa xóa sinh viên khỏi `SinhVien`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q3)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q4",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Đếm số sinh viên của từng khoa (MaKhoa, TenKhoa, SoSV)",
+    "prompt": "Chọn câu SQL đúng để đếm số sinh viên của từng khoa (trả về MaKhoa, TenKhoa, SoSV).",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q4",
+        "page": 2,
+        "markedAnswerObserved": "B (blue circle + magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20251-sc1",
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q4: B (blue circle + magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q4: B (blue circle + magenta circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q4",
+      "materialId": "exam-ck-20251",
+      "page": 2,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT k.MaKhoa, k.TenKhoa, COUNT(*) AS SoSV\nFROM Khoa k JOIN SinhVien sv ON k.MaKhoa = sv.MaKhoa\nGROUP BY k.MaKhoa, k.TenKhoa;"
+      },
+      {
+        "id": "opt-b",
+        "text": "SELECT k.MaKhoa, k.TenKhoa, COUNT(*) AS SoSV\nFROM Khoa k JOIN Lop l ON k.MaKhoa = l.MaKhoa\nJOIN SinhVien sv ON sv.MaLop = l.MaLop\nGROUP BY k.MaKhoa, k.TenKhoa;"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT k.MaKhoa, k.TenKhoa, COUNT(sv.MaSV) AS SoSV\nFROM Khoa k, Lop l, SinhVien sv\nWHERE k.MaKhoa = sv.MaKhoa AND sv.MaLop = l.MaLop\nGROUP BY k.MaKhoa;"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT MaKhoa, TenKhoa, COUNT(MaSV) AS SoSV\nFROM Khoa\nGROUP BY MaKhoa, TenKhoa;"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Kiểm tra đường kết nối `Khoa -> Lop -> SinhVien` và danh sách cột trong `GROUP BY`.",
+      "level2": "`k.MaKhoa` nối `l.MaKhoa`, `sv.MaLop` nối `l.MaLop`, và mọi cột không tổng hợp ở `SELECT` (`k.MaKhoa, k.TenKhoa`) phải có trong `GROUP BY`.",
+      "solution": "Câu kết nối đủ `Khoa -> Lop -> SinhVien` và gom nhóm theo đủ `k.MaKhoa, k.TenKhoa` là đúng chuẩn (lưu ý: nếu cần giữ cả khoa có 0 sinh viên thì dùng `LEFT JOIN`, nhưng đây là câu duy nhất hợp lệ về lược đồ và ngữ pháp `GROUP BY`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q4)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q5",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Liệt kê MaSV, HoTen sinh viên chưa đăng ký môn nào",
+    "prompt": "Chọn câu SQL đúng để liệt kê MaSV, HoTen của sinh viên chưa đăng ký môn nào (không có bản ghi trong DangKy).",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q5",
+        "page": 2,
+        "markedAnswerObserved": "A (magenta circle), B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20251-sc1",
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q5: A (magenta circle), B (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q5: A (magenta circle), B (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q5",
+      "materialId": "exam-ck-20251",
+      "page": 2,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv\nWHERE sv.MaSV NOT IN (SELECT MaSV FROM DangKy);"
+      },
+      {
+        "id": "opt-b",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv JOIN DangKy dk ON sv.MaSV = dk.MaSV\nWHERE dk.MaSV IS NULL;"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv\nWHERE EXISTS (SELECT 1 FROM DangKy dk WHERE dk.MaSV = sv.MaSV);"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM DangKy dk RIGHT JOIN SinhVien sv ON dk.MaSV = sv.MaSV\nWHERE dk.MaSV <> NULL;"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`MaSV` là khóa chính của `DangKy` nên luôn `NOT NULL` trong `DangKy`.",
+      "level2": "B dùng `INNER JOIN` nên không thể có `dk.MaSV IS NULL`; D viết sai `dk.MaSV <> NULL` (phải là `IS NULL`).",
+      "solution": "`SELECT sv.MaSV, sv.HoTen FROM SinhVien sv WHERE sv.MaSV NOT IN (SELECT MaSV FROM DangKy);` (với `DangKy.MaSV` nằm trong khóa chính nên không chứa `NULL`). B dùng inner join không bao giờ khớp `NULL`; C tìm sinh viên đã đăng ký; D so sánh `<> NULL` luôn trả về UNKNOWN."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q5)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q6",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Liệt kê sinh viên đăng ký ít nhất 2 môn trong học kỳ 1 năm 2024",
+    "prompt": "Chọn câu SQL đúng để liệt kê MaSV, HoTen của sinh viên đăng ký ít nhất 2 môn trong cùng học kỳ 1 năm 2024.",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q6",
+        "page": 2,
+        "markedAnswerObserved": "A (blue circle + magenta circle)",
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: readable_with_minor_occlusion"
+      }
+    ],
+    "sharedContextId": "ctx-20251-sc1",
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q6: A (blue circle + magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q6: A (blue circle + magenta circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q6",
+      "materialId": "exam-ck-20251",
+      "page": 2,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Trạng thái bản gốc: readable_with_minor_occlusion."
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv JOIN DangKy dk ON sv.MaSV = dk.MaSV\nWHERE dk.HocKy = 1 AND dk.NamHoc = 2024\nGROUP BY sv.MaSV, sv.HoTen\nHAVING COUNT(*) >= 2;"
+      },
+      {
+        "id": "opt-b",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv\nWHERE sv.MaSV IN (\n  SELECT MaSV\n  FROM DangKy\n  WHERE HocKy = 1 OR NamHoc = 2024\n  GROUP BY MaSV\n  HAVING COUNT(*) >= 2\n);"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv JOIN DangKy dk ON sv.MaSV = dk.MaSV\nWHERE dk.HocKy = 1 AND dk.NamHoc = 2024\nHAVING COUNT(*) >= 2;"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv\nWHERE NOT EXISTS ( SELECT 1 FROM DangKy dk\nWHERE dk.MaSV = sv.MaSV AND dk.HocKy=1 AND dk.NamHoc=2024\nGROUP BY dk.MaSV HAVING COUNT(*) >= 2 );"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phải kết nối `SinhVien` với `DangKy`, lọc `HocKy = 1 AND NamHoc = 2024`, gom nhóm theo sinh viên và lọc `HAVING COUNT(*) >= 2`.",
+      "level2": "Cẩn thận `OR` (B), thiếu `GROUP BY` (C), và `NOT EXISTS` ngược nghĩa (D).",
+      "solution": "Câu `JOIN DangKy dk ON sv.MaSV = dk.MaSV WHERE dk.HocKy = 1 AND dk.NamHoc = 2024 GROUP BY sv.MaSV, sv.HoTen HAVING COUNT(*) >= 2` kết hợp đúng điều kiện `AND`, `GROUP BY` và `HAVING COUNT(*) >= 2`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q6)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q8",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-data-models"
+    ],
+    "title": "Phát biểu SAI về đặc tính của khóa ngoài (Foreign Key)",
+    "prompt": "Phát biểu nào sau đây là sai về khóa ngoài (foreign key)?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q8",
+        "page": 3,
+        "markedAnswerObserved": "C (blue circle + magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q8: C (blue circle + magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q8: C (blue circle + magenta circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q8",
+      "materialId": "exam-ck-20251",
+      "page": 3,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Một bảng có thể có nhiều khóa ngoài."
+      },
+      {
+        "id": "opt-b",
+        "text": "Giá trị khóa ngoài có thể NULL nếu thuộc tính cho phép NULL."
+      },
+      {
+        "id": "opt-c",
+        "text": "Thuộc tính tham gia khóa ngoài không được phép đồng thời thuộc khóa chính của chính bảng đó."
+      },
+      {
+        "id": "opt-d",
+        "text": "Khóa ngoài tham chiếu đến khóa chính hoặc khóa ứng viên (candidate key) của bảng được tham chiếu."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Xét khả năng NULL của khóa ngoài, số lượng khóa ngoài trên 1 bảng và quan hệ với khóa chính.",
+      "level2": "Ở các bảng quan hệ nhiều–nhiều, thuộc tính khóa ngoài đồng thời là thành phần của khóa chính.",
+      "solution": "Phát biểu 'Thuộc tính tham gia khóa ngoài không được phép đồng thời thuộc khóa chính' là SAI; các thuộc tính vừa thuộc PK vừa là FK cực kỳ phổ biến (ví dụ `DangKy.MaSV`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q8)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q9",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics",
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Chọn biểu thức ĐSQH truy vấn TenLop theo HoTen và DiemSo",
+    "prompt": "Cho cơ sở dữ liệu:\nLop($\\underline{\\text{MaLop}}$, TenLop)\nSinhVien($\\underline{\\text{MaSV}}$, HoTen, *MaLop*)\nDiem($\\underline{\\textit{MaSV}}$, $\\underline{\\textit{MaMH}}$, DiemSo)\nChọn biểu thức đại số quan hệ mô tả: \"Liệt kê TenLop của những sinh viên có HoTen = 'Tran Minh' và DiemSo ≥ 9\"",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q9",
+        "page": 3,
+        "markedAnswerObserved": "D (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q9: D (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q9: D (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q9",
+      "materialId": "exam-ck-20251",
+      "page": 3,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "π_{TenLop}(σ_{HoTen='Tran Minh'}(SinhVien) - σ_{DiemSo≥9}(Diem) × Lop)"
+      },
+      {
+        "id": "opt-b",
+        "text": "π_{TenLop}(σ_{HoTen='Tran Minh'}(Lop) ⋈ σ_{DiemSo≥9}(Diem) ⋈ SinhVien)"
+      },
+      {
+        "id": "opt-c",
+        "text": "π_{TenLop}(σ_{HoTen='Tran Minh'}(π_{HoTen}(SinhVien)) ⋈ Diem ⋈ Lop)"
+      },
+      {
+        "id": "opt-d",
+        "text": "π_{TenLop}(σ_{HoTen='Tran Minh'}(SinhVien) ⋈_{MaSV} σ_{DiemSo≥9}(Diem) ⋈_{MaLop} Lop)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Kiểm tra xem ở mỗi phương án điều kiện lọc đặt đúng bảng hay chưa và thuộc tính nối có còn tồn tại sau phép chiếu trung gian không.",
+      "level2": "Cần kết nối SinhVien với Diem qua `MaSV`, rồi kết nối với Lop qua `MaLop`, giữ nguyên các khóa nối trước khi chiếu `TenLop`.",
+      "solution": "Biểu thức đúng chọn `HoTen='Tran Minh'` trên `SinhVien`, `DiemSo≥9` trên `Diem`, kết nối tự nhiên qua `MaSV` rồi `MaLop` tới `Lop` và chiếu `TenLop`: `π_{TenLop}(σ_{HoTen='Tran Minh'}(SinhVien) * σ_{DiemSo≥9}(Diem) * Lop)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics",
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q9)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q10",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-basics"
+    ],
+    "title": "Tính giao hai phép chọn – chiếu trên DangKy và TroGiang",
+    "prompt": "Cho hai quan hệ:\nDangKy(MaSV, MaMH, NamHoc)\n(1, 'DB', 2024)\n(1, 'OS', 2024)\n(2, 'DB', 2024)\n(2, 'DB', 2023)\n(3, 'DB', 2024)\n\nTroGiang(MaSV, MaMH)\n(1, 'DB')\n(3, 'DB')\n(4, 'DB')\n(2, 'OS')\n\nTính kết quả của biểu thức đại số quan hệ sau:\n`π_{MaSV}(σ_{NamHoc=2024}(DangKy)) ∩ π_{MaSV}(σ_{MaMH='DB'}(TroGiang))`",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q10",
+        "page": 3,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q10: B (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q10: B (blue circle)",
+    "tableData": [
+      {
+        "name": "DangKy",
+        "columns": [
+          "MaSV",
+          "MaMH",
+          "NamHoc"
+        ],
+        "rows": [
+          [
+            1,
+            "DB",
+            2024
+          ],
+          [
+            1,
+            "OS",
+            2024
+          ],
+          [
+            2,
+            "DB",
+            2024
+          ],
+          [
+            2,
+            "DB",
+            2023
+          ],
+          [
+            3,
+            "DB",
+            2024
+          ]
+        ]
+      },
+      {
+        "name": "TroGiang",
+        "columns": [
+          "MaSV",
+          "MaMH"
+        ],
+        "rows": [
+          [
+            1,
+            "DB"
+          ],
+          [
+            3,
+            "DB"
+          ],
+          [
+            4,
+            "DB"
+          ],
+          [
+            2,
+            "OS"
+          ]
+        ]
+      }
+    ],
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q10",
+      "materialId": "exam-ck-20251",
+      "page": 3,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "(MaSV) = (1), (2), (3)"
+      },
+      {
+        "id": "opt-b",
+        "text": "(MaSV) = (1), (3)"
+      },
+      {
+        "id": "opt-c",
+        "text": "(MaSV) = (2), (4)"
+      },
+      {
+        "id": "opt-d",
+        "text": "(MaSV) = (1), (2), (3), (4)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Tính riêng tập MaSV bên trái (`NamHoc=2024`) và tập MaSV bên phải (`MaMH='DB'`) rồi lấy giao.",
+      "level2": "Chú ý MaSV = 2 ở TroGiang dạy `'OS'`, không dạy `'DB'`; MaSV = 4 không có trong DangKy năm 2024.",
+      "solution": "`π_{MaSV}(σ_{NamHoc=2024}(DangKy)) = {1, 2, 3}` và `π_{MaSV}(σ_{MaMH='DB'}(TroGiang)) = {1, 3, 4}`. Giao của hai tập là `{1, 3}`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q10)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q14",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "title": "INSERT hợp lệ khi bảng có cột IDENTITY / AUTO_INCREMENT",
+    "prompt": "Cho bảng Employee(Id, Name, Dept) với Id có kiểu là INT IDENTITY(1,1). Lệnh thêm dữ liệu hợp lệ:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q14",
+        "page": 4,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q14: B (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q14: B (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q14",
+      "materialId": "exam-ck-20251",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "INSERT INTO Employee VALUES ('Lan','HR');"
+      },
+      {
+        "id": "opt-b",
+        "text": "INSERT INTO Employee(Name,Dept) VALUES ('Lan','HR');"
+      },
+      {
+        "id": "opt-c",
+        "text": "INSERT INTO Employee(Id,Name,Dept) VALUES (1,'Lan','HR');"
+      },
+      {
+        "id": "opt-d",
+        "text": "INSERT INTO Employee(Dept,Name) VALUES ('Lan');"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Cột tự tăng `Id INT IDENTITY(1,1)` tự sinh giá trị, không cần truyền tay khi chèn thông thường.",
+      "level2": "Khi không truyền giá trị cho `Id`, phải liệt kê rõ tên các cột `(Name, Dept)` tương ứng với 2 giá trị.",
+      "solution": "`INSERT INTO Employee(Name,Dept) VALUES ('Lan','HR');` chỉ định rõ danh sách cột không tự tăng và đủ số giá trị. Lệnh `INSERT INTO Employee VALUES ('Lan','HR')` thiếu tên cột (2 giá trị cho 3 cột); chèn tường minh `Id = 1` vào cột `IDENTITY` bị lỗi nếu chưa bật `IDENTITY_INSERT`; còn `(Dept, Name) VALUES ('Lan')` thiếu giá trị cho cột thứ hai."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q14)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q15",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Tính tuổi nhân viên từ năm hiện tại và NamSinh",
+    "prompt": "Truy vấn trả về tên và tuổi hiện tại của nhân viên (tuổi = năm hiện tại - NamSinh):",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q15",
+        "page": 4,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "sharedContextId": "ctx-20251-sc2",
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q15: C (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q15: C (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q15",
+      "materialId": "exam-ck-20251",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT TenNV, YEAR(NamSinh) AS Tuoi FROM NhanVien;"
+      },
+      {
+        "id": "opt-b",
+        "text": "SELECT TenNV, NamSinh - YEAR(GETDATE()) AS Tuoi FROM NhanVien;"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT TenNV, YEAR(GETDATE()) - NamSinh AS Tuoi FROM NhanVien;"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT TenNV, DATEPART(GETDATE()) - NamSinh AS Tuoi FROM NhanVien;"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Tuổi = năm hiện tại trừ đi `NamSinh`.",
+      "level2": "Trong SQL Server dùng `YEAR(GETDATE()) - NamSinh` (tương đương `YEAR(CURDATE()) - NamSinh` trong MySQL).",
+      "solution": "`SELECT TenNV, YEAR(GETDATE()) - NamSinh AS Tuoi FROM NhanVien;` tách phần năm của ngày hiện tại rồi trừ `NamSinh` (trong MySQL 8.4 dùng `CURDATE()` thay `GETDATE()`). B bị ngược dấu (ra số âm); D thiếu tham số phần ngày cho `DATEPART`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q15)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q17",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Tìm tên các phòng không có nhân viên nào ở 'Đà Nẵng'",
+    "prompt": "Đưa ra tên các phòng không có nhân viên nào có địa chỉ ở 'Đà Nẵng':",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q17",
+        "page": 4,
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: partially_occluded"
+      }
+    ],
+    "sharedContextId": "ctx-20251-sc2",
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q17: A (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q17: A (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q17",
+      "materialId": "exam-ck-20251",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Trạng thái bản gốc: partially_occluded."
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "SELECT TenPhong FROM PhongBan\nWHERE MaPhong NOT IN (SELECT MaPhong FROM NhanVien WHERE DiaChi LIKE 'Đà Nẵng');"
+      },
+      {
+        "id": "opt-b",
+        "text": "SELECT TenPhong FROM PhongBan\nWHERE MaPhong IN (SELECT MaPhong FROM NhanVien WHERE DiaChi <> 'Đà Nẵng');"
+      },
+      {
+        "id": "opt-c",
+        "text": "SELECT TenPhong FROM NhanVien WHERE DiaChi <> 'Đà Nẵng';"
+      },
+      {
+        "id": "opt-d",
+        "text": "SELECT TenPhong FROM PhongBan NATURAL JOIN NhanVien WHERE DiaChi = 'Đà Nẵng';"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tìm tập mã phòng CÓ nhân viên ở `'Đà Nẵng'`, rồi loại các mã phòng đó bằng `NOT IN`.",
+      "level2": "Phải cẩn thận không dùng `IN (... DiaChi <> 'Đà Nẵng')` vì nếu phòng có 1 người ở Đà Nẵng và 1 người ở Huế thì vẫn bị lấy nhầm!",
+      "solution": "Câu `WHERE MaPhong NOT IN (SELECT MaPhong FROM NhanVien WHERE DiaChi LIKE 'Đà Nẵng')` loại đúng các `MaPhong` có nhân viên ở `'Đà Nẵng'`. Nếu viết `MaPhong IN (... DiaChi <> 'Đà Nẵng')` thì vẫn lấy nhầm phòng có 1 người ở Đà Nẵng và 1 người ở nơi khác; chọn từ `NhanVien` lại thiếu `TenPhong`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q17)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q19",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "title": "Biến đổi tương đương đẩy phép chọn σ_{C>10} qua phép kết nối",
+    "prompt": "Cho hai quan hệ `R(A,B,C)` và `S(B,D)`. Xét biểu thức:\n`E = π_{A,D}(σ_{C>10}(R * S))`\n(trong đó `*` là phép nối tự nhiên theo thuộc tính chung `B`).\nBiểu thức nào sau đây tương đương với `E`?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q19",
+        "page": 4,
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q19: A (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q19: A (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q19",
+      "materialId": "exam-ck-20251",
+      "page": 4,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "π_{A,D}((σ_{C>10}(R)) * S)"
+      },
+      {
+        "id": "opt-b",
+        "text": "π_{A,D}(R * σ_{C>10}(S))"
+      },
+      {
+        "id": "opt-c",
+        "text": "σ_{C>10}(π_{A,D}(R * S))"
+      },
+      {
+        "id": "opt-d",
+        "text": "π_{A,D}(σ_{C>10}(R) ∩ S)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thuộc tính C chỉ thuộc về quan hệ nào?",
+      "level2": "Đẩy `σ_{C>10}` xuống trực tiếp `R(A,B,C)` giúp giảm kích thước quan hệ trước khi join theo `B`.",
+      "solution": "Vì `C` chỉ xuất hiện ở `R(A,B,C)`, phép chọn `σ_{C>10}` giao hoán với phép kết nối tự nhiên và có thể đẩy thẳng xuống `R`: `π_{A,D}((σ_{C>10}(R)) * S)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q19)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q21",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-armstrong",
+      "k-ch4-closure"
+    ],
+    "title": "Kiểm tra phụ thuộc hàm suy diễn được từ F={AB→E, BC→D, A→C}",
+    "prompt": "Cho R(ABCDE), F={AB→E, BC→D, A→C}. Có thể suy ra phụ thuộc hàm nào?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q21",
+        "page": 5,
+        "markedAnswerObserved": "A (blue circle + magenta checkmark next to A)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q21: A (blue circle + magenta checkmark next to A)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q21: A (blue circle + magenta checkmark next to A)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q21",
+      "materialId": "exam-ck-20251",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "AB→D"
+      },
+      {
+        "id": "opt-b",
+        "text": "C→E"
+      },
+      {
+        "id": "opt-c",
+        "text": "B→A"
+      },
+      {
+        "id": "opt-d",
+        "text": "D→A"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tính bao đóng của vế trái mỗi lựa chọn dựa trên `F`.",
+      "level2": "`(AB)^+`: dùng `AB→E` có `E`; dùng `A→C` có `C`; có `B` và `C` nên `BC→D` cho `D`!",
+      "solution": "Tính `(AB)^+ = ABCDE ⊇ {D}`, nên `AB→D` suy diễn được từ `F`. Ba lựa chọn còn lại `(C)^+ = C`, `(B)^+ = B`, `(D)^+ = D` đều không suy ra được vế phải tương ứng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-armstrong",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q21)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q22",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Tính kết quả (r * s) ÷ t với tập bộ 5 và 6 (Đề 20251)",
+    "prompt": "Cho ba quan hệ:\nr(A,B,C)\n(1,2,5)\n(2,3,5)\n(3,4,6)\n\ns(D,E,C)\n(7,8,5)\n(9,10,5)\n(7,8,6)\n\nt(D,E)\n(7,8)\n(9,10)\n\nKết quả của (r * s) ÷ t là:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q22",
+        "page": 5,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q22: C (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q22: C (blue circle)",
+    "tableData": [
+      {
+        "name": "r",
+        "columns": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            5
+          ],
+          [
+            3,
+            4,
+            6
+          ]
+        ]
+      },
+      {
+        "name": "s",
+        "columns": [
+          "D",
+          "E",
+          "C"
+        ],
+        "rows": [
+          [
+            7,
+            8,
+            5
+          ],
+          [
+            9,
+            10,
+            5
+          ],
+          [
+            7,
+            8,
+            6
+          ]
+        ]
+      },
+      {
+        "name": "t",
+        "columns": [
+          "D",
+          "E"
+        ],
+        "rows": [
+          [
+            7,
+            8
+          ],
+          [
+            9,
+            10
+          ]
+        ]
+      }
+    ],
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q22",
+      "materialId": "exam-ck-20251",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "(A,B,C) = (1,2,5)"
+      },
+      {
+        "id": "opt-b",
+        "text": "(A,B,C) = (3,4,6)"
+      },
+      {
+        "id": "opt-c",
+        "text": "(A,B,C) = (1,2,5), (2,3,5)"
+      },
+      {
+        "id": "opt-d",
+        "text": "(A,B,C) = (1,2,5), (2,3,5), (3,4,6)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Kết nối `r * s` theo cột chung `C` trước.",
+      "level2": "Giá trị `C = 5` ghép với cả `(7,8)` lẫn `(9,10)` trong `s`, còn `C = 6` chỉ ghép được với `(7,8)`.",
+      "solution": "Sau khi kết nối `r * s`, các bộ có `C = 5` là `(1,2,5)` và `(2,3,5)` đều đi đủ với mọi bộ `{(7,8), (9,10)}` của `t`, còn `(3,4,6)` thiếu `(9,10)`. Kết quả là `(1,2,5), (2,3,5)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q22)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q23",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-3nf",
+      "k-ch4-synthesis-3nf"
+    ],
+    "title": "Phân tách MedicalVisit về dạng chuẩn 3NF",
+    "prompt": "Quan hệ MedicalVisit(patientID, name, addr, date, time, doctorID, doctorName, note)\nTập phụ thuộc hàm:\n{patientID→name,addr;\ndoctorID→doctorName;\npatientID,date,time→doctorID, note}\nTập lược đồ nào đạt 3NF?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q23",
+        "page": 5,
+        "markedAnswerObserved": "B (blue circle + magenta checkmark next to B; magenta diagonal slash crossing \"doctorName\" in D)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q23: B (blue circle + magenta checkmark next to B; magenta diagonal slash crossing \"doctorName\" in D)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q23: B (blue circle + magenta checkmark next to B; magenta diagonal slash crossing \"doctorName\" in D)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q23",
+      "materialId": "exam-ck-20251",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Không tách, vẫn ở dạng 3NF"
+      },
+      {
+        "id": "opt-b",
+        "text": "Visit(patientID,date,time,doctorID,note), Patient(patientID,name,addr), Doctor(doctorID,doctorName)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Patient(patientID,name,addr,date,time), Doctor(doctorID,doctorName,note)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Visit(patientID,date,time,doctorID,doctorName,note), Patient(patientID,name,addr)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Các vế trái của FD không chứa khóa toàn bộ (`patientID → name, addr` và `doctorID → doctorName`) là các phụ thuộc bộ phận/bắc cầu cần tách riêng.",
+      "level2": "Áp dụng thuật toán tổng hợp 3NF cho 3 nhóm vế trái: `patientID`, `doctorID`, và `(patientID, date, time)`.",
+      "solution": "Tách riêng 3 quan hệ theo đúng các FD tối thiểu: `Patient(patientID, name, addr)`, `Doctor(doctorID, doctorName)`, và `Visit(patientID, date, time, doctorID, note)` — mỗi bảng đều chỉ còn FD xuất phát từ khóa, đạt chuẩn 3NF/BCNF."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-3nf",
+      "k-ch4-synthesis-3nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q23)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q24",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-chase"
+    ],
+    "title": "Chọn tổ hợp lược đồ con r1..r4 cho phép tách không mất mát thông tin",
+    "prompt": "Cho r(ABCDEF), G={AB→C, C→B, ABD→E, F→A}\nr1(BC), r2(AC), r3(ABDE), r4(ABDF)\nPhép tách nào không mất mát thông tin?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q24",
+        "page": 5,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": "Trạng thái ảnh nguồn: partially_occluded"
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q24: C (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q24: C (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q24",
+      "materialId": "exam-ck-20251",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": "Trạng thái bản gốc: partially_occluded."
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "r1,r2"
+      },
+      {
+        "id": "opt-b",
+        "text": "r1,r3"
+      },
+      {
+        "id": "opt-c",
+        "text": "r1,r2,r3,r4"
+      },
+      {
+        "id": "opt-d",
+        "text": "r1,r2,r3"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Phân tích tập thuộc tính hợp của phép tách và kiểm tra xem thuộc tính F có xuất hiện hay không.",
+      "level2": "Một phép tách của `r(ABCDEF)` bắt buộc phải phủ đủ cả 6 thuộc tính `{A,B,C,D,E,F}` trước hết, rồi mới xét khóa giao nhau qua thuật toán Chase.",
+      "solution": "Chỉ tổ hợp `r1, r2, r3, r4` mới chứa thuộc tính `F` (từ `r4(ABDF)`) và kết nối không mất mát theo chuỗi: `r4 ∩ r3 = ABD → E` (nối `r3`), `(ABDE) ∩ r1 = B →` chờ `AB → C` (cần cả `C` từ `r1(BC)` hoặc `r2(AC)`), đồng thời `F → A` liên kết phần tử `A` qua `AB` — chạy Chase xác nhận `r1,r2,r3,r4` là phương án duy nhất không mất mát thông tin."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-chase"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q24)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q25",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-2nf"
+    ],
+    "title": "Nhận định đúng về dạng chuẩn 2NF",
+    "prompt": "Khẳng định đúng về 2NF:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q25",
+        "page": 5,
+        "markedAnswerObserved": "A (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q25: A (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q25: A (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q25",
+      "materialId": "exam-ck-20251",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Trong 2NF, mọi thuộc tính không khóa phụ thuộc đầy đủ vào khóa chính"
+      },
+      {
+        "id": "opt-b",
+        "text": "Trong 2NF, tồn tại thuộc tính không khóa phụ thuộc bộ phận vào khóa chính"
+      },
+      {
+        "id": "opt-c",
+        "text": "Trong 2NF, không có phụ thuộc bắc cầu"
+      },
+      {
+        "id": "opt-d",
+        "text": "2NF mạnh hơn BCNF"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "2NF loại bỏ phụ thuộc hàm bộ phận của thuộc tính không khóa vào khóa.",
+      "level2": "2NF yếu hơn 3NF và yếu hơn nhiều so với BCNF.",
+      "solution": "Trong 2NF, mọi thuộc tính không khóa đều phải phụ thuộc hàm đầy đủ vào khóa chính (không phụ thuộc bộ phận). Các phát biểu còn lại nhầm lẫn định nghĩa 2NF, 3NF và thứ tự độ mạnh chuẩn hóa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-2nf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q25)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q26",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-candidate-keys"
+    ],
+    "title": "Tìm tập tất cả khóa tối thiểu với F={AB→E, E→C, AC→D, D→B}",
+    "prompt": "R(A,B,C,D,E), F={AB→E, E→C, AC→D, D→B}. Tập khóa tối thiểu là:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q26",
+        "page": 5,
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q26: C (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q26: C (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q26",
+      "materialId": "exam-ck-20251",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "{AB, AC}"
+      },
+      {
+        "id": "opt-b",
+        "text": "{AB, AC, AD}"
+      },
+      {
+        "id": "opt-c",
+        "text": "{AB, AC, AD, AE}"
+      },
+      {
+        "id": "opt-d",
+        "text": "{AC, AE}"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "`A` không nằm ở vế phải nên luôn có mặt trong mọi khóa.",
+      "level2": "Kiểm tra lần lượt cả 4 cặp `AB`, `AC`, `AD`, `AE` xem bao đóng có bằng `ABCDE` không!",
+      "solution": "Vì `AB→E→C`, `AC→D`, `D→B`, `E→C` tạo chu trình nối `B → E → C → D → B` khi đi cùng `A`: `(AB)^+ = (AC)^+ = (AD)^+ = (AE)^+ = ABCDE`. Vậy tập khóa tối thiểu gồm `{AB, AC, AD, AE}`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q26)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q27",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-integrity-triggers"
+    ],
+    "title": "Đọc hiểu hành vi Trigger AFTER INSERT (SQL Server `inserted`)",
+    "prompt": "Cho đoạn mã sau:\n```sql\nDROP TABLE IF EXISTS dbo.AuditLog;\nDROP TABLE IF EXISTS dbo.SinhVien;\nCREATE TABLE dbo.SinhVien(\n  MaSV CHAR(6) NOT NULL PRIMARY KEY,\n  HoTen NVARCHAR(50) NOT NULL,\n  DiemTB DECIMAL(4,2) NOT NULL\n);\nCREATE TABLE dbo.AuditLog(\n  LogID INT IDENTITY(1,1) PRIMARY KEY,\n  Action VARCHAR(10) NOT NULL,\n  MaSV CHAR(6) NULL,\n  OldDiemTB DECIMAL(4,2) NULL,\n  NewDiemTB DECIMAL(4,2) NULL,\n  LogTime DATETIME2 NOT NULL DEFAULT SYSDATETIME()\n);\nINSERT INTO dbo.SinhVien(MaSV, HoTen, DiemTB)\nVALUES ('SV0001', N'Nguyễn An', 7.50), ('SV0002', N'Trần Bình', 8.20), ('SV0003', N'Lê Chi', 6.90);\n```\nĐoạn mã trigger như sau:\n```sql\nCREATE OR ALTER TRIGGER dbo.trg_SinhVien_Insert\nON dbo.SinhVien\nAFTER INSERT\nAS\nBEGIN\n  SET NOCOUNT ON;\n  INSERT INTO dbo.AuditLog(Action, MaSV, NewDiemTB)\n  SELECT 'INSERT', i.MaSV, i.DiemTB\n  FROM inserted i;\nEND;\n```\nSau khi chạy các đoạn mã trên và thực hiện câu lệnh insert sau, nhận định nào đúng?\n```sql\nINSERT INTO dbo.SinhVien(MaSV, HoTen, DiemTB)\nVALUES ('SV0004', N'Phạm Dũng', 9.10);\n```",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q27",
+        "page": 5,
+        "continuationPages": [
+          6
+        ],
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q27: C (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q27: C (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q27",
+      "materialId": "exam-ck-20251",
+      "page": 5,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Trigger chỉ chạy nếu INSERT 1 dòng; nếu INSERT nhiều dòng thì không chạy."
+      },
+      {
+        "id": "opt-b",
+        "text": "Trigger chạy trước INSERT nên inserted sẽ rỗng."
+      },
+      {
+        "id": "opt-c",
+        "text": "Trigger chạy sau INSERT và sẽ thêm 1 dòng vào AuditLog với Action='INSERT', MaSV='SV0004', NewDiemTB=9.10."
+      },
+      {
+        "id": "opt-d",
+        "text": "Trigger tạo đúng 1 dòng log nhưng MaSV sẽ NULL vì không truy cập được inserted."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Từ khóa `AFTER INSERT` quyết định thời điểm chạy; bảng ảo `inserted` trong T-SQL chứa toàn bộ các dòng vừa chèn.",
+      "level2": "`SET` câu lệnh `INSERT INTO SinhVien` chèn 1 dòng `'SV0004'`, bảng `inserted` chứa đúng dòng đó.",
+      "solution": "Trigger `AFTER INSERT` chạy sau khi câu lệnh `INSERT` thực hiện thành công và sử dụng bảng logic `inserted` chứa các dòng vừa chèn (1 hay nhiều dòng đều xử lý theo tập hợp), ghi 1 dòng log `'SV0004'` với `NewDiemTB=9.10` vào `AuditLog`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-integrity-triggers"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q27)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q31",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-armstrong",
+      "k-ch4-closure"
+    ],
+    "title": "Phát hiện tập phụ thuộc KHÔNG suy diễn được từ F={AB→CD, ABC→GH, AD→EG}",
+    "prompt": "Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D, E, G, H}, tập phụ thuộc hàm F = {AB→CD, ABC→GH, AD→EG}, hãy cho biết tập phụ thuộc hàm nào dưới đây không thể được suy diễn ra từ F?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q31",
+        "page": 6,
+        "markedAnswerObserved": "D (blue circle; magenta underline under \"AD→H\" in D)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q31: D (blue circle; magenta underline under \"AD→H\" in D)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q31: D (blue circle; magenta underline under \"AD→H\" in D)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q31",
+      "materialId": "exam-ck-20251",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "{AB→C, AB→D, AB→G, AB→H}"
+      },
+      {
+        "id": "opt-b",
+        "text": "{AB→D, AB→G, AD→E, AD→G}"
+      },
+      {
+        "id": "opt-c",
+        "text": "{AD→A, AD→D, AD→E, AD→G}"
+      },
+      {
+        "id": "opt-d",
+        "text": "{AB→G, AB→H, AD→G, AD→H}"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Tính `(AB)^+` và `(AD)^+` dưới `F`.",
+      "level2": "`(AB)^+ = ABCDGH`, còn `(AD)^+ = ADEG` — kiểm tra xem `AD→H` có đúng không!",
+      "solution": "`(AD)^+ = ADEG`, không chứa `H`! Do đó `AD→H` trong `{AB→G, AB→H, AD→G, AD→H}` không thể suy diễn được từ `F`. Ba tập còn lại đều gồm toàn các FD nằm trong `F^+`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-armstrong",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q31)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q32",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-closure"
+    ],
+    "title": "Xác định tập thuộc tính KHÔNG phải là khóa của R(ABCDE)",
+    "prompt": "Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D, E}, tập phụ thuộc hàm F = {AB→C, BC→D, CD→B, BD→A, AD→E}, hãy cho biết tập thuộc tính nào dưới đây không phải là khóa của R(U)",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q32",
+        "page": 6,
+        "markedAnswerObserved": "D (blue circle + magenta checkmark next to D)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q32: D (blue circle + magenta checkmark next to D)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q32: D (blue circle + magenta checkmark next to D)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q32",
+      "materialId": "exam-ck-20251",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "AB"
+      },
+      {
+        "id": "opt-b",
+        "text": "BC"
+      },
+      {
+        "id": "opt-c",
+        "text": "CD"
+      },
+      {
+        "id": "opt-d",
+        "text": "AD"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Tính bao đóng của từng ứng viên `AB`, `BC`, `CD`, `AD`.",
+      "level2": "Thử `(AD)^+` với `F = {AB→C, BC→D, CD→B, BD→A, AD→E}`.",
+      "solution": "`(AB)^+ = ABCDE`, `(BC)^+ = ABCDE`, `(CD)^+ = ABCDE` đều là khóa tối thiểu. Riêng `(AD)^+ = ADE` thiếu `B, C` nên `AD` không phải là khóa của `R`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys",
+      "k-ch4-closure"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q32)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q33",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-equivalence"
+    ],
+    "title": "Chọn tập FD có thể suy diễn ra tập F={AC→BD, ACD→EG, AD→EG}",
+    "prompt": "Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D, E, G}, tập phụ thuộc hàm F = {AC→BD, ACD→EG, AD→EG}, hãy cho biết tập phụ thuộc hàm nào dưới đây có thể suy diễn ra tập F?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q33",
+        "page": 6,
+        "markedAnswerObserved": "B (blue circle + magenta checkmark next to B)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q33: B (blue circle + magenta checkmark next to B)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q33: B (blue circle + magenta checkmark next to B)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q33",
+      "materialId": "exam-ck-20251",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "G1 = {ACE→BD, ACD→EG, AD→EG}"
+      },
+      {
+        "id": "opt-b",
+        "text": "G2 = {AC→BDE, AD→EG}"
+      },
+      {
+        "id": "opt-c",
+        "text": "G3 = {AC→BD, ACD→EG, ABD→EG}"
+      },
+      {
+        "id": "opt-d",
+        "text": "G4 = {AC→BDE, ABD→EG}"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Một tập `G_i` suy diễn được `F` khi với mọi `X→Y ∈ F`, ta đều có `Y ⊆ (X)_{G_i}^+`.",
+      "level2": "Kiểm tra xem `G_i` có suy diễn được `AC→BD` và `AD→EG` không (`G1` thu gọn `AC` thành `ACE`; `G3/G4` thay `AD` thành `ABD`).",
+      "solution": "Với `G2 = {AC→BDE, AD→EG}`: `(AC)_{G2}^+ = ABCDEG` (suy ra `AC→BD` và `ACD→EG`) và `(AD)_{G2}^+ = ADEG` (suy ra `AD→EG`). Trong `G1`, `(AC)^+ = AC`; trong `G3, G4`, `(AD)^+ = AD`, đều không suy ra được `F`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-equivalence"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q33)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q34",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-candidate-keys"
+    ],
+    "title": "Tìm khóa tối thiểu của R(ABCDEGH) với H không nằm ở vế phải",
+    "prompt": "Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D, E, G, H}, tập phụ thuộc hàm F = {AC→BD, ACD→EG, AD→EG}, hãy cho biết tập thuộc tính nào dưới đây là khóa tối thiểu của R(U)",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q34",
+        "page": 6,
+        "continuationPages": [
+          7
+        ],
+        "markedAnswerObserved": "C (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q34: C (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q34: C (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q34",
+      "materialId": "exam-ck-20251",
+      "page": 6,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "ACD"
+      },
+      {
+        "id": "opt-b",
+        "text": "ACDH"
+      },
+      {
+        "id": "opt-c",
+        "text": "ACH"
+      },
+      {
+        "id": "opt-d",
+        "text": "BDEG"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Tìm các thuộc tính chỉ ở vế trái hoặc vắng mặt khỏi vế phải (`A, C, H`).",
+      "level2": "Kiểm tra `(ACH)^+`: vì `AC→BD` và `AD→EG`, `ACH` đã đủ bao phủ toàn bộ `U` chưa?",
+      "solution": "Thuộc tính không nằm ở vế phải gồm `A, C, H`, nên mọi khóa đều phải chứa `ACH`. Mặt khác `(ACH)^+ = ABCDEGH = U`, nên `ACH` là khóa tối thiểu duy nhất (`ACDH` là siêu khóa nhưng thừa `D`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-candidate-keys"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q34)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q35",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "title": "Chọn tập FD để phép tách ρ=(AB, ACD) bảo toàn cả thông tin và FD",
+    "prompt": "Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D}, phép tách ρ = (AB, ACD). Với tập phụ thuộc hàm nào dưới đây thì phép tách ρ từ R(U) thỏa mãn bảo toàn tập phụ thuộc hàm và không mất mát thông tin?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q35",
+        "page": 7,
+        "markedAnswerObserved": "B (blue circle), C (magenta circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q35: B (blue circle), C (magenta circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q35: B (blue circle), C (magenta circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q35",
+      "materialId": "exam-ck-20251",
+      "page": 7,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "F = {AB→C, BC→D}"
+      },
+      {
+        "id": "opt-b",
+        "text": "F = {AC→D, B→A, C→A}"
+      },
+      {
+        "id": "opt-c",
+        "text": "F = {A→C, C→D, D→A}"
+      },
+      {
+        "id": "opt-d",
+        "text": "F = {A→C, CD→B, C→D}"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Giao `AB ∩ ACD = A`. Để không mất mát thông tin, cần `A→B` hoặc `A→CD` nằm trong `F^+`.",
+      "level2": "Kiểm tra `F = {A→C, C→D, D→A}`: `A→CD` giúp không mất mát; hơn nữa cả 3 FD của `F` đều chỉ dùng các thuộc tính thuộc `ACD`!",
+      "solution": "Với `F = {A→C, C→D, D→A}`: trên `ACD` có `(A)^+ ⊇ ACD`, nên phép tách không mất mát thông tin; đồng thời cả 3 FD đều nằm trọn bên trong `ACD`, nên bảo toàn tuyệt đối tập phụ thuộc hàm. Các tập FD khác đều làm mất `BC→D`, `B→A`, hoặc `CD→B` khi nối hoặc khi kiểm tra bảo toàn FD."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-lossless-join",
+      "k-ch4-dep-preservation"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q35)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q36",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-security-views",
+      "k-ch3-sql-queries"
+    ],
+    "title": "Tạo khung nhìn (VIEW) hiển thị nhân viên lương > 30 kèm tên phòng",
+    "prompt": "Cho cơ sở dữ liệu:\nNhanVien($\\underline{\\text{MaNV}}$,TenNV,Luong,*MaPhong*)\nPhongBan($\\underline{\\text{MaPhong}}$,TenPhong)\nTạo view hiển thị nhân viên lương > 30 và tên phòng:",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q36",
+        "page": 7,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q36: B (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q36: B (blue circle)",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q36",
+      "materialId": "exam-ck-20251",
+      "page": 7,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "CREATE VIEW V AS\nSELECT TenNV, Luong, TenPhong FROM NhanVien, PhongBan WHERE Luong>30;"
+      },
+      {
+        "id": "opt-b",
+        "text": "CREATE VIEW V AS\nSELECT TenNV, Luong, TenPhong\nFROM NhanVien JOIN PhongBan ON NhanVien.MaPhong = PhongBan.MaPhong\nWHERE Luong>30;"
+      },
+      {
+        "id": "opt-c",
+        "text": "CREATE VIEW V AS\nSELECT TenNV, Luong FROM NhanVien WHERE Luong>30;"
+      },
+      {
+        "id": "opt-d",
+        "text": "CREATE VIEW V AS\nSELECT * FROM NhanVien WHERE Luong>30;"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Cần chọn `TenNV, Luong, TenPhong` và nối hai bảng qua khóa `MaPhong`.",
+      "level2": "Tránh câu lệnh tích Đề-các thiếu điều kiện nối `ON NhanVien.MaPhong = PhongBan.MaPhong`.",
+      "solution": "`CREATE VIEW V AS SELECT TenNV, Luong, TenPhong FROM NhanVien JOIN PhongBan ON NhanVien.MaPhong = PhongBan.MaPhong WHERE Luong>30;` vừa đầy đủ 3 cột yêu cầu vừa có điều kiện nối đúng theo `MaPhong`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views",
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q36)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q37",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-minimal-cover"
+    ],
+    "title": "Tìm phụ thuộc KHÔNG thuộc phủ tối thiểu của F={ABK→DG, AB→DK, BH→ACG, BEG→CK}",
+    "prompt": "Cho sơ đồ quan hệ R(ABCDEGHK), tập phụ thuộc hàm F = {ABK → DG, AB → DK, BH → ACG, BEG → CK}.\nHãy cho biết, phụ thuộc hàm nào không thuộc vào phủ tối thiểu F_c của F",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q37",
+        "page": 7,
+        "markedAnswerObserved": "A (blue circle), D (magenta circle); magenta handwritten scratchwork to right/below options: \"AB → D, AB → G, / AB → K, BH → A / BH → C, BE[G crossed] → C, / BE[G crossed] → K\"",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q37: A (blue circle), D (magenta circle); magenta handwritten scratchwork to right/below options: \"AB → D, AB → G, / AB → K, BH → A / BH → C, BE[G crossed] → C, / BE[G crossed] → K\") — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q37: A (blue circle), D (magenta circle); magenta handwritten scratchwork to right/below options: \"AB → D, AB → G, / AB → K, BH → A / BH → C, BE[G crossed] → C, / BE[G crossed] → K\"",
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q37",
+      "materialId": "exam-ck-20251",
+      "page": 7,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "AB→G"
+      },
+      {
+        "id": "opt-b",
+        "text": "AB→K"
+      },
+      {
+        "id": "opt-c",
+        "text": "BEG→K"
+      },
+      {
+        "id": "opt-d",
+        "text": "BH→G"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-d"
+    },
+    "hints": {
+      "level1": "Bước 1 rút gọn vế trái: nhờ `AB→K`, `ABK→DG` rút thành `AB→D, AB→G`.",
+      "level2": "Sau khi rút gọn, kiểm tra tính dư thừa của từng FD — chú ý `(BH)+` khi bỏ thử `BH→G` (vẫn có `BH→AC`, tạo `AB→G`)!",
+      "solution": "Nhờ `AB→K`, `ABK→D/G` rút gọn thành `AB→D` và `AB→G`. Sau khi tách RHS thu được `{AB→D, AB→G, AB→K, BH→A, BH→C, BH→G, BEG→C, BEG→K}`. Nếu bỏ `BH→G` thì `(BH)^+` vẫn suy ra `A, C` (`BH→A, BH→C`), nên có `AB`, rồi `AB→G` lại suy ra `G`! Do đó `BH→G` dư thừa và không thuộc phủ tối thiểu."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "algorithm",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q37)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "real-ck-20251-q39",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Bản chất của Clustered Index (chỉ mục gom cụm) trong SQL Server",
+    "prompt": "Phát biểu nào sau đây đúng nhất về *clustered index* trong SQL Server?",
+    "difficulty": "exam",
+    "priorityTier": "S",
+    "priorityEvidence": "Đề thi thật kỳ 20251",
+    "bankRole": "active_real",
+    "independentExamFrequency": 1,
+    "sourceOccurrences": [
+      {
+        "examId": "ck-20251",
+        "semester": "20251",
+        "materialId": "exam-ck-20251",
+        "originalQuestionNumber": "Q39",
+        "page": 7,
+        "markedAnswerObserved": "B (blue circle)",
+        "isPrimarySource": true,
+        "note": null
+      }
+    ],
+    "originalAnswerMarkingWarning": "Bản scan/ảnh gốc có dấu khoanh tay (20251 Q39: B (blue circle)) — không sử dụng làm đáp án; đáp án chính thức được xác minh độc lập.",
+    "sourceMarkedAnswer": "20251 Q39: B (blue circle)",
+    "legacyMappedFromIds": [
+      "final-auth-ch6-18"
+    ],
+    "source": {
+      "exam": "ck-20251",
+      "year": "2025",
+      "shift": null,
+      "questionNumber": "Q39",
+      "materialId": "exam-ck-20251",
+      "page": 7,
+      "isSynthetic": false,
+      "derivedFrom": null,
+      "note": null
+    },
+    "sourceReliability": "verified_real_exam_photo",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Một bảng có thể có nhiều clustered index nếu nhiều cột có index."
+      },
+      {
+        "id": "opt-b",
+        "text": "Clustered index quyết định thứ tự lưu trữ vật lý của các dòng dữ liệu trong bảng theo key."
+      },
+      {
+        "id": "opt-c",
+        "text": "Clustered index chỉ là cấu trúc logic, không liên quan vật lý lưu trữ."
+      },
+      {
+        "id": "opt-d",
+        "text": "Clustered index chỉ được tạo trên khóa chính."
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Mỗi bảng dữ liệu vật lý chỉ có thể sắp xếp theo một thứ tự duy nhất.",
+      "level2": "Clustered index định nghĩa trực tiếp thứ tự lưu trữ vật lý của các bản ghi dữ liệu.",
+      "solution": "Clustered index quy định thứ tự sắp xếp và lưu trữ vật lý của các dòng dữ liệu trong bảng (nên mỗi bảng chỉ có tối đa 1 clustered index, không bắt buộc phải trên khóa chính)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "notes": "Xác minh độc lập từ ảnh gốc đề 20251 (Q39)."
+    }
+  }
+]

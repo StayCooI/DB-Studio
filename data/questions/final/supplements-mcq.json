@@ -1,0 +1,1729 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-short-01",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-model"
+    ],
+    "title": "Tên gọi tập thực thể phụ thuộc thực thể chủ",
+    "prompt": "Trong mô hình ER, tập thực thể không đủ thuộc tính để tự tạo khóa chính riêng mà phải phụ thuộc vào một thực thể chủ qua mối liên kết định danh được gọi là gì?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "slide-it3090-06"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tập thực thể kết hợp (Associative Entity)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tập thực thể yếu (Weak Entity)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tập thực thể đệ quy (Recursive Entity)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tập thực thể dẫn xuất (Derived Entity)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Đây là khái niệm đối lập với tập thực thể mạnh.",
+      "level2": "Trong sơ đồ ER, loại thực thể này được vẽ bằng hình chữ nhật nét đôi và có khóa bộ phận gạch chân nét đứt.",
+      "solution": "Trong mô hình ER, tập thực thể không có đủ thuộc tính để tạo khóa chính riêng mà phải phụ thuộc vào thực thể chủ (identifying entity) thông qua mối liên kết định danh được gọi là **thực thể yếu** (`weak entity`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-short-02",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Tên phép toán ĐSQH cho truy vấn 'với mọi'",
+    "prompt": "Trong Đại số Quan hệ, phép toán nào dùng để trả lời câu hỏi dạng \"tìm các đối tượng liên kết với TẤT CẢ các đối tượng trong một tập khác\"?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "slide-khang-c3"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phép kết nối tự nhiên ($\\bowtie$)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Phép chia ($\\div$)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Phép giao ($\\cap$)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Phép tích Đề-các ($\\times$)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Ký hiệu của phép toán này là $\\div$.",
+      "level2": "Tên tiếng Việt là 'phép chia' (tiếng Anh: 'division').",
+      "solution": "Phép toán Đại số Quan hệ dùng để giải các truy vấn dạng *'tìm các đối tượng liên quan đến TẤT CẢ các đối tượng trong một tập cho trước'* là **phép chia** (`division`, ký hiệu $\\div$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-syn-short-04",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-security-views"
+    ],
+    "title": "Mệnh đề cho phép chuyển tiếp quyền trong GRANT",
+    "prompt": "Trong lệnh `GRANT` của SQL, mệnh đề nào được thêm vào cuối lệnh để cho phép người nhận quyền tiếp tục cấp lại quyền đó cho người dùng khác?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": "Bài tập tổng hợp Final Theory (Synthetic)",
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu hỏi luyện tập đa định dạng cho thi cuối kỳ trên máy tính.",
+      "materialId": "slide-it3090-13s",
+      "page": null,
+      "derivedFrom": "slide-it3090-13s"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`WITH CHECK OPTION`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`WITH GRANT OPTION`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`CASCADE CONSTRAINTS`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`WITH ADMIN PASS`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Gồm 3 từ tiếng Anh bắt đầu bằng `WITH ...`.",
+      "level2": "`WITH GRANT OPTION`.",
+      "solution": "Trong SQL, tùy chọn **`WITH GRANT OPTION`** đi kèm lệnh `GRANT` cho phép người nhận quyền tiếp tục chuyển giao (cấp lại) quyền đó cho người dùng khác."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-01",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-db-overview"
+    ],
+    "title": "Kiến trúc 3 mức & Độc lập dữ liệu",
+    "prompt": "Khi người quản trị cơ sở dữ liệu bổ sung một chỉ mục B+Tree trên cột `Email` của bảng `SinhVien` để tăng tốc độ tìm kiếm mà không làm thay đổi cấu trúc các bảng logic hay mã nguồn ứng dụng, tính chất nào đang được đảm bảo?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-db-overview"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Độc lập dữ liệu vật lý (Physical Data Independence)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Độc lập dữ liệu logic (Logical Data Independence)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tính toàn vẹn thực thể (Entity Integrity)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tính bền vững giao dịch (Durability)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thay đổi ở mức lưu trữ vật lý (chỉ mục, phân vùng, cấu trúc tệp) thuộc loại độc lập dữ liệu nào?",
+      "level2": "Phân biệt: thay đổi lược đồ trong (internal/physical) không ảnh hưởng lược đồ khái niệm (conceptual) là độc lập dữ liệu vật lý.",
+      "solution": "Việc thêm chỉ mục B+Tree chỉ thay đổi cấu trúc lưu trữ ở mức vật lý (lược đồ trong) mà không làm thay đổi lược đồ khái niệm hay lược đồ ngoài. Đây chính là **Độc lập dữ liệu vật lý**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-db-overview"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập, 1 đáp án đúng duy nhất."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-07",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-model"
+    ],
+    "title": "Nhận diện thuộc tính suy diễn trong mô hình ER",
+    "prompt": "Thuộc tính có giá trị được tính toán từ các thuộc tính khác (ví dụ `Tuoi` tính từ `NgaySinh` và ngày hiện tại), thường vẽ bằng hình elip nét đứt trong mô hình ER, được gọi là gì?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-model"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thuộc tính đa trị (Multivalued Attribute)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Thuộc tính phức hợp (Composite Attribute)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Thuộc tính suy diễn (Derived Attribute)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Thuộc tính khóa bộ phận (Partial Key)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-c"
+    },
+    "hints": {
+      "level1": "Trong sơ đồ ER, thuộc tính này được vẽ bằng hình elip nét đứt.",
+      "level2": "Tên tiếng Anh là Derived Attribute.",
+      "solution": "Thuộc tính tính toán từ các thuộc tính khác gọi là **thuộc tính suy diễn (derived attribute)**, ký hiệu bằng hình elip nét đứt trong sơ đồ ER."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-11",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-data-models"
+    ],
+    "title": "Siêu khóa & Khóa ứng viên",
+    "prompt": "Phát biểu nào sau đây phân biệt ĐÚNG giữa **Siêu khóa (Superkey)** và **Khóa ứng viên (Candidate Key)**?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.1–2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-data-models"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Khóa ứng viên là siêu khóa tối thiểu (không chứa tập con thực sự nào cũng là siêu khóa)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Mọi siêu khóa đều là khóa ứng viên"
+      },
+      {
+        "id": "opt-c",
+        "text": "Khóa ứng viên luôn chỉ gồm đúng 1 thuộc tính"
+      },
+      {
+        "id": "opt-d",
+        "text": "Siêu khóa không thể xác định duy nhất một bộ trong quan hệ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nếu $K$ là siêu khóa và bỏ đi bất kỳ thuộc tính nào của $K$ thì không còn là siêu khóa nữa.",
+      "level2": "Tính tối thiểu (minimality) là điểm phân biệt khóa ứng viên với siêu khóa bất kỳ.",
+      "solution": "**Khóa ứng viên** là **siêu khóa tối thiểu**: nó xác định duy nhất mỗi bộ và không có tập con thực sự nào của nó giữ được tính chất này."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-13",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-db-overview"
+    ],
+    "title": "Độc lập dữ liệu logic",
+    "prompt": "Khi thêm một cột mới vào bảng cơ sở mà các khung nhìn (View) và chương trình ứng dụng hiện có vẫn chạy bình thường không cần sửa lại, tính chất nào đang được đảm bảo?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-db-overview"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Độc lập dữ liệu logic (Logical Data Independence)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Độc lập dữ liệu vật lý (Physical Data Independence)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Toàn vẹn tham chiếu (Referential Integrity)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tính nguyên tố (Atomicity)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thay đổi ở lược đồ khái niệm (logic) không ảnh hưởng lược đồ ngoài.",
+      "level2": "Phân biệt với độc lập vật lý (thay đổi chỉ mục/lưu trữ).",
+      "solution": "Thay đổi cấu trúc logic (bổ sung cột/tách bảng) mà không làm hỏng giao diện lược đồ ngoài là **Độc lập dữ liệu logic (Logical Data Independence)**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-db-overview"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-14",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Liên kết đệ quy (Recursive)",
+    "prompt": "Trong sơ đồ ER, mối liên kết `QuanLy(1:N)` nối từ tập thực thể `NhanVien(MaNV, HoTen)` về **chính nó** (một nhân viên quản lý nhiều nhân viên khác) khi chuyển sang mô hình quan hệ sẽ được biểu diễn như thế nào?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thêm cột `MaNguoiQL` vào chính bảng `NhanVien` làm khóa ngoài tham chiếu `NhanVien(MaNV)`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Bắt buộc tách thành 2 bảng `NhanVien` và `NguoiQuanLy` riêng biệt"
+      },
+      {
+        "id": "opt-c",
+        "text": "Xóa khóa chính `MaNV` khỏi bảng `NhanVien`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không thể biểu diễn liên kết đệ quy trong mô hình quan hệ"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Không cần tạo thêm bảng mới cho liên kết 1:N.",
+      "level2": "Thêm một cột khóa ngoài trong chính bảng `NhanVien` tham chiếu tới `NhanVien(MaNV)`.",
+      "solution": "Liên kết đệ quy $1:N$ được chuyển bằng cách thêm cột `MaNguoiQL` ngay trong bảng `NhanVien` làm khóa ngoài tham chiếu tới `NhanVien(MaNV)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-15",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Liên kết bậc 3 (Ternary)",
+    "prompt": "Khi chuyển đổi một mối liên kết bậc 3 (Ternary Relationship) giữa `NhaCungCap(MaNCC)`, `DuAn(MaDA)` và `VatTu(MaVT)` kèm thuộc tính `SoLuong` sang mô hình quan hệ, ta cần:",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-to-relational"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tạo một bảng mới chứa khóa chính của cả 3 thực thể và thuộc tính `SoLuong`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ đưa `MaVT` vào bảng `DuAn`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Gộp cả 3 bảng thành 1 bảng duy nhất"
+      },
+      {
+        "id": "opt-d",
+        "text": "Bỏ qua thuộc tính `SoLuong`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Liên kết bậc 3 nối đồng thời 3 tập thực thể.",
+      "level2": "Tạo một bảng mới chứa khóa chính của cả 3 thực thể.",
+      "solution": "Mối liên kết bậc 3 được chuyển thành **một bảng quan hệ mới** có khóa chính tổ hợp `(MaNCC, MaDA, MaVT)` (hoặc tập khóa phù hợp) cùng thuộc tính `SoLuong`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-16",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-er-model",
+      "k-ch12-er-to-relational"
+    ],
+    "title": "Thuộc tính phức hợp (Composite)",
+    "prompt": "Thuộc tính `DiaChi` gồm các thành phần con (`SoNha`, `TenDuong`, `QuanHuyen`, `ThanhPho`) trong mô hình ER thuộc loại nào, và khi chuyển sang bảng quan hệ chuẩn thì xử lý ra sao?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-it3090-06",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-er-model"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Thuộc tính phức hợp; trải phẳng thành các cột đơn (`SoNha`, `TenDuong`, `QuanHuyen`, `ThanhPho`) trong bảng"
+      },
+      {
+        "id": "opt-b",
+        "text": "Thuộc tính đa trị; bắt buộc tách thành bảng riêng"
+      },
+      {
+        "id": "opt-c",
+        "text": "Thuộc tính suy diễn; không cần lưu trong bảng"
+      },
+      {
+        "id": "opt-d",
+        "text": "Khóa cục bộ của thực thể yếu"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thuộc tính có thể chia nhỏ thành nhiều thành phần con có nghĩa.",
+      "level2": "Trong mô hình quan hệ phẳng, ta trải phẳng thành các cột đơn tương ứng.",
+      "solution": "`DiaChi` là **thuộc tính phức hợp (Composite Attribute)**; khi chuyển sang mô hình quan hệ, ta tách thành các cột đơn (`SoNha`, `TenDuong`, `QuanHuyen`, `ThanhPho`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-er-model",
+      "k-ch12-er-to-relational"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch12-18",
+    "type": "single_choice",
+    "chapterId": "ch1-2",
+    "topicIds": [
+      "k-ch12-data-models"
+    ],
+    "title": "Khái niệm Khóa thay thế (Alternate Key)",
+    "prompt": "Trong một bảng có 3 khóa ứng viên (`MaSV`, `CCCD`, `Email`), nếu ta chọn `MaSV` làm Khóa chính (Primary Key) thì `CCCD` và `Email` được gọi chung là gì?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH1-2.",
+      "materialId": "slide-khang-c12",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch12-data-models"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Khóa ngoài (Foreign Key)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Khóa thay thế (Alternate Key)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Khóa bộ phận (Partial Key)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Siêu khóa dư (Superkey Only)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Các khóa ứng viên còn lại sau khi đã chọn 1 làm Primary Key.",
+      "level2": "Tên tiếng Anh bắt đầu bằng `Alternate ...`.",
+      "solution": "Các khóa ứng viên không được chọn làm khóa chính được gọi là **Khóa thay thế (Alternate Key)**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch12-data-models"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-06",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "title": "SQL — DDL (DELETE vs TRUNCATE vs DROP)",
+    "prompt": "Lệnh nào trong SQL xóa **toàn bộ cấu trúc bảng** (cột, ràng buộc, chỉ mục và dữ liệu) khỏi cơ sở dữ liệu?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-ddl-dml"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`DROP TABLE`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`DELETE FROM`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`TRUNCATE TABLE`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`ALTER TABLE`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`DELETE` và `TRUNCATE` chỉ xóa dữ liệu bên trong bảng, vẫn giữ lại định nghĩa bảng.",
+      "level2": "Lệnh DDL dùng để hủy bỏ một đối tượng bảng là `DROP TABLE`.",
+      "solution": "`DROP TABLE <tên_bảng>` xóa hoàn toàn cả dữ liệu lẫn định nghĩa cấu trúc bảng khỏi lược đồ CSDL."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-08",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "Đếm số giá trị khác NULL trong SQL bằng COUNT(cột)",
+    "prompt": "Trong SQL, để đếm số lượng giá trị **khác `NULL`** ở cột `Diem` (bỏ qua các dòng có `Diem IS NULL`), ta viết biểu thức nào?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`COUNT(*)`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`COUNT(Diem)`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`SUM(Diem)`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`COUNT(IS NOT NULL)`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "`COUNT(*)` đếm số dòng bất kể cột có `NULL` hay không.",
+      "level2": "Hàm đếm theo tên cột cụ thể chỉ đếm các giá trị khác `NULL`.",
+      "solution": "`COUNT(TenCot)` chỉ đếm các dòng mà `TenCot IS NOT NULL`, còn `COUNT(*)` đếm tất cả các dòng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-09",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "title": "Đại số quan hệ — Phép kết nối tự nhiên",
+    "prompt": "Nếu hai quan hệ $R(A, B)$ và $S(C, D)$ **không có thuộc tính chung nào**, phép kết nối tự nhiên $R \\bowtie S$ tương đương với phép toán nào?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tích Đề-các $R \\times S$"
+      },
+      {
+        "id": "opt-b",
+        "text": "Quan hệ rỗng $\\emptyset$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Phép hợp $R \\cup S$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Phép giao $R \\cap S$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kết nối tự nhiên ghép các bộ có giá trị bằng nhau trên tập thuộc tính chung.",
+      "level2": "Khi tập thuộc tính chung là rỗng, điều kiện bằng nhau luôn đúng cho mọi cặp bộ.",
+      "solution": "Khi $R$ và $S$ không có thuộc tính chung, mọi cặp bộ $(r, s)$ đều thỏa mãn điều kiện kết nối tự nhiên (rỗng), do đó $R \\bowtie S \\equiv R \\times S$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-21",
+    "type": "single_choice",
+    "chapterId": "ch3",
+    "topicIds": [
+      "k-ch3-sql-queries"
+    ],
+    "title": "SQL — UNION vs UNION ALL",
+    "prompt": "Sự khác biệt giữa `UNION` và `UNION ALL` khi gộp kết quả của hai câu truy vấn `SELECT` khả hợp là gì?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`UNION` loại bỏ các dòng trùng lặp, còn `UNION ALL` giữ lại tất cả các dòng trùng lặp"
+      },
+      {
+        "id": "opt-b",
+        "text": "`UNION ALL` loại bỏ trùng lặp, còn `UNION` giữ lại"
+      },
+      {
+        "id": "opt-c",
+        "text": "`UNION ALL` chỉ dùng cho 2 bảng có khóa chính giống nhau"
+      },
+      {
+        "id": "opt-d",
+        "text": "Hai từ khóa này hoàn toàn giống nhau"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`UNION` hoạt động như phép hợp tập hợp (loại trùng).",
+      "level2": "`UNION ALL` giữ nguyên mọi dòng kể cả dòng trùng lặp và không tốn chi phí sắp xếp/khử trùng.",
+      "solution": "`UNION` tự động **loại bỏ các dòng trùng lặp**, còn `UNION ALL` **giữ lại toàn bộ** các dòng trùng lặp (nhanh hơn)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-08",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "title": "Thuật toán Chase",
+    "prompt": "Khi chạy thuật toán **Chase** trên bảng gồm $k$ dòng (tương ứng $k$ quan hệ con trong phép tách), ta kết luận phép tách **kết nối không mất thông tin** khi nào?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:chase"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Xuất hiện ít nhất một dòng gồm toàn các ký hiệu $a_i$ (không còn bất kỳ $b_{ij}$ nào)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tất cả các cột đều có ít nhất một giá trị $b_{ij}$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Hai dòng đầu tiên giống hệt nhau hoàn toàn"
+      },
+      {
+        "id": "opt-d",
+        "text": "Số lượng ký hiệu $a_i$ giảm dần về 0"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Ký hiệu $a_j$ đại diện cho giá trị thuộc tính của bộ gốc $t$.",
+      "level2": "Khi một dòng toàn $a_1, a_2, \\dots, a_n$, nghĩa là phép join tái tạo được đúng bộ gốc.",
+      "solution": "Theo thuật toán Chase, phép tách là **lossless join** khi và chỉ khi sau khi áp dụng tất cả các PTH trong $F$, bảng xuất hiện **ít nhất một dòng toàn các ký hiệu $a_i$**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-chase",
+      "k-ch4-lossless-join"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-09",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-decomposition-bcnf"
+    ],
+    "title": "So sánh 3NF và BCNF",
+    "prompt": "Phát biểu nào sau đây ĐÚNG về khả năng tách lược đồ bất kỳ về **3NF** so với **BCNF**?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:synthesis-3nf"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Mọi lược đồ đều tách được về 3NF vừa không mất thông tin vừa bảo toàn PTH; còn BCNF luôn không mất thông tin nhưng có thể không bảo toàn PTH"
+      },
+      {
+        "id": "opt-b",
+        "text": "Mọi lược đồ đều tách được về BCNF vừa không mất thông tin vừa bảo toàn PTH"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tách về 3NF luôn làm mất thông tin"
+      },
+      {
+        "id": "opt-d",
+        "text": "BCNF yếu hơn 3NF (mọi lược đồ 3NF đều là BCNF)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nhớ lại định lý tổng hợp 3NF (Synthesis) và tách BCNF.",
+      "level2": "BCNF chặt hơn 3NF, nên đôi khi phải đánh đổi tính bảo toàn phụ thuộc hàm.",
+      "solution": "Thuật toán tổng hợp **3NF** luôn đảm bảo **cả lossless join và dependency preservation**. Thuật toán tách **BCNF** đảm bảo **lossless join** nhưng **không phải lúc nào cũng bảo toàn PTH**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-synthesis-3nf",
+      "k-ch4-decomposition-bcnf"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch4-19",
+    "type": "single_choice",
+    "chapterId": "ch4",
+    "topicIds": [
+      "k-ch4-minimal-cover",
+      "k-ch4-non-redundant"
+    ],
+    "title": "Phủ tối thiểu vs Phủ không dư",
+    "prompt": "Điểm khác biệt bắt buộc của **Phủ tối thiểu (Minimal Cover)** so với một **Phủ không dư (Non-redundant Cover)** bất kỳ là gì?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH4.",
+      "materialId": "slide-khang-c4",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch4-minimal-cover"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phủ tối thiểu yêu cầu thêm vế phải chỉ gồm 1 thuộc tính và vế trái không chứa thuộc tính dư thừa"
+      },
+      {
+        "id": "opt-b",
+        "text": "Phủ tối thiểu cho phép vế phải có nhiều thuộc tính"
+      },
+      {
+        "id": "opt-c",
+        "text": "Phủ tối thiểu luôn có số PTH nhiều hơn tập gốc"
+      },
+      {
+        "id": "opt-d",
+        "text": "Hai khái niệm này hoàn toàn đồng nhất"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phủ tối thiểu yêu cầu 3 điều kiện: vế phải 1 thuộc tính, vế trái không dư, không có PTH dư.",
+      "level2": "Phủ không dư chỉ yêu cầu không có PTH dư, chưa chắc đã tách vế phải hoặc tối giản vế trái.",
+      "solution": "Phủ tối thiểu bắt buộc vế phải chỉ có **1 thuộc tính**, vế trái **không có thuộc tính dư**, và **không có PTH dư**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch4-minimal-cover",
+      "k-ch4-non-redundant"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-08",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "title": "Materialization vs Pipelining",
+    "prompt": "Ưu điểm chính của chiến lược thực thi **Pipelining** so với **Materialization** trong cây truy vấn là gì?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Truyền trực tiếp từng bộ kết quả từ toán tử dưới lên toán tử trên qua bộ nhớ, tránh ghi/đọc đĩa trung gian"
+      },
+      {
+        "id": "opt-b",
+        "text": "Lưu toàn bộ bảng trung gian ra đĩa để dùng lại nhiều lần"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không cần sử dụng bộ đệm RAM"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tự động tạo chỉ mục B+Tree cho mọi bảng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Pipelining hoạt động theo kiểu đường ống (streaming/iterator).",
+      "level2": "Materialization phải ghi kết quả tạm xuống đĩa rồi mới đọc lên ở bước sau.",
+      "solution": "**Pipelining** truyền trực tiếp các bộ dữ liệu giữa các toán tử trong bộ nhớ, giảm đáng kể chi phí I/O ghi/đọc kết quả trung gian ra đĩa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-12",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "title": "Gộp phép chọn và tích Đề-các thành phép kết nối",
+    "prompt": "Trong tối ưu hóa đại số quan hệ, tổ hợp phép toán $\\sigma_{R.A = S.B}(R \\times S)$ nên được gộp thành phép toán nào để giảm chi phí thực thi?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phép chiếu có loại trùng ($\\pi$)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Phép kết nối ($R \\bowtie_{R.A = S.B} S$ / Theta-Join)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Phép chia ($R \\div S$)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Phép hợp ngoài (Outer Union)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "Tích Đề-các tạo ra $|R| \\times |S|$ bộ rồi mới lọc, rất tốn kém.",
+      "level2": "Gộp $\\sigma_P(R \\times S)$ thành $R \\bowtie_P S$.",
+      "solution": "$\\sigma_{R.A = S.B}(R \\times S)$ được gộp thành phép **Join (theta-join / kết nối)** $R \\bowtie_{R.A = S.B} S$ để tận dụng thuật toán Hash/Sort-Merge/Index Join."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-14",
+    "type": "single_choice",
+    "chapterId": "ch5",
+    "topicIds": [
+      "k-ch5-query-processing"
+    ],
+    "title": "Yếu tố ước lượng chi phí",
+    "prompt": "Trong hệ quản trị CSDL truyền thống lưu trữ trên đĩa, đại lượng nào thường là **yếu tố chi phối chính** khi bộ tối ưu hóa ước lượng chi phí thực thi truy vấn?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-query-processing"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Số lần truy cập khối đĩa (Disk I/O)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Số ký tự trong câu lệnh SQL"
+      },
+      {
+        "id": "opt-c",
+        "text": "Số lượng bình luận (comments) trong truy vấn"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tên của người dùng gửi truy vấn"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tốc độ đọc/ghi đĩa chậm hơn hàng nghìn lần so với xử lý trong RAM/CPU.",
+      "level2": "Optimizer tối ưu số lượng block I/O.",
+      "solution": "Chi phí **Disk I/O** (số block đọc/ghi từ đĩa) là yếu tố chi phối chính trong mô hình ước lượng chi phí truy vấn của DBMS."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-query-processing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-01",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Lưu trữ — Heap vs Sorted vs Hash",
+    "prompt": "Trong tổ chức tệp vật lý, loại tổ chức tệp nào cho phép **chèn bản ghi mới nhanh nhất** (chỉ ghi nối vào trang cuối cùng), nhưng tìm kiếm theo điều kiện bất kỳ phải quét tuần tự toàn bộ tệp?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tệp đống (Heap File / Unordered File)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tệp có thứ tự (Sorted / Sequential File)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Tệp chỉ mục B+Tree"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tệp băm tĩnh (Static Hash File)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Bản ghi không cần sắp xếp theo khóa khi chèn.",
+      "level2": "Heap file lưu bản ghi theo thứ tự chèn.",
+      "solution": "**Tệp đống (Heap File)** chèn bản ghi mới rất nhanh (O(1) vào trang cuối còn chỗ) vì không duy trì thứ tự, nhưng tìm kiếm đòi hỏi quét tuyến tính."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-02",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "title": "Chỉ mục — Dense vs Sparse",
+    "prompt": "Sự khác biệt chính xác giữa **Chỉ mục dày đặc (Dense Index)** và **Chỉ mục thưa (Sparse Index)** là gì?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-it3090-10",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-storage-indexing"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Dense Index có một mục chỉ mục cho mỗi bản ghi dữ liệu; Sparse Index chỉ có một mục cho mỗi khối (block) dữ liệu"
+      },
+      {
+        "id": "opt-b",
+        "text": "Sparse Index bắt buộc phải lớn hơn Dense Index về dung lượng"
+      },
+      {
+        "id": "opt-c",
+        "text": "Sparse Index áp dụng được cho cả tệp dữ liệu chưa sắp xếp (Heap File)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Dense Index không thể dùng cho khóa chính"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Sparse Index chỉ lưu khóa đầu tiên của mỗi block, nên dữ liệu gốc phải được sắp xếp theo khóa đó.",
+      "level2": "Dense Index trỏ tới từng bản ghi nên tốn nhiều dung lượng hơn nhưng áp dụng được cả khi tệp không sắp xếp.",
+      "solution": "**Dense Index** lưu con trỏ cho mọi bản ghi, còn **Sparse Index** chỉ lưu một mục đại diện cho mỗi block (yêu cầu tệp dữ liệu đã sắp xếp theo khóa chỉ mục)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-storage-indexing"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-14",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-integrity-triggers"
+    ],
+    "title": "Thành phần E trong mô hình ECA của Trigger",
+    "prompt": "Mô hình hoạt động của Trigger trong cơ sở dữ liệu gồm 3 thành phần **ECA**. Chữ **E** trong ECA là viết tắt của từ tiếng Anh nào?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Chuyển đổi sang trắc nghiệm từ bài luyện tập trọng tâm để tương thích 100% kỳ thi máy",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "previousType": "short_answer",
+    "contentRevision": 2,
+    "answerContractVersion": 2,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-integrity-triggers"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`Entity` (Thực thể)"
+      },
+      {
+        "id": "opt-b",
+        "text": "`Event` (Sự kiện)"
+      },
+      {
+        "id": "opt-c",
+        "text": "`Execution` (Thực thi)"
+      },
+      {
+        "id": "opt-d",
+        "text": "`Expression` (Biểu thức)"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-b"
+    },
+    "hints": {
+      "level1": "E = Sự kiện (`INSERT`, `UPDATE`, `DELETE`), C = Điều kiện (`Condition`), A = Hành động (`Action`).",
+      "level2": "Từ tiếng Anh nghĩa là 'Sự kiện'.",
+      "solution": "Mô hình **ECA** viết tắt của **Event** (Sự kiện) – **Condition** (Điều kiện) – **Action** (Hành động)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-integrity-triggers"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "combined",
+      "notes": "Chuyển đổi từ short_answer sang single_choice (v2)."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-15",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-logging-checkpoint",
+      "k-ch6-transactions-recovery"
+    ],
+    "title": "Trạng thái giao dịch",
+    "prompt": "Ngay sau khi giao dịch thực hiện xong câu lệnh cuối cùng nhưng chưa hoàn tất việc ghi nhật ký/dữ liệu ra đĩa để xác nhận bền vững, giao dịch đang ở trạng thái nào?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-logging-checkpoint"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Partially Committed"
+      },
+      {
+        "id": "opt-b",
+        "text": "Active"
+      },
+      {
+        "id": "opt-c",
+        "text": "Committed"
+      },
+      {
+        "id": "opt-d",
+        "text": "Aborted"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Trạng thái trung gian giữa `Active` và `Committed`.",
+      "level2": "Nếu bước ghi xác nhận thành công mới chuyển sang `Committed`, nếu lỗi sẽ chuyển sang `Failed`.",
+      "solution": "Sau khi chạy xong lệnh cuối cùng, giao dịch vào trạng thái **`Partially Committed`** trước khi được xác nhận hẳn sang `Committed`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-logging-checkpoint",
+      "k-ch6-transactions-recovery"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-17",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-integrity-triggers"
+    ],
+    "title": "Toàn vẹn — CHECK vs Trigger",
+    "prompt": "Ràng buộc nào nên dùng khi muốn kiểm tra giá trị của **một cột trong chính dòng đang chèn/sửa** (ví dụ `Diem >= 0 AND Diem <= 10`)?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.6.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-integrity-triggers"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Ràng buộc `CHECK` trên bảng"
+      },
+      {
+        "id": "opt-b",
+        "text": "Trigger `AFTER DELETE`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Lệnh `GRANT SELECT`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ mục `UNIQUE`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Không nên dùng Trigger cho những ràng buộc miền giá trị đơn giản mà `CHECK` đã hỗ trợ.",
+      "level2": "`CHECK (Diem BETWEEN 0 AND 10)`.",
+      "solution": "Ràng buộc **`CHECK`** là cách chuẩn, gọn và tối ưu nhất để kiểm tra điều kiện trên các cột của cùng một dòng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-integrity-triggers"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch6-27",
+    "type": "single_choice",
+    "chapterId": "ch6",
+    "topicIds": [
+      "k-ch6-security-views"
+    ],
+    "title": "View với WITH CHECK OPTION",
+    "prompt": "Khi tạo khung nhìn `CREATE VIEW SV_CNTT AS SELECT * FROM SinhVien WHERE MaKhoa = 'CNTT' WITH CHECK OPTION;`, tác dụng của `WITH CHECK OPTION` là gì?",
+    "difficulty": "exam",
+    "priorityTier": "C",
+    "priorityEvidence": "Câu bổ trợ kiến thức nền tảng",
+    "bankRole": "optional_supplement",
+    "independentExamFrequency": 0,
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH6.",
+      "materialId": "slide-it3090-13s",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch6-security-views"
+    },
+    "sourceReliability": "synthetic",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Từ chối các lệnh `INSERT`/`UPDATE` qua View nếu bản ghi mới không thỏa mãn điều kiện `MaKhoa = 'CNTT'`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Cho phép xóa toàn bộ bảng `SinhVien` qua View"
+      },
+      {
+        "id": "opt-c",
+        "text": "Biến View thành bảng vật lý (Materialized View)"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tự động cấp quyền `SELECT` cho mọi người dùng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Ngăn không cho chèn hoặc sửa dòng qua View làm dòng đó rơi ra ngoài điều kiện của View.",
+      "level2": "Ví dụ `INSERT` một sinh viên `MaKhoa = 'Dien'` qua `SV_CNTT` sẽ bị từ chối.",
+      "solution": "`WITH CHECK OPTION` kiểm tra mọi thao tác `INSERT`/`UPDATE` thực hiện qua View phải thỏa mãn điều kiện `WHERE` (`MaKhoa = 'CNTT'`), nếu không sẽ từ chối."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch6-security-views"
+    ],
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  }
+]
