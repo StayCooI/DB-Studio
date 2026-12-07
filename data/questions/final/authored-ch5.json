@@ -1,0 +1,1089 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-01",
+    "chapterId": "ch5",
+    "topic": "Các bước xử lý truy vấn",
+    "type": "single_choice",
+    "prompt": "Trong quy trình xử lý một câu truy vấn SQL của DBMS, thứ tự 3 giai đoạn chính là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Phân tích & Biên dịch (Parsing/Translation) → Tối ưu hóa (Optimization) → Thực thi (Evaluation)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Tối ưu hóa → Phân tích cú pháp → Thực thi"
+      },
+      {
+        "id": "opt-c",
+        "text": "Thực thi → Phân tích cú pháp → Tối ưu hóa"
+      },
+      {
+        "id": "opt-d",
+        "text": "Phân tích cú pháp → Thực thi → Tối ưu hóa"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Truy vấn SQL phải được dịch sang biểu thức đại số quan hệ trước khi tối ưu.",
+      "level2": "Sau khi chọn kế hoạch thực thi rẻ nhất mới tiến hành chạy lấy dữ liệu.",
+      "solution": "Quy trình chuẩn gồm 3 bước: (1) Phân tích & biên dịch SQL sang ĐSQH, (2) Tối ưu hóa chọn kế hoạch chi phí thấp nhất, (3) Thực thi kế hoạch trên dữ liệu."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-query-processing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-query-processing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-02",
+    "chapterId": "ch5",
+    "topic": "Tối ưu Heuristic — Đẩy phép chọn",
+    "type": "single_choice",
+    "prompt": "Cho biểu thức $\\sigma_{MaKhoa='CNTT' \\land TinChi \\ge 3}(\\text{SinhVien} \\bowtie \\text{DangKy} \\bowtie \\text{MonHoc})$, biết `MaKhoa` chỉ thuộc `SinhVien` và `TinChi` chỉ thuộc `MonHoc`. Biểu thức tối ưu Heuristic tương đương là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$(\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien})) \\bowtie \\text{DangKy} \\bowtie (\\sigma_{TinChi \\ge 3}(\\text{MonHoc}))$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$(\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien} \\bowtie \\text{DangKy})) \\bowtie \\text{MonHoc}$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien}) \\bowtie \\sigma_{TinChi \\ge 3}(\\text{DangKy}) \\bowtie \\text{MonHoc}$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$\\text{SinhVien} \\bowtie \\text{DangKy} \\bowtie \\text{MonHoc}$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tách phép chọn hội $\\sigma_{P_1 \\land P_2}$ thành $\\sigma_{P_1}$ và $\\sigma_{P_2}$.",
+      "level2": "Đẩy mỗi phép chọn đơn xuống sát bảng lá chứa thuộc tính của điều kiện đó.",
+      "solution": "Tách điều kiện AND rồi đẩy `MaKhoa='CNTT'` xuống `SinhVien` và `TinChi >= 3` xuống `MonHoc` giúp giảm kích thước hai bảng lá trước khi thực hiện phép Join."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-03",
+    "chapterId": "ch5",
+    "topic": "Biến đổi tương đương ĐSQH",
+    "type": "multiple_choice",
+    "prompt": "Chọn TẤT CẢ các phép biến đổi tương đương ĐÚNG trong đại số quan hệ:",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$\\sigma_{P_1 \\land P_2}(R) \\equiv \\sigma_{P_1}(\\sigma_{P_2}(R))$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$\\sigma_P(R \\cup S) \\equiv \\sigma_P(R) \\cup \\sigma_P(S)$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\pi_L(R - S) \\equiv \\pi_L(R) - \\pi_L(S)$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$R \\bowtie S \\equiv S \\bowtie R$"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b",
+        "opt-d"
+      ]
+    },
+    "hints": {
+      "level1": "Phép chiếu $\\pi$ có phân phối qua phép trừ $-$ hay không?",
+      "level2": "Phép chiếu $\\pi$ chỉ phân phối qua phép hợp $\\cup$, KHÔNG phân phối qua phép trừ $-$ hay giao $\\cap$.",
+      "solution": "Tách phép chọn hội, phân phối $\\sigma$ qua $\\cup$, và giao hoán $\\bowtie$ đều luôn đúng. Phép chiếu $\\pi$ KHÔNG phân phối qua phép trừ (ví dụ $R=\\{(1,2)\\}, S=\\{(1,3)\\}$, $\\pi_A(R-S)=\\{1\\}$ còn $\\pi_A(R)-\\pi_A(S)=\\emptyset$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-04",
+    "chapterId": "ch5",
+    "topic": "Đẩy phép chiếu (Projection Pushdown)",
+    "type": "single_choice",
+    "prompt": "Khi đẩy phép chiếu $\\pi_{HoTen, TenPB}(\\text{NhanVien} \\bowtie_{MaPB} \\text{PhongBan})$ xuống từng bảng lá, cần giữ lại những thuộc tính nào ở nhánh `NhanVien`?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`HoTen` và `MaPB` (thuộc tính xuất ra và thuộc tính dùng để Join)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Chỉ giữ lại `HoTen`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Chỉ giữ lại `MaPB`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Giữ lại toàn bộ mọi cột của `NhanVien`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Nếu bỏ `MaPB` ở bảng lá thì phép $\\bowtie_{MaPB}$ phía trên có thực hiện được không?",
+      "level2": "Phải giữ lại giao của thuộc tính cần xuất và thuộc tính tham gia điều kiện Join.",
+      "solution": "Khi đẩy $\\pi$ xuống dưới $\\bowtie$, mỗi nhánh phải giữ lại: (1) thuộc tính cần cho đầu ra (`HoTen`) và (2) thuộc tính dùng trong điều kiện kết nối (`MaPB`)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-05",
+    "chapterId": "ch5",
+    "topic": "Ước lượng kích thước Join",
+    "type": "numeric_answer",
+    "prompt": "Giả sử phân bố đều và **bao hàm miền giá trị (containment of value sets)** trên thuộc tính kết nối: quan hệ $R(A, B)$ có $T(R) = 2.000$ bộ với $V(R, B) = 100$; quan hệ $S(B, C)$ có $T(S) = 5.000$ bộ với $V(S, B) = 200$. Số bộ ước lượng của $R \\bowtie_B S$ là bao nhiêu?",
+    "answer": {
+      "value": 50000,
+      "tolerance": 0,
+      "unit": "bộ"
+    },
+    "hints": {
+      "level1": "Áp dụng công thức $T(R \\bowtie_B S) \\approx \\frac{T(R) \\cdot T(S)}{\\max(V(R, B), V(S, B))}$.",
+      "level2": "$\\frac{2.000 \\times 5.000}{\\max(100, 200)} = \\frac{10.000.000}{200}$.",
+      "solution": "Theo công thức ước lượng chuẩn với giả thiết phân bố đều: $T(R \\bowtie_B S) \\approx \\frac{2.000 \\times 5.000}{\\max(100, 200)} = \\frac{10.000.000}{200} = 50.000$ bộ."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng phép tính số học."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-06",
+    "chapterId": "ch5",
+    "topic": "Thứ tự Join (Join Order)",
+    "type": "single_choice",
+    "prompt": "Cho 3 bảng $R(A,B), S(B,C), U(C,D)$ với $T(R)=1.000, T(S)=10.000, T(U)=200$; $V(R,B)=V(S,B)=100$ và $V(S,C)=V(U,C)=200$ (giả thiết phân bố đều và **bao hàm miền giá trị**). Thứ tự Join nào tạo ra quan hệ trung gian **ước lượng nhỏ hơn**?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$R \\bowtie (S \\bowtie U)$ (kết nối $S \\bowtie U$ trước)"
+      },
+      {
+        "id": "opt-b",
+        "text": "$(R \\bowtie S) \\bowtie U$ (kết nối $R \\bowtie S$ trước)"
+      },
+      {
+        "id": "opt-c",
+        "text": "Hai thứ tự tạo kích thước trung gian bằng nhau"
+      },
+      {
+        "id": "opt-d",
+        "text": "Không thể thực hiện $R \\bowtie (S \\bowtie U)$ vì $R$ và $U$ không có thuộc tính chung"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tính $T(R \\bowtie S)$ và $T(S \\bowtie U)$ theo công thức ước lượng.",
+      "level2": "$T(R \\bowtie S) = \\frac{1.000 \\times 10.000}{100} = 100.000$; $T(S \\bowtie U) = \\frac{10.000 \\times 200}{200} = 10.000$.",
+      "solution": "Kết nối $S \\bowtie U$ trước tạo trung gian $10.000$ bộ, nhỏ hơn $10$ lần so với $R \\bowtie S$ ($100.000$ bộ). Do đó chọn $R \\bowtie (S \\bowtie U)$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng phép tính."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-07",
+    "chapterId": "ch5",
+    "topic": "Thuật toán Join vật lý",
+    "type": "single_choice",
+    "prompt": "Thuật toán Join nào đặc biệt hiệu quả cho phép kết nối bằng (equi-join) trên hai bảng lớn chưa sắp xếp và chưa có chỉ mục, bằng cách băm hai bảng thành các phân vùng nhỏ hơn?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Partition-Hash Join"
+      },
+      {
+        "id": "opt-b",
+        "text": "Simple Nested-Loop Join"
+      },
+      {
+        "id": "opt-c",
+        "text": "Full Table Cross Product"
+      },
+      {
+        "id": "opt-d",
+        "text": "Sequential Heap Scan"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tên thuật toán gắn với kỹ thuật chia để trị bằng hàm băm (hash).",
+      "level2": "Hash Join băm cả $R$ và $S$ theo thuộc tính join vào các bucket tương ứng.",
+      "solution": "**Partition-Hash Join** băm hai bảng theo thuộc tính kết nối thành các phân vùng vừa bộ nhớ, rồi join từng cặp phân vùng tương ứng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-query-processing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-08",
+    "chapterId": "ch5",
+    "topic": "Materialization vs Pipelining",
+    "type": "single_choice",
+    "prompt": "Ưu điểm chính của chiến lược thực thi **Pipelining** so với **Materialization** trong cây truy vấn là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Truyền trực tiếp từng bộ kết quả từ toán tử dưới lên toán tử trên qua bộ nhớ, tránh ghi/đọc đĩa trung gian"
+      },
+      {
+        "id": "opt-b",
+        "text": "Lưu toàn bộ bảng trung gian ra đĩa để dùng lại nhiều lần"
+      },
+      {
+        "id": "opt-c",
+        "text": "Không cần sử dụng bộ đệm RAM"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tự động tạo chỉ mục B+Tree cho mọi bảng"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Pipelining hoạt động theo kiểu đường ống (streaming/iterator).",
+      "level2": "Materialization phải ghi kết quả tạm xuống đĩa rồi mới đọc lên ở bước sau.",
+      "solution": "**Pipelining** truyền trực tiếp các bộ dữ liệu giữa các toán tử trong bộ nhớ, giảm đáng kể chi phí I/O ghi/đọc kết quả trung gian ra đĩa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-09",
+    "chapterId": "ch5",
+    "topic": "Chi phí Block Nested-Loop Join",
+    "type": "numeric_answer",
+    "prompt": "Giả sử bảng $R$ có $B(R) = 50$ block và bảng $S$ có $B(S) = 200$ block, bộ đệm chỉ đủ giữ 1 block của $R$ làm vòng ngoài và 1 block của $S$ làm vòng trong. Tổng số block I/O khi dùng $R$ làm vòng ngoài là bao nhiêu (tính theo công thức $B(R) + B(R) \\cdot B(S)$)?",
+    "answer": {
+      "value": 10050,
+      "tolerance": 0,
+      "unit": "block I/O"
+    },
+    "hints": {
+      "level1": "Thay số vào công thức $B(R) + B(R) \\cdot B(S)$.",
+      "level2": "$50 + 50 \\times 200$.",
+      "solution": "Số block I/O = $50 + 50 \\times 200 = 10.050$ block I/O. *(Lưu ý: nếu chọn $S$ làm vòng ngoài sẽ tốn $200 + 200 \\times 50 = 10.200$, đắt hơn)*."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-query-processing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng phép tính."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-10",
+    "chapterId": "ch5",
+    "topic": "Tối ưu cây truy vấn & Ước lượng chi phí",
+    "type": "structured_answer",
+    "prompt": "Cho truy vấn: $\\pi_{HoTen, TenDA}(\\sigma_{Luong > 20 \\land DiaDiem='HaNoi'}(\\text{NhanVien} \\bowtie_{MaNV} \\text{PhanCong} \\bowtie_{MaDA} \\text{DuAn}))$. Biết `Luong` thuộc `NhanVien`, `DiaDiem` thuộc `DuAn`. Hãy nêu **các bước tối ưu Heuristic** cho cây truy vấn và giải thích vì sao cây mới giảm chi phí.",
+    "answer": {
+      "referenceAnswer": "1) Tách sigma(Luong>20 AND DiaDiem='HaNoi'); 2) Đẩy sigma(Luong>20) xuống NhanVien và sigma(DiaDiem='HaNoi') xuống DuAn; 3) Đẩy pi xuống các nhánh lá (NhanVien giữ MaNV, HoTen; PhanCong giữ MaNV, MaDA; DuAn giữ MaDA, TenDA). Giảm số dòng và số cột trung gian trước khi Join.",
+      "rubric": [
+        "Tách điều kiện chọn AND thành 2 phép chọn đơn.",
+        "Đẩy đúng phép chọn xuống từng bảng lá tương ứng (NhanVien và DuAn).",
+        "Đẩy phép chiếu xuống các nhánh nhưng vẫn giữ lại thuộc tính Join (MaNV, MaDA)."
+      ]
+    },
+    "hints": {
+      "level1": "Áp dụng 4 bước tối ưu Heuristic: tách $\\sigma$, đẩy $\\sigma$, sắp xếp Join, đẩy $\\pi$.",
+      "level2": "Đừng quên giữ `MaNV` và `MaDA` khi đẩy $\\pi$ xuống dưới.",
+      "solution": "1. Tách $\\sigma_{Luong > 20}$ đẩy xuống `NhanVien`, $\\sigma_{DiaDiem='HaNoi'}$ đẩy xuống `DuAn`.\n2. Đẩy phép chiếu xuống: `NhanVien` giữ `(MaNV, HoTen)`, `PhanCong` giữ `(MaNV, MaDA)`, `DuAn` giữ `(MaDA, TenDA)`.\n3. Nhờ lọc sớm số dòng và thu hẹp số cột, kích thước quan hệ trung gian trước phép $\\bowtie$ giảm mạnh, từ đó giảm I/O."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization",
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập cho Self-Check."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-11",
+    "chapterId": "ch5",
+    "topic": "Ước lượng độ chọn lọc",
+    "type": "numeric_answer",
+    "prompt": "Giả sử bảng `SinhVien` có $T = 4.000$ bộ và cột `MaKhoa` có $V(\\text{SinhVien}, \\text{MaKhoa}) = 8$ giá trị phân biệt (phân bố đều). Số bộ ước lượng của $\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien})$ là bao nhiêu?",
+    "answer": {
+      "value": 500,
+      "tolerance": 0,
+      "unit": "bộ"
+    },
+    "hints": {
+      "level1": "Dùng công thức $T(\\sigma_{A=c}(R)) \\approx T(R) / V(R, A)$.",
+      "level2": "$4.000 / 8$.",
+      "solution": "Với giả thiết phân bố đều, $T(\\sigma_{MaKhoa='CNTT'}(\\text{SinhVien})) \\approx \\frac{4.000}{8} = 500$ bộ."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng phép tính."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-12",
+    "chapterId": "ch5",
+    "topic": "Gộp phép chọn và tích Đề-các",
+    "type": "short_answer",
+    "prompt": "Trong tối ưu hóa ĐSQH, tổ hợp phép toán $\\sigma_{R.A = S.B}(R \\times S)$ nên được gộp thành phép toán nào (tên tiếng Anh chuẩn)?",
+    "contentRevision": 2,
+    "answer": {
+      "acceptedAnswers": [
+        "join",
+        "theta join",
+        "theta-join",
+        "equi-join",
+        "equijoin",
+        "equi join",
+        "inner join",
+        "kết nối",
+        "kết nối bằng",
+        "phép kết nối"
+      ],
+      "caseSensitive": false
+    },
+    "hints": {
+      "level1": "Tích Đề-các tạo ra $|R| \\times |S|$ bộ rồi mới lọc, rất tốn kém.",
+      "level2": "Gộp $\\sigma_P(R \\times S)$ thành $R \\bowtie_P S$.",
+      "solution": "$\\sigma_{R.A = S.B}(R \\times S)$ được gộp thành phép **Join (theta-join / kết nối)** $R \\bowtie_{R.A = S.B} S$ để tận dụng thuật toán Hash/Sort-Merge/Index Join."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-13",
+    "chapterId": "ch5",
+    "topic": "Sort-Merge Join",
+    "type": "single_choice",
+    "prompt": "Khi hai bảng $R$ và $S$ **đã được sắp xếp sẵn** theo thuộc tính kết nối $A$ (và không có quá nhiều giá trị trùng lặp), thuật toán Join nào có chi phí I/O thấp nhất (chỉ cần quét mỗi bảng 1 lượt: $B(R) + B(S)$)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Sort-Merge Join"
+      },
+      {
+        "id": "opt-b",
+        "text": "Nested-Loop Join"
+      },
+      {
+        "id": "opt-c",
+        "text": "Cross Product"
+      },
+      {
+        "id": "opt-d",
+        "text": "Random Scan Join"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Giai đoạn Sort đã có sẵn, chỉ cần chạy giai đoạn Merge.",
+      "level2": "Hai con trỏ chạy song song trên hai bảng đã sắp xếp.",
+      "solution": "Khi dữ liệu đã sắp xếp sẵn theo khóa join, **Sort-Merge Join** bỏ qua bước sắp xếp và chỉ cần trộn 1 lượt với chi phí $B(R) + B(S)$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-14",
+    "chapterId": "ch5",
+    "topic": "Yếu tố ước lượng chi phí",
+    "type": "single_choice",
+    "prompt": "Trong hệ quản trị CSDL truyền thống lưu trữ trên đĩa, đại lượng nào thường là **yếu tố chi phối chính** khi bộ tối ưu hóa ước lượng chi phí thực thi truy vấn?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Số lần truy cập khối đĩa (Disk I/O)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Số ký tự trong câu lệnh SQL"
+      },
+      {
+        "id": "opt-c",
+        "text": "Số lượng bình luận (comments) trong truy vấn"
+      },
+      {
+        "id": "opt-d",
+        "text": "Tên của người dùng gửi truy vấn"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Tốc độ đọc/ghi đĩa chậm hơn hàng nghìn lần so với xử lý trong RAM/CPU.",
+      "level2": "Optimizer tối ưu số lượng block I/O.",
+      "solution": "Chi phí **Disk I/O** (số block đọc/ghi từ đĩa) là yếu tố chi phối chính trong mô hình ước lượng chi phí truy vấn của DBMS."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-query-processing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-query-processing"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-15",
+    "chapterId": "ch5",
+    "topic": "Ước lượng độ chọn lọc hội (AND)",
+    "type": "numeric_answer",
+    "prompt": "Giả sử bảng `NhanVien` có $T = 10.000$ bộ, $V(\\text{MaPB}) = 10$ và $V(\\text{GioiTinh}) = 2$ (giả thiết phân bố đều và độc lập). Số bộ ước lượng của $\\sigma_{MaPB='P1' \\land GioiTinh='Nu'}(\\text{NhanVien})$ là bao nhiêu?",
+    "answer": {
+      "value": 500,
+      "tolerance": 0,
+      "unit": "bộ"
+    },
+    "hints": {
+      "level1": "Với giả thiết độc lập, độ chọn lọc của phép hội bằng tích hai độ chọn lọc.",
+      "level2": "$10.000 \\times \\frac{1}{10} \\times \\frac{1}{2}$.",
+      "solution": "$T \\approx 10.000 \\times \\frac{1}{10} \\times \\frac{1}{2} = 500$ bộ."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-16",
+    "chapterId": "ch5",
+    "topic": "Đẩy phép chọn qua phép trừ",
+    "type": "single_choice",
+    "prompt": "Biểu thức $\\sigma_P(R - S)$ có tương đương với $\\sigma_P(R) - \\sigma_P(S)$ (hoặc $\\sigma_P(R) - S$) với mọi thể hiện hợp lệ không?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Có, luôn tương đương ($\\sigma_P$ phân phối qua phép trừ)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Không, phép chọn không phân phối qua phép trừ"
+      },
+      {
+        "id": "opt-c",
+        "text": "Chỉ đúng khi $R$ và $S$ rỗng"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ đúng khi $P$ là hằng số `TRUE`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phép chọn $\\sigma_P$ phân phối qua cả $\\cup$, $\\cap$ và $-$.",
+      "level2": "Một bộ $t \\in R - S$ thỏa $P$ khi và chỉ khi $t$ thỏa $P$ ở $R$ và không nằm trong $S$.",
+      "solution": "Đúng: $\\sigma_P(R - S) \\equiv \\sigma_P(R) - \\sigma_P(S) \\equiv \\sigma_P(R) - S$. Phép chọn phân phối qua phép trừ (khác với phép chiếu $\\pi$)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-17",
+    "chapterId": "ch5",
+    "topic": "Thứ tự Join khi có phép chọn lọc cao",
+    "type": "single_choice",
+    "prompt": "Cho 3 bảng đều có $100.000$ bộ: `KhachHang`, `DonHang`, `ChiTiet`. Với giả thiết điều kiện `KhachHang.MaKH = 'KH01'` chỉ giữ lại $1$ khách hàng và trung bình mỗi khách có $5$ đơn hàng trong `DonHang` (trong khi `DonHang ⋈ ChiTiet` tạo ít nhất $100.000$ bộ), thứ tự Join nào **tối thiểu hóa kích thước bảng trung gian theo tối ưu Heuristic**?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$(\\sigma_{MaKH='KH01'}(\\text{KhachHang}) \\bowtie \\text{DonHang}) \\bowtie \\text{ChiTiet}$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$(\\text{DonHang} \\bowtie \\text{ChiTiet}) \\bowtie \\sigma_{MaKH='KH01'}(\\text{KhachHang})$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Thực hiện $\\text{KhachHang} \\times \\text{DonHang} \\times \\text{ChiTiet}$ rồi mới lọc"
+      },
+      {
+        "id": "opt-d",
+        "text": "Mọi thứ tự đều có chi phí I/O như nhau"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Đẩy phép chọn `MaKH = 'KH01'` xuống `KhachHang` (còn 1 bộ), rồi join với `DonHang` (còn ~5 bộ) trước.",
+      "level2": "Tránh join `DonHang ⋈ ChiTiet` ($\\ge 100.000$ bộ) trước khi lọc theo `KhachHang`.",
+      "solution": "Theo tối ưu Heuristic với giả thiết đã nêu, đẩy lọc xuống `KhachHang` (1 bộ) rồi kết nối $(\\sigma_{MaKH='KH01'}(\\text{KhachHang}) \\bowtie \\text{DonHang}) \\bowtie \\text{ChiTiet}$ tạo bảng trung gian nhỏ nhất (~5 bộ thay vì $\\ge 100.000$ bộ)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-ra-optimization"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-18",
+    "chapterId": "ch5",
+    "topic": "Block Nested-Loop Join với M buffer",
+    "type": "numeric_answer",
+    "prompt": "Cho $B(R) = 100$ block, $B(S) = 500$ block và bộ đệm có $M = 12$ trang (dùng $M - 2 = 10$ trang cho vòng ngoài $R$, $1$ trang cho $S$, $1$ trang xuất). Tổng số block I/O theo công thức $B(R) + \\lceil \\frac{B(R)}{M-2} \\rceil \\cdot B(S)$ là bao nhiêu?",
+    "answer": {
+      "value": 5100,
+      "tolerance": 0,
+      "unit": "block I/O"
+    },
+    "hints": {
+      "level1": "Số lượt quét $S$ bằng $\\lceil 100 / 10 \\rceil = 10$ lượt.",
+      "level2": "$100 + 10 \\times 500$.",
+      "solution": "Số block I/O $= 100 + \\lceil 100 / 10 \\rceil \\times 500 = 100 + 10 \\times 500 = 5.100$ block I/O."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-19",
+    "chapterId": "ch5",
+    "topic": "Index Nested-Loop Join",
+    "type": "single_choice",
+    "prompt": "Khi nào **Index Nested-Loop Join** vượt trội hơn Simple Nested-Loop Join?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Khi bảng ngoài nhỏ và bảng trong đã có chỉ mục trên thuộc tính kết nối"
+      },
+      {
+        "id": "opt-b",
+        "text": "Khi cả hai bảng đều không có chỉ mục nào"
+      },
+      {
+        "id": "opt-c",
+        "text": "Khi thực hiện tích Đề-các không có điều kiện kết nối"
+      },
+      {
+        "id": "opt-d",
+        "text": "Khi bộ nhớ RAM bằng 0"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Vòng trong không cần quét toàn bộ bảng $S$ mà tra cứu thẳng qua chỉ mục.",
+      "level2": "Bảng ngoài $R$ nhỏ và bảng trong $S$ có chỉ mục trên thuộc tính join.",
+      "solution": "Khi bảng ngoài $R$ nhỏ (hoặc đã được lọc nhỏ) và bảng trong $S$ có **chỉ mục trên thuộc tính kết nối**, mỗi bộ của $R$ chỉ tốn vài I/O tra cây B+Tree trên $S$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees",
+      "k-ch5-query-processing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-20",
+    "chapterId": "ch5",
+    "topic": "Giới hạn của Hash Join",
+    "type": "single_choice",
+    "prompt": "Thuật toán **Partition-Hash Join** KHÔNG áp dụng trực tiếp được cho điều kiện kết nối nào sau đây?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Kết nối bất đẳng thức như `R.A < S.B`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Kết nối bằng `R.A = S.B`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Kết nối tự nhiên $R \\bowtie S$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Kết nối trên khóa ngoại bằng khóa chính"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Hàm băm chỉ đưa các giá trị **bằng nhau** vào cùng một bucket.",
+      "level2": "Điều kiện bất đẳng thức (`<`, `>`, `BETWEEN`) không khớp theo bucket.",
+      "solution": "Hash Join chỉ hỗ trợ **equi-join** (`R.A = S.B`), không áp dụng trực tiếp cho non-equi join như `R.A < S.B`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-21",
+    "chapterId": "ch5",
+    "topic": "Cây truy vấn tương đương",
+    "type": "single_choice",
+    "prompt": "Hai cây truy vấn đại số quan hệ được gọi là **tương đương** khi nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Luôn trả về cùng một kết quả trên mọi thể hiện CSDL hợp lệ"
+      },
+      {
+        "id": "opt-b",
+        "text": "Có số lượng nút lá và thứ tự nhánh giống hệt nhau"
+      },
+      {
+        "id": "opt-c",
+        "text": "Có thời gian chạy bằng nhau tuyệt đối"
+      },
+      {
+        "id": "opt-d",
+        "text": "Cùng sử dụng thuật toán Nested-Loop Join"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Hai biểu thức/cây tương đương phải cho cùng một kết quả trên mọi dữ liệu hợp lệ.",
+      "level2": "Không phụ thuộc vào việc chúng có cùng chi phí I/O hay không.",
+      "solution": "Hai cây truy vấn tương đương khi chúng luôn trả về **cùng một tập kết quả** trên mọi thể hiện CSDL hợp lệ (dù chi phí thực thi khác nhau)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-ra-optimization",
+      "k-ch5-query-processing"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-it3090-11",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-ra-optimization"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch5-22",
+    "chapterId": "ch5",
+    "topic": "Ước lượng chi phí Join 3 bảng (Tự luận)",
+    "type": "structured_answer",
+    "prompt": "Cho 3 quan hệ với giả thiết **phân bố đều** và **bao hàm miền giá trị (containment of value sets)** trên các thuộc tính kết nối: $R(A,B)$ có $T(R)=500$, $S(B,C)$ có $T(S)=10.000$, $U(C,D)$ có $T(U)=1.000$; $V(R,B)=V(S,B)=100$ và $V(S,C)=V(U,C)=500$. Hãy tính **số bộ trung gian ước lượng** của $(R \\bowtie S)$ và $(S \\bowtie U)$, từ đó kết luận thứ tự Join nào tạo bảng trung gian ước lượng nhỏ hơn.",
+    "answer": {
+      "referenceAnswer": "Với giả thiết phân bố đều và bao hàm miền giá trị: T(R ⋈ S) ≈ (500 * 10.000) / max(100,100) = 50.000 bộ; T(S ⋈ U) ≈ (10.000 * 1.000) / max(500,500) = 20.000 bộ. Thứ tự R ⋈ (S ⋈ U) tạo bảng trung gian ước lượng nhỏ hơn (20.000 < 50.000).",
+      "rubric": [
+        "Tính đúng T(R ⋈ S) ≈ 50.000 bộ theo công thức ước lượng.",
+        "Tính đúng T(S ⋈ U) ≈ 20.000 bộ theo công thức ước lượng.",
+        "Kết luận R ⋈ (S ⋈ U) tạo bảng trung gian ước lượng nhỏ hơn (không khẳng định tuyệt đối về thời gian chạy vật lý khi chưa có thông tin chỉ mục/bộ đệm)."
+      ]
+    },
+    "hints": {
+      "level1": "Áp dụng $T(X \\bowtie_K Y) \\approx \\frac{T(X)\\cdot T(Y)}{\\max(V(X,K), V(Y,K))}$ dưới giả thiết phân bố đều và bao hàm miền giá trị.",
+      "level2": "So sánh số bộ trung gian ước lượng $50.000$ với $20.000$.",
+      "solution": "- $T(R \\bowtie S) \\approx \\frac{500 \\times 10.000}{100} = 50.000$ bộ.\n- $T(S \\bowtie U) \\approx \\frac{10.000 \\times 1.000}{500} = 20.000$ bộ.\nKết luận: Theo ước lượng kích thước trung gian, **$R \\bowtie (S \\bowtie U)$** tạo bảng trung gian nhỏ hơn ($20.000 < 50.000$ bộ)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch5-join-cost-trees"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH5.",
+      "materialId": "slide-khang-c56",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch5-join-cost-trees"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  }
+]

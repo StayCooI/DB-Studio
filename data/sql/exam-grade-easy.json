@@ -1,0 +1,1521 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-a1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-ddl",
+      "sql-constraints"
+    ],
+    "section": "A.1",
+    "points": 1,
+    "title": "A.1 — Tạo cấu trúc 4 bảng cho CSDL QuanLyDiem",
+    "prompt": "Tạo cấu trúc 4 bảng `HOCPHAN(MAHP, TENHP, SOTINCHI)`, `SINHVIEN(MASV, TENSV, KHOA, EMAIL, NGAYSINH)`, `DIEMHP(MASV, MAHP, LANHOC, DIEM, HOCKY, NAMHOC)` và `DIEMRL(MASV, HOCKY, NAMHOC, DIEM)` kèm khóa chính và khóa ngoại phù hợp.\n\n*Lưu ý môi trường Sandbox*: Trên MySQL Workbench thật bạn cần chạy `CREATE DATABASE QuanLyDiem_<MSSV>; USE QuanLyDiem_<MSSV>;` trước. Tại SQL Lab Sandbox, hệ thống đã cấp sẵn schema cô lập và chặn lệnh `USE`, nên bạn hãy viết trực tiếp các lệnh `CREATE TABLE`.",
+    "datasetId": "quanlydiem-empty",
+    "datasetName": "QuanLyDiem (Schema trống — A.1)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 1 (A.1)\nCREATE TABLE HOCPHAN (\n  MAHP VARCHAR(10) NOT NULL,\n  TENHP VARCHAR(100) NOT NULL,\n  SOTINCHI INT NOT NULL,\n  CONSTRAINT pk_hocphan PRIMARY KEY (MAHP)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n\nCREATE TABLE SINHVIEN (\n  MASV VARCHAR(10) NOT NULL,\n  TENSV VARCHAR(100) NOT NULL,\n  KHOA VARCHAR(20) NOT NULL,\n  EMAIL VARCHAR(120) NULL,\n  NGAYSINH DATE NULL,\n  CONSTRAINT pk_sinhvien PRIMARY KEY (MASV)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n\nCREATE TABLE DIEMHP (\n  MASV VARCHAR(10) NOT NULL,\n  MAHP VARCHAR(10) NOT NULL,\n  LANHOC INT NOT NULL,\n  DIEM DECIMAL(4, 2) NOT NULL,\n  HOCKY INT NOT NULL,\n  NAMHOC VARCHAR(20) NOT NULL,\n  CONSTRAINT pk_diemhp PRIMARY KEY (MASV, MAHP, LANHOC),\n  CONSTRAINT fk_diemhp_sinhvien FOREIGN KEY (MASV) REFERENCES SINHVIEN(MASV),\n  CONSTRAINT fk_diemhp_hocphan FOREIGN KEY (MAHP) REFERENCES HOCPHAN(MAHP)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n\nCREATE TABLE DIEMRL (\n  MASV VARCHAR(10) NOT NULL,\n  HOCKY INT NOT NULL,\n  NAMHOC VARCHAR(20) NOT NULL,\n  DIEM INT NOT NULL,\n  CONSTRAINT pk_diemrl PRIMARY KEY (MASV, HOCKY, NAMHOC),\n  CONSTRAINT fk_diemrl_sinhvien FOREIGN KEY (MASV) REFERENCES SINHVIEN(MASV)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;",
+    "testCaseIds": [
+      "tc-a1-tables-columns",
+      "tc-a1-primary-keys",
+      "tc-a1-foreign-keys"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-a1-r1",
+        "criterion": "Tạo bảng cha HOCPHAN (PK: MAHP) và SINHVIEN (PK: MASV) trước khi tạo bảng con DIEMHP và DIEMRL."
+      },
+      {
+        "id": "ege-a1-r2",
+        "criterion": "Khai báo khóa chính kép đúng: DIEMHP(MASV, MAHP, LANHOC) và DIEMRL(MASV, HOCKY, NAMHOC)."
+      },
+      {
+        "id": "ege-a1-r3",
+        "criterion": "Dùng cú pháp FOREIGN KEY (...) REFERENCES ... tường minh (MySQL InnoDB bỏ qua inline REFERENCES)."
+      },
+      {
+        "id": "ege-a1-r4",
+        "criterion": "Tự kiểm tra sơ đồ quan hệ (ER/Database Diagram): SINHVIEN 1-n DIEMHP, HOCPHAN 1-n DIEMHP, SINHVIEN 1-n DIEMRL (khi thi trên Workbench cần mở Reverse Engineer / EER Diagram)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TABLE_NAME",
+        "PRIMARY_KEY",
+        "FOREIGN_KEYS"
+      ],
+      "rows": [
+        [
+          "HOCPHAN",
+          "MAHP",
+          "—"
+        ],
+        [
+          "SINHVIEN",
+          "MASV",
+          "—"
+        ],
+        [
+          "DIEMHP",
+          "MASV, MAHP, LANHOC",
+          "MASV -> SINHVIEN, MAHP -> HOCPHAN"
+        ],
+        [
+          "DIEMRL",
+          "MASV, HOCKY, NAMHOC",
+          "MASV -> SINHVIEN"
+        ]
+      ],
+      "note": "Cấu trúc 4 bảng kỳ vọng sau khi thực thi DDL thành công trên MySQL 8.4."
+    },
+    "schema": [],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "A.1",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Xác định thứ tự tạo bảng: bảng độc lập (HOCPHAN, SINHVIEN) tạo trước, bảng có khóa ngoại (DIEMHP, DIEMRL) tạo sau.",
+      "level2": "Một sinh viên có thể học lại một học phần nhiều lần nên khóa chính của DIEMHP phải gồm cả 3 cột `(MASV, MAHP, LANHOC)`.",
+      "solution": "Tạo 4 bảng với `PRIMARY KEY` và `FOREIGN KEY (...) REFERENCES ...` tường minh trong MySQL 8.4. Lưu ý ở phòng thi dùng MySQL Workbench cần thêm `CREATE DATABASE QuanLyDiem_<MSSV>; USE QuanLyDiem_<MSSV>;` ở đầu file."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng trên MySQL 8.4.11 sandbox trống (quanlydiem-empty)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thiết kế lược đồ QuanLyDiem với hai bảng cha và hai bảng phụ thuộc.",
+      "patternIds": [
+        "create-table",
+        "table-constraints",
+        "mysql-data-types"
+      ],
+      "stepByStep": [
+        "Tạo HOCPHAN với MAHP làm khóa chính và SINHVIEN với MASV làm khóa chính; chọn kiểu dữ liệu theo đề.",
+        "Tạo DIEMHP sau hai bảng cha; đặt khóa chính ghép (MASV, MAHP, LANHOC), rồi tham chiếu SINHVIEN và HOCPHAN.",
+        "Tạo DIEMRL với khóa chính ghép (MASV, HOCKY, NAMHOC) và FK tới SINHVIEN; chạy theo thứ tự cha trước con."
+      ],
+      "commonMistakes": [
+        "FK và cột được tham chiếu phải cùng kiểu/độ dài phù hợp.",
+        "Tạo DIEMHP hoặc DIEMRL trước SINHVIEN sẽ làm FK thất bại."
+      ],
+      "lookupKeywords": [
+        "CREATE TABLE QuanLyDiem",
+        "composite primary key",
+        "foreign key order"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-a2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-dml"
+    ],
+    "section": "A.2",
+    "points": 1,
+    "title": "A.2 — Nhập dữ liệu mẫu vào 4 bảng",
+    "prompt": "Nhập dữ liệu vào 4 bảng `HOCPHAN`, `SINHVIEN`, `DIEMHP`, `DIEMRL`, mỗi bảng ít nhất 1 bản ghi (đề thi cung cấp 8 học phần, 9 sinh viên, 6 bản ghi `DIEMHP` và 6 bản ghi `DIEMRL` ở trang 2).",
+    "datasetId": "quanlydiem-schema-only",
+    "datasetName": "QuanLyDiem (Chưa có dữ liệu — A.2)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 2 (A.2)\nINSERT INTO HOCPHAN (MAHP, TENHP, SOTINCHI) VALUES\n  ('HP001', 'Đại số', 3),\n  ('HP002', 'Giải tích 1', 3),\n  ('HP003', 'Giải tích 2', 2),\n  ('HP004', 'Mạng máy tính', 4),\n  ('HP005', 'Kinh tế học', 1),\n  ('HP006', 'Tiếng Anh', 2),\n  ('HP007', 'An toàn thông tin', 3),\n  ('HP008', 'Khai phá dữ liệu', 2);\n\nINSERT INTO SINHVIEN (MASV, TENSV, KHOA, EMAIL, NGAYSINH) VALUES\n  ('SV001', 'Nguyễn Thị Linh', 'K64', 'linhNguyeN@gmail.com', '2001-03-15'),\n  ('SV002', 'Lê Thị Hạnh', 'K63', 'hanh2000@gmail.com', '2000-05-05'),\n  ('SV003', 'Hồ Quang Vinh', 'K60', 'vinh.hoquang@gmail.com', '1998-07-10'),\n  ('SV004', 'Vũ Thị Ngọc', 'K61', 'ngoc.vuthi99@yahoo.com', '1999-05-22'),\n  ('SV005', 'Phạm Thị Lan', 'K68', 'lan.phamthi@gmail.com', '2005-02-09'),\n  ('SV006', 'Nguyễn Hữu Tài', 'K66', 'tai.nguyenhuu@gmail.com', '2002-08-19'),\n  ('SV007', 'Ngô Đức Mạnh', 'K60', 'Manhngo@gmail.com', '1997-07-16'),\n  ('SV008', 'Hoàng Thị Tuyết', 'K62', 'tuyet.hoang@gmail.com', '1999-12-05'),\n  ('SV009', 'Trần Thị Nhung', 'K67', 'tranthinhung@gmail.com', '2004-01-03');\n\nINSERT INTO DIEMHP (MASV, MAHP, LANHOC, DIEM, HOCKY, NAMHOC) VALUES\n  ('SV006', 'HP001', 1, 3.0, 1, '2023-2024'),\n  ('SV001', 'HP003', 1, 6.5, 2, '2023-2024'),\n  ('SV003', 'HP005', 1, 9.0, 2, '2023-2024'),\n  ('SV001', 'HP007', 1, 7.0, 1, '2024-2025'),\n  ('SV005', 'HP008', 1, 8.5, 1, '2024-2025'),\n  ('SV006', 'HP001', 2, 7.0, 2, '2024-2025');\n\nINSERT INTO DIEMRL (MASV, HOCKY, NAMHOC, DIEM) VALUES\n  ('SV001', 1, '2023-2024', 80),\n  ('SV002', 2, '2023-2024', 30),\n  ('SV003', 2, '2023-2024', 40),\n  ('SV004', 1, '2024-2025', 80),\n  ('SV005', 1, '2024-2025', 90),\n  ('SV006', 2, '2024-2025', 60);",
+    "testCaseIds": [
+      "tc-a2-integrity",
+      "tc-a2-min-rows"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-a2-r1",
+        "criterion": "INSERT bảng cha (HOCPHAN, SINHVIEN) trước khi INSERT bảng con (DIEMHP, DIEMRL)."
+      },
+      {
+        "id": "ege-a2-r2",
+        "criterion": "Định dạng ngày sinh chuẩn MySQL `YYYY-MM-DD` (ví dụ `'2001-03-15'`)."
+      },
+      {
+        "id": "ege-a2-r3",
+        "criterion": "Mỗi bảng có ít nhất 1 bản ghi (hoặc đủ 8 / 9 / 6 / 6 bản ghi theo trang 2 đề thi)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "Bang",
+        "SoBanGhiGoc"
+      ],
+      "rows": [
+        [
+          "HOCPHAN",
+          8
+        ],
+        [
+          "SINHVIEN",
+          9
+        ],
+        [
+          "DIEMHP",
+          6
+        ],
+        [
+          "DIEMRL",
+          6
+        ]
+      ],
+      "note": "Số dòng dữ liệu mẫu gốc trong đề Exam_Grade_easy.pdf trang 2."
+    },
+    "schema": [
+      {
+        "name": "HOCPHAN",
+        "description": "Danh sách học phần",
+        "columns": [
+          {
+            "name": "MAHP",
+            "type": "VARCHAR(10)",
+            "key": "PK"
+          },
+          {
+            "name": "TENHP",
+            "type": "VARCHAR(100)"
+          },
+          {
+            "name": "SOTINCHI",
+            "type": "INT"
+          }
+        ],
+        "sampleRows": [
+          {
+            "MAHP": "HP001",
+            "TENHP": "Đại số",
+            "SOTINCHI": 3
+          },
+          {
+            "MAHP": "HP002",
+            "TENHP": "Giải tích 1",
+            "SOTINCHI": 3
+          },
+          {
+            "MAHP": "HP003",
+            "TENHP": "Giải tích 2",
+            "SOTINCHI": 2
+          },
+          {
+            "MAHP": "HP004",
+            "TENHP": "Mạng máy tính",
+            "SOTINCHI": 4
+          },
+          {
+            "MAHP": "HP005",
+            "TENHP": "Kinh tế học",
+            "SOTINCHI": 1
+          },
+          {
+            "MAHP": "HP006",
+            "TENHP": "Tiếng Anh",
+            "SOTINCHI": 2
+          },
+          {
+            "MAHP": "HP007",
+            "TENHP": "An toàn thông tin",
+            "SOTINCHI": 3
+          },
+          {
+            "MAHP": "HP008",
+            "TENHP": "Khai phá dữ liệu",
+            "SOTINCHI": 2
+          }
+        ]
+      },
+      {
+        "name": "SINHVIEN",
+        "description": "Danh sách sinh viên",
+        "columns": [
+          {
+            "name": "MASV",
+            "type": "VARCHAR(10)",
+            "key": "PK"
+          },
+          {
+            "name": "TENSV",
+            "type": "VARCHAR(100)"
+          },
+          {
+            "name": "KHOA",
+            "type": "VARCHAR(20)"
+          },
+          {
+            "name": "EMAIL",
+            "type": "VARCHAR(120)",
+            "nullable": true
+          },
+          {
+            "name": "NGAYSINH",
+            "type": "DATE",
+            "nullable": true
+          }
+        ],
+        "sampleRows": [
+          {
+            "MASV": "SV001",
+            "TENSV": "Nguyễn Thị Linh",
+            "KHOA": "K64",
+            "EMAIL": "linhNguyeN@gmail.com",
+            "NGAYSINH": "2001-03-15"
+          },
+          {
+            "MASV": "SV002",
+            "TENSV": "Lê Thị Hạnh",
+            "KHOA": "K63",
+            "EMAIL": "hanh2000@gmail.com",
+            "NGAYSINH": "2000-05-05"
+          },
+          {
+            "MASV": "SV003",
+            "TENSV": "Hồ Quang Vinh",
+            "KHOA": "K60",
+            "EMAIL": "vinh.hoquang@gmail.com",
+            "NGAYSINH": "1998-07-10"
+          },
+          {
+            "MASV": "SV004",
+            "TENSV": "Vũ Thị Ngọc",
+            "KHOA": "K61",
+            "EMAIL": "ngoc.vuthi99@yahoo.com",
+            "NGAYSINH": "1999-05-22"
+          },
+          {
+            "MASV": "SV005",
+            "TENSV": "Phạm Thị Lan",
+            "KHOA": "K68",
+            "EMAIL": "lan.phamthi@gmail.com",
+            "NGAYSINH": "2005-02-09"
+          },
+          {
+            "MASV": "SV006",
+            "TENSV": "Nguyễn Hữu Tài",
+            "KHOA": "K66",
+            "EMAIL": "tai.nguyenhuu@gmail.com",
+            "NGAYSINH": "2002-08-19"
+          },
+          {
+            "MASV": "SV007",
+            "TENSV": "Ngô Đức Mạnh",
+            "KHOA": "K60",
+            "EMAIL": "Manhngo@gmail.com",
+            "NGAYSINH": "1997-07-16"
+          },
+          {
+            "MASV": "SV008",
+            "TENSV": "Hoàng Thị Tuyết",
+            "KHOA": "K62",
+            "EMAIL": "tuyet.hoang@gmail.com",
+            "NGAYSINH": "1999-12-05"
+          },
+          {
+            "MASV": "SV009",
+            "TENSV": "Trần Thị Nhung",
+            "KHOA": "K67",
+            "EMAIL": "tranthinhung@gmail.com",
+            "NGAYSINH": "2004-01-03"
+          }
+        ]
+      },
+      {
+        "name": "DIEMHP",
+        "description": "Kết quả học phần theo từng lần học",
+        "columns": [
+          {
+            "name": "MASV",
+            "type": "VARCHAR(10)",
+            "key": "PK",
+            "references": "SINHVIEN.MASV"
+          },
+          {
+            "name": "MAHP",
+            "type": "VARCHAR(10)",
+            "key": "PK",
+            "references": "HOCPHAN.MAHP"
+          },
+          {
+            "name": "LANHOC",
+            "type": "INT",
+            "key": "PK"
+          },
+          {
+            "name": "DIEM",
+            "type": "DECIMAL(4,2)"
+          },
+          {
+            "name": "HOCKY",
+            "type": "INT"
+          },
+          {
+            "name": "NAMHOC",
+            "type": "VARCHAR(20)"
+          }
+        ],
+        "sampleRows": [
+          {
+            "MASV": "SV006",
+            "MAHP": "HP001",
+            "LANHOC": 1,
+            "DIEM": 3.0,
+            "HOCKY": 1,
+            "NAMHOC": "2023-2024"
+          },
+          {
+            "MASV": "SV001",
+            "MAHP": "HP003",
+            "LANHOC": 1,
+            "DIEM": 6.5,
+            "HOCKY": 2,
+            "NAMHOC": "2023-2024"
+          },
+          {
+            "MASV": "SV003",
+            "MAHP": "HP005",
+            "LANHOC": 1,
+            "DIEM": 9.0,
+            "HOCKY": 2,
+            "NAMHOC": "2023-2024"
+          },
+          {
+            "MASV": "SV001",
+            "MAHP": "HP007",
+            "LANHOC": 1,
+            "DIEM": 7.0,
+            "HOCKY": 1,
+            "NAMHOC": "2024-2025"
+          },
+          {
+            "MASV": "SV005",
+            "MAHP": "HP008",
+            "LANHOC": 1,
+            "DIEM": 8.5,
+            "HOCKY": 1,
+            "NAMHOC": "2024-2025"
+          },
+          {
+            "MASV": "SV006",
+            "MAHP": "HP001",
+            "LANHOC": 2,
+            "DIEM": 7.0,
+            "HOCKY": 2,
+            "NAMHOC": "2024-2025"
+          }
+        ]
+      },
+      {
+        "name": "DIEMRL",
+        "description": "Điểm rèn luyện theo học kỳ và năm học",
+        "columns": [
+          {
+            "name": "MASV",
+            "type": "VARCHAR(10)",
+            "key": "PK",
+            "references": "SINHVIEN.MASV"
+          },
+          {
+            "name": "HOCKY",
+            "type": "INT",
+            "key": "PK"
+          },
+          {
+            "name": "NAMHOC",
+            "type": "VARCHAR(20)",
+            "key": "PK"
+          },
+          {
+            "name": "DIEM",
+            "type": "INT"
+          }
+        ],
+        "sampleRows": [
+          {
+            "MASV": "SV001",
+            "HOCKY": 1,
+            "NAMHOC": "2023-2024",
+            "DIEM": 80
+          },
+          {
+            "MASV": "SV002",
+            "HOCKY": 2,
+            "NAMHOC": "2023-2024",
+            "DIEM": 30
+          },
+          {
+            "MASV": "SV003",
+            "HOCKY": 2,
+            "NAMHOC": "2023-2024",
+            "DIEM": 40
+          },
+          {
+            "MASV": "SV004",
+            "HOCKY": 1,
+            "NAMHOC": "2024-2025",
+            "DIEM": 80
+          },
+          {
+            "MASV": "SV005",
+            "HOCKY": 1,
+            "NAMHOC": "2024-2025",
+            "DIEM": 90
+          },
+          {
+            "MASV": "SV006",
+            "HOCKY": 2,
+            "NAMHOC": "2024-2025",
+            "DIEM": 60
+          }
+        ]
+      }
+    ],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "A.2",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Cần chèn dữ liệu vào `HOCPHAN` và `SINHVIEN` trước để thỏa mãn khóa ngoại khi chèn vào `DIEMHP` và `DIEMRL`.",
+      "level2": "Trong MySQL dùng nháy đơn `'...'` cho chuỗi UTF-8 (không cần tiền tố `N'...'` của SQL Server) và ngày `YYYY-MM-DD`.",
+      "solution": "Dùng 4 câu lệnh `INSERT INTO ... VALUES ...` theo đúng thứ tự bảng cha trước, bảng con sau."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng trên MySQL 8.4.11 sandbox (quanlydiem-schema-only)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nạp dữ liệu mẫu vào bốn bảng theo thứ tự phụ thuộc khóa ngoại.",
+      "patternIds": [
+        "insert-into",
+        "table-constraints"
+      ],
+      "stepByStep": [
+        "Đọc từng bộ dữ liệu đề cho: học phần vào HOCPHAN, sinh viên vào SINHVIEN.",
+        "Nạp các dòng DIEMHP và DIEMRL sau khi MASV và MAHP đã tồn tại.",
+        "Ghi rõ danh sách cột cho mỗi INSERT; kiểm tra chuỗi ngày, số và số lượng dòng theo đề."
+      ],
+      "commonMistakes": [
+        "Thiếu bản ghi cha gây lỗi FK dù dòng con đúng định dạng.",
+        "Lệch thứ tự cột với VALUES có thể nạp nhầm dữ liệu; không dựa vào thứ tự ngầm."
+      ],
+      "lookupKeywords": [
+        "INSERT INTO multiple rows",
+        "foreign key insert order",
+        "QuanLyDiem seed data"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-ddl",
+      "sql-constraints"
+    ],
+    "section": "B.1",
+    "points": 1,
+    "title": "B.1 — Thêm ràng buộc CHECK cho DIEMRL (0 đến 100)",
+    "prompt": "Thêm ràng buộc cho bảng `DIEMRL` để đảm bảo `DIEM` chỉ có thể nhận giá trị từ `0` đến `100`.",
+    "datasetId": "quanlydiem-seeded-no-check",
+    "datasetName": "QuanLyDiem (Chưa có CHECK DIEMRL — B.1)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 3 (B.1)\nALTER TABLE DIEMRL\nADD CONSTRAINT chk_diemrl_diem CHECK (DIEM BETWEEN 0 AND 100);",
+    "testCaseIds": [
+      "tc-b1-metadata",
+      "tc-b1-boundary-valid",
+      "tc-b1-boundary-invalid"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-b1-r1",
+        "criterion": "Sử dụng `ALTER TABLE DIEMRL ADD CONSTRAINT ... CHECK (...)`."
+      },
+      {
+        "id": "ege-b1-r2",
+        "criterion": "Điều kiện bao gồm cả hai đầu mút 0 và 100 (`DIEM >= 0 AND DIEM <= 100` hoặc `DIEM BETWEEN 0 AND 100`)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "CONSTRAINT_NAME",
+        "CHECK_CLAUSE"
+      ],
+      "rows": [
+        [
+          "chk_diemrl_diem",
+          "(`DIEM` between 0 and 100)"
+        ]
+      ],
+      "note": "Ràng buộc CHECK được ghi nhận trong INFORMATION_SCHEMA.CHECK_CONSTRAINTS (MySQL 8.0.16+ thực thi đầy đủ)."
+    },
+    "schema": [
+      {
+        "name": "DIEMRL",
+        "description": "Bảng điểm rèn luyện (chưa có CHECK trên DIEM)",
+        "columns": [
+          {
+            "name": "MASV",
+            "type": "VARCHAR(10)",
+            "key": "PK",
+            "references": "SINHVIEN.MASV"
+          },
+          {
+            "name": "HOCKY",
+            "type": "INT",
+            "key": "PK"
+          },
+          {
+            "name": "NAMHOC",
+            "type": "VARCHAR(20)",
+            "key": "PK"
+          },
+          {
+            "name": "DIEM",
+            "type": "INT"
+          }
+        ],
+        "sampleRows": [
+          {
+            "MASV": "SV001",
+            "HOCKY": 1,
+            "NAMHOC": "2023-2024",
+            "DIEM": 80
+          },
+          {
+            "MASV": "SV002",
+            "HOCKY": 2,
+            "NAMHOC": "2023-2024",
+            "DIEM": 30
+          }
+        ]
+      }
+    ],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.1",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `ALTER TABLE DIEMRL ADD CONSTRAINT ...` để bổ sung ràng buộc `CHECK`.",
+      "level2": "Cú pháp MySQL 8.4: `ALTER TABLE DIEMRL ADD CONSTRAINT chk_diemrl_diem CHECK (DIEM BETWEEN 0 AND 100);`.",
+      "solution": "Thực thi `ALTER TABLE DIEMRL ADD CONSTRAINT chk_diemrl_diem CHECK (DIEM BETWEEN 0 AND 100);`. Có thể kiểm tra lại bằng cách thử `INSERT` giá trị `101` hoặc `-1` (MySQL 8.4 sẽ báo lỗi `3819`)."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng trên MySQL 8.4.11 sandbox (quanlydiem-seeded-no-check)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thêm ràng buộc miền cho điểm rèn luyện trong DIEMRL.",
+      "patternIds": [
+        "check-constraint",
+        "alter-table"
+      ],
+      "stepByStep": [
+        "Xác nhận cột DIEM là điểm rèn luyện dạng số trong DIEMRL.",
+        "Thêm CHECK với điều kiện DIEM >= 0 AND DIEM <= 100 (hai biên được chấp nhận).",
+        "Có thể kiểm tra bằng một giá trị biên hợp lệ và ngoài miền; không cập nhật dữ liệu đề."
+      ],
+      "commonMistakes": [
+        "BETWEEN bao gồm cả 0 và 100; dùng > hoặc < sẽ loại nhầm biên.",
+        "CHECK trả UNKNOWN với NULL; nếu phải bắt buộc có điểm thì cần NOT NULL riêng."
+      ],
+      "lookupKeywords": [
+        "ALTER TABLE ADD CHECK",
+        "CHECK boundary",
+        "NULL CHECK MySQL"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-aggregation"
+    ],
+    "section": "B.2",
+    "points": 1,
+    "title": "B.2 — Thống kê tổng số sinh viên đã học của các học phần",
+    "prompt": "Thống kê tổng số sinh viên đã học của các học phần (`MAHP`, `TENHP`, `SOTINCHI`, `Số sinh viên đã học`). Nếu một sinh viên học lại nhiều lần cùng một học phần, chỉ tính 1 lần duy nhất.",
+    "datasetId": "quanlydiem-full",
+    "datasetName": "QuanLyDiem (Đầy đủ — B.2–B.8)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 4 (B.2)\nSELECT h.MAHP, h.TENHP, h.SOTINCHI, COUNT(DISTINCT d.MASV) AS `Số sinh viên đã học`\nFROM HOCPHAN h\nLEFT JOIN DIEMHP d ON d.MAHP = h.MAHP\nGROUP BY h.MAHP, h.TENHP, h.SOTINCHI\nORDER BY h.MAHP ASC;",
+    "testCaseIds": [
+      "tc-quanlydiem-full",
+      "tc-quanlydiem-edge-v1",
+      "tc-quanlydiem-tie-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-b2-r1",
+        "criterion": "Dùng `LEFT JOIN` từ `HOCPHAN` sang `DIEMHP` để không bỏ sót học phần có 0 sinh viên học."
+      },
+      {
+        "id": "ege-b2-r2",
+        "criterion": "Dùng `COUNT(DISTINCT d.MASV)` để không đếm trùng sinh viên học lại nhiều lần (ví dụ SV006 học HP001 2 lần)."
+      },
+      {
+        "id": "ege-b2-r3",
+        "criterion": "Đưa đủ `h.MAHP, h.TENHP, h.SOTINCHI` vào `GROUP BY` (tuân thủ `ONLY_FULL_GROUP_BY` của MySQL 8.4) và dùng backtick `` `...` `` thay cho `[...]` của SQL Server."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MAHP",
+        "TENHP",
+        "SOTINCHI",
+        "Số sinh viên đã học"
+      ],
+      "rows": [
+        [
+          "HP001",
+          "Đại số",
+          3,
+          1
+        ],
+        [
+          "HP002",
+          "Giải tích 1",
+          3,
+          0
+        ],
+        [
+          "HP003",
+          "Giải tích 2",
+          2,
+          1
+        ],
+        [
+          "HP004",
+          "Mạng máy tính",
+          4,
+          0
+        ],
+        [
+          "HP005",
+          "Kinh tế học",
+          1,
+          1
+        ],
+        [
+          "HP006",
+          "Tiếng Anh",
+          2,
+          0
+        ],
+        [
+          "HP007",
+          "An toàn thông tin",
+          3,
+          1
+        ],
+        [
+          "HP008",
+          "Khai phá dữ liệu",
+          2,
+          1
+        ]
+      ],
+      "note": "Kết quả thực tế trên dữ liệu gốc QuanLyDiem (HP001 có SV006 học 2 lần nên chỉ tính 1)."
+    },
+    "schema": [
+      {
+        "name": "HOCPHAN",
+        "description": "Danh sách học phần",
+        "columns": [
+          {
+            "name": "MAHP",
+            "type": "VARCHAR(10)",
+            "key": "PK"
+          },
+          {
+            "name": "TENHP",
+            "type": "VARCHAR(100)"
+          },
+          {
+            "name": "SOTINCHI",
+            "type": "INT"
+          }
+        ],
+        "sampleRows": []
+      },
+      {
+        "name": "DIEMHP",
+        "description": "Kết quả học phần",
+        "columns": [
+          {
+            "name": "MASV",
+            "type": "VARCHAR(10)",
+            "key": "PK",
+            "references": "SINHVIEN.MASV"
+          },
+          {
+            "name": "MAHP",
+            "type": "VARCHAR(10)",
+            "key": "PK",
+            "references": "HOCPHAN.MAHP"
+          },
+          {
+            "name": "LANHOC",
+            "type": "INT",
+            "key": "PK"
+          },
+          {
+            "name": "DIEM",
+            "type": "DECIMAL(4,2)"
+          },
+          {
+            "name": "HOCKY",
+            "type": "INT"
+          },
+          {
+            "name": "NAMHOC",
+            "type": "VARCHAR(20)"
+          }
+        ],
+        "sampleRows": []
+      }
+    ],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.2",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nối `HOCPHAN` với `DIEMHP` bằng `LEFT JOIN` để giữ cả học phần chưa có ai học.",
+      "level2": "Dùng `COUNT(DISTINCT d.MASV)` thay vì `COUNT(*)` để loại bỏ số lần học lại; dùng `` `Số sinh viên đã học` `` (backtick) trong MySQL.",
+      "solution": "SELECT h.MAHP, h.TENHP, h.SOTINCHI, COUNT(DISTINCT d.MASV) AS `Số sinh viên đã học` FROM HOCPHAN h LEFT JOIN DIEMHP d ON d.MAHP = h.MAHP GROUP BY h.MAHP, h.TENHP, h.SOTINCHI;"
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng trên MySQL 8.4.11 sandbox (quanlydiem-full)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm sinh viên riêng biệt đã học từng học phần, kể cả học phần chưa có lượt học.",
+      "patternIds": [
+        "left-join-null",
+        "distinct",
+        "aggregate-functions",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Dùng HOCPHAN làm bảng gốc để học phần chưa có kết quả vẫn xuất hiện.",
+        "LEFT JOIN DIEMHP theo MAHP; tính COUNT(DISTINCT MASV) để một sinh viên học lại chỉ tính một lần.",
+        "Nhóm theo MAHP, TENHP, SOTINCHI; trả đúng các cột yêu cầu."
+      ],
+      "commonMistakes": [
+        "COUNT(*) trên LEFT JOIN sẽ đếm thành một dòng cho học phần rỗng; đếm cột MASV hoặc COUNT DISTINCT.",
+        "COUNT(MASV) không DISTINCT tính lặp sinh viên học lại nhiều lần."
+      ],
+      "lookupKeywords": [
+        "COUNT DISTINCT",
+        "LEFT JOIN zero count",
+        "GROUP BY course"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-join",
+      "sql-aggregation"
+    ],
+    "section": "B.3",
+    "points": 1,
+    "title": "B.3 — Thống kê số học phần đã học của mỗi sinh viên",
+    "prompt": "Thống kê số học phần đã học của mỗi sinh viên (`MASV`, `TENSV`, `Số học phần`). Nếu một sinh viên học lại nhiều lần cùng một học phần, chỉ tính 1 lần duy nhất.",
+    "datasetId": "quanlydiem-full",
+    "datasetName": "QuanLyDiem (Đầy đủ — B.2–B.8)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 5 (B.3)\nSELECT s.MASV, s.TENSV, COUNT(DISTINCT d.MAHP) AS `Số học phần`\nFROM SINHVIEN s\nLEFT JOIN DIEMHP d ON d.MASV = s.MASV\nGROUP BY s.MASV, s.TENSV\nORDER BY s.MASV ASC;",
+    "testCaseIds": [
+      "tc-quanlydiem-full",
+      "tc-quanlydiem-edge-v1",
+      "tc-quanlydiem-tie-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-b3-r1",
+        "criterion": "Dùng `LEFT JOIN` từ `SINHVIEN` sang `DIEMHP` để liệt kê đủ cả 9 sinh viên (kể cả sinh viên có 0 học phần)."
+      },
+      {
+        "id": "ege-b3-r2",
+        "criterion": "Dùng `COUNT(DISTINCT d.MAHP)` để không đếm trùng khi sinh viên học lại một học phần nhiều lần."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MASV",
+        "TENSV",
+        "Số học phần"
+      ],
+      "rows": [
+        [
+          "SV001",
+          "Nguyễn Thị Linh",
+          2
+        ],
+        [
+          "SV002",
+          "Lê Thị Hạnh",
+          0
+        ],
+        [
+          "SV003",
+          "Hồ Quang Vinh",
+          1
+        ],
+        [
+          "SV004",
+          "Vũ Thị Ngọc",
+          0
+        ],
+        [
+          "SV005",
+          "Phạm Thị Lan",
+          1
+        ],
+        [
+          "SV006",
+          "Nguyễn Hữu Tài",
+          1
+        ],
+        [
+          "SV007",
+          "Ngô Đức Mạnh",
+          0
+        ],
+        [
+          "SV008",
+          "Hoàng Thị Tuyết",
+          0
+        ],
+        [
+          "SV009",
+          "Trần Thị Nhung",
+          0
+        ]
+      ],
+      "note": "Kết quả thực tế trên dữ liệu gốc QuanLyDiem (SV006 học HP001 2 lần nhưng tính 1 học phần)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.3",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tương tự B.2 nhưng chiều gom nhóm theo `SINHVIEN` (`MASV`, `TENSV`).",
+      "level2": "Dùng `LEFT JOIN DIEMHP` và `COUNT(DISTINCT d.MAHP)`.",
+      "solution": "SELECT s.MASV, s.TENSV, COUNT(DISTINCT d.MAHP) AS `Số học phần` FROM SINHVIEN s LEFT JOIN DIEMHP d ON d.MASV = s.MASV GROUP BY s.MASV, s.TENSV;"
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng trên MySQL 8.4.11 sandbox (quanlydiem-full)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm số học phần khác nhau mỗi sinh viên từng học.",
+      "patternIds": [
+        "left-join-null",
+        "distinct",
+        "aggregate-functions",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Bắt đầu từ SINHVIEN để vẫn giữ sinh viên chưa có điểm nếu đề muốn thống kê toàn bộ.",
+        "LEFT JOIN DIEMHP bằng MASV; đếm DISTINCT MAHP thay vì số dòng học.",
+        "Nhóm theo MASV và TENSV, trả số học phần."
+      ],
+      "commonMistakes": [
+        "Đếm LANHOC hoặc COUNT(*) sẽ tính học lại thành môn mới.",
+        "INNER JOIN làm biến mất sinh viên chưa học; dùng LEFT JOIN nếu cần số 0."
+      ],
+      "lookupKeywords": [
+        "COUNT DISTINCT MAHP",
+        "LEFT JOIN student courses",
+        "GROUP BY"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-subquery"
+    ],
+    "section": "B.4",
+    "points": 1,
+    "title": "B.4 — Liệt kê các học phần chưa có sinh viên nào học",
+    "prompt": "Liệt kê các học phần (`MAHP`, `TENHP`) chưa có sinh viên nào học.",
+    "datasetId": "quanlydiem-full",
+    "datasetName": "QuanLyDiem (Đầy đủ — B.2–B.8)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 6 (B.4)\nSELECT h.MAHP, h.TENHP\nFROM HOCPHAN h\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM DIEMHP d\n  WHERE d.MAHP = h.MAHP\n)\nORDER BY h.MAHP ASC;",
+    "testCaseIds": [
+      "tc-quanlydiem-full",
+      "tc-quanlydiem-edge-v1",
+      "tc-quanlydiem-tie-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-b4-r1",
+        "criterion": "Trả về đúng 2 cột `MAHP`, `TENHP`."
+      },
+      {
+        "id": "ege-b4-r2",
+        "criterion": "Dùng `NOT EXISTS`, `LEFT JOIN ... WHERE d.MAHP IS NULL`, hoặc `NOT IN` (cẩn trọng NULL)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MAHP",
+        "TENHP"
+      ],
+      "rows": [
+        [
+          "HP002",
+          "Giải tích 1"
+        ],
+        [
+          "HP004",
+          "Mạng máy tính"
+        ],
+        [
+          "HP006",
+          "Tiếng Anh"
+        ]
+      ],
+      "note": "Kết quả thực tế trên dữ liệu gốc QuanLyDiem (3 học phần chưa có bản ghi nào trong DIEMHP)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.4",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tìm các dòng trong `HOCPHAN` mà `MAHP` không xuất hiện trong `DIEMHP`.",
+      "level2": "Ưu tiên dùng `NOT EXISTS (SELECT 1 FROM DIEMHP d WHERE d.MAHP = h.MAHP)` hoặc `LEFT JOIN ... WHERE d.MAHP IS NULL`.",
+      "solution": "SELECT h.MAHP, h.TENHP FROM HOCPHAN h WHERE NOT EXISTS (SELECT 1 FROM DIEMHP d WHERE d.MAHP = h.MAHP);"
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng trên MySQL 8.4.11 sandbox (quanlydiem-full)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm học phần không có dòng đăng ký/điểm tương ứng.",
+      "patternIds": [
+        "left-join-null",
+        "not-exists"
+      ],
+      "stepByStep": [
+        "Đối tượng cần giữ là HOCPHAN, dữ liệu quan hệ nằm ở DIEMHP.",
+        "Dùng NOT EXISTS theo MAHP, hoặc LEFT JOIN rồi lọc DIEMHP.MAHP IS NULL.",
+        "Chỉ xuất MAHP, TENHP; không nhầm “chưa học” với điểm NULL của một lượt học."
+      ],
+      "commonMistakes": [
+        "Đặt điều kiện IS NULL lên HOCPHAN.MAHP (khóa chính) sẽ không bao giờ khớp.",
+        "Điều kiện lọc bảng phải được đặt đúng để LEFT JOIN không bị biến thành INNER JOIN."
+      ],
+      "lookupKeywords": [
+        "NOT EXISTS",
+        "LEFT JOIN IS NULL",
+        "anti join"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-aggregation",
+      "sql-top-n"
+    ],
+    "section": "B.5",
+    "points": 1,
+    "title": "B.5 — Tìm học phần có nhiều sinh viên đã học nhất (kể cả đồng hạng)",
+    "prompt": "Tìm học phần (`MAHP`, `TENHP`, `Số sinh viên`) có nhiều sinh viên đã học nhất. Nếu một sinh viên học lại nhiều lần, chỉ tính 1 lần duy nhất.\n\n*Chú ý trường hợp đồng hạng*: Không dùng `LIMIT 1` vì sẽ bỏ sót các học phần cùng đạt số sinh viên cao nhất.",
+    "datasetId": "quanlydiem-full",
+    "datasetName": "QuanLyDiem (Đầy đủ — B.2–B.8)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 7 (B.5)\nSELECT h.MAHP, h.TENHP, COUNT(DISTINCT d.MASV) AS `Số sinh viên`\nFROM HOCPHAN h\nJOIN DIEMHP d ON d.MAHP = h.MAHP\nGROUP BY h.MAHP, h.TENHP\nHAVING COUNT(DISTINCT d.MASV) >= ALL (\n  SELECT COUNT(DISTINCT d2.MASV)\n  FROM DIEMHP d2\n  GROUP BY d2.MAHP\n)\nORDER BY h.MAHP ASC;",
+    "testCaseIds": [
+      "tc-quanlydiem-full",
+      "tc-quanlydiem-edge-v1",
+      "tc-quanlydiem-tie-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-b5-r1",
+        "criterion": "Dùng `COUNT(DISTINCT d.MASV)` để không đếm trùng sinh viên học lại."
+      },
+      {
+        "id": "ege-b5-r2",
+        "criterion": "Xử lý đồng hạng bằng `HAVING ... >= ALL (...)` hoặc `MAX(...)` / `DENSE_RANK()`, KHÔNG dùng `LIMIT 1`."
+      },
+      {
+        "id": "ege-b5-r3",
+        "criterion": "Trên dữ liệu gốc có 5 học phần đồng hạng cao nhất (đều có 1 sinh viên)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MAHP",
+        "TENHP",
+        "Số sinh viên"
+      ],
+      "rows": [
+        [
+          "HP001",
+          "Đại số",
+          1
+        ],
+        [
+          "HP003",
+          "Giải tích 2",
+          1
+        ],
+        [
+          "HP005",
+          "Kinh tế học",
+          1
+        ],
+        [
+          "HP007",
+          "An toàn thông tin",
+          1
+        ],
+        [
+          "HP008",
+          "Khai phá dữ liệu",
+          1
+        ]
+      ],
+      "note": "Kết quả thực tế trên dữ liệu gốc QuanLyDiem: 5 học phần đồng hạng với 1 sinh viên."
+    },
+    "schema": [],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.5",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Gom nhóm theo `MAHP`, đếm `COUNT(DISTINCT MASV)` rồi giữ các nhóm có giá trị bằng giá trị lớn nhất.",
+      "level2": "Trong MySQL 8.4 có thể dùng `HAVING COUNT(DISTINCT d.MASV) >= ALL (SELECT COUNT(DISTINCT d2.MASV) FROM DIEMHP d2 GROUP BY d2.MAHP)` hoặc CTE với `DENSE_RANK()`.",
+      "solution": "Dùng `HAVING COUNT(DISTINCT d.MASV) >= ALL (...)` để giữ lại toàn bộ các học phần đồng hạng cao nhất."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng trên MySQL 8.4.11 sandbox (quanlydiem-full)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm mọi học phần đồng hạng có số sinh viên học khác nhau lớn nhất.",
+      "patternIds": [
+        "distinct",
+        "aggregate-functions",
+        "top-n-ties",
+        "subqueries-basics"
+      ],
+      "stepByStep": [
+        "Trong mỗi MAHP, đếm COUNT(DISTINCT MASV) từ DIEMHP để loại lượt học lại.",
+        "So sánh số đếm từng học phần với giá trị lớn nhất; nếu cần giữ học phần 0 lượt, lấy HOCPHAN làm gốc.",
+        "Trả MAHP, TENHP, số sinh viên và giữ tất cả giá trị đồng hạng; không LIMIT 1."
+      ],
+      "commonMistakes": [
+        "Đếm lượt học thay vì sinh viên duy nhất làm sai kết quả học lại.",
+        "ORDER BY ... LIMIT 1 loại các học phần cùng đạt cực đại."
+      ],
+      "lookupKeywords": [
+        "MAX aggregate subquery",
+        "COUNT DISTINCT",
+        "top N ties"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-universal-quantifier",
+      "sql-subquery"
+    ],
+    "section": "B.6",
+    "points": 1,
+    "title": "B.6 — Sinh viên có điểm mọi học phần > 7 và điểm rèn luyện > 70 năm 2023-2024",
+    "prompt": "Liệt kê các sinh viên (`MASV`, `TENSV`, `KHOA`, `EMAIL`) có điểm tất cả các học phần đều lớn hơn `7` và điểm rèn luyện lớn hơn `70` trong năm học `\"2023-2024\"`.\n\n*Ghi rõ cách hiểu đề*: (1) Điều kiện năm học `2023-2024` áp dụng cho cả `DIEMHP` và `DIEMRL`; (2) Sinh viên phải có ít nhất 1 học phần trong năm học `2023-2024` (tránh trả về sinh viên chưa học môn nào) và không có học phần nào `<= 7`, đồng thời có điểm rèn luyện `> 70` trong năm `2023-2024`.",
+    "datasetId": "quanlydiem-full",
+    "datasetName": "QuanLyDiem (Đầy đủ — B.2–B.8)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 8 (B.6)\nSELECT s.MASV, s.TENSV, s.KHOA, s.EMAIL\nFROM SINHVIEN s\nWHERE EXISTS (\n    SELECT 1\n    FROM DIEMHP d\n    WHERE d.MASV = s.MASV AND d.NAMHOC = '2023-2024'\n  )\n  AND NOT EXISTS (\n    SELECT 1\n    FROM DIEMHP d\n    WHERE d.MASV = s.MASV AND d.NAMHOC = '2023-2024' AND d.DIEM <= 7\n  )\n  AND EXISTS (\n    SELECT 1\n    FROM DIEMRL r\n    WHERE r.MASV = s.MASV AND r.NAMHOC = '2023-2024' AND r.DIEM > 70\n  )\n  AND NOT EXISTS (\n    SELECT 1\n    FROM DIEMRL r\n    WHERE r.MASV = s.MASV AND r.NAMHOC = '2023-2024' AND r.DIEM <= 70\n  );",
+    "testCaseIds": [
+      "tc-quanlydiem-full",
+      "tc-quanlydiem-edge-v1",
+      "tc-quanlydiem-tie-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-b6-r1",
+        "criterion": "Kiểm tra \"tất cả học phần đều > 7\" bằng phủ định tồn tại (`NOT EXISTS (... AND DIEM <= 7)`) kèm `EXISTS` có ít nhất 1 học phần năm `2023-2024`."
+      },
+      {
+        "id": "ege-b6-r2",
+        "criterion": "Kiểm tra điểm rèn luyện > 70 trong năm học `2023-2024` (trên dữ liệu gốc, SV001 có DIEMRL=80 nhưng DIEMHP=6.5, SV003 có DIEMHP=9.0 nhưng DIEMRL=40 nên kết quả là 0 dòng)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MASV",
+        "TENSV",
+        "KHOA",
+        "EMAIL"
+      ],
+      "rows": [],
+      "note": "Trên dữ liệu gốc QuanLyDiem, không có sinh viên nào thỏa mãn đồng thời cả hai điều kiện trong năm 2023-2024 (0 rows)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.6",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Điều kiện \"tất cả các học phần đều > 7\" tương đương \"có học phần trong năm `2023-2024` và KHÔNG tồn tại học phần nào có điểm `<= 7`\".",
+      "level2": "Kết hợp `EXISTS` / `NOT EXISTS` trên `DIEMHP` và `DIEMRL` cùng lọc `NAMHOC = '2023-2024'`.",
+      "solution": "Dùng `EXISTS` + `NOT EXISTS` cho `DIEMHP` và `DIEMRL` trong `NAMHOC = '2023-2024'`. Trên dữ liệu gốc kết quả trả về 0 dòng là hợp lệ."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng trên MySQL 8.4.11 sandbox (quanlydiem-full)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc sinh viên có điểm mọi học phần trong năm đều > 7 và điểm rèn luyện > 70.",
+      "patternIds": [
+        "not-exists",
+        "subqueries-basics",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "Xét DIEMHP trong NAMHOC = 2023-2024; yêu cầu có ít nhất một lượt học trong năm.",
+        "Loại sinh viên tồn tại lượt điểm <= 7; kiểm tra DIEMRL cùng kỳ/năm có DIEM > 70.",
+        "Trả thông tin SINHVIEN; dùng NOT EXISTS tránh lỗi “mọi” khi có một môn không đạt."
+      ],
+      "commonMistakes": [
+        "Chỉ kiểm tra điểm trung bình > 7 không tương đương mọi điểm đều > 7.",
+        "Quên điều kiện năm trên DIEMRL hoặc không yêu cầu có môn sẽ nhận cả người chưa học."
+      ],
+      "lookupKeywords": [
+        "NOT EXISTS violating row",
+        "universal condition SQL",
+        "2023-2024 DIEMRL"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-subquery",
+      "sql-aggregation"
+    ],
+    "section": "B.7",
+    "points": 1,
+    "title": "B.7 — Sinh viên có điểm rèn luyện thấp hơn trung bình toàn trường (HK1, 2023-2024)",
+    "prompt": "Tìm các sinh viên có điểm rèn luyện thấp hơn điểm rèn luyện trung bình của toàn trường trong học kỳ `1` và năm học `\"2023-2024\"`.",
+    "datasetId": "quanlydiem-full",
+    "datasetName": "QuanLyDiem (Đầy đủ — B.2–B.8)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 9 (B.7)\nSELECT s.MASV, s.TENSV, s.KHOA, r.DIEM AS DiemRL\nFROM SINHVIEN s\nJOIN DIEMRL r ON r.MASV = s.MASV\nWHERE r.HOCKY = 1\n  AND r.NAMHOC = '2023-2024'\n  AND r.DIEM < (\n    SELECT AVG(r2.DIEM)\n    FROM DIEMRL r2\n    WHERE r2.HOCKY = 1 AND r2.NAMHOC = '2023-2024'\n  );",
+    "testCaseIds": [
+      "tc-quanlydiem-full",
+      "tc-quanlydiem-edge-v1",
+      "tc-quanlydiem-tie-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-b7-r1",
+        "criterion": "Lọc đúng `HOCKY = 1 AND NAMHOC = '2023-2024'` ở cả truy vấn ngoài và truy vấn con tính `AVG(DIEM)`."
+      },
+      {
+        "id": "ege-b7-r2",
+        "criterion": "Trên dữ liệu gốc, HK1 năm 2023-2024 chỉ có SV001 (DIEM = 80), trung bình = 80 nên kết quả là 0 dòng."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MASV",
+        "TENSV",
+        "KHOA",
+        "DiemRL"
+      ],
+      "rows": [],
+      "note": "Trên dữ liệu gốc chỉ có SV001 ở HK1 2023-2024 (DIEM=80, AVG=80) nên 0 dòng thỏa điều kiện < AVG."
+    },
+    "schema": [],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.7",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tính điểm trung bình bằng subquery `SELECT AVG(DIEM) FROM DIEMRL WHERE HOCKY = 1 AND NAMHOC = '2023-2024'`.",
+      "level2": "So sánh `r.DIEM < (...)` đồng thời lọc `r.HOCKY = 1 AND r.NAMHOC = '2023-2024'` ở bảng `DIEMRL` bên ngoài.",
+      "solution": "SELECT s.MASV, s.TENSV, s.KHOA, r.DIEM AS DiemRL FROM SINHVIEN s JOIN DIEMRL r ON r.MASV = s.MASV WHERE r.HOCKY = 1 AND r.NAMHOC = '2023-2024' AND r.DIEM < (SELECT AVG(r2.DIEM) FROM DIEMRL r2 WHERE r2.HOCKY = 1 AND r2.NAMHOC = '2023-2024');"
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng trên MySQL 8.4.11 sandbox (quanlydiem-full)."
+    },
+    "openBookGuide": {
+      "patternSummary": "So sánh điểm rèn luyện từng sinh viên với trung bình của cùng học kỳ và năm học.",
+      "patternIds": [
+        "aggregate-functions",
+        "subqueries-basics",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "Lọc DIEMRL theo HOCKY = 1 và NAMHOC = 2023-2024 trước khi so sánh.",
+        "Tính AVG(DIEM) trên đúng tập toàn trường cùng kỳ/năm bằng truy vấn con.",
+        "Chọn các dòng có DIEM thấp hơn AVG và nối SINHVIEN nếu cần tên."
+      ],
+      "commonMistakes": [
+        "Tính trung bình toàn bộ năm/kỳ khác làm lệch ngưỡng so sánh.",
+        "Dùng <= thay vì < sẽ thêm sinh viên bằng trung bình."
+      ],
+      "lookupKeywords": [
+        "AVG subquery",
+        "semester year filter",
+        "compare to average"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab-ege-b8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "B.8",
+    "points": 1,
+    "title": "B.8 — Stored Procedure liệt kê sinh viên học lại một học phần hơn 2 lần",
+    "prompt": "Viết Stored Procedure liệt kê danh sách sinh viên (`MASV`, `TENSV`, `KHOA`) có ít nhất một học phần đã học lại hơn `2` lần.\n\n*Ghi rõ cách hiểu đề*: Tài liệu gốc không kèm đáp án chính thức cho cụm \"đã học lại hơn 2 lần\". Hệ thống chấm công khai chấp nhận cả hai cách hiểu hợp lý: (1) tổng số lần học một học phần `> 2` (`>= 3` lần, `COUNT(*) > 2`), hoặc (2) số lần học lại không tính lần đầu `> 2` (`>= 4` lần, `COUNT(*) > 3`), và sẽ ghi rõ bài làm khớp theo cách hiểu nào. Lời giải tham chiếu dùng `COUNT(*) > 2`.",
+    "datasetId": "quanlydiem-full",
+    "datasetName": "QuanLyDiem (Đầy đủ — B.2–B.8)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Question 10 (B.8)\nDROP PROCEDURE IF EXISTS sp_SinhVienHocLaiHon2Lan;\nDELIMITER //\nCREATE PROCEDURE sp_SinhVienHocLaiHon2Lan()\nBEGIN\n  SELECT DISTINCT s.MASV, s.TENSV, s.KHOA\n  FROM SINHVIEN s\n  JOIN DIEMHP d ON d.MASV = s.MASV\n  GROUP BY s.MASV, s.TENSV, s.KHOA, d.MAHP\n  HAVING COUNT(*) > 2;\nEND //\nDELIMITER ;\n\nCALL sp_SinhVienHocLaiHon2Lan();",
+    "testCaseIds": [
+      "tc-quanlydiem-full",
+      "tc-quanlydiem-b8-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ege-b8-r1",
+        "criterion": "Sử dụng `DELIMITER // ... END // DELIMITER ;` khi tạo Stored Procedure trong MySQL."
+      },
+      {
+        "id": "ege-b8-r2",
+        "criterion": "Gom nhóm theo `(MASV, MAHP)` và kiểm tra `HAVING COUNT(*) > 2` (hoặc `MAX(LANHOC) > 2`), dùng `DISTINCT` phòng trường hợp một sinh viên có 2 môn đều > 2 lần."
+      },
+      {
+        "id": "ege-b8-r3",
+        "criterion": "Gọi thử `CALL sp_SinhVienHocLaiHon2Lan();` để kiểm tra kết quả thực thi."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MASV",
+        "TENSV",
+        "KHOA"
+      ],
+      "rows": [],
+      "note": "Trên dữ liệu gốc QuanLyDiem, SV006 mới học HP001 tối đa 2 lần nên CALL trả về 0 dòng."
+    },
+    "schema": [],
+    "source": {
+      "exam": "CK Lab QuanLyDiem (Exam_Grade_easy)",
+      "year": null,
+      "shift": null,
+      "questionNumber": "B.8",
+      "isSynthetic": false,
+      "note": "Đề thi Kết thúc học phần Thực hành CSDL (60 phút, được mang tài liệu giấy).",
+      "materialId": "lab-exam-grade-easy",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `DELIMITER //` để tránh dấu `;` bên trong thân `BEGIN ... END` làm ngắt câu lệnh `CREATE PROCEDURE`.",
+      "level2": "Bên trong Procedure, `GROUP BY s.MASV, s.TENSV, s.KHOA, d.MAHP HAVING COUNT(*) > 2` kèm `SELECT DISTINCT`.",
+      "solution": "Tạo procedure với `DELIMITER //`, gom nhóm theo sinh viên và mã học phần để kiểm tra `COUNT(*) > 2`, rồi gọi `CALL sp_SinhVienHocLaiHon2Lan();`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã chạy kiểm chứng `CREATE PROCEDURE` + `CALL` trên MySQL 8.4.11 sandbox (quanlydiem-full)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Procedure liệt kê sinh viên có ít nhất một học phần học trên hai lượt.",
+      "patternIds": [
+        "stored-procedure",
+        "aggregate-functions",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Tạo procedure không cần tham số nếu đề không yêu cầu đầu vào.",
+        "Trong thân, gom DIEMHP theo MASV, MAHP và giữ nhóm COUNT(*) > 2; sau đó lấy thông tin SINHVIEN.",
+        "CALL procedure để xem danh sách; diễn giải ngưỡng theo quy ước đề là tổng lượt học >= 3."
+      ],
+      "commonMistakes": [
+        "GROUP BY chỉ MASV sẽ gộp các môn khác nhau, không xác định học lại cùng môn.",
+        "Đặt ngưỡng > 2 vào WHERE thay HAVING không hợp lệ với COUNT."
+      ],
+      "lookupKeywords": [
+        "CREATE PROCEDURE",
+        "HAVING COUNT greater than 2",
+        "CALL procedure"
+      ]
+    }
+  }
+]

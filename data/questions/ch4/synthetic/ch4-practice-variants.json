@@ -7,7 +7,7 @@
     "topicIds": [
       "fd-closure"
     ],
-    "title": "Biến thể cơ bản — Tính bao đóng (AC)⁺ qua chuỗi suy diễn 3 bước",
+    "title": "Biến thể cơ bản — Tính bao đóng $(AC)^+$",
     "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, F)$ và tập phụ thuộc hàm $F = \\{A \\to B,\\; BC \\to D,\\; D \\to EF\\}$. Hãy tính bao đóng $(AC)^+$.",
     "difficulty": "basic",
     "relation": {
@@ -96,7 +96,7 @@
     "topicIds": [
       "fd-closure"
     ],
-    "title": "Biến thể mức đề thi — Tính bao đóng (AC)⁺ có bẫy bế tắc vòng",
+    "title": "Biến thể mức đề thi — Tính bao đóng $(AC)^+$ trên tập PTH mở rộng",
     "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, G, H)$ và tập phụ thuộc hàm $F = \\{AC \\to B,\\; B \\to E,\\; BE \\to D,\\; D \\to G,\\; GH \\to A\\}$. Hãy tính $(AC)^+$.",
     "difficulty": "exam",
     "relation": {
@@ -176,7 +176,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể mức đề thi minh họa việc dừng đúng lúc khi thiếu thuộc tính không sinh ra từ F.",
+      "note": "Biến thể mức đề thi luyện áp dụng thuật toán tìm bao đóng đúng điều kiện dừng.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p5-q1"
@@ -203,7 +203,7 @@
     "topicIds": [
       "fd-closure"
     ],
-    "title": "Biến thể nâng cao — Tính bao đóng (BGE)⁺ trên 8 thuộc tính",
+    "title": "Biến thể nâng cao — Tính bao đóng $(BGE)^+$ trên 8 thuộc tính",
     "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, G, H, K)$ và tập phụ thuộc hàm $F = \\{AB \\to C,\\; CG \\to D,\\; D \\to EG,\\; EK \\to H,\\; BG \\to A,\\; H \\to K\\}$. Hãy tính $(BGE)^+$.",
     "difficulty": "advanced",
     "relation": {
@@ -295,7 +295,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể nâng cao có cặp PTH phụ thuộc lẫn nhau (EK->H và H->K).",
+      "note": "Biến thể nâng cao có nhiều phụ thuộc hàm liên kết trên 8 thuộc tính.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p4-q1"
@@ -528,7 +528,7 @@
     "topicIds": [
       "all-candidate-keys"
     ],
-    "title": "Biến thể nâng cao — Tìm 3 khóa ứng viên với thuộc tính cô lập",
+    "title": "Biến thể nâng cao — Tìm tất cả khóa ứng viên của R",
     "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, G, H)$ và tập phụ thuộc hàm $F = \\{A \\to B,\\; B \\to C,\\; C \\to A,\\; BCD \\to E,\\; E \\to G\\}$. Hãy tìm tất cả khóa ứng viên tối thiểu của $R$.",
     "difficulty": "advanced",
     "relation": {
@@ -626,7 +626,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể nâng cao kết hợp chu trình A->B->C->A và thuộc tính cô lập H.",
+      "note": "Biến thể nâng cao kết hợp phân hoạch tập thuộc tính để tìm đầy đủ khóa ứng viên.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-2021-2-q1a"
@@ -653,7 +653,7 @@
     "topicIds": [
       "candidate-keys"
     ],
-    "title": "Biến thể mức đề thi — Tìm một khóa tối thiểu khi có nhiều khóa hợp lệ",
+    "title": "Biến thể mức đề thi — Tìm một khóa tối thiểu của R",
     "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E, G)$ và tập phụ thuộc hàm $F = \\{AC \\to BD,\\; BD \\to E,\\; E \\to G,\\; G \\to C\\}$. Hãy tìm **một** khóa tối thiểu của $R$.",
     "difficulty": "exam",
     "relation": {
@@ -735,7 +735,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể chấp nhận bất kỳ khóa tối thiểu hợp lệ nào (AC, AE, AG hoặc ABD).",
+      "note": "Biến thể chấp nhận bất kỳ khóa tối thiểu hợp lệ nào theo thuật toán tìm khóa.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p5-q2"
@@ -994,7 +994,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể mức đề thi theo chiều giảm dần có chu trình A -> C -> D -> A.",
+      "note": "Biến thể mức đề thi sắp xếp theo chiều giảm dần của lực lượng bao đóng.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p4-q3"
@@ -1263,7 +1263,7 @@
     "topicIds": [
       "minimal-cover"
     ],
-    "title": "Biến thể mức đề thi — Phủ tối thiểu có nhiều đáp án hợp lệ",
+    "title": "Biến thể mức đề thi — Tìm phủ tối thiểu của tập PTH",
     "prompt": "Cho $R(A, B, C, D, E)$ và $F = \\{A \\to B,\\; B \\to A,\\; A \\to C,\\; B \\to CD,\\; CD \\to E\\}$. Hãy tìm một phủ tối thiểu của $F$.",
     "difficulty": "exam",
     "attributes": [
@@ -1415,7 +1415,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể có 2 phủ tối thiểu hợp lệ tùy thứ tự loại A->C hay B->C (hệ thống chấp nhận cả hai).",
+      "note": "Biến thể có thể tồn tại nhiều phủ tối thiểu tương đương; hệ thống chấp nhận mọi phủ tối thiểu hợp lệ.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p5-q4"
@@ -1719,7 +1719,7 @@
       "normal-form-1nf",
       "normal-form-2nf"
     ],
-    "title": "Biến thể cơ bản — Nhận diện lược đồ chỉ đạt 1NF (vi phạm 2NF)",
+    "title": "Biến thể cơ bản — Xác định dạng chuẩn cao nhất của R",
     "prompt": "Cho lược đồ quan hệ $R(A, B, C, D)$ (giả định đã ở 1NF) với tập phụ thuộc hàm $F = \\{AB \\to D,\\; A \\to C\\}$. Dạng chuẩn cao nhất của $R$ là gì?",
     "difficulty": "basic",
     "relation": {
@@ -1767,7 +1767,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể phân biệt 1NF khi có phụ thuộc bộ phận vào một phần khóa.",
+      "note": "Biến thể cơ bản rèn kỹ năng kiểm tra lần lượt các điều kiện dạng chuẩn.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p4-q5"
@@ -1796,7 +1796,7 @@
       "normal-form-2nf",
       "normal-form-3nf"
     ],
-    "title": "Biến thể mức đề thi — Nhận diện lược đồ đạt 2NF nhưng vi phạm 3NF",
+    "title": "Biến thể mức đề thi — Xác định dạng chuẩn cao nhất của R",
     "prompt": "Cho lược đồ quan hệ $R(A, B, C, D)$ (giả định đã ở 1NF) với tập phụ thuộc hàm $F = \\{A \\to BC,\\; C \\to D\\}$. Dạng chuẩn cao nhất của $R$ là gì?",
     "difficulty": "exam",
     "relation": {
@@ -1843,7 +1843,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể phân biệt 2NF (không phụ thuộc bộ phận nhưng có phụ thuộc bắc cầu).",
+      "note": "Biến thể mức đề thi rèn kỹ năng phân tích phụ thuộc hàm vào khóa ứng viên.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p4-q5"
@@ -1872,7 +1872,7 @@
       "normal-form-3nf",
       "normal-form-bcnf"
     ],
-    "title": "Biến thể mức đề thi — Nhận diện lược đồ đạt 3NF nhưng chưa đạt BCNF",
+    "title": "Biến thể mức đề thi — Xác định dạng chuẩn cao nhất của R",
     "prompt": "Cho lược đồ quan hệ $R(A, B, C)$ (giả định đã ở 1NF) với tập phụ thuộc hàm $F = \\{AB \\to C,\\; C \\to B\\}$. Dạng chuẩn cao nhất của $R$ theo định nghĩa tổng quát (1NF–BCNF) là gì?",
     "difficulty": "exam",
     "relation": {
@@ -1923,7 +1923,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Ví dụ kinh điển phân biệt ranh giới 3NF vs BCNF.",
+      "note": "Biến thể mức đề thi kiểm tra ranh giới giữa các dạng chuẩn.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p5-q5"
@@ -1951,7 +1951,7 @@
     "topicIds": [
       "normal-form-2nf"
     ],
-    "title": "Biến thể nâng cao — Dạng chuẩn với khóa chính chỉ định AB",
+    "title": "Biến thể nâng cao — Xác định dạng chuẩn của R với khóa chính chỉ định AB",
     "prompt": "Cho lược đồ quan hệ $R(A, B, C, D, E)$ (giả định đã ở 1NF), khóa chính được chỉ định là $AB$ và tập phụ thuộc hàm $F = \\{AB \\to CDE,\\; B \\to D\\}$. Lược đồ $R$ đạt dạng chuẩn cao nhất nào?",
     "difficulty": "advanced",
     "relation": {
@@ -2006,7 +2006,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể đối chiếu với Câu 5 trang 5 (cũng chỉ định khóa chính AB nhưng ở đây có vi phạm 2NF thực sự).",
+      "note": "Biến thể chỉ định trước khóa chính AB để kiểm tra điều kiện chuẩn hóa tương ứng.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p5-q5"
@@ -2115,7 +2115,7 @@
       "chase-algorithm",
       "lossless-join"
     ],
-    "title": "Biến thể mức đề thi — Chase nhiều dòng toàn a (Slide C4 trang 36)",
+    "title": "Biến thể mức đề thi — Kiểm tra bảo toàn thông tin bằng Chase (Slide C4 trang 36)",
     "prompt": "Cho $R(A, B, C, D)$, $F = \\{A \\to C,\\; B \\to C,\\; CD \\to B,\\; C \\to D\\}$ và phép tách $\\rho = (AB,\\; BD,\\; ABC,\\; BCD)$. Kiểm tra tính bảo toàn thông tin theo Thuật toán 5 và liệt kê **tất cả** các hàng có toàn giá trị $a$.",
     "difficulty": "exam",
     "relation": {
@@ -2263,7 +2263,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Chuyển thể thành bài tập kiểm tra đầy đủ tất cả các hàng toàn a từ ví dụ trang 36 slide C4.",
+      "note": "Chuyển thể từ ví dụ trang 36 slide C4; chú ý liệt kê đầy đủ các hàng thỏa mãn.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p4-q6"
@@ -2292,7 +2292,7 @@
       "chase-algorithm",
       "lossless-join"
     ],
-    "title": "Biến thể nâng cao — Chase 5 lược đồ con trên 7 thuộc tính (mất mát)",
+    "title": "Biến thể nâng cao — Kiểm tra bảo toàn thông tin phép tách 5 lược đồ con",
     "prompt": "Cho $R(A, B, C, D, E, G, H)$, $F = \\{AB \\to C,\\; C \\to D,\\; E \\to G,\\; GH \\to A\\}$ và phép tách $\\rho = (ABC,\\; CD,\\; DE,\\; EGH,\\; BH)$. Kiểm tra xem phép tách có bảo toàn thông tin không.",
     "difficulty": "advanced",
     "relation": {
@@ -2444,7 +2444,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể nâng cao có các bước cập nhật từng phần nhưng không tạo ra được hàng toàn a.",
+      "note": "Biến thể nâng cao trên 7 thuộc tính với 5 lược đồ con.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-2021-2-q2"
@@ -2569,7 +2569,7 @@
     "topicIds": [
       "fd-projection"
     ],
-    "title": "Biến thể mức đề thi — Hình chiếu bắc cầu qua thuộc tính bị loại",
+    "title": "Biến thể mức đề thi — Hình chiếu tập phụ thuộc hàm",
     "prompt": "Cho $R(A, B, C, D)$ và $F = \\{A \\to B,\\; B \\to C,\\; C \\to D\\}$. Hãy tính hình chiếu của $F$ lên lược đồ con $S(ACD)$ *(lưu ý thuộc tính $B$ không thuộc $S$)*.",
     "difficulty": "exam",
     "relation": {
@@ -2639,7 +2639,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể nhấn mạnh lỗi sai phổ biến: chỉ lọc PTH trực tiếp sẽ bỏ sót A -> C bắc cầu qua B.",
+      "note": "Biến thể mức đề thi luyện tìm đầy đủ hình chiếu PTH theo thuật toán chiếu.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p5-q7"
@@ -2666,7 +2666,7 @@
     "topicIds": [
       "fd-projection"
     ],
-    "title": "Biến thể nâng cao — Hình chiếu nhiều bước trên S(ABG)",
+    "title": "Biến thể nâng cao — Hình chiếu tập phụ thuộc hàm trên S(ABG)",
     "prompt": "Cho $R(A, B, C, D, E, G)$ và $F = \\{AB \\to C,\\; C \\to D,\\; DE \\to G,\\; A \\to E\\}$. Hãy tính hình chiếu của $F$ lên $S(ABG)$.",
     "difficulty": "advanced",
     "relation": {
@@ -2741,7 +2741,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể nâng cao đòi hỏi ghép cả A->E và AB->C->D mới thấy AB->G trên S(ABG).",
+      "note": "Biến thể nâng cao luyện tổng hợp các phụ thuộc suy diễn khi chiếu lên tập thuộc tính con.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-p4-q7"
@@ -2858,7 +2858,7 @@
       "dependency-preservation",
       "decomposition-bcnf"
     ],
-    "title": "Biến thể mức đề thi — Phép tách BCNF không mất mát nhưng mất PTH",
+    "title": "Biến thể mức đề thi — Đánh giá bảo toàn tập phụ thuộc hàm",
     "prompt": "Cho $R(A, B, C)$ và $F = \\{AB \\to C,\\; C \\to B\\}$. Xét phép tách $\\rho = (AC,\\; BC)$. Phép tách này có bảo toàn tập phụ thuộc hàm không?",
     "difficulty": "exam",
     "relation": {
@@ -2918,7 +2918,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Ví dụ kinh điển tách về BCNF bảo toàn thông tin nhưng làm mất PTH AB -> C.",
+      "note": "Biến thể mức đề thi kiểm tra điều kiện bảo toàn tập phụ thuộc hàm của phép tách.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-2021-2-q3"
@@ -2946,7 +2946,7 @@
     "topicIds": [
       "dependency-preservation"
     ],
-    "title": "Biến thể nâng cao — Bảo toàn PTH gián tiếp qua hợp hình chiếu",
+    "title": "Biến thể nâng cao — Đánh giá bảo toàn tập phụ thuộc hàm của phép tách",
     "prompt": "Cho $R(A, B, C, D, E)$ và $F = \\{A \\to B,\\; B \\to C,\\; A \\to D,\\; CD \\to E,\\; AC \\to E\\}$. Xét phép tách $\\rho = (AB,\\; BC,\\; ACD,\\; CDE)$. Phép tách này có bảo toàn tập phụ thuộc hàm không?",
     "difficulty": "advanced",
     "relation": {
@@ -3033,7 +3033,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể minh họa cách kiểm tra đúng định nghĩa hợp hình chiếu thay vì chỉ nhìn từng PTH gốc.",
+      "note": "Biến thể nâng cao kiểm tra bảo toàn PTH theo định nghĩa hợp hình chiếu.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-2021-2-q3"
@@ -3060,7 +3060,7 @@
     "topicIds": [
       "fd-equivalence"
     ],
-    "title": "Biến thể mức đề thi — Phân biệt hai tập PTH không tương đương",
+    "title": "Biến thể mức đề thi — Kiểm tra tương đương hai tập phụ thuộc hàm F và G",
     "prompt": "Cho $R(A, B, C, D)$ với $F = \\{A \\to B,\\; B \\to C,\\; C \\to D\\}$ và $G = \\{A \\to BC,\\; C \\to D\\}$. Hai tập $F$ và $G$ có tương đương nhau ($F \\equiv G$) không?",
     "difficulty": "basic",
     "attributes": [
@@ -3126,7 +3126,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể giúp tránh lỗi nhầm A->BC thay thế hoàn toàn được B->C.",
+      "note": "Biến thể luyện so sánh bao đóng hai chiều để kết luận tương đương hay không.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-slide-c4-b6"
@@ -3305,7 +3305,7 @@
       "shift": null,
       "questionNumber": null,
       "isSynthetic": true,
-      "note": "Biến thể trắc nghiệm theo mẫu Câu 3 đề 2021.2 (khác kết luận: bảo toàn thông tin nhưng mất PTH).",
+      "note": "Biến thể trắc nghiệm theo mẫu Câu 3 đề 2021.2.",
       "materialId": null,
       "page": null,
       "derivedFrom": "ch4-khang-2021-2-q3"
@@ -3313,7 +3313,7 @@
     "hints": {
       "level1": "Kiểm tra độc lập hai tính chất: dùng định lý tách đôi cho giao $R_1 \\cap R_2 = \\{C\\}$, và tính hợp hình chiếu $\\Pi_{AC}(F) \\cup \\Pi_{BC}(F)$.",
       "level2": "Vì $C \\to B$ nên $(R_1 \\cap R_2) \\to (R_2 \\setminus R_1)$ thỏa mãn (bảo toàn thông tin); ngược lại, $AB \\to C$ có còn suy diễn được từ $\\{C \\to B\\}$ không?",
-      "solution": "1. **Bảo toàn thông tin**: $R_1 \\cap R_2 = \\{C\\}$, mà $C \\to B$ (tức $C \\to R_2 \\setminus R_1$) $\\implies$ bảo toàn thông tin.\n2. **Bảo toàn PTH**: $\\Pi_{AC}(F) = \\emptyset$, $\\Pi_{BC}(F) = \\{C \\to B\\}$. Từ $C \\to B$ không suy ra được $AB \\to C$ $\\implies$ không bảo toàn PTH.\nĐáp án đúng: **B**."
+      "solution": "1. **Bảo toàn thông tin**: $R_1 \\cap R_2 = \\{C\\}$, mà $C \\to B$ (tức $C \\to R_2 \\setminus R_1$) $\\implies$ bảo toàn thông tin.\n2. **Bảo toàn PTH**: $\\Pi_{AC}(F) = \\emptyset$, $\\Pi_{BC}(F) = \\{C \\to B\\}$. Từ $C \\to B$ không suy ra được $AB \\to C$ $\\implies$ không bảo toàn PTH.\n\n**Kết luận**: **Bảo toàn thông tin, không bảo toàn tập phụ thuộc hàm**."
     },
     "relatedKnowledgeIds": [
       "k-ch4-lossless-join",

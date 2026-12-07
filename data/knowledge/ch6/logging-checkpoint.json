@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch6-logging-checkpoint",
+  "topicId": "k-ch6-logging-checkpoint",
+  "chapterId": "ch6",
+  "chapterTitle": "Chương 6: Bảo mật, Toàn vẹn, Giao dịch & Lưu trữ",
+  "sectionGroup": "Phục hồi Dữ liệu",
+  "order": 5,
+  "examPriority": "core_exam",
+  "title": "Phục hồi dữ liệu: Nhật ký (Undo/Redo Log) & Checkpoint",
+  "summary": "Vòng đời trạng thái giao dịch, quy tắc ghi nhật ký Undo, Redo, Undo/Redo và cách xác định tập giao dịch cần Undo/Redo khi có Checkpoint.",
+  "keywords": [
+    "recovery",
+    "phuc hoi",
+    "undo",
+    "redo",
+    "log",
+    "nhat ky",
+    "checkpoint",
+    "diem kiem tra"
+  ],
+  "learningObjectives": [
+    "Phân biệt 5 trạng thái giao dịch: Active, Partially Committed, Committed, Failed, Aborted.",
+    "Hiểu sự khác nhau giữa Undo logging (ghi giá trị cũ), Redo logging (ghi giá trị mới) và Undo/Redo logging.",
+    "Xác định chính xác tập giao dịch cần `UNDO` và `REDO` từ một đoạn nhật ký có `<COMMIT>`, `<ABORT>` và `<CHECKPOINT>`."
+  ],
+  "prerequisites": [
+    "k-ch6-transactions-recovery"
+  ],
+  "intuitiveExplanation": "Nhật ký (Log) là cuốn sổ ghi chép mọi thay đổi trước khi sự cố xảy ra. `Checkpoint` giống như dấu mốc đánh dấu thời điểm các thay đổi trước đó đã được đẩy an toàn xuống đĩa, giúp hệ thống khi khởi động lại không phải đọc lại toàn bộ nhật ký từ đầu.",
+  "formalDefinition": {
+    "text": "- **Bản ghi nhật ký chuẩn**: `<T, X, old_val, new_val>` (trong Undo/Redo log), `<START T>`, `<COMMIT T>`, `<ABORT T>`, `<START CKPT (active_list)>` và `<END CKPT>`.\n- **Quy tắc phục hồi sau sự cố (Crash Recovery)**:\n  - Giao dịch có `<COMMIT T>` (đã xác nhận): đảm bảo tính **Durability** $\\Rightarrow$ cần **REDO** (ghi lại `new_val` từ đầu tới cuối nếu chưa đẩy xong ra đĩa trước checkpoint).\n  - Giao dịch có `<START T>` nhưng **không** có `<COMMIT T>` (chưa hoàn tất lúc sập): đảm bảo tính **Atomicity** $\\Rightarrow$ cần **UNDO** (khôi phục `old_val` theo thứ tự ngược từ cuối lên đầu).\n  - Giao dịch đã `<COMMIT T>` **trước** `<START CKPT>` (trong non-quiescent checkpoint) hoặc trước `<CHECKPOINT>` tĩnh đã hoàn tất `<END CKPT>`: toàn bộ thay đổi đã đẩy xuống đĩa $\\Rightarrow$ không cần REDO/UNDO.",
+    "formulas": []
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch6-log-undo-redo-set",
+      "title": "Ví dụ: Xác định tập Undo và Redo từ Log",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Nhật ký ghi nhận theo thứ tự thời gian: `<START T1>`, `<T1, A, 10, 20>`, `<START T2>`, `<COMMIT T1>`, `<T2, B, 50, 80>`, `<START T3>`, `<T3, C, 5, 15>` rồi hệ thống mất điện. Hệ thống cần làm gì với $T_1, T_2, T_3$?",
+      "steps": [
+        "$T_1$ đã có `<COMMIT T1>` $\\Rightarrow$ thuộc tập **REDO** (áp dụng `A = 20`).",
+        "$T_2$ và $T_3$ chưa có `<COMMIT>` $\\Rightarrow$ thuộc tập **UNDO** (khôi phục `C = 5`, `B = 50` theo thứ tự ngược)."
+      ],
+      "conclusion": "**REDO** $\\{T_1\\}$; **UNDO** $\\{T_2, T_3\\}$.",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.74–78."
+    },
+    {
+      "id": "ex-ch6-checkpoint-recovery",
+      "title": "Ví dụ: Phục hồi với Checkpoint",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Nhật ký có: `<START T1>`, `<COMMIT T1>`, `<START T2>`, `<CHECKPOINT (T2)>`, `<T2, X, 100, 200>`, `<START T3>`, `<COMMIT T2>`, `<T3, Y, 30, 40>` rồi sập nguồn. Xác định các giao dịch cần xử lý.",
+      "steps": [
+        "$T_1$ đã commit trước `<CHECKPOINT>` nên dữ liệu đã an toàn trên đĩa $\\Rightarrow$ **không cần REDO/UNDO**.",
+        "$T_2$ đang chạy tại thời điểm checkpoint và đã `<COMMIT T2>` sau checkpoint $\\Rightarrow$ **REDO** $T_2$.",
+        "$T_3$ bắt đầu sau checkpoint và chưa commit $\\Rightarrow$ **UNDO** $T_3$."
+      ],
+      "conclusion": "Bỏ qua $T_1$; **REDO** $T_2$; **UNDO** $T_3$.",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.79–81."
+    }
+  ],
+  "commonMistakes": [
+    "Thực hiện UNDO theo thứ tự xuôi (từ đầu đến cuối) thay vì thứ tự ngược (từ cuối về đầu) — dễ làm sai giá trị gốc nếu 1 biến bị sửa nhiều lần.",
+    "Đưa giao dịch đã `<COMMIT>` trước `<CHECKPOINT>` vào tập cần REDO lại không cần thiết.",
+    "Nhầm lẫn giữa `Partially Committed` (vừa chạy xong lệnh cuối, chưa chắc đã ghi log/đĩa) và `Committed`."
+  ],
+  "quickRevision": {
+    "definition": "Đã COMMIT -> REDO (xuôi); Chưa COMMIT -> UNDO (ngược); Đã COMMIT trước Checkpoint -> bỏ qua.",
+    "formulas": [],
+    "algorithmSteps": [
+      "Quét ngược từ cuối log đến `<START CKPT>` (khi đã có `<END CKPT>`) để xác định giao dịch cần REDO (đã `<COMMIT>` sau mốc bắt đầu checkpoint) và UNDO (chưa `<COMMIT>`).",
+      "Thực hiện UNDO ngược thời gian cho các giao dịch chưa hoàn tất.",
+      "Thực hiện REDO xuôi thời gian cho các giao dịch đã COMMIT sau Checkpoint."
+    ],
+    "keyTips": [
+      "Write-Ahead Logging (WAL): phải ghi bản ghi log ra đĩa trước khi ghi dữ liệu trang ra đĩa.",
+      "Phân biệt Non-quiescent Checkpoint (`<START CKPT (L)>` ... `<END CKPT>`): chỉ khi đã gặp `<END CKPT>` mới chắc chắn giao dịch `<COMMIT>` trước `<START CKPT>` đã an toàn trên đĩa."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c56",
+      "title": "Co so du lieu C5-6.pdf",
+      "pages": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "contentType": "slide_course",
+      "note": "Mục 6.4.5 Khôi phục dữ liệu: Undo/Redo logging (tr.76–78) và Checkpoint (tr.79–80)."
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch6-transactions-recovery",
+    "k-ch6-concurrency-schedules"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch6-11",
+    "final-auth-ch6-15",
+    "final-auth-ch6-26",
+    "final-auth-ch6-28"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C5-6.pdf tr.62, 74–81."
+  }
+}

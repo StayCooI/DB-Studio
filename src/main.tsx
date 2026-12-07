@@ -20,9 +20,12 @@ import '@/styles/layout.css';
 import '@/styles/print.css';
 
 import { App } from './App';
+import { loadRuntimeConfig } from '@/lib/sqlLabClient';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+void loadRuntimeConfig().finally(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+});

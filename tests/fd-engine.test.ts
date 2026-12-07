@@ -1584,4 +1584,72 @@ describe('Phase 2.1.1 Correctness Patch Regression Tests', () => {
     expect(limGrade.status).toBe('manual_review');
     expect(limGrade.errorCode).toBe('LIMIT_EXCEEDED');
   });
+
+  it('handles edge cases: empty F, unreferenced attributes, trivial FDs, multiple candidate keys, equivalent minimal covers, and alternative decompositions', () => {
+    // 1. Empty F & attributes absent from F
+    const attrsEmpty = ['A', 'B', 'C'];
+    expect(computeClosure(attrsEmpty, [], ['A']).closure).toEqual(['A']);
+    expect(findAllCandidateKeys(attrsEmpty, []).keys).toEqual([['A', 'B', 'C']]);
+    expect(evaluateNormalForms(attrsEmpty, []).highestNf).toBe('BCNF');
+    expect(findMinimalCover(attrsEmpty, [{ lhs: ['A'], rhs: ['A'] }]).minimalCover).toEqual([]);
+
+    // 2. Attributes absent from F + multiple candidate keys + trivial FDs
+    const attrsMulti = ['A', 'B', 'C', 'D', 'Z'];
+    const fdsMulti: FD[] = [
+      { lhs: ['A'], rhs: ['B'] },
+      { lhs: ['B'], rhs: ['C'] },
+      { lhs: ['C'], rhs: ['A'] },
+      { lhs: ['D'], rhs: ['D'] }, // trivial FD
+    ];
+    expect(findAllCandidateKeys(attrsMulti, fdsMulti).keys).toEqual([
+      ['A', 'D', 'Z'],
+      ['B', 'D', 'Z'],
+      ['C', 'D', 'Z'],
+    ]);
+
+    // 3. Multiple equivalent minimal covers accepted regardless of presentation order
+    const mcAttrs = ['A', 'B', 'C'];
+    const mcFds: FD[] = [
+      { lhs: ['A'], rhs: ['B'] },
+      { lhs: ['B'], rhs: ['A'] },
+      { lhs: ['A'], rhs: ['C'] },
+      { lhs: ['B'], rhs: ['C'] },
+    ];
+    expect(
+      validateMinimalCover(mcAttrs, mcFds, [
+        { lhs: ['B'], rhs: ['A'] },
+        { lhs: ['A'], rhs: ['B'] },
+        { lhs: ['B'], rhs: ['C'] },
+      ]).isMinimalCover,
+    ).toBe(true);
+    expect(
+      validateMinimalCover(mcAttrs, mcFds, [
+        { lhs: ['A'], rhs: ['B'] },
+        { lhs: ['B'], rhs: ['A'] },
+        { lhs: ['A'], rhs: ['C'] },
+      ]).isMinimalCover,
+    ).toBe(true);
+
+    // 4. Alternative lossless + dep-preserving 3NF decompositions accepted
+    const dAttrs = ['A', 'B', 'C', 'D'];
+    const dFds: FD[] = [
+      { lhs: ['A'], rhs: ['B'] },
+      { lhs: ['B'], rhs: ['A'] },
+      { lhs: ['B'], rhs: ['C'] },
+    ];
+    expect(
+      validateDecomposition(dAttrs, dFds, [
+        ['A', 'B'],
+        ['B', 'C'],
+        ['A', 'D'],
+      ], { targetNf: '3NF', requireLossless: true, requireDepPreserving: true }).isValid,
+    ).toBe(true);
+    expect(
+      validateDecomposition(dAttrs, dFds, [
+        ['A', 'B'],
+        ['A', 'C'],
+        ['B', 'D'],
+      ], { targetNf: '3NF', requireLossless: true, requireDepPreserving: true }).isValid,
+    ).toBe(true);
+  });
 });

@@ -520,7 +520,7 @@
       "shift": null,
       "questionNumber": "Câu 2",
       "isSynthetic": false,
-      "note": "Câu tự luận 4 điểm trên đề gốc trang 8; đề hỏi phép tách có mất mát thông tin hay không (không bắt buộc ghi số thứ tự hàng toàn a, dù hàng 4 là ABD).",
+      "note": "Câu tự luận 4 điểm trên đề gốc trang 8; kiểm tra tính bảo toàn thông tin của phép tách.",
       "materialId": "exam-khang-gk",
       "page": 8,
       "derivedFrom": null
@@ -635,7 +635,7 @@
     "hints": {
       "level1": "Kiểm tra độc lập hai tính chất: (1) tính bảo toàn thông tin bằng Thuật toán 5 (Chase) trên 3 lược đồ con $ABC, CE, DE$; (2) tính bảo toàn tập phụ thuộc hàm bằng cách chiếu $F$ lên từng lược đồ con $R_i$ rồi kiểm tra hợp các hình chiếu có suy ra lại $F$ không.",
       "level2": "Với Chase, hàng 1 ($ABC$) nối với hàng 2 ($CE$) qua $C \\to E$, rồi nối với hàng 3 ($DE$) qua $E \\to DC$. Với bảo toàn PTH, lưu ý $AB \\to C$ nằm trọn trong $R_1$, $C \\to E$ và $E \\to C$ nằm trong $R_2$, $E \\to D$ nằm trong $R_3$; kiểm tra xem $AB \\to D$ có suy ra bắc cầu qua $AB \\to C \\to E \\to D$ không!",
-      "solution": "**1. Kiểm tra bảo toàn thông tin (Thuật toán 5):**\n- Khởi tạo bảng 3×5: $R_1(ABC) = (a_1, a_2, a_3, b_{14}, b_{15})$, $R_2(CE) = (b_{21}, b_{22}, a_3, b_{24}, a_5)$, $R_3(DE) = (b_{31}, b_{32}, b_{33}, a_4, a_5)$.\n- Áp dụng $C \\to E$: hàng 1 và 2 cùng có $C = a_3$, hàng 2 có $E = a_5$ $\\implies b_{15} \\to a_5$.\n- Áp dụng $E \\to DC$: cả 3 hàng đều có $E = a_5$; hàng 3 có $D = a_4$ $\\implies$ hàng 1 đổi $b_{14} \\to a_4$ (và hàng 2 đổi $b_{24} \\to a_4, b_{33} \\to a_3$).\n- Hàng 1 trở thành $(a_1, a_2, a_3, a_4, a_5)$ toàn $a$ $\\implies$ **Bảo toàn thông tin**.\n\n**2. Kiểm tra bảo toàn tập phụ thuộc hàm:**\n- $\\Pi_{ABC}(F)$ chứa $AB \\to C$ và $A \\to B$.\n- $\\Pi_{CE}(F)$ chứa $C \\to E$ và $E \\to C$.\n- $\\Pi_{DE}(F)$ chứa $E \\to D$.\n- Kiểm tra lại $F$: $AB \\to D$ suy ra được từ $AB \\to C$ (trong $R_1$), $C \\to E$ (trong $R_2$) và $E \\to D$ (trong $R_3$). Các PTH $A \\to B, C \\to E, E \\to C, E \\to D$ đều nằm trực tiếp trong $R_1, R_2, R_3$.\n$\\implies$ **Bảo toàn tập phụ thuộc hàm**.\n\n**Kết luận**: Đáp án đúng là **D** (Bảo toàn thông tin, bảo toàn tập phụ thuộc hàm)."
+      "solution": "**1. Kiểm tra bảo toàn thông tin (Thuật toán 5):**\n- Khởi tạo bảng 3×5: $R_1(ABC) = (a_1, a_2, a_3, b_{14}, b_{15})$, $R_2(CE) = (b_{21}, b_{22}, a_3, b_{24}, a_5)$, $R_3(DE) = (b_{31}, b_{32}, b_{33}, a_4, a_5)$.\n- Áp dụng $C \\to E$: hàng 1 và 2 cùng có $C = a_3$, hàng 2 có $E = a_5$ $\\implies b_{15} \\to a_5$.\n- Áp dụng $E \\to DC$: cả 3 hàng đều có $E = a_5$; hàng 3 có $D = a_4$ $\\implies$ hàng 1 đổi $b_{14} \\to a_4$ (và hàng 2 đổi $b_{24} \\to a_4, b_{33} \\to a_3$).\n- Hàng 1 trở thành $(a_1, a_2, a_3, a_4, a_5)$ toàn $a$ $\\implies$ **Bảo toàn thông tin**.\n\n**2. Kiểm tra bảo toàn tập phụ thuộc hàm:**\n- $\\Pi_{ABC}(F)$ chứa $AB \\to C$ và $A \\to B$.\n- $\\Pi_{CE}(F)$ chứa $C \\to E$ và $E \\to C$.\n- $\\Pi_{DE}(F)$ chứa $E \\to D$.\n- Kiểm tra lại $F$: $AB \\to D$ suy ra được từ $AB \\to C$ (trong $R_1$), $C \\to E$ (trong $R_2$) và $E \\to D$ (trong $R_3$). Các PTH $A \\to B, C \\to E, E \\to C, E \\to D$ đều nằm trực tiếp trong $R_1, R_2, R_3$.\n$\\implies$ **Bảo toàn tập phụ thuộc hàm**.\n\n**Kết luận**: **Bảo toàn thông tin, bảo toàn tập phụ thuộc hàm**."
     },
     "relatedKnowledgeIds": [
       "k-ch4-lossless-join",

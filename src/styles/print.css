@@ -1,6 +1,6 @@
 @page {
   size: A4 portrait;
-  margin: 12mm;
+  margin: 10mm;
 }
 
 @media print {
@@ -10,25 +10,45 @@
     color: #111111 !important;
     font-size: 10pt !important;
     line-height: 1.45 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .app-sidebar,
   .app-topbar,
   .mobile-nav-bar,
   .mobile-bottom-nav,
+  .sql-documents-controls,
+  .ui-code-card__actions,
+  .ui-code-modal-backdrop,
+  .exam-nav-resize-handle,
+  .ui-split-handle,
   .no-print {
     display: none !important;
   }
 
+  .exam-review-workspace {
+    grid-template-columns: 1fr !important;
+  }
+
   .app-shell,
+  .app-shell--workspace,
   .app-main,
-  .app-content {
+  .app-content,
+  .app-content--workspace,
+  .workspace-scroll-page,
+  .page-container,
+  .sql-documents-page {
     display: block !important;
+    width: 100% !important;
+    max-width: none !important;
     height: auto !important;
+    min-height: 0 !important;
     overflow: visible !important;
     padding: 0 !important;
     margin: 0 !important;
     background: #ffffff !important;
+    color: #111111 !important;
   }
 
   .cheat-sheet-page {
@@ -42,8 +62,221 @@
     color: #111111 !important;
   }
 
-  .cheat-sheet-block {
-    break-inside: avoid;
-    border-color: #c8c8c8 !important;
+  .cheat-sheet-page h1,
+  .cheat-sheet-page h2,
+  .cheat-sheet-page h3,
+  .cheat-sheet-page h4 {
+    color: #111111 !important;
   }
+
+  .cheat-sheet-grid {
+    gap: 0.55rem !important;
+  }
+
+  .cheat-sheet-block,
+  .cheat-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #c8c8c8 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0.7rem 0.8rem !important;
+  }
+
+  .cheat-sheet-page .ui-code-card,
+  .cheat-sheet-page .ui-code-card__header,
+  .cheat-sheet-page .ui-code-card__pre,
+  .cheat-sheet-page pre {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #cccccc !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    overflow: visible !important;
+  }
+
+  .cheat-sheet-page .ui-code-card__copy {
+    display: none !important;
+  }
+
+  .cheat-sheet-page .data-table-wrap {
+    overflow: visible !important;
+    border-color: #cccccc !important;
+  }
+
+  .cheat-sheet-page .data-table th {
+    background: #f3f3f3 !important;
+    color: #111111 !important;
+  }
+
+  .sql-documents-print {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    color: #111111 !important;
+    background: #ffffff !important;
+  }
+
+  .sql-documents-print h1,
+  .sql-documents-print h2,
+  .sql-documents-print h3,
+  .sql-documents-print h4 {
+    color: #111111 !important;
+  }
+
+  .sql-document-jump-bar,
+  .sql-document-page-break,
+  .sql-documents-screen-only {
+    display: none !important;
+  }
+
+  .sql-documents-a4-deck,
+  .sql-documents-a4-deck--print-only,
+  .sql-doc-a4-stage,
+  .sql-doc-a4-frame,
+  .sql-doc-a4-sheet-transform {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .sql-doc-a4-sheet {
+    transform: none !important;
+    width: 100% !important;
+    min-height: 264mm !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .sql-doc-a4-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .sql-doc-a4-columns--1 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .sql-doc-a4-columns--2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5mm !important;
+    align-items: start !important;
+  }
+
+  .sql-doc-a4-group-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #111111 !important;
+    border-bottom-color: #444444 !important;
+  }
+
+  .sql-doc-a4-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    color: #555555 !important;
+    border-top-color: #cccccc !important;
+  }
+
+  .sql-document-cover {
+    break-after: avoid;
+  }
+
+  .sql-document-group {
+    break-inside: auto;
+  }
+
+  .sql-document-group--page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .sql-document-group > h2,
+  .sql-document-lesson h3,
+  .sql-document-lesson h4 {
+    break-after: avoid;
+  }
+
+  .sql-document-cards {
+    display: grid !important;
+    gap: 0.5rem !important;
+  }
+
+  .sql-document-cards--1 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .sql-document-cards--2,
+  .sql-document-cards--print-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+  }
+
+  .sql-document-lesson {
+    display: flex !important;
+    flex-direction: column !important;
+    width: auto !important;
+    margin: 0 !important;
+    border: 1px solid #d4d4d4 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sql-document-lesson--long {
+    break-inside: auto;
+  }
+
+  .sql-document-lesson pre {
+    color: #111111 !important;
+    background: #ffffff !important;
+    border: 1px solid #cccccc !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    break-inside: avoid;
+  }
+
+  .sql-documents-print--handbook .sql-document-lesson pre {
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  .sql-document-footer {
+    margin-top: 0.5rem;
+    break-before: avoid;
+    break-inside: avoid;
+  }
+
+  .sql-token--keyword,
+  .sql-library-token--keyword { color: #24563B !important; font-weight: 700 !important; }
+  .sql-token--type,
+  .sql-library-token--type { color: #274885 !important; font-weight: 600 !important; }
+  .sql-token--function,
+  .sql-library-token--function { color: #7B4C08 !important; }
+  .sql-token--string,
+  .sql-library-token--string { color: #185830 !important; }
+  .sql-token--comment,
+  .sql-library-token--comment { color: #5C615C !important; font-style: italic !important; }
+  .sql-token--number,
+  .sql-library-token--number { color: #8E1F19 !important; }
+  .sql-token--operator,
+  .sql-library-token--operator { color: #4B504B !important; }
 }

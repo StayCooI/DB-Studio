@@ -1,0 +1,2206 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Phần 1 — DDL",
+    "points": 1.5,
+    "title": "1 — Tạo 5 bảng CSDL (Đề 231)",
+    "prompt": "Viết câu lệnh tạo 5 bảng `CHUCVU`, `PHONGBAN`, `NHANVIEN`, `DUAN`, `PHANCONG` với đầy đủ khóa chính và khóa ngoại.",
+    "datasetId": "ck20202-231-empty",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE CHUCVU (\n  MaChucVu CHAR(5) NOT NULL,\n  TenChucVu VARCHAR(50) NOT NULL,\n  LuongChucVu INT NOT NULL,\n  CONSTRAINT pk_chucvu PRIMARY KEY (MaChucVu)\n);\nCREATE TABLE PHONGBAN (\n  MaPhongBan CHAR(5) NOT NULL,\n  TenPhongBan VARCHAR(50) NOT NULL,\n  DiaDiemPB VARCHAR(20) NOT NULL,\n  CONSTRAINT pk_phongban PRIMARY KEY (MaPhongBan)\n);\nCREATE TABLE NHANVIEN (\n  MaNV CHAR(5) NOT NULL,\n  HoTenNV VARCHAR(50) NOT NULL,\n  NgaySinh DATE NOT NULL,\n  GioiTinh VARCHAR(5) NOT NULL,\n  MaPhongBan CHAR(5) NOT NULL,\n  MaChucVu CHAR(5) NOT NULL,\n  CONSTRAINT pk_nhanvien PRIMARY KEY (MaNV),\n  CONSTRAINT fk_nv_pb FOREIGN KEY (MaPhongBan) REFERENCES PHONGBAN(MaPhongBan),\n  CONSTRAINT fk_nv_cv FOREIGN KEY (MaChucVu) REFERENCES CHUCVU(MaChucVu)\n);\nCREATE TABLE DUAN (\n  MaDA CHAR(5) NOT NULL,\n  TenDuAn VARCHAR(100) NOT NULL,\n  KinhPhi INT NOT NULL,\n  NgayBD DATE NOT NULL,\n  NgayKT DATE NOT NULL,\n  CONSTRAINT pk_duan PRIMARY KEY (MaDA)\n);\nCREATE TABLE PHANCONG (\n  MaNV CHAR(5) NOT NULL,\n  MaDA CHAR(5) NOT NULL,\n  SoNgayCong INT NOT NULL,\n  CONSTRAINT pk_phancong PRIMARY KEY (MaNV, MaDA),\n  CONSTRAINT fk_pc_nv FOREIGN KEY (MaNV) REFERENCES NHANVIEN(MaNV),\n  CONSTRAINT fk_pc_da FOREIGN KEY (MaDA) REFERENCES DUAN(MaDA)\n);",
+    "testCaseIds": [
+      "tc-ck20202-231-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q1-r1",
+        "criterion": "Tạo bảng cha trước (CHUCVU, PHONGBAN, DUAN), bảng con sau (NHANVIEN, PHANCONG)."
+      },
+      {
+        "id": "ck20202-231-q1-r2",
+        "criterion": "Đủ PK đơn/kép và 4 FK."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "1",
+      "isSynthetic": false,
+      "note": "Thời gian 70 phút. Đề gốc không ghi quy định tài liệu.",
+      "materialId": "lab-ck-20202",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "Khai báo `CONSTRAINT fk_... FOREIGN KEY (...) REFERENCES ...`.",
+      "solution": "Tạo 5 bảng theo đúng thứ tự phụ thuộc khóa ngoại."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 5 bảng có quan hệ PK-FK.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `CHUCVU`, `PHONGBAN`, `DUAN` trước.",
+        "Tạo `NHANVIEN` (2 FK) và `PHANCONG` (PK kép + 2 FK)."
+      ],
+      "commonMistakes": [
+        "Tạo `NHANVIEN` trước `CHUCVU`/`PHONGBAN` gây lỗi FK."
+      ],
+      "lookupKeywords": [
+        "create-table",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "CHUCVU",
+          "pk": [
+            "MaChucVu"
+          ],
+          "columns": [
+            {
+              "name": "MaChucVu",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "TenChucVu",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "LuongChucVu",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PHONGBAN",
+          "pk": [
+            "MaPhongBan"
+          ],
+          "columns": [
+            {
+              "name": "MaPhongBan",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "TenPhongBan",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "DiaDiemPB",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MaNV"
+          ],
+          "columns": [
+            {
+              "name": "MaNV",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "HoTenNV",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "NgaySinh",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "GioiTinh",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "MaPhongBan",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "MaChucVu",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaPhongBan",
+              "refTable": "PHONGBAN",
+              "refColumn": "MaPhongBan"
+            },
+            {
+              "column": "MaChucVu",
+              "refTable": "CHUCVU",
+              "refColumn": "MaChucVu"
+            }
+          ]
+        },
+        {
+          "name": "DUAN",
+          "pk": [
+            "MaDA"
+          ],
+          "columns": [
+            {
+              "name": "MaDA",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "TenDuAn",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "KinhPhi",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "NgayBD",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "NgayKT",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PHANCONG",
+          "pk": [
+            "MaNV",
+            "MaDA"
+          ],
+          "columns": [
+            {
+              "name": "MaNV",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "MaDA",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "SoNgayCong",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaNV",
+              "refTable": "NHANVIEN",
+              "refColumn": "MaNV"
+            },
+            {
+              "column": "MaDA",
+              "refTable": "DUAN",
+              "refColumn": "MaDA"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q2-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "trigger",
+      "check-constraint"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.5,
+    "title": "2.1 — Tuổi >= 23 và Giới tính Nam/Nữ",
+    "prompt": "Bảng `NHANVIEN`: nhân viên có tuổi từ `23` trở lên; Giới tính gồm `'Nam'`, `'Nu'` (hoặc `'Nữ'`). *(Lưu ý MySQL 8.4: không cho phép `CURDATE()` trong `CHECK`, cần dùng `BEFORE INSERT` Trigger cho điều kiện tuổi, kết hợp `CHECK` cho Giới tính)*.",
+    "datasetId": "ck20202-231-full",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE NHANVIEN ADD CONSTRAINT chk_nv_gt CHECK (GioiTinh IN ('Nam', 'Nu', 'Nữ'));\nDELIMITER //\nCREATE TRIGGER trg_nv_tuoi BEFORE INSERT ON NHANVIEN\nFOR EACH ROW\nBEGIN\n  IF TIMESTAMPDIFF(YEAR, NEW.NgaySinh, CURDATE()) < 23 THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Tuổi nhân viên phải >= 23';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-ck20202-231-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q2-1-r1",
+        "criterion": "CHECK GioiTinh IN ('Nam','Nu','Nữ')."
+      },
+      {
+        "id": "ck20202-231-q2-1-r2",
+        "criterion": "Trigger BEFORE INSERT kiểm tra tuổi >= 23 bằng TIMESTAMPDIFF(YEAR, NEW.NgaySinh, CURDATE())."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "2.1",
+      "isSynthetic": false,
+      "note": "Chuyển thể CHECK tuổi từ SQL Server sang Trigger MySQL 8.4.",
+      "materialId": "lab-ck-20202",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "MySQL cấm `CURDATE()` trong `CHECK`; tách phần tuổi sang `BEFORE INSERT` Trigger.",
+      "level2": "Dùng `TIMESTAMPDIFF(YEAR, NEW.NgaySinh, CURDATE())`.",
+      "solution": "Kết hợp `CHECK (GioiTinh IN ...)` và Trigger `trg_nv_tuoi`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc động theo ngày hiện tại trong MySQL 8.4 phải dùng Trigger.",
+      "patternIds": [
+        "business-rule-check",
+        "create-trigger"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK` cho `GioiTinh`.",
+        "Tạo Trigger `BEFORE INSERT ON NHANVIEN` kiểm tra tuổi."
+      ],
+      "commonMistakes": [
+        "Dùng `CURDATE()` trong `CHECK` gây lỗi MySQL 3814."
+      ],
+      "lookupKeywords": [
+        "trigger",
+        "curdate",
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "NHANVIEN",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Tuổi >= 23 và GioiTinh hợp lệ",
+          "sql": "INSERT INTO NHANVIEN VALUES ('T1','Test','1990-01-01','Nam','CNPM','GD');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Tuổi < 23 bị chặn",
+          "sql": "INSERT INTO NHANVIEN VALUES ('T2','Young','2015-01-01','Nam','CNPM','GD');",
+          "expectSuccess": false,
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q2-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "alter-table"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.5,
+    "title": "2.2 — Lương chức vụ từ 800 đến 2000",
+    "prompt": "Bảng `CHUCVU`: `LuongChucVu >= 800` và `<= 2000`.",
+    "datasetId": "ck20202-231-schema-only",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE CHUCVU ADD CONSTRAINT chk_cv_luong CHECK (LuongChucVu BETWEEN 800 AND 2000);",
+    "testCaseIds": [
+      "tc-ck20202-231-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q2-2-r1",
+        "criterion": "CHECK (LuongChucVu >= 800 AND LuongChucVu <= 2000)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "2.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `ALTER TABLE CHUCVU ADD CONSTRAINT ... CHECK (...)`.",
+      "level2": "`BETWEEN 800 AND 2000`.",
+      "solution": "CHECK (LuongChucVu BETWEEN 800 AND 2000)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc miền giá trị số bằng `CHECK`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE CHUCVU ADD CONSTRAINT`.",
+        "Viết `CHECK (LuongChucVu BETWEEN 800 AND 2000)`."
+      ],
+      "commonMistakes": [
+        "Dùng `<` thay vì `<=` ở biên."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "CHUCVU",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Biên hợp lệ 800 và 2000",
+          "sql": "INSERT INTO CHUCVU VALUES ('C1','A',800), ('C2','B',2000);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Ngoài biên 799",
+          "sql": "INSERT INTO CHUCVU VALUES ('C3','C',799);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        },
+        {
+          "label": "Ngoài biên 2001",
+          "sql": "INSERT INTO CHUCVU VALUES ('C4','D',2001);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q2-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "date-functions"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.5,
+    "title": "2.3 — Ngày KT sau Ngày BD 3 năm & Kinh phí >= 2,000,000",
+    "prompt": "Bảng `DUAN`: `NgayKT` sau `NgayBD` ít nhất `3` năm, `KinhPhi >= 2000000`.",
+    "datasetId": "ck20202-231-schema-only",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE DUAN ADD CONSTRAINT chk_da_ngay_kp CHECK (NgayKT >= DATE_ADD(NgayBD, INTERVAL 3 YEAR) AND KinhPhi >= 2000000);",
+    "testCaseIds": [
+      "tc-ck20202-231-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q2-3-r1",
+        "criterion": "NgayKT >= DATE_ADD(NgayBD, INTERVAL 3 YEAR)."
+      },
+      {
+        "id": "ck20202-231-q2-3-r2",
+        "criterion": "KinhPhi >= 2000000."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "2.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `DATE_ADD(NgayBD, INTERVAL ... YEAR)` trong `CHECK`.",
+      "level2": "Kết hợp `AND KinhPhi >= 2000000`.",
+      "solution": "CHECK (NgayKT >= DATE_ADD(NgayBD, INTERVAL 3 YEAR) AND KinhPhi >= 2000000)."
+    },
+    "openBookGuide": {
+      "patternSummary": "So sánh hai cột ngày bằng `DATE_ADD` trong `CHECK`.",
+      "patternIds": [
+        "check-constraint",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Dùng `DATE_ADD(NgayBD, INTERVAL ... YEAR)`.",
+        "Kết hợp điều kiện `KinhPhi`."
+      ],
+      "commonMistakes": [
+        "Dùng `YEAR(NgayKT) - YEAR(NgayBD)` sẽ sai lệch ngày/tháng."
+      ],
+      "lookupKeywords": [
+        "check-constraint",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "DUAN",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Hợp lệ",
+          "sql": "INSERT INTO DUAN VALUES ('D1','Test',2000000,'2020-01-01','2023-01-01');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Thiếu năm bị chặn",
+          "sql": "INSERT INTO DUAN VALUES ('D2','Test2',2000000,'2020-01-01','2021-01-01');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        },
+        {
+          "label": "Kinh phí thấp bị chặn",
+          "sql": "INSERT INTO DUAN VALUES ('D3','Test3',1999900,'2020-01-01','2025-01-01');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q2-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.5,
+    "title": "2.4 — Số ngày công >= 150 và < 500",
+    "prompt": "Bảng `PHANCONG`: `SoNgayCong >= 150` và `< 500`.",
+    "datasetId": "ck20202-231-full",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE PHANCONG ADD CONSTRAINT chk_pc_nc CHECK (SoNgayCong >= 150 AND SoNgayCong < 500);",
+    "testCaseIds": [
+      "tc-ck20202-231-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q2-4-r1",
+        "criterion": "Chú ý dấu `< 500` (không lấy dấu `=`)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "2.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CHECK (SoNgayCong >= ... AND SoNgayCong < ...)`.",
+      "level2": "Không dùng `BETWEEN` vì `BETWEEN` lấy cả cận trên.",
+      "solution": "CHECK (SoNgayCong >= 150 AND SoNgayCong < 500)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Phân biệt nửa khoảng `[a, b)` (`>= a AND < b`) với `BETWEEN`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE PHANCONG ADD CONSTRAINT`.",
+        "Viết `SoNgayCong >= 150 AND SoNgayCong < 500`."
+      ],
+      "commonMistakes": [
+        "Dùng `BETWEEN` sẽ cho phép giá trị bằng cận trên."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "PHANCONG",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Giá trị biên 150 hợp lệ",
+          "sql": "INSERT INTO PHANCONG VALUES ('NV010','DA001',150);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Giá trị 500 bị chặn (< 500)",
+          "sql": "INSERT INTO PHANCONG VALUES ('NV010','DA003',500);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into",
+      "foreign-key"
+    ],
+    "section": "Phần 3 — DML",
+    "points": 2.5,
+    "title": "3 — Nhập dữ liệu cho 5 bảng (Đề 231)",
+    "prompt": "Nhập dữ liệu cho 5 bảng `CHUCVU`, `PHONGBAN`, `NHANVIEN`, `DUAN`, `PHANCONG` theo bảng dữ liệu trang 2 (ít nhất 1 bản ghi hợp lệ mỗi bảng khi luyện tập).",
+    "datasetId": "ck20202-231-schema-only",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO CHUCVU VALUES ('GD', 'Giam doc', 1000);\nINSERT INTO PHONGBAN VALUES ('CNPM', 'Cong Nghe Phan Mem', 'B1-601');\nINSERT INTO NHANVIEN VALUES ('NV001', 'Tran Thanh Long', '1983-03-01', 'Nam', 'CNPM', 'GD');\nINSERT INTO DUAN VALUES ('DA001', 'QL Thong tin CSVC', 5000000, '2020-01-01', '2023-01-01');\nINSERT INTO PHANCONG VALUES ('NV001', 'DA001', 200);",
+    "testCaseIds": [
+      "tc-ck20202-231-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q3-r1",
+        "criterion": "Nhập CHUCVU, PHONGBAN, DUAN trước; NHANVIEN và PHANCONG sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn bảng cha trước bảng con.",
+      "level2": "Định dạng ngày `'YYYY-MM-DD'`.",
+      "solution": "Chèn đủ 5 bảng theo đúng thứ tự FK."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập dữ liệu tuân thủ khóa ngoại.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn `CHUCVU`, `PHONGBAN`, `DUAN`.",
+        "Chèn `NHANVIEN` rồi `PHANCONG`."
+      ],
+      "commonMistakes": [
+        "Chèn `PHANCONG` trước `NHANVIEN` hoặc `DUAN`."
+      ],
+      "lookupKeywords": [
+        "insert-into",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "CHUCVU",
+          "pk": [
+            "MaChucVu"
+          ]
+        },
+        {
+          "name": "PHONGBAN",
+          "pk": [
+            "MaPhongBan"
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MaNV"
+          ]
+        },
+        {
+          "name": "DUAN",
+          "pk": [
+            "MaDA"
+          ]
+        },
+        {
+          "name": "PHANCONG",
+          "pk": [
+            "MaNV",
+            "MaDA"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q4-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "order-by"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.1 — Nhân viên thực hiện dự án DA003",
+    "prompt": "Tìm các nhân viên đang thực hiện dự án mã `DA003` (`HoTenNV`, `TenChucVu`, `SoNgayCong`, `LuongChucVu`, `TienLuong = SoNgayCong * LuongChucVu`), sắp xếp `TienLuong` giảm dần.",
+    "datasetId": "ck20202-231-full",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.HoTenNV, cv.TenChucVu, pc.SoNgayCong, cv.LuongChucVu,\n       (pc.SoNgayCong * cv.LuongChucVu) AS TienLuong\nFROM NHANVIEN nv\nJOIN CHUCVU cv ON nv.MaChucVu = cv.MaChucVu\nJOIN PHANCONG pc ON nv.MaNV = pc.MaNV\nWHERE pc.MaDA = 'DA003'\nORDER BY TienLuong DESC;",
+    "testCaseIds": [
+      "tc-ck20202-231-full",
+      "tc-ck20202-231-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q4-1-r1",
+        "criterion": "JOIN NHANVIEN, CHUCVU, PHANCONG."
+      },
+      {
+        "id": "ck20202-231-q4-1-r2",
+        "criterion": "Lọc WHERE pc.MaDA = 'DA003' và ORDER BY TienLuong DESC."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "4.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 3 bảng `NHANVIEN`, `CHUCVU`, `PHANCONG`.",
+      "level2": "Tính `pc.SoNgayCong * cv.LuongChucVu AS TienLuong`.",
+      "solution": "Lọc `pc.MaDA = 'DA003'` và `ORDER BY TienLuong DESC`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Truy vấn kết hợp 3 bảng và tính cột dẫn xuất.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN` với `CHUCVU` và `PHANCONG`.",
+        "Lọc `MaDA = 'DA003'`.",
+        "Sắp xếp giảm dần theo `TienLuong`."
+      ],
+      "commonMistakes": [
+        "Quên sắp xếp giảm dần `DESC`."
+      ],
+      "lookupKeywords": [
+        "inner-join",
+        "order-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q4-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "left-join",
+      "group-by"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.2 — Thống kê số dự án, ngày công, tổng lương mỗi nhân viên",
+    "prompt": "Tìm mã, tên nhân viên, số dự án tham gia, tổng số ngày công, tổng lương các dự án của mỗi nhân viên, sắp xếp tăng dần theo tổng số ngày công.",
+    "datasetId": "ck20202-231-full",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MaNV, nv.HoTenNV,\n       COUNT(pc.MaDA) AS SoDuAn,\n       COALESCE(SUM(pc.SoNgayCong), 0) AS TongNgayCong,\n       COALESCE(SUM(pc.SoNgayCong * cv.LuongChucVu), 0) AS TongLuong\nFROM NHANVIEN nv\nJOIN CHUCVU cv ON nv.MaChucVu = cv.MaChucVu\nLEFT JOIN PHANCONG pc ON nv.MaNV = pc.MaNV\nGROUP BY nv.MaNV, nv.HoTenNV\nORDER BY TongNgayCong ASC;",
+    "testCaseIds": [
+      "tc-ck20202-231-full",
+      "tc-ck20202-231-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q4-2-r1",
+        "criterion": "Dùng LEFT JOIN PHANCONG để giữ cả nhân viên chưa tham gia dự án (0 ngày công)."
+      },
+      {
+        "id": "ck20202-231-q4-2-r2",
+        "criterion": "ORDER BY TongNgayCong ASC."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "4.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `LEFT JOIN PHANCONG` + `GROUP BY`.",
+      "level2": "Dùng `COALESCE(SUM(...), 0)` cho nhân viên chưa có dự án.",
+      "solution": "Nhóm theo `nv.MaNV, nv.HoTenNV` và `ORDER BY TongNgayCong ASC`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê trên mỗi đối tượng (kể cả đối tượng có 0 bản ghi con).",
+      "patternIds": [
+        "left-join-null",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN` với `CHUCVU` và `LEFT JOIN PHANCONG`.",
+        "Tính `COUNT(pc.MaDA)`, `SUM(pc.SoNgayCong)`, `SUM(pc.SoNgayCong * cv.LuongChucVu)`.",
+        "Sắp xếp tăng dần."
+      ],
+      "commonMistakes": [
+        "Dùng `INNER JOIN` làm mất nhân viên chưa tham gia dự án nào."
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q4-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "date-functions"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.3 — Nhân viên GVThS tham gia dự án kết thúc năm 2023",
+    "prompt": "Tìm nhân viên là `GVThS` (`MaNV`, `HoTenNV`, `TenPhongBan`, `TenDuAn`) có tham gia dự án kết thúc năm `2023`.",
+    "datasetId": "ck20202-231-full",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MaNV, nv.HoTenNV, pb.TenPhongBan, da.TenDuAn\nFROM NHANVIEN nv\nJOIN PHONGBAN pb ON nv.MaPhongBan = pb.MaPhongBan\nJOIN PHANCONG pc ON nv.MaNV = pc.MaNV\nJOIN DUAN da ON pc.MaDA = da.MaDA\nWHERE nv.MaChucVu = 'GVThS'\n  AND YEAR(da.NgayKT) = 2023;",
+    "testCaseIds": [
+      "tc-ck20202-231-full",
+      "tc-ck20202-231-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q4-3-r1",
+        "criterion": "Lọc nv.MaChucVu = 'GVThS' và YEAR(da.NgayKT) = 2023."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "4.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng `NHANVIEN`, `PHONGBAN`, `PHANCONG`, `DUAN`.",
+      "level2": "Lọc `YEAR(da.NgayKT) = 2023`.",
+      "solution": "WHERE nv.MaChucVu = 'GVThS' AND YEAR(da.NgayKT) = 2023."
+    },
+    "openBookGuide": {
+      "patternSummary": "JOIN nhiều bảng và lọc theo năm kết thúc.",
+      "patternIds": [
+        "inner-join",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN`, `PHONGBAN`, `PHANCONG`, `DUAN`.",
+        "Lọc `MaChucVu = 'GVThS'` và `YEAR(NgayKT) = 2023`."
+      ],
+      "commonMistakes": [
+        "Lọc sai cột `NgayBD` thay vì `NgayKT`."
+      ],
+      "lookupKeywords": [
+        "inner-join",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-231-q4-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.4 — Dự án có tổng tiền công thực tế cao nhất",
+    "prompt": "Tìm dự án có Tổng tiền công thực tế cao nhất (`MaDA`, `TenDuAn`, `TongSoNgayCong`, `KinhPhi`, `TongTienCongThucTe`, `KinhPhiConLai`). *(Hỗ trợ đồng hạng)*.",
+    "datasetId": "ck20202-231-full",
+    "datasetName": "QLDA_20202_De231",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT da.MaDA, da.TenDuAn,\n       SUM(pc.SoNgayCong) AS TongSoNgayCong,\n       da.KinhPhi,\n       SUM(pc.SoNgayCong * cv.LuongChucVu) AS TongTienCongThucTe,\n       (da.KinhPhi - SUM(pc.SoNgayCong * cv.LuongChucVu)) AS KinhPhiConLai\nFROM DUAN da\nJOIN PHANCONG pc ON da.MaDA = pc.MaDA\nJOIN NHANVIEN nv ON pc.MaNV = nv.MaNV\nJOIN CHUCVU cv ON nv.MaChucVu = cv.MaChucVu\nGROUP BY da.MaDA, da.TenDuAn, da.KinhPhi\nHAVING SUM(pc.SoNgayCong * cv.LuongChucVu) = (\n  SELECT MAX(t.TongTien)\n  FROM (\n    SELECT SUM(pc2.SoNgayCong * cv2.LuongChucVu) AS TongTien\n    FROM PHANCONG pc2\n    JOIN NHANVIEN nv2 ON pc2.MaNV = nv2.MaNV\n    JOIN CHUCVU cv2 ON nv2.MaChucVu = cv2.MaChucVu\n    GROUP BY pc2.MaDA\n  ) t\n);",
+    "testCaseIds": [
+      "tc-ck20202-231-full",
+      "tc-ck20202-231-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-231-q4-4-r1",
+        "criterion": "Tính TongTienCongThucTe = SUM(SoNgayCong * LuongChucVu)."
+      },
+      {
+        "id": "ck20202-231-q4-4-r2",
+        "criterion": "Dùng HAVING = (SELECT MAX(...)) để xử lý đồng hạng."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 231)",
+      "year": "2020",
+      "shift": "20202-De231",
+      "questionNumber": "4.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nhóm theo dự án và dùng `HAVING SUM(...) = (SELECT MAX(...) ...)`.",
+      "level2": "Không dùng `LIMIT 1` nếu có thể đồng hạng.",
+      "solution": "JOIN `DUAN`, `PHANCONG`, `NHANVIEN`, `CHUCVU` và dùng subquery tìm MAX."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm giá trị lớn nhất theo nhóm có xử lý đồng hạng.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Nhóm theo `da.MaDA, da.TenDuAn, da.KinhPhi`.",
+        "Tính tổng tiền công và kinh phí còn lại.",
+        "So sánh bằng `HAVING` với `MAX` từ subquery."
+      ],
+      "commonMistakes": [
+        "Dùng `LIMIT 1` bỏ sót dự án đồng hạng."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Phần 1 — DDL",
+    "points": 1.5,
+    "title": "1 — Tạo 5 bảng CSDL (Đề 232)",
+    "prompt": "Viết câu lệnh tạo 5 bảng `CHUCVU`, `PHONGBAN`, `NHANVIEN`, `DUAN`, `PHANCONG` với đầy đủ khóa chính và khóa ngoại.",
+    "datasetId": "ck20202-231-empty",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE CHUCVU (\n  MaChucVu CHAR(5) NOT NULL,\n  TenChucVu VARCHAR(50) NOT NULL,\n  LuongChucVu INT NOT NULL,\n  CONSTRAINT pk_chucvu PRIMARY KEY (MaChucVu)\n);\nCREATE TABLE PHONGBAN (\n  MaPhongBan CHAR(5) NOT NULL,\n  TenPhongBan VARCHAR(50) NOT NULL,\n  DiaDiemPB VARCHAR(20) NOT NULL,\n  CONSTRAINT pk_phongban PRIMARY KEY (MaPhongBan)\n);\nCREATE TABLE NHANVIEN (\n  MaNV CHAR(5) NOT NULL,\n  HoTenNV VARCHAR(50) NOT NULL,\n  NgaySinh DATE NOT NULL,\n  GioiTinh VARCHAR(5) NOT NULL,\n  MaPhongBan CHAR(5) NOT NULL,\n  MaChucVu CHAR(5) NOT NULL,\n  CONSTRAINT pk_nhanvien PRIMARY KEY (MaNV),\n  CONSTRAINT fk_nv_pb FOREIGN KEY (MaPhongBan) REFERENCES PHONGBAN(MaPhongBan),\n  CONSTRAINT fk_nv_cv FOREIGN KEY (MaChucVu) REFERENCES CHUCVU(MaChucVu)\n);\nCREATE TABLE DUAN (\n  MaDA CHAR(5) NOT NULL,\n  TenDuAn VARCHAR(100) NOT NULL,\n  KinhPhi INT NOT NULL,\n  NgayBD DATE NOT NULL,\n  NgayKT DATE NOT NULL,\n  CONSTRAINT pk_duan PRIMARY KEY (MaDA)\n);\nCREATE TABLE PHANCONG (\n  MaNV CHAR(5) NOT NULL,\n  MaDA CHAR(5) NOT NULL,\n  SoNgayCong INT NOT NULL,\n  CONSTRAINT pk_phancong PRIMARY KEY (MaNV, MaDA),\n  CONSTRAINT fk_pc_nv FOREIGN KEY (MaNV) REFERENCES NHANVIEN(MaNV),\n  CONSTRAINT fk_pc_da FOREIGN KEY (MaDA) REFERENCES DUAN(MaDA)\n);",
+    "testCaseIds": [
+      "tc-ck20202-231-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q1-r1",
+        "criterion": "Tạo bảng cha trước (CHUCVU, PHONGBAN, DUAN), bảng con sau (NHANVIEN, PHANCONG)."
+      },
+      {
+        "id": "ck20202-232-q1-r2",
+        "criterion": "Đủ PK đơn/kép và 4 FK."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "1",
+      "isSynthetic": false,
+      "note": "Thời gian 75 phút. Đề gốc không ghi quy định tài liệu.",
+      "materialId": "lab-ck-20202",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "Khai báo `CONSTRAINT fk_... FOREIGN KEY (...) REFERENCES ...`.",
+      "solution": "Tạo 5 bảng theo đúng thứ tự phụ thuộc khóa ngoại."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 5 bảng có quan hệ PK-FK.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `CHUCVU`, `PHONGBAN`, `DUAN` trước.",
+        "Tạo `NHANVIEN` (2 FK) và `PHANCONG` (PK kép + 2 FK)."
+      ],
+      "commonMistakes": [
+        "Tạo `NHANVIEN` trước `CHUCVU`/`PHONGBAN` gây lỗi FK."
+      ],
+      "lookupKeywords": [
+        "create-table",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "CHUCVU",
+          "pk": [
+            "MaChucVu"
+          ],
+          "columns": [
+            {
+              "name": "MaChucVu",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "TenChucVu",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "LuongChucVu",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PHONGBAN",
+          "pk": [
+            "MaPhongBan"
+          ],
+          "columns": [
+            {
+              "name": "MaPhongBan",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "TenPhongBan",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "DiaDiemPB",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MaNV"
+          ],
+          "columns": [
+            {
+              "name": "MaNV",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "HoTenNV",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "NgaySinh",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "GioiTinh",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "MaPhongBan",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "MaChucVu",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaPhongBan",
+              "refTable": "PHONGBAN",
+              "refColumn": "MaPhongBan"
+            },
+            {
+              "column": "MaChucVu",
+              "refTable": "CHUCVU",
+              "refColumn": "MaChucVu"
+            }
+          ]
+        },
+        {
+          "name": "DUAN",
+          "pk": [
+            "MaDA"
+          ],
+          "columns": [
+            {
+              "name": "MaDA",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "TenDuAn",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "KinhPhi",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "NgayBD",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "NgayKT",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PHANCONG",
+          "pk": [
+            "MaNV",
+            "MaDA"
+          ],
+          "columns": [
+            {
+              "name": "MaNV",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "MaDA",
+              "compatTypes": [
+                "char",
+                "varchar"
+              ]
+            },
+            {
+              "name": "SoNgayCong",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MaNV",
+              "refTable": "NHANVIEN",
+              "refColumn": "MaNV"
+            },
+            {
+              "column": "MaDA",
+              "refTable": "DUAN",
+              "refColumn": "MaDA"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q2-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "trigger",
+      "check-constraint"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.5,
+    "title": "2.1 — Tuổi >= 25 và Giới tính Nam/Nữ",
+    "prompt": "Bảng `NHANVIEN`: nhân viên có tuổi từ `25` trở lên; Giới tính gồm `'Nam'`, `'Nu'` (hoặc `'Nữ'`). *(Lưu ý MySQL 8.4: không cho phép `CURDATE()` trong `CHECK`, cần dùng `BEFORE INSERT` Trigger cho điều kiện tuổi, kết hợp `CHECK` cho Giới tính)*.",
+    "datasetId": "ck20202-232-full",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE NHANVIEN ADD CONSTRAINT chk_nv_gt CHECK (GioiTinh IN ('Nam', 'Nu', 'Nữ'));\nDELIMITER //\nCREATE TRIGGER trg_nv_tuoi BEFORE INSERT ON NHANVIEN\nFOR EACH ROW\nBEGIN\n  IF TIMESTAMPDIFF(YEAR, NEW.NgaySinh, CURDATE()) < 25 THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Tuổi nhân viên phải >= 25';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-ck20202-232-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q2-1-r1",
+        "criterion": "CHECK GioiTinh IN ('Nam','Nu','Nữ')."
+      },
+      {
+        "id": "ck20202-232-q2-1-r2",
+        "criterion": "Trigger BEFORE INSERT kiểm tra tuổi >= 25 bằng TIMESTAMPDIFF(YEAR, NEW.NgaySinh, CURDATE())."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "2.1",
+      "isSynthetic": false,
+      "note": "Chuyển thể CHECK tuổi từ SQL Server sang Trigger MySQL 8.4.",
+      "materialId": "lab-ck-20202",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "MySQL cấm `CURDATE()` trong `CHECK`; tách phần tuổi sang `BEFORE INSERT` Trigger.",
+      "level2": "Dùng `TIMESTAMPDIFF(YEAR, NEW.NgaySinh, CURDATE())`.",
+      "solution": "Kết hợp `CHECK (GioiTinh IN ...)` và Trigger `trg_nv_tuoi`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc động theo ngày hiện tại trong MySQL 8.4 phải dùng Trigger.",
+      "patternIds": [
+        "business-rule-check",
+        "create-trigger"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK` cho `GioiTinh`.",
+        "Tạo Trigger `BEFORE INSERT ON NHANVIEN` kiểm tra tuổi."
+      ],
+      "commonMistakes": [
+        "Dùng `CURDATE()` trong `CHECK` gây lỗi MySQL 3814."
+      ],
+      "lookupKeywords": [
+        "trigger",
+        "curdate",
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "NHANVIEN",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Tuổi >= 25 và GioiTinh hợp lệ",
+          "sql": "INSERT INTO NHANVIEN VALUES ('T1','Test','1990-01-01','Nam','CNPM','GD');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Tuổi < 25 bị chặn",
+          "sql": "INSERT INTO NHANVIEN VALUES ('T2','Young','2015-01-01','Nam','CNPM','GD');",
+          "expectSuccess": false,
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q2-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "alter-table"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.5,
+    "title": "2.2 — Lương chức vụ từ 500 đến 1500",
+    "prompt": "Bảng `CHUCVU`: `LuongChucVu >= 500` và `<= 1500`.",
+    "datasetId": "ck20202-231-schema-only",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE CHUCVU ADD CONSTRAINT chk_cv_luong CHECK (LuongChucVu BETWEEN 500 AND 1500);",
+    "testCaseIds": [
+      "tc-ck20202-231-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q2-2-r1",
+        "criterion": "CHECK (LuongChucVu >= 500 AND LuongChucVu <= 1500)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "2.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `ALTER TABLE CHUCVU ADD CONSTRAINT ... CHECK (...)`.",
+      "level2": "`BETWEEN 500 AND 1500`.",
+      "solution": "CHECK (LuongChucVu BETWEEN 500 AND 1500)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc miền giá trị số bằng `CHECK`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE CHUCVU ADD CONSTRAINT`.",
+        "Viết `CHECK (LuongChucVu BETWEEN 500 AND 1500)`."
+      ],
+      "commonMistakes": [
+        "Dùng `<` thay vì `<=` ở biên."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "CHUCVU",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Biên hợp lệ 500 và 1500",
+          "sql": "INSERT INTO CHUCVU VALUES ('C1','A',500), ('C2','B',1500);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Ngoài biên 499",
+          "sql": "INSERT INTO CHUCVU VALUES ('C3','C',499);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        },
+        {
+          "label": "Ngoài biên 1501",
+          "sql": "INSERT INTO CHUCVU VALUES ('C4','D',1501);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q2-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "date-functions"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.5,
+    "title": "2.3 — Ngày KT sau Ngày BD 2 năm & Kinh phí >= 1,500,000",
+    "prompt": "Bảng `DUAN`: `NgayKT` sau `NgayBD` ít nhất `2` năm, `KinhPhi >= 1500000`.",
+    "datasetId": "ck20202-231-schema-only",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE DUAN ADD CONSTRAINT chk_da_ngay_kp CHECK (NgayKT >= DATE_ADD(NgayBD, INTERVAL 2 YEAR) AND KinhPhi >= 1500000);",
+    "testCaseIds": [
+      "tc-ck20202-231-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q2-3-r1",
+        "criterion": "NgayKT >= DATE_ADD(NgayBD, INTERVAL 2 YEAR)."
+      },
+      {
+        "id": "ck20202-232-q2-3-r2",
+        "criterion": "KinhPhi >= 1500000."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "2.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `DATE_ADD(NgayBD, INTERVAL ... YEAR)` trong `CHECK`.",
+      "level2": "Kết hợp `AND KinhPhi >= 1500000`.",
+      "solution": "CHECK (NgayKT >= DATE_ADD(NgayBD, INTERVAL 2 YEAR) AND KinhPhi >= 1500000)."
+    },
+    "openBookGuide": {
+      "patternSummary": "So sánh hai cột ngày bằng `DATE_ADD` trong `CHECK`.",
+      "patternIds": [
+        "check-constraint",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Dùng `DATE_ADD(NgayBD, INTERVAL ... YEAR)`.",
+        "Kết hợp điều kiện `KinhPhi`."
+      ],
+      "commonMistakes": [
+        "Dùng `YEAR(NgayKT) - YEAR(NgayBD)` sẽ sai lệch ngày/tháng."
+      ],
+      "lookupKeywords": [
+        "check-constraint",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "DUAN",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Hợp lệ",
+          "sql": "INSERT INTO DUAN VALUES ('D1','Test',1500000,'2020-01-01','2022-01-01');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Thiếu năm bị chặn",
+          "sql": "INSERT INTO DUAN VALUES ('D2','Test2',1500000,'2020-01-01','2021-01-01');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        },
+        {
+          "label": "Kinh phí thấp bị chặn",
+          "sql": "INSERT INTO DUAN VALUES ('D3','Test3',1499900,'2020-01-01','2025-01-01');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q2-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint"
+    ],
+    "section": "Phần 2 — Ràng buộc",
+    "points": 0.5,
+    "title": "2.4 — Số ngày công >= 100 và < 300",
+    "prompt": "Bảng `PHANCONG`: `SoNgayCong >= 100` và `< 300`.",
+    "datasetId": "ck20202-232-full",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE PHANCONG ADD CONSTRAINT chk_pc_nc CHECK (SoNgayCong >= 100 AND SoNgayCong < 300);",
+    "testCaseIds": [
+      "tc-ck20202-232-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q2-4-r1",
+        "criterion": "Chú ý dấu `< 300` (không lấy dấu `=`)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "2.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CHECK (SoNgayCong >= ... AND SoNgayCong < ...)`.",
+      "level2": "Không dùng `BETWEEN` vì `BETWEEN` lấy cả cận trên.",
+      "solution": "CHECK (SoNgayCong >= 100 AND SoNgayCong < 300)."
+    },
+    "openBookGuide": {
+      "patternSummary": "Phân biệt nửa khoảng `[a, b)` (`>= a AND < b`) với `BETWEEN`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE PHANCONG ADD CONSTRAINT`.",
+        "Viết `SoNgayCong >= 100 AND SoNgayCong < 300`."
+      ],
+      "commonMistakes": [
+        "Dùng `BETWEEN` sẽ cho phép giá trị bằng cận trên."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "PHANCONG",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Giá trị biên 100 hợp lệ",
+          "sql": "INSERT INTO PHANCONG VALUES ('NV010','DA001',100);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Giá trị 300 bị chặn (< 300)",
+          "sql": "INSERT INTO PHANCONG VALUES ('NV010','DA003',300);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into",
+      "foreign-key"
+    ],
+    "section": "Phần 3 — DML",
+    "points": 2.5,
+    "title": "3 — Nhập dữ liệu cho 5 bảng (Đề 232)",
+    "prompt": "Nhập dữ liệu cho 5 bảng `CHUCVU`, `PHONGBAN`, `NHANVIEN`, `DUAN`, `PHANCONG` theo bảng dữ liệu trang 4 (ít nhất 1 bản ghi hợp lệ mỗi bảng khi luyện tập).",
+    "datasetId": "ck20202-231-schema-only",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO CHUCVU VALUES ('GD', 'Giam doc', 1000);\nINSERT INTO PHONGBAN VALUES ('CNPM', 'Cong Nghe Phan Mem', 'B1-601');\nINSERT INTO NHANVIEN VALUES ('NV001', 'Tran Thanh Long', '1983-03-01', 'Nam', 'CNPM', 'GD');\nINSERT INTO DUAN VALUES ('DA001', 'QL Thong tin CSVC', 5000000, '2020-01-01', '2023-01-01');\nINSERT INTO PHANCONG VALUES ('NV001', 'DA001', 200);",
+    "testCaseIds": [
+      "tc-ck20202-231-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q3-r1",
+        "criterion": "Nhập CHUCVU, PHONGBAN, DUAN trước; NHANVIEN và PHANCONG sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn bảng cha trước bảng con.",
+      "level2": "Định dạng ngày `'YYYY-MM-DD'`.",
+      "solution": "Chèn đủ 5 bảng theo đúng thứ tự FK."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập dữ liệu tuân thủ khóa ngoại.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn `CHUCVU`, `PHONGBAN`, `DUAN`.",
+        "Chèn `NHANVIEN` rồi `PHANCONG`."
+      ],
+      "commonMistakes": [
+        "Chèn `PHANCONG` trước `NHANVIEN` hoặc `DUAN`."
+      ],
+      "lookupKeywords": [
+        "insert-into",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "CHUCVU",
+          "pk": [
+            "MaChucVu"
+          ]
+        },
+        {
+          "name": "PHONGBAN",
+          "pk": [
+            "MaPhongBan"
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MaNV"
+          ]
+        },
+        {
+          "name": "DUAN",
+          "pk": [
+            "MaDA"
+          ]
+        },
+        {
+          "name": "PHANCONG",
+          "pk": [
+            "MaNV",
+            "MaDA"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q4-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "order-by"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.1 — Nhân viên thực hiện dự án DA004",
+    "prompt": "Tìm các nhân viên đang thực hiện dự án mã `DA004` (`HoTenNV`, `TenChucVu`, `SoNgayCong`, `LuongChucVu`, `TienLuong = SoNgayCong * LuongChucVu`), sắp xếp `TienLuong` giảm dần.",
+    "datasetId": "ck20202-232-full",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.HoTenNV, cv.TenChucVu, pc.SoNgayCong, cv.LuongChucVu,\n       (pc.SoNgayCong * cv.LuongChucVu) AS TienLuong\nFROM NHANVIEN nv\nJOIN CHUCVU cv ON nv.MaChucVu = cv.MaChucVu\nJOIN PHANCONG pc ON nv.MaNV = pc.MaNV\nWHERE pc.MaDA = 'DA004'\nORDER BY TienLuong DESC;",
+    "testCaseIds": [
+      "tc-ck20202-232-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q4-1-r1",
+        "criterion": "JOIN NHANVIEN, CHUCVU, PHANCONG."
+      },
+      {
+        "id": "ck20202-232-q4-1-r2",
+        "criterion": "Lọc WHERE pc.MaDA = 'DA004' và ORDER BY TienLuong DESC."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "4.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 3 bảng `NHANVIEN`, `CHUCVU`, `PHANCONG`.",
+      "level2": "Tính `pc.SoNgayCong * cv.LuongChucVu AS TienLuong`.",
+      "solution": "Lọc `pc.MaDA = 'DA004'` và `ORDER BY TienLuong DESC`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Truy vấn kết hợp 3 bảng và tính cột dẫn xuất.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN` với `CHUCVU` và `PHANCONG`.",
+        "Lọc `MaDA = 'DA004'`.",
+        "Sắp xếp giảm dần theo `TienLuong`."
+      ],
+      "commonMistakes": [
+        "Quên sắp xếp giảm dần `DESC`."
+      ],
+      "lookupKeywords": [
+        "inner-join",
+        "order-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q4-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "left-join",
+      "group-by"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.2 — Thống kê số dự án, ngày công, tổng lương mỗi nhân viên",
+    "prompt": "Tìm mã, tên nhân viên, số dự án tham gia, tổng số ngày công, tổng lương các dự án của mỗi nhân viên, sắp xếp tăng dần theo tổng số ngày công.",
+    "datasetId": "ck20202-232-full",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MaNV, nv.HoTenNV,\n       COUNT(pc.MaDA) AS SoDuAn,\n       COALESCE(SUM(pc.SoNgayCong), 0) AS TongNgayCong,\n       COALESCE(SUM(pc.SoNgayCong * cv.LuongChucVu), 0) AS TongLuong\nFROM NHANVIEN nv\nJOIN CHUCVU cv ON nv.MaChucVu = cv.MaChucVu\nLEFT JOIN PHANCONG pc ON nv.MaNV = pc.MaNV\nGROUP BY nv.MaNV, nv.HoTenNV\nORDER BY TongNgayCong ASC;",
+    "testCaseIds": [
+      "tc-ck20202-232-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q4-2-r1",
+        "criterion": "Dùng LEFT JOIN PHANCONG để giữ cả nhân viên chưa tham gia dự án (0 ngày công)."
+      },
+      {
+        "id": "ck20202-232-q4-2-r2",
+        "criterion": "ORDER BY TongNgayCong ASC."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "4.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `LEFT JOIN PHANCONG` + `GROUP BY`.",
+      "level2": "Dùng `COALESCE(SUM(...), 0)` cho nhân viên chưa có dự án.",
+      "solution": "Nhóm theo `nv.MaNV, nv.HoTenNV` và `ORDER BY TongNgayCong ASC`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê trên mỗi đối tượng (kể cả đối tượng có 0 bản ghi con).",
+      "patternIds": [
+        "left-join-null",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN` với `CHUCVU` và `LEFT JOIN PHANCONG`.",
+        "Tính `COUNT(pc.MaDA)`, `SUM(pc.SoNgayCong)`, `SUM(pc.SoNgayCong * cv.LuongChucVu)`.",
+        "Sắp xếp tăng dần."
+      ],
+      "commonMistakes": [
+        "Dùng `INNER JOIN` làm mất nhân viên chưa tham gia dự án nào."
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q4-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "inner-join",
+      "date-functions"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.3 — Nhân viên GVThS tham gia dự án kết thúc năm 2022",
+    "prompt": "Tìm nhân viên là `GVThS` (`MaNV`, `HoTenNV`, `TenPhongBan`, `TenDuAn`) có tham gia dự án kết thúc năm `2022`.",
+    "datasetId": "ck20202-232-full",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MaNV, nv.HoTenNV, pb.TenPhongBan, da.TenDuAn\nFROM NHANVIEN nv\nJOIN PHONGBAN pb ON nv.MaPhongBan = pb.MaPhongBan\nJOIN PHANCONG pc ON nv.MaNV = pc.MaNV\nJOIN DUAN da ON pc.MaDA = da.MaDA\nWHERE nv.MaChucVu = 'GVThS'\n  AND YEAR(da.NgayKT) = 2022;",
+    "testCaseIds": [
+      "tc-ck20202-232-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q4-3-r1",
+        "criterion": "Lọc nv.MaChucVu = 'GVThS' và YEAR(da.NgayKT) = 2022."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "4.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng `NHANVIEN`, `PHONGBAN`, `PHANCONG`, `DUAN`.",
+      "level2": "Lọc `YEAR(da.NgayKT) = 2022`.",
+      "solution": "WHERE nv.MaChucVu = 'GVThS' AND YEAR(da.NgayKT) = 2022."
+    },
+    "openBookGuide": {
+      "patternSummary": "JOIN nhiều bảng và lọc theo năm kết thúc.",
+      "patternIds": [
+        "inner-join",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN`, `PHONGBAN`, `PHANCONG`, `DUAN`.",
+        "Lọc `MaChucVu = 'GVThS'` và `YEAR(NgayKT) = 2022`."
+      ],
+      "commonMistakes": [
+        "Lọc sai cột `NgayBD` thay vì `NgayKT`."
+      ],
+      "lookupKeywords": [
+        "inner-join",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20202-232-q4-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần 4 — Truy vấn",
+    "points": 1.0,
+    "title": "4.4 — Dự án có tổng tiền công thực tế cao nhất",
+    "prompt": "Tìm dự án có Tổng tiền công thực tế cao nhất (`MaDA`, `TenDuAn`, `TongSoNgayCong`, `KinhPhi`, `TongTienCongThucTe`, `KinhPhiConLai`). *(Hỗ trợ đồng hạng)*.",
+    "datasetId": "ck20202-232-full",
+    "datasetName": "QLDA_20202_De232",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT da.MaDA, da.TenDuAn,\n       SUM(pc.SoNgayCong) AS TongSoNgayCong,\n       da.KinhPhi,\n       SUM(pc.SoNgayCong * cv.LuongChucVu) AS TongTienCongThucTe,\n       (da.KinhPhi - SUM(pc.SoNgayCong * cv.LuongChucVu)) AS KinhPhiConLai\nFROM DUAN da\nJOIN PHANCONG pc ON da.MaDA = pc.MaDA\nJOIN NHANVIEN nv ON pc.MaNV = nv.MaNV\nJOIN CHUCVU cv ON nv.MaChucVu = cv.MaChucVu\nGROUP BY da.MaDA, da.TenDuAn, da.KinhPhi\nHAVING SUM(pc.SoNgayCong * cv.LuongChucVu) = (\n  SELECT MAX(t.TongTien)\n  FROM (\n    SELECT SUM(pc2.SoNgayCong * cv2.LuongChucVu) AS TongTien\n    FROM PHANCONG pc2\n    JOIN NHANVIEN nv2 ON pc2.MaNV = nv2.MaNV\n    JOIN CHUCVU cv2 ON nv2.MaChucVu = cv2.MaChucVu\n    GROUP BY pc2.MaDA\n  ) t\n);",
+    "testCaseIds": [
+      "tc-ck20202-232-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20202-232-q4-4-r1",
+        "criterion": "Tính TongTienCongThucTe = SUM(SoNgayCong * LuongChucVu)."
+      },
+      {
+        "id": "ck20202-232-q4-4-r2",
+        "criterion": "Dùng HAVING = (SELECT MAX(...)) để xử lý đồng hạng."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20202 (Đề 232)",
+      "year": "2020",
+      "shift": "20202-De232",
+      "questionNumber": "4.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20202",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nhóm theo dự án và dùng `HAVING SUM(...) = (SELECT MAX(...) ...)`.",
+      "level2": "Không dùng `LIMIT 1` nếu có thể đồng hạng.",
+      "solution": "JOIN `DUAN`, `PHANCONG`, `NHANVIEN`, `CHUCVU` và dùng subquery tìm MAX."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm giá trị lớn nhất theo nhóm có xử lý đồng hạng.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Nhóm theo `da.MaDA, da.TenDuAn, da.KinhPhi`.",
+        "Tính tổng tiền công và kinh phí còn lại.",
+        "So sánh bằng `HAVING` với `MAX` từ subquery."
+      ],
+      "commonMistakes": [
+        "Dùng `LIMIT 1` bỏ sót dự án đồng hạng."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  }
+]
