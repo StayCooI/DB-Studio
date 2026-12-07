@@ -1,0 +1,2150 @@
+{
+  "final-syn-mc-01": {
+    "independentOptionIds": [
+      "opt-a",
+      "opt-b",
+      "opt-d"
+    ],
+    "independentConclusion": "Theo quy tắc chuyển đổi ER sang Quan hệ: liên kết M:N tạo bảng mới với khóa chính ghép (opt-a); thuộc tính đa trị tách bảng riêng đạt 1NF (opt-b); thực thể yếu có khóa chính là khóa thực thể chủ + khóa bộ phận (opt-d).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Liên kết M:N không thể gộp FK vào một bên mà phải lập quan hệ trung gian có PK tổ hợp từ PK hai thực thể.",
+      "opt-b": "ĐÚNG: Thuộc tính đa trị vi phạm tính nguyên tố 1NF nếu giữ nhiều giá trị trên 1 cột nên phải tách bảng riêng.",
+      "opt-c": "SAI: Liên kết 1:N đặt FK ở bảng bên N (mỗi thực thể N nối tối đa 1 thực thể bên 1), không đặt ở bên 1.",
+      "opt-d": "ĐÚNG: Thực thể yếu không đủ thuộc tính định danh độc lập nên PK = PK(chủ) ∪ discriminator."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf (Chuyển đổi mô hình ER sang mô hình quan hệ); k-ch12-er-to-relational",
+    "ambiguityCheck": "Từ 'luôn/phải/bắt buộc' trong opt-a,b,d đúng theo chuẩn ER-to-Relational 1NF; opt-c khẳng định sai rõ ràng.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy trình chuẩn chuyển đổi mô hình ER (Chen/Elmasri) sang mô hình quan hệ đạt tối thiểu 1NF.",
+    "exceptions": "Thực thể yếu không thể tách độc lập mà bắt buộc giữ PK tổ hợp (PK thực thể chủ + khóa bộ phận); thuộc tính phức hợp chỉ cần làm phẳng thành cột đơn.",
+    "questionContentHash": "9f4a2c82d6abd0ec91802335518b50869056a190d80dc23bab3d74b67e703c3d"
+  },
+  "final-syn-mc-02": {
+    "independentOptionIds": [
+      "opt-a",
+      "opt-c"
+    ],
+    "independentConclusion": "Trong SQL chuẩn: kiểm tra NULL phải dùng IS NULL / IS NOT NULL (opt-a); COUNT(col) bỏ qua NULL còn COUNT(*) đếm mọi dòng (opt-c).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Theo logic 3 giá trị, chỉ IS [NOT] NULL trả về TRUE/FALSE cho giá trị NULL.",
+      "opt-b": "SAI: WHERE lọc từng dòng trước GROUP BY nên không được chứa hàm gộp trực tiếp.",
+      "opt-c": "ĐÚNG: Đặc tả SQL chuẩn quy định COUNT(expr) bỏ qua expr IS NULL, COUNT(*) đếm mọi bộ kể cả toàn NULL.",
+      "opt-d": "SAI: So sánh col = NULL cho UNKNOWN ở mọi dòng, kết quả trả về rỗng."
+    },
+    "sourceCitation": "05_structured_query_language - part 2.pdf (NULL values & Aggregate functions); k-ch3-sql-queries",
+    "ambiguityCheck": "Phạm vi là SQL chuẩn ANSI/ISO (và MySQL 8.4), không có ngoại lệ phương ngữ.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong SQL chuẩn ANSI/ISO với logic chân lý 3 giá trị (TRUE, FALSE, UNKNOWN) và hành vi hàm gộp chuẩn.",
+    "exceptions": "Dù COUNT(*) đếm cả dòng toàn NULL, các biểu thức cột bên trong SUM/AVG/COUNT(col) đều bỏ qua NULL trừ khi cả tập nhóm rỗng (lúc đó COUNT trả 0, SUM/AVG trả NULL).",
+    "questionContentHash": "dbf37d5261e251a7a98fa6950155ff3c348a54df238a60d7133073315f4c1b76"
+  },
+  "final-syn-mc-03": {
+    "independentOptionIds": [
+      "opt-a",
+      "opt-b",
+      "opt-d"
+    ],
+    "independentConclusion": "BCNF kéo theo 3NF (opt-a); mọi lược đồ đều tách được về 3NF vừa lossless vừa bảo toàn PTH (opt-b); định nghĩa BCNF yêu cầu vế trái mọi PTH không tầm thường là siêu khóa (opt-d).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: BCNF chặt hơn 3NF (mọi X->A không tầm thường có X là siêu khóa => thỏa điều kiện 3NF).",
+      "opt-b": "ĐÚNG: Thuật toán tổng hợp 3NF (Bernstein + bổ sung khóa) luôn đạt đồng thời lossless và dependency-preserving.",
+      "opt-c": "SAI: Phản ví dụ R(A,B,C), F={AB->C, C->B} đạt 3NF nhưng tách về BCNF bắt buộc mất PTH AB->C.",
+      "opt-d": "ĐÚNG: Chính là định nghĩa chuẩn hóa Boyce-Codd (BCNF)."
+    },
+    "sourceCitation": "Co so du lieu C4.pdf & 08_Normalization.pdf (3NF Synthesis vs BCNF Decomposition); k-ch4-3nf, k-ch4-nf",
+    "ambiguityCheck": "Từ tuyệt đối 'Mọi lược đồ' trong opt-a,b đúng là định lý toán học; trong opt-c bị bác bỏ bởi phản ví dụ R(ABC).",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho phân rã dựa trên phụ thuộc hàm (FDs) theo chuẩn Boyce-Codd và thuật toán tổng hợp Bernstein (3NF).",
+    "exceptions": "Một số lược đồ BCNF tồn tại phụ thuộc hàm giữ nguyên được nhưng tổng quát BCNF không bảo đảm đồng thời dependency-preserving (phản ví dụ R(A,B,C), F={AB->C, C->B}).",
+    "questionContentHash": "652dc6c821e1f1687c21bb35def4cd0c5296b9660f42cb279d8d0b765b00fb54"
+  },
+  "final-syn-mc-05": {
+    "independentOptionIds": [
+      "opt-a",
+      "opt-b",
+      "opt-c"
+    ],
+    "independentConclusion": "Atomicity là all-or-nothing (opt-a); giao dịch đã COMMIT được Redo (opt-b); giao dịch chưa COMMIT khi sự cố bị Undo (opt-c).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa tính Nguyên tố (Atomicity) trong ACID.",
+      "opt-b": "ĐÚNG: Giao dịch đã COMMIT phải bền vững (Durability) bằng Redo khi khôi phục sau sự cố.",
+      "opt-c": "ĐÚNG: Giao dịch chưa COMMIT bị gián đoạn phải Undo để bảo toàn Atomicity.",
+      "opt-d": "SAI: READ UNCOMMITTED cho phép đọc dữ liệu chưa COMMIT của giao dịch khác nên xảy ra Dirty Read."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (ACID, Log Undo/Redo & Isolation Levels); k-ch6-transactions-recovery",
+    "ambiguityCheck": "Áp dụng mô hình khôi phục Undo/Redo chuẩn và bảng 4 mức cô lập ANSI SQL.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo mô hình ACID, kỹ thuật phục hồi log Undo/Redo (Deferred/Immediate Modification) và 4 mức cô lập ANSI SQL.",
+    "exceptions": "Ở chế độ Snapshot Isolation / MVCC của một số DBMS thực tế (PostgreSQL, MySQL InnoDB REPEATABLE READ), hành vi chặn dị thường rộng hơn bảng tối thiểu ANSI SQL.",
+    "questionContentHash": "8afea86cc62d9a34a9158a9204db9a07e2ec989e9bcd8ee4270d70a19d523db7"
+  },
+  "final-syn-short-01": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Tập thực thể không có đủ thuộc tính tạo khóa chính riêng và phụ thuộc vào thực thể chủ qua liên kết định danh là Tập thực thể yếu (Weak Entity).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Thực thể kết hợp dùng để mô hình hóa mối liên kết nhiều–nhiều như một thực thể, không phải định nghĩa của thực thể phụ thuộc định danh.",
+      "opt-b": "ĐÚNG: Weak Entity dựa vào khóa của thực thể chủ cộng thêm khóa bộ phận (discriminator/partial key).",
+      "opt-c": "SAI: Thực thể đệ quy không phải loại thực thể phụ thuộc khóa, đó là liên kết nối một thực thể với chính nó.",
+      "opt-d": "SAI: ER có thuộc tính suy diễn (derived attribute), không có khái niệm tập thực thể dẫn xuất để thay thế thực thể yếu."
+    },
+    "sourceCitation": "06_ER_Model.pdf & Co so du lieu C1-2.pdf (Weak Entity Set); k-ch12-er-model",
+    "ambiguityCheck": "Khái niệm chuẩn trong mô hình Chen/Elmasri ER, hoàn toàn đơn trị.",
+    "applicabilityConditions": "Áp dụng trong mô hình thực thể–liên kết (ER) chuẩn.",
+    "exceptions": "Thực thể yếu bắt buộc tham gia toàn bộ (đường đôi) vào liên kết định danh với thực thể chủ.",
+    "questionContentHash": "16e69fc22062ac9b2f26651fb6d4a79debc0351f2c973aa32dacb4b04f6b2665"
+  },
+  "final-syn-short-02": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Phép chia (÷, division) tìm các bộ trong quan hệ bị chia liên kết với TẤT CẢ các bộ trong quan hệ chia.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Kết nối tự nhiên (⋈) chỉ ghép các bộ khớp nhau theo thuộc tính chung, không kiểm tra lượng từ 'với mọi'.",
+      "opt-b": "ĐÚNG: R(A,B) ÷ S(B) trả về mọi giá trị A gắn với toàn bộ mọi giá trị B có trong S.",
+      "opt-c": "SAI: Phép giao (∩) tìm các bộ giống hệt nhau trên hai quan hệ khả hợp.",
+      "opt-d": "SAI: Tích Đề-các (×) nối mọi cặp bộ giữa hai quan hệ, không lọc theo lượng từ phổ quát."
+    },
+    "sourceCitation": "Co so du lieu C3.pdf (Phép chia Đại số Quan hệ); k-ch3-ra-join-division",
+    "ambiguityCheck": "Ký hiệu ÷ và ngữ nghĩa 'với mọi' thống nhất hoàn toàn trong giáo trình IT3090.",
+    "applicabilityConditions": "Áp dụng khi lược đồ của quan hệ bị chia chứa chặt tập thuộc tính của quan hệ chia.",
+    "exceptions": "Nếu quan hệ chia S rỗng, phép chia theo định nghĩa π_A(R) - π_A((π_A(R)×S)-R) trả về toàn bộ π_A(R).",
+    "questionContentHash": "fc69b382f0a0edba8b13d3319165e182f35211c19e14d52bd9332c3cc24a863a"
+  },
+  "final-syn-short-03": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Dạng chuẩn yêu cầu mọi phụ thuộc hàm không tầm thường X → Y đều có X là siêu khóa là BCNF (Boyce-Codd Normal Form).",
+    "optionAnalysis": {
+      "opt-a": "SAI: 1NF chỉ yêu cầu mọi miền giá trị thuộc tính đều là nguyên tố (atomic).",
+      "opt-b": "SAI: 2NF chỉ cấm phụ thuộc bộ phận của thuộc tính không khóa vào khóa.",
+      "opt-c": "SAI: 3NF cho phép ngoại lệ Y là thuộc tính khóa ngay cả khi X không phải siêu khóa.",
+      "opt-d": "ĐÚNG: Định nghĩa chính xác của BCNF: ∀(X → Y) ∈ F^+ không tầm thường thì X phải là siêu khóa."
+    },
+    "sourceCitation": "Co so du lieu C4.pdf (Boyce-Codd Normal Form); k-ch4-nf",
+    "ambiguityCheck": "Định nghĩa toán học chuẩn xác, không mơ hồ giữa 3NF và BCNF.",
+    "applicabilityConditions": "Áp dụng cho chuẩn hóa lược đồ quan hệ dựa trên phụ thuộc hàm (FDs).",
+    "exceptions": "Lược đồ có mọi thuộc tính đều thuộc khóa có thể đạt 3NF nhưng vẫn vi phạm BCNF nếu có vế trái không phải siêu khóa.",
+    "questionContentHash": "dd788532c388e031040c7f96964066988a8d8c28c0f0b450badccf974bf4c44f"
+  },
+  "final-syn-short-04": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Trong lệnh GRANT của SQL, mệnh đề WITH GRANT OPTION cho phép người nhận quyền chuyển tiếp quyền đó cho người dùng khác.",
+    "optionAnalysis": {
+      "opt-a": "SAI: WITH CHECK OPTION dùng trong CREATE VIEW để kiểm tra điều kiện WHERE khi INSERT/UPDATE qua view.",
+      "opt-b": "ĐÚNG: GRANT <quyền> ON <bảng> TO <user> WITH GRANT OPTION cho phép cấp lại quyền.",
+      "opt-c": "SAI: CASCADE CONSTRAINTS dùng khi DROP TABLE/ALTER trong Oracle, không phải quyền GRANT.",
+      "opt-d": "SAI: Không tồn tại cú pháp chuẩn WITH ADMIN PASS trong SQL GRANT."
+    },
+    "sourceCitation": "13_Security.pdf (Discretionary Access Control & GRANT); k-ch6-security-views",
+    "ambiguityCheck": "Cú pháp chuẩn ANSI SQL GRANT hoàn toàn nhất quán.",
+    "applicabilityConditions": "Áp dụng trong điều khiển truy cập tùy ý (DAC) của SQL.",
+    "exceptions": "Để thu hồi cả quyền đã cấp tiếp dây chuyền cần REVOKE ... CASCADE (ANSI/PostgreSQL).",
+    "questionContentHash": "384af85cdd1d31ad3f03f78a515bbeb474b1b5d771d63b7ae39f5c426f9ebb07"
+  },
+  "final-syn-short-05": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Mức cô lập cao nhất trong 4 mức chuẩn ANSI SQL ngăn cả Dirty Read, Unrepeatable Read và Phantom Read là SERIALIZABLE.",
+    "optionAnalysis": {
+      "opt-a": "SAI: READ UNCOMMITTED là mức thấp nhất, cho phép xảy ra cả Dirty Read.",
+      "opt-b": "SAI: READ COMMITTED chỉ ngăn Dirty Read, vẫn xảy ra Unrepeatable Read và Phantom Read.",
+      "opt-c": "SAI: REPEATABLE READ ngăn Dirty Read và Unrepeatable Read nhưng theo chuẩn SQL vẫn có thể xảy ra Phantom Read.",
+      "opt-d": "ĐÚNG: SERIALIZABLE đảm bảo kết quả tương đương thực thi tuần tự, chặn toàn bộ 3 dị thường đọc."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf & 12_Transactions.pdf (SQL Isolation Levels); k-ch6-transactions-recovery",
+    "ambiguityCheck": "Đúng theo bảng 4 mức cô lập tiêu chuẩn ANSI/ISO SQL-92.",
+    "applicabilityConditions": "Áp dụng cho chuẩn lý thuyết ANSI SQL.",
+    "exceptions": "Một số DBMS cài đặt Snapshot Isolation (MVCC) hoặc InnoDB REPEATABLE READ có gap-lock chặn luôn phantom, nhưng theo chuẩn lý thuyết chỉ SERIALIZABLE đảm bảo đủ.",
+    "questionContentHash": "6eb9b845cedd167ec7c9d057f431b251226fd3799a9f2ae973cb337524518724"
+  },
+  "final-auth-ch12-01": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Thêm chỉ mục B+Tree là thay đổi lưu trữ vật lý mà không sửa lược đồ logic/ứng dụng -> Độc lập dữ liệu vật lý.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Độc lập dữ liệu vật lý che giấu thay đổi tổ chức lưu trữ (index, file) khỏi mức khái niệm và ứng dụng.",
+      "opt-b": "SAI: Độc lập dữ liệu logic liên quan thay đổi cấu trúc bảng/cột (mức khái niệm) không làm hỏng View (mức ngoài).",
+      "opt-c": "SAI: Toàn vẹn thực thể quy định PK không chứa NULL.",
+      "opt-d": "SAI: Durability là tính bền vững sau COMMIT của giao dịch."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf & 01_02_Introduction_RDB.pdf (3-Schema Architecture); k-ch12-db-overview",
+    "ambiguityCheck": "Kịch bản chỉ rõ thêm B+Tree index không đổi bảng logic -> duy nhất opt-a đúng.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt.",
+    "questionContentHash": "cb4a335382193eec1f5a9dfd3a7916928595c8887dd63bc5701a39655ee2243e"
+  },
+  "final-auth-ch12-02": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Trong mô hình quan hệ, một tuple (bộ) tương ứng với một dòng (bản ghi) trong bảng.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Relation = bảng, Tuple = dòng/bản ghi, Attribute = cột.",
+      "opt-b": "SAI: Một cột tương ứng với thuộc tính (attribute), không phải tuple.",
+      "opt-c": "SAI: Tập giá trị hợp lệ của một thuộc tính là domain (miền giá trị).",
+      "opt-d": "SAI: Ràng buộc tham chiếu giữa hai bảng là Foreign Key."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf & 01_02_Introduction_RDB.pdf (Relational Model terminology); k-ch12-data-models",
+    "ambiguityCheck": "Thuật ngữ chuẩn không có đa nghĩa.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho mô hình dữ liệu quan hệ chuẩn Codd với tập hợp hữu hạn các bộ và ràng buộc khóa duy nhất.",
+    "exceptions": "Ràng buộc khóa ngoại cho phép giá trị NULL nếu mối quan hệ là tùy chọn (optional), khác với khóa chính luôn cấm NULL."
+  },
+  "final-auth-ch12-03": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Tập thực thể yếu không có khóa chính tự thân đầy đủ mà phải kết hợp khóa của thực thể chủ.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa tập thực thể yếu dựa vào khóa bộ phận + khóa thực thể chủ qua liên kết định danh.",
+      "opt-b": "SAI: Thực thể yếu có thể có nhiều thuộc tính và bắt buộc tham gia liên kết định danh.",
+      "opt-c": "SAI: Thực thể yếu luôn tham gia toàn bộ (total participation) vào liên kết định danh.",
+      "opt-d": "SAI: Thực thể yếu vẫn chuyển sang bảng quan hệ bằng cách đưa PK thực thể chủ làm PK+FK."
+    },
+    "sourceCitation": "06_entity_relationship_model.pdf (Weak Entities); k-ch12-er-model",
+    "ambiguityCheck": "Kiểm tra các từ 'chỉ/không bao giờ/luôn/không thể' ở opt-b,c,d đều sai bản chất.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt.",
+    "questionContentHash": "d0e56a59b05efff72189a86dd2b29155f031259381ca285924684164dbdfa15f"
+  },
+  "final-auth-ch12-04": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Liên kết M:N có thuộc tính liên kết chuyển thành bảng mới chứa PK hai bên làm PK tổ hợp và thuộc tính Diem.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Mối liên kết M:N chuyển thành quan hệ mới PK(MaSV, MaMH) + thuộc tính Diem.",
+      "opt-b": "SAI: Mỗi sinh viên học nhiều môn nên đặt MaMH vào SinhVien gây dư thừa/đa trị.",
+      "opt-c": "SAI: Gộp 2 thực thể độc lập vi phạm chuẩn hóa và tạo dư thừa nặng.",
+      "opt-d": "SAI: Bỏ MaSV làm mất thông tin sinh viên nào đạt điểm đó."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf (ER-to-Relational Mapping Step 5); k-ch12-er-to-relational",
+    "ambiguityCheck": "Ràng buộc M:N chuẩn xác, không mơ hồ.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt."
+  },
+  "final-auth-ch12-06": {
+    "independentOptionIds": [
+      "opt-a",
+      "opt-b"
+    ],
+    "independentConclusion": "Entity Integrity cấm PK chứa NULL (opt-a); Referential Integrity yêu cầu FK khác NULL phải khớp PK/Unique bảng cha (opt-b).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Ràng buộc toàn vẹn thực thể cấm thuộc tính khóa chính nhận NULL.",
+      "opt-b": "ĐÚNG: Ràng buộc toàn vẹn tham chiếu cho phép FK là NULL (nếu tùy chọn) hoặc phải tồn tại ở bảng tham chiếu.",
+      "opt-c": "SAI: Một bảng chỉ có tối đa 1 Primary Key (các khóa ứng viên còn lại là Alternate/Unique Key).",
+      "opt-d": "SAI: Từ tuyệt đối 'trong mọi trường hợp' sai vì liên kết 1:N tham gia tùy chọn cho phép FK mang NULL."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf & 01_02_Introduction_RDB.pdf (Integrity Constraints); k-ch12-data-models",
+    "ambiguityCheck": "opt-d dùng 'luôn bắt buộc ... trong mọi trường hợp' -> bị bác bỏ bởi optional FK.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho mô hình dữ liệu quan hệ chuẩn Codd với tập hợp hữu hạn các bộ và ràng buộc khóa duy nhất.",
+    "exceptions": "Ràng buộc khóa ngoại cho phép giá trị NULL nếu mối quan hệ là tùy chọn (optional), khác với khóa chính luôn cấm NULL.",
+    "questionContentHash": "77943897849eb50cdca4b2202e0fe35642c6dd122be2a2f72861029433cbda1e"
+  },
+  "final-auth-ch12-07": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Thuộc tính có giá trị suy ra từ các thuộc tính khác (như Tuoi từ NgaySinh) và vẽ bằng hình elip nét đứt là thuộc tính suy diễn (Derived Attribute).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Thuộc tính đa trị nhận tập nhiều giá trị (ví dụ nhiều số điện thoại), vẽ bằng hình elip nét đôi.",
+      "opt-b": "SAI: Thuộc tính phức hợp gồm nhiều thành phần con (ví dụ DiaChi = SoNha + Duong + Phuong).",
+      "opt-c": "ĐÚNG: Derived Attribute được tính từ các thuộc tính khác, ký hiệu elip nét đứt trong ER.",
+      "opt-d": "SAI: Khóa bộ phận (partial key) dùng để phân biệt các thực thể yếu cùng thực thể chủ."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf (pp. 55–56, Thuộc tính trong ER); k-ch12-er-model",
+    "ambiguityCheck": "Khớp 100% thuật ngữ 'thuộc tính suy diễn' trong slide HUST.",
+    "applicabilityConditions": "Áp dụng cho sơ đồ ER Chen mở rộng.",
+    "exceptions": "Không sinh cột vật lý bắt buộc khi chuyển sang bảng quan hệ trừ khi chọn lưu cache tối ưu.",
+    "questionContentHash": "d7fbd98a3f9e9a7e4e4c45df191a57c2fa61ed845a04a9c3dcde8f3b2f08681a"
+  },
+  "final-auth-ch12-08": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Liên kết 1:N giữa PhongBan(1) và NhanVien(N) đặt PK MaPB của bên 1 vào bảng bên N làm FK.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Quy tắc 1:N đưa khóa chính bên 1 (MaPB) sang bảng bên N (NhanVien) làm FK.",
+      "opt-b": "SAI: Một phòng ban có nhiều nhân viên nên không đặt MaNV vào PhongBan.",
+      "opt-c": "SAI: Từ 'Bắt buộc' sai vì 1:N không cần lập bảng thứ 3 như M:N (trừ trường hợp đặc biệt quá thưa, đây là toàn bộ).",
+      "opt-d": "SAI: Xóa PK MaPB phá vỡ định danh và toàn vẹn tham chiếu."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf (ER-to-Relational Mapping Step 4); k-ch12-er-to-relational",
+    "ambiguityCheck": "Nêu rõ bên N tham gia toàn bộ nên không sinh NULL khi đặt FK vào NhanVien.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt.",
+    "questionContentHash": "442151d3486b4cf45fda04df2329668e1166a17e587a6a0ec1fa962746ab1c2c"
+  },
+  "final-auth-ch12-09": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "DBMS khắc phục dư thừa dữ liệu, bất nhất quán và phụ thuộc chương trình-dữ liệu của hệ tệp.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Liệt kê đúng các nhược điểm kinh điển của hệ xử lý tệp mà DBMS giải quyết.",
+      "opt-b": "SAI: DBMS vẫn đòi hỏi thiết kế lược đồ CSDL chặt chẽ.",
+      "opt-c": "SAI: DBMS vẫn cần cơ chế sao lưu/phục hồi trước lỗi đĩa vật lý.",
+      "opt-d": "SAI: DBMS cung cấp phân quyền bảo mật, không mở toàn bộ cho mọi người dùng."
+    },
+    "sourceCitation": "01_02_Introduction_RDB.pdf (Database Approach vs File Processing); k-ch12-db-overview",
+    "ambiguityCheck": "Phát biểu chuẩn theo giáo trình.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong kiến trúc 3 mức (ngoài – khái niệm – trong) của Hệ quản trị CSDL quan hệ.",
+    "exceptions": "Chỉ đạt độc lập dữ liệu vật lý/logic nếu ứng dụng truy vấn thông qua View hoặc tên bảng logic thay vì phụ thuộc cấu trúc tệp vật lý."
+  },
+  "final-auth-ch12-10": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Chuyển thực thể yếu ChiTietHD(STT, SoLuong, DonGia) phụ thuộc HoaDon(SoHD, NgayLap) tạo bảng HoaDon(SoHD PK, NgayLap) và ChiTietHD(SoHD [PK,FK], STT [PK], SoLuong, DonGia).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Thiếu khóa chính thực thể chủ SoHD trong ChiTietHD khiến không xác định được STT thuộc hóa đơn nào.",
+      "opt-b": "SAI: Đặt FK STT vào HoaDon ngược hoàn toàn chiều 1:N và mất ý nghĩa thực thể yếu.",
+      "opt-c": "ĐÚNG: ChiTietHD nhận SoHD vừa làm thành phần PK tổ hợp (SoHD, STT) vừa làm FK trỏ về HoaDon(SoHD).",
+      "opt-d": "SAI: Liên kết định danh 1:N của thực thể yếu không tách thành bảng trung gian GomCo mà gộp vào chính bảng thực thể yếu."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf (Chuyển đổi thực thể yếu sang quan hệ); k-ch12-er-to-relational",
+    "ambiguityCheck": "Gạch chân là PK, in nghiêng là FK chuẩn xác.",
+    "applicabilityConditions": "Áp dụng cho mọi thực thể yếu tham gia liên kết định danh 1:N.",
+    "exceptions": "Cài đặt thực tế thường kèm ON DELETE CASCADE trên khóa ngoài SoHD.",
+    "questionContentHash": "b9087ac6bd36485557f5db66b8f2c874c28756324bcc67a509f68827b7a0e116"
+  },
+  "final-auth-ch12-11": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Khóa ứng viên là siêu khóa tối thiểu (không có tập con thực sự nào là siêu khóa).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa toán học chính xác của Candidate Key.",
+      "opt-b": "SAI: Ngược lại, mọi khóa ứng viên là siêu khóa, còn siêu khóa chứa thêm thuộc tính dư không phải khóa ứng viên.",
+      "opt-c": "SAI: Khóa ứng viên có thể là khóa tổ hợp gồm nhiều thuộc tính.",
+      "opt-d": "SAI: Theo định nghĩa, siêu khóa luôn xác định duy nhất từng bộ."
+    },
+    "sourceCitation": "01_02_Introduction_RDB.pdf (Superkey vs Candidate Key); k-ch12-data-models",
+    "ambiguityCheck": "Các từ 'Mọi', 'luôn' ở opt-b,c sai rõ.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho mô hình dữ liệu quan hệ chuẩn Codd với tập hợp hữu hạn các bộ và ràng buộc khóa duy nhất.",
+    "exceptions": "Ràng buộc khóa ngoại cho phép giá trị NULL nếu mối quan hệ là tùy chọn (optional), khác với khóa chính luôn cấm NULL.",
+    "questionContentHash": "be1a3b94725566e9ec3b4b5588e0a235e2180893138fd5238eb6f194a71bff5f"
+  },
+  "final-auth-ch12-12": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Với 1:1 mà A tùy chọn, B toàn bộ: mỗi B đều có đúng 1 A nên đặt FK(A) UNIQUE NOT NULL trong B tránh hoàn toàn NULL.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Mọi B đều tham gia nên FK(A) trong B không bị NULL và thêm UNIQUE giữ tính 1:1.",
+      "opt-b": "SAI: Đặt FK(B) trong A khiến các thực thể A không tham gia liên kết phải nhận giá trị NULL.",
+      "opt-c": "SAI: Tạo bảng thứ 3 không phải cách gọn nhất khi có thể gộp khóa ngoại.",
+      "opt-d": "SAI: Không đặt khóa ngoại sẽ mất liên kết giữa A và B."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf & Elmasri ER-to-Relational Step 3 (1:1 total vs partial); k-ch12-er-to-relational",
+    "ambiguityCheck": "Giả thiết A tùy chọn, B toàn bộ xác định duy nhất lựa chọn tối ưu opt-a.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt.",
+    "questionContentHash": "af092f7930f51f853b511b45c5b016d64b5aed2bc90502a93dffec7ee57272c1"
+  },
+  "final-auth-ch12-13": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Thêm cột ở bảng cơ sở (mức khái niệm) mà View (mức ngoài) không bị hỏng là Độc lập dữ liệu logic.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Logical Data Independence cho phép sửa lược đồ khái niệm mà không ảnh hưởng lược đồ ngoài/ứng dụng.",
+      "opt-b": "SAI: Physical Data Independence chỉ áp dụng cho thay đổi lưu trữ vật lý.",
+      "opt-c": "SAI: Referential Integrity là ràng buộc khóa ngoại.",
+      "opt-d": "SAI: Atomicity là tính chất giao dịch ACID."
+    },
+    "sourceCitation": "01_02_Introduction_RDB.pdf (Logical vs Physical Data Independence); k-ch12-db-overview",
+    "ambiguityCheck": "Phân biệt rạch ròi với Physical Data Independence ở câu ch12-01.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt.",
+    "questionContentHash": "0cd8e48765d4e9ef8e9eb21b308d5d7e43ab7c97cd37d6255ba0cad0996a01d4"
+  },
+  "final-auth-ch12-14": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Liên kết đệ quy 1:N trên NhanVien biểu diễn bằng thêm cột MaNguoiQL làm FK tự tham chiếu NhanVien(MaNV).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Tự tham chiếu PK(MaNV) trong cùng bảng NhanVien (mỗi nhân viên có tối đa 1 người quản lý).",
+      "opt-b": "SAI: Không bắt buộc tách 2 bảng cho liên kết 1:N đệ quy (chỉ tách bảng riêng cho M:N).",
+      "opt-c": "SAI: Không bao giờ xóa khóa chính MaNV.",
+      "opt-d": "SAI: Mô hình quan hệ hỗ trợ tốt khóa ngoại tự tham chiếu."
+    },
+    "sourceCitation": "06_entity_relationship_model.pdf & C1-2.pdf (Recursive 1:N Relationship); k-ch12-er-to-relational",
+    "ambiguityCheck": "Tối ưu cho liên kết 1:N đệ quy.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt.",
+    "questionContentHash": "5674a013e43ab04518188474b2c4e57cf3f9f9bbb64ba975545d172d66cfeb43"
+  },
+  "final-auth-ch12-15": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Liên kết bậc 3 chuyển thành một quan hệ mới mang khóa chính cả 3 tập thực thể và thuộc tính SoLuong.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Quy tắc Step 7 chuyển liên kết bậc n >= 3 thành bảng mới chứa PK các thực thể tham gia và thuộc tính liên kết.",
+      "opt-b": "SAI: Mất liên kết với NhaCungCap.",
+      "opt-c": "SAI: Gộp 3 bảng thực thể độc lập gây dư thừa nghiêm trọng.",
+      "opt-d": "SAI: Mất dữ liệu nghiệp vụ SoLuong."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf (N-ary Relationship Mapping); k-ch12-er-to-relational",
+    "ambiguityCheck": "Chuẩn mực ER-to-Relational.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt.",
+    "questionContentHash": "55a91e4d217cfa76947beb97b4d8f8c686ad1d041ff9051d7e5efc9c1230c53f"
+  },
+  "final-auth-ch12-16": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "DiaChi có các thành phần con đơn là thuộc tính phức hợp; chuyển sang quan hệ bằng cách trải phẳng thành các cột đơn.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Composite attribute được làm phẳng thành các cột nguyên tố (SoNha, TenDuong, QuanHuyen, ThanhPho) để đạt 1NF.",
+      "opt-b": "SAI: Khác với đa trị (multivalued); thuộc tính phức hợp chỉ có 1 bộ thành phần cho mỗi thực thể nên không tách bảng.",
+      "opt-c": "SAI: Suy diễn là thuộc tính tính toán (như Tuoi), không phải DiaChi.",
+      "opt-d": "SAI: Không liên quan thực thể yếu."
+    },
+    "sourceCitation": "06_entity_relationship_model.pdf (Composite vs Multivalued Attributes); k-ch12-er-model",
+    "ambiguityCheck": "Không mơ hồ vì mỗi nhân viên có 1 địa chỉ tách 4 cột con.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt.",
+    "questionContentHash": "c48ac69a569beb3ab034c258c9fa4d692dd49defb24541a3b0e27ff5431cc30a"
+  },
+  "final-auth-ch12-17": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Đường nối đôi từ tập thực thể tới mối liên kết biểu thị tham gia toàn bộ (Total Participation).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Ký hiệu double line trong sơ đồ ER chuẩn (Elmasri/Navathe) là Total Participation.",
+      "opt-b": "SAI: Tham gia tùy chọn dùng đường nối đơn (single line).",
+      "opt-c": "SAI: Lực lượng M:N ghi ở nhãn cạnh (M, N), không dùng đường đôi.",
+      "opt-d": "SAI: Thực thể yếu dùng hình chữ nhật nét đôi, còn đường nối đôi có thể áp dụng cho cả thực thể mạnh."
+    },
+    "sourceCitation": "06_entity_relationship_model.pdf (Participation Constraints); k-ch12-er-model",
+    "ambiguityCheck": "Đúng quy ước ký hiệu ER Chen/Elmasri dùng trong slide HUST.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho quy ước thiết kế & chuyển đổi mô hình ER (Chen/Elmasri) sang lược đồ quan hệ chuẩn.",
+    "exceptions": "Trường hợp liên kết 1:1 tùy chọn hai phía hoặc đa trị lồng nhau đòi hỏi xem xét đặt FK hoặc tách bảng phụ để tránh dư thừa/NULL hàng loạt."
+  },
+  "final-auth-ch12-18": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Các khóa ứng viên còn lại sau khi đã chọn một khóa làm Khóa chính được gọi là Khóa thay thế (Alternate Key).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Khóa ngoài tham chiếu tới khóa chính/ứng viên của một quan hệ khác (hoặc tự tham chiếu).",
+      "opt-b": "ĐÚNG: Định nghĩa chuẩn của Alternate Key = Candidate Key \\ {Primary Key}.",
+      "opt-c": "SAI: Khóa bộ phận thuộc tập thực thể yếu trong mô hình ER.",
+      "opt-d": "SAI: Mọi khóa ứng viên đều là siêu khóa tối thiểu, không gọi là 'siêu khóa dư'."
+    },
+    "sourceCitation": "Co so du lieu C1-2.pdf (Các loại khóa trong mô hình quan hệ); k-ch12-data-models",
+    "ambiguityCheck": "Thuật ngữ chuẩn SQL/Relational Model.",
+    "applicabilityConditions": "Áp dụng khi quan hệ có từ 2 khóa ứng viên trở lên.",
+    "exceptions": "Nếu quan hệ chỉ có 1 khóa ứng viên thì tập Alternate Key rỗng.",
+    "questionContentHash": "bea5b5bbe490555bdfa38e39608ce21347738657a8fe1353f0d1c883c129f18a"
+  },
+  "final-auth-ch3-01": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Phép chia R(A,B) ÷ S(B) biểu diễn qua phép cơ bản là pi_A(R) - pi_A((pi_A(R) × S) - R).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: pi_A(R) × S là tất cả cặp (a,b) có thể; trừ đi R ra các cặp thiếu b; chiếu A ra những a không đủ mọi b; lấy pi_A(R) trừ đi cho kết quả đúng.",
+      "opt-b": "SAI: R ⋈ S là tìm a nối với ít nhất 1 b (tồn tại), không phải tất cả.",
+      "opt-c": "SAI: Phép trừ này cho những a không nối với b nào trong S.",
+      "opt-d": "SAI: Biểu thức này trả về phần bù của phép chia (các a thiếu ít nhất 1 b)."
+    },
+    "sourceCitation": "Co so du lieu C3.pdf & 03_Relational_Algebra.pdf (Division operator); k-ch3-ra-join-division",
+    "ambiguityCheck": "Công thức chuẩn sách Elmasri/Silberschatz.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong Đại số Quan hệ thuần túy theo ngữ nghĩa tập hợp (Set Semantics), tự động khử bộ trùng.",
+    "exceptions": "Khác với SQL thực tế (Multiset/Bag Semantics) giữ các dòng trùng nếu không ghi DISTINCT hoặc dùng toán tử UNION ALL.",
+    "questionContentHash": "3ea3e669355be6f4aa8d9a4b4e34260b23992e972f7df63e9005a40459e895ef"
+  },
+  "final-auth-ch3-03": {
+    "independentOptionIds": [
+      "opt-a",
+      "opt-b"
+    ],
+    "independentConclusion": "Điều kiện khả hợp (Union Compatibility) cho R ∪ S, R ∩ S, R - S gồm: cùng bậc (opt-a) và cùng miền giá trị từng cột tương ứng (opt-b).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Hai quan hệ phải có số lượng thuộc tính (bậc) bằng nhau.",
+      "opt-b": "ĐÚNG: Cột thứ i của R và S phải có cùng domain.",
+      "opt-c": "SAI: Số dòng (lực lượng) có thể khác nhau tùy ý.",
+      "opt-d": "SAI: Không bắt buộc khóa chính giống hệt nhau."
+    },
+    "sourceCitation": "Co so du lieu C3.pdf & 03_Relational_Algebra.pdf (Union Compatibility); k-ch3-ra-basics",
+    "ambiguityCheck": "Đúng chuẩn lý thuyết ĐSQH.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong SQL chuẩn ANSI và MySQL 8.4 với ràng buộc toàn vẹn tham chiếu & DDL/DML tiêu chuẩn.",
+    "exceptions": "Hành vi ON DELETE CASCADE có thể thất bại nếu tồn tại trigger/ràng buộc vòng hoặc quyền DELETE ở bảng con bị từ chối.",
+    "questionContentHash": "4943e7d011bc535c3453791be59a3b2ac2f873d3a54cf7aa932a62ee082b9d90"
+  },
+  "final-auth-ch3-04": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "WHERE lọc từng bộ trước GROUP BY; HAVING lọc các nhóm sau GROUP BY.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Đúng thứ tự thực thi SQL: FROM -> WHERE -> GROUP BY -> HAVING.",
+      "opt-b": "SAI: HAVING chạy sau GROUP BY và sau WHERE.",
+      "opt-c": "SAI: Ngược lại, HAVING dùng được hàm gộp còn WHERE thì không.",
+      "opt-d": "SAI: HAVING là mệnh đề của câu lệnh SELECT."
+    },
+    "sourceCitation": "Co so du lieu C3.pdf & 05_structured_query_language - part 2.pdf; k-ch3-sql-queries",
+    "ambiguityCheck": "Không còn mệnh đề mơ hồ (opt-d sai tuyệt đối).",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo chuẩn ANSI/ISO SQL và MySQL 8.4 (ONLY_FULL_GROUP_BY bật mặc định).",
+    "exceptions": "Khi tắt ONLY_FULL_GROUP_BY ở các bản MySQL cũ, truy vấn SELECT cột ngoài GROUP BY không báo lỗi cú pháp nhưng trả giá trị không xác định.",
+    "questionContentHash": "f3ded183dc98efef88f8d899fc6f678c73101de1a68b42276d5342c60d7d82f4"
+  },
+  "final-auth-ch3-05": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Trong logic 3 giá trị của SQL, mọi phép so sánh với NULL như NULL = NULL trả về UNKNOWN.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Chuẩn SQL quy định NULL = NULL cho UNKNOWN.",
+      "opt-b": "SAI: NULL đại diện cho giá trị chưa biết nên không bằng nhau.",
+      "opt-c": "SAI: Không cho FALSE mà cho UNKNOWN (cả NOT (NULL = NULL) cũng là UNKNOWN).",
+      "opt-d": "SAI: Hợp lệ về mặt cú pháp SQL (dù thường là lỗi logic người viết)."
+    },
+    "sourceCitation": "05_structured_query_language - part 2.pdf (Three-valued logic); k-ch3-sql-queries",
+    "ambiguityCheck": "Đúng chuẩn ANSI SQL & MySQL 8.4.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo chuẩn ANSI/ISO SQL và MySQL 8.4 (ONLY_FULL_GROUP_BY bật mặc định).",
+    "exceptions": "Khi tắt ONLY_FULL_GROUP_BY ở các bản MySQL cũ, truy vấn SELECT cột ngoài GROUP BY không báo lỗi cú pháp nhưng trả giá trị không xác định."
+  },
+  "final-auth-ch3-06": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "DROP TABLE xóa hoàn toàn định nghĩa bảng, ràng buộc, chỉ mục và toàn bộ dữ liệu.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: DROP TABLE gỡ bỏ cả cấu trúc lẫn dữ liệu bảng khỏi schema.",
+      "opt-b": "SAI: DELETE FROM chỉ xóa các dòng dữ liệu, giữ nguyên cấu trúc bảng.",
+      "opt-c": "SAI: TRUNCATE TABLE làm rỗng dữ liệu nhưng vẫn giữ lại định nghĩa bảng.",
+      "opt-d": "SAI: ALTER TABLE dùng để sửa đổi cấu trúc bảng, không xóa toàn bộ bảng."
+    },
+    "sourceCitation": "04_structured_query_language.pdf (DDL Commands); k-ch3-sql-ddl-dml",
+    "ambiguityCheck": "Phân biệt rõ DDL DROP vs DML DELETE vs DDL TRUNCATE.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong SQL chuẩn ANSI và MySQL 8.4 với ràng buộc toàn vẹn tham chiếu & DDL/DML tiêu chuẩn.",
+    "exceptions": "Hành vi ON DELETE CASCADE có thể thất bại nếu tồn tại trigger/ràng buộc vòng hoặc quyền DELETE ở bảng con bị từ chối.",
+    "questionContentHash": "65534f613719269a5976a40d76f1e10253dcf90d5223e6ae1fadeb2b9168d5b1"
+  },
+  "final-auth-ch3-08": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Để đếm các giá trị khác NULL của cột Diem trong SQL, sử dụng COUNT(Diem).",
+    "optionAnalysis": {
+      "opt-a": "SAI: COUNT(*) đếm tất cả các dòng kể cả dòng có Diem IS NULL.",
+      "opt-b": "ĐÚNG: COUNT(tên_cột) bỏ qua mọi bản ghi mang NULL tại cột đó.",
+      "opt-c": "SAI: SUM(Diem) tính tổng điểm, không phải đếm số bản ghi.",
+      "opt-d": "SAI: Sai cú pháp SQL — không viết điều kiện IS NOT NULL trực tiếp thay biểu thức trong COUNT(...) mà không có CASE."
+    },
+    "sourceCitation": "Co so du lieu C3.pdf & 05_SQL-part2.pdf (Aggregate Functions & NULL); k-ch3-sql-queries",
+    "ambiguityCheck": "Hành vi chuẩn ANSI SQL trên mọi RDBMS.",
+    "applicabilityConditions": "Áp dụng cho câu lệnh SELECT sử dụng hàm gộp thống kê.",
+    "exceptions": "Dùng COUNT(DISTINCT Diem) nếu muốn đếm số điểm phân biệt khác NULL.",
+    "questionContentHash": "8d02252da1505b060b4544b06d73a846786b043bcb482b685c2b0cb53485ceb2"
+  },
+  "final-auth-ch3-09": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Natural Join giữa hai quan hệ rời thuộc tính (không có cột chung) suy biến thành tích Đề-các R × S.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Điều kiện bằng trên tập cột chung rỗng luôn đúng => ghép mọi cặp (r, s) = R × S.",
+      "opt-b": "SAI: Chỉ rỗng nếu một trong hai quan hệ rỗng.",
+      "opt-c": "SAI: R và S có lược đồ khác nhau nên thậm chí không khả hợp phép hợp.",
+      "opt-d": "SAI: Tương tự không khả hợp phép giao."
+    },
+    "sourceCitation": "03_Relational_Algebra.pdf (Natural Join edge case); k-ch3-ra-join-division",
+    "ambiguityCheck": "Đúng định nghĩa đại số quan hệ.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong SQL chuẩn ANSI và MySQL 8.4 với ràng buộc toàn vẹn tham chiếu & DDL/DML tiêu chuẩn.",
+    "exceptions": "Hành vi ON DELETE CASCADE có thể thất bại nếu tồn tại trigger/ràng buộc vòng hoặc quyền DELETE ở bảng con bị từ chối.",
+    "questionContentHash": "1adf462e0ddec542faaecbd1b05941a85a572731b62ec616bd3f9bf8ab1ac185"
+  },
+  "final-auth-ch3-10": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Truy vấn con tương quan với NOT EXISTS kiểm tra sinh viên không có bất kỳ bản ghi nào khớp MaSV trong DangKy hoạt động chính xác kể cả khi có giá trị NULL.",
+    "optionAnalysis": {
+      "opt-a": "SAI: EXISTS tìm sinh viên ĐÃ đăng ký ít nhất 1 môn, ngược yêu cầu.",
+      "opt-b": "ĐÚNG: NOT EXISTS trả về TRUE nếu tập con DangKy với dk.MaSV = sv.MaSV rỗng, an toàn trước bẫy NULL.",
+      "opt-c": "SAI: INNER JOIN chỉ giữ cặp khớp nên dk.MaSV không bao giờ IS NULL (phải dùng LEFT JOIN mới hợp lệ).",
+      "opt-d": "SAI: Sai logic (MaSV là khóa chính của SinhVien nên không NULL, đồng thời `= NULL` luôn trả về UNKNOWN)."
+    },
+    "sourceCitation": "Co so du lieu C3.pdf & 05_SQL.pdf (NOT EXISTS & LEFT JOIN NULL-safe); k-ch3-sql-queries",
+    "ambiguityCheck": "Chỉ có duy nhất phương án dùng NOT EXISTS đúng logic quan hệ.",
+    "applicabilityConditions": "Áp dụng trong mọi hệ SQL chuẩn (MySQL, PostgreSQL, SQL Server).",
+    "exceptions": "Có thể viết tương đương bằng LEFT JOIN DangKy dk ON sv.MaSV = dk.MaSV WHERE dk.MaSV IS NULL.",
+    "questionContentHash": "1034edf78f5e468a7e2df790a1a3916248578bd84293a04125833820587e28fc"
+  },
+  "final-auth-ch3-11": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Thứ tự thực thi logic chuẩn của SELECT: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Thứ tự chuẩn giải thích vì sao alias trong SELECT chưa dùng được ở WHERE nhưng dùng được ở ORDER BY.",
+      "opt-b": "SAI: SELECT không thực thi trước FROM/WHERE.",
+      "opt-c": "SAI: HAVING phải chạy trước ORDER BY (để lọc nhóm trước khi sắp xếp).",
+      "opt-d": "SAI: FROM phải xác định nguồn dữ liệu trước WHERE."
+    },
+    "sourceCitation": "05_structured_query_language - part 2.pdf (SQL Query Evaluation Order); k-ch3-sql-queries",
+    "ambiguityCheck": "Chuẩn mực đánh giá logic của SQL.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo chuẩn ANSI/ISO SQL và MySQL 8.4 (ONLY_FULL_GROUP_BY bật mặc định).",
+    "exceptions": "Khi tắt ONLY_FULL_GROUP_BY ở các bản MySQL cũ, truy vấn SELECT cột ngoài GROUP BY không báo lỗi cú pháp nhưng trả giá trị không xác định.",
+    "questionContentHash": "830a05ebcba39723d0158e80c23b5a58e15c5339a8822ed3c63064d1fa3f5381"
+  },
+  "final-auth-ch3-12": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Đại số quan hệ dựa trên mô hình tập hợp (set semantics) nên phép chiếu pi_L(R) tự động khử trùng lặp.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Set semantics không chứa phần tử trùng; tương đương SELECT DISTINCT trong SQL.",
+      "opt-b": "SAI: Mô hình đa tập (bag) mới giữ trùng lặp như SELECT mặc định của SQL.",
+      "opt-c": "SAI: Phép chiếu không bao giờ làm tăng số dòng (|pi_L(R)| <= |R|).",
+      "opt-d": "SAI: Phép chiếu áp dụng được cho danh sách L có số cột bất kỳ 1..deg(R)."
+    },
+    "sourceCitation": "03_Relational_Algebra.pdf (Projection pi); k-ch3-ra-basics",
+    "ambiguityCheck": "Prompt nêu rõ 'đại số quan hệ thuần túy (mô hình tập hợp)'.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong Đại số Quan hệ thuần túy theo ngữ nghĩa tập hợp (Set Semantics), tự động khử bộ trùng.",
+    "exceptions": "Khác với SQL thực tế (Multiset/Bag Semantics) giữ các dòng trùng nếu không ghi DISTINCT hoặc dùng toán tử UNION ALL."
+  },
+  "final-auth-ch3-13": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "ON DELETE CASCADE tự động xóa mọi bản ghi con ở NhanVien đang tham chiếu tới bản ghi cha bị xóa.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Cơ chế lan truyền xóa của khóa ngoại với ON DELETE CASCADE.",
+      "opt-b": "SAI: Đó là hành vi của RESTRICT / NO ACTION.",
+      "opt-c": "SAI: Đó là hành vi của ON DELETE SET NULL.",
+      "opt-d": "SAI: Không liên quan đến DROP TABLE."
+    },
+    "sourceCitation": "04_structured_query_language.pdf & 13_Constraints_and_Triggers.pdf; k-ch3-sql-ddl-dml",
+    "ambiguityCheck": "Phân biệt rõ CASCADE vs RESTRICT vs SET NULL.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong Đại số Quan hệ thuần túy theo ngữ nghĩa tập hợp (Set Semantics), tự động khử bộ trùng.",
+    "exceptions": "Khác với SQL thực tế (Multiset/Bag Semantics) giữ các dòng trùng nếu không ghi DISTINCT hoặc dùng toán tử UNION ALL.",
+    "questionContentHash": "10cfed02d5786b1513b8f5161b36ecee6a746cff9d012581c46942292e2454ca"
+  },
+  "final-auth-ch3-20": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Ở chế độ ONLY_FULL_GROUP_BY, mọi cột trong SELECT không qua hàm gộp đều phải nằm trong GROUP BY (hoặc phụ thuộc hàm vào cột GROUP BY); ở đây HoTen không nằm trong GROUP BY.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: HoTen không thuộc GROUP BY và không dùng hàm gộp nên giá trị đại diện trong nhóm MaLop không xác định.",
+      "opt-b": "SAI: COUNT(*) đi kèm GROUP BY là cách dùng chuẩn mực.",
+      "opt-c": "SAI: Thứ tự cột trong SELECT không bị hạn chế bởi vị trí MaLop.",
+      "opt-d": "SAI: ORDER BY là tùy chọn, không bắt buộc."
+    },
+    "sourceCitation": "05_structured_query_language - part 2.pdf (GROUP BY & ONLY_FULL_GROUP_BY); k-ch3-sql-queries",
+    "ambiguityCheck": "Nêu rõ chế độ strict ONLY_FULL_GROUP_BY nên hoàn toàn nhất quán với SQL chuẩn & MySQL 8.4.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo chuẩn ANSI/ISO SQL và MySQL 8.4 (ONLY_FULL_GROUP_BY bật mặc định).",
+    "exceptions": "Khi tắt ONLY_FULL_GROUP_BY ở các bản MySQL cũ, truy vấn SELECT cột ngoài GROUP BY không báo lỗi cú pháp nhưng trả giá trị không xác định."
+  },
+  "final-auth-ch3-21": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "UNION khử các dòng trùng lặp giống tập hợp; UNION ALL giữ nguyên tất cả các dòng trùng lặp.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa chuẩn phân biệt UNION và UNION ALL.",
+      "opt-b": "SAI: Ngược hoàn toàn vai trò của hai toán tử.",
+      "opt-c": "SAI: Chỉ yêu cầu 2 câu SELECT có cùng số cột và kiểu tương thích, không cần PK giống nhau.",
+      "opt-d": "SAI: Khác nhau về khử trùng và chi phí sắp xếp/băm."
+    },
+    "sourceCitation": "05_structured_query_language - part 2.pdf (Set Operations: UNION vs UNION ALL); k-ch3-sql-queries",
+    "ambiguityCheck": "Chính xác theo chuẩn SQL.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong Đại số Quan hệ thuần túy theo ngữ nghĩa tập hợp (Set Semantics), tự động khử bộ trùng.",
+    "exceptions": "Khác với SQL thực tế (Multiset/Bag Semantics) giữ các dòng trùng nếu không ghi DISTINCT hoặc dùng toán tử UNION ALL.",
+    "questionContentHash": "34e5529b02e4055fe29e85aaa0eba763c9c7d95e2298a666b1d5a51730905225"
+  },
+  "final-auth-ch3-22": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Phép chia SQL dùng INNER JOIN với MonBatBuoc, GROUP BY MaSV và HAVING COUNT(DISTINCT dk.MaMH) = (SELECT COUNT(*) FROM MonBatBuoc).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Vì k >= 1 và JOIN chỉ giữ môn bắt buộc nên đếm số môn bắt buộc phân biệt mỗi SV đăng ký bằng tổng số môn trong MonBatBuoc là chính xác.",
+      "opt-b": "SAI: Chỉ kiểm tra sinh viên đăng ký ÍT NHẤT 1 môn bắt buộc.",
+      "opt-c": "SAI: Trả về tất cả sinh viên có đăng ký bất kỳ môn nào.",
+      "opt-d": "SAI: Chỉ kiểm tra đăng ký >= 1 môn bất kỳ (kể cả môn tự chọn)."
+    },
+    "sourceCitation": "Co so du lieu C3.pdf & 05_structured_query_language - part 2.pdf (Relational Division in SQL); k-ch3-sql-queries",
+    "ambiguityCheck": "Prompt nêu rõ khóa (MaSV, MaMH) và k >= 1 môn nên không có edge case tập rỗng.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng trong SQL chuẩn ANSI và MySQL 8.4 với ràng buộc toàn vẹn tham chiếu & DDL/DML tiêu chuẩn.",
+    "exceptions": "Hành vi ON DELETE CASCADE có thể thất bại nếu tồn tại trigger/ràng buộc vòng hoặc quyền DELETE ở bảng con bị từ chối.",
+    "questionContentHash": "2577b7ff1edcb831de74f152fba14703e08cb412c5be199cc37d7127882bb94d"
+  },
+  "final-auth-ch4-08": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Thuật toán Chase kết luận phép tách bảo toàn thông tin (lossless join) khi và chỉ khi xuất hiện ít nhất một hàng toàn ký hiệu a_i.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Điều kiện dừng/thành công chuẩn của Thuật toán 5 (Chase).",
+      "opt-b": "SAI: Nếu mọi cột vẫn còn b_ij không đổi được về toàn a thì không có hàng toàn a.",
+      "opt-c": "SAI: Hai dòng giống nhau nhưng vẫn có b_ij không chứng minh được lossless join.",
+      "opt-d": "SAI: Ký hiệu a_i chỉ có thể tăng lên, không bao giờ giảm."
+    },
+    "sourceCitation": "Co so du lieu C4.pdf (Thuật toán 5 — Chase); k-ch4-chase, k-ch4-lossless-join",
+    "ambiguityCheck": "Chuẩn Thuật toán 5 trong slide thầy Khang.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng thuật toán Chase trên phép tách hữu hạn các quan hệ con dưới tập phụ thuộc hàm F đã cho.",
+    "exceptions": "Chỉ kết luận lossless đối với lớp phụ thuộc hàm F (nếu có phụ thuộc đa trị MVD cần mở rộng quy tắc Chase cho MVD).",
+    "questionContentHash": "8550941b85118e428334632153b5263742e25995bfa3afd915b36f56ca816b3c"
+  },
+  "final-auth-ch4-09": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Tổng hợp 3NF luôn đảm bảo lossless + dependency-preserving; tách BCNF luôn đảm bảo lossless nhưng có thể mất phụ thuộc hàm.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Tổng kết định lý đánh đổi giữa 3NF và BCNF.",
+      "opt-b": "SAI: Có những lược đồ như R(ABC), F={AB->C, C->B} không có phép tách BCNF nào bảo toàn được PTH.",
+      "opt-c": "SAI: Nhờ bổ sung lược đồ chứa khóa, tổng hợp 3NF luôn lossless.",
+      "opt-d": "SAI: BCNF chặt hơn 3NF (BCNF ⊂ 3NF)."
+    },
+    "sourceCitation": "Co so du lieu C4.pdf & 08_Normalization.pdf (Properties of Decompositions); k-ch4-synthesis-3nf, k-ch4-decomposition-bcnf",
+    "ambiguityCheck": "Khẳng định chặt chẽ theo lý thuyết chuẩn hóa.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho mọi lược đồ quan hệ 1NF và tập phụ thuộc hàm F hữu hạn.",
+    "exceptions": "Thuật toán phân rã BCNF không luôn bảo toàn được tập F ban đầu, trong khi tổng hợp 3NF đạt được cả hai tính chất.",
+    "questionContentHash": "9b495f09d90d13ce9eebfe055354480d434294d6592eb5223d508369bfe267e1"
+  },
+  "final-auth-ch4-11": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "F ≡ G khi và chỉ khi bao đóng phụ thuộc hàm của chúng bằng nhau: F+ = G+.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa tương đương tập phụ thuộc hàm (F covers G and G covers F).",
+      "opt-b": "SAI: Hai tập tương đương có thể có số lượng PTH khác nhau (vd tập gốc vs phủ tối thiểu).",
+      "opt-c": "SAI: F ⊆ G chỉ bảo đảm F+ ⊆ G+, chưa đủ suy chiều ngược lại.",
+      "opt-d": "SAI: Không yêu cầu vế trái phải là khóa chính."
+    },
+    "sourceCitation": "Co so du lieu C4.pdf & 07_Functional_Dependency.pdf (Equivalence of FD Sets); k-ch4-equivalence",
+    "ambiguityCheck": "Định nghĩa toán học chuẩn.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng lý thuyết tương đương, phủ không dư và phủ tối thiểu (Thuật toán 1–4 trong slide Chương 4 HUST).",
+    "exceptions": "Phủ tối thiểu và phủ không dư nói chung KHÔNG duy nhất vì phụ thuộc thứ tự loại bỏ thuộc tính/PTH dư."
+  },
+  "final-auth-ch4-19": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Phủ không dư chỉ loại PTH dư; Phủ tối thiểu (Thuật toán 4) yêu cầu thêm vế phải đơn và vế trái không chứa thuộc tính dư.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Nêu đúng 2 điều kiện bổ sung phân biệt Minimal Cover với Non-redundant Cover.",
+      "opt-b": "SAI: Phủ tối thiểu bắt buộc vế phải chỉ gồm 1 thuộc tính (canonical form).",
+      "opt-c": "SAI: Không có quy luật số PTH luôn nhiều hơn tập gốc.",
+      "opt-d": "SAI: Phủ tối thiểu là tập con chặt hơn của phủ không dư."
+    },
+    "sourceCitation": "Co so du lieu C4.pdf (Thuật toán 3 vs Thuật toán 4); k-ch4-minimal-cover, k-ch4-non-redundant",
+    "ambiguityCheck": "Phản ánh chính xác sự tách biệt Thuật toán 3 và Thuật toán 4 trong slide thầy Khang.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng lý thuyết tương đương, phủ không dư và phủ tối thiểu (Thuật toán 1–4 trong slide Chương 4 HUST).",
+    "exceptions": "Phủ tối thiểu và phủ không dư nói chung KHÔNG duy nhất vì phụ thuộc thứ tự loại bỏ thuộc tính/PTH dư.",
+    "questionContentHash": "ef7ba7de5f79d3e895832f32f845e456325dab9f0f93aea3519b418faa3db435"
+  },
+  "final-auth-ch5-01": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "3 giai đoạn xử lý truy vấn theo đúng thứ tự: Parsing & Translation -> Optimization -> Evaluation.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Thứ tự chuẩn trong kiến trúc bộ xử lý truy vấn DBMS.",
+      "opt-b": "SAI: Không thể tối ưu trước khi phân tích cú pháp SQL.",
+      "opt-c": "SAI: Thực thi là bước cuối cùng.",
+      "opt-d": "SAI: Phải tối ưu kế hoạch thực thi trước khi thực thi."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf & 11_query_processing.pdf (Steps in Query Processing); k-ch5-query-processing",
+    "ambiguityCheck": "Đúng sơ đồ 3 bước kinh điển.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tối ưu hóa cây truy vấn đại số quan hệ trên mô hình chi phí Disk I/O và chiến lược thực thi tiêu chuẩn.",
+    "exceptions": "Một số quy tắc heuristic giả thiết tính giao hoán/kết hợp chuẩn của INNER JOIN (không áp dụng tự do cho LEFT/RIGHT OUTER JOIN).",
+    "questionContentHash": "8a92886d034e9151c801887dba803a874449ab3b8dc9da95f8b09d6bd97451f5"
+  },
+  "final-auth-ch5-02": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Đẩy điều kiện lọc cục bộ của từng bảng xuống trực tiếp lá tương ứng (MaKhoa='CNTT' xuống SinhVien; TinChi>=3 xuống MonHoc).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Tách liên hợp AND và đẩy từng chọn xuống đúng bảng sở hữu thuộc tính tương ứng.",
+      "opt-b": "SAI: Không đẩy lọc TinChi xuống MonHoc trước join.",
+      "opt-c": "SAI: TinChi thuộc MonHoc, không thuộc DangKy.",
+      "opt-d": "SAI: Thiếu hoàn toàn hai phép chọn, làm sai ngữ nghĩa truy vấn."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Tối ưu hóa Heuristic ĐSQH); k-ch5-ra-optimization",
+    "ambiguityCheck": "Giả thiết vị trí thuộc tính đã nêu tường minh trong đề.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tối ưu hóa cây truy vấn đại số quan hệ trên mô hình chi phí Disk I/O và chiến lược thực thi tiêu chuẩn.",
+    "exceptions": "Một số quy tắc heuristic giả thiết tính giao hoán/kết hợp chuẩn của INNER JOIN (không áp dụng tự do cho LEFT/RIGHT OUTER JOIN).",
+    "questionContentHash": "1f484266d274dd7cb5f182b72c88299c1a6b1fa4372958144b0055ef1980eb3b"
+  },
+  "final-auth-ch5-04": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Khi đẩy phép chiếu xuống nhánh NhanVien trước Join theo MaPB, phải giữ cả cột xuất ra (HoTen) lẫn cột nối (MaPB).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Giữ {HoTen, MaPB} đủ dữ liệu để thực hiện Join trên MaPB và chiếu HoTen ở trên.",
+      "opt-b": "SAI: Mất MaPB thì không thể thực hiện Join với PhongBan.",
+      "opt-c": "SAI: Mất HoTen thì kết quả cuối thiếu cột đầu ra.",
+      "opt-d": "SAI: Giữ toàn bộ cột không thực hiện đẩy phép chiếu tối ưu."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Push-down Projection); k-ch5-ra-optimization",
+    "ambiguityCheck": "Chuẩn tắc đại số quan hệ.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tối ưu hóa cây truy vấn đại số quan hệ trên mô hình chi phí Disk I/O và chiến lược thực thi tiêu chuẩn.",
+    "exceptions": "Một số quy tắc heuristic giả thiết tính giao hoán/kết hợp chuẩn của INNER JOIN (không áp dụng tự do cho LEFT/RIGHT OUTER JOIN).",
+    "questionContentHash": "8ac7fbf1aae80a5bbe919ffff1d20cfbdc32faaf5a733489689eb09a4016b3f6"
+  },
+  "final-auth-ch5-07": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Partition-Hash Join hiệu quả nhất cho equi-join trên hai bảng lớn chưa sắp xếp và không có chỉ mục.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Băm R và S bằng cùng hàm h thành k phân vùng vừa RAM để khớp cặp phân vùng tương ứng.",
+      "opt-b": "SAI: Simple Nested-Loop Join tốn chi phí O(|R| * B(S)) rất cao trên bảng lớn.",
+      "opt-c": "SAI: Cross Product tạo |R|*|S| bộ rồi lọc rất kém hiệu quả.",
+      "opt-d": "SAI: Không phải thuật toán Join."
+    },
+    "sourceCitation": "11_query_processing.pdf (Partition-Hash Join); k-ch5-join-cost-trees",
+    "ambiguityCheck": "Điều kiện câu hỏi nêu rõ 'equi-join', 'lớn', 'chưa sắp xếp', 'chưa có chỉ mục'.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tối ưu hóa cây truy vấn đại số quan hệ trên mô hình chi phí Disk I/O và chiến lược thực thi tiêu chuẩn.",
+    "exceptions": "Một số quy tắc heuristic giả thiết tính giao hoán/kết hợp chuẩn của INNER JOIN (không áp dụng tự do cho LEFT/RIGHT OUTER JOIN).",
+    "questionContentHash": "759d1aa9432fc7abe95f151addff61939c0d0f200e18dcc49ad836cc24dd702b"
+  },
+  "final-auth-ch5-08": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Pipelining truyền trực tiếp bộ dữ liệu qua bộ nhớ giữa các toán tử kế tiếp nhau, giảm ghi/đọc bảng trung gian ra đĩa.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Phân biệt chính xác lợi ích I/O của Pipelining so với Materialization.",
+      "opt-b": "SAI: Đây là mô tả của Materialization.",
+      "opt-c": "SAI: Pipelining vẫn cần bộ đệm RAM để truyền dòng dữ liệu.",
+      "opt-d": "SAI: Không tự tạo B+Tree."
+    },
+    "sourceCitation": "11_query_processing.pdf (Materialization vs Pipelining); k-ch5-join-cost-trees",
+    "ambiguityCheck": "Rõ ràng theo giáo trình xử lý truy vấn.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tối ưu hóa cây truy vấn đại số quan hệ trên mô hình chi phí Disk I/O và chiến lược thực thi tiêu chuẩn.",
+    "exceptions": "Một số quy tắc heuristic giả thiết tính giao hoán/kết hợp chuẩn của INNER JOIN (không áp dụng tự do cho LEFT/RIGHT OUTER JOIN).",
+    "questionContentHash": "8b6fb4a9f24f7aa3243e2283db6cdd59715693b400a6dfc91d5a9b79ae66bb83"
+  },
+  "final-auth-ch5-10": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Tối ưu Heuristic tách điều kiện σ đẩy về từng bảng lá (NhanVien, DuAn) và đẩy phép chiếu π xuống các nhánh nhưng BẮT BUỘC giữ các thuộc tính khóa kết nối (MaNV, MaDA).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Khi đẩy π xuống nhánh NhanVien và DuAn đã làm mất cột MaNV và MaDA nên không còn thuộc tính để Join với PhanCong.",
+      "opt-b": "ĐÚNG: Giữ đủ MaNV trên NhanVien, (MaNV, MaDA) trên PhanCong, và MaDA trên DuAn sau khi đẩy σ_{Luong>20} và σ_{DiaDiem='HaNoi'} xuống lá.",
+      "opt-c": "SAI: Đẩy σ_{Luong>20} ra ngoài π_{HoTen} là sai vì HoTen không chứa Luong, đồng thời không đẩy điều kiện xuống DuAn.",
+      "opt-d": "SAI: Đặt σ_{Luong>20 ∧ DiaDiem='HaNoi'} phía trên Join thay vì đẩy xuống dưới từng bảng nguồn không đạt mục tiêu Heuristic."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Heuristic Query Optimization); k-ch5-ra-optimization",
+    "ambiguityCheck": "Tuân thủ đúng quy tắc giữ khóa kết nối khi đẩy phép chiếu.",
+    "applicabilityConditions": "Áp dụng cho cây toán tử ĐSQH của phép kết nối tự nhiên / theta-join bằng khóa.",
+    "exceptions": "Không áp dụng đẩy π bỏ cột nằm trong điều kiện lọc σ nếu chưa thực hiện σ trước đó.",
+    "questionContentHash": "dbf9ad45066bb0ad1aa07f4248e64b7b29080c5cfa2f16aa70ac27272505eee8"
+  },
+  "final-auth-ch5-12": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Tổ hợp σ_{R.A = S.B}(R × S) được gộp thành phép kết nối R ⋈_{R.A = S.B} S (Theta-Join / Equi-Join) để tránh sinh toàn bộ tích Đề-các trung gian.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Phép chiếu loại bớt cột, không gộp tích Đề-các và điều kiện lọc giữa hai bảng.",
+      "opt-b": "ĐÚNG: Định nghĩa tương đương R ⋈_P S ≡ σ_P(R × S) giúp bộ tối ưu chọn Hash/Sort-Merge/Index Join thay vì Nested Loop trên R × S.",
+      "opt-c": "SAI: Phép chia dùng cho truy vấn lượng từ phổ quát 'với mọi', không phải σ(R × S).",
+      "opt-d": "SAI: Phép hợp ngoài dùng gộp hai quan hệ không hoàn toàn khả hợp, không liên quan tích Đề-các có chọn lọc."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Biến đổi tương đương ĐSQH); k-ch5-ra-optimization",
+    "ambiguityCheck": "Đồng nhất thức chuẩn đại số quan hệ.",
+    "applicabilityConditions": "Áp dụng với điều kiện chọn P liên quan đến cả hai bảng R và S.",
+    "exceptions": "Nếu điều kiện P chỉ chạm vào một bảng R thì phải đẩy σ xuống R thay vì giữ ở vị trí Join.",
+    "questionContentHash": "275cf9476f9a8597a37885d5c43c05c336befabded4af4b46e98e30841d27f79"
+  },
+  "final-auth-ch5-13": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Khi hai bảng đã sắp xếp theo thuộc tính Join (và ít trùng lặp giá trị), Sort-Merge Join chỉ cần trộn 1 lượt tốn B(R) + B(S) block.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Bỏ qua bước external sort, giai đoạn merge chỉ đọc mỗi block 1 lần.",
+      "opt-b": "SAI: Nested-Loop Join tốn nhiều hơn B(R)+B(S) trừ trường hợp bảng ngoài vừa 1 block buffer.",
+      "opt-c": "SAI: Cross Product tạo tích Đề-các tốn kém.",
+      "opt-d": "SAI: Không phải tên thuật toán chuẩn."
+    },
+    "sourceCitation": "11_query_processing.pdf (Sort-Merge Join); k-ch5-join-cost-trees",
+    "ambiguityCheck": "Có giả thiết 'đã được sắp xếp sẵn' và 'không quá nhiều giá trị trùng lặp' để tránh trường hợp quét lại nhiều block cùng khóa.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tối ưu hóa cây truy vấn đại số quan hệ trên mô hình chi phí Disk I/O và chiến lược thực thi tiêu chuẩn.",
+    "exceptions": "Một số quy tắc heuristic giả thiết tính giao hoán/kết hợp chuẩn của INNER JOIN (không áp dụng tự do cho LEFT/RIGHT OUTER JOIN).",
+    "questionContentHash": "357fc0317ba18030671695b8147c0d5be1b208f05100829c76b695d37ba28915"
+  },
+  "final-auth-ch5-14": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Với CSDL lưu trữ trên đĩa truyền thống, chi phí Disk I/O (số block đọc/ghi) là yếu tố chi phối chính mô hình ước lượng chi phí.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Tốc độ đĩa chậm hơn nhiều bậc so với CPU/RAM nên bộ tối ưu hóa chủ yếu tối thiểu hóa Disk I/O.",
+      "opt-b": "SAI: Độ dài chuỗi SQL không ảnh hưởng chi phí thực thi dữ liệu lớn.",
+      "opt-c": "SAI: Comment bị bỏ qua ở bước phân tích từ vựng.",
+      "opt-d": "SAI: Tên người dùng không ảnh hưởng kế hoạch thực thi."
+    },
+    "sourceCitation": "11_query_processing.pdf (Measures of Query Cost); k-ch5-query-processing",
+    "ambiguityCheck": "Chuẩn mực đánh giá chi phí hệ quản trị CSDL lưu trữ đĩa.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tối ưu hóa cây truy vấn đại số quan hệ trên mô hình chi phí Disk I/O và chiến lược thực thi tiêu chuẩn.",
+    "exceptions": "Một số quy tắc heuristic giả thiết tính giao hoán/kết hợp chuẩn của INNER JOIN (không áp dụng tự do cho LEFT/RIGHT OUTER JOIN).",
+    "questionContentHash": "9c476081261e5e3f5d1b35c2bc7f961a09f5f6a80336898a1d7204e894cdff64"
+  },
+  "final-auth-ch5-17": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Đẩy lọc MaKH='KH01' xuống KhachHang (còn 1 bộ), nối DonHang (~5 bộ), rồi nối ChiTiet tối thiểu hóa bảng trung gian theo Heuristic.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Trung gian đầu ~5 bộ nhỏ hơn rất nhiều so với >= 100.000 bộ của DonHang ⋈ ChiTiet.",
+      "opt-b": "SAI: Nối hai bảng 100.000 bộ trước tạo trung gian cực lớn trước khi lọc.",
+      "opt-c": "SAI: Cross product 3 bảng kích thước khổng lồ trước khi lọc.",
+      "opt-d": "SAI: Thứ tự Join ảnh hưởng rất lớn tới kích thước bảng trung gian và chi phí I/O."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Join Ordering Heuristics); k-ch5-join-cost-trees",
+    "ambiguityCheck": "Các giả thiết số lượng bộ trung gian đã nêu tường minh trong đề.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tối ưu hóa cây truy vấn đại số quan hệ trên mô hình chi phí Disk I/O và chiến lược thực thi tiêu chuẩn.",
+    "exceptions": "Một số quy tắc heuristic giả thiết tính giao hoán/kết hợp chuẩn của INNER JOIN (không áp dụng tự do cho LEFT/RIGHT OUTER JOIN).",
+    "questionContentHash": "29c6c0f1a158db023d10c7b462336868747e11586277c94828cda43dc14a5900"
+  },
+  "final-auth-ch5-19": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Index Nested-Loop Join vượt trội khi bảng ngoài nhỏ và bảng trong có chỉ mục trên thuộc tính kết nối.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Mỗi bộ bảng ngoài chỉ cần tra chỉ mục thay vì quét toàn bộ bảng trong.",
+      "opt-b": "SAI: Không có chỉ mục thì không dùng được Index Nested-Loop Join.",
+      "opt-c": "SAI: Tích Đề-các không có điều kiện kết nối nên không tận dụng được chỉ mục.",
+      "opt-d": "SAI: Mọi thuật toán thực thi đều cần tối thiểu trang đệm RAM."
+    },
+    "sourceCitation": "11_query_processing.pdf (Indexed Nested-Loop Join); k-ch5-join-cost-trees",
+    "ambiguityCheck": "Chuẩn lý thuyết thuật toán Join.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng khi quan hệ ngoài nhỏ và quan hệ trong có sẵn chỉ mục (B+Tree/Hash) trên cột điều kiện nối.",
+    "exceptions": "Nếu quan hệ ngoài quá lớn so với kích thước buffer hoặc độ chọn lọc chỉ mục kém, Index Nested-Loop có thể chậm hơn Hash/Sort-Merge Join.",
+    "questionContentHash": "71040253ca720107444b5cdf92411d6936b83dc88d5576bf83a02946dd5b8cf4"
+  },
+  "final-auth-ch5-20": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Partition-Hash Join dựa trên tính chất hàm băm bảo toàn bằng (a = b => h(a) = h(b)), nên không dùng trực tiếp cho điều kiện bất đẳng thức R.A < S.B.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Các giá trị thỏa A < B có thể rơi vào các phân vùng băm hoàn toàn khác nhau.",
+      "opt-b": "SAI: Equi-join là trường hợp chuẩn dùng Hash Join.",
+      "opt-c": "SAI: Natural Join là equi-join trên thuộc tính trùng tên.",
+      "opt-d": "SAI: Join FK=PK là equi-join."
+    },
+    "sourceCitation": "11_query_processing.pdf (Hash Join applicability); k-ch5-join-cost-trees",
+    "ambiguityCheck": "Đề hỏi phép toán KHÔNG áp dụng trực tiếp được.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho kết nối bằng (equi-join / natural join) trên hai quan hệ kích thước lớn không có sẵn chỉ mục hay sắp xếp.",
+    "exceptions": "Không dùng trực tiếp được cho theta-join bất đẳng thức (<, >, BETWEEN) và có thể suy giảm nếu dữ liệu bị lệch khóa (hash skew) tràn bộ nhớ.",
+    "questionContentHash": "48dd067a0621def89c9177b2c8752a73f67050f52e558b32143c750c4f900a8e"
+  },
+  "final-auth-ch5-21": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Hai biểu thức/cây đại số quan hệ tương đương khi trả về cùng kết quả trên mọi thể hiện dữ liệu hợp lệ.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa tương đương ngữ nghĩa (Equivalence of Expressions) trong tối ưu hóa đại số quan hệ.",
+      "opt-b": "SAI: Biến đổi tối ưu chính là thay đổi cấu trúc/thứ tự nút cây mà vẫn giữ kết quả.",
+      "opt-c": "SAI: Tương đương về kết quả cho phép chi phí và thời gian chạy khác nhau rất xa.",
+      "opt-d": "SAI: Tương đương logic ĐSQH độc lập với thuật toán vật lý."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Equivalence of Relational Algebra Expressions); k-ch5-ra-optimization",
+    "ambiguityCheck": "Khái niệm cơ bản chuẩn.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tối ưu hóa cây truy vấn đại số quan hệ trên mô hình chi phí Disk I/O và chiến lược thực thi tiêu chuẩn.",
+    "exceptions": "Một số quy tắc heuristic giả thiết tính giao hoán/kết hợp chuẩn của INNER JOIN (không áp dụng tự do cho LEFT/RIGHT OUTER JOIN).",
+    "questionContentHash": "b94e0b24389cf1aba7ad8f7ebaca2824a75cf654989968449c449ad315520370"
+  },
+  "final-auth-ch6-01": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Tệp đống (Heap File) không giữ thứ tự bản ghi nên chèn cuối nhanh nhất (O(1) block), nhưng tìm kiếm theo điều kiện bất kỳ phải quét tuần tự toàn tệp.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Đúng đặc trưng Heap File trong tổ chức lưu trữ vật lý.",
+      "opt-b": "SAI: Tệp sắp xếp phải duy trì thứ tự khi chèn (tốn chi phí dời/overflow), tìm theo khóa sắp xếp nhanh hơn qua binary search.",
+      "opt-c": "SAI: B+Tree phải cập nhật nút cây khi chèn và tìm nhanh O(log N).",
+      "opt-d": "SAI: Static Hash tìm bằng nhanh O(1) theo khóa băm."
+    },
+    "sourceCitation": "10_storage_index.pdf (Heap vs Sorted vs Hash Files); k-ch6-storage-indexing",
+    "ambiguityCheck": "Chuẩn sách Elmasri / Silberschatz.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tổ chức tệp vật lý và cấu trúc chỉ mục trên đĩa (Heap, Sorted, Clustered B+Tree, Dense/Sparse Index).",
+    "exceptions": "Trong B+Tree, mỗi bảng chỉ có tối đa một Clustered Index vật lý nhưng có thể tạo nhiều Secondary (Non-clustered) Dense Index phụ thuộc cấu trúc trang dữ liệu.",
+    "questionContentHash": "72381ebd2a45105c3ad814cf0a0367d06b70f8e0c98419c5effaf303562e4303"
+  },
+  "final-auth-ch6-02": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Dense Index giữ 1 mục chỉ mục cho mỗi bản ghi (hoặc giá trị khóa tìm kiếm); Sparse Index chỉ giữ 1 mục cho mỗi block dữ liệu đã sắp xếp.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa chuẩn phân biệt Dense Index và Sparse Index.",
+      "opt-b": "SAI: Sparse Index nhỏ hơn Dense Index rất nhiều về số lượng mục.",
+      "opt-c": "SAI: Sparse Index bắt buộc tệp dữ liệu phải được sắp xếp theo khóa chỉ mục (không dùng trực tiếp cho Heap File).",
+      "opt-d": "SAI: Dense Index vẫn dùng được cho khóa chính bình thường."
+    },
+    "sourceCitation": "10_storage_index.pdf (Dense vs Sparse Primary Index); k-ch6-storage-indexing",
+    "ambiguityCheck": "Mô tả chuẩn xác, không mơ hồ.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tổ chức tệp vật lý và cấu trúc chỉ mục trên đĩa (Heap, Sorted, Clustered B+Tree, Dense/Sparse Index).",
+    "exceptions": "Trong B+Tree, mỗi bảng chỉ có tối đa một Clustered Index vật lý nhưng có thể tạo nhiều Secondary (Non-clustered) Dense Index phụ thuộc cấu trúc trang dữ liệu.",
+    "questionContentHash": "a8957796c7bedd64f17826adb4cae1f3f3c824bc1ed90bb1c9bfa6319b5f68bc"
+  },
+  "final-auth-ch6-04": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "B+Tree duy trì thứ tự khóa và liên kết tuần tự các nút lá nên hỗ trợ tối ưu truy vấn khoảng (BETWEEN, <, >).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Điểm mạnh vượt trội của B+Tree so với Hash Index là tìm kiếm khoảng.",
+      "opt-b": "SAI: Hash Index băm khóa rời rạc nên chỉ tốt cho tìm kiếm bằng (=).",
+      "opt-c": "SAI: B+Tree và Clustered Sorted Index hỗ trợ rất tốt truy vấn khoảng.",
+      "opt-d": "SAI: Heap File phải quét tuần tự toàn bộ."
+    },
+    "sourceCitation": "10_storage_index.pdf (B+Tree vs Hash Index for Range Queries); k-ch6-storage-indexing",
+    "ambiguityCheck": "Không mơ hồ.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tổ chức tệp vật lý và cấu trúc chỉ mục trên đĩa (Heap, Sorted, Clustered B+Tree, Dense/Sparse Index).",
+    "exceptions": "Trong B+Tree, mỗi bảng chỉ có tối đa một Clustered Index vật lý nhưng có thể tạo nhiều Secondary (Non-clustered) Dense Index phụ thuộc cấu trúc trang dữ liệu."
+  },
+  "final-auth-ch6-05": {
+    "independentOptionIds": [
+      "opt-a",
+      "opt-b",
+      "opt-c"
+    ],
+    "independentConclusion": "Atomicity (all-or-nothing), Durability (bền vững sau COMMIT), Isolation (cô lập đồng thời) đúng; Consistency không bao giờ cho phép vi phạm khóa chính.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa Atomicity.",
+      "opt-b": "ĐÚNG: Định nghĩa Durability.",
+      "opt-c": "ĐÚNG: Định nghĩa Isolation.",
+      "opt-d": "SAI: Consistency yêu cầu giao dịch chuyển CSDL từ trạng thái nhất quán này sang trạng thái nhất quán khác, bảo toàn mọi ràng buộc toàn vẹn."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (ACID Properties); k-ch6-transactions-recovery",
+    "ambiguityCheck": "Đúng chuẩn ACID.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo mô hình giao dịch dựa trên khóa (Lock-based 2PL / Strict 2PL) và chuẩn mức cô lập ANSI SQL.",
+    "exceptions": "Các DBMS dùng đa phiên bản (MVCC như InnoDB/PostgreSQL) tránh được Dirty/Unrepeatable Read ở mức thấp hơn nhờ snapshot nhưng vẫn có thể gặp Write Skew."
+  },
+  "final-auth-ch6-06": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "T1 đọc lại cùng một dòng dữ liệu hai lần trong cùng giao dịch và nhận 2 giá trị khác nhau do T2 sửa và COMMIT xen giữa -> Unrepeatable Read.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa Unrepeatable (Non-repeatable) Read.",
+      "opt-b": "SAI: T2 đã COMMIT trước khi T1 đọc lần 2 nên không phải Dirty Read.",
+      "opt-c": "SAI: Lost Update xảy ra khi hai giao dịch cùng ghi đè mất cập nhật của nhau.",
+      "opt-d": "SAI: Phantom Read xảy ra khi số lượng dòng thỏa điều kiện WHERE thay đổi do INSERT/DELETE từ giao dịch khác."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Concurrency Anomalies); k-ch6-transactions-recovery",
+    "ambiguityCheck": "Nêu rõ T2 đã COMMIT và T1 đọc lại cùng một dòng.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tổ chức tệp vật lý và cấu trúc chỉ mục trên đĩa (Heap, Sorted, Clustered B+Tree, Dense/Sparse Index).",
+    "exceptions": "Trong B+Tree, mỗi bảng chỉ có tối đa một Clustered Index vật lý nhưng có thể tạo nhiều Secondary (Non-clustered) Dense Index phụ thuộc cấu trúc trang dữ liệu.",
+    "questionContentHash": "c2294cc0f178bcf698bc65a61d0247c5d04d2d203a64cbdc5461fd1a77d8cf3f"
+  },
+  "final-auth-ch6-09": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "2PL bảo đảm tính khả tuần tự xung đột (conflict serializability) cho mọi lịch biểu hợp lệ nhưng vẫn có thể xảy ra deadlock.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định lý kinh điển về Basic 2PL.",
+      "opt-b": "SAI: 2PL không ngăn được chu trình chờ khóa (deadlock).",
+      "opt-c": "SAI: Trong 2PL, sau khi bước vào pha nhả khóa (shrinking phase) tuyệt đối không được xin thêm khóa mới.",
+      "opt-d": "SAI: Cần cả khóa đọc LS và khóa ghi LX."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Two-Phase Locking Protocol); k-ch6-concurrency-schedules",
+    "ambiguityCheck": "Phát biểu chuẩn về Basic 2PL.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo mô hình giao dịch dựa trên khóa (Lock-based 2PL / Strict 2PL) và chuẩn mức cô lập ANSI SQL.",
+    "exceptions": "Các DBMS dùng đa phiên bản (MVCC như InnoDB/PostgreSQL) tránh được Dirty/Unrepeatable Read ở mức thấp hơn nhờ snapshot nhưng vẫn có thể gặp Write Skew.",
+    "questionContentHash": "4a6c9b53be0d3b2281ac8da097978477daa702e9e4fd50fe12d418b8013f25a5"
+  },
+  "final-auth-ch6-10": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Trong chuẩn ANSI SQL, READ COMMITTED ngăn Dirty Read nhưng vẫn cho phép Unrepeatable Read và Phantom Read.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Đúng bảng mức cô lập chuẩn ANSI/ISO SQL.",
+      "opt-b": "SAI: READ UNCOMMITTED không ngăn được cả Dirty Read.",
+      "opt-c": "SAI: REPEATABLE READ chuẩn ANSI ngăn được cả Dirty Read và Unrepeatable Read.",
+      "opt-d": "SAI: SERIALIZABLE ngăn được cả 3 hiện tượng."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (ANSI SQL Isolation Levels table); k-ch6-transactions-recovery",
+    "ambiguityCheck": "Nêu rõ 'Trong chuẩn ANSI SQL' (tránh nhầm lẫn mở rộng đặc thù của từng DBMS).",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo mô hình giao dịch dựa trên khóa (Lock-based 2PL / Strict 2PL) và chuẩn mức cô lập ANSI SQL.",
+    "exceptions": "Các DBMS dùng đa phiên bản (MVCC như InnoDB/PostgreSQL) tránh được Dirty/Unrepeatable Read ở mức thấp hơn nhờ snapshot nhưng vẫn có thể gặp Write Skew.",
+    "questionContentHash": "02cc72fec2b93f9dc1ceafabf9be9ba46b752b723f2a4f6305e02f03dabeb37a"
+  },
+  "final-auth-ch6-12": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "REVOKE ... CASCADE thu hồi quyền của UserA và thu hồi dây chuyền mọi quyền phụ thuộc mà UserA đã cấp cho UserB (nếu không còn nhánh cấp độc lập khác).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Cơ chế Authorization Graph với tùy chọn CASCADE khi thu hồi quyền.",
+      "opt-b": "SAI: Trái ngược hành vi CASCADE.",
+      "opt-c": "SAI: Từ chối thu hồi khi có nhánh phụ thuộc là hành vi của RESTRICT.",
+      "opt-d": "SAI: REVOKE chỉ thu hồi quyền, không xóa dữ liệu/bảng."
+    },
+    "sourceCitation": "13_Security.pdf (REVOKE CASCADE vs RESTRICT); k-ch6-security-views",
+    "ambiguityCheck": "Bao hàm điều kiện 'nếu UserB không được cấp từ nguồn độc lập khác' rất chặt chẽ.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo chuẩn ANSI SQL:1999+ và hành vi thực tế của MySQL 8.4 (CHECK được thực thi từ MySQL 8.0.16+).",
+    "exceptions": "Ở REVOKE ... CASCADE, quyền của UserB chỉ bị thu hồi nếu UserB không còn được cấp quyền tương đương từ một nhánh độc lập khác (Admin/nhánh song song)."
+  },
+  "final-auth-ch6-13": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Virtual View chỉ lưu định nghĩa câu SELECT trong catalog, không lưu bản sao vật lý dữ liệu riêng.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Bản chất khung nhìn ảo so với Materialized View.",
+      "opt-b": "SAI: View chứa GROUP BY, DISTINCT, hàm gộp hoặc nối nhiều bảng thường không thể cập nhật trực tiếp.",
+      "opt-c": "SAI: Đây là mô tả sai về Virtual View.",
+      "opt-d": "SAI: View dùng được bình thường trong FROM của câu truy vấn khác."
+    },
+    "sourceCitation": "13_Security.pdf & 05_structured_query_language - part 2.pdf (SQL Views); k-ch6-security-views",
+    "ambiguityCheck": "Rạch ròi với Materialized View.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo chuẩn ANSI SQL:1999+ và hành vi thực tế của MySQL 8.4 (CHECK được thực thi từ MySQL 8.0.16+).",
+    "exceptions": "Ở REVOKE ... CASCADE, quyền của UserB chỉ bị thu hồi nếu UserB không còn được cấp quyền tương đương từ một nhánh độc lập khác (Admin/nhánh song song)."
+  },
+  "final-auth-ch6-14": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Trong mô hình Trigger ECA, chữ E viết tắt của Event (Sự kiện kích hoạt như INSERT, UPDATE, DELETE).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Entity là khái niệm tập thực thể trong mô hình ER.",
+      "opt-b": "ĐÚNG: ECA = Event (Sự kiện) – Condition (Điều kiện) – Action (Hành động).",
+      "opt-c": "SAI: Không phải chữ E trong ECA.",
+      "opt-d": "SAI: Expression chỉ là biểu thức thành phần, không đại diện cho sự kiện DML kích hoạt trigger."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf & 10_Constraints_Triggers.pdf (ECA Model); k-ch6-integrity-triggers",
+    "ambiguityCheck": "Thuật ngữ chuẩn quốc tế về Active Database / Trigger.",
+    "applicabilityConditions": "Áp dụng cho trigger mức bảng/dòng trong SQL.",
+    "exceptions": "Một số hệ thống cho phép bỏ qua phần Condition (mặc định luôn đúng) nhưng vẫn giữ khái niệm ECA.",
+    "questionContentHash": "e07018e0b1b523e1e6a2f1e91dd1d57b31c7d2b4ad38da02eb2d2c4ec2cd34ef"
+  },
+  "final-auth-ch6-15": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Trong sơ đồ vòng đời giao dịch (Transaction State Diagram), sau khi chạy xong lệnh cuối cùng giao dịch ở trạng thái Partially Committed trước khi xác nhận bền vững sang Committed.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Đúng trạng thái trung gian trước khi flush log/dữ liệu commit xuống đĩa.",
+      "opt-b": "SAI: Active là lúc đang thực thi các thao tác đọc/ghi.",
+      "opt-c": "SAI: Committed là sau khi ghi xác nhận bền vững thành công.",
+      "opt-d": "SAI: Aborted là sau khi hoàn tác (rollback) do lỗi."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Transaction States); k-ch6-transactions-recovery",
+    "ambiguityCheck": "Đúng tên trạng thái tiếng Anh trong giáo trình.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tổ chức tệp vật lý và cấu trúc chỉ mục trên đĩa (Heap, Sorted, Clustered B+Tree, Dense/Sparse Index).",
+    "exceptions": "Trong B+Tree, mỗi bảng chỉ có tối đa một Clustered Index vật lý nhưng có thể tạo nhiều Secondary (Non-clustered) Dense Index phụ thuộc cấu trúc trang dữ liệu.",
+    "questionContentHash": "90c3fcce70f41a75c374c9d782a25e800fcd8a00e63f58e2c937e3b17fd42449"
+  },
+  "final-auth-ch6-17": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Kiểm tra miền giá trị cột trên chính dòng đang chèn/sửa dùng ràng buộc CHECK là chuẩn mực, khai báo ngắn gọn và được tối ưu trực tiếp ở mức bảng.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: CHECK constraint sinh ra để kiểm tra điều kiện hàng ngang/cột đơn (domain/tuple check).",
+      "opt-b": "SAI: Trigger AFTER DELETE không chạy khi INSERT/UPDATE.",
+      "opt-c": "SAI: GRANT là lệnh phân quyền.",
+      "opt-d": "SAI: UNIQUE kiểm tra tính duy nhất giữa các dòng, không kiểm tra khoảng giá trị 0..10."
+    },
+    "sourceCitation": "13_Constraints_and_Triggers.pdf (CHECK Constraints vs Triggers); k-ch6-integrity-triggers",
+    "ambiguityCheck": "Hỗ trợ đầy đủ trên chuẩn SQL & MySQL 8.0.16+ / 8.4.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tổ chức tệp vật lý và cấu trúc chỉ mục trên đĩa (Heap, Sorted, Clustered B+Tree, Dense/Sparse Index).",
+    "exceptions": "Trong B+Tree, mỗi bảng chỉ có tối đa một Clustered Index vật lý nhưng có thể tạo nhiều Secondary (Non-clustered) Dense Index phụ thuộc cấu trúc trang dữ liệu.",
+    "questionContentHash": "60a077d2e95fa9615f015b8c10d4eecc8e976c740406d55ac203d8e85833e3f2"
+  },
+  "final-auth-ch6-18": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Clustered Index quyết định trực tiếp thứ tự lưu trữ vật lý của các bản ghi trong tệp bảng nên mỗi bảng chỉ có tối đa 1 Clustered Index.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Một tệp bảng vật lý chỉ có thể sắp theo một thứ tự duy nhất.",
+      "opt-b": "SAI: Không thể sắp xếp vật lý cùng lúc theo 2 thứ tự độc lập mà không nhân bản bảng.",
+      "opt-c": "SAI: Chỉ Non-clustered (Secondary) Index mới không giới hạn số lượng tương đối như vậy.",
+      "opt-d": "SAI: Nhầm giữa số cột với Clustered Index."
+    },
+    "sourceCitation": "10_storage_index.pdf (Clustered / Primary vs Secondary Index); k-ch6-storage-indexing",
+    "ambiguityCheck": "Rất rõ vì câu hỏi ghi chú rõ '(chỉ mục gom cụm quyết định thứ tự lưu trữ vật lý của các bản ghi)'.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho tổ chức tệp vật lý và cấu trúc chỉ mục trên đĩa (Heap, Sorted, Clustered B+Tree, Dense/Sparse Index).",
+    "exceptions": "Trong B+Tree, mỗi bảng chỉ có tối đa một Clustered Index vật lý nhưng có thể tạo nhiều Secondary (Non-clustered) Dense Index phụ thuộc cấu trúc trang dữ liệu."
+  },
+  "final-auth-ch6-24": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Strict 2PL giữ toàn bộ khóa độc quyền (LX) cho đến khi COMMIT hoặc ABORT để tránh giao dịch khác đọc dữ liệu chưa xác nhận gây cascading rollback.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Định nghĩa chuẩn của Strict 2PL (khác với Rigorous 2PL giữ cả LS và LX tới cuối).",
+      "opt-b": "SAI: Nhả LX ngay sau khi ghi phá vỡ cả Basic 2PL (nếu xin khóa sau) lẫn Strict 2PL và gây Dirty Read / Cascading Rollback.",
+      "opt-c": "SAI: Strict 2PL vẫn sử dụng cả LS và LX bình thường.",
+      "opt-d": "SAI: Không liên quan timeout 1 giây."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Strict 2PL & Cascading Rollback); k-ch6-concurrency-schedules",
+    "ambiguityCheck": "Chuẩn phân biệt Basic 2PL vs Strict 2PL.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo mô hình giao dịch dựa trên khóa (Lock-based 2PL / Strict 2PL) và chuẩn mức cô lập ANSI SQL.",
+    "exceptions": "Các DBMS dùng đa phiên bản (MVCC như InnoDB/PostgreSQL) tránh được Dirty/Unrepeatable Read ở mức thấp hơn nhờ snapshot nhưng vẫn có thể gặp Write Skew.",
+    "questionContentHash": "a5118844f91942b8d343b87d24567bfb857e66cdf3a56204346ce4732524d9fe"
+  },
+  "final-auth-ch6-25": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Trong Wait-For Graph (cạnh Ti -> Tj nghĩa là Ti chờ khóa Tj đang giữ), Deadlock xảy ra khi và chỉ khi đồ thị có chu trình.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Tiêu chuẩn cần và đủ phát hiện deadlock trong Wait-For Graph.",
+      "opt-b": "SAI: Khóa đọc LS tương thích lẫn nhau, nhiều giao dịch cùng giữ LS không chờ nhau.",
+      "opt-c": "SAI: Không có cạnh nghĩa là không ai chờ ai.",
+      "opt-d": "SAI: COMMIT giải phóng khóa, giúp gỡ tắc chứ không gây deadlock."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Deadlock Detection: Wait-For Graph); k-ch6-concurrency-schedules",
+    "ambiguityCheck": "Chính xác tuyệt đối.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo mô hình giao dịch dựa trên khóa (Lock-based 2PL / Strict 2PL) và chuẩn mức cô lập ANSI SQL.",
+    "exceptions": "Các DBMS dùng đa phiên bản (MVCC như InnoDB/PostgreSQL) tránh được Dirty/Unrepeatable Read ở mức thấp hơn nhờ snapshot nhưng vẫn có thể gặp Write Skew.",
+    "questionContentHash": "21ed40945cae5864dc64777056d9116f417b60d10e9faed7b61ab8e981680442"
+  },
+  "final-auth-ch6-26": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Write-Ahead Logging (WAL) bắt buộc log record (ít nhất Undo record cho dữ liệu cũ) phải ghi an toàn ra đĩa trước khi trang dữ liệu đã sửa được ghi xuống đĩa.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Bản chất WAL bảo đảm luôn Undo/Redo được nếu sự cố xảy ra ngay khi đang ghi dữ liệu.",
+      "opt-b": "SAI: Ghi trang dữ liệu trước khi ghi log sẽ không thể Undo nếu mất điện.",
+      "opt-c": "SAI: Khởi động lại mới ghi log là vô nghĩa vì dữ liệu bộ nhớ đã mất.",
+      "opt-d": "SAI: Phải lưu log phục vụ Redo, không xóa trước COMMIT."
+    },
+    "sourceCitation": "Co so du lieu C5-6.pdf (Write-Ahead Logging — WAL); k-ch6-logging-checkpoint",
+    "ambiguityCheck": "Chuẩn cơ chế phục hồi.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng cho hệ thống ghi nhật ký trước khi ghi đĩa (Write-Ahead Logging — Undo/Redo / Steal-No-Force).",
+    "exceptions": "Trong chế độ No-Steal/Force thuần túy (hiếm dùng thực tế vì chậm), thứ tự flush Undo có thể khác, nhưng WAL vẫn là chuẩn công nghiệp.",
+    "questionContentHash": "8e478a92135bb97490135550a581b4536966b75bd46762c28e191c16f3f328b9"
+  },
+  "final-auth-ch6-27": {
+    "independentOptionId": "opt-a",
+    "independentConclusion": "WITH CHECK OPTION trên View bắt buộc mọi INSERT/UPDATE thông qua View phải thỏa mãn điều kiện WHERE của View (MaKhoa = 'CNTT').",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Ngăn hiện tượng 'dòng biến mất khỏi View' sau khi INSERT/UPDATE qua chính View đó.",
+      "opt-b": "SAI: Không cấp phép xóa toàn bảng mà ngược lại siết điều kiện ghi.",
+      "opt-c": "SAI: Không biến thành Materialized View.",
+      "opt-d": "SAI: Không liên quan lệnh phân quyền GRANT."
+    },
+    "sourceCitation": "13_Security.pdf & 05_structured_query_language - part 2.pdf (View WITH CHECK OPTION); k-ch6-security-views",
+    "ambiguityCheck": "Đúng chuẩn ANSI SQL & MySQL 8.4.",
+    "reviewMethod": "substantiated_conceptual_review",
+    "applicabilityConditions": "Áp dụng theo chuẩn ANSI SQL:1999+ và hành vi thực tế của MySQL 8.4 (CHECK được thực thi từ MySQL 8.0.16+).",
+    "exceptions": "Ở REVOKE ... CASCADE, quyền của UserB chỉ bị thu hồi nếu UserB không còn được cấp quyền tương đương từ một nhánh độc lập khác (Admin/nhánh song song).",
+    "questionContentHash": "c578a85336f484bf0c6c8216895594324b69f6db7ee6ada80d068b5859d7f019"
+  },
+  "real-ck-20252-q12": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Đẩy điều kiện chọn chỉ chứa thuộc tính một bảng xuống thẳng bảng đó (σ_{NămSinh=2007}(NgườiDùng), σ_{NgàyTạo='30/06/2026'}(NhómZalo)) và kết nối tuần tự qua ThamGia.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Vừa đẩy cả hai điều kiện lọc xuống lá trước Join, vừa kết nối qua bảng trung gian ThamGia (tránh tích Đề-các).",
+      "opt-b": "SAI: Chỉ đẩy được một điều kiện xuống NhómZalo còn điều kiện NămSinh vẫn giữ sau khi Join với ThamGia.",
+      "opt-c": "SAI: Đặt σ(NgườiDùng) * σ(NhómZalo) trực tiếp với nhau tạo tích Đề-các khổng lồ trước khi Join ThamGia.",
+      "opt-d": "SAI: Không đẩy phép chọn xuống lá và lại tạo tích Đề-các NgườiDùng * NhómZalo."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q12; Co so du lieu C5-6.pdf (Heuristic optimization); k-ch5-ra-optimization",
+    "ambiguityCheck": "Duy nhất opt-a tối ưu cả phép chọn lẫn thứ tự Join không tích Đề-các.",
+    "applicabilityConditions": "Áp dụng khi ThamGia là cầu nối N:M giữa NgườiDùng và NhómZalo (không có thuộc tính chung trực tiếp).",
+    "exceptions": "Vì phép kết nối tự nhiên có tính giao hoán/kết hợp, có thể tính ThamGia * σ(NhómZalo) trước hoặc σ(NgườiDùng) * ThamGia trước nhưng tuyệt đối không ghép trực tiếp hai bảng đầu.",
+    "questionContentHash": "e80a5daa911f62f588637e70fa00a687334200a67c4e5fdf40c33fc99fe1c1d4"
+  },
+  "real-ck-20252-q20": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Ưu điểm cốt lõi của DBMS so với hệ thống xử lý tệp truyền thống là quản lý dữ liệu tập trung, giảm dư thừa, tăng chia sẻ và bảo đảm an toàn – toàn vẹn.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Mô tả chính xác nhược điểm của hệ thống xử lý tệp phân tán truyền thống.",
+      "opt-b": "ĐÚNG: Phản ánh đầy đủ 4 lợi ích kinh điển của DBMS so với hệ tệp.",
+      "opt-c": "SAI: DBMS đảm nhận tập trung kiểm soát quyền, sao lưu và phục hồi thay cho từng ứng dụng.",
+      "opt-d": "SAI: DBMS bắt buộc dữ liệu tuân theo mô hình dữ liệu và lược đồ chuẩn hóa (hoặc có kiểm soát)."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q20 / 2025.1 Q18; Co so du lieu C1-2.pdf; k-ch12-db-overview",
+    "ambiguityCheck": "Rõ ràng tuyệt đối giữa DBMS và file-processing system.",
+    "applicabilityConditions": "Áp dụng khi so sánh hệ quản trị CSDL quan hệ/tập trung với lưu trữ tệp truyền thống.",
+    "exceptions": "Hệ CSDL siêu nhỏ đơn giản đôi khi đánh đổi chi phí bộ máy DBMS để tối ưu nhúng, nhưng các ưu điểm trên vẫn đúng về bản chất kiến trúc.",
+    "questionContentHash": "592dbc9fa45194067059e7d7852065f894bcc54b5bb517c1ca5cc0df09d7afc6"
+  },
+  "real-ck-20252-q21": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Thực thể liên kết ĐăngKý nối (1:N) với SinhViên và (N:1) với Lớp nghĩa là mỗi sinh viên đăng ký nhiều lớp và mỗi lớp có nhiều sinh viên đăng ký.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Mỗi sinh viên nối phía N tới ĐăngKý nên không bị giới hạn 'đúng 1 lớp'.",
+      "opt-b": "ĐÚNG: Chiều SinhViên—(1:N)—ĐăngKý (1 SV nhiều lượt đăng ký) và ĐăngKý—(N:1)—Lớp (1 lớp nhiều lượt đăng ký).",
+      "opt-c": "SAI: Phía ĐăngKý gắn nhãn N với Lớp nên 1 lớp có nhiều sinh viên đăng ký.",
+      "opt-d": "SAI: Đây là cấu trúc thực thể kết hợp chuẩn biểu diễn liên kết M:N."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q21 / 2025.1 Q20; Co so du lieu C1-2.pdf; k-ch12-er-model",
+    "ambiguityCheck": "Đọc đúng hướng 1:N từ thực thể gốc sang thực thể liên kết trung gian.",
+    "applicabilityConditions": "Áp dụng cho ký hiệu bản số kiểu crow-foot/UML/ER chuẩn tách M:N qua thực thể kết hợp.",
+    "exceptions": "Không áp dụng nếu đề thay đổi chiều mũi tên ngược lại.",
+    "questionContentHash": "626a300a4a9a581279ab8086e0e3cc0501cfc53ed14e07811fee1db7622543c3"
+  },
+  "real-ck-20252-q22": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Trong sơ đồ ER mức khái niệm, việc vẽ sẵn thuộc tính khóa ngoài MãKH vào tập thực thể Hóa đơn là dư thừa vì khóa ngoài chỉ sinh ra khi chuyển đổi liên kết 1:N 'Lập' sang mô hình quan hệ.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Giữa Khách hàng và Hóa đơn có liên kết Lập (1:N) rõ ràng.",
+      "opt-b": "SAI: Hóa đơn là tập thực thể độc lập có khóa chính riêng MãHĐ và thuộc tính riêng.",
+      "opt-c": "SAI: Mô hình ER không chứa thuộc tính khóa ngoài tham chiếu trực tiếp vào thực thể khác.",
+      "opt-d": "ĐÚNG: Mối liên kết 1:N 'Lập' đã diễn tả đủ mối quan hệ; vẽ thêm thuộc tính MãKH ở Hóa đơn là lỗi phổ biến mức khái niệm."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q22 / 2025.1 Q18; vis-er-khachhang-hoadon; k-ch12-er-model",
+    "ambiguityCheck": "Đối chiếu trực quan với asset vis-er-khachhang-hoadon khớp 100%.",
+    "applicabilityConditions": "Áp dụng ở pha thiết kế khái niệm (ER Conceptual Design).",
+    "exceptions": "Khi chuyển sang mô hình quan hệ (Logical Design), MãKH mới xuất hiện ở bảng HoaDon như khóa ngoài.",
+    "questionContentHash": "15619d0c3ef9acfc4613f50b55deed584b0bfa2b02e903ae4b0d20a97c5341c8"
+  },
+  "real-ck-20252-q23": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Liên kết N:M DangKy kèm thuộc tính Diem chuyển thành bảng riêng DangKy(MaSV [PK,FK], MaMH [PK,FK], Diem).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Tách liên kết N:M thành bảng mới có khóa chính tổ hợp từ MaSV và MaMH (đều là khóa ngoài) cùng thuộc tính Diem.",
+      "opt-b": "SAI: Không thể đặt MaMH đơn trị vào SinhVien cho quan hệ N:M và làm mất thuộc tính Diem.",
+      "opt-c": "SAI: Đặt *MaSV* vào MonHoc sai bản số N:M; bảng DangKy(Diem) không có khóa.",
+      "opt-d": "SAI: Không thể đặt Diem của từng cặp sinh viên–môn vào SinhVien và mất liên kết với MonHoc."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q23 / 2025.1 Q13; vis-er-sinhvien-monhoc; k-ch12-er-to-relational",
+    "ambiguityCheck": "Khớp hoàn toàn hình ER vis-er-sinhvien-monhoc.",
+    "applicabilityConditions": "Áp dụng cho chuyển đổi liên kết N:M giữa hai thực thể mạnh.",
+    "exceptions": "Nếu sinh viên học lại nhiều học kỳ cần bổ sung HocKy vào khóa chính của bảng DangKy.",
+    "questionContentHash": "ab233285cac9da7eada3aba5ac98e95e538b47edff779e2b7944ad664e333677"
+  },
+  "real-ck-20252-q24": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Trong lược đồ Lop(MaLop PK, TenLop, *MaKhoa*) và Khoa(MaKhoa PK, TenKhoa), thuộc tính Lop.MaKhoa in nghiêng là khóa ngoài tham chiếu Khoa.",
+    "optionAnalysis": {
+      "opt-a": "SAI: MaLop của SinhVien là khóa ngoài (in nghiêng), khóa chính của SinhVien là MaSV (gạch chân).",
+      "opt-b": "ĐÚNG: MaKhoa trong Lop được in nghiêng và khớp tên khóa chính bảng Khoa.",
+      "opt-c": "SAI: Chiều tham chiếu ngược — Khoa.MaKhoa là khóa chính được tham chiếu.",
+      "opt-d": "SAI: SinhVien.MaSV là khóa chính của SinhVien, không tham chiếu tới Lop."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q24; quy ước ký hiệu gạch chân PK / in nghiêng FK; k-ch12-data-models",
+    "ambiguityCheck": "Ký hiệu trực quan rõ ràng trên cả 3 quan hệ.",
+    "applicabilityConditions": "Áp dụng theo quy ước gạch chân khóa chính, in nghiêng khóa ngoài trong đề HUST.",
+    "exceptions": "Không áp dụng nếu hai cột không tương thích miền giá trị.",
+    "questionContentHash": "70ba4a0cb746091897a15f483d231b5967936ff1fc237e44eed368af2947c25f"
+  },
+  "real-ck-20252-q28": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Ràng buộc khóa ngoài SinhVien.MaLop tham chiếu Lop.MaLop đảm bảo Toàn vẹn tham chiếu (Referential Integrity).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Toàn vẹn thực thể (Entity Integrity) áp đặt trên khóa chính (không NULL, duy nhất).",
+      "opt-b": "ĐÚNG: Referential Integrity yêu cầu mọi giá trị FK khác NULL phải tồn tại trong tập khóa chính/ứng viên bảng được tham chiếu.",
+      "opt-c": "SAI: Toàn vẹn miền giá trị (Domain Integrity) kiểm tra kiểu dữ liệu/khoảng giá trị của một cột.",
+      "opt-d": "SAI: Toàn vẹn người dùng (User-defined/CHECK) biểu diễn quy tắc nghiệp vụ riêng."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q28; Co so du lieu C1-2.pdf (4 nhóm ràng buộc toàn vẹn); k-ch12-data-models",
+    "ambiguityCheck": "Phân loại chuẩn 4 loại toàn vẹn trong giáo trình CSDL.",
+    "applicabilityConditions": "Áp dụng cho ràng buộc khóa ngoài giữa hai quan hệ.",
+    "exceptions": "Khóa ngoài vẫn được phép nhận giá trị NULL nếu cột không khai báo NOT NULL.",
+    "questionContentHash": "529b93c0c4f43fd8a399d4e1269f3ebba232907c393f3bf91003b14125b02cd7"
+  },
+  "real-ck-20252-q29": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "An toàn dữ liệu (Database Security) đảm bảo chỉ những người dùng được xác thực và cấp quyền phù hợp mới được phép truy cập hoặc thao tác dữ liệu.",
+    "optionAnalysis": {
+      "opt-a": "SAI: 3NF thuộc thiết kế chuẩn hóa lược đồ, không phải cơ chế bảo mật truy cập.",
+      "opt-b": "ĐÚNG: Mục tiêu cốt lõi của an toàn/bảo mật dữ liệu trong DBMS là kiểm soát quyền truy cập.",
+      "opt-c": "SAI: PK/FK bảo đảm toàn vẹn thực thể và toàn vẹn tham chiếu, không ngăn truy cập trái phép.",
+      "opt-d": "SAI: Giảm dư thừa là mục tiêu của chuẩn hóa thiết kế CSDL."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q29; Co so du lieu C5-6.pdf (An toàn và bảo mật CSDL); k-ch6-security-views",
+    "ambiguityCheck": "Rõ ràng giữa bảo mật (Security) và toàn vẹn/chuẩn hóa.",
+    "applicabilityConditions": "Áp dụng trong ngữ cảnh quản trị phân quyền DBMS.",
+    "exceptions": "Không thay thế mã hóa tầng truyền/lưu trữ vật lý nhưng là định nghĩa chuẩn mức DBMS.",
+    "questionContentHash": "8da4f72187930d769bbda9d59a9dc11519f9be606fcefdc9c4300256240f34c6"
+  },
+  "real-ck-20252-q30": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Khung nhìn (VIEW) chuẩn là một bảng ảo định nghĩa bởi một câu truy vấn SELECT, không lưu trữ bản sao dữ liệu vật lý riêng.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Mô tả Materialized View, không phải View ảo tiêu chuẩn trong SQL.",
+      "opt-b": "ĐÚNG: Virtual View lưu định nghĩa truy vấn trong catalog và truy xuất động từ bảng gốc.",
+      "opt-c": "SAI: View không phải cấu trúc chỉ mục tăng tốc I/O.",
+      "opt-d": "SAI: View không phải cơ chế sao lưu tự động."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q30 / 2025.1 Q19; 13_Security.pdf; k-ch6-security-views",
+    "ambiguityCheck": "Đúng định nghĩa khung nhìn tiêu chuẩn ANSI SQL.",
+    "applicabilityConditions": "Áp dụng cho VIEW mặc định (Virtual View).",
+    "exceptions": "Indexed View / Materialized View có lưu kết quả vật lý nhưng phải khai báo tường minh theo từng HQT CSDL.",
+    "questionContentHash": "1dcc3488d90edf7f4d191832aa6567083e20adcc2155d49df8eb1da2e3f03cc8"
+  },
+  "real-ck-20252-q32": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Giảm phạm vi và thời gian giữ khóa (lock) là biện pháp trực tiếp tăng mức độ đồng thời và hiệu năng xử lý giao dịch.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Giao dịch ngắn gọn, giải phóng khóa sớm giúp giảm tắc nghẽn và deadlock.",
+      "opt-b": "SAI: Chờ người dùng nhập liệu bên trong transaction làm giữ khóa cực lâu.",
+      "opt-c": "SAI: Ép mọi giao dịch dùng SERIALIZABLE tăng khóa phạm vi và tranh chấp không cần thiết.",
+      "opt-d": "SAI: Đọc/ghi nhiều bản ghi hơn trong 1 transaction tăng vùng xung đột."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q32 / 2025.1 Q29; Co so du lieu C5-6.pdf; k-ch6-transactions-recovery",
+    "ambiguityCheck": "Khớp nguyên lý thiết kế giao dịch hiệu quả.",
+    "applicabilityConditions": "Áp dụng cho hệ giao dịch đồng thời (OLTP) dùng cơ chế khóa.",
+    "exceptions": "Không được tách nhỏ làm phá vỡ tính toàn vẹn nguyên tố của một nghiệp vụ.",
+    "questionContentHash": "81bccc3fbce48cbf22698598adf23e6656555999a0730410b5c1feca4a88cfab"
+  },
+  "real-ck-20252-q33": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Tính cô lập (Isolation) đảm bảo giao dịch không thấy trạng thái dữ liệu trung gian chưa commit của giao dịch khác.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Atomicity đảm bảo tất cả thao tác cùng thành công hoặc cùng rollback.",
+      "opt-b": "SAI: Consistency đảm bảo CSDL chuyển từ trạng thái hợp lệ sang trạng thái hợp lệ.",
+      "opt-c": "ĐÚNG: Isolation cô lập hiệu ứng giữa các giao dịch chạy đồng thời, ngăn Dirty Read.",
+      "opt-d": "SAI: Durability đảm bảo kết quả giao dịch đã commit tồn tại bền vững trước sự cố."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q33 / 2025.1 Q40; 12_Transactions.pdf (ACID); k-ch6-transactions-recovery",
+    "ambiguityCheck": "Đúng định nghĩa 4 chữ cái ACID.",
+    "applicabilityConditions": "Áp dụng theo mô hình ACID lý thuyết.",
+    "exceptions": "Mức READ UNCOMMITTED nới lỏng Isolation nên có thể cho thấy dữ liệu chưa commit.",
+    "questionContentHash": "ee7344c9f1285b4279cdbe08470d958d3c53c122707c52c9bb7f6363e8e9181b"
+  },
+  "real-ck-20252-q34": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Đọc cây toán tử từ lá lên gốc trong hình vis-qtree-product-supplier cho trình tự: (1) Product ⋈_{SupplierID} Supplier → (2) σ_{Price≥200} → (3) π_{ProductName,Price}.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Viết ngược thứ tự phép chọn σ ở ngoài phép chiếu π (sau khi chiếu bỏ Price sẽ không thể lọc Price≥200).",
+      "opt-b": "ĐÚNG: Đáy Join, giữa Chọn σ_{Price≥200}, đỉnh gốc Chiếu π_{ProductName,Price}.",
+      "opt-c": "SAI: Cây gốc không đẩy σ xuống riêng nhánh Supplier hay π xuống Product.",
+      "opt-d": "SAI: Đảo thứ tự đặt σ lên Product và π lên Supplier khác hẳn cây gốc."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q34 / 2025.1 Q12; vis-qtree-product-supplier; k-ch5-ra-optimization",
+    "ambiguityCheck": "Đối chiếu trực tiếp cây toán tử bottom-up trong vis-qtree-product-supplier.",
+    "applicabilityConditions": "Đọc chính xác cây biểu diễn trong đề, không phải cây sau khi tái cấu trúc tối ưu.",
+    "exceptions": "Dùng phép chuyển đại số có thể viết tương đương sau tối ưu, nhưng câu hỏi hỏi biểu thức ứng trực tiếp với cây đã cho.",
+    "questionContentHash": "1e1bb0969598557cec0ab00c615bd56028702ed440b04ece1a5d0e6505682443"
+  },
+  "real-ck-20252-q36": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Truy vấn khoảng (BETWEEN 100 AND 200) trên cột A3 của bảng lớn phù hợp nhất với chỉ mục B-tree trên A3.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: B-tree sắp xếp khóa theo thứ tự trên nút lá có con trỏ nối tiếp nhau nên quét khoảng cực nhanh.",
+      "opt-b": "SAI: Hash index chỉ hỗ trợ tra cứu bằng (=), không hỗ trợ tìm kiếm theo khoảng giá trị.",
+      "opt-c": "SAI: Heap file không chỉ mục bắt buộc phải quét tuần tự toàn bộ bảng lớn.",
+      "opt-d": "SAI: Chỉ mục trên khóa chính (A1, A2) không giúp thu hẹp miền tìm kiếm của A3."
+    },
+    "sourceCitation": "Đề CK 2025.2 Q36 / 2025.1 Q38; Co so du lieu C5-6.pdf; k-ch6-storage-indexing",
+    "ambiguityCheck": "Truy vấn khoảng là kinh điển để phân biệt B-tree với Hash.",
+    "applicabilityConditions": "Áp dụng cho bảng lớn và cột A3 có độ chọn lọc tốt cho miền 100..200.",
+    "exceptions": "Nếu khoảng BETWEEN phủ gần như 100% bảng thì trình tối ưu có thể vẫn chuyển sang Full Table Scan.",
+    "questionContentHash": "1606d65b2e708c14051fe8df13a50b2ff4c3930e7e7b5fbe057bf39b0072065d"
+  },
+  "real-ck-20251-q8": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Phát biểu SAI là 'Thuộc tính tham gia khóa ngoài không được phép đồng thời thuộc khóa chính của chính bảng đó' — thực tế một cột hoàn toàn có thể vừa thuộc PK vừa là FK.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG (câu đúng): Một bảng có thể có 0, 1 hoặc nhiều khóa ngoài tham chiếu các bảng khác nhau.",
+      "opt-b": "ĐÚNG (câu đúng): Giá trị FK có thể NULL nếu cột không có NOT NULL và không thuộc PK.",
+      "opt-c": "SAI (đáp án cần chọn): Ví dụ bảng DangKy(MaSV, MaMH, Diem) dùng chính cặp FK (MaSV, MaMH) làm PK.",
+      "opt-d": "ĐÚNG (câu đúng): FK có thể tham chiếu PRIMARY KEY hoặc UNIQUE (candidate key) của bảng đích."
+    },
+    "sourceCitation": "Đề CK 2025.1 Q8; Co so du lieu C1-2.pdf; k-ch12-data-models",
+    "ambiguityCheck": "Câu hỏi tìm phát biểu SAI nên chọn opt-c.",
+    "applicabilityConditions": "Áp dụng theo chuẩn mô hình quan hệ và SQL DDL.",
+    "exceptions": "Nếu cột FK đồng thời nằm trong PK thì không được phép mang giá trị NULL.",
+    "questionContentHash": "a511a93c25539e8fb3f9153ed23d3f625ca3ba421061f19c14b104cd44027cac"
+  },
+  "real-ck-20251-q9": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Tìm TenLop của sinh viên HoTen='Tran Minh' có DiemSo≥9: lọc σ_{HoTen='Tran Minh'}(SinhVien), nối MaSV với σ_{DiemSo≥9}(Diem), nối MaLop với Lop, cuối cùng chiếu π_{TenLop}.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Có dấu trừ `-` vô nghĩa giữa SinhVien và tích Đề-các Diem × Lop.",
+      "opt-b": "SAI: Đặt điều kiện lọc HoTen lên sai bảng (Lop không có cột HoTen).",
+      "opt-c": "SAI: Chiếu π_{HoTen}(SinhVien) sớm đã làm mất cả hai khóa MaSV và MaLop để kết nối.",
+      "opt-d": "ĐÚNG: Đặt điều kiện lọc đúng bảng, nối đúng khóa (MaSV, MaLop) rồi mới chiếu TenLop."
+    },
+    "sourceCitation": "Đề CK 2025.1 Q9; Co so du lieu C3.pdf; k-ch3-ra-basics, k-ch3-ra-join-division",
+    "ambiguityCheck": "Chỉ duy nhất opt-d hợp lệ về mặt lược đồ thuộc tính và phép toán.",
+    "applicabilityConditions": "Áp dụng theo chuẩn đại số quan hệ dựa trên lược đồ đã cho.",
+    "exceptions": "Không áp dụng nếu tên người cần lọc mang khoảng trắng khác hoặc thiếu giá trị trong một bảng.",
+    "questionContentHash": "2024ffdb23a23074635e1cae15c63261b574a6592e859dc6ba387c5ecf9557fd"
+  },
+  "real-ck-20251-q19": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Vì C chỉ thuộc R(A,B,C), phép chọn σ_{C>10} giao hoán qua phép kết nối tự nhiên (*) và đẩy thẳng xuống R: π_{A,D}((σ_{C>10}(R)) * S).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Luật đẩy phép chọn (Selection Pushdown) cho điều kiện chỉ dùng thuộc tính của một nhánh.",
+      "opt-b": "SAI: Lược đồ S(B,D) không chứa thuộc tính C.",
+      "opt-c": "SAI: Chiếu π_{A,D} trước khi lọc C>10 làm mất cột C.",
+      "opt-d": "SAI: Phép giao ∩ đòi hỏi hai quan hệ khả hợp, thay thế sai phép nối *."
+    },
+    "sourceCitation": "Đề CK 2025.1 Q19; Co so du lieu C5-6.pdf (Luật biến đổi tương đương ĐSQH); k-ch5-ra-optimization",
+    "ambiguityCheck": "Đúng định lý đẩy phép chọn chuẩn ĐSQH.",
+    "applicabilityConditions": "Áp dụng khi tập thuộc tính của điều kiện chọn là tập con của quan hệ nhánh trái R.",
+    "exceptions": "Với phép hiệu R - S cần giữ nguyên ngữ nghĩa hoặc đẩy xuống R, không áp dụng bừa cho tích hợp ngoài.",
+    "questionContentHash": "1925e613a990330b6100bc4ec6911d4537ec3b14c6680addf4437f8282d1ee9c"
+  },
+  "real-ck-20251-q25": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Trong 2NF, quan hệ đạt 1NF và mọi thuộc tính không khóa đều phụ thuộc hàm đầy đủ vào khóa chính.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Chính xác định nghĩa dạng chuẩn 2NF (không tồn tại phụ thuộc bộ phận của thuộc tính không khóa vào khóa).",
+      "opt-b": "SAI: Nêu ngược lại — đó là dấu hiệu VI PHẠM 2NF.",
+      "opt-c": "SAI: Loại bỏ phụ thuộc bắc cầu của thuộc tính không khóa là yêu cầu của 3NF.",
+      "opt-d": "SAI: BCNF chặt hơn nhiều so với 3NF và 2NF."
+    },
+    "sourceCitation": "Đề CK 2025.1 Q25; Co so du lieu C4.pdf; k-ch4-2nf",
+    "ambiguityCheck": "Định nghĩa sách giáo khoa chuẩn, đơn trị.",
+    "applicabilityConditions": "Áp dụng khi mọi khóa ứng viên được xét đồng thời (không phụ thuộc bộ phận vào bất kỳ khóa nào).",
+    "exceptions": "Nếu mọi khóa ứng viên đều chỉ gồm 1 thuộc tính và bảng đạt 1NF thì mặc nhiên đạt 2NF.",
+    "questionContentHash": "481b4809595b199f1375b206ffe2182f90c0966cd225123b39ad8b4b476aa5aa"
+  },
+  "real-ck-20251-q39": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Clustered Index quyết định trực tiếp thứ tự sắp xếp và lưu trữ vật lý của các bản ghi dữ liệu trong bảng theo khóa chỉ mục.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Mỗi bảng chỉ có tối đa 1 Clustered Index vì dữ liệu chỉ có thể sắp theo 1 trật tự vật lý duy nhất.",
+      "opt-b": "ĐÚNG: Nút lá của Clustered Index chính là trang dữ liệu được sắp xếp theo khóa chỉ mục.",
+      "opt-c": "SAI: Clustered Index gắn trực tiếp với tổ chức lưu trữ vật lý bản ghi.",
+      "opt-d": "SAI: Có thể tạo Clustered Index trên cột không phải khóa chính (mặc định PK thường tạo clustered nếu chưa có, nhưng không bắt buộc)."
+    },
+    "sourceCitation": "Đề CK 2025.1 Q39; lưu trữ & chỉ mục vật lý; k-ch6-storage-indexing",
+    "ambiguityCheck": "Chuẩn SQL Server & lý thuyết chỉ mục chính (Primary/Clustered Index).",
+    "applicabilityConditions": "Áp dụng trong tổ chức bảng có chỉ mục cụm (SQL Server Clustered Index / InnoDB Clustered PK).",
+    "exceptions": "Heap table không có clustered index nào.",
+    "questionContentHash": "72291c8fbecaa0bd8022d9eba4263cdc71d175403155013025ef44382b334524"
+  },
+  "real-ck-20241-q1": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Phát biểu KHÔNG đúng là nói 'mãlớp là khóa ngoài của quan hệ LỚP' — trên thực tế mãlớp là khóa chính của LỚP và là khóa ngoài nằm tại bảng SV.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG (phát biểu đúng): LỚP(mãlớp, tênlớp, khoa) có mãlớp làm khóa chính.",
+      "opt-b": "ĐÚNG (phát biểu đúng): SV chứa mãlớp trỏ về LỚP nên là khóa ngoài của SV.",
+      "opt-c": "ĐÚNG (phát biểu đúng): mãSV định danh duy nhất mỗi sinh viên trong SV.",
+      "opt-d": "SAI (đáp án cần chọn): mãlớp là PK của LỚP, không phải FK của LỚP."
+    },
+    "sourceCitation": "Đề CK 2024.1 Q1; Co so du lieu C1-2.pdf; k-ch12-data-models",
+    "ambiguityCheck": "Đề yêu cầu chọn câu KHÔNG ĐÚNG.",
+    "applicabilityConditions": "Áp dụng cho lược đồ SV – LỚP chuẩn.",
+    "exceptions": "Không có ngoại lệ trong mô hình SV–LỚP này.",
+    "questionContentHash": "65df05c2936249763a75f9fd97617055521f55b785b4bb8212f909b104823e22"
+  },
+  "real-ck-20241-q3": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Trong quan hệ dạng chuẩn 2NF, mọi thuộc tính không khóa đều phải phụ thuộc hàm đầy đủ vào khóa chính.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Phụ thuộc vào tập con thực sự của khóa chính là phụ thuộc bộ phận (vi phạm 2NF).",
+      "opt-b": "SAI: Không phụ thuộc bắc cầu vào khóa là điều kiện của 3NF.",
+      "opt-c": "SAI: Không chỉ 'ít nhất một' mà PHẢI TẤT CẢ các thuộc tính không khóa.",
+      "opt-d": "ĐÚNG: Điều kiện đầy đủ của 2NF (kèm điều kiện nền đạt 1NF)."
+    },
+    "sourceCitation": "Đề CK 2024.1 Q3 / 2023.2 P2-Q11; Co so du lieu C4.pdf; k-ch4-2nf",
+    "ambiguityCheck": "Khẳng định 2NF tiêu chuẩn.",
+    "applicabilityConditions": "Áp dụng sau khi quan hệ đã đạt 1NF.",
+    "exceptions": "Nếu quan hệ có nhiều khóa ứng viên, mọi thuộc tính không khóa phải phụ thuộc đầy đủ vào mọi khóa ứng viên.",
+    "questionContentHash": "08b1e26730bf6009e66d3c1a641b0ca7158b67987e3c5352ca70f1a2afff5c36"
+  },
+  "real-ck-20241-q6": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Phân tích đúng bài toán Ô-tô: 3 thực thể FACTORY, MODEL, PARTS với 3 liên kết nhị phân FACTORY (1:m) MODEL, MODEL (m:m) PARTS, và FACTORY (1:m) PARTS.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Hình 1 đủ cả 3 thực thể và 3 mối liên kết nhị phân đúng bản số mô tả.",
+      "opt-b": "SAI: Hình 2 thiếu mối liên kết trực tiếp FACTORY — produces — PARTS ('mỗi linh kiện chỉ được sản xuất tại một phân xưởng').",
+      "opt-c": "SAI: Hình 3 gộp sai thành liên kết bậc 3 Is-made-of khiến không thể tách biệt nơi sản xuất linh kiện với nơi sản xuất mẫu xe.",
+      "opt-d": "SAI: Hình 4 tự thêm thực thể CAR MANUFACTURER thừa không có trong mô tả đề bài."
+    },
+    "sourceCitation": "Đề CK 2024.1 Q6; vis-er-factory-opt1..opt4; k-ch12-er-model",
+    "ambiguityCheck": "Đối chiếu đủ 4 hình ER gốc và 4 hình vector tái dựng.",
+    "applicabilityConditions": "Mô hình hóa ER chuẩn theo bài văn nghiệp vụ.",
+    "exceptions": "Chú ý quy tắc không tự thêm thực thể không được yêu cầu và không mất ràng buộc 'mỗi linh kiện 1 phân xưởng'.",
+    "questionContentHash": "bfcf9cd722ef24011fd9b483940173d837ca37b3da0c12cfbcc1a43225aa7071"
+  },
+  "real-ck-20241-q9": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Khóa ngoài của một bảng hoàn toàn có thể tham chiếu tới khóa chính của chính bảng đó (liên kết tự tham chiếu / đệ quy).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Nhiều FK là thuộc tính ngoài khóa chính (như SinhVien.MaLop).",
+      "opt-b": "SAI: Bảng độc lập hoàn toàn có thể có 0 khóa ngoài.",
+      "opt-c": "SAI: Một bảng trung gian (như DangKy, ThamGia) có nhiều hơn 1 khóa ngoài.",
+      "opt-d": "ĐÚNG: Ví dụ NhânViên có MaQuanLy tham chiếu lại NhânViên(MaNV), hay TaiKhoan(TKID_Cha) -> TaiKhoan(TKID)."
+    },
+    "sourceCitation": "Đề CK 2024.1 Q9 / 2023.2 P1-3, P2-Q1; Co so du lieu C1-2.pdf; k-ch12-data-models",
+    "ambiguityCheck": "Khớp hoàn toàn lý thuyết liên kết đệ quy.",
+    "applicabilityConditions": "Áp dụng trong mô hình quan hệ chuẩn.",
+    "exceptions": "Với khóa ngoài tự tham chiếu, dòng gốc thường phải cho phép FK mang NULL để tránh vòng lặp vô hạn khi chèn.",
+    "questionContentHash": "b3546b3c749161ab94ef45af37355b9c694965c7ac3706db54e7e40bad7ca3b7"
+  },
+  "real-ck-20241-q11": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Sơ đồ của R(ABCD), S(BDEG), T(ACHK) khi tính (S * T) ÷ R: attr(S*T) = {A,B,C,D,E,G,H,K}, loại attr(R) = {A,B,C,D} còn {E,G,H,K}.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Nhầm lẫn giữ lại B, D thuộc R.",
+      "opt-b": "ĐÚNG: Hợp thuộc tính S*T có 8 phần tử, trừ đi 4 phần tử thuộc R còn đúng {E, G, H, K}.",
+      "opt-c": "SAI: Đó là tập thuộc tính của R, không phải kết quả phép chia.",
+      "opt-d": "SAI: Giữ nhầm A, C (thuộc R) và làm mất H, K."
+    },
+    "sourceCitation": "Đề CK 2024.1 Q11; Co so du lieu C3.pdf (Lược đồ phép chia); k-ch3-ra-join-division",
+    "ambiguityCheck": "attr(R) = {A,B,C,D} ⊆ attr(S*T) nên phép chia xác định chặt chẽ.",
+    "applicabilityConditions": "Áp dụng theo quy tắc lược đồ phép chia trong ĐSQH.",
+    "exceptions": "Không áp dụng nếu tồn tại thuộc tính thuộc R nhưng không thuộc quan hệ bị chia.",
+    "questionContentHash": "6fca125b9923a3ed2f4b19920402a541271748f15a3873e4ae07e87d58e89048"
+  },
+  "real-ck-20241-q16": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Quan hệ giữa Phim(MãPh PK, ...) và XemPhim(MãXem PK, MãKG, MãPh FK, ...) là liên kết 1 - nhiều (từ Phim sang XemPhim).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Đặt ngược hướng so với câu hỏi 'giữa Phim và XemPhim' (Phim là bên 1, XemPhim chứa FK MãPh nên là bên N).",
+      "opt-b": "ĐÚNG: Một bộ phim có thể xuất hiện ở nhiều lượt XemPhim, mỗi lượt XemPhim ứng với 1 Phim qua MãPh.",
+      "opt-c": "SAI: XemPhim là bảng chi tiết đã đóng vai trò nối M:N giữa KhánGiả và Phim, nên riêng giữa Phim và XemPhim là 1-N.",
+      "opt-d": "SAI: Không hạn chế mỗi phim chỉ xem tối đa 1 lần."
+    },
+    "sourceCitation": "Đề CK 2024.1 Q16; đọc bản số từ khóa ngoài giữa 2 bảng; k-ch12-er-model",
+    "ambiguityCheck": "Thứ tự nêu tên 'giữa Phim và XemPhim' tương ứng chiều 1 - nhiều.",
+    "applicabilityConditions": "Áp dụng khi XemPhim có khóa ngoài đơn trị MãPh tham chiếu tới khóa chính MãPh của Phim.",
+    "exceptions": "Nếu MãPh trong XemPhim bị đặt ràng buộc UNIQUE riêng mới thành 1 - 1.",
+    "questionContentHash": "c56eca97dcdaaa4bd52738de6edf6ba461ef2f5614849c9665250de833317fca"
+  },
+  "real-ck-20241-p2-q7": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Trong kiến trúc ANSI-SPARC 3 mức, hầu hết người dùng cuối/lập trình viên ứng dụng không cần xem sơ đồ lưu trữ mức trong (nhờ độc lập dữ liệu vật lý).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Người dùng cuối làm việc qua mức ngoài (External view/ứng dụng), không làm việc ở mức khái niệm.",
+      "opt-b": "ĐÚNG: Mức trong (lưu trữ vật lý/B+tree/block) chỉ dành cho DBA/DBMS quản lý, người dùng thông thường không cần biết.",
+      "opt-c": "SAI: Người thiết kế CSDL làm chủ yếu ở mức khái niệm và mức ngoài trước khi tinh chỉnh vật lý.",
+      "opt-d": "SAI: DBA và người thiết kế CSDL làm việc ở cả mức khái niệm và trong, không chỉ dừng ở mức ngoài."
+    },
+    "sourceCitation": "Đề CK 2024.1 P2-Q7 / 2023.2 P1-1 / 2023.1 P2-Q9; Co so du lieu C1-2.pdf; k-ch12-db-overview",
+    "ambiguityCheck": "Khớp kiến trúc 3 tầng ANSI-SPARC kinh điển.",
+    "applicabilityConditions": "Áp dụng trong mô hình trừu tượng 3 mức (External / Conceptual / Internal).",
+    "exceptions": "Quản trị viên CSDL (DBA) vẫn phải làm việc với sơ đồ trong để tối ưu lưu trữ/index.",
+    "questionContentHash": "be0a2743049fbd200462ef37b9603a63fc6edbfea716cd6dadacc7b7bbc4abf5"
+  },
+  "real-ck-20241-p2-q10": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "'Chỉ những dữ liệu hợp lệ được lưu trữ' là đặc trưng của tính Nhất quán (Consistency) trong ACID.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Tính cô lập (Isolation) xử lý tách biệt giữa các giao dịch chạy đồng thời.",
+      "opt-b": "SAI: Tính nguyên tố (Atomicity) xử lý chạy trọn vẹn toàn bộ hoặc hủy toàn bộ.",
+      "opt-c": "ĐÚNG: Tính nhất quán đảm bảo các ràng buộc toàn vẹn luôn thỏa mãn và chỉ dữ liệu hợp lệ tồn tại trong CSDL.",
+      "opt-d": "SAI: Tính bền vững (Durability) đảm bảo kết quả không mất sau khi commit."
+    },
+    "sourceCitation": "Đề CK 2024.1 P2-Q10 / 2023.2 P2-Q10; 12_Transactions.pdf; k-ch6-transactions-recovery",
+    "ambiguityCheck": "Đúng định nghĩa ACID tiêu chuẩn.",
+    "applicabilityConditions": "Áp dụng cho tính chất giao dịch ACID.",
+    "exceptions": "Cả ứng dụng (logic nghiệp vụ) và DBMS (constraints/triggers) cùng phối hợp bảo đảm Consistency.",
+    "questionContentHash": "4194f6fe5409b351dbcd84eca2d71d547bbfdc887482345f4ca6d9248caa0be6"
+  },
+  "real-ck-20241-p2-q12": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Quyền READ trong phân quyền CSDL chỉ cho phép truy vấn đọc dữ liệu, không được phép sửa đổi, bổ sung hay xóa.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Đọc và ghi gồm cả quyền WRITE/UPDATE/INSERT.",
+      "opt-b": "SAI: Sửa đổi, bổ sung thuộc quyền INSERT/UPDATE.",
+      "opt-c": "SAI: Bao gồm cả cập nhật dữ liệu ngoài phạm vi READ.",
+      "opt-d": "ĐÚNG: Quyền READ tương ứng SELECT, chỉ đọc truy vấn và tuyệt đối không sửa đổi dữ liệu."
+    },
+    "sourceCitation": "Đề CK 2024.1 P2-Q12 / 2023.2 P1-6, P2-Q12; Co so du lieu C5-6.pdf; k-ch6-security-views",
+    "ambiguityCheck": "Khái niệm phân quyền cơ bản READ vs WRITE/UPDATE.",
+    "applicabilityConditions": "Áp dụng theo mô hình phân quyền DAC trong giáo trình CSDL HUST.",
+    "exceptions": "Không áp dụng nếu người dùng được cấp thêm quyền INSERT/UPDATE/DELETE tách biệt.",
+    "questionContentHash": "0ffcd6d269308f993358f27ee815fffee6b49eb591f921445dccc3f11dd372d4"
+  },
+  "real-ck-20241-p2-q13": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Kiến trúc lõi của một DBMS gồm 3 thành phần: Bộ xử lý câu hỏi (Query Processor), Bộ quản trị giao dịch (Transaction Manager) và Bộ quản lý lưu trữ (Storage Manager).",
+    "optionAnalysis": {
+      "opt-a": "SAI: 'Các truy vấn' là đầu vào dữ liệu, không phải phân hệ kiến trúc DBMS.",
+      "opt-b": "SAI: 'Ngôn ngữ dữ liệu' là giao tiếp SQL/DDL, không phải bộ quản trị giao dịch.",
+      "opt-c": "SAI: 'Sơ đồ dữ liệu' nằm trong siêu dữ liệu/catalog, không thay thế Transaction Manager.",
+      "opt-d": "ĐÚNG: Ba trụ cột đúng chuẩn trong slide kiến trúc DBMS HUST."
+    },
+    "sourceCitation": "Đề CK 2024.1 P2-Q13 / 2023.2 P1-5; Co so du lieu C1-2.pdf / C5-6.pdf; k-ch5-query-processing",
+    "ambiguityCheck": "Khớp chính xác 3 khối trong sơ đồ kiến trúc DBMS sách Garcia-Molina/Silberschatz.",
+    "applicabilityConditions": "Áp dụng theo kiến trúc tổng quan của HQT CSDL quan hệ chuẩn.",
+    "exceptions": "Một số giáo trình tách riêng Buffer Manager bên dưới Storage Manager nhưng 3 trụ cột chính vẫn là Query, Transaction và Storage.",
+    "questionContentHash": "75ff9ad58681524b3b5548616cd0051f48e1e9c0f88a114d7a8b10fb05f10066"
+  },
+  "real-ck-20241-p2-q14": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Sơ đồ ER TaiKhoan — Doituong tạo 4 bảng: TaiKhoan (gộp Tạo đệ quy 1:m), TK_Email (đa trị Email), Doituong (gộp Sở hữu 1:n kèm ThoiGianTao), và Quyen (liên kết n:m Có quyền kèm ThoiHan).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: 2 thực thể mạnh (2) + 1 thuộc tính đa trị Email (1) + 1 liên kết n:m Có quyền (1) = 4 bảng (hai liên kết 1:n/1:m gộp qua FK).",
+      "opt-b": "SAI: Thiếu hẳn bảng đa trị và bảng phân rã liên kết N:M.",
+      "opt-c": "SAI: Bỏ sót hoặc bảng đa trị Email hoặc bảng nối N:M Quyen.",
+      "opt-d": "SAI: Chỉ giữ 2 thực thể gốc sẽ vi phạm 1NF và mất liên kết N:M."
+    },
+    "sourceCitation": "Đề CK 2024.1 P2-Q14 / 2023.2 P2-Q7 / 2019.2 Q15; vis-er-taikhoan-doituong; k-ch12-er-to-relational",
+    "ambiguityCheck": "Kiểm chứng đồng thời bằng đáp án chi tiết trong real-ck-20231-p2-q12.",
+    "applicabilityConditions": "Áp dụng chuyển đổi chuẩn 1NF với gộp khóa ngoài cho 1:N.",
+    "exceptions": "Nếu tùy chọn giữ cả bảng trung gian cho 1:N tùy chọn (không theo chuẩn gộp FK HUST) mới ra số bảng khác.",
+    "questionContentHash": "b8bdbc74f2751b849c377a0877fd9c1eb27e93398159ef7b58f96ff9cebb586c"
+  },
+  "real-ck-20241-p2-q16": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Truy vấn khoảng A3 >= 5 AND A3 <= 15 trên bảng R lớn cần đánh chỉ mục B-tree trên cột A3.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Tệp đống không chỉ mục phải quét tuần tự toàn bảng khi lọc A3.",
+      "opt-b": "SAI: Hàm băm không bảo toàn thứ tự nên vô hiệu với truy vấn khoảng >= / <=.",
+      "opt-c": "ĐÚNG: Chỉ mục B-tree sắp xếp giá trị khóa cho phép tìm cận dưới A3 >= 5 rồi duyệt lá liên tiếp tới 15.",
+      "opt-d": "SAI: Chỉ mục trên (A1, A2) không phục vụ điều kiện lọc thuần túy trên cột A3."
+    },
+    "sourceCitation": "Đề CK 2024.1 P2-Q16 / 2023.1 P2-Q15 / 2020.2 Q2; Co so du lieu C5-6.pdf; k-ch6-storage-indexing",
+    "ambiguityCheck": "Lặp lại qua 3 kỳ thi độc lập (20241, 20231, 20202).",
+    "applicabilityConditions": "Áp dụng cho truy vấn phạm vi trên bảng lớn.",
+    "exceptions": "Nếu phạm vi A3 chiếm phần lớn bảng thì quét tuần tự có thể rẻ hơn random I/O của secondary B-tree.",
+    "questionContentHash": "6cf84c9a6ad3bffbc1ad074bd49e9722c9c66e9d5d96966bbe7236c904b00a72"
+  },
+  "real-ck-20241-p2-q18": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Ba ưu điểm kinh điển của khung nhìn (View) trong giáo trình CSDL là: Bảo mật, Đơn giản hóa truy vấn và Nhất quán (độc lập logic).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Khớp đầy đủ 3 lợi ích của Virtual View được liệt kê trong bài giảng.",
+      "opt-b": "SAI: Thiếu ưu điểm nhất quán (che giấu thay đổi cấu trúc bảng gốc).",
+      "opt-c": "SAI: Thiếu ưu điểm bảo mật (ẩn cột/hàng nhạy cảm).",
+      "opt-d": "SAI: Virtual View thực chất viết lại truy vấn trên bảng gốc chứ KHÔNG tăng hiệu năng thực thi như Index hay Materialized View."
+    },
+    "sourceCitation": "Đề CK 2024.1 P2-Q18 / 2023.2 P1-9; Co so du lieu C5-6.pdf; k-ch6-security-views",
+    "ambiguityCheck": "Liệt kê đúng 3 thuộc tính lợi ích chuẩn, phân biệt với bẫy 'tăng hiệu năng'.",
+    "applicabilityConditions": "Áp dụng cho Virtual View tiêu chuẩn.",
+    "exceptions": "Chỉ Materialized View / Indexed View mới giúp tăng tốc đọc bằng lưu trước kết quả.",
+    "questionContentHash": "1157f45f68a9efa98c71270ba2c37f82a338bad0800b69be79e2168635024a7e"
+  },
+  "real-ck-20241-p2-q20": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Tính không thể chia cắt ('all or nothing') là tính chất Nguyên tố (Atomicity) của giao dịch.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Tính nhất quán bảo đảm toàn vẹn dữ liệu trước và sau giao dịch.",
+      "opt-b": "SAI: Tính cách ly tách biệt dữ liệu trung gian khi chạy đồng thời.",
+      "opt-c": "SAI: Tính bền vững giữ kết quả đã commit qua sự cố.",
+      "opt-d": "ĐÚNG: Atomicity đảm bảo giao dịch thực hiện trọn vẹn toàn bộ hoặc hủy bỏ toàn bộ."
+    },
+    "sourceCitation": "Đề CK 2024.1 P2-Q20 / 2023.2 P2-Q10 variant; 12_Transactions.pdf; k-ch6-transactions-recovery",
+    "ambiguityCheck": "Định nghĩa chuẩn Atomicity.",
+    "applicabilityConditions": "Áp dụng cho mọi hệ thống giao dịch ACID.",
+    "exceptions": "Không áp dụng với chế độ autocommit tách từng câu lệnh riêng lẻ thành một giao dịch độc lập.",
+    "questionContentHash": "2eea287e5c2df96677a576a0d95307d080780c3b4308a1a0132675a91de6bc2b"
+  },
+  "real-ck-20231-p1-q3": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "X là khóa tối thiểu của S=<U, F> khi và chỉ khi X → U ∈ F^+ (X là siêu khóa) và mọi tập con thực sự Z ⊂ X đều có Z → U ∉ F^+ (không chứa khóa nhỏ hơn).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Yêu cầu mọi tập con Z ⊂ X cũng suy ra U (∀ Z ⊂ X: Z → U ∈ F^+) là điều kiện vô lý trái tính tối thiểu.",
+      "opt-b": "ĐÚNG: Khẳng định đủ 2 vế: tính bao phủ toàn bộ U và tính cực tiểu trên mọi tập con thực sự Z ⊂ X.",
+      "opt-c": "SAI: Không có điều kiện X → U ∈ F^+ và đảo sai dấu ∉ thành ∈.",
+      "opt-d": "SAI: Chỉ kiểm tra X → U ∈ F^+ mới cho định nghĩa Siêu khóa (Superkey), chưa chắc tối thiểu."
+    },
+    "sourceCitation": "Đề CK 2023.1 P1-Q3 / 2019.1 Q28; Co so du lieu C4.pdf; k-ch4-candidate-keys",
+    "ambiguityCheck": "Ký hiệu logic toán học rõ ràng và hoàn chỉnh.",
+    "applicabilityConditions": "Áp dụng cho định nghĩa hình thức khóa tối thiểu (Candidate Key).",
+    "exceptions": "Khi X là tập con chỉ 1 thuộc tính (|X|=1), tập con thực sự Z = ∅ thường không thỏa ∅ → U nên luôn tối thiểu.",
+    "questionContentHash": "56f9527452026ed700e63030e03cc5b2b2e25698b2ff051e1cb39190a35a46cd"
+  },
+  "real-ck-20231-p1-q4": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Phát biểu không chính xác là 'Trong 1 bảng có thể có nhiều hơn 1 khóa chính' — mỗi bảng chỉ có duy nhất MỘT khóa chính (dù có thể có nhiều khóa ứng viên).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG (phát biểu đúng): Khóa chính tổ hợp có thể gồm 2 hoặc nhiều thuộc tính (ví dụ (MaSV, MaMH)).",
+      "opt-b": "SAI (đáp án cần chọn): Một bảng chỉ chọn tối đa một khóa chính (PRIMARY KEY), các khóa tối thiểu còn lại là khóa thay thế / UNIQUE.",
+      "opt-c": "ĐÚNG (phát biểu đúng): Khóa chính bảo đảm tính duy nhất cho từng bản ghi.",
+      "opt-d": "ĐÚNG (phát biểu đúng): Theo SQL chuẩn, câu lệnh CREATE TABLE không bắt buộc khai báo PRIMARY KEY."
+    },
+    "sourceCitation": "Đề CK 2023.1 P1-Q4; Co so du lieu C1-2.pdf; k-ch12-data-models",
+    "ambiguityCheck": "Phân biệt rõ '1 khóa chính gồm nhiều cột' với 'nhiều khóa chính trên 1 bảng'.",
+    "applicabilityConditions": "Áp dụng trong mô hình quan hệ chuẩn và SQL.",
+    "exceptions": "Tuy bảng SQL kỹ thuật cho phép tạo không có PK, trong thiết kế chuẩn 1NF trở lên mọi quan hệ cần khóa xác định duy nhất.",
+    "questionContentHash": "6d590581a8549e6c4e02c0429b9f7fbc86bf7228e460c1f87b1ce30f7d5a1a20"
+  },
+  "real-ck-20231-p1-q5": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Trong lệnh `GRANT x ON y TO z WITH GRANT OPTION`: x là danh sách quyền/thao tác, y là đối tượng CSDL, z là người dùng hoặc nhóm/vai trò nhận quyền.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Khớp chính xác thứ tự GRANT <thao tác> ON <đối tượng> TO <người dùng>.",
+      "opt-b": "SAI: Đảo ngược thao tác (x) và đối tượng (y).",
+      "opt-c": "SAI: Đảo ngược đối tượng (y) và người sử dụng (z).",
+      "opt-d": "SAI: Đảo toàn bộ x, y, z."
+    },
+    "sourceCitation": "Đề CK 2023.1 P1-Q5 / 2019.1 Q8; 13_Security.pdf; k-ch6-security-views",
+    "ambiguityCheck": "Cú pháp GRANT tiêu chuẩn ANSI SQL.",
+    "applicabilityConditions": "Áp dụng khi cấp quyền trên bảng/view/thủ tục trong SQL.",
+    "exceptions": "Không áp dụng với quyền mức hệ thống không gắn `ON object` như CREATE USER trong một số hệ.",
+    "questionContentHash": "59449c0208c1b2ffcb9314d6f3984a5b9d25bdafb170a4a742d5eef26891c550"
+  },
+  "real-ck-20231-p1-q7": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionIds": [
+      "opt-b",
+      "opt-d"
+    ],
+    "independentConclusion": "Theo giáo trình Co so du lieu C1-2.pdf (tr. 55–56), các thuộc tính trong mô hình ER gồm: đơn, phức (composite — opt-d), đa trị và suy diễn (derived — opt-b); không có thuộc tính tổng hợp hay tham chiếu.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Slide C1-2 phân loại đơn/phức/đa trị/suy diễn/rỗng, không có 'thuộc tính tổng hợp'.",
+      "opt-b": "ĐÚNG: Thuộc tính suy diễn tính từ thuộc tính khác (elip nét đứt).",
+      "opt-c": "SAI: Khái niệm tham chiếu (khóa ngoài) chỉ xuất hiện ở mô hình quan hệ, không thuộc phân loại thuộc tính ER.",
+      "opt-d": "ĐÚNG: Thuộc tính phức (composite attribute) tách tiếp được thành các thành phần con."
+    },
+    "sourceCitation": "Đề CK 2023.1 P1-Q7; Co so du lieu C1-2.pdf pp. 55–56; k-ch12-er-model",
+    "ambiguityCheck": "Đối chiếu trực tiếp bảng phân loại thuộc tính ER trong slide HUST.",
+    "applicabilityConditions": "Áp dụng theo thuật ngữ chính thức của môn IT3090/IT3290E.",
+    "exceptions": "Một số tài liệu tiếng Việt dịch 'composite' là 'phức hợp', đề thi ghi 'thuộc tính phức'.",
+    "questionContentHash": "7ef1519b0d0c143cd28c3426029b2730502adbd70a1fa5b6011272a50b1c87f6"
+  },
+  "real-ck-20231-p1-q10": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Trigger được DBMS tự động kích hoạt thực thi ở phía server khi xảy ra sự kiện (INSERT, UPDATE, DELETE) tương ứng.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Trigger nằm và chạy trong engine CSDL (server), không phải ở tầng ứng dụng client.",
+      "opt-b": "SAI: Thân trigger có thể thực hiện UPDATE/INSERT/DELETE làm đổi dữ liệu bảng khác (audit log, cập nhật tổng hợp...).",
+      "opt-c": "SAI: Khác với Stored Procedure (gọi tường minh bằng CALL/EXEC), trigger kích hoạt tự động theo sự kiện.",
+      "opt-d": "ĐÚNG: Mô tả chính xác bản chất phản ứng sự kiện tự động của Trigger."
+    },
+    "sourceCitation": "Đề CK 2023.1 P1-Q10 / 2020.2 Q17; 10_Constraints_Triggers.pdf; k-ch6-integrity-triggers",
+    "ambiguityCheck": "Đúng định nghĩa cơ chế Active Database Trigger.",
+    "applicabilityConditions": "Áp dụng cho DML Trigger (cũng đúng cho DDL Trigger nếu bật).",
+    "exceptions": "Nếu TRIGGER bị DISABLE hoặc sự kiện thuộc bảng không có thay đổi phù hợp thì trigger không kích hoạt.",
+    "questionContentHash": "48cd0d62063b44f5693997788aef7508a2d5cbf78791bec1797e0ee293e23388"
+  },
+  "real-ck-20231-p1-q13": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Thứ tự viết câu lệnh SELECT chuẩn trong SQL là: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Đặt GROUP BY và HAVING trước FROM là sai cú pháp.",
+      "opt-b": "SAI: Đặt GROUP BY/HAVING trước WHERE sai thứ tự cú pháp.",
+      "opt-c": "ĐÚNG: Chuẩn cú pháp SQL từ SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY.",
+      "opt-d": "SAI: Đặt WHERE đứng sau GROUP BY và HAVING là sai cú pháp."
+    },
+    "sourceCitation": "Đề CK 2023.1 P1-Q13; Co so du lieu C3.pdf (Cú pháp SELECT); k-ch3-sql-queries",
+    "ambiguityCheck": "Phân biệt rõ thứ tự VIẾT (syntax order: SELECT đầu) với thứ tự THỰC THI (FROM đầu).",
+    "applicabilityConditions": "Áp dụng khi soạn câu truy vấn SQL tiêu chuẩn.",
+    "exceptions": "Không áp dụng cho thứ tự thực thi logic bên trong bộ máy truy vấn (FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY).",
+    "questionContentHash": "1c6a7bcb816c23618e6d46e1635200955f9e7858657a95f08757a4e328784ac9"
+  },
+  "real-ck-20231-p2-q1": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Yêu cầu lấy SoDienThoai nhà hàng được 'Monte Carlos' đánh giá từ 8 điểm trở lên (`>= 8`): lọc DiemSo >= 8 trên DanhGia, nối MaNSD với khách 'MonteCarlos' và nối NhaHang để lấy SoDienThoai.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Dùng điều kiện `DiemSo > 8` thiếu dấu bằng với mốc 'từ 8 điểm trở lên'.",
+      "opt-b": "SAI: Viết sai toán tử `σ_{SoDienThoai}` thay cho phép chiếu `Π_{SoDienThoai}` và viết nhầm `Π_{HoTen='MonteCarlos'}`.",
+      "opt-c": "SAI: Thiếu kết nối với bảng `NhaHang` (cột `SoDienThoai` không tồn tại trên DanhGia hay NguoiDung; NguoiDung chỉ có `SDT`).",
+      "opt-d": "ĐÚNG: Nối đủ 3 bảng NhaHang, DanhGia, NguoiDung với `DiemSo >= 8`, lọc HoTen và chiếu `Π_{SoDienThoai}`."
+    },
+    "sourceCitation": "Đề CK 2023.1 P2-Q1; Co so du lieu C3.pdf; k-ch3-ra-basics, k-ch3-ra-join-division",
+    "ambiguityCheck": "Lưu ý khoảng trắng 'Monte Carlos' trong câu văn so với literal 'MonteCarlos' đều thống nhất ở cả 4 lựa chọn, còn phân biệt rõ >= 8 và thiếu NhaHang.",
+    "applicabilityConditions": "Áp dụng theo tên thuộc tính đã định nghĩa ở lược đồ đề bài.",
+    "exceptions": "Không có ngoại lệ.",
+    "questionContentHash": "0a92bb55392118a08d447eab2011fa3a7f6789b0ac9b2fea9b74b9f8da751e9c"
+  },
+  "real-ck-20231-p2-q2": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Nhận định đúng về khung nhìn (View): có thể dùng Trigger (như INSTEAD OF Trigger) để xử lý cập nhật dữ liệu thông qua View.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Khung nhìn đơn giản (từ 1 bảng, không GROUP BY/DISTINCT/Aggregate) vẫn cập nhật trực tiếp được.",
+      "opt-b": "ĐÚNG: Cơ chế INSTEAD OF trigger trên View cho phép định nghĩa logic chèn/sửa/xóa ngay cả với View phức tạp đa bảng.",
+      "opt-c": "SAI: Hoàn toàn có thể tạo một View mới truy vấn từ một View khác.",
+      "opt-d": "SAI: Khung nhìn lưu định nghĩa lâu dài trong metadata/catalog CSDL, không biến mất khi đóng kết nối (chỉ có Temp Table mới mất)."
+    },
+    "sourceCitation": "Đề CK 2023.1 P2-Q2; 13_Security.pdf & 10_Constraints_Triggers.pdf; k-ch6-security-views, k-ch6-integrity-triggers",
+    "ambiguityCheck": "Phân biệt rõ View (bền vững trong schema) với Temporary Table và khẳng định cơ chế Trigger trên View.",
+    "applicabilityConditions": "Áp dụng theo chuẩn SQL Server / PostgreSQL / Oracle (hỗ trợ INSTEAD OF trigger trên View).",
+    "exceptions": "Riêng MySQL không hỗ trợ INSTEAD OF trigger trên View nhưng nguyên tắc lý thuyết SQL vẫn đúng như đáp án đề.",
+    "questionContentHash": "95812a8e6a346b708785894ccc5abf2182dbe3a9fea0aa0d7a3fd0491d64db4f"
+  },
+  "real-ck-20231-p2-q3": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Biểu thức KHÔNG đúng là biểu thức dùng `π_{MuiTiem}(Tiem)` vì đã chiếu bỏ cả khóa CCCD và MaV khiến các phép `*` tiếp theo biến thành tích Đề-các sai hoàn toàn.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG (biểu thức hợp lệ): Lọc từng bảng giữ nguyên khóa CCCD và MaV rồi kết nối tự nhiên và chiếu HoTen.",
+      "opt-b": "SAI (đáp án cần chọn): `π_{MuiTiem}(Tiem)` chỉ giữ mỗi cột MuiTiem nên mất hoàn toàn cầu nối CCCD với CongDan và MaV với Vaccine.",
+      "opt-c": "ĐÚNG (biểu thức hợp lệ): Chiếu `π_{MaV}` trên Vaccine vẫn giữ nguyên thuộc tính nối MaV.",
+      "opt-d": "ĐÚNG (biểu thức hợp lệ): Chiếu `π_{CCCD, HoTen}` trên CongDan giữ đủ CCCD để nối và HoTen để chiếu cuối."
+    },
+    "sourceCitation": "Đề CK 2023.1 P2-Q3; Co so du lieu C3.pdf (Giữ khóa khi chiếu); k-ch3-ra-basics, k-ch3-ra-join-division",
+    "ambiguityCheck": "Câu hỏi tìm biểu thức KHÔNG đúng nên chọn opt-b.",
+    "applicabilityConditions": "Áp dụng nguyên tắc đại số quan hệ: thuộc tính nối chung phải còn tồn tại ở cả hai nhánh trước khi Join.",
+    "exceptions": "Không có ngoại lệ.",
+    "questionContentHash": "4a2dc7a086fdaf441b327cdf1d370bc76534ea800b6b322b8f29ed0dc60fee3c"
+  },
+  "real-ck-20231-p2-q4": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "(R1(ABCD) ÷ R3(BC)) cho lược đồ {A, D}; khi nối tự nhiên `* R2(DCE)` hợp hai tập thuộc tính {A, D} ∪ {D, C, E} cho đúng lược đồ {A, C, D, E} khả hợp với S(ACDE).",
+    "optionAnalysis": {
+      "opt-a": "SAI: `π_{ACDE}(R1 * R2)` cho {A,C,D,E}, nối tiếp `* R3(BC)` bổ sung thêm B thành {A,B,C,D,E}.",
+      "opt-b": "SAI: `(R1 * R2)` có {A,B,C,D,E}, chia cho R3(BC) bỏ B, C còn {A,D,E} (thiếu C).",
+      "opt-c": "ĐÚNG: R1÷R3 còn {A,D}, sau đó `* R2(DCE)` thêm C và E tạo đúng {A,C,D,E}.",
+      "opt-d": "SAI: `π_{CDE}(R2 * R3)` có {C,D,E}, nối tiếp `* R1(ABCD)` lại có B thành {A,B,C,D,E}."
+    },
+    "sourceCitation": "Đề CK 2023.1 P2-Q4; Co so du lieu C3.pdf; k-ch3-ra-basics, k-ch3-ra-join-division",
+    "ambiguityCheck": "Kiểm chứng bậc và tập thuộc tính từng phép toán cho kết quả duy nhất opt-c.",
+    "applicabilityConditions": "Áp dụng theo quy tắc lược đồ phép chia và kết nối tự nhiên.",
+    "exceptions": "Khả hợp lược đồ dựa trên tập thuộc tính (cùng bậc và tên/miền thuộc tính).",
+    "questionContentHash": "97a67cf34d35aa5ab04a9d15819dbdcc2e2294a19538fa0c2f70fe02e358308e"
+  },
+  "real-ck-20231-p2-q5": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionIds": [
+      "opt-a"
+    ],
+    "independentConclusion": "Câu lệnh thêm hoặc xóa cột trên bảng đã tồn tại trong SQL luôn bắt đầu bằng từ khóa DDL `ALTER TABLE`.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Mọi thao tác ADD/DROP/MODIFY cột trên bảng đã tạo đều bắt đầu bằng `ALTER TABLE <tên_bảng> ...`.",
+      "opt-b": "SAI: `DROP COLUMN` chỉ là mệnh đề phụ bên trong `ALTER TABLE`, không đứng đầu câu lệnh SQL.",
+      "opt-c": "SAI: `ADD COLUMN` chỉ là mệnh đề con đi sau `ALTER TABLE`.",
+      "opt-d": "SAI: `ALTER COLUMN` chỉ là mệnh đề phụ đi sau `ALTER TABLE`, không thể đứng một mình mở đầu câu lệnh."
+    },
+    "sourceCitation": "Đề CK 2023.1 P2-Q5; Co so du lieu C3.pdf (DDL ALTER TABLE); k-ch3-sql-ddl-dml",
+    "ambiguityCheck": "Dạng câu hỏi nhiều lựa chọn nhưng chỉ có duy nhất một từ khóa mở đầu câu lệnh hợp lệ là ALTER TABLE.",
+    "applicabilityConditions": "Áp dụng cho chuẩn DDL SQL (MySQL, PostgreSQL, SQL Server).",
+    "exceptions": "Không áp dụng với từ khóa bảng con trong câu truy vấn.",
+    "questionContentHash": "5e322e593d194e8e2052c705af2bfd9e36fc3641ad07859ed3517fbb851b89d2"
+  },
+  "real-ck-20231-p2-q6": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Phát biểu SAI là nói 'Một giao dịch cụ thể do hệ quản trị CSDL tự phát hiện và định nghĩa' — biên giao dịch nghiệp vụ (BEGIN/COMMIT/ROLLBACK) do người lập trình/ứng dụng xác định.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG (phát biểu đúng): Thiết kế ranh giới giao dịch đúng giúp bảo toàn nhất quán dữ liệu nghiệp vụ.",
+      "opt-b": "SAI (đáp án cần chọn): DBMS không hiểu ngữ nghĩa nghiệp vụ nên không tự nhóm hàng loạt thao tác logic thành giao dịch nếu không khai báo.",
+      "opt-c": "ĐÚNG (phát biểu đúng): Transaction Manager chịu trách nhiệm thực thi các thuộc tính ACID.",
+      "opt-d": "ĐÚNG (phát biểu đúng): Định nghĩa kinh điển về đơn vị xử lý logic nguyên tố của giao dịch."
+    },
+    "sourceCitation": "Đề CK 2023.1 P2-Q6 / 2019.2 Q12; 12_Transactions.pdf; k-ch6-transactions-recovery",
+    "ambiguityCheck": "Tìm phát biểu SAI rõ ràng.",
+    "applicabilityConditions": "Áp dụng cho quản trị giao dịch chuẩn.",
+    "exceptions": "Chế độ mặc định autocommit chỉ bọc 1 câu SQL đơn lẻ, không thể tự suy ra giao dịch đa bước như chuyển tiền ngân hàng.",
+    "questionContentHash": "0185210a07f0fe589c2b30e296164aa91ab60266b3b344966d28e52cd1a868b0"
+  },
+  "real-ck-20231-p2-q7": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionIds": [
+      "opt-b",
+      "opt-d"
+    ],
+    "independentConclusion": "Trong Trigger, `NEW` giữ giá trị bản ghi mới sau sửa đổi, `OLD` giữ bản ghi trước sửa đổi (opt-b), và cả hai có cùng cấu trúc cột với bảng/view gắn Trigger (opt-d).",
+    "optionAnalysis": {
+      "opt-a": "SAI: NEW và OLD không có nghĩa để phân biệt SELECT với INSERT.",
+      "opt-b": "ĐÚNG: NEW là trạng thái sau thay đổi (tồn tại trong INSERT/UPDATE); OLD là trạng thái trước thay đổi (tồn tại trong UPDATE/DELETE).",
+      "opt-c": "SAI: Cả BEFORE và AFTER trigger đều truy cập được NEW/OLD tùy theo sự kiện (INSERT/UPDATE/DELETE).",
+      "opt-d": "ĐÚNG: Bảng/biến giả NEW và OLD phản ánh đúng lược đồ các cột của bảng hoặc view gắn trigger."
+    },
+    "sourceCitation": "Đề CK 2023.1 P2-Q7; 10_Constraints_Triggers.pdf; k-ch6-integrity-triggers",
+    "ambiguityCheck": "Kiểm chứng đồng bộ trong SQL Server (inserted/deleted) và PostgreSQL/MySQL (NEW/OLD).",
+    "applicabilityConditions": "Áp dụng cho Trigger mức dòng/bảng gắn trên table hoặc view.",
+    "exceptions": "INSERT chỉ có NEW; DELETE chỉ có OLD; chỉ UPDATE có đồng thời cả hai.",
+    "questionContentHash": "9a909d6eb998829c5b6cc06291b71f292263101ce375b49496e1de3b15d33d53"
+  },
+  "real-ck-20231-p2-q8": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Ngay cả khi cột A đã được tạo chỉ mục, khi truy vấn trên A thì chỉ mục này vẫn CÓ THỂ không được bộ tối ưu sử dụng.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Nếu bảng nhỏ, điều kiện lọc lấy tỷ lệ dòng lớn, hoặc bọc hàm quanh A (VD WHERE A+1=5, LIKE '%abc'), Optimizer sẽ bỏ qua Index và quét toàn bảng.",
+      "opt-b": "SAI: Các phép như `<>`, `LIKE '%abc'`, hoặc Hash index với `<`, `>` không dùng được chỉ mục.",
+      "opt-c": "SAI: Chỉ mục tiêu tốn thêm không gian đĩa (và bộ nhớ đệm) để lưu cây B+tree / bảng băm.",
+      "opt-d": "SAI: Một bảng có thể có nhiều chỉ mục (1 clustered + nhiều non-clustered index)."
+    },
+    "sourceCitation": "Đề CK 2023.1 P2-Q8; Co so du lieu C5-6.pdf (Cost-based Optimizer & Index); k-ch6-storage-indexing",
+    "ambiguityCheck": "Đúng nguyên lý Cost-Based Query Optimization.",
+    "applicabilityConditions": "Áp dụng trong mọi hệ RDBMS có Cost-based Optimizer (MySQL, PostgreSQL, SQL Server, Oracle).",
+    "exceptions": "Trừ khi dùng Index Hint cưỡng bức (FORCE INDEX), bộ tối ưu luôn tự quyết định dựa trên chi phí ước lượng.",
+    "questionContentHash": "c1801db316e2e99ca142acc95ebf703a9dc0700a2f74e5084f266093435ec4b9"
+  },
+  "real-ck-20231-p2-q12": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Chuyển đổi đầy đủ ER vis-er-taikhoan-doituong cho 4 bảng: TaiKhoan(TKID PK, MatKhau, *TKID_Cha*), TK_Email(*TKID* PK, Email PK), Dtuong(DtuongID PK, Ten, *TKID*, ThoiGianTao), và Quyen(*TKID* PK, *DTuongID* PK, ThoiHan PK).",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Bảo toàn đầy đủ cả 4 bảng, đủ khóa chính/khóa ngoài và giữ trọn vẹn các thuộc tính gắn liên kết (ThoiGianTao, ThoiHan).",
+      "opt-b": "SAI: Thiếu thuộc tính `ThoiGianTao` của mối liên kết `Sở hữu` trong bảng Dtuong.",
+      "opt-c": "SAI: Nhồi nhầm khóa ngoài `*DTuongID*` và `ThoiHan` của liên kết N:M vào thẳng bảng TaiKhoan, làm thiếu bảng nối Quyen.",
+      "opt-d": "SAI: Thiếu thuộc tính khóa ngoài tự tham chiếu `*TKID_Cha*` trong bảng TaiKhoan cho liên kết đệ quy `Tạo`."
+    },
+    "sourceCitation": "Đề CK 2023.1 P2-Q12; vis-er-taikhoan-doituong; k-ch12-er-to-relational",
+    "ambiguityCheck": "So sánh chi tiết từng thuộc tính của 4 lựa chọn với sơ đồ vis-er-taikhoan-doituong.",
+    "applicabilityConditions": "Áp dụng chuyển đổi chuẩn sơ đồ ER sang mô hình quan hệ 1NF.",
+    "exceptions": "Lưu ý kỹ: ThoiGianTao thuộc liên kết 1:n `Sở hữu` đi sang phía N (`Dtuong`); ThoiHan thuộc `Có quyền` đi vào bảng `Quyen`.",
+    "questionContentHash": "f09a907a9b4ec8b82724114c46d0b4d36fe8db123e0aa0aba78d92d256971c28"
+  },
+  "real-ck-20222-q7": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Phát biểu SAI là 'Các xử lý trong trigger không làm thay đổi dữ liệu ở các bảng' — Trigger hoàn toàn có thể sửa đổi dữ liệu ở bảng khác hoặc bảng hiện tại.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG (câu đúng): Trigger kích hoạt tự động theo sự kiện DDL/DML.",
+      "opt-b": "SAI (đáp án cần chọn): Trigger thường dùng để cập nhật bảng tổng hợp, ghi bảng nhật ký hoặc đồng bộ dữ liệu.",
+      "opt-c": "ĐÚNG (câu đúng): Trigger lưu và chạy phía server DBMS.",
+      "opt-d": "ĐÚNG (câu đúng): Trigger gắn chặt với sự kiện trên bảng (hoặc view)."
+    },
+    "sourceCitation": "Đề CK 2022.2 Q7; 10_Constraints_Triggers.pdf; k-ch6-integrity-triggers",
+    "ambiguityCheck": "Câu phủ định giống 2023.1 P1-Q10.",
+    "applicabilityConditions": "Áp dụng cho Trigger trong DBMS quan hệ.",
+    "exceptions": "Một số hệ hạn chế không cho BEFORE trigger sửa chính bảng đang kích hoạt trực tiếp để tránh đệ quy vô hạn (như lỗi mutating table trên Oracle).",
+    "questionContentHash": "54dfdafaff40a2a2086a1a906f7cd0742a70b07714865981655170df0934ba9d"
+  },
+  "real-ck-20222-q8": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Phát biểu chưa chính xác là nói 'Một trường tham gia vào khóa ngoài thì không thể tham gia vào khóa chính của bảng'.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG (câu đúng): Một bảng có thể khai báo nhiều khóa ngoài.",
+      "opt-b": "ĐÚNG (câu đúng): Khóa ngoài có thể là tổ hợp nhiều cột (tham chiếu tới PK tổ hợp bảng khác).",
+      "opt-c": "SAI (đáp án cần chọn): Trường vừa thuộc PK vừa thuộc FK rất phổ biến trong thực tế (bảng liên kết N:M, bảng thực thể yếu).",
+      "opt-d": "ĐÚNG (câu đúng): Mỗi định nghĩa FK đơn lẻ chỉ trỏ tới đúng 1 bảng đích (hoặc chính nó)."
+    },
+    "sourceCitation": "Đề CK 2022.2 Q8 / 2020.2 Q15; Co so du lieu C1-2.pdf; k-ch12-data-models",
+    "ambiguityCheck": "Khớp hoàn toàn lý thuyết khóa ngoài.",
+    "applicabilityConditions": "Áp dụng trong mô hình quan hệ chuẩn.",
+    "exceptions": "Không áp dụng khái niệm khóa ngoài đa hình (polymorphic FK) vì SQL DDL thuần túy chỉ cho 1 FK trỏ 1 bảng đích.",
+    "questionContentHash": "445d2f4cbae2d0160c903097b7ba007d4f2a8c9cdb2181d1e36ec5e5866d5991"
+  },
+  "real-ck-20202-q11": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Một cột hoàn toàn có thể đồng thời tham gia vào cả khóa chính và khóa ngoài của chính bảng đó.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Khóa ngoài có thể là tổ hợp nhiều thuộc tính.",
+      "opt-b": "SAI: Một bảng có thể có 0, 1 hoặc nhiều khóa ngoài.",
+      "opt-c": "ĐÚNG: Ví dụ `ChiTietHD(SoHD, STT)` dùng `SoHD` vừa làm thành phần PK vừa làm FK trỏ sang `HoaDon`.",
+      "opt-d": "SAI: Không bắt buộc trùng tên cột (ví dụ `MaQuanLy` có thể tham chiếu `MaNV`), chỉ cần cùng miền kiểu dữ liệu."
+    },
+    "sourceCitation": "Đề CK 2020.2 Q11; Co so du lieu C1-2.pdf; k-ch12-data-models",
+    "ambiguityCheck": "Các câu sai đều vi phạm rõ quy tắc SQL/Relational.",
+    "applicabilityConditions": "Áp dụng theo chuẩn mô hình quan hệ và SQL DDL.",
+    "exceptions": "Kiểu dữ liệu và độ rộng của cột FK phải tương thích với cột PK/UNIQUE được tham chiếu.",
+    "questionContentHash": "3e4f269a96489f9a91ea8149ed9ac3160d141ad4610d2da37af920e793a483be"
+  },
+  "real-ck-20202-q13": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Để sửa giá trị dữ liệu bản ghi đã tồn tại trong bảng SQL, sử dụng lệnh DML `UPDATE`.",
+    "optionAnalysis": {
+      "opt-a": "SAI: `DELETE` dùng để xóa bản ghi.",
+      "opt-b": "SAI: `INSERT` dùng để thêm mới bản ghi.",
+      "opt-c": "ĐÚNG: `UPDATE <bảng> SET ... WHERE ...` cập nhật các dòng hiện có.",
+      "opt-d": "SAI: `SELECT` dùng để đọc/truy vấn dữ liệu."
+    },
+    "sourceCitation": "Đề CK 2020.2 Q13; Co so du lieu C3.pdf; k-ch3-sql-ddl-dml",
+    "ambiguityCheck": "Từ khóa DML căn bản, rõ ràng tuyệt đối.",
+    "applicabilityConditions": "Áp dụng cho mọi hệ CSDL SQL.",
+    "exceptions": "Thiếu mệnh đề `WHERE` trong `UPDATE` sẽ cập nhật toàn bộ mọi dòng của bảng.",
+    "questionContentHash": "fc5f8156647f50b586edaed773ed9cdfffd5157ee1c27c7f79a963e76e9aa8a1"
+  },
+  "real-ck-20202-q25": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Câu lệnh SQL DDL tạo bảng mới là `CREATE TABLE`.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: `CREATE TABLE` là lệnh tạo quan hệ/bảng mới chuẩn SQL.",
+      "opt-b": "SAI: Sai chính tả (`CREAT` thiếu chữ E).",
+      "opt-c": "SAI: `ALTER TABLE` dùng để chỉnh sửa bảng đã tồn tại.",
+      "opt-d": "SAI: Không tồn tại lệnh SQL `SELECT TABLE`."
+    },
+    "sourceCitation": "Đề CK 2020.2 Q25; Co so du lieu C3.pdf; k-ch3-sql-ddl-dml",
+    "ambiguityCheck": "Kiểm tra từ khóa DDL căn bản.",
+    "applicabilityConditions": "Áp dụng trong toàn bộ họ ngôn ngữ SQL.",
+    "exceptions": "Không có ngoại lệ.",
+    "questionContentHash": "46fa34839bd88e73ca01b4d54fae1aae6a549ee7a3cc7f1e0f7aadc1f0e443cf"
+  },
+  "real-ck-20202-q27": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Theo sơ đồ vis-er-taikhoan-doituong, bảng Doituong chứa khóa chính DTuongID, thuộc tính Ten, và nhận thêm TKID + ThoiGianTao từ liên kết 1:n Sở hữu.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Khớp chính xác 4 thuộc tính của `Dtuong` (`DTuongID, Ten, TKID, ThoiGianTao`).",
+      "opt-b": "SAI: Thiếu khóa ngoài `TKID` và thuộc tính liên kết `ThoiGianTao` từ `Sở hữu` (1:n).",
+      "opt-c": "SAI: Đưa thừa `TKID_quyen, ThoiHan` của liên kết n:m `Có quyền` (vốn thuộc bảng riêng `Quyen`).",
+      "opt-d": "SAI: Thiếu `ThoiGianTao` gắn trên thoi `Sở hữu`."
+    },
+    "sourceCitation": "Đề CK 2020.2 Q27 / 2019.2 Q14 / 2019.1 Q1; vis-er-taikhoan-doituong; k-ch12-er-to-relational",
+    "ambiguityCheck": "Xuất hiện lặp lại qua 3 kỳ thi độc lập (20202, 20192, 20191).",
+    "applicabilityConditions": "Áp dụng quy tắc gộp liên kết 1:N về bảng phía N kèm thuộc tính liên kết.",
+    "exceptions": "Thuộc tính `ThoiHan` thuộc liên kết N:M phải tách bảng `Quyen`, tuyệt đối không đặt vào `Doituong`.",
+    "questionContentHash": "4d65ce55ffa2997e6a9fc34871c5bf10d244070cf676454127eed95a7012bd6e"
+  },
+  "real-ck-20192-q13": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-a",
+    "independentConclusion": "Tổ chức tệp đống (Heap File) không sắp thứ tự và không có hàm băm/chỉ mục phụ trợ nên tìm kiếm bản ghi theo khóa phải quét tuần tự toàn bộ tệp.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG: Heap file lưu lộn xộn theo thứ tự chèn nên tìm kiếm chi phí O(B) quét toàn tệp.",
+      "opt-b": "SAI: Cây cân bằng (B-tree/B+Tree) tìm kiếm theo đường đi O(log B).",
+      "opt-c": "SAI: Tệp chỉ dẫn (Indexed file) tra qua bảng chỉ mục.",
+      "opt-d": "SAI: Tệp băm (Hash file) ánh xạ khóa thẳng vào bucket O(1)."
+    },
+    "sourceCitation": "Đề CK 2019.2 Q13 / 2019.1 Q16; Co so du lieu C5-6.pdf (Tổ chức tệp vật lý); k-ch6-storage-indexing",
+    "ambiguityCheck": "Khái niệm chuẩn về Heap File vs Index/Hash/B-tree.",
+    "applicabilityConditions": "Áp dụng khi tìm kiếm theo điều kiện giá trị trên tệp không có chỉ mục bổ trợ.",
+    "exceptions": "Tìm kiếm bằng RID vật lý (số trang + slot) vẫn truy cập trực tiếp nhưng tìm theo giá trị cột phải full scan.",
+    "questionContentHash": "c6b7f08a3f3f9b480759075badd07353b5803ca420e3ea6fe811d897c809cb98"
+  },
+  "real-ck-20192-q16": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Tất cả các trường hợp nêu ra (bảng nhỏ, cột cập nhật liên tục/nhiều NULL, bảng INSERT/UPDATE thường xuyên) đều là trường hợp không nên đánh chỉ mục.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG (thành phần): Với bảng quá nhỏ, đọc 1-2 trang dữ liệu trực tiếp nhanh hơn đi qua trang chỉ mục.",
+      "opt-b": "ĐÚNG (thành phần): Cột đổi liên tục tạo chi phí bảo trì index; cột đa số NULL làm giảm giá trị chọn lọc.",
+      "opt-c": "ĐÚNG (tổng hợp — đáp án): Vì cả 3 lý do nêu ở các phương án còn lại đều hợp lý nên chọn bao gồm tất cả.",
+      "opt-d": "ĐÚNG (thành phần): Nhiều thao tác ghi khiến DBMS liên tục cân bằng cây chỉ mục gây chậm ghi."
+    },
+    "sourceCitation": "Đề CK 2019.2 Q16; Co so du lieu C5-6.pdf (Index tuning best practices); k-ch6-storage-indexing",
+    "ambiguityCheck": "disableOptionShuffle=True bảo toàn nguyên vị trí 'Tất cả các phương án chọn khác'.",
+    "applicabilityConditions": "Áp dụng theo tiêu chí đánh đổi giữa hiệu năng đọc (SELECT) và chi phí ghi/lưu trữ (DML/Disk).",
+    "exceptions": "Vẫn phải tạo index duy nhất (UNIQUE/PK) nếu cần bảo đảm toàn vẹn khóa bất kể tần suất ghi.",
+    "questionContentHash": "de59698c54119fa3797d3b1f0e58b97e83fe7990e82c8206c5e921532413f283"
+  },
+  "real-ck-20191-q22": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Một quan hệ có thể có nhiều hơn một khóa tối thiểu (Candidate Key); các phát biểu khác phủ định định nghĩa hoặc giới hạn sai chỉ được 1 khóa.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Cố ý chèn từ phủ định 'K không là khóa tối thiểu' làm đảo ngược hoàn toàn định nghĩa đúng.",
+      "opt-b": "SAI: Lược đồ có thể có 2, 3 hoặc nhiều khóa tối thiểu (VD R(ABC) với A→B, B→A có AC và BC).",
+      "opt-c": "SAI: Do phương án thứ tư đúng nên câu 'tất cả sai' bị loại.",
+      "opt-d": "ĐÚNG: Khẳng định chính xác khả năng tồn tại đa khóa tối thiểu."
+    },
+    "sourceCitation": "Đề CK 2019.1 Q22; Co so du lieu C4.pdf; k-ch4-candidate-keys",
+    "ambiguityCheck": "disableOptionShuffle=True giữ đúng thứ tự đối chiếu câu 'Tất cả các phương án lựa chọn khác đều sai'.",
+    "applicabilityConditions": "Áp dụng cho mọi lược đồ quan hệ R(U, F).",
+    "exceptions": "Không có ngoại lệ (mỗi quan hệ luôn có ít nhất 1 khóa tối thiểu — trường hợp xấu nhất là toàn bộ U nếu F=∅).",
+    "questionContentHash": "d8dcf3d65114c54abf346f204dbfde8a9de19779fb5d1637a5291942b0c960b3"
+  },
+  "real-ck-20191-q26": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-c",
+    "independentConclusion": "Thu hẹp phạm vi của giao dịch giúp giảm số lượng khóa và thời gian giữ khóa, tối ưu hiệu năng xử lý đồng thời toàn hệ thống.",
+    "optionAnalysis": {
+      "opt-a": "SAI: Chọn bừa mức cô lập (VD hạ xuống READ UNCOMMITTED) có thể gây đọc bẩn làm sai dữ liệu, còn nâng lên SERIALIZABLE gây nghẽn.",
+      "opt-b": "SAI: Chờ người dùng nhập liệu giữa giao dịch làm treo khóa cực lâu.",
+      "opt-c": "ĐÚNG: Giữ transaction ngắn gọn, chỉ bọc phần đọc/ghi thiết yếu.",
+      "opt-d": "SAI: Khóa lượng lớn dữ liệu làm nghẽn toàn bộ giao dịch khác."
+    },
+    "sourceCitation": "Đề CK 2019.1 Q26 (tiền thân của 2025.2 Q32); Co so du lieu C5-6.pdf; k-ch6-transactions-recovery",
+    "ambiguityCheck": "Câu hỏi kinh điển xuất hiện lặp lại qua nhiều năm (20191 -> 20252).",
+    "applicabilityConditions": "Áp dụng trong thiết kế giao dịch OLTP sử dụng 2PL.",
+    "exceptions": "Không thu hẹp mức cô lập tới mức làm đứt gãy toàn vẹn nghiệp vụ cần nguyên tố.",
+    "questionContentHash": "189bcf5ded2dc005c226aaca12328466c747ac3d9f635063544090cf78909a9d"
+  },
+  "real-ck-20191-q29": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-b",
+    "independentConclusion": "Phân loại đầy đủ nhất các kiểu liên kết ER là: 1-n (một–nhiều), n-m (nhiều–nhiều), liên kết đệ quy (tự tham chiếu) và 1-1 (một–một).",
+    "optionAnalysis": {
+      "opt-a": "SAI: Không có khái niệm kiểu liên kết tổng quát 'n-2'.",
+      "opt-b": "ĐÚNG: Liệt kê chính xác 4 kiểu bản số và cấu trúc chuẩn trong slide HUST.",
+      "opt-c": "SAI: Thiếu kiểu 1-1 và liên kết đệ quy.",
+      "opt-d": "SAI: Không có khái niệm kiểu liên kết tổng quát '5-n'."
+    },
+    "sourceCitation": "Đề CK 2019.1 Q29; Co so du lieu C1-2.pdf (Các kiểu liên kết ER); k-ch12-er-model",
+    "ambiguityCheck": "Các phương án nhiễu dùng con số tùy tiện 'n-2', '5-n' rất dễ phân biệt.",
+    "applicabilityConditions": "Áp dụng theo phân loại liên kết mô hình ER trong giáo trình CSDL HUST.",
+    "exceptions": "Ngoài liên kết nhị phân (1-1, 1-n, n-m) và đệ quy, thiết kế mở rộng còn có liên kết đa ngôi (bậc ≥ 3).",
+    "questionContentHash": "487ed3e67f892de3ee6f12087d9a09dca24a8ecc23a626faf2e5e6b2f6793665"
+  },
+  "real-ck-20222-q10": {
+    "reviewMethod": "substantiated_conceptual_review",
+    "independentOptionId": "opt-d",
+    "independentConclusion": "Theo tính chất đóng (closure property) của Đại số quan hệ, mọi phép toán ĐSQH nhận 1 hoặc nhiều quan hệ làm đầu vào nhưng kết quả trả về luôn là duy nhất 1 quan hệ. Do đó khẳng định kết quả là '1 hay nhiều quan hệ' (opt-d) là sai.",
+    "optionAnalysis": {
+      "opt-a": "ĐÚNG (nên không chọn): Phép một ngôi (σ, π) nhận 1 quan hệ, phép hai ngôi (∪, −, ×, ⋈, ÷) nhận 2 quan hệ nên đầu vào gồm 1 hay nhiều quan hệ.",
+      "opt-b": "ĐÚNG (nên không chọn): Tính chất đóng bảo đảm mọi biểu thức ĐSQH trả về đúng 1 quan hệ.",
+      "opt-c": "ĐÚNG (nên không chọn): Các toán tử σ, π, ∪, −, ×, ⋈ mô tả các thao tác đại số trên tập hợp bộ (quan hệ).",
+      "opt-d": "CHƯA CHÍNH XÁC (đáp án cần chọn): Kết quả biểu thức ĐSQH chỉ là 1 quan hệ, không phải nhiều quan hệ cùng lúc."
+    },
+    "sourceCitation": "Co so du lieu C3.pdf (Đại số quan hệ — tính đóng) & đề thật kỳ 20222 p002 Câu 10; k-ch3-ra-basics",
+    "ambiguityCheck": "Câu hỏi dùng dạng phủ định 'chưa chính xác' khớp duy nhất một phát biểu sai (opt-d); không phụ thuộc phương ngữ.",
+    "applicabilityConditions": "Áp dụng cho Đại số quan hệ chuẩn (Elmasri & Navathe / Codd relational algebra).",
+    "exceptions": "Không có ngoại lệ; kể cả khi đầu ra rỗng (0 bộ) vẫn là 1 quan hệ mang lược đồ xác định.",
+    "questionContentHash": "823bfd5c38c62d9e8b56856cc6c3db18410e5c5577c6079711748f6744d92536"
+  }
+}

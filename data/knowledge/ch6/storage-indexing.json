@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch6-storage-indexing",
+  "topicId": "k-ch6-storage-indexing",
+  "chapterId": "ch6",
+  "chapterTitle": "Chương 6: Bảo mật, Toàn vẹn, Giao dịch & Lưu trữ",
+  "sectionGroup": "Lưu trữ Vật lý & Chỉ mục",
+  "order": 6,
+  "examPriority": "core_exam",
+  "title": "Tổ chức Tệp Vật lý, Băm (Hash) & Chỉ mục (B+Tree)",
+  "summary": "Tệp Heap/Sequential/Hash (khối tràn), chỉ mục dày/thưa, gom cụm/không gom cụm và cây B+Tree.",
+  "keywords": [
+    "luu tru vat ly",
+    "bam",
+    "hash",
+    "chi muc",
+    "b+tree",
+    "dense",
+    "sparse"
+  ],
+  "learningObjectives": [
+    "So sánh tổ chức tệp Heap, Sequential và Hash (cách tính cụm $h(k) = k \\bmod M$ và xử lý khối tràn).",
+    "Phân biệt chỉ mục dày (`Dense` — mỗi bản ghi 1 mục) và chỉ mục thưa (`Sparse` — mỗi khối 1 mục).",
+    "Hiểu cấu trúc và ưu điểm tìm kiếm tuần tự/ngẫu nhiên của cây $B^+$ (mọi dữ liệu/con trỏ bản ghi nằm ở lá)."
+  ],
+  "prerequisites": [
+    "k-ch5-query-processing"
+  ],
+  "intuitiveExplanation": "Để tìm một bản ghi trong hàng triệu dòng mà không phải quét toàn bộ đĩa, DBMS tổ chức tệp theo khóa (tuần tự, băm) hoặc dựng **Chỉ mục (Index)** như cây $B^+$.",
+  "formalDefinition": {
+    "text": "- **Tệp băm tĩnh $M$ cụm**: bản ghi có khóa $k$ được đưa vào cụm $h(k) = k \\bmod M$. Nếu khối chính đầy, tạo thêm **khối tràn (overflow block)**.\n- **Dense vs Sparse Index**:\n  - *Dense*: mỗi giá trị khóa/bản ghi đều có 1 entry trong chỉ mục.\n  - *Sparse*: chỉ có 1 entry cho mỗi khối (block) của tệp dữ liệu đã sắp xếp.\n- **B+Tree bậc $m$**: cây cân bằng trong đó mỗi nút chứa tối đa $m$ con trỏ nhánh con (tương ứng tối đa $n = m - 1$ khóa). Nút trong khác gốc có tối thiểu $\\lceil m/2 \\rceil$ con trỏ con ($\\lceil m/2 \\rceil - 1$ khóa). Mọi con trỏ bản ghi dữ liệu nằm ở nút lá, và các nút lá nối danh sách liên kết để duyệt khoảng (`BETWEEN`) nhanh.",
+    "formulas": []
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch6-hash-bucket",
+      "title": "Ví dụ: Tính chỉ số cụm băm",
+      "origin": "custom_example",
+      "difficulty": "basic",
+      "problem": "Với hàm băm $h(k) = k \\bmod 5$, các khóa `13` và `23` được đặt vào cụm nào?",
+      "steps": [
+        "$h(13) = 13 \\bmod 5 = 3$.",
+        "$h(23) = 23 \\bmod 5 = 3$."
+      ],
+      "conclusion": "Cả hai khóa đều vào **cụm 3**.",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.88–92."
+    },
+    {
+      "id": "ex-ch6-bplus-io",
+      "title": "Ví dụ: Đếm số lần đọc khối đĩa (I/O) trên cây B+",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Một cây B+ có chiều cao $h = 3$ (gốc $\\to$ nút trong $\\to$ nút lá). Tìm 1 bản ghi theo khóa chính cần tối đa bao nhiêu lần đọc khối đĩa?",
+      "steps": [
+        "Đọc từ gốc xuống nút lá qua 3 tầng: tốn $3$ lần đọc khối đĩa.",
+        "Từ con trỏ tại nút lá, đọc khối dữ liệu chứa bản ghi: tốn thêm $1$ lần đọc khối đĩa."
+      ],
+      "conclusion": "Tổng cộng cần $3 + 1 = 4$ lần đọc khối đĩa.",
+      "verificationNote": "Đối chiếu 10_storage_index.pdf tr.22–28."
+    }
+  ],
+  "commonMistakes": [
+    "Nhầm lẫn cây $B$ (dữ liệu/con trỏ bản ghi nằm ở cả nút trong) với cây $B^+$ (con trỏ bản ghi chỉ nằm ở nút lá, nút lá liên kết nhau).",
+    "Quên cộng thêm 1 lần đọc khối dữ liệu (data block) sau khi đã tìm tới nút lá của chỉ mục không gom cụm (non-clustered index).",
+    "Nhầm lẫn giữa chỉ mục thưa (sparse index — chỉ trỏ tới mỗi khối) và chỉ mục dày (dense index — trỏ tới mọi bản ghi)."
+  ],
+  "quickRevision": {
+    "definition": "Hash: h(k) = k mod M + khối tràn; Sparse index chỉ dùng được khi tệp đã sắp xếp; B+Tree cân bằng và nối các lá.",
+    "formulas": [],
+    "algorithmSteps": [],
+    "keyTips": [
+      "Sparse index tốn ít bộ nhớ hơn Dense index.",
+      "B+Tree hỗ trợ tốt cả tìm kiếm chính xác (=) lẫn tìm theo khoảng (BETWEEN).",
+      "Phân biệt bậc $m$ (số con trỏ con tối đa) với số khóa tối đa $n = m - 1$ (hoặc $\\lceil m/2 \\rceil - 1$ khóa tối thiểu ở nút trong khác gốc)."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c56",
+      "title": "Co so du lieu C5-6.pdf",
+      "pages": [
+        82,
+        86,
+        88,
+        93,
+        96
+      ],
+      "contentType": "slide_course",
+      "note": "Mục 6.5 Tổ chức dữ liệu vật lý: Heap (tr.86), Hash (tr.88), Indexed Files (tr.93), B-tree (tr.96)."
+    },
+    {
+      "materialId": "slide-it3090-10",
+      "title": "10_storage_index.pdf",
+      "pages": [
+        15,
+        22,
+        24,
+        25
+      ],
+      "contentType": "slide_course",
+      "note": "Primary file organizations, B+Tree, Sparse vs Dense index, Clustered vs Non-Clustered."
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch5-query-processing",
+    "k-ch6-transactions-recovery"
+  ],
+  "relatedQuestionIds": [
+    "final-syn-num-05",
+    "final-syn-num-06"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C5-6.pdf tr.80–95 và 10_storage_index.pdf."
+  }
+}

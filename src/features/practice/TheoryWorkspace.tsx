@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  Bookmark,
   BookOpen,
   Check,
-  ChevronLeft,
-  ChevronRight,
-  Flag,
   RotateCcw,
 } from 'lucide-react';
 import type {
@@ -25,17 +21,20 @@ import {
   type DemoGradeResult,
 } from '@/lib/demoGrader';
 import { Button } from '@/components/ui/Button';
-import { Textarea } from '@/components/ui/FormControls';
+import { CollapsibleScratchpad } from '@/components/ui/CollapsibleScratchpad';
 import {
   FeedbackMessage,
   QuestionNavigation,
-  SourceLabel,
   StatusIndicator,
 } from '@/components/ui/FeedbackAndNav';
+import { OriginalSourcePanel } from '@/components/ui/OriginalSourcePanel';
 import { KatexFormula, MathText } from '@/components/ui/MathText';
 import { Dialog } from '@/components/ui/Overlay';
 import { ResizablePanels } from '@/components/ui/ResizablePanels';
 import { Tabs } from '@/components/ui/Tabs';
+import { AnswerPaneFrame, WorkspaceActionToolbar } from '@/components/ui/WorkspaceActionToolbar';
+import { RoadmapScopeBanner } from '@/components/ui/RoadmapScopeBanner';
+import type { RoadmapPracticeScope } from '@/lib/roadmapScope';
 import { ProgressiveHints } from './ProgressiveHints';
 import { KnowledgeDrawer } from './KnowledgeDrawer';
 import {
@@ -62,10 +61,13 @@ interface TheoryWorkspaceProps {
   onOpenFullLesson: (articleId: string) => void;
   onGradedAttempt?: (question: Chapter4Question, draft: QuestionDraft, result: DemoGradeResult) => void;
   examMode?: boolean;
+  examAccessMode?: 'strict_exam' | 'practice_with_source';
   flaggedQuestionIds?: string[];
   onToggleFlagQuestion?: (questionId: string) => void;
   filtersHeader?: ReactNode;
   onResetFilters?: () => void;
+  roadmapScope?: RoadmapPracticeScope | null;
+  onClearRoadmapScope?: () => void;
 }
 
 export const CH4_TYPE_LABELS: Record<Chapter4Question['type'], string> = {
@@ -151,10 +153,13 @@ export function TheoryWorkspace({
   onOpenFullLesson,
   onGradedAttempt,
   examMode = false,
+  examAccessMode = 'strict_exam',
   flaggedQuestionIds,
   onToggleFlagQuestion,
   filtersHeader,
   onResetFilters,
+  roadmapScope,
+  onClearRoadmapScope,
 }: TheoryWorkspaceProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [chaseExpanded, setChaseExpanded] = useState(false);
@@ -199,6 +204,13 @@ export function TheoryWorkspace({
     return (
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, width: '100%' }}>
         {!examMode && filtersHeader}
+        {!examMode && roadmapScope && (
+          <RoadmapScopeBanner
+            scope={roadmapScope}
+            filteredCount={questions.length}
+            onClear={() => onClearRoadmapScope?.()}
+          />
+        )}
         <div className="page-container" style={{ maxWidth: 680 }}>
           <div className="section-block" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
             <h2>Không tìm thấy câu hỏi phù hợp</h2>
@@ -436,12 +448,20 @@ export function TheoryWorkspace({
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
           <StatusIndicator tone="neutral" label={`Câu ${activeIndex + 1}/${questions.length}`} dot={false} />
-          <SourceLabel source={question.source} />
-          <StatusIndicator tone="info" label={CH4_TYPE_LABELS[question.type]} dot={false} />
-          <StatusIndicator tone={diffMeta.tone} label={diffMeta.label} dot={false} />
-          {question.officialPoints != null && (
-            <StatusIndicator tone="neutral" label={`${question.officialPoints} điểm`} dot={false} />
-          )}
+          <OriginalSourcePanel
+            key={question.id}
+            source={question.source}
+            discrepancyNote={question.discrepancyNote}
+            alternateMaterialIds={question.alternateMaterialIds}
+            relatedKnowledgeIds={question.relatedKnowledgeIds}
+            mode={
+              examMode
+                ? examAccessMode === 'practice_with_source'
+                  ? 'mock_exam_practice_source'
+                  : 'mock_exam_active'
+                : 'practice'
+            }
+          />
         </div>
         {!examMode && (
           <Button
@@ -456,7 +476,13 @@ export function TheoryWorkspace({
       </div>
 
       <div>
-        <h2 className="practice-question-title">{question.title}</h2>
+        <h2 className="practice-question-title">
+          <MathText text={question.title} inline />
+        </h2>
+        <p className="practice-meta-inline">
+          {CH4_TYPE_LABELS[question.type]} · {diffMeta.label}
+          {question.officialPoints != null ? ` · ${question.officialPoints} điểm` : ''}
+        </p>
       </div>
 
       <MathText text={question.prompt} />
@@ -475,7 +501,7 @@ export function TheoryWorkspace({
               <div className="math-block-wrap">
                 <KatexFormula
                   latex={question.sets
-                    .map((s) => `${s.label} = (${s.attributes.join('')})^+`)
+                    .map((s) => `${s.label.replace(/^([A-Za-z]+)_?(\d+)$/, '$1_{$2}')} = (${s.attributes.join('')})^+`)
                     .join(',\\; ')}
                 />
               </div>
@@ -527,21 +553,13 @@ export function TheoryWorkspace({
   );
 
   const rightPane = (
-    <section className="workspace-right-wrap" aria-label="Khu vực làm bài">
-      <div ref={rightBodyRef} className="workspace-right-body">
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '0.5rem',
-            flexWrap: 'wrap',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
-              Không gian trả lời
-            </span>
+    <AnswerPaneFrame
+      scrollRef={rightBodyRef}
+      ariaLabel="Khu vực làm bài"
+      toolbar={
+        <WorkspaceActionToolbar
+          title="Không gian trả lời"
+          statusBadge={
             <StatusIndicator
               tone={isPureManual || isPartialFinal ? 'warning' : 'info'}
               label={
@@ -555,32 +573,56 @@ export function TheoryWorkspace({
               }
               dot={false}
             />
-          </div>
-
-          {examMode ? (
-            onToggleFlagQuestion && (
-              <Button
-                variant={isFlaggedInExam ? 'primary' : 'secondary'}
-                size="sm"
-                onClick={() => onToggleFlagQuestion(question.id)}
-                aria-pressed={Boolean(isFlaggedInExam)}
-              >
-                <Flag size={14} />
-                <span>{isFlaggedInExam ? 'Đã đánh dấu xem lại' : 'Đánh dấu xem lại'}</span>
-              </Button>
-            )
-          ) : (
-            <Button
-              variant={draft.bookmarked ? 'primary' : 'secondary'}
-              size="sm"
-              onClick={() => patchDraft({ bookmarked: !draft.bookmarked })}
-              aria-pressed={draft.bookmarked}
-            >
-              <Bookmark size={14} />
-              <span>{draft.bookmarked ? 'Đã đánh dấu ôn lại' : 'Đánh dấu ôn lại'}</span>
-            </Button>
-          )}
-        </div>
+          }
+          currentIndex={activeIndex}
+          totalCount={questions.length}
+          onPrev={() => {
+            if (activeIndex > 0) onSelectQuestion(questions[activeIndex - 1].id);
+          }}
+          onNext={() => {
+            if (activeIndex < questions.length - 1) onSelectQuestion(questions[activeIndex + 1].id);
+          }}
+          prevLabel="Câu trước"
+          nextLabel="Câu sau"
+          toggle={
+            examMode
+              ? onToggleFlagQuestion
+                ? {
+                    variant: 'flag',
+                    active: Boolean(isFlaggedInExam),
+                    label: 'Đánh dấu xem lại',
+                    activeLabel: 'Đã đánh dấu xem lại',
+                    onToggle: () => onToggleFlagQuestion(question.id),
+                  }
+                : undefined
+              : {
+                  variant: 'bookmark',
+                  active: Boolean(draft.bookmarked),
+                  label: 'Đánh dấu ôn lại',
+                  activeLabel: 'Đã đánh dấu ôn lại',
+                  onToggle: () =>
+                    patchDraft({ bookmarked: !draft.bookmarked, bookmarkedUpdatedAt: Date.now() }),
+                }
+          }
+          saveIndicator={
+            examMode ? (
+              <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                Đã lưu tự động
+              </span>
+            ) : undefined
+          }
+          primaryAction={
+            examMode
+              ? undefined
+              : {
+                  label: 'Kiểm tra',
+                  onClick: handleCheckAnswer,
+                  icon: <Check size={14} />,
+                }
+          }
+        />
+      }
+    >
 
         {question.type === 'attribute_closure' && (
           <AttributeClosureInput
@@ -811,14 +853,12 @@ export function TheoryWorkspace({
           question.type === 'worked_solution' &&
           question.rubric.some((r) => r.autoCheckType === 'minimal_cover')
         ) && (
-          <Textarea
+          <CollapsibleScratchpad
             id={`scratch-${question.id}`}
             label="Vùng nháp (tự động lưu theo từng câu)"
-            mono
-            rows={3}
             placeholder="Ghi các bước tính trung gian, tập TN/TĐ/TG hoặc thứ tự áp dụng phụ thuộc hàm..."
             value={draft.scratchpad}
-            onChange={(e) => patchDraft({ scratchpad: e.target.value })}
+            onChange={(val) => patchDraft({ scratchpad: val })}
           />
         )}
 
@@ -833,7 +873,7 @@ export function TheoryWorkspace({
             }
           >
             <div>
-              {draft.lastCheckMessage}
+              <MathText text={draft.lastCheckMessage} />
               {draft.selfAssessmentStatus && (
                 <div style={{ marginTop: 4, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                   Kết quả tự đánh giá:{' '}
@@ -853,47 +893,19 @@ export function TheoryWorkspace({
             đã hết hiệu lực. Bấm <strong>Kiểm tra</strong> để chấm đáp án hiện tại.
           </FeedbackMessage>
         )}
-      </div>
-
-      <div className="workspace-sticky-actions">
-        <div style={{ display: 'flex', gap: '0.45rem' }}>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={activeIndex === 0}
-            onClick={() => onSelectQuestion(questions[activeIndex - 1].id)}
-          >
-            <ChevronLeft size={15} />
-            <span>Câu trước</span>
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={activeIndex === questions.length - 1}
-            onClick={() => onSelectQuestion(questions[activeIndex + 1].id)}
-          >
-            <span>Câu sau</span>
-            <ChevronRight size={15} />
-          </Button>
-        </div>
-
-        {examMode ? (
-          <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-            Đã lưu tự động vào bài thi
-          </span>
-        ) : (
-          <Button variant="primary" onClick={handleCheckAnswer}>
-            <Check size={15} />
-            <span>Kiểm tra</span>
-          </Button>
-        )}
-      </div>
-    </section>
+    </AnswerPaneFrame>
   );
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, width: '100%' }}>
       {!examMode && filtersHeader}
+      {!examMode && roadmapScope && (
+        <RoadmapScopeBanner
+          scope={roadmapScope}
+          filteredCount={questions.length}
+          onClear={() => onClearRoadmapScope?.()}
+        />
+      )}
       <div
         ref={workspaceStackRef}
         className="workspace-mobile-stack"
@@ -934,6 +946,7 @@ export function TheoryWorkspace({
                 left={leftPane}
                 right={rightPane}
                 initialLeftPercent={45}
+                storageKey="split.theory"
                 leftPaneRef={leftPaneRef}
               />
             </div>

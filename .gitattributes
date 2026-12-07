@@ -1,0 +1,36 @@
+# Deterministic cross-platform checkout — preserve exact byte checksums across Windows/macOS/Linux
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.svg text eol=lf
+*.sh text eol=lf
+*.command text eol=lf
+*.cmd text eol=lf
+*.ps1 text eol=lf
+*.cs text eol=lf
+*.env text eol=lf
+*.example text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mts text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.sql text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+# Binary assets — never perform text/EOL conversion
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.ico binary
+*.icns binary

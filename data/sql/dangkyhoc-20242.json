@@ -1,0 +1,1112 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-a1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Phần A",
+    "points": 1,
+    "title": "A.1 — Tạo cấu trúc 4 bảng DangKyHoc & Sơ đồ quan hệ",
+    "prompt": "Tạo lập cơ sở dữ liệu `DangKyHoc_<MSSV>` gồm 4 bảng:\n- `HOCPHAN(MAHP, TENHP, LOAIHP, SOTINCHI)` — PK: `MAHP`\n- `LOPHOCPHAN(MALHP, MAHP, HOCKY, NAMHOC)` — PK: `MALHP`, FK: `MAHP`\n- `SINHVIEN(MASV, TENSV, EMAIL, SDT, NGAYSINH)` — PK: `MASV`\n- `DANGKY(MASV, MALHP)` — PK: `(MASV, MALHP)`, FK: `MASV`, `MALHP`\n\nĐưa ra sơ đồ quan hệ (Diagrams) giữa các bảng.",
+    "datasetId": "dangkyhoc-empty",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE HOCPHAN (\n  MAHP VARCHAR(10) PRIMARY KEY,\n  TENHP VARCHAR(100) NOT NULL,\n  LOAIHP VARCHAR(30) NOT NULL,\n  SOTINCHI INT NOT NULL\n);\n\nCREATE TABLE LOPHOCPHAN (\n  MALHP VARCHAR(10) PRIMARY KEY,\n  MAHP VARCHAR(10) NOT NULL,\n  HOCKY INT NOT NULL,\n  NAMHOC VARCHAR(20) NOT NULL,\n  CONSTRAINT fk_lhp_hp FOREIGN KEY (MAHP) REFERENCES HOCPHAN(MAHP)\n);\n\nCREATE TABLE SINHVIEN (\n  MASV VARCHAR(10) PRIMARY KEY,\n  TENSV VARCHAR(100) NOT NULL,\n  EMAIL VARCHAR(120),\n  SDT VARCHAR(15),\n  NGAYSINH DATE\n);\n\nCREATE TABLE DANGKY (\n  MASV VARCHAR(10),\n  MALHP VARCHAR(10),\n  PRIMARY KEY (MASV, MALHP),\n  CONSTRAINT fk_dk_sv FOREIGN KEY (MASV) REFERENCES SINHVIEN(MASV),\n  CONSTRAINT fk_dk_lhp FOREIGN KEY (MALHP) REFERENCES LOPHOCPHAN(MALHP)\n);",
+    "testCaseIds": [
+      "tc-dangkyhoc-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-a1-r1",
+        "criterion": "Tạo đủ 4 bảng HOCPHAN, LOPHOCPHAN, SINHVIEN, DANGKY."
+      },
+      {
+        "id": "dkh-20242-a1-r2",
+        "criterion": "Khai báo đúng khóa chính kép (MASV, MALHP) trên DANGKY và 3 khóa ngoại tường minh."
+      },
+      {
+        "id": "dkh-20242-a1-r3",
+        "criterion": "Tạo và kiểm tra EER Diagram khi đi thi."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "A.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng DDL `CREATE TABLE`: tạo `HOCPHAN`, `SINHVIEN` trước, rồi `LOPHOCPHAN`, cuối cùng là `DANGKY`.",
+      "level2": "Bảng `DANGKY` có khóa chính kép `(MASV, MALHP)` và 2 khóa ngoại trỏ tới `SINHVIEN` và `LOPHOCPHAN`.",
+      "solution": "Tạo 4 bảng theo thứ tự phụ thuộc FK, dùng `FOREIGN KEY (...) REFERENCES ...` tường minh."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo cấu trúc CSDL `DangKyHoc`: chú ý phân biệt `MAHP` (học phần) và `MALHP` (lớp học phần). `DANGKY` là bảng nối nhiều-nhiều giữa `SINHVIEN` và `LOPHOCPHAN`.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `HOCPHAN` (PK: `MAHP`) và `SINHVIEN` (PK: `MASV`).",
+        "Tạo `LOPHOCPHAN` (PK: `MALHP`, FK: `MAHP -> HOCPHAN.MAHP`).",
+        "Tạo `DANGKY` (PK: `(MASV, MALHP)`, FK: `MASV`, `MALHP`)."
+      ],
+      "commonMistakes": [
+        "Nhầm FK trong `DANGKY` trỏ tới `MAHP` thay vì `MALHP`.",
+        "Tạo `DANGKY` trước `LOPHOCPHAN` gây lỗi khóa ngoại."
+      ],
+      "lookupKeywords": [
+        "create-table",
+        "primary-key",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "HOCPHAN",
+          "pk": [
+            "MAHP"
+          ],
+          "columns": [
+            {
+              "name": "MAHP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENHP",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "LOAIHP",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "SOTINCHI",
+              "compatTypes": [
+                "int",
+                "integer",
+                "smallint",
+                "tinyint",
+                "mediumint",
+                "bigint"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LOPHOCPHAN",
+          "pk": [
+            "MALHP"
+          ],
+          "columns": [
+            {
+              "name": "MALHP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MAHP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "HOCKY",
+              "compatTypes": [
+                "int",
+                "integer",
+                "smallint",
+                "tinyint",
+                "mediumint"
+              ]
+            },
+            {
+              "name": "NAMHOC",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MAHP",
+              "refTable": "HOCPHAN",
+              "refColumn": "MAHP"
+            }
+          ]
+        },
+        {
+          "name": "SINHVIEN",
+          "pk": [
+            "MASV"
+          ],
+          "columns": [
+            {
+              "name": "MASV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENSV",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "EMAIL",
+              "compatTypes": [
+                "varchar",
+                "char",
+                "text",
+                "tinytext"
+              ]
+            },
+            {
+              "name": "SDT",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NGAYSINH",
+              "compatTypes": [
+                "date",
+                "datetime",
+                "timestamp"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DANGKY",
+          "pk": [
+            "MASV",
+            "MALHP"
+          ],
+          "columns": [
+            {
+              "name": "MASV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MALHP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MASV",
+              "refTable": "SINHVIEN",
+              "refColumn": "MASV"
+            },
+            {
+              "column": "MALHP",
+              "refTable": "LOPHOCPHAN",
+              "refColumn": "MALHP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-a2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into",
+      "foreign-key"
+    ],
+    "section": "Phần A",
+    "points": 1,
+    "title": "A.2 — Nhập dữ liệu mẫu (mỗi bảng ít nhất 1 bản ghi)",
+    "prompt": "Nhập dữ liệu vào 4 bảng (`HOCPHAN`, `LOPHOCPHAN`, `SINHVIEN`, `DANGKY`), mỗi bảng **ít nhất 1 bản ghi** hợp lệ.",
+    "datasetId": "dangkyhoc-schema-only",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO HOCPHAN (MAHP, TENHP, LOAIHP, SOTINCHI) VALUES\n  ('HP001', 'Đại số', 'Đại cương', 3);\n\nINSERT INTO LOPHOCPHAN (MALHP, MAHP, HOCKY, NAMHOC) VALUES\n  ('23110', 'HP001', 1, '2023-2024');\n\nINSERT INTO SINHVIEN (MASV, TENSV, EMAIL, SDT, NGAYSINH) VALUES\n  ('SV001', 'Nguyễn Văn Nam', 'nvn@gmail.com', '0901123456', '2001-03-15');\n\nINSERT INTO DANGKY (MASV, MALHP) VALUES\n  ('SV001', '23110');",
+    "testCaseIds": [
+      "tc-dangkyhoc-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-a2-r1",
+        "criterion": "Chèn dữ liệu theo đúng thứ tự: HOCPHAN, SINHVIEN -> LOPHOCPHAN -> DANGKY."
+      },
+      {
+        "id": "dkh-20242-a2-r2",
+        "criterion": "Mỗi bảng có ít nhất 1 bản ghi hợp lệ."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "A.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `INSERT INTO` cho cả 4 bảng theo thứ tự khóa ngoại.",
+      "level2": "`LOPHOCPHAN` cần `MAHP` đã có trong `HOCPHAN`; `DANGKY` cần `MASV` và `MALHP` đã có.",
+      "solution": "Chèn 1 dòng mẫu hợp lệ cho mỗi bảng `HOCPHAN`, `LOPHOCPHAN`, `SINHVIEN`, `DANGKY`."
+    },
+    "openBookGuide": {
+      "patternSummary": "DML `INSERT INTO`: nhập bảng cha trước, bảng con sau, mỗi bảng tối thiểu 1 bản ghi.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn dữ liệu vào `HOCPHAN` và `SINHVIEN`.",
+        "Chèn vào `LOPHOCPHAN` tham chiếu `MAHP`.",
+        "Chèn vào `DANGKY` tham chiếu `MASV` và `MALHP`."
+      ],
+      "commonMistakes": [
+        "Chèn `DANGKY` trước `LOPHOCPHAN` hoặc `SINHVIEN`."
+      ],
+      "lookupKeywords": [
+        "insert-into",
+        "foreign-key"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "HOCPHAN",
+          "pk": [
+            "MAHP"
+          ]
+        },
+        {
+          "name": "LOPHOCPHAN",
+          "pk": [
+            "MALHP"
+          ],
+          "fks": [
+            {
+              "column": "MAHP",
+              "refTable": "HOCPHAN",
+              "refColumn": "MAHP"
+            }
+          ]
+        },
+        {
+          "name": "SINHVIEN",
+          "pk": [
+            "MASV"
+          ]
+        },
+        {
+          "name": "DANGKY",
+          "pk": [
+            "MASV",
+            "MALHP"
+          ],
+          "fks": [
+            {
+              "column": "MASV",
+              "refTable": "SINHVIEN",
+              "refColumn": "MASV"
+            },
+            {
+              "column": "MALHP",
+              "refTable": "LOPHOCPHAN",
+              "refColumn": "MALHP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "alter-table"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "B.1 — Ràng buộc CHECK loại học phần (LOAIHP)",
+    "prompt": "Thêm ràng buộc cho bảng `HOCPHAN` để đảm bảo `LOAIHP` chỉ có thể là: `'Đại cương'`, `'Cơ sở'`, `'Chuyên ngành'`, `'Tự chọn'`.",
+    "datasetId": "dangkyhoc-seeded-no-check",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE HOCPHAN\nADD CONSTRAINT chk_hocphan_loaihp\nCHECK (LOAIHP IN ('Đại cương', 'Cơ sở', 'Chuyên ngành', 'Tự chọn'));",
+    "testCaseIds": [
+      "tc-dangkyhoc-seeded-no-check"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-b1-r1",
+        "criterion": "Dùng ALTER TABLE HOCPHAN ADD CONSTRAINT ... CHECK (LOAIHP IN (...))."
+      },
+      {
+        "id": "dkh-20242-b1-r2",
+        "criterion": "Đủ 4 giá trị tiếng Việt có dấu chính xác: 'Đại cương', 'Cơ sở', 'Chuyên ngành', 'Tự chọn'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng DDL `ALTER TABLE ... ADD CONSTRAINT ... CHECK`.",
+      "level2": "Dùng toán tử `IN ('Đại cương', 'Cơ sở', 'Chuyên ngành', 'Tự chọn')`.",
+      "solution": "ALTER TABLE HOCPHAN ADD CONSTRAINT chk_hocphan_loaihp CHECK (LOAIHP IN ('Đại cương', 'Cơ sở', 'Chuyên ngành', 'Tự chọn'));"
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc miền giá trị rời rạc trên cột `LOAIHP`: dùng `ALTER TABLE ... ADD CONSTRAINT ... CHECK (LOAIHP IN (...))`.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Dùng `ALTER TABLE HOCPHAN ADD CONSTRAINT chk_hocphan_loaihp`.",
+        "Viết `CHECK (LOAIHP IN ('Đại cương', 'Cơ sở', 'Chuyên ngành', 'Tự chọn'))`."
+      ],
+      "commonMistakes": [
+        "Gõ sai dấu tiếng Việt (ví dụ `'Chuyên nghành'`) làm câu lệnh hợp lệ bị từ chối."
+      ],
+      "lookupKeywords": [
+        "check-constraint",
+        "alter-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "HOCPHAN",
+      "requiredRowCounts": {
+        "HOCPHAN": 8,
+        "LOPHOCPHAN": 6,
+        "SINHVIEN": 9,
+        "DANGKY": 8
+      },
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Chấp nhận LOAIHP = 'Cơ sở'",
+          "sql": "INSERT INTO HOCPHAN (MAHP, TENHP, LOAIHP, SOTINCHI) VALUES ('HP901', 'Test Cơ sở', 'Cơ sở', 3);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Từ chối LOAIHP không hợp lệ ('Bắt buộc')",
+          "sql": "INSERT INTO HOCPHAN (MAHP, TENHP, LOAIHP, SOTINCHI) VALUES ('HP902', 'Test Sai', 'Bắt buộc', 3);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "left-join",
+      "group-by",
+      "count-distinct"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "B.2 — Thống kê số sinh viên đăng ký từng học phần năm 2023-2024",
+    "prompt": "Thống kê số sinh viên đăng ký (`MAHP`, `TENHP`, `LOAIHP`, `SOTINCHI`, `SoSVDangKy`) của từng học phần trong năm `'2023-2024'`.",
+    "datasetId": "dangkyhoc-full",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT hp.MAHP, hp.TENHP, hp.LOAIHP, hp.SOTINCHI,\n       COUNT(DISTINCT dk.MASV) AS SoSVDangKy\nFROM HOCPHAN hp\nLEFT JOIN LOPHOCPHAN lhp\n  ON hp.MAHP = lhp.MAHP AND lhp.NAMHOC = '2023-2024'\nLEFT JOIN DANGKY dk\n  ON lhp.MALHP = dk.MALHP\nGROUP BY hp.MAHP, hp.TENHP, hp.LOAIHP, hp.SOTINCHI;",
+    "testCaseIds": [
+      "tc-dangkyhoc-full",
+      "tc-dangkyhoc-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-b2-r1",
+        "criterion": "Dùng LEFT JOIN và đặt điều kiện lhp.NAMHOC = '2023-2024' trong mệnh đề ON để giữ cả học phần có 0 sinh viên đăng ký."
+      },
+      {
+        "id": "dkh-20242-b2-r2",
+        "criterion": "Dùng COUNT(DISTINCT dk.MASV) để không đếm trùng nếu sinh viên đăng ký nhiều lớp của cùng học phần."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `LEFT JOIN + GROUP BY` thống kê cả giá trị 0 cho từng học phần.",
+      "level2": "Đặt `lhp.NAMHOC = '2023-2024'` ở `LEFT JOIN ... ON`, KHÔNG đặt ở `WHERE` (sẽ làm mất học phần chưa mở lớp).",
+      "solution": "LEFT JOIN `LOPHOCPHAN` (kèm `NAMHOC = '2023-2024'`) rồi LEFT JOIN `DANGKY`, đếm `COUNT(DISTINCT dk.MASV)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê số sinh viên của **từng học phần** trong năm `2023-2024`. Cần `LEFT JOIN` để giữ học phần có 0 SV, đặt lọc năm học trong `ON`, và dùng `COUNT(DISTINCT dk.MASV)` tránh đếm trùng qua nhiều `MALHP`.",
+      "patternIds": [
+        "left-join-null",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Bắt đầu từ `HOCPHAN hp`.",
+        "`LEFT JOIN LOPHOCPHAN lhp ON hp.MAHP = lhp.MAHP AND lhp.NAMHOC = '2023-2024'`.",
+        "`LEFT JOIN DANGKY dk ON lhp.MALHP = dk.MALHP`.",
+        "`GROUP BY hp.MAHP, hp.TENHP, hp.LOAIHP, hp.SOTINCHI` và đếm `COUNT(DISTINCT dk.MASV)`."
+      ],
+      "commonMistakes": [
+        "Dùng `INNER JOIN` hoặc đặt `WHERE lhp.NAMHOC = '2023-2024'` làm mất 6 học phần chưa có lớp năm 2023-2024.",
+        "Dùng `COUNT(*)` khiến học phần 0 SV bị đếm thành 1!"
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "group-by",
+        "count-distinct"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having",
+      "inner-join"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "B.3 — Sinh viên có tổng số tín chỉ đăng ký > 24 (HK2 2023-2024)",
+    "prompt": "Đưa ra danh sách các sinh viên (`MASV`, `TENSV`, `EMAIL`, `SDT`, `NGAYSINH`, `SoTinChiDangKy`) có tổng số tín chỉ đăng ký `> 24` trong học kỳ `2` năm học `'2023-2024'`.",
+    "datasetId": "dangkyhoc-full",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT sv.MASV, sv.TENSV, sv.EMAIL, sv.SDT, sv.NGAYSINH,\n       SUM(hp.SOTINCHI) AS SoTinChiDangKy\nFROM SINHVIEN sv\nJOIN DANGKY dk ON sv.MASV = dk.MASV\nJOIN LOPHOCPHAN lhp ON dk.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nWHERE lhp.HOCKY = 2\n  AND lhp.NAMHOC = '2023-2024'\nGROUP BY sv.MASV, sv.TENSV, sv.EMAIL, sv.SDT, sv.NGAYSINH\nHAVING SUM(hp.SOTINCHI) > 24;",
+    "testCaseIds": [
+      "tc-dangkyhoc-full",
+      "tc-dangkyhoc-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-b3-r1",
+        "criterion": "Lọc HOCKY = 2 AND NAMHOC = '2023-2024' ở WHERE."
+      },
+      {
+        "id": "dkh-20242-b3-r2",
+        "criterion": "GROUP BY theo sinh viên và HAVING SUM(hp.SOTINCHI) > 24."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `JOIN + GROUP BY + HAVING SUM(...) > 24`.",
+      "level2": "Nối `SINHVIEN -> DANGKY -> LOPHOCPHAN -> HOCPHAN` để lấy `SOTINCHI`.",
+      "solution": "Lọc `HOCKY = 2 AND NAMHOC = '2023-2024'` ở `WHERE`, `HAVING SUM(hp.SOTINCHI) > 24`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tính tổng tín chỉ của từng sinh viên trong học kỳ `2` năm `2023-2024` và lọc `> 24`. Lưu ý cần nối qua `LOPHOCPHAN` để lấy `MAHP` rồi sang `HOCPHAN` để lấy `SOTINCHI`.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Nối `SINHVIEN -> DANGKY -> LOPHOCPHAN -> HOCPHAN`.",
+        "Lọc `lhp.HOCKY = 2 AND lhp.NAMHOC = '2023-2024'` ở `WHERE`.",
+        "Nhóm theo `sv.MASV, sv.TENSV, sv.EMAIL, sv.SDT, sv.NGAYSINH`.",
+        "Lọc `HAVING SUM(hp.SOTINCHI) > 24`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(*)` thay vì `SUM(hp.SOTINCHI)`.",
+        "Đưa `SUM(hp.SOTINCHI) > 24` vào `WHERE` thay vì `HAVING`."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having",
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "relational-division",
+      "count-distinct",
+      "having"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "B.4 — Sinh viên đã đăng ký tất cả học phần Đại cương (Phép chia SQL)",
+    "prompt": "Đưa ra danh sách các sinh viên (`MASV`, `TENSV`, `EMAIL`, `SDT`, `NGAYSINH`) đã đăng ký **tất cả** các học phần có `LOAIHP` `'Đại cương'`.",
+    "datasetId": "dangkyhoc-full",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT sv.MASV, sv.TENSV, sv.EMAIL, sv.SDT, sv.NGAYSINH\nFROM SINHVIEN sv\nJOIN DANGKY dk ON sv.MASV = dk.MASV\nJOIN LOPHOCPHAN lhp ON dk.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nWHERE hp.LOAIHP = 'Đại cương'\nGROUP BY sv.MASV, sv.TENSV, sv.EMAIL, sv.SDT, sv.NGAYSINH\nHAVING COUNT(DISTINCT hp.MAHP) = (\n  SELECT COUNT(*)\n  FROM HOCPHAN\n  WHERE LOAIHP = 'Đại cương'\n);",
+    "testCaseIds": [
+      "tc-dangkyhoc-full",
+      "tc-dangkyhoc-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-b4-r1",
+        "criterion": "Nhận diện đây là phép chia SQL ('tất cả các học phần Đại cương')."
+      },
+      {
+        "id": "dkh-20242-b4-r2",
+        "criterion": "Bắt buộc dùng COUNT(DISTINCT hp.MAHP) để sinh viên học 1 môn Đại cương ở 2 lớp khác nhau không bị đếm thành 2."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `Phép chia SQL` (Relational Division): dấu hiệu 'đăng ký tất cả ...'.",
+      "level2": "Đếm số học phần Đại cương khác nhau mà SV đã đăng ký `COUNT(DISTINCT hp.MAHP)` và so sánh bằng tổng số học phần Đại cương trong `HOCPHAN`.",
+      "solution": "JOIN 4 bảng, `WHERE hp.LOAIHP = 'Đại cương'`, `GROUP BY` sinh viên, `HAVING COUNT(DISTINCT hp.MAHP) = (SELECT COUNT(*) FROM HOCPHAN WHERE LOAIHP = 'Đại cương')`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm sinh viên đăng ký **tất cả** học phần `'Đại cương'` — **Phép chia SQL**. Điểm bẫy: 1 sinh viên có thể đăng ký 2 `MALHP` của cùng 1 `MAHP`, nên PHẢI dùng `COUNT(DISTINCT hp.MAHP)`!",
+      "patternIds": [
+        "relational-division",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Nối `SINHVIEN -> DANGKY -> LOPHOCPHAN -> HOCPHAN`.",
+        "Lọc `hp.LOAIHP = 'Đại cương'`.",
+        "Nhóm theo `sv.MASV, sv.TENSV, sv.EMAIL, sv.SDT, sv.NGAYSINH`.",
+        "So sánh `HAVING COUNT(DISTINCT hp.MAHP) = (SELECT COUNT(*) FROM HOCPHAN WHERE LOAIHP = 'Đại cương')`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(*)` hoặc `COUNT(dk.MALHP)` thay vì `COUNT(DISTINCT hp.MAHP)`: nếu SV đăng ký 2 lớp của `HP001`, sẽ bị đếm thành 2 môn!",
+        "Quên điều kiện `WHERE LOAIHP = 'Đại cương'` trong truy vấn con đếm mẫu số."
+      ],
+      "lookupKeywords": [
+        "relational-division",
+        "count-distinct",
+        "having"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "having",
+      "count-distinct"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "B.5 — Sinh viên đăng ký cùng một học phần ở >= 2 học kỳ",
+    "prompt": "Đưa ra danh sách sinh viên (`MASV`, `TENSV`, `EMAIL`, `SDT`, `NGAYSINH`, `MAHP`, `TENHP`) đã đăng ký cùng một học phần (`MAHP`) ở `2` học kỳ trở lên.",
+    "datasetId": "dangkyhoc-full",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT sv.MASV, sv.TENSV, sv.EMAIL, sv.SDT, sv.NGAYSINH, hp.MAHP, hp.TENHP\nFROM SINHVIEN sv\nJOIN DANGKY dk ON sv.MASV = dk.MASV\nJOIN LOPHOCPHAN lhp ON dk.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nGROUP BY sv.MASV, sv.TENSV, sv.EMAIL, sv.SDT, sv.NGAYSINH, hp.MAHP, hp.TENHP\nHAVING COUNT(DISTINCT CONCAT(lhp.NAMHOC, '-', lhp.HOCKY)) >= 2;",
+    "testCaseIds": [
+      "tc-dangkyhoc-full",
+      "tc-dangkyhoc-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-b5-r1",
+        "criterion": "Nhóm theo cặp (sinh viên, học phần) vì đề yêu cầu trả về cả thông tin SV lẫn MAHP, TENHP."
+      },
+      {
+        "id": "dkh-20242-b5-r2",
+        "criterion": "Đếm số học kỳ khác nhau bằng COUNT(DISTINCT CONCAT(lhp.NAMHOC, '-', lhp.HOCKY)) >= 2."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.5",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `GROUP BY` theo cặp `(MASV, MAHP)` và lọc `HAVING COUNT(DISTINCT học kỳ) >= 2`.",
+      "level2": "Kết hợp `NAMHOC` và `HOCKY` (ví dụ `CONCAT(lhp.NAMHOC, '-', lhp.HOCKY)`) để phân biệt HK1 2023-2024 với HK1 2024-2025.",
+      "solution": "GROUP BY sinh viên và `hp.MAHP, hp.TENHP`, `HAVING COUNT(DISTINCT CONCAT(lhp.NAMHOC, '-', lhp.HOCKY)) >= 2`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm cặp **(sinh viên, học phần)** xuất hiện ở từ 2 học kỳ trở lên. Nhóm theo cả `MASV` và `MAHP`, rồi đếm số cặp `(NAMHOC, HOCKY)` phân biệt.",
+      "patternIds": [
+        "group-by-having",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Nối `SINHVIEN -> DANGKY -> LOPHOCPHAN -> HOCPHAN`.",
+        "Nhóm theo `sv.MASV, sv.TENSV, sv.EMAIL, sv.SDT, sv.NGAYSINH, hp.MAHP, hp.TENHP`.",
+        "Lọc `HAVING COUNT(DISTINCT CONCAT(lhp.NAMHOC, '-', lhp.HOCKY)) >= 2`."
+      ],
+      "commonMistakes": [
+        "Chỉ dùng `COUNT(DISTINCT lhp.HOCKY) >= 2`: nếu SV học HK1 2023-2024 và HK1 2024-2025 sẽ bị đếm thành 1!",
+        "Chỉ dùng `COUNT(*) >= 2`: nếu SV đăng ký 2 lớp cùng học kỳ sẽ bị đếm nhầm thành 2 học kỳ."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "having",
+        "count-distinct"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "not-exists",
+      "subquery"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "B.6 — Học phần không mở lớp trong năm học 2023-2024",
+    "prompt": "Liệt kê các học phần (`MAHP`, `TENHP`, `LOAIHP`, `SOTINCHI`) không được mở lớp nào trong năm học `'2023-2024'`.",
+    "datasetId": "dangkyhoc-full",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT hp.MAHP, hp.TENHP, hp.LOAIHP, hp.SOTINCHI\nFROM HOCPHAN hp\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM LOPHOCPHAN lhp\n  WHERE lhp.MAHP = hp.MAHP\n    AND lhp.NAMHOC = '2023-2024'\n);",
+    "testCaseIds": [
+      "tc-dangkyhoc-full",
+      "tc-dangkyhoc-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-b6-r1",
+        "criterion": "Bao gồm cả học phần chưa từng mở lớp nào lẫn học phần chỉ mở ở năm học khác (2024-2025)."
+      },
+      {
+        "id": "dkh-20242-b6-r2",
+        "criterion": "Dùng NOT EXISTS với điều kiện lhp.MAHP = hp.MAHP AND lhp.NAMHOC = '2023-2024'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.6",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `truy vấn phủ định` (`NOT EXISTS`).",
+      "level2": "Kiểm tra không tồn tại dòng nào trong `LOPHOCPHAN` của `hp.MAHP` có `NAMHOC = '2023-2024'`.",
+      "solution": "SELECT từ `HOCPHAN hp WHERE NOT EXISTS (SELECT 1 FROM LOPHOCPHAN lhp WHERE lhp.MAHP = hp.MAHP AND lhp.NAMHOC = '2023-2024')`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm học phần **không mở lớp** trong năm `2023-2024` (`NOT EXISTS`). Chú ý không dùng `INNER JOIN ... WHERE NAMHOC <> '2023-2024'` vì sẽ bỏ sót học phần chưa mở lớp bao giờ.",
+      "patternIds": [
+        "not-exists"
+      ],
+      "stepByStep": [
+        "Chọn bảng `HOCPHAN hp`.",
+        "Viết `WHERE NOT EXISTS (SELECT 1 FROM LOPHOCPHAN lhp WHERE lhp.MAHP = hp.MAHP AND lhp.NAMHOC = '2023-2024')`."
+      ],
+      "commonMistakes": [
+        "Dùng `JOIN LOPHOCPHAN WHERE NAMHOC <> '2023-2024'`: bỏ sót học phần chưa từng mở lớp nào (`HP002`, `HP003`, `HP004`, `HP006`)."
+      ],
+      "lookupKeywords": [
+        "not-exists",
+        "subquery"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "count-distinct",
+      "inner-join"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "B.7 — Đếm số sinh viên đã đăng ký ít nhất một học phần chuyên ngành",
+    "prompt": "Có bao nhiêu sinh viên (`SoSV`) đã đăng ký ít nhất một học phần chuyên ngành?",
+    "datasetId": "dangkyhoc-full",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT COUNT(DISTINCT dk.MASV) AS SoSV\nFROM DANGKY dk\nJOIN LOPHOCPHAN lhp ON dk.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nWHERE hp.LOAIHP = 'Chuyên ngành';",
+    "testCaseIds": [
+      "tc-dangkyhoc-full",
+      "tc-dangkyhoc-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-b7-r1",
+        "criterion": "Dùng COUNT(DISTINCT dk.MASV) để mỗi sinh viên chỉ được đếm 1 lần dù đăng ký nhiều lớp chuyên ngành."
+      },
+      {
+        "id": "dkh-20242-b7-r2",
+        "criterion": "Lọc hp.LOAIHP = 'Chuyên ngành'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.7",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng đếm phân biệt `COUNT(DISTINCT MASV)` sau khi nối bảng.",
+      "level2": "Nối `DANGKY -> LOPHOCPHAN -> HOCPHAN`, lọc `LOAIHP = 'Chuyên ngành'`, đếm `COUNT(DISTINCT dk.MASV)`.",
+      "solution": "SELECT COUNT(DISTINCT dk.MASV) AS SoSV FROM DANGKY dk JOIN LOPHOCPHAN lhp ... JOIN HOCPHAN hp ... WHERE hp.LOAIHP = 'Chuyên ngành';"
+    },
+    "openBookGuide": {
+      "patternSummary": "Đếm **số lượng sinh viên** (1 con số duy nhất) đã đăng ký ít nhất 1 học phần `'Chuyên ngành'`. Chìa khóa là `COUNT(DISTINCT dk.MASV)` để SV đăng ký 3 lớp chuyên ngành (như `SV001`) chỉ tính là 1 người.",
+      "patternIds": [
+        "inner-join",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "Nối `DANGKY -> LOPHOCPHAN -> HOCPHAN`.",
+        "Lọc `hp.LOAIHP = 'Chuyên ngành'` ở `WHERE`.",
+        "Trả về `COUNT(DISTINCT dk.MASV) AS SoSV`."
+      ],
+      "commonMistakes": [
+        "Dùng `COUNT(*)` hoặc `COUNT(dk.MASV)` thiếu `DISTINCT`: `SV001` đăng ký 3 lớp chuyên ngành sẽ bị đếm thành 3!"
+      ],
+      "lookupKeywords": [
+        "count-distinct",
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dkh-20242-b8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "stored-procedure",
+      "self-join",
+      "inner-join"
+    ],
+    "section": "Phần B",
+    "points": 1,
+    "title": "B.8 — Stored Procedure tìm sinh viên học cùng lớp học phần",
+    "prompt": "Viết `Stored Procedure` có tham số truyền vào là mã số sinh viên (`MASV`), đưa ra danh sách tất cả sinh viên (`MASV`, `TENSV`, `MALHP`, `TENHP`) có đăng ký học cùng lớp học phần (`MALHP`) với sinh viên đó.\n\n*Lưu ý*: Đề không nêu rõ có bao gồm chính sinh viên đầu vào hay không, nên hệ thống chấm chấp nhận **cả hai cách hiểu** (loại trừ chính `p_masv` bằng `sv.MASV <> p_masv` hoặc bao gồm cả `p_masv`) miễn nhất quán trên mọi bộ tham số.",
+    "datasetId": "dangkyhoc-full",
+    "datasetName": "DangKyHoc (CK 20242)",
+    "questionDelimiterIndex": 10,
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE sp_SinhVienCungLop(IN p_masv VARCHAR(10))\nBEGIN\n  SELECT sv.MASV, sv.TENSV, lhp.MALHP, hp.TENHP\n  FROM DANGKY dk1\n  JOIN DANGKY dk2 ON dk1.MALHP = dk2.MALHP\n  JOIN SINHVIEN sv ON dk2.MASV = sv.MASV\n  JOIN LOPHOCPHAN lhp ON dk2.MALHP = lhp.MALHP\n  JOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\n  WHERE dk1.MASV = p_masv\n    AND dk2.MASV <> p_masv;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-dangkyhoc-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "dkh-20242-b8-r1",
+        "criterion": "Procedure nhận đúng 1 tham số IN kiểu VARCHAR(10) (MASV)."
+      },
+      {
+        "id": "dkh-20242-b8-r2",
+        "criterion": "Trả về 4 cột: MASV, TENSV, MALHP, TENHP thông qua SELECT (không dùng PRINT)."
+      },
+      {
+        "id": "dkh-20242-b8-r3",
+        "criterion": "Nhất quán việc loại trừ (dk2.MASV <> p_masv) hoặc bao gồm chính sinh viên đầu vào."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — DangKyHoc (Kỳ 20242)",
+      "year": "2024",
+      "shift": "20242",
+      "questionNumber": "B.8",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20242",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dạng `Stored Procedure` có 1 tham số `IN` và tự kết nối (`Self-Join`) trên bảng `DANGKY` qua `MALHP`.",
+      "level2": "Nối `DANGKY dk1` (lớp của `p_masv`) với `DANGKY dk2` (cùng `MALHP`), rồi nối `SINHVIEN`, `LOPHOCPHAN`, `HOCPHAN`.",
+      "solution": "Dùng `DELIMITER // CREATE PROCEDURE ...(IN p_masv VARCHAR(10)) BEGIN SELECT ... FROM DANGKY dk1 JOIN DANGKY dk2 ON dk1.MALHP = dk2.MALHP ... WHERE dk1.MASV = p_masv AND dk2.MASV <> p_masv; END // DELIMITER ;`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm sinh viên học **cùng lớp học phần (`MALHP`)** với một `MASV` truyền vào: dùng `Self-Join` trên `DANGKY` (`dk1.MALHP = dk2.MALHP`) hoặc `WHERE dk.MALHP IN (SELECT MALHP FROM DANGKY WHERE MASV = p_masv)`.",
+      "patternIds": [
+        "stored-procedure",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Khai báo `CREATE PROCEDURE <ten>(IN p_masv VARCHAR(10))` với `DELIMITER //`.",
+        "Tìm các `MALHP` mà `p_masv` đã đăng ký.",
+        "Tìm các `SINHVIEN` đăng ký các `MALHP` đó, nối thêm `LOPHOCPHAN` và `HOCPHAN` để lấy `TENHP`.",
+        "Thêm `dk2.MASV <> p_masv` nếu muốn loại chính sinh viên đầu vào."
+      ],
+      "commonMistakes": [
+        "Lọc cùng `MAHP` thay vì cùng `MALHP` (khác lớp học phần).",
+        "Quên `DELIMITER //` khiến MySQL báo lỗi cú pháp ngay dấu `;` đầu tiên trong thân procedure."
+      ],
+      "lookupKeywords": [
+        "stored-procedure",
+        "self-join",
+        "inner-join"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 1,
+      "expectedOutParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi với 'SV005' (cùng lớp 23110 với SV001, SV006)",
+          "callArgsSql": [
+            "'SV005'"
+          ],
+          "expectedResultSetSql": "SELECT sv.MASV, sv.TENSV, lhp.MALHP, hp.TENHP\nFROM DANGKY dk1\nJOIN DANGKY dk2 ON dk1.MALHP = dk2.MALHP\nJOIN SINHVIEN sv ON dk2.MASV = sv.MASV\nJOIN LOPHOCPHAN lhp ON dk2.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nWHERE dk1.MASV = 'SV005' AND dk2.MASV <> 'SV005';",
+          "expectedResultSetSqlAlternatives": [
+            "SELECT sv.MASV, sv.TENSV, lhp.MALHP, hp.TENHP\nFROM DANGKY dk1\nJOIN DANGKY dk2 ON dk1.MALHP = dk2.MALHP\nJOIN SINHVIEN sv ON dk2.MASV = sv.MASV\nJOIN LOPHOCPHAN lhp ON dk2.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nWHERE dk1.MASV = 'SV005';"
+          ]
+        },
+        {
+          "label": "Gọi với 'SV006' (cùng lớp 23110 và 23251)",
+          "callArgsSql": [
+            "'SV006'"
+          ],
+          "expectedResultSetSql": "SELECT sv.MASV, sv.TENSV, lhp.MALHP, hp.TENHP\nFROM DANGKY dk1\nJOIN DANGKY dk2 ON dk1.MALHP = dk2.MALHP\nJOIN SINHVIEN sv ON dk2.MASV = sv.MASV\nJOIN LOPHOCPHAN lhp ON dk2.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nWHERE dk1.MASV = 'SV006' AND dk2.MASV <> 'SV006';",
+          "expectedResultSetSqlAlternatives": [
+            "SELECT sv.MASV, sv.TENSV, lhp.MALHP, hp.TENHP\nFROM DANGKY dk1\nJOIN DANGKY dk2 ON dk1.MALHP = dk2.MALHP\nJOIN SINHVIEN sv ON dk2.MASV = sv.MASV\nJOIN LOPHOCPHAN lhp ON dk2.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nWHERE dk1.MASV = 'SV006';"
+          ]
+        },
+        {
+          "label": "Gọi với 'SV002' (sinh viên chưa đăng ký lớp nào -> rỗng)",
+          "callArgsSql": [
+            "'SV002'"
+          ],
+          "expectedResultSetSql": "SELECT sv.MASV, sv.TENSV, lhp.MALHP, hp.TENHP\nFROM DANGKY dk1\nJOIN DANGKY dk2 ON dk1.MALHP = dk2.MALHP\nJOIN SINHVIEN sv ON dk2.MASV = sv.MASV\nJOIN LOPHOCPHAN lhp ON dk2.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nWHERE dk1.MASV = 'SV002' AND dk2.MASV <> 'SV002';",
+          "expectedResultSetSqlAlternatives": [
+            "SELECT sv.MASV, sv.TENSV, lhp.MALHP, hp.TENHP\nFROM DANGKY dk1\nJOIN DANGKY dk2 ON dk1.MALHP = dk2.MALHP\nJOIN SINHVIEN sv ON dk2.MASV = sv.MASV\nJOIN LOPHOCPHAN lhp ON dk2.MALHP = lhp.MALHP\nJOIN HOCPHAN hp ON lhp.MAHP = hp.MAHP\nWHERE dk1.MASV = 'SV002';"
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,65 +1,133 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import rawSqlQuestions from '@data/sql/phase1-demo.json';
-import type { UpdateCheckResult } from '@shared/localDataContract';
-import { shouldRunDailyUpdateCheck } from '@shared/updateChecker';
-import { RELEASE_PROFILE } from '@/config/releaseProfile';
-import { KNOWLEDGE_ARTICLES } from '@/data/knowledgeLibrary';
+import { CheckCircle2, X } from 'lucide-react';
+import type { GradeSqlResponse } from '@shared/sqlLabContract';
+import {
+  ALL_VERIFIED_SQL_QUESTIONS,
+  SQL_EXAM_SETS,
+} from '@/lib/sqlExamSets';
+import type { ExamGradingResult } from '@/features/sql-mock-exam/examGrading';
+import { SqlLabClient } from '@/lib/sqlLabClient';
+import { SqlMockExamScreen } from '@/features/sql-mock-exam/SqlMockExamScreen';
+import {
+  applySqlMockExamAction,
+  getSqlMockExamAssistance,
+  type SqlMockExamAction,
+  type SqlMockExamSaveStatus,
+  type SqlMockExamSession,
+} from '@/features/sql-mock-exam/sqlMockExam';
+import { ALL_KNOWLEDGE_ARTICLES, KNOWLEDGE_ARTICLES } from '@/data/knowledgeLibrary';
+import {
+  ALL_FINAL_THEORY_INCLUDING_ARCHIVE_BY_ID,
+  FINAL_THEORY_BY_ID,
+  FINAL_THEORY_VERIFIED_QUESTIONS,
+} from '@/data/finalTheoryBank';
+import { resolveLegacyFinalQuestionId } from '@/data/legacyFinalMappings';
+import { FinalTheoryWorkspace } from '@/features/final-theory/FinalTheoryWorkspace';
+import { FinalMockExamScreen } from '@/features/final-theory/FinalMockExamScreen';
+import {
+  applyFinalMockExamAction,
+  type FinalMockExamAction,
+} from '@/features/final-theory/finalMockExam';
+import { createFinalMockExamPersistenceController } from '@/features/final-theory/finalMockExamPersistence';
 import {
   CH4_BY_ID,
   CH4_VERIFIED_QUESTIONS,
   findCollectionForQuestion,
 } from '@/data/questionBank';
-import type {
-  AppRoute,
-  Chapter4Question,
-  ExamDatesConfig,
-  LessonProgressRecord,
-  MistakeRecord,
-  MockExamSession,
-  QuestionDraft,
-  SqlDemoQuestion,
-  SqlDraft,
-  ThemeMode,
+import {
+  normalizeThemeMode,
+  type AppRoute,
+  type Chapter4Question,
+  type ExamDatesConfig,
+  type FinalMockExamSaveStatus,
+  type FinalMockExamSession,
+  type FinalTheoryQuestion,
+  type LessonProgressRecord,
+  type MistakeRecord,
+  type MockExamSession,
+  type QuestionDraft,
+  type SqlDemoQuestion,
+  type SqlDraft,
+  type ThemeMode,
 } from '@/types/spec';
 import {
   DEFAULT_EXAM_DATES,
+  getAllFinalMockExamSessions,
+  observeClosedFinalMockExamSessions,
+  getAllLessonProgress,
+  getAllMistakeRecords,
+  getAllMockExamSessions,
+  getAllSqlMockExamSessions,
+  getAllSqlExamGradingResults,
+  observeSqlExamGradingResults,
+  observeClosedSqlMockExamSessions,
+  observeMistakeRecords,
+  getAllSqlDrafts,
+  getAllTheoryDrafts,
+  getPreference,
   readInitialThemeSync,
+  resetAllLocalData,
+  saveFinalMockExamSessionAtomic,
+  saveLessonProgress,
+  saveMistakeRecord,
+  saveMockExamSession,
+  saveSqlMockExamSession,
+  saveSqlDraft,
+  saveTheoryDraft,
+  setPreference,
+  subscribeLocalDbMutations,
 } from '@/storage/db';
 import {
-  PersistentStorageManager,
-  type PersistentStorageSnapshot,
-} from '@/storage/syncManager';
+  flushProgressMirrorNow,
+  scheduleProgressMirror,
+  syncProgressOnStartup,
+} from '@/storage/progressSync';
 import {
   invalidateDependentDraft,
   type DemoGradeResult,
 } from '@/lib/demoGrader';
 import {
+  classifySqlMistakeCategory,
   markMistakePracticedCorrect,
   recordMistakeAttempt,
+  recordUnifiedMistakeAttempt,
 } from '@/lib/mistakeService';
 import {
   DEFAULT_PRACTICE_FILTERS,
   filterPracticeQuestions,
   type PracticeFilterState,
 } from '@/lib/practiceFilters';
+import {
+  resolveRoadmapScopeById,
+  type RoadmapPracticeScope,
+} from '@/lib/roadmapScope';
+import { subscribeLayoutPreferences } from '@/lib/layoutPreferences';
 import { AppShell } from '@/components/layout/AppShell';
-import { SyncConflictDialog } from '@/components/storage/SyncConflictDialog';
 import { RoadmapScreen } from '@/features/roadmap/RoadmapScreen';
 import {
   CH4_TYPE_LABELS,
   TheoryWorkspace,
 } from '@/features/practice/TheoryWorkspace';
 import { PracticeFiltersBar } from '@/features/practice/PracticeFiltersBar';
-import { SqlWorkspace } from '@/features/sql/SqlWorkspace';
+import { SqlWorkspace, type SqlRunnerConnectionState } from '@/features/sql/SqlWorkspace';
+import { SqlKnowledgeLibraryScreen } from '@/features/sql/SqlKnowledgeLibraryScreen';
+import { SqlDocumentsScreen } from '@/features/sql/SqlDocumentsScreen';
+import { SQL_PATTERNS } from '@/lib/sqlExamSets';
 import { KnowledgeLibraryScreen } from '@/features/library/KnowledgeLibraryScreen';
 import { MockExamScreen } from '@/features/mock-exam/MockExamScreen';
 import { MistakeNotebookScreen } from '@/features/mistakes/MistakeNotebookScreen';
 import { CheatSheetScreen } from '@/features/cheat-sheet/CheatSheetScreen';
 import { SettingsScreen } from '@/features/settings/SettingsScreen';
-import { Button } from '@/components/ui/Button';
+import { Dialog } from '@/components/ui/Overlay';
+import { DocumentViewerScreen } from '@/features/documents/DocumentViewerScreen';
+import { PersonalDocumentLibraryManager } from '@/features/documents/PersonalDocumentLibraryManager';
+import {
+  PersonalDocumentProvider,
+  usePersonalDocuments,
+} from '@/features/documents/PersonalDocumentContext';
 
 const THEORY_QUESTIONS: Chapter4Question[] = CH4_VERIFIED_QUESTIONS;
-const SQL_QUESTIONS = rawSqlQuestions as SqlDemoQuestion[];
+const SQL_QUESTIONS: SqlDemoQuestion[] = ALL_VERIFIED_SQL_QUESTIONS;
 const DEFAULT_STUDY_START_DATE = '2026-12-02';
 
 const LEGACY_DEMO_REDIRECT: Record<string, string> = {
@@ -73,7 +141,12 @@ const LEGACY_DEMO_REDIRECT: Record<string, string> = {
 const VALID_ROUTES: AppRoute[] = [
   'roadmap',
   'practice',
+  'final-practice',
+  'final-mock-exam',
   'sql',
+  'sql-library',
+  'sql-documents',
+  'sql-mock-exam',
   'library',
   'mock-exam',
   'mistakes',
@@ -81,141 +154,226 @@ const VALID_ROUTES: AppRoute[] = [
   'settings',
 ];
 
+function parseHashLocation(): { route: AppRoute; roadmapDayId: string | null } {
+  if (typeof window === 'undefined') return { route: 'roadmap', roadmapDayId: null };
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [routePart, queryPart] = raw.split('?');
+  const route = VALID_ROUTES.includes(routePart as AppRoute)
+    ? (routePart as AppRoute)
+    : 'roadmap';
+  const params = new URLSearchParams(queryPart ?? '');
+  return {
+    route,
+    roadmapDayId: params.get('roadmapDay'),
+  };
+}
+
 function readRouteFromHash(): AppRoute {
-  const hash = window.location.hash.replace(/^#\/?/, '') as AppRoute;
-  return VALID_ROUTES.includes(hash) ? hash : 'roadmap';
+  return parseHashLocation().route;
+}
+
+const mockExamRunner = new SqlLabClient();
+
+function closeMockExamSandbox({ sessionId, deadlineAt }: SqlMockExamSession) {
+  // The Runner also cleans up at the original deadline if the browser is offline.
+  void mockExamRunner.closeMockExam(sessionId, { deadlineAt }).catch(() => {});
+}
+
+function PersonalDocumentGlobalDialog() {
+  const { managerOpen, closeManagerDialog, managerTargetMaterialId, bundledByMaterialId } =
+    usePersonalDocuments();
+  const bundledCount = Object.keys(bundledByMaterialId).length;
+  return (
+    <Dialog
+      open={managerOpen}
+      onClose={closeManagerDialog}
+      title="Kho tài liệu DB Studio"
+      description={`${bundledCount}/${bundledCount} tài liệu gốc môn học được tích hợp sẵn để xem offline. Bạn cũng có thể nạp thêm tài liệu cá nhân bổ sung (chỉ lưu cục bộ trong IndexedDB).`}
+      wide
+    >
+      <PersonalDocumentLibraryManager
+        key={managerTargetMaterialId ?? 'all'}
+        focusMaterialId={managerTargetMaterialId}
+      />
+    </Dialog>
+  );
 }
 
 export function App() {
-  const storageRef = useRef<PersistentStorageManager | null>(null);
-  if (!storageRef.current) {
-    storageRef.current = new PersistentStorageManager();
-  }
-  const storage = storageRef.current;
-
-  const [storageState, setStorageState] = useState<PersistentStorageSnapshot>(() =>
-    storage.getSnapshot(),
+  const [isDocumentViewerHash, setIsDocumentViewerHash] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.location.hash.startsWith('#/document-viewer'),
   );
-  const [conflictDialogOpen, setConflictDialogOpen] = useState(false);
-
   const [route, setRoute] = useState<AppRoute>(() => readRouteFromHash());
+  const [theme, setTheme] = useState<ThemeMode>(() => readInitialThemeSync());
+  const [sidebarPref, setSidebarPref] = useState<'auto' | 'collapsed' | 'expanded'>('auto');
   const [isConstrainedViewport, setIsConstrainedViewport] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth <= 1280 : false,
   );
   const [focusMode, setFocusMode] = useState(false);
-  const [practiceFilters, setPracticeFilters] = useState<PracticeFilterState>(
-    DEFAULT_PRACTICE_FILTERS,
-  );
+  const [examDates, setExamDates] = useState<ExamDatesConfig>(DEFAULT_EXAM_DATES);
+  const [studyStartDate, setStudyStartDate] = useState<string>(DEFAULT_STUDY_START_DATE);
+  const [practiceFilters, setPracticeFilters] = useState<PracticeFilterState>(() => {
+    const init = parseHashLocation();
+    const initScope = resolveRoadmapScopeById(init.roadmapDayId);
+    if (initScope && initScope.track === 'gk2' && init.route === 'practice') {
+      return { ...DEFAULT_PRACTICE_FILTERS, studyMode: 'all', topicId: 'all' };
+    }
+    return DEFAULT_PRACTICE_FILTERS;
+  });
+  const [activeRoadmapScope, setActiveRoadmapScope] = useState<RoadmapPracticeScope | null>(() => {
+    const init = parseHashLocation();
+    const scope = resolveRoadmapScopeById(init.roadmapDayId);
+    return scope && scope.practiceMode === 'filtered_questions' && scope.targetRoute === init.route
+      ? scope
+      : null;
+  });
   const [filtersExpanded, setFiltersExpanded] = useState(false);
-  const [selectedTheoryIdOverride, setSelectedTheoryIdOverride] = useState<string | null>(null);
-  const [selectedSqlIdOverride, setSelectedSqlIdOverride] = useState<string | null>(null);
+  const [progressRestoreNotice, setProgressRestoreNotice] = useState<string | null>(null);
+  const [activeTheoryId, setActiveTheoryId] = useState<string>(
+    THEORY_QUESTIONS[0]?.id ?? '',
+  );
+  const [activeFinalTheoryId, setActiveFinalTheoryId] = useState<string>(
+    FINAL_THEORY_VERIFIED_QUESTIONS[0]?.id ?? '',
+  );
+  const [finalMockExamSessions, setFinalMockExamSessions] = useState<FinalMockExamSession[]>([]);
+  const [finalMockExamSaveStatuses, setFinalMockExamSaveStatuses] = useState<Record<string, FinalMockExamSaveStatus>>({});
+  const [finalMockExamSaveErrors, setFinalMockExamSaveErrors] = useState<Record<string, string | null>>({});
+  const [finalMockExamReady, setFinalMockExamReady] = useState(false);
+  const finalMockExamCurrent = useRef<FinalMockExamSession[]>([]);
+  const finalMockExamResetting = useRef(false);
+  const finalMockExamController = useRef<ReturnType<typeof createFinalMockExamPersistenceController> | null>(null);
+  if (!finalMockExamController.current) {
+    finalMockExamController.current = createFinalMockExamPersistenceController({
+      getCurrentSessions: () => finalMockExamCurrent.current,
+      setCurrentSessions: (sessions) => {
+        finalMockExamCurrent.current = sessions;
+        setFinalMockExamSessions(sessions);
+      },
+      onSaveStatus: (sessionId, status, errorMsg) => {
+        setFinalMockExamSaveStatuses((current) => ({ ...current, [sessionId]: status }));
+        setFinalMockExamSaveErrors((current) => ({ ...current, [sessionId]: errorMsg }));
+      },
+      onMistakesUpdated: (updatedMistakes) => {
+        setMistakeRecords((prev) => {
+          const next = { ...prev };
+          for (const rec of updatedMistakes) {
+            next[rec.questionId] = rec;
+          }
+          return next;
+        });
+      },
+      onMistakesReplaced: (all) => setMistakeRecords(all),
+      saveAtomic: saveFinalMockExamSessionAtomic,
+      loadAllMistakes: getAllMistakeRecords,
+      questionsById: ALL_FINAL_THEORY_INCLUDING_ARCHIVE_BY_ID,
+    });
+  }
+  const [activeSqlId, setActiveSqlId] = useState<string>(SQL_QUESTIONS[0]?.id ?? '');
+  const [activeSqlPatternId, setActiveSqlPatternId] = useState<string | undefined>(() => {
+    try { return window.sessionStorage.getItem('dbstudio.sqlPatternId') ?? undefined; } catch { return undefined; }
+  });
   const [activeArticleId, setActiveArticleId] = useState<string>(
     KNOWLEDGE_ARTICLES[0]?.id ?? '',
   );
   const [returnToPracticeFromLibrary, setReturnToPracticeFromLibrary] = useState(false);
-  const [updateCheckResult, setUpdateCheckResult] = useState<UpdateCheckResult | null>(null);
-  const [checkingUpdates, setCheckingUpdates] = useState(false);
-  const appliedInitialFilterRef = useRef(false);
-  const autoUpdateCheckedRef = useRef(false);
-
-  useEffect(() => {
-    const unsub = storage.subscribe(setStorageState);
-    void storage.initialize();
-
-    const onFocus = () => {
-      void storage.refreshFromServer();
-    };
-    const onOnline = () => {
-      void storage.refreshFromServer(true);
-    };
-    const onVisibility = () => {
-      if (document.visibilityState === 'hidden') {
-        void storage.flushNow({ keepalive: true });
-      } else if (document.visibilityState === 'visible') {
-        void storage.refreshFromServer();
-      }
-    };
-    const onPageHide = () => {
-      void storage.flushNow({ keepalive: true });
-    };
-
-    window.addEventListener('focus', onFocus);
-    window.addEventListener('online', onOnline);
-    document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('pagehide', onPageHide);
-    window.addEventListener('beforeunload', onPageHide);
-
-    return () => {
-      unsub();
-      window.removeEventListener('focus', onFocus);
-      window.removeEventListener('online', onOnline);
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('pagehide', onPageHide);
-      window.removeEventListener('beforeunload', onPageHide);
-    };
-  }, [storage]);
-
-  const prefs = storageState.data.preferences;
-  const theme: ThemeMode =
-    prefs.theme === 'ivory' || prefs.theme === 'obsidian'
-      ? prefs.theme
-      : readInitialThemeSync();
-  const sidebarPref: 'auto' | 'collapsed' | 'expanded' =
-    prefs.sidebarPref === 'collapsed' || prefs.sidebarPref === 'expanded'
-      ? prefs.sidebarPref
-      : 'auto';
-  const examDates: ExamDatesConfig =
-    prefs.examDates && typeof prefs.examDates === 'object'
-      ? (prefs.examDates as ExamDatesConfig)
-      : DEFAULT_EXAM_DATES;
-  const studyStartDate: string =
-    typeof prefs.studyStartDate === 'string' && prefs.studyStartDate
-      ? prefs.studyStartDate
-      : DEFAULT_STUDY_START_DATE;
-  const cheatColumns: 1 | 2 = prefs.cheatColumns === 1 ? 1 : 2;
-  const autoCheckUpdates = prefs.autoCheckUpdates === true;
-
-  const savedTheoryPref =
-    typeof prefs.activeTheoryId === 'string' && CH4_BY_ID[prefs.activeTheoryId]
-      ? prefs.activeTheoryId
-      : THEORY_QUESTIONS[0]?.id ?? '';
-  const activeTheoryId = selectedTheoryIdOverride ?? savedTheoryPref;
-
-  const savedSqlPref =
-    typeof prefs.activeSqlId === 'string' &&
-    SQL_QUESTIONS.some((q) => q.id === prefs.activeSqlId)
-      ? prefs.activeSqlId
-      : SQL_QUESTIONS[0]?.id ?? '';
-  const activeSqlId = selectedSqlIdOverride ?? savedSqlPref;
-
-  const theoryDrafts = storageState.data.theoryDrafts;
-  const sqlDrafts = storageState.data.sqlDrafts;
-  const mistakeRecords = storageState.data.mistakeRecords;
-  const mockExamSessions = storageState.data.mockExamSessions;
-  const lessonProgress = storageState.data.lessonProgress;
-
-  useEffect(() => {
-    if (
-      !appliedInitialFilterRef.current &&
-      storageState.initialized &&
-      typeof prefs.activeTheoryId === 'string' &&
-      CH4_BY_ID[prefs.activeTheoryId]
-    ) {
-      appliedInitialFilterRef.current = true;
-      const col = findCollectionForQuestion(prefs.activeTheoryId);
-      setPracticeFilters((prev) => ({
-        ...prev,
-        studyMode: col === 'synthetic' ? 'synthetic' : col === 'all' ? 'all' : 'by_exam',
-        collectionId: col,
-      }));
-    }
-  }, [storageState.initialized, prefs.activeTheoryId]);
+  const [cheatColumns, setCheatColumns] = useState<1 | 2>(2);
+  const [theoryDrafts, setTheoryDrafts] = useState<Record<string, QuestionDraft>>({});
+  const [sqlDrafts, setSqlDrafts] = useState<Record<string, SqlDraft>>({});
+  const [mistakeRecords, setMistakeRecords] = useState<Record<string, MistakeRecord>>({});
+  const [mockExamSessions, setMockExamSessions] = useState<MockExamSession[]>([]);
+  const [sqlMockExamSessions, setSqlMockExamSessions] = useState<SqlMockExamSession[]>([]);
+  const [sqlExamGradingResults, setSqlExamGradingResults] = useState<ExamGradingResult[]>([]);
+  const [sqlMockExamSaveStatuses, setSqlMockExamSaveStatuses] = useState<Record<string, SqlMockExamSaveStatus>>({});
+  const [sqlMockExamReady, setSqlMockExamReady] = useState(false);
+  const sqlMockExamCurrent = useRef<SqlMockExamSession[]>([]);
+  const sqlMockExamRevisions = useRef(new Map<string, number>());
+  const sqlMockExamWriteQueue = useRef(Promise.resolve());
+  const sqlMockExamResetting = useRef(false);
+  const [lessonProgress, setLessonProgress] = useState<Record<string, LessonProgressRecord>>({});
+  const [sqlRunnerStatus, setSqlRunnerStatus] = useState<SqlRunnerConnectionState>('checking');
 
   const activeInProgressExam = useMemo(
     () => mockExamSessions.find((s) => s.status === 'in_progress') ?? null,
     [mockExamSessions],
   );
-  const isExamLocked = Boolean(activeInProgressExam);
+  const activeSqlMockExam = useMemo(
+    () => sqlMockExamSessions.find((session) =>
+      session.status === 'active' && getSqlMockExamAssistance(session, SQL_EXAM_SETS) !== 'open_book') ?? null,
+    [sqlMockExamSessions],
+  );
+  const activeFinalMockExam = useMemo(
+    () => finalMockExamSessions.find((s) => s.status === 'in_progress') ?? null,
+    [finalMockExamSessions],
+  );
+  const lockedRoute: AppRoute | null = activeInProgressExam
+    ? 'mock-exam'
+    : activeFinalMockExam
+      ? 'final-mock-exam'
+      : activeSqlMockExam
+        ? 'sql-mock-exam'
+        : null;
+  const isExamLocked = lockedRoute !== null;
+
+  const persistFinalMockExamSession = useCallback((session: FinalMockExamSession) => {
+    void finalMockExamController.current?.enqueue(session);
+  }, []);
+
+  const handleStartFinalMockExamSession = useCallback((session: FinalMockExamSession): boolean => {
+    if (!finalMockExamReady || finalMockExamResetting.current) return false;
+    if (finalMockExamCurrent.current.some((item) => item.status === 'in_progress' || item.sessionId === session.sessionId)) {
+      return false;
+    }
+    const next: FinalMockExamSession = { ...session, revision: 1 };
+    finalMockExamCurrent.current = [next, ...finalMockExamCurrent.current];
+    setFinalMockExamSessions(finalMockExamCurrent.current);
+    persistFinalMockExamSession(next);
+    return true;
+  }, [finalMockExamReady, persistFinalMockExamSession]);
+
+  const handleUpdateFinalMockExamSession = useCallback((sessionId: string, action: FinalMockExamAction) => {
+    if (finalMockExamResetting.current) return;
+    const sessions = finalMockExamCurrent.current;
+    const current = sessions.find((item) => item.sessionId === sessionId);
+    if (!current) return;
+    const updated = applyFinalMockExamAction(current, action, ALL_FINAL_THEORY_INCLUDING_ARCHIVE_BY_ID);
+    if (updated === current) return;
+    const next: FinalMockExamSession = { ...updated, revision: (current.revision ?? 0) + 1 };
+    finalMockExamCurrent.current = sessions.map((item) => (item === current ? next : item));
+    setFinalMockExamSessions(finalMockExamCurrent.current);
+    persistFinalMockExamSession(next);
+  }, [persistFinalMockExamSession]);
+
+  const handleRetryFinalMockExamSave = useCallback((sessionId: string) => {
+    if (finalMockExamResetting.current) return;
+    void finalMockExamController.current?.retry(sessionId);
+  }, []);
+
+  useEffect(() => {
+    if (!finalMockExamReady) return;
+    return observeClosedFinalMockExamSessions((closedSessions) => {
+      if (finalMockExamResetting.current) return;
+      const active = finalMockExamCurrent.current.find((session) => session.status === 'in_progress');
+      const closed = active && closedSessions.find((session) => session.sessionId === active.sessionId);
+      if (!closed) return;
+      finalMockExamController.current?.setPersistedRevision(closed.sessionId, closed.revision ?? 0);
+      finalMockExamCurrent.current = finalMockExamCurrent.current.map((session) => (session === active ? closed : session));
+      setFinalMockExamSessions(finalMockExamCurrent.current);
+      setFinalMockExamSaveStatuses((statuses) => ({ ...statuses, [closed.sessionId]: 'saved' }));
+      setFinalMockExamSaveErrors((errors) => ({ ...errors, [closed.sessionId]: null }));
+    });
+  }, [finalMockExamReady]);
+
+  useEffect(() => {
+    const expireDueFinalSessions = () => {
+      for (const session of finalMockExamCurrent.current) {
+        if (session.status === 'in_progress') {
+          handleUpdateFinalMockExamSession(session.sessionId, { type: 'expire' });
+        }
+      }
+    };
+    const interval = window.setInterval(expireDueFinalSessions, 1000);
+    return () => window.clearInterval(interval);
+  }, [handleUpdateFinalMockExamSession]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -230,40 +388,304 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (isExamLocked) {
-      if (route !== 'mock-exam') {
-        setRoute('mock-exam');
+    if (isExamLocked && !isDocumentViewerHash) {
+      if (route !== lockedRoute) {
+        setRoute(lockedRoute!);
         setFocusMode(false);
       }
-      if (window.location.hash !== '#/mock-exam') {
-        window.location.hash = '#/mock-exam';
+      if (window.location.hash !== `#/${lockedRoute}`) {
+        window.location.hash = `#/${lockedRoute}`;
       }
     }
-  }, [isExamLocked, route]);
+  }, [isExamLocked, isDocumentViewerHash, lockedRoute, route]);
+
+  const persistSqlMockExamSession = useCallback((session: SqlMockExamSession) => {
+    const { sessionId } = session;
+    const setStatus = (status: SqlMockExamSaveStatus) => {
+      setSqlMockExamSaveStatuses((current) => ({ ...current, [sessionId]: status }));
+    };
+    const isLatest = () => sqlMockExamCurrent.current.find((item) => item.sessionId === sessionId) === session;
+    setStatus('saving');
+    sqlMockExamWriteQueue.current = sqlMockExamWriteQueue.current.then(async () => {
+      if (!isLatest()) return;
+      try {
+        const lastSaved = sqlMockExamRevisions.current.get(sessionId) ?? null;
+        if (lastSaved !== session.revision) {
+          await saveSqlMockExamSession(session, lastSaved);
+          sqlMockExamRevisions.current.set(sessionId, session.revision ?? 0);
+        }
+        if (isLatest()) setStatus('saved');
+      } catch {
+        if (isLatest()) setStatus('error');
+      }
+    });
+  }, []);
+
+  const handleStartSqlMockExamSession = useCallback((session: SqlMockExamSession): boolean => {
+    if (!sqlMockExamReady || sqlMockExamResetting.current) return false;
+    if (sqlMockExamCurrent.current.some((item) => item.status === 'active' || item.sessionId === session.sessionId)) return false;
+    const next = { ...session, revision: 1 };
+    sqlMockExamCurrent.current = [next, ...sqlMockExamCurrent.current];
+    setSqlMockExamSessions(sqlMockExamCurrent.current);
+    persistSqlMockExamSession(next);
+    return true;
+  }, [persistSqlMockExamSession, sqlMockExamReady]);
+
+  const handleUpdateSqlMockExamSession = useCallback((sessionId: string, action: SqlMockExamAction) => {
+    if (sqlMockExamResetting.current) return;
+    const sessions = sqlMockExamCurrent.current;
+    const current = sessions.find((item) => item.sessionId === sessionId);
+    if (!current) return;
+    const updated = applySqlMockExamAction(current, action);
+    if (updated === current) return;
+    const next = { ...updated, revision: (current.revision ?? 0) + 1 };
+    sqlMockExamCurrent.current = sessions.map((item) => item === current ? next : item);
+    setSqlMockExamSessions(sqlMockExamCurrent.current);
+    persistSqlMockExamSession(next);
+    if (current.status === 'active' && next.status !== 'active') closeMockExamSandbox(next);
+  }, [persistSqlMockExamSession]);
+
+  const getCurrentSqlMockExamSession = useCallback((id: string) => {
+    if (sqlMockExamResetting.current) return;
+    return sqlMockExamCurrent.current.find((session) => session.sessionId === id);
+  }, []);
+
+  useEffect(() => {
+    if (!sqlMockExamReady) return;
+    return observeClosedSqlMockExamSessions((closedSessions) => {
+      if (sqlMockExamResetting.current) return;
+      const active = sqlMockExamCurrent.current.find((session) => session.status === 'active');
+      const closed = active && closedSessions.find((session) => session.sessionId === active.sessionId);
+      if (!closed) return;
+      sqlMockExamRevisions.current.set(closed.sessionId, closed.revision ?? 0);
+      sqlMockExamCurrent.current = sqlMockExamCurrent.current.map((session) => session === active ? closed : session);
+      setSqlMockExamSessions(sqlMockExamCurrent.current);
+      setSqlMockExamSaveStatuses((statuses) => ({ ...statuses, [closed.sessionId]: 'saved' }));
+      closeMockExamSandbox(closed);
+    });
+  }, [sqlMockExamReady]);
+
+  const handleRetrySqlMockExamSave = useCallback((sessionId: string) => {
+    if (sqlMockExamResetting.current) return;
+    const current = sqlMockExamCurrent.current.find((item) => item.sessionId === sessionId);
+    if (current) persistSqlMockExamSession(current);
+  }, [persistSqlMockExamSession]);
+
+  useEffect(() => {
+    const expireDueSessions = () => {
+      for (const session of sqlMockExamCurrent.current) {
+        if (session.status === 'active') handleUpdateSqlMockExamSession(session.sessionId, { type: 'expire' });
+      }
+    };
+    const interval = window.setInterval(expireDueSessions, 1000);
+    return () => window.clearInterval(interval);
+  }, [handleUpdateSqlMockExamSession]);
+
+  useEffect(() => observeSqlExamGradingResults(setSqlExamGradingResults), []);
+  useEffect(() => observeMistakeRecords(setMistakeRecords), []);
 
   useEffect(() => {
     const onHashChange = () => {
+      const viewerHash = window.location.hash.startsWith('#/document-viewer');
+      setIsDocumentViewerHash(viewerHash);
+      if (viewerHash) return;
       const next = readRouteFromHash();
-      if (isExamLocked && next !== 'mock-exam') {
-        setRoute('mock-exam');
-        window.location.hash = '#/mock-exam';
+      if (isExamLocked && next !== lockedRoute) {
+        setRoute(lockedRoute!);
+        window.location.hash = `#/${lockedRoute}`;
         return;
       }
+      const parsed = parseHashLocation();
+      const nextScope = resolveRoadmapScopeById(parsed.roadmapDayId);
+      setActiveRoadmapScope(
+        nextScope && nextScope.practiceMode === 'filtered_questions' && nextScope.targetRoute === next
+          ? nextScope
+          : null,
+      );
       setRoute(next);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, [isExamLocked]);
+  }, [isExamLocked, lockedRoute]);
+
+  useEffect(() => {
+    const unsubscribe = subscribeLocalDbMutations(() => {
+      scheduleProgressMirror();
+    });
+    const unsubscribeLayout = subscribeLayoutPreferences(() => {
+      scheduleProgressMirror();
+    });
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        void flushProgressMirrorNow({ keepalive: true });
+      }
+    };
+    const handlePageHide = () => {
+      void flushProgressMirrorNow({ keepalive: true });
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+    return () => {
+      unsubscribe();
+      unsubscribeLayout();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const syncResult = await syncProgressOnStartup();
+      if (!active) return;
+      if (syncResult.restoredFromDisk) {
+        setProgressRestoreNotice(
+          syncResult.status.message ??
+            `Đã tự động khôi phục ${syncResult.recordsImported} bản ghi tiến trình học tập từ thư mục người dùng cục bộ.`,
+        );
+      } else if (syncResult.status.mode === 'error') {
+        setProgressRestoreNotice(
+          syncResult.status.message ??
+            'Cảnh báo: Không thể đồng bộ tiến trình với thư mục người dùng trên ổ đĩa.',
+        );
+      }
+      const [
+        savedTheme,
+        savedDates,
+        savedStartDate,
+        savedTheoryId,
+        savedFinalTheoryId,
+        savedSqlId,
+        savedSidebar,
+        savedCols,
+        loadedTheoryDrafts,
+        loadedSqlDrafts,
+        loadedMistakes,
+        loadedExamSessions,
+        loadedSqlMockExamSessions,
+        loadedSqlExamGradingResults,
+        loadedFinalMockExamSessions,
+        loadedLessonProgress,
+      ] = await Promise.all([
+        getPreference<ThemeMode>('theme', readInitialThemeSync()),
+        getPreference<ExamDatesConfig>('examDates', DEFAULT_EXAM_DATES),
+        getPreference<string>('studyStartDate', DEFAULT_STUDY_START_DATE),
+        getPreference<string>('activeTheoryId', THEORY_QUESTIONS[0]?.id ?? ''),
+        getPreference<string>('activeFinalTheoryId', FINAL_THEORY_VERIFIED_QUESTIONS[0]?.id ?? ''),
+        getPreference<string>('activeSqlId', SQL_QUESTIONS[0]?.id ?? ''),
+        getPreference<'auto' | 'collapsed' | 'expanded'>('sidebarPref', 'auto'),
+        getPreference<1 | 2>('cheatColumns', 2),
+        getAllTheoryDrafts(),
+        getAllSqlDrafts(),
+        getAllMistakeRecords(),
+        getAllMockExamSessions(),
+        getAllSqlMockExamSessions(),
+        getAllSqlExamGradingResults(),
+        getAllFinalMockExamSessions(),
+        getAllLessonProgress(),
+      ]);
+
+      if (!active) return;
+      const normalizedSavedTheme = normalizeThemeMode(savedTheme);
+      setTheme(normalizedSavedTheme);
+      if ((savedTheme as unknown) === 'obsidian') {
+        void setPreference('theme', normalizedSavedTheme);
+      }
+      setExamDates(savedDates);
+      setStudyStartDate(savedStartDate);
+      const initParsed = parseHashLocation();
+      const initScope = resolveRoadmapScopeById(initParsed.roadmapDayId);
+      const validInitScope =
+        initScope && initScope.practiceMode === 'filtered_questions' && initScope.targetRoute === initParsed.route
+          ? initScope
+          : null;
+
+      if (validInitScope?.track === 'gk2') {
+        const chosen = validInitScope.questionIds.includes(savedTheoryId)
+          ? savedTheoryId
+          : validInitScope.questionIds[0];
+        if (chosen) setActiveTheoryId(chosen);
+        setPracticeFilters({ ...DEFAULT_PRACTICE_FILTERS, studyMode: 'all', topicId: 'all' });
+      } else if (CH4_BY_ID[savedTheoryId]) {
+        setActiveTheoryId(savedTheoryId);
+        const col = findCollectionForQuestion(savedTheoryId);
+        setPracticeFilters((prev) => ({
+          ...prev,
+          studyMode: col === 'synthetic' ? 'synthetic' : col === 'all' ? 'all' : 'by_exam',
+          collectionId: col,
+        }));
+      }
+      if (validInitScope?.track === 'final_theory') {
+        const chosen = validInitScope.questionIds.includes(savedFinalTheoryId)
+          ? savedFinalTheoryId
+          : validInitScope.questionIds[0];
+        if (chosen) setActiveFinalTheoryId(chosen);
+      } else {
+        const resolvedFinalId = resolveLegacyFinalQuestionId(savedFinalTheoryId);
+        if (FINAL_THEORY_BY_ID[resolvedFinalId]) {
+          setActiveFinalTheoryId(resolvedFinalId);
+          if (resolvedFinalId !== savedFinalTheoryId) {
+            void setPreference('activeFinalTheoryId', resolvedFinalId);
+          }
+        }
+      }
+      if (validInitScope?.track === 'sql_lab') {
+        const chosen = validInitScope.questionIds.includes(savedSqlId)
+          ? savedSqlId
+          : validInitScope.questionIds[0];
+        if (chosen) setActiveSqlId(chosen);
+      } else if (SQL_QUESTIONS.some((q) => q.id === savedSqlId)) {
+        setActiveSqlId(savedSqlId);
+      }
+      setSidebarPref(savedSidebar);
+      setCheatColumns(savedCols);
+      setTheoryDrafts(loadedTheoryDrafts);
+      setSqlDrafts(loadedSqlDrafts);
+      setMistakeRecords(loadedMistakes);
+      setMockExamSessions(loadedExamSessions);
+      sqlMockExamCurrent.current = loadedSqlMockExamSessions;
+      sqlMockExamRevisions.current = new Map(loadedSqlMockExamSessions.map(
+        (session) => [session.sessionId, session.revision ?? 0],
+      ));
+      setSqlMockExamSaveStatuses(Object.fromEntries(loadedSqlMockExamSessions.map(
+        ({ sessionId }) => [sessionId, 'saved' as const],
+      )));
+      setSqlMockExamSessions(loadedSqlMockExamSessions);
+      setSqlExamGradingResults(loadedSqlExamGradingResults);
+      for (const session of loadedSqlMockExamSessions) {
+        if (session.status === 'active') handleUpdateSqlMockExamSession(session.sessionId, { type: 'expire' });
+      }
+      setSqlMockExamReady(true);
+      finalMockExamCurrent.current = loadedFinalMockExamSessions;
+      finalMockExamController.current?.hydrate(loadedFinalMockExamSessions);
+      setFinalMockExamSaveStatuses(Object.fromEntries(loadedFinalMockExamSessions.map(
+        ({ sessionId }) => [sessionId, 'saved' as const],
+      )));
+      setFinalMockExamSessions(loadedFinalMockExamSessions);
+      for (const session of loadedFinalMockExamSessions) {
+        if (session.status === 'in_progress') {
+          handleUpdateFinalMockExamSession(session.sessionId, { type: 'expire' });
+        }
+      }
+      setFinalMockExamReady(true);
+      setLessonProgress(loadedLessonProgress);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [handleUpdateSqlMockExamSession, handleUpdateFinalMockExamSession]);
 
   const navigate = useCallback(
     (nextRoute: AppRoute) => {
-      if (isExamLocked && nextRoute !== 'mock-exam') {
-        setRoute('mock-exam');
-        window.location.hash = '#/mock-exam';
+      if (nextRoute !== 'sql-library') setActiveSqlPatternId(undefined);
+      if (isExamLocked && nextRoute !== lockedRoute) {
+        setRoute(lockedRoute!);
+        window.location.hash = `#/${lockedRoute}`;
         return;
       }
+      setActiveRoadmapScope(null);
       setRoute(nextRoute);
-      if (nextRoute !== 'practice' && nextRoute !== 'sql') {
+      if (nextRoute !== 'practice' && nextRoute !== 'sql' && nextRoute !== 'final-practice') {
         setFocusMode(false);
       }
       if (nextRoute !== 'library') {
@@ -271,18 +693,16 @@ export function App() {
       }
       window.location.hash = `#/${nextRoute}`;
     },
-    [isExamLocked],
+    [isExamLocked, lockedRoute],
   );
 
-  const handleSetTheme = useCallback(
-    (nextTheme: ThemeMode) => {
-      storage.savePreference('theme', nextTheme, { force: true });
-    },
-    [storage],
-  );
+  const handleSetTheme = useCallback((nextTheme: ThemeMode) => {
+    setTheme(nextTheme);
+    void setPreference('theme', nextTheme);
+  }, []);
 
   const handleToggleTheme = useCallback(() => {
-    handleSetTheme(theme === 'ivory' ? 'obsidian' : 'ivory');
+    handleSetTheme(theme === 'ivory' ? 'ivory-dark' : 'ivory');
   }, [theme, handleSetTheme]);
 
   const sidebarCollapsed =
@@ -294,195 +714,260 @@ export function App() {
 
   const handleToggleSidebar = useCallback(() => {
     const nextPref = sidebarCollapsed ? 'expanded' : 'collapsed';
-    storage.savePreference('sidebarPref', nextPref, { force: true });
-  }, [sidebarCollapsed, storage]);
+    setSidebarPref(nextPref);
+    void setPreference('sidebarPref', nextPref);
+  }, [sidebarCollapsed]);
 
-  const handleUpdateExamDates = useCallback(
-    (nextDates: ExamDatesConfig) => {
-      storage.savePreference('examDates', nextDates);
+  const handleUpdateExamDates = useCallback((nextDates: ExamDatesConfig) => {
+    setExamDates(nextDates);
+    void setPreference('examDates', nextDates);
+  }, []);
+
+  const handleUpdateStudyStartDate = useCallback((nextStart: string) => {
+    setStudyStartDate(nextStart);
+    void setPreference('studyStartDate', nextStart);
+  }, []);
+
+  const handleSelectTheoryQuestion = useCallback((id: string) => {
+    setActiveTheoryId(id);
+    void setPreference('activeTheoryId', id);
+  }, []);
+
+  const handleSelectFinalTheoryQuestion = useCallback((id: string) => {
+    setActiveFinalTheoryId(id);
+    void setPreference('activeFinalTheoryId', id);
+  }, []);
+
+  const handleSelectSqlQuestion = useCallback((id: string) => {
+    setActiveSqlId(id);
+    void setPreference('activeSqlId', id);
+  }, []);
+
+  const clearRoadmapScope = useCallback(() => {
+    setActiveRoadmapScope(null);
+    if (typeof window !== 'undefined' && window.location.hash.includes('roadmapDay=')) {
+      window.location.hash = `#/${route}`;
+    }
+  }, [route]);
+
+  const handleOpenRoadmapDay = useCallback(
+    (scopeId: string, preferredQuestionId?: string) => {
+      const scope = resolveRoadmapScopeById(scopeId);
+      if (!scope) return;
+      if (isExamLocked && scope.targetRoute !== lockedRoute) {
+        setRoute(lockedRoute!);
+        window.location.hash = `#/${lockedRoute}`;
+        return;
+      }
+      if (scope.practiceMode !== 'filtered_questions') {
+        setActiveRoadmapScope(null);
+        navigate(scope.targetRoute);
+        return;
+      }
+
+      const targetQid =
+        preferredQuestionId && scope.questionIds.includes(preferredQuestionId)
+          ? preferredQuestionId
+          : scope.questionIds[0];
+
+      setActiveRoadmapScope(scope);
+      if (scope.track === 'gk2') {
+        setPracticeFilters({ ...DEFAULT_PRACTICE_FILTERS, studyMode: 'all', topicId: 'all' });
+        if (targetQid) handleSelectTheoryQuestion(targetQid);
+      } else if (scope.track === 'final_theory') {
+        if (targetQid) handleSelectFinalTheoryQuestion(targetQid);
+      } else if (scope.track === 'sql_lab') {
+        if (targetQid) handleSelectSqlQuestion(targetQid);
+      }
+
+      setRoute(scope.targetRoute);
+      setReturnToPracticeFromLibrary(false);
+      window.location.hash = `#/${scope.targetRoute}?roadmapDay=${encodeURIComponent(scope.scopeId)}`;
     },
-    [storage],
+    [
+      handleSelectFinalTheoryQuestion,
+      handleSelectSqlQuestion,
+      handleSelectTheoryQuestion,
+      isExamLocked,
+      lockedRoute,
+      navigate,
+    ],
   );
 
-  const handleUpdateStudyStartDate = useCallback(
-    (nextStart: string) => {
-      storage.savePreference('studyStartDate', nextStart);
-    },
-    [storage],
-  );
+  const handleOpenSqlPattern = useCallback((patternId: string) => {
+    try { window.sessionStorage.setItem('dbstudio.sqlPatternId', patternId); } catch { /* The in-memory state still selects the lesson. */ }
+    setActiveSqlPatternId(patternId);
+    navigate('sql-library');
+  }, [navigate]);
 
-  const handleSelectTheoryQuestion = useCallback(
-    (id: string) => {
-      setSelectedTheoryIdOverride(id);
-      storage.savePreference('activeTheoryId', id, { force: true });
-    },
-    [storage],
-  );
-
-  const handleSelectSqlQuestion = useCallback(
-    (id: string) => {
-      setSelectedSqlIdOverride(id);
-      storage.savePreference('activeSqlId', id, { force: true });
-    },
-    [storage],
-  );
-
-  const handleUpdateTheoryDraft = useCallback(
-    (draft: QuestionDraft) => {
-      const prevMap = storage.getSnapshot().data.theoryDrafts;
-      const prev = prevMap[draft.questionId];
-      const isDiscrete =
-        !prev ||
-        prev.bookmarked !== draft.bookmarked ||
-        prev.revealedHintLevel !== draft.revealedHintLevel ||
-        prev.lastCheckStatus !== draft.lastCheckStatus ||
-        prev.selfAssessmentStatus !== draft.selfAssessmentStatus ||
-        JSON.stringify(prev.selfCheckedRubricIds ?? []) !==
-          JSON.stringify(draft.selfCheckedRubricIds ?? []);
-
-      storage.saveTheoryDraft(draft, { immediate: isDiscrete });
-
+  const handleUpdateTheoryDraft = useCallback((draft: QuestionDraft) => {
+    setTheoryDrafts((prev) => {
+      const next: Record<string, QuestionDraft> = {
+        ...prev,
+        [draft.questionId]: draft,
+      };
       // Invalidate any dependent question (e.g., Q3.3 when Q3.2 changes)
       for (const q of THEORY_QUESTIONS) {
         if (
           q.type === 'worked_solution' &&
           q.context?.dependsOnQuestionId === draft.questionId &&
-          prevMap[q.id]
+          prev[q.id]
         ) {
-          const invalidated = invalidateDependentDraft(prevMap[q.id], draft.answerInput);
+          const invalidated = invalidateDependentDraft(prev[q.id], draft.answerInput);
           if (invalidated) {
-            storage.saveTheoryDraft(invalidated, { immediate: isDiscrete });
+            next[q.id] = invalidated;
+            void saveTheoryDraft(invalidated);
           }
         }
       }
-    },
-    [storage],
-  );
+      return next;
+    });
+    void saveTheoryDraft(draft);
+  }, []);
 
   const handleGradedAttempt = useCallback(
     (question: Chapter4Question, draft: QuestionDraft, result: DemoGradeResult) => {
-      const checkedAt = draft.previousCheck?.checkedAt ?? Date.now();
-      storage.recordAttempt({
-        questionId: question.id,
-        mode: 'practice',
-        answerInput: draft.answerInput,
-        status: result.status,
-        feedback: result.message,
-        dependentSourceInput: draft.dependentSourceInput ?? null,
-        checkedAt,
-      });
-
       // Never record syntax errors (`invalid_input`), ungraded, or pure manual review in Mistake Notebook
       if (result.status === 'incorrect') {
-        const curMistakes = storage.getSnapshot().data.mistakeRecords;
-        const optimistic = recordMistakeAttempt(
-          curMistakes[question.id],
-          question,
-          draft.answerInput,
-          result.message,
-          'practice',
-          checkedAt,
-        );
-        storage.recordMistake(
-          {
-            questionId: question.id,
-            sourceLabel: optimistic.sourceLabel,
-            topicIds: question.topicIds,
-            questionType: question.type,
-            difficulty: question.difficulty ?? 'exam',
-            submittedAnswer: draft.answerInput,
-            gradingFeedback: result.message,
-            context: 'practice',
-            timestamp: checkedAt,
-          },
-          optimistic,
-        );
+        setMistakeRecords((prev) => {
+          const nextRec = recordMistakeAttempt(
+            prev[question.id],
+            question,
+            draft.answerInput,
+            result.message,
+            'practice',
+          );
+          void saveMistakeRecord(nextRec);
+          return { ...prev, [question.id]: nextRec };
+        });
       } else if (result.status === 'correct' || result.status === 'partial') {
-        const existing = storage.getSnapshot().data.mistakeRecords[question.id];
-        if (existing) {
-          storage.updateMistakeMeta(markMistakePracticedCorrect(existing), { immediate: true });
-        }
+        setMistakeRecords((prev) => {
+          const existing = prev[question.id];
+          if (!existing) return prev;
+          const updated = markMistakePracticedCorrect(existing);
+          void saveMistakeRecord(updated);
+          return { ...prev, [question.id]: updated };
+        });
       }
     },
-    [storage],
+    [],
   );
 
   const handleAddMistakeFromExam = useCallback(
-    (question: Chapter4Question, answer: string, feedback: string) => {
-      const ts = Date.now();
-      const curMistakes = storage.getSnapshot().data.mistakeRecords;
-      const optimistic = recordMistakeAttempt(
-        curMistakes[question.id],
-        question,
-        answer,
-        feedback,
-        'mock_exam',
-        ts,
-      );
-      storage.recordMistake(
-        {
-          questionId: question.id,
-          sourceLabel: optimistic.sourceLabel,
-          topicIds: question.topicIds,
-          questionType: question.type,
-          difficulty: question.difficulty ?? 'exam',
-          submittedAnswer: answer,
-          gradingFeedback: feedback,
-          context: 'mock_exam',
-          timestamp: ts,
-        },
-        optimistic,
-      );
+    (question: Chapter4Question, answer: string, feedback: string, sessionId?: string) => {
+      setMistakeRecords((prev) => {
+        const nextRec = recordMistakeAttempt(
+          prev[question.id],
+          question,
+          answer,
+          feedback,
+          'mock_exam',
+          Date.now(),
+          sessionId
+            ? { sessionId, attemptKey: `gk2-mock:${sessionId}:${question.id}` }
+            : undefined,
+        );
+        if (nextRec === prev[question.id]) return prev;
+        void saveMistakeRecord(nextRec);
+        return { ...prev, [question.id]: nextRec };
+      });
     },
-    [storage],
+    [],
   );
 
-  const handleUpdateMistake = useCallback(
-    (record: MistakeRecord) => {
-      const prev = storage.getSnapshot().data.mistakeRecords[record.questionId];
-      const isStatusChange = prev?.reviewStatus !== record.reviewStatus;
-      storage.updateMistakeMeta(record, { immediate: isStatusChange });
+  const handleGradedFinalAttempt = useCallback(
+    (question: FinalTheoryQuestion, submittedAnswer: string, res: DemoGradeResult) => {
+      if (res.status === 'incorrect') {
+        setMistakeRecords((prev) => {
+          const nextRec = recordUnifiedMistakeAttempt({
+            existing: prev[question.id],
+            question,
+            examTrack: 'final_theory',
+            submittedAnswer,
+            gradingFeedback: res.message,
+            context: 'practice',
+          });
+          void saveMistakeRecord(nextRec);
+          return { ...prev, [question.id]: nextRec };
+        });
+      } else if (res.status === 'correct') {
+        setMistakeRecords((prev) => {
+          const existing = prev[question.id];
+          if (!existing) return prev;
+          const updated = markMistakePracticedCorrect(existing);
+          void saveMistakeRecord(updated);
+          return { ...prev, [question.id]: updated };
+        });
+      }
     },
-    [storage],
+    [],
   );
 
-  const handleSaveMockExamSession = useCallback(
-    (session: MockExamSession, options?: { immediate?: boolean }) => {
-      storage.saveMockExamSession(session, options);
+  const handleGradedSqlAttempt = useCallback(
+    (question: SqlDemoQuestion, submittedSql: string, response: GradeSqlResponse) => {
+      if (response.passed) {
+        setMistakeRecords((prev) => {
+          const existing = prev[question.id];
+          if (!existing) return prev;
+          const updated = markMistakePracticedCorrect(existing);
+          void saveMistakeRecord(updated);
+          return { ...prev, [question.id]: updated };
+        });
+        return;
+      }
+      const category = classifySqlMistakeCategory(response);
+      if (!category) return;
+      setMistakeRecords((prev) => {
+        const nextRec = recordUnifiedMistakeAttempt({
+          existing: prev[question.id],
+          question,
+          examTrack: 'sql_lab',
+          submittedAnswer: submittedSql,
+          gradingFeedback: response.summaryMessage || 'Chưa đạt yêu cầu kiểm thử SQL.',
+          context: 'practice',
+          sqlErrorCategory: category,
+        });
+        void saveMistakeRecord(nextRec);
+        return { ...prev, [question.id]: nextRec };
+      });
     },
-    [storage],
+    [],
   );
 
-  const handleClaimMockExamSession = useCallback(
-    async (sessionId: string) => {
-      await storage.claimMockExamSession(sessionId);
-    },
-    [storage],
-  );
+  const handleUpdateMistake = useCallback((record: MistakeRecord) => {
+    setMistakeRecords((prev) => ({ ...prev, [record.questionId]: record }));
+    void saveMistakeRecord(record);
+  }, []);
 
-  const handleToggleMarkLessonRead = useCallback(
-    (articleId: string) => {
-      const cur = storage.getSnapshot().data.lessonProgress[articleId];
+  const handleSaveMockExamSession = useCallback((session: MockExamSession) => {
+    setMockExamSessions((prev) => {
+      const idx = prev.findIndex((s) => s.sessionId === session.sessionId);
+      if (idx >= 0) {
+        const copy = [...prev];
+        copy[idx] = session;
+        return copy;
+      }
+      return [session, ...prev];
+    });
+    void saveMockExamSession(session);
+  }, []);
+
+  const handleToggleMarkLessonRead = useCallback((articleId: string) => {
+    setLessonProgress((prev) => {
+      const cur = prev[articleId];
       const now = Date.now();
       const nextRec: LessonProgressRecord = cur?.markedReadAt
-        ? { articleId, openedAt: cur.openedAt, markedReadAt: undefined }
-        : { articleId, openedAt: cur?.openedAt ?? now, markedReadAt: now };
-      storage.saveLessonProgress(nextRec);
-    },
-    [storage],
-  );
+        ? { articleId, openedAt: cur.openedAt, markedReadAt: undefined, markedReadUpdatedAt: now }
+        : { articleId, openedAt: cur?.openedAt ?? now, markedReadAt: now, markedReadUpdatedAt: now };
+      void saveLessonProgress(nextRec);
+      return { ...prev, [articleId]: nextRec };
+    });
+  }, []);
 
-  const handleUpdateSqlDraft = useCallback(
-    (draft: SqlDraft) => {
-      const prev = storage.getSnapshot().data.sqlDrafts[draft.questionId];
-      const isDiscrete =
-        !prev ||
-        prev.uploadedFileName !== draft.uploadedFileName ||
-        JSON.stringify(prev.checkedRubricIds) !== JSON.stringify(draft.checkedRubricIds);
-      storage.saveSqlDraft(draft, { immediate: isDiscrete });
-    },
-    [storage],
-  );
+  const handleUpdateSqlDraft = useCallback((draft: SqlDraft) => {
+    setSqlDrafts((prev) => ({ ...prev, [draft.questionId]: draft }));
+    void saveSqlDraft(draft);
+  }, []);
 
   const handleOpenQuestionFromAnywhere = useCallback(
     (questionId: string) => {
@@ -490,8 +975,19 @@ export function App() {
         navigate('mock-exam');
         return;
       }
-      const resolvedId = LEGACY_DEMO_REDIRECT[questionId] ?? questionId;
+      const resolvedId = resolveLegacyFinalQuestionId(LEGACY_DEMO_REDIRECT[questionId] ?? questionId);
+      if (FINAL_THEORY_BY_ID[resolvedId]) {
+        handleSelectFinalTheoryQuestion(resolvedId);
+        navigate('final-practice');
+        return;
+      }
+      if (SQL_QUESTIONS.some((q) => q.id === resolvedId)) {
+        handleSelectSqlQuestion(resolvedId);
+        navigate('sql');
+        return;
+      }
       if (CH4_BY_ID[resolvedId]) {
+        // Switch filter pool to include the target question if current filter excludes it
         setPracticeFilters((prev) => {
           const currentMatches = filterPracticeQuestions(
             THEORY_QUESTIONS,
@@ -510,7 +1006,7 @@ export function App() {
       }
       navigate('practice');
     },
-    [handleSelectTheoryQuestion, isExamLocked, navigate, theoryDrafts, mistakeRecords],
+    [handleSelectFinalTheoryQuestion, handleSelectSqlQuestion, handleSelectTheoryQuestion, isExamLocked, navigate, theoryDrafts, mistakeRecords],
   );
 
   const handleOpenFullLesson = useCallback(
@@ -543,99 +1039,61 @@ export function App() {
     [isExamLocked, navigate],
   );
 
-  const handleChangeCheatColumns = useCallback(
-    (cols: 1 | 2) => {
-      storage.savePreference('cheatColumns', cols, { force: true });
-    },
-    [storage],
-  );
+  const handleChangeCheatColumns = useCallback((cols: 1 | 2) => {
+    setCheatColumns(cols);
+    void setPreference('cheatColumns', cols);
+  }, []);
 
-  const handleToggleAutoCheckUpdates = useCallback(
-    (enabled: boolean) => {
-      storage.savePreference('autoCheckUpdates', enabled, { force: true });
-    },
-    [storage],
-  );
-
-  const handleCheckForUpdates = useCallback(async () => {
-    setCheckingUpdates(true);
+  const handleResetAllData = useCallback(async () => {
+    sqlMockExamResetting.current = true;
     try {
-      const result = await storage.checkForUpdates();
-      setUpdateCheckResult(result);
-      try {
-        window.localStorage.setItem('dbstudio.lastUpdateCheckAt', String(result.checkedAt));
-      } catch {
-        // Ignore restricted localStorage
+      await sqlMockExamWriteQueue.current;
+      await resetAllLocalData();
+      await flushProgressMirrorNow({ force: true, allowEmptyOverwrite: true });
+      for (const session of sqlMockExamCurrent.current) {
+        if (session.status === 'active') closeMockExamSandbox(session);
       }
-      return result;
-    } catch {
-      const fallback: UpdateCheckResult = {
-        status: 'offline_or_unreachable',
-        currentVersion: RELEASE_PROFILE.version,
-        platform: storageState.runtimePlatform ?? 'unknown',
-        arch: storageState.runtimeArch ?? 'unknown',
-        targetLabel: null,
-        latestVersion: null,
-        releaseName: null,
-        releaseNotes: null,
-        releaseUrl: null,
-        assetName: null,
-        assetDownloadUrl: null,
-        assetSizeBytes: null,
-        publishedAt: null,
-        checkedAt: Date.now(),
-        message: 'Không thể kiểm tra cập nhật do Local Data Service chưa kết nối hoặc đang ngoại tuyến.',
-      };
-      setUpdateCheckResult(fallback);
-      return fallback;
+      sqlMockExamCurrent.current = [];
+      sqlMockExamRevisions.current.clear();
+      setSqlMockExamSaveStatuses({});
+      setSqlMockExamSessions([]);
+      setSqlExamGradingResults([]);
     } finally {
-      setCheckingUpdates(false);
+      sqlMockExamResetting.current = false;
     }
-  }, [storage, storageState.runtimeArch, storageState.runtimePlatform]);
-
-  useEffect(() => {
-    if (
-      !storageState.initialized ||
-      storageState.syncStatus === 'offline' ||
-      storageState.syncStatus === 'connecting' ||
-      !autoCheckUpdates ||
-      autoUpdateCheckedRef.current
-    ) {
-      return;
-    }
-    let lastCheckedAt = 0;
+    setTheme('ivory');
+    setExamDates(DEFAULT_EXAM_DATES);
+    setStudyStartDate(DEFAULT_STUDY_START_DATE);
+    setTheoryDrafts({});
+    setSqlDrafts({});
+    setMistakeRecords({});
+    setMockExamSessions([]);
+    finalMockExamResetting.current = true;
     try {
-      lastCheckedAt = Number(window.localStorage.getItem('dbstudio.lastUpdateCheckAt') || '0');
-    } catch {
-      lastCheckedAt = 0;
+      await finalMockExamController.current?.clear();
+      finalMockExamCurrent.current = [];
+      setFinalMockExamSaveStatuses({});
+      setFinalMockExamSaveErrors({});
+      setFinalMockExamSessions([]);
+    } finally {
+      finalMockExamResetting.current = false;
     }
-    if (!shouldRunDailyUpdateCheck(lastCheckedAt)) {
-      autoUpdateCheckedRef.current = true;
-      return;
-    }
-    autoUpdateCheckedRef.current = true;
-    void handleCheckForUpdates();
-  }, [
-    autoCheckUpdates,
-    handleCheckForUpdates,
-    storageState.initialized,
-    storageState.syncStatus,
-  ]);
-
-  const handleResetAllData = useCallback(
-    async (options?: { discardPending?: boolean }) => {
-      await storage.resetAllData(options);
-      setPracticeFilters(DEFAULT_PRACTICE_FILTERS);
-      setSelectedTheoryIdOverride(THEORY_QUESTIONS[0]?.id ?? '');
-      setSelectedSqlIdOverride(SQL_QUESTIONS[0]?.id ?? '');
-    },
-    [storage],
-  );
+    setLessonProgress({});
+    setActiveRoadmapScope(null);
+    setPracticeFilters(DEFAULT_PRACTICE_FILTERS);
+    setActiveTheoryId(THEORY_QUESTIONS[0]?.id ?? '');
+    setActiveFinalTheoryId(FINAL_THEORY_VERIFIED_QUESTIONS[0]?.id ?? '');
+    setActiveSqlId(SQL_QUESTIONS[0]?.id ?? '');
+  }, []);
 
   const availableTopics = useMemo(
-    () => Array.from(new Set(THEORY_QUESTIONS.flatMap((q) => q.topicIds))).sort(),
+    () =>
+      Array.from(new Set(THEORY_QUESTIONS.flatMap((q) => q.topicIds))).sort(),
     [],
   );
+
+  const gk2ScopeQuestionIds =
+    activeRoadmapScope?.track === 'gk2' ? activeRoadmapScope.questionIds : null;
 
   const filteredTheoryQuestions = useMemo(
     () =>
@@ -644,24 +1102,48 @@ export function App() {
         practiceFilters,
         theoryDrafts,
         mistakeRecords,
+        gk2ScopeQuestionIds,
       ),
-    [practiceFilters, theoryDrafts, mistakeRecords],
+    [practiceFilters, theoryDrafts, mistakeRecords, gk2ScopeQuestionIds],
   );
 
   const handleChangeFilters = useCallback(
     (nextFilters: PracticeFilterState) => {
+      const switchedMajorMode =
+        Boolean(gk2ScopeQuestionIds) &&
+        (nextFilters.studyMode !== practiceFilters.studyMode ||
+          nextFilters.collectionId !== practiceFilters.collectionId ||
+          nextFilters.topicId !== practiceFilters.topicId);
+      const effectiveScopeIds = switchedMajorMode ? null : gk2ScopeQuestionIds;
+      if (switchedMajorMode) {
+        setActiveRoadmapScope(null);
+        if (typeof window !== 'undefined' && window.location.hash.includes('roadmapDay=')) {
+          window.location.hash = `#/${route}`;
+        }
+      }
       setPracticeFilters(nextFilters);
       const nextList = filterPracticeQuestions(
         THEORY_QUESTIONS,
         nextFilters,
         theoryDrafts,
         mistakeRecords,
+        effectiveScopeIds,
       );
       if (nextList.length > 0 && !nextList.some((q) => q.id === activeTheoryId)) {
         handleSelectTheoryQuestion(nextList[0].id);
       }
     },
-    [activeTheoryId, handleSelectTheoryQuestion, theoryDrafts, mistakeRecords],
+    [
+      activeTheoryId,
+      gk2ScopeQuestionIds,
+      handleSelectTheoryQuestion,
+      mistakeRecords,
+      practiceFilters.collectionId,
+      practiceFilters.studyMode,
+      practiceFilters.topicId,
+      route,
+      theoryDrafts,
+    ],
   );
 
   const statusBadge = useMemo(() => {
@@ -671,38 +1153,66 @@ export function App() {
     switch (route) {
       case 'practice':
         return { label: `Ngân hàng GK2 · ${CH4_VERIFIED_QUESTIONS.length} câu xác minh`, tone: 'info' as const };
+      case 'final-practice':
+        return { label: `CK Lý thuyết · ${FINAL_THEORY_VERIFIED_QUESTIONS.length} câu xác minh`, tone: 'info' as const };
+      case 'final-mock-exam':
+        return { label: 'Thi thử CK Lý thuyết · Offline IndexedDB', tone: 'info' as const };
       case 'mock-exam':
-        return { label: 'Thi thử GK2 · Lưu cục bộ', tone: 'info' as const };
+        return { label: 'Thi thử GK2 · Offline IndexedDB', tone: 'info' as const };
       case 'library':
-        return { label: 'Thư viện Chương 4 · 19 chủ đề', tone: 'info' as const };
+        return { label: `Thư viện Kiến thức · ${ALL_KNOWLEDGE_ARTICLES.length} bài (Ch.1–6)`, tone: 'info' as const };
       case 'mistakes':
         return { label: 'Sổ tay lỗi sai · Tự động lưu', tone: 'info' as const };
       case 'roadmap':
-        return { label: 'Lộ trình GK2 · Dữ liệu thực tế', tone: 'success' as const };
+        return { label: 'Lộ trình 30 ngày · GK2 · SQL Lab · CK Lý thuyết', tone: 'success' as const };
       case 'sql':
-        return {
-          label: RELEASE_PROFILE.sqlLabEnabled
-            ? 'SQL Lab · Chế độ nháp'
-            : 'SQL Lab · Chưa mở trong GK2 Edition',
-          tone: 'neutral' as const,
-        };
+        if (sqlRunnerStatus === 'online') {
+          return { label: 'SQL Lab · Local MySQL Sandbox', tone: 'success' as const };
+        }
+        if (sqlRunnerStatus === 'mysql_unavailable') {
+          return { label: 'SQL Lab · MySQL chưa sẵn sàng', tone: 'error' as const };
+        }
+        if (sqlRunnerStatus === 'runtime_error') {
+          return { label: 'SQL Lab · Lỗi cấu hình/danh tính runtime', tone: 'error' as const };
+        }
+        return { label: 'SQL Lab · Backend offline (GK2 vẫn hoạt động)', tone: 'warning' as const };
+      case 'sql-library':
+        return { label: `Thư viện SQL · ${SQL_PATTERNS.length} bài học`, tone: 'info' as const };
+      case 'sql-documents':
+        return { label: 'Tài liệu SQL · Xem trước và in A4', tone: 'info' as const };
+      case 'sql-mock-exam':
+        return { label: 'Thi thử SQL · Phiên làm bài được lưu riêng', tone: 'info' as const };
       case 'cheat-sheet':
-        return { label: 'Phiếu tra cứu A4 · Hỗ trợ in PDF', tone: 'neutral' as const };
+        return { label: 'SQL Cheat Sheet · CK Lab (MySQL 8.4)', tone: 'neutral' as const };
       case 'settings':
-        return { label: 'Cài đặt & Dữ liệu học tập', tone: 'neutral' as const };
+        return { label: 'Cấu hình cục bộ · IndexedDB', tone: 'neutral' as const };
     }
-  }, [isExamLocked, route]);
+  }, [isExamLocked, route, sqlRunnerStatus]);
 
   const isWorkspaceRoute =
     route === 'practice' ||
-    (route === 'sql' && RELEASE_PROFILE.sqlLabEnabled) ||
+    route === 'final-practice' ||
+    route === 'final-mock-exam' ||
+    route === 'sql' ||
+    route === 'sql-library' ||
+    route === 'sql-documents' ||
+    route === 'sql-mock-exam' ||
     route === 'mock-exam' ||
     route === 'library';
-  const supportsFocusMode =
-    route === 'practice' || (route === 'sql' && RELEASE_PROFILE.sqlLabEnabled);
+  const supportsFocusMode = route === 'practice' || route === 'sql' || route === 'final-practice';
+
+  if (isDocumentViewerHash) {
+    return (
+      <PersonalDocumentProvider>
+        <DocumentViewerScreen />
+      </PersonalDocumentProvider>
+    );
+  }
 
   return (
-    <AppShell
+    <PersonalDocumentProvider>
+      <PersonalDocumentGlobalDialog />
+      <AppShell
       activeRoute={route}
       onNavigate={navigate}
       theme={theme}
@@ -714,20 +1224,51 @@ export function App() {
       supportsFocusMode={supportsFocusMode}
       isWorkspaceRoute={isWorkspaceRoute}
       statusBadge={statusBadge}
-      storageSync={{
-        status: storageState.syncStatus,
-        pendingCount: storageState.pendingCount,
-        conflictCount: storageState.conflicts.length,
-        onOpenConflictDialog: () => setConflictDialogOpen(true),
-        onOpenStorageSettings: () => navigate('settings'),
-      }}
       examLocked={isExamLocked}
-      updateAvailableVersion={
-        updateCheckResult?.status === 'update_available'
-          ? updateCheckResult.latestVersion
-          : null
-      }
+      lockedRoute={lockedRoute ?? undefined}
     >
+      {progressRestoreNotice && (
+        <div
+          role="status"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.75rem',
+            padding: '0.6rem 1rem',
+            margin: '0.5rem 1.25rem 0',
+            backgroundColor: 'var(--bg-surface)',
+            border: '1px solid var(--border-subtle)',
+            borderLeft: '3px solid var(--accent-primary)',
+            borderRadius: 'var(--radius-sm)',
+            fontSize: 'var(--text-sm)',
+            color: 'var(--text-primary)',
+          }}
+        >
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+            <CheckCircle2 size={16} style={{ color: 'var(--accent-primary)', flexShrink: 0 }} />
+            <span>{progressRestoreNotice}</span>
+          </span>
+          <button
+            type="button"
+            aria-label="Đóng thông báo khôi phục tiến trình"
+            onClick={() => setProgressRestoreNotice(null)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '0.25rem',
+              background: 'transparent',
+              border: '1px solid transparent',
+              borderRadius: 'var(--radius-sm)',
+              color: 'var(--text-secondary)',
+              cursor: 'pointer',
+            }}
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
       {route === 'roadmap' && (
         <RoadmapScreen
           examDates={examDates}
@@ -738,8 +1279,22 @@ export function App() {
           drafts={theoryDrafts}
           mistakeRecords={mistakeRecords}
           mockExamSessions={mockExamSessions}
+          sqlDrafts={sqlDrafts}
+          sqlMockExamSessions={sqlMockExamSessions}
+          sqlExamGradingResults={sqlExamGradingResults}
+          finalMockExamSessions={finalMockExamSessions}
           activeTheoryQuestionId={activeTheoryId}
           onOpenQuestion={handleOpenQuestionFromAnywhere}
+          onOpenSqlQuestion={(qid) => {
+            handleSelectSqlQuestion(qid);
+            navigate('sql');
+          }}
+          onOpenSqlPattern={handleOpenSqlPattern}
+          onOpenFinalQuestion={(qid) => {
+            handleSelectFinalTheoryQuestion(qid);
+            navigate('final-practice');
+          }}
+          onOpenRoadmapDay={handleOpenRoadmapDay}
           onOpenArticle={handleOpenLessonFromAnywhere}
           onNavigate={navigate}
         />
@@ -755,7 +1310,12 @@ export function App() {
           onUpdateDraft={handleUpdateTheoryDraft}
           onOpenFullLesson={handleOpenFullLesson}
           onGradedAttempt={handleGradedAttempt}
-          onResetFilters={() => handleChangeFilters(DEFAULT_PRACTICE_FILTERS)}
+          roadmapScope={activeRoadmapScope?.track === 'gk2' ? activeRoadmapScope : null}
+          onClearRoadmapScope={clearRoadmapScope}
+          onResetFilters={() => {
+            clearRoadmapScope();
+            handleChangeFilters(DEFAULT_PRACTICE_FILTERS);
+          }}
           filtersHeader={
             <PracticeFiltersBar
               filters={practiceFilters}
@@ -771,61 +1331,88 @@ export function App() {
         />
       )}
 
-      {route === 'sql' &&
-        (RELEASE_PROFILE.sqlLabEnabled ? (
-          <SqlWorkspace
-            questions={SQL_QUESTIONS}
-            activeQuestionId={activeSqlId}
-            onSelectQuestion={handleSelectSqlQuestion}
-            drafts={sqlDrafts}
-            onUpdateDraft={handleUpdateSqlDraft}
-          />
-        ) : (
-          <div className="page-container">
-            <div className="page-header">
-              <div>
-                <h1>SQL Lab chưa mở trong bản GK2 Edition</h1>
-                <p className="page-subtitle">
-                  {RELEASE_PROFILE.editionName} (v{RELEASE_PROFILE.version}) tập trung trọn vẹn cho
-                  kỳ thi Giữa kỳ 2 (Chương 4) và không yêu cầu cài đặt MySQL.
-                </p>
-              </div>
-            </div>
-            <section
-              className="section-block"
-              style={{ maxWidth: 680, display: 'grid', gap: '0.85rem' }}
-            >
-              <p style={{ margin: 0, lineHeight: 1.7 }}>
-                Phân hệ <strong>SQL Lab (MySQL 8.4)</strong> và chấm bài thực hành SQL sẽ được phát
-                hành ở phiên bản tiếp theo. Trong bản GK2 Edition này, bạn có đầy đủ 91 câu hỏi Chương
-                4, 19 bài kiến thức, Thi thử GK2, Sổ tay lỗi sai và Cheat Sheet A4.
-              </p>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: 'var(--text-sm)',
-                  color: 'var(--text-secondary)',
-                }}
-              >
-                Nếu bạn từng lưu bài nháp SQL ở phiên bản trước, dữ liệu nháp vẫn được giữ nguyên an
-                toàn trong kho dữ liệu cục bộ trên máy và trong các bản sao lưu{' '}
-                <code className="inline-code">.dbstudio</code>.
-              </p>
-              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <Button variant="primary" onClick={() => navigate('practice')}>
-                  Đi tới Luyện tập GK2
-                </Button>
-                <Button variant="secondary" onClick={() => navigate('roadmap')}>
-                  Về Lộ trình học
-                </Button>
-              </div>
-            </section>
-          </div>
-        ))}
+      {route === 'final-practice' && (
+        <FinalTheoryWorkspace
+          questions={FINAL_THEORY_VERIFIED_QUESTIONS}
+          knowledgeArticles={ALL_KNOWLEDGE_ARTICLES}
+          activeQuestionId={activeFinalTheoryId}
+          onSelectQuestion={handleSelectFinalTheoryQuestion}
+          drafts={theoryDrafts}
+          onUpdateDraft={handleUpdateTheoryDraft}
+          onOpenFullLesson={handleOpenFullLesson}
+          onGradedAttempt={handleGradedFinalAttempt}
+          roadmapScope={activeRoadmapScope?.track === 'final_theory' ? activeRoadmapScope : null}
+          onClearRoadmapScope={clearRoadmapScope}
+        />
+      )}
+
+      {route === 'final-mock-exam' && (
+        <FinalMockExamScreen
+          sessions={finalMockExamSessions}
+          saveStatuses={finalMockExamSaveStatuses}
+          saveErrors={finalMockExamSaveErrors}
+          onStartSession={handleStartFinalMockExamSession}
+          onUpdateSession={handleUpdateFinalMockExamSession}
+          onRetrySave={handleRetryFinalMockExamSave}
+          onOpenKnowledge={handleOpenFullLesson}
+          onRetryQuestion={handleOpenQuestionFromAnywhere}
+        />
+      )}
+
+      {route === 'sql' && (
+        <SqlWorkspace
+          examSets={SQL_EXAM_SETS}
+          questions={SQL_QUESTIONS}
+          activeQuestionId={activeSqlId}
+          onSelectQuestion={handleSelectSqlQuestion}
+          drafts={sqlDrafts}
+          onUpdateDraft={handleUpdateSqlDraft}
+          onRunnerStatusChange={setSqlRunnerStatus}
+          onGradedSqlAttempt={handleGradedSqlAttempt}
+          onOpenSqlPattern={handleOpenSqlPattern}
+          roadmapScope={activeRoadmapScope?.track === 'sql_lab' ? activeRoadmapScope : null}
+          onClearRoadmapScope={clearRoadmapScope}
+        />
+      )}
+
+      {route === 'sql-library' && (
+        <SqlKnowledgeLibraryScreen
+          patterns={SQL_PATTERNS}
+          initialPatternId={activeSqlPatternId}
+          lessonProgress={lessonProgress}
+          onToggleMarkRead={handleToggleMarkLessonRead}
+          onOpenSqlQuestion={(qid) => {
+            handleSelectSqlQuestion(qid);
+            navigate('sql');
+          }}
+          onOpenDocuments={() => navigate('sql-documents')}
+        />
+      )}
+      {route === 'sql-documents' && <SqlDocumentsScreen patterns={SQL_PATTERNS} />}
+      {route === 'sql-mock-exam' && (
+        <SqlMockExamScreen
+          examSets={SQL_EXAM_SETS}
+          sessions={sqlMockExamSessions}
+          ready={sqlMockExamReady}
+          saveStatuses={sqlMockExamSaveStatuses}
+          getSession={getCurrentSqlMockExamSession}
+          onStartSession={handleStartSqlMockExamSession}
+          onUpdateSession={handleUpdateSqlMockExamSession}
+          onRetrySave={handleRetrySqlMockExamSave}
+          onOpenLibrary={() => navigate('sql-library')}
+          onOpenCheatSheet={() => navigate('cheat-sheet')}
+          onOpenPattern={handleOpenSqlPattern}
+          onRetryQuestion={(qid) => {
+            handleSelectSqlQuestion(qid);
+            navigate('sql');
+          }}
+          onOpenDocuments={() => navigate('sql-documents')}
+        />
+      )}
 
       {route === 'library' && (
         <KnowledgeLibraryScreen
-          articles={KNOWLEDGE_ARTICLES}
+          articles={ALL_KNOWLEDGE_ARTICLES}
           activeArticleId={activeArticleId}
           onSelectArticle={setActiveArticleId}
           onOpenQuestion={handleOpenQuestionFromAnywhere}
@@ -852,19 +1439,21 @@ export function App() {
           sessions={mockExamSessions}
           onSaveSession={handleSaveMockExamSession}
           onAddMistakeFromExam={handleAddMistakeFromExam}
-          clientId={storageState.clientId}
-          onClaimSession={handleClaimMockExamSession}
+          onRetryQuestion={handleOpenQuestionFromAnywhere}
         />
       )}
 
       {route === 'mistakes' && (
         <MistakeNotebookScreen
-          questions={THEORY_QUESTIONS}
+          questions={[...THEORY_QUESTIONS, ...FINAL_THEORY_VERIFIED_QUESTIONS]}
+          sqlQuestions={SQL_QUESTIONS}
           drafts={theoryDrafts}
+          sqlDrafts={sqlDrafts}
           mistakeRecords={mistakeRecords}
           onUpdateMistake={handleUpdateMistake}
           onOpenQuestion={handleOpenQuestionFromAnywhere}
           onOpenKnowledge={handleOpenLessonFromAnywhere}
+          onOpenSqlPattern={handleOpenSqlPattern}
         />
       )}
 
@@ -882,35 +1471,10 @@ export function App() {
           examDates={examDates}
           onUpdateExamDates={handleUpdateExamDates}
           onResetAllData={handleResetAllData}
-          storageState={storageState}
-          onExportBackup={() => storage.exportBackup()}
-          onPreviewBackup={(env) =>
-            storage.previewBackup(env, {
-              theoryQuestionIds: THEORY_QUESTIONS.map((q) => q.id),
-              sqlQuestionIds: SQL_QUESTIONS.map((q) => q.id),
-              lessonArticleIds: KNOWLEDGE_ARTICLES.map((a) => a.id),
-            })
-          }
-          onImportBackup={(env, mode, confirmReplace, options) =>
-            storage.importBackup(env, mode, confirmReplace, options)
-          }
-          onOpenConflicts={() => setConflictDialogOpen(true)}
-          examLocked={isExamLocked}
-          updateCheckResult={updateCheckResult}
-          checkingUpdates={checkingUpdates}
-          autoCheckUpdates={autoCheckUpdates}
-          onCheckForUpdates={handleCheckForUpdates}
-          onToggleAutoCheckUpdates={handleToggleAutoCheckUpdates}
         />
       )}
-
-      <SyncConflictDialog
-        open={conflictDialogOpen}
-        onClose={() => setConflictDialogOpen(false)}
-        conflicts={storageState.conflicts}
-        onResolve={(conflictId, choice) => storage.resolveConflict(conflictId, choice)}
-      />
-    </AppShell>
+      </AppShell>
+    </PersonalDocumentProvider>
   );
 }
 

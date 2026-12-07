@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch5-query-processing",
+  "topicId": "k-ch5-query-processing",
+  "chapterId": "ch5",
+  "chapterTitle": "Chương 5: Xử lý & Tối ưu hóa Truy vấn",
+  "sectionGroup": "Xử lý Truy vấn",
+  "order": 1,
+  "examPriority": "core_exam",
+  "title": "Tổng quan Xử lý Truy vấn & Đánh giá Chi phí",
+  "summary": "Các giai đoạn xử lý truy vấn SQL (Parser, Dịch sang ĐSQH, Optimizer, Execution Engine), vật chất hóa và đường ống.",
+  "keywords": [
+    "xu ly truy van",
+    "parser",
+    "optimizer",
+    "ke hoach thuc thi",
+    "pipelining"
+  ],
+  "learningObjectives": [
+    "Trình bày 3 bước chính: Phân tích & Dịch (Parsing & Translation), Tối ưu hóa (Optimization), Thực thi (Evaluation).",
+    "Phân biệt thực thi kiểu vật chất hóa (Materialization) và đường ống (Pipelining)."
+  ],
+  "prerequisites": [
+    "k-ch3-ra-basics",
+    "k-ch3-sql-queries"
+  ],
+  "intuitiveExplanation": "Khi bạn gửi một câu SQL, DBMS không chạy trực tiếp chuỗi văn bản đó. Nó kiểm tra cú pháp/quyền, dịch sang biểu thức Đại số Quan hệ, rồi nhờ bộ tối ưu hóa (Optimizer) chọn kế hoạch thực thi có chi phí I/O (số lần đọc/ghi khối đĩa) thấp nhất.",
+  "formalDefinition": {
+    "text": "Chuỗi xử lý truy vấn:\n1. **Parser & Translator**: kiểm tra cú pháp, đối chiếu tên bảng/cột trong từ điển dữ liệu, dịch SQL sang biểu thức ĐSQH.\n2. **Optimizer**: sinh các biểu thức tương đương, chọn thuật toán cho từng phép toán (vd: Nested-Loop Join, Sort-Merge Join, Hash Join) dựa trên thống kê (catalog) để ước lượng chi phí.\n3. **Evaluation Engine**: thực thi cây kế hoạch.\n\n- **Materialization**: ghi kết quả trung gian ra đĩa rồi mới đưa cho phép toán cha.\n- **Pipelining**: truyền trực tiếp bộ kết quả sang phép toán cha trong bộ nhớ, giảm I/O đĩa.",
+    "formulas": []
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch5-cost",
+      "title": "Ví dụ: Yếu tố chi phí chủ yếu trong hệ CSDL đĩa",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Trong tối ưu hóa truy vấn trên hệ CSDL lưu trữ đĩa từ, chi phí nào thường chiếm tỷ trọng lớn nhất?",
+      "steps": [
+        "Tốc độ CPU và bộ nhớ trong nhanh hơn đĩa từ hàng nghìn đến hàng triệu lần.",
+        "Do đó số lần truy cập khối đĩa (Disk I/O) là thước đo chi phí chính."
+      ],
+      "conclusion": "Chi phí truy cập đĩa (số block transfers / seeks).",
+      "verificationNote": "Đối chiếu 11_query_processing.pdf tr.28."
+    },
+    {
+      "id": "ex-ch5-pipeline-vs-mat",
+      "title": "Ví dụ: So sánh Materialization và Pipelining",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Với cây truy vấn $\\pi_{\\text{TenSV}}(\\sigma_{\\text{Lop='A'}}(\\text{SinhVien}))$, Pipelining tiết kiệm chi phí thế nào?",
+      "steps": [
+        "Nếu dùng Materialization: $\\sigma$ ghi toàn bộ sinh viên lớp `'A'` ra tệp tạm trên đĩa, rồi $\\pi$ mới đọc lại từ đĩa.",
+        "Nếu dùng Pipelining: ngay khi $\\sigma$ tìm thấy 1 bộ thỏa `Lop='A'`, nó đẩy thẳng bộ đó lên $\\pi$ trong RAM để loại bớt cột."
+      ],
+      "conclusion": "Pipelining loại bỏ hoàn toàn I/O ghi/đọc bảng trung gian.",
+      "verificationNote": "Đối chiếu 11_query_processing.pdf tr.30–34."
+    }
+  ],
+  "commonMistakes": [
+    "Cho rằng bộ tối ưu hóa luôn tìm được kế hoạch tối ưu tuyệt đối trên mọi truy vấn phức tạp (thực tế dùng heuristic + ước lượng chi phí).",
+    "Nghĩ rằng mọi phép toán đều có thể pipeline hoàn toàn (các phép toán chặn như `Sort` hoặc `Hash Join` pha build vẫn cần vật chất hóa một phần).",
+    "Bỏ qua vai trò của System Catalog (thống kê số bộ, số block, chỉ mục) trong việc ước lượng chi phí."
+  ],
+  "quickRevision": {
+    "definition": "SQL → Parser → ĐSQH → Optimizer (chọn kế hoạch chi phí I/O thấp nhất) → Thực thi.",
+    "formulas": [],
+    "algorithmSteps": [],
+    "keyTips": [
+      "Pipelining giảm ghi đĩa trung gian so với Materialization.",
+      "Ước lượng chi phí dựa vào thống kê trong System Catalog."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c56",
+      "title": "Co so du lieu C5-6.pdf",
+      "pages": [
+        3,
+        5,
+        6
+      ],
+      "contentType": "slide_course"
+    },
+    {
+      "materialId": "slide-it3090-11",
+      "title": "11_query_processing.pdf",
+      "pages": [
+        7,
+        8,
+        9,
+        10,
+        28
+      ],
+      "contentType": "slide_course"
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch5-ra-optimization"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch5-01",
+    "final-auth-ch5-07",
+    "final-auth-ch5-09",
+    "final-auth-ch5-14",
+    "final-auth-ch5-19",
+    "final-auth-ch5-21"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C5-6.pdf tr.3–6 và 11_query_processing.pdf."
+  }
+}
