@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch3-ra-join-division",
+  "topicId": "k-ch3-ra-join-division",
+  "chapterId": "ch3",
+  "chapterTitle": "Chương 3: Đại số Quan hệ & SQL Lý thuyết",
+  "sectionGroup": "Đại số Quan hệ",
+  "order": 2,
+  "examPriority": "core_exam",
+  "title": "Phép Kết nối (Join) & Phép Chia (Division)",
+  "summary": "Theta-join, kết nối tự nhiên (Natural Join), kết nối ngoài (Outer Join) và phép chia R ÷ S.",
+  "keywords": [
+    "ket noi tu nhien",
+    "natural join",
+    "outer join",
+    "phep chia",
+    "division"
+  ],
+  "learningObjectives": [
+    "Tính chính xác kết quả của $R \\bowtie S$ (kết nối tự nhiên) trên hai bảng dữ liệu.",
+    "Phân biệt Left / Right / Full Outer Join (giữ bộ không khớp kèm NULL).",
+    "Tính $R \\div S$ và biểu diễn phép chia qua các phép toán cơ bản $\\pi, \\times, -$."
+  ],
+  "prerequisites": [
+    "k-ch3-ra-basics"
+  ],
+  "intuitiveExplanation": "Kết nối tự nhiên ($R \\bowtie S$ hoặc $R * S$) ghép các dòng có giá trị bằng nhau trên **tất cả các thuộc tính trùng tên** và chỉ giữ lại một bản sao của các cột chung đó. Phép chia ($R \\div S$) trả lời các câu hỏi dạng \"với mọi\" (tìm $x$ liên kết với *tất cả* $y$ trong $S$).",
+  "formalDefinition": {
+    "text": "- **Kết nối tự nhiên**: $R(A, B) \\bowtie S(B, C) = \\pi_{A,B,C}(\\sigma_{R.B = S.B}(R \\times S))$.\n- **Phép chia** với $R(X, Y)$ và $S(Y)$:\n$$R \\div S = \\pi_X(R) - \\pi_X\\big((\\pi_X(R) \\times S) - R\\big)$$",
+    "formulas": [
+      {
+        "label": "Biểu diễn phép chia",
+        "latex": "R \\div S = \\pi_X(R) - \\pi_X\\big((\\pi_X(R) \\times S) - R\\big)"
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch3-natjoin",
+      "title": "Ví dụ: Kết nối tự nhiên không có cột chung",
+      "origin": "custom_example",
+      "difficulty": "exam_level",
+      "problem": "Nếu $R(A, B)$ và $S(C, D)$ không có thuộc tính nào trùng tên, $R \\bowtie S$ cho kết quả gì?",
+      "steps": [
+        "Không có điều kiện bằng trên thuộc tính chung nào.",
+        "Mọi bộ của $R$ đều ghép với mọi bộ của $S$."
+      ],
+      "conclusion": "$R \\bowtie S$ suy biến thành tích Đề-các $R \\times S$.",
+      "verificationNote": "Đối chiếu Co so du lieu C3.pdf tr.19."
+    },
+    {
+      "id": "ex-ch3-ra-div-concrete",
+      "title": "Ví dụ: Tính trực tiếp phép chia r ÷ s",
+      "origin": "slide_example",
+      "difficulty": "intermediate",
+      "problem": "Cho $r(A, B) = \\{(1, x), (1, y), (2, x), (3, x), (3, y)\\}$ và $s(B) = \\{x, y\\}$. Tính $r \\div s$.",
+      "steps": [
+        "Lược đồ kết quả của $r(A, B) \\div s(B)$ chỉ còn thuộc tính $A$.",
+        "Xét từng giá trị $A$: $A=1$ đi với $\\{x, y\\} \\supseteq s$ (nhận); $A=2$ chỉ đi với $\\{x\\}$ (loại); $A=3$ đi với $\\{x, y\\} \\supseteq s$ (nhận)."
+      ],
+      "conclusion": "$r \\div s = \\{1, 3\\}$.",
+      "verificationNote": "Đối chiếu Co so du lieu C3.pdf tr.28–31."
+    }
+  ],
+  "commonMistakes": [
+    "Nhầm lẫn kết nối tự nhiên (gộp 1 cột chung) với tích Đề-các có chọn (giữ cả 2 cột chung).",
+    "Trong phép chia $R(X, Y) \\div S(Y)$, quên rằng kết quả chỉ gồm các cột $X$ (không chứa $Y$).",
+    "Nhầm phép chia $r \\div s$ với phép kết nối tự nhiên $r \\bowtie s$ (kết nối giữ lại cả thuộc tính $B$, còn phép chia loại bỏ các thuộc tính của $s$)."
+  ],
+  "quickRevision": {
+    "definition": "Natural Join ghép theo mọi cột trùng tên và gộp cột; Division tìm X đi với mọi Y trong S.",
+    "formulas": [
+      {
+        "label": "Biểu diễn phép chia",
+        "latex": "R \\div S = \\pi_X(R) - \\pi_X\\big((\\pi_X(R) \\times S) - R\\big)"
+      }
+    ],
+    "algorithmSteps": [],
+    "keyTips": [
+      "Outer Join giữ lại dòng không khớp và điền NULL.",
+      "Nếu R và S không chung cột, R ⋈ S = R × S."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c3",
+      "title": "Co so du lieu C3.pdf",
+      "pages": [
+        17,
+        19,
+        22,
+        24
+      ],
+      "contentType": "slide_course"
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch3-ra-basics",
+    "k-ch5-ra-optimization"
+  ],
+  "relatedQuestionIds": [
+    "final-syn-short-02"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C3.pdf tr.17–24."
+  }
+}

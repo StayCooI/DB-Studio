@@ -431,16 +431,21 @@ describe('Phase 2.4 Midterm MVP Acceptance Tests', () => {
     expect(pacing.totalStudyWindowDays).toBe(7);
   });
 
-  it('defines Dexie schema v2 cleanly with all required stores for persistence and migration', () => {
+  it('keeps the Phase 2.4 stores in the current Dexie schema', () => {
     const db = new DbStudioDatabase('dbstudio_test_schema');
-    expect(db.verno).toBe(2);
+    expect(db.verno).toBe(8);
     const tableNames = db.tables.map((t) => t.name).sort();
     expect(tableNames).toEqual([
+      'finalMockExamSessions',
       'lessonProgress',
       'mistakeRecords',
       'mockExamSessions',
+      'personalDocuments',
       'preferences',
       'sqlDrafts',
+      'sqlExamGradingResults',
+      'sqlExamSubmissions',
+      'sqlMockExamSessions',
       'theoryDrafts',
     ]);
   });

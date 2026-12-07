@@ -1,0 +1,3594 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "lab3-c-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-constraint"
+    ],
+    "section": "Lab 3.c",
+    "points": 1,
+    "title": "3.c.1 — Ràng buộc vị trí thi đấu của cầu thủ",
+    "prompt": "Khi thêm cầu thủ mới, kiểm tra vị trí trên sân (`VITRI`) của cầu thủ chỉ thuộc một trong các vị trí sau: `Thủ môn`, `Tiền đạo`, `Tiền vệ`, `Trung vệ`, `Hậu vệ`.\n\n**Chuyển thể MySQL 8.4**: SQL Server dùng `CREATE RULE` + `sp_bindrule` hoặc `CHECK`; MySQL 8.4 không có `CREATE RULE`, sử dụng `ALTER TABLE CAUTHU ADD CONSTRAINT ... CHECK (...)`.",
+    "datasetId": "qlbongda-lab3c-unconstrained-v1",
+    "datasetName": "QLBongDa (Lab 3.c & Lab 4)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE CAUTHU\nADD CONSTRAINT chk_cauthu_vitri\nCHECK (VITRI IN ('Thủ môn', 'Tiền đạo', 'Tiền vệ', 'Trung vệ', 'Hậu vệ'));",
+    "testCaseIds": [
+      "tc-qlbongda-unconstrained-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-c-1-r1",
+        "criterion": "Thêm ràng buộc CHECK trên CAUTHU(VITRI) chấp nhận đúng 5 vị trí hợp lệ."
+      },
+      {
+        "id": "lab3-c-1-r2",
+        "criterion": "Hiểu rằng MySQL 8.4 không có CREATE RULE như SQL Server và thay bằng CHECK constraint."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.c.1",
+      "isSynthetic": false,
+      "note": "Bài tập chuyển thể từ CREATE RULE (T-SQL) sang CHECK constraint trong MySQL 8.4.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "MySQL 8.4 không hỗ trợ `CREATE RULE`; hãy dùng `ALTER TABLE CAUTHU ADD CONSTRAINT ... CHECK (...)`.",
+      "level2": "Kiểm tra `VITRI IN ('Thủ môn', 'Tiền đạo', 'Tiền vệ', 'Trung vệ', 'Hậu vệ')`.",
+      "solution": "Dùng `ALTER TABLE CAUTHU ADD CONSTRAINT chk_cauthu_vitri CHECK (VITRI IN ('Thủ môn', 'Tiền đạo', 'Tiền vệ', 'Trung vệ', 'Hậu vệ'));`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "CAUTHU",
+      "requiredRowCounts": {
+        "CAUTHU": 9
+      },
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Chấp nhận vị trí hợp lệ ('Tiền vệ')",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Test Hợp Lệ', 'Tiền vệ', '2000-01-01', NULL, 'BBD', 'VN', 91);",
+          "expectSuccess": true
+        },
+        {
+          "label": "Từ chối vị trí không hợp lệ ('HLV')",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Test Sai Vị Trí', 'HLV', '2000-01-01', NULL, 'BBD', 'VN', 92);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc danh sách giá trị hợp lệ cho VITRI.",
+      "patternIds": [
+        "check-constraint",
+        "alter-table"
+      ],
+      "stepByStep": [
+        "Cột cần kiểm soát là CAUTHU.VITRI.",
+        "Thêm CHECK với đúng năm chuỗi vị trí tiếng Việt như đề.",
+        "Kiểm tra giá trị ngoài danh sách bị từ chối; MySQL 8.4 không dùng CREATE RULE."
+      ],
+      "commonMistakes": [
+        "Sai chính tả/khác dấu tạo miền không khớp dữ liệu được chấp nhận.",
+        "CHECK với NULL cho kết quả UNKNOWN; nếu NULL cũng không hợp lệ thì cần NOT NULL."
+      ],
+      "lookupKeywords": [
+        "CHECK IN list",
+        "ALTER TABLE CAUTHU",
+        "MySQL no CREATE RULE"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-c-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-constraint"
+    ],
+    "section": "Lab 3.c",
+    "points": 1,
+    "title": "3.c.2 — Ràng buộc vai trò huấn luyện viên",
+    "prompt": "Khi phân công huấn luyện viên, kiểm tra vai trò (`VAITRO`) của huấn luyện viên chỉ thuộc một trong các vai trò sau: `HLV chính`, `HLV phụ`, `HLV thể lực`, `HLV thủ môn`.\n\n**Chuyển thể MySQL 8.4**: Dùng `ALTER TABLE HLV_CLB ADD CONSTRAINT ... CHECK (...)` thay cho `CREATE RULE`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE HLV_CLB\nADD CONSTRAINT chk_hlvclb_vaitro\nCHECK (VAITRO IN ('HLV chính', 'HLV phụ', 'HLV thể lực', 'HLV thủ môn'));",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-c-2-r1",
+        "criterion": "Thêm ràng buộc CHECK trên HLV_CLB(VAITRO) chấp nhận đúng 4 vai trò hợp lệ."
+      },
+      {
+        "id": "lab3-c-2-r2",
+        "criterion": "Giữ nguyên 6 bản ghi phân công hiện có trong HLV_CLB."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.c.2",
+      "isSynthetic": false,
+      "note": "Bài tập chuyển thể từ CREATE RULE (T-SQL) sang CHECK constraint trong MySQL 8.4.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `ALTER TABLE HLV_CLB ADD CONSTRAINT ... CHECK (...)`.",
+      "level2": "Kiểm tra `VAITRO IN ('HLV chính', 'HLV phụ', 'HLV thể lực', 'HLV thủ môn')`.",
+      "solution": "Dùng `ALTER TABLE HLV_CLB ADD CONSTRAINT chk_hlvclb_vaitro CHECK (VAITRO IN ('HLV chính', 'HLV phụ', 'HLV thể lực', 'HLV thủ môn'));`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "HLV_CLB",
+      "requiredRowCounts": {
+        "HLV_CLB": 6
+      },
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Chấp nhận vai trò hợp lệ ('HLV thể lực')",
+          "sql": "INSERT INTO HLV_CLB (MAHLV, MACLB, VAITRO) VALUES ('HLV01', 'SDN', 'HLV thể lực');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Từ chối vai trò không hợp lệ ('HLV trưởng')",
+          "sql": "INSERT INTO HLV_CLB (MAHLV, MACLB, VAITRO) VALUES ('HLV02', 'HAGL', 'HLV trưởng');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc danh sách VAITRO khi phân công HLV.",
+      "patternIds": [
+        "check-constraint",
+        "alter-table"
+      ],
+      "stepByStep": [
+        "Cột nằm ở HLV_CLB.VAITRO.",
+        "Thêm CHECK IN với bốn vai trò theo đúng chuỗi quy định.",
+        "Có thể xác nhận bằng một vai trò hợp lệ và một giá trị không có trong danh sách."
+      ],
+      "commonMistakes": [
+        "Không áp CHECK lên HUANLUYENVIEN vì vai trò thuộc quan hệ phân công.",
+        "Không dùng chuỗi hoa/thường hoặc dấu khác quy ước lưu trong dữ liệu."
+      ],
+      "lookupKeywords": [
+        "CHECK IN list",
+        "HLV_CLB VAITRO",
+        "MySQL constraint"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-c-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-constraint",
+      "sql-trigger"
+    ],
+    "section": "Lab 3.c",
+    "points": 1,
+    "title": "3.c.3 — Kiểm tra tuổi cầu thủ >= 18 (Chuyển thể Trigger)",
+    "prompt": "Khi thêm cầu thủ mới, kiểm tra cầu thủ đó có tuổi phải đủ `18` trở lên (chỉ tính năm sinh: `YEAR(CURDATE()) - YEAR(NGAYSINH) >= 18`).\n\n**Bài tập chuyển thể MySQL 8.4**: Trong SQL Server có thể viết `CHECK (YEAR(GETDATE()) - YEAR(NGAYSINH) >= 18)`, nhưng MySQL 8.4 **cấm** dùng hàm không tất định như `CURDATE()` / `NOW()` trong `CHECK` (`ERROR 3814`). Do đó trong MySQL 8.4 cần cài đặt bằng `BEFORE INSERT` **Trigger** kết hợp `SIGNAL SQLSTATE '45000'`.",
+    "datasetId": "qlbongda-lab3c-unconstrained-v1",
+    "datasetName": "QLBongDa (Lab 3.c & Lab 4)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_cauthu_tuoi_18\nBEFORE INSERT ON CAUTHU\nFOR EACH ROW\nBEGIN\n  IF NEW.NGAYSINH IS NOT NULL AND (YEAR(CURDATE()) - YEAR(NEW.NGAYSINH)) < 18 THEN\n    SIGNAL SQLSTATE '45000'\n      SET MESSAGE_TEXT = 'Cầu thủ phải đủ 18 tuổi trở lên (tính theo năm sinh).';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-unconstrained-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-c-3-r1",
+        "criterion": "Giải thích được vì sao CHECK với CURDATE() bị lỗi ERROR 3814 trong MySQL 8.4."
+      },
+      {
+        "id": "lab3-c-3-r2",
+        "criterion": "Trigger BEFORE INSERT chặn cầu thủ chưa đủ 18 tuổi bằng SIGNAL SQLSTATE '45000' và cho phép cầu thủ >= 18 tuổi."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.c.3",
+      "isSynthetic": false,
+      "note": "Bài tập chuyển thể: T-SQL CHECK(YEAR(GETDATE()) - YEAR(NGAYSINH) >= 18) -> MySQL 8.4 BEFORE INSERT Trigger (vì MySQL cấm CURDATE() trong CHECK).",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "MySQL 8.4 không cho phép `CURDATE()` trong `CHECK` (`ERROR 3814`). Hãy dùng `CREATE TRIGGER ... BEFORE INSERT ON CAUTHU`.",
+      "level2": "Trong thân trigger, kiểm tra `YEAR(CURDATE()) - YEAR(NEW.NGAYSINH) < 18` rồi gọi `SIGNAL SQLSTATE '45000'`.",
+      "solution": "Dùng `DELIMITER //`, tạo `BEFORE INSERT ON CAUTHU FOR EACH ROW` và `SIGNAL SQLSTATE '45000'` khi tuổi < 18."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "CAUTHU",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Biên 18 tuổi (chấp nhận: sinh cách đây đúng 18 năm)",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Test Biên 18', 'Tiền đạo', DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 18 YEAR), '%Y-05-10'), NULL, 'BBD', 'VN', 92);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) AS cnt FROM CAUTHU WHERE HOTEN = 'Test Biên 18';",
+          "expectedDataSql": "SELECT 1 AS cnt;"
+        },
+        {
+          "label": "Biên 19 tuổi (chấp nhận: sinh cách đây 19 năm)",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Test Biên 19', 'Tiền vệ', DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 19 YEAR), '%Y-05-10'), NULL, 'BBD', 'VN', 93);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) AS cnt FROM CAUTHU WHERE HOTEN = 'Test Biên 19';",
+          "expectedDataSql": "SELECT 1 AS cnt;"
+        },
+        {
+          "label": "Biên 17 tuổi (từ chối: sinh cách đây 17 năm)",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Test Biên 17', 'Tiền đạo', DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 17 YEAR), '%Y-05-10'), NULL, 'BBD', 'VN', 94);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1644
+          ],
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Chặn INSERT cầu thủ chưa đủ 18 theo quy ước năm hiện tại.",
+      "patternIds": [
+        "create-trigger",
+        "business-rule-check",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "CHECK MySQL không chấp nhận CURDATE() không tất định; cần BEFORE INSERT trigger trên CAUTHU.",
+        "Trong trigger kiểm tra NEW.NGAYSINH và công thức YEAR(CURDATE()) - YEAR(NEW.NGAYSINH) < 18.",
+        "Nếu vi phạm, SIGNAL SQLSTATE 45000; giữ đúng quy ước chỉ xét năm sinh, không xét ngày/tháng."
+      ],
+      "commonMistakes": [
+        "Dùng tuổi chính xác theo ngày sẽ khác quy ước chỉ trừ năm.",
+        "Chỉ tạo AFTER INSERT không thể chặn dòng trước khi lưu."
+      ],
+      "lookupKeywords": [
+        "MySQL 8.4 CHECK nondeterministic",
+        "BEFORE INSERT NEW",
+        "SIGNAL 45000 age"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-c-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-constraint"
+    ],
+    "section": "Lab 3.c",
+    "points": 1,
+    "title": "3.c.4 — Kiểm tra định dạng kết quả trận đấu",
+    "prompt": "Kiểm tra kết quả trận đấu (`TRANDAU.KETQUA`) có dạng `số_bàn_thắng-số_bàn_thua` (ví dụ `3-0`, `12-1`).\n\n**Lưu ý MySQL 8.4**: Dùng `REGEXP '^[0-9]+-[0-9]+$'` trong `CHECK` constraint để kiểm tra chính xác hai vế là chữ số ngăn cách bởi `-` (chặt chẽ hơn `LIKE '%-%'`).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE TRANDAU\nADD CONSTRAINT chk_trandau_ketqua\nCHECK (KETQUA REGEXP '^[0-9]+-[0-9]+$');",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-c-4-r1",
+        "criterion": "Ràng buộc CHECK trên TRANDAU(KETQUA) chấp nhận định dạng '2-1' và từ chối '2:1' hoặc 'ab-cd'."
+      },
+      {
+        "id": "lab3-c-4-r2",
+        "criterion": "Bảo toàn 8 trận đấu gốc trong TRANDAU."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.c.4",
+      "isSynthetic": false,
+      "note": "Bài tập chuyển thể từ CREATE RULE / LIKE '%-%' (T-SQL) sang CHECK REGEXP trong MySQL 8.4.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `ALTER TABLE TRANDAU ADD CONSTRAINT ... CHECK (...)`.",
+      "level2": "Dùng `KETQUA REGEXP '^[0-9]+-[0-9]+$'` (tránh `LIKE '%-%'` vì cho phép cả chữ cái như `'a-b'`).",
+      "solution": "Dùng `ALTER TABLE TRANDAU ADD CONSTRAINT chk_trandau_ketqua CHECK (KETQUA REGEXP '^[0-9]+-[0-9]+$');`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "TRANDAU",
+      "requiredRowCounts": {
+        "TRANDAU": 8
+      },
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "Chấp nhận kết quả hợp lệ ('2-1')",
+          "sql": "INSERT INTO TRANDAU (NAM, VONG, NGAYTD, MACLB1, MACLB2, MASAN, KETQUA) VALUES (2009, 5, '2009-03-14', 'BBD', 'SDN', 'GD', '2-1');",
+          "expectSuccess": true
+        },
+        {
+          "label": "Từ chối sai dấu phân cách ('2:1')",
+          "sql": "INSERT INTO TRANDAU (NAM, VONG, NGAYTD, MACLB1, MACLB2, MASAN, KETQUA) VALUES (2009, 5, '2009-03-15', 'BBD', 'HAGL', 'GD', '2:1');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        },
+        {
+          "label": "Từ chối không phải chữ số ('ab-cd')",
+          "sql": "INSERT INTO TRANDAU (NAM, VONG, NGAYTD, MACLB1, MACLB2, MASAN, KETQUA) VALUES (2009, 5, '2009-03-16', 'BBD', 'KKH', 'GD', 'ab-cd');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc chuỗi tỷ số theo dạng một hoặc nhiều chữ số, dấu gạch, chữ số.",
+      "patternIds": [
+        "check-constraint",
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Áp dụng CHECK lên TRANDAU.KETQUA.",
+        "Dùng `REGEXP '^[0-9]+-[0-9]+$'` để buộc đúng hai số nguyên không âm cách bởi một dấu gạch.",
+        "Thử dạng `3-0` và `12-1` hợp lệ; từ chối `3:0`, `-1-0` hoặc chữ."
+      ],
+      "commonMistakes": [
+        "LIKE %-% chỉ kiểm tra có dấu gạch, không kiểm tra hai vế là số.",
+        "Quên neo `^` và `$` có thể cho phép ký tự thừa đầu/cuối."
+      ],
+      "lookupKeywords": [
+        "CHECK REGEXP",
+        "KETQUA score format",
+        "MySQL regular expression"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.1 — View cầu thủ SHB Đà Nẵng quốc tịch Bra-xin",
+    "prompt": "Tạo `VIEW` cho biết mã số, họ tên, ngày sinh, địa chỉ và vị trí (`MACT`, `HOTEN`, `NGAYSINH`, `DIACHI`, `VITRI`) của các cầu thủ thuộc đội bóng `\"SHB Đà Nẵng\"` có quốc tịch `\"Bra-xin\"`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v1 AS\nSELECT ct.MACT, ct.HOTEN, ct.NGAYSINH, ct.DIACHI, ct.VITRI\nFROM CAUTHU ct\nJOIN CAULACBO clb ON ct.MACLB = clb.MACLB\nJOIN QUOCGIA qg ON ct.MAQG = qg.MAQG\nWHERE clb.TENCLB = 'SHB Đà Nẵng'\n  AND qg.TENQG = 'Bra-xin';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-1-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-1-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACT",
+        "HOTEN",
+        "NGAYSINH",
+        "DIACHI",
+        "VITRI"
+      ],
+      "rows": [
+        [
+          6,
+          "Ronaldo",
+          "1989-12-12",
+          null,
+          "Tiền vệ"
+        ],
+        [
+          7,
+          "Robinho",
+          "1989-10-12",
+          null,
+          "Tiền vệ"
+        ]
+      ],
+      "note": "2 cầu thủ trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.1",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.1.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "Dùng `CREATE VIEW <tên_view> AS SELECT ...` kết hợp `JOIN CAULACBO` và `JOIN QUOCGIA`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view cầu thủ SHB Đà Nẵng quốc tịch Bra-xin.",
+      "patternIds": [
+        "create-view",
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "View cần MACT/HOTEN/NGAYSINH/DIACHI/VITRI từ CAUTHU.",
+        "JOIN CAULACBO qua MACLB và QUOCGIA qua MAQG.",
+        "Lọc TENCLB, TENQG theo đúng tên yêu cầu và đặt câu SELECT trong CREATE VIEW."
+      ],
+      "commonMistakes": [
+        "Tên bảng/cột trong view phải tồn tại trong schema QLBongDa.",
+        "JOIN thiếu một FK có thể nhân bản hoặc ghép sai cầu thủ."
+      ],
+      "lookupKeywords": [
+        "CREATE VIEW",
+        "JOIN CAUTHU CAULACBO QUOCGIA",
+        "view filters"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.2 — View kết quả trận đấu vòng 3 năm 2009",
+    "prompt": "Tạo `VIEW` cho biết kết quả (`MATRAN`, `NGAYTD`, `TENSAN`, `TENCLB1`, `TENCLB2`, `KETQUA`) các trận đấu vòng `3` của mùa bóng năm `2009`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v2 AS\nSELECT td.MATRAN, td.NGAYTD, svd.TENSAN, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\nFROM TRANDAU td\nJOIN SANVD svd ON td.MASAN = svd.MASAN\nJOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\nJOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\nWHERE td.VONG = 3\n  AND td.NAM = 2009;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-2-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-2-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MATRAN",
+        "NGAYTD",
+        "TENSAN",
+        "TENCLB1",
+        "TENCLB2",
+        "KETQUA"
+      ],
+      "rows": [
+        [
+          5,
+          "2009-03-01",
+          "Tuy Hòa",
+          "THÉP PHÚ YÊN",
+          "GẠCH ĐỒNG TÂM LONG AN",
+          "0-2"
+        ],
+        [
+          6,
+          "2009-03-01",
+          "Nha Trang",
+          "KHATOCO KHÁNH HÒA",
+          "BECAMEX BÌNH DƯƠNG",
+          "0-1"
+        ]
+      ],
+      "note": "2 trận vòng 3 năm 2009."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.2",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.2.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "JOIN `TRANDAU` với `SANVD` và 2 lần `CAULACBO` (đặt alias `TENCLB1`, `TENCLB2`), lọc `VONG = 3 AND NAM = 2009`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view trận vòng 3 mùa 2009 kèm sân và tên hai CLB.",
+      "patternIds": [
+        "create-view",
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "Dùng TRANDAU làm bảng gốc, nối SANVD và CAULACBO hai lần bằng alias.",
+        "Chọn MATRAN, NGAYTD, TENSAN, TENCLB1, TENCLB2, KETQUA làm các cột đầu ra của view.",
+        "Lọc NAM=2009, VONG=3; tạo view để truy vấn lại danh sách này."
+      ],
+      "commonMistakes": [
+        "Không đặt alias riêng cho hai phía CLB sẽ mơ hồ tên.",
+        "Bỏ năm lọc khiến view trộn nhiều mùa."
+      ],
+      "lookupKeywords": [
+        "CREATE VIEW matches",
+        "self join teams",
+        "VONG NAM"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.3 — View huấn luyện viên Việt Nam đang làm việc tại CLB",
+    "prompt": "Tạo `VIEW` cho biết mã huấn luyện viên, họ tên, ngày sinh, địa chỉ, vai trò và tên CLB đang làm việc (`MAHLV`, `TENHLV`, `NGAYSINH`, `DIACHI`, `VAITRO`, `TENCLB`) của các huấn luyện viên có quốc tịch `\"Việt Nam\"`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v3 AS\nSELECT hlv.MAHLV, hlv.TENHLV, hlv.NGAYSINH, hlv.DIACHI, hc.VAITRO, clb.TENCLB\nFROM HUANLUYENVIEN hlv\nJOIN HLV_CLB hc ON hlv.MAHLV = hc.MAHLV\nJOIN CAULACBO clb ON hc.MACLB = clb.MACLB\nJOIN QUOCGIA qg ON hlv.MAQG = qg.MAQG\nWHERE qg.TENQG = 'Việt Nam';",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-3-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-3-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.3",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.3.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "JOIN `HUANLUYENVIEN`, `HLV_CLB`, `CAULACBO`, `QUOCGIA` và lọc `TENQG = 'Việt Nam'`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view phân công của HLV quốc tịch Việt Nam.",
+      "patternIds": [
+        "create-view",
+        "inner-join",
+        "where-conditions"
+      ],
+      "stepByStep": [
+        "Nối HUANLUYENVIEN với HLV_CLB, CAULACBO và QUOCGIA.",
+        "Lấy MAHLV/TENHLV/ngày sinh/địa chỉ/VAITRO/TENCLB.",
+        "Lọc quốc gia Việt Nam trong câu SELECT của view."
+      ],
+      "commonMistakes": [
+        "Lấy HLV chưa có phân công nếu dùng LEFT JOIN sẽ không đúng câu “đang làm việc”.",
+        "Cột VAITRO lấy từ HLV_CLB, không phải thông tin cá nhân HLV."
+      ],
+      "lookupKeywords": [
+        "CREATE VIEW coach assignment",
+        "HLV_CLB JOIN",
+        "Vietnam country filter"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.4 — View CLB có nhiều hơn 2 cầu thủ nước ngoài",
+    "prompt": "Tạo `VIEW` cho biết mã câu lạc bộ, tên câu lạc bộ, tên sân vận động, địa chỉ (`MACLB`, `TENCLB`, `TENSAN`, `DIACHI`) và số lượng cầu thủ nước ngoài (có quốc tịch khác `\"Việt Nam\"`) tương ứng của các câu lạc bộ có nhiều hơn `2` cầu thủ nước ngoài.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v4 AS\nSELECT clb.MACLB, clb.TENCLB, svd.TENSAN, svd.DIACHI, COUNT(ct.MACT) AS SoLuongCauThuNuocNgoai\nFROM CAULACBO clb\nJOIN SANVD svd ON clb.MASAN = svd.MASAN\nJOIN CAUTHU ct ON clb.MACLB = ct.MACLB\nJOIN QUOCGIA qg ON ct.MAQG = qg.MAQG\nWHERE qg.TENQG <> 'Việt Nam'\nGROUP BY clb.MACLB, clb.TENCLB, svd.TENSAN, svd.DIACHI\nHAVING COUNT(ct.MACT) > 2;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-4-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-4-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "MACLB",
+        "TENCLB",
+        "TENSAN",
+        "DIACHI",
+        "SoLuongCauThuNuocNgoai"
+      ],
+      "rows": [],
+      "note": "0 dòng trên QLBongDa đầy đủ; trả về BBD (3 ngoại binh) trên bộ kiểm thử edge."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.4",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.4.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "Lọc `TENQG <> 'Việt Nam'`, `GROUP BY` đầy đủ các cột không tổng hợp và `HAVING COUNT(ct.MACT) > 2`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view CLB có hơn hai cầu thủ nước ngoài cùng thông tin sân.",
+      "patternIds": [
+        "create-view",
+        "inner-join",
+        "group-by-having",
+        "aggregate-functions"
+      ],
+      "stepByStep": [
+        "Nối CAULACBO với SANVD và CAUTHU; điều kiện cầu thủ nước ngoài MAQG <> VN.",
+        "Nhóm theo khóa và thuộc tính CLB/sân, đếm MACT.",
+        "HAVING số cầu thủ > 2; lưu câu truy vấn trong view."
+      ],
+      "commonMistakes": [
+        "Lọc nước ngoài ở WHERE để đếm đúng; CASE/COUNT thiếu điều kiện sẽ cộng cầu thủ Việt Nam.",
+        "Nhóm thiếu khóa CLB có thể gộp hai CLB trùng tên."
+      ],
+      "lookupKeywords": [
+        "CREATE VIEW aggregate",
+        "COUNT HAVING foreign players",
+        "MAQG <> VN"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.5 — View số lượng tiền đạo theo tỉnh",
+    "prompt": "Tạo `VIEW` cho biết tên tỉnh (`TENTINH`) và số lượng cầu thủ đang thi đấu ở vị trí `Tiền đạo` trong các câu lạc bộ thuộc địa bàn tỉnh đó quản lý.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v5 AS\nSELECT t.TENTINH, COUNT(ct.MACT) AS SoLuongTienDao\nFROM TINH t\nJOIN CAULACBO clb ON t.MATINH = clb.MATINH\nJOIN CAUTHU ct ON clb.MACLB = ct.MACLB\nWHERE ct.VITRI = 'Tiền đạo'\nGROUP BY t.MATINH, t.TENTINH;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-5-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-5-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENTINH",
+        "SoLuongTienDao"
+      ],
+      "rows": [
+        [
+          "Gia Lai",
+          1
+        ]
+      ],
+      "note": "Gia Lai có 1 tiền đạo (Nguyễn Công Vinh) trên QLBongDa đầy đủ."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.5",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.5.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "JOIN `TINH`, `CAULACBO`, `CAUTHU`, lọc `VITRI = 'Tiền đạo'` và `GROUP BY t.MATINH, t.TENTINH`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view số tiền đạo theo tỉnh.",
+      "patternIds": [
+        "create-view",
+        "inner-join",
+        "group-by-having",
+        "aggregate-functions"
+      ],
+      "stepByStep": [
+        "Nối CAUTHU với CAULACBO và TINH theo khóa tỉnh của CLB.",
+        "Lọc VITRI = Tiền đạo rồi nhóm theo MATINH/TENTINH.",
+        "Đếm MACT và tạo view; cân nhắc LEFT JOIN nếu view cần cả tỉnh bằng 0 theo quy ước cụ thể."
+      ],
+      "commonMistakes": [
+        "INNER JOIN chỉ hiện tỉnh có tiền đạo; phải khớp ý/rubric nếu cần tỉnh 0.",
+        "Bỏ lọc VITRI làm sai số lượng."
+      ],
+      "lookupKeywords": [
+        "CREATE VIEW GROUP BY",
+        "province forward count",
+        "LEFT JOIN zero group"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.6 — View CLB xếp hạng cao nhất vòng 3 năm 2009",
+    "prompt": "Tạo `VIEW` cho biết tên câu lạc bộ, tên tỉnh (`TENCLB`, `TENTINH`) mà CLB đang đóng nằm ở vị trí cao nhất của bảng xếp hạng vòng `3` năm `2009`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v6 AS\nSELECT clb.TENCLB, t.TENTINH\nFROM CAULACBO clb\nJOIN TINH t ON clb.MATINH = t.MATINH\nJOIN BANGXH bxh ON clb.MACLB = bxh.MACLB\nWHERE bxh.VONG = 3\n  AND bxh.NAM = 2009\n  AND bxh.HANG = (\n    SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009\n  );",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-6-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-6-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENCLB",
+        "TENTINH"
+      ],
+      "rows": [
+        [
+          "BECAMEX BÌNH DƯƠNG",
+          "Bình Dương"
+        ]
+      ],
+      "note": "Lưu ý: Key TVH cũ dùng SELECT TOP 1 thiếu ORDER BY là sai; dùng HANG = MIN(HANG) xử lý được cả đồng hạng."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.6",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.6.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "Dùng `HANG = (SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009)`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view CLB đứng đầu bảng xếp hạng hết vòng 3 năm 2009.",
+      "patternIds": [
+        "create-view",
+        "top-n-ties",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Lọc BANGXH ở năm 2009 và vòng 3, xác định HANG nhỏ nhất.",
+        "Nối tất cả dòng đạt hạng đó với CAULACBO và TINH.",
+        "Tạo view gồm TENCLB, TENTINH và không loại CLB đồng hạng."
+      ],
+      "commonMistakes": [
+        "LIMIT 1 trong định nghĩa sẽ làm mất đồng hạng.",
+        "Lấy HANG lớn nhất sẽ chọn cuối bảng."
+      ],
+      "lookupKeywords": [
+        "CREATE VIEW rank ties",
+        "MIN HANG",
+        "BANGXH round 3"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.7 — View HLV đang làm việc tại CLB chưa có số điện thoại",
+    "prompt": "Tạo `VIEW` cho biết tên huấn luyện viên (`TENHLV`) đang nắm giữ một vị trí trong `1` câu lạc bộ mà chưa có số điện thoại.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v7 AS\nSELECT DISTINCT hlv.TENHLV\nFROM HUANLUYENVIEN hlv\nJOIN HLV_CLB hc ON hlv.MAHLV = hc.MAHLV\nWHERE hlv.DIENTHOAI IS NULL;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-7-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-7-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENHLV"
+      ],
+      "rows": [],
+      "note": "0 dòng trên QLBongDa đầy đủ; trả về HLV01 trên bộ kiểm thử edge."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.7",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.7.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "JOIN `HUANLUYENVIEN` với `HLV_CLB` và kiểm tra `DIENTHOAI IS NULL`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view HLV có phân công nhưng số điện thoại chưa có.",
+      "patternIds": [
+        "create-view",
+        "inner-join",
+        "null-check"
+      ],
+      "stepByStep": [
+        "Nối HUANLUYENVIEN với HLV_CLB để đảm bảo đang giữ vị trí.",
+        "Lọc DIENTHOAI IS NULL.",
+        "Chọn TENHLV và đặt truy vấn vào CREATE VIEW."
+      ],
+      "commonMistakes": [
+        "Dùng = NULL không trả các dòng NULL.",
+        "Không JOIN HLV_CLB sẽ lẫn HLV chưa từng làm ở CLB."
+      ],
+      "lookupKeywords": [
+        "CREATE VIEW IS NULL",
+        "HLV_CLB",
+        "phone missing"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.8 — View HLV Việt Nam chưa huấn luyện CLB nào",
+    "prompt": "Tạo `VIEW` liệt kê tên các huấn luyện viên (`TENHLV`) thuộc quốc gia `Việt Nam` chưa làm công tác huấn luyện tại bất kỳ một câu lạc bộ nào.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v8 AS\nSELECT hlv.TENHLV\nFROM HUANLUYENVIEN hlv\nJOIN QUOCGIA qg ON hlv.MAQG = qg.MAQG\nWHERE qg.TENQG = 'Việt Nam'\n  AND hlv.MAHLV NOT IN (SELECT MAHLV FROM HLV_CLB);",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-8-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-8-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TENHLV"
+      ],
+      "rows": [],
+      "note": "Lưu ý: Key TVH cũ dùng INNER JOIN HLV_CLB rồi kiểm tra IS NULL là sai (luôn rỗng). Dùng NOT IN hoặc LEFT JOIN ... IS NULL."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.8",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.8.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "Lọc `TENQG = 'Việt Nam'` và `hlv.MAHLV NOT IN (SELECT MAHLV FROM HLV_CLB)` (hoặc `LEFT JOIN ... WHERE hc.MAHLV IS NULL`)."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view HLV Việt Nam chưa từng được phân công.",
+      "patternIds": [
+        "create-view",
+        "not-exists",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Lọc HUANLUYENVIEN theo QUOCGIA Việt Nam.",
+        "Dùng NOT EXISTS đối chiếu MAHLV với HLV_CLB.",
+        "View chỉ trả TENHLV; mỗi người chưa có phân công xuất một lần."
+      ],
+      "commonMistakes": [
+        "NOT IN có thể gặp vấn đề nếu truy vấn con chứa NULL; NOT EXISTS an toàn hơn.",
+        "Lọc quốc tịch theo tên sai bảng/cột."
+      ],
+      "lookupKeywords": [
+        "CREATE VIEW NOT EXISTS",
+        "anti join HLV_CLB",
+        "coach nationality"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.9 — View kết quả các trận đấu (tách bàn thắng, bàn thua)",
+    "prompt": "Tạo `VIEW` cho biết kết quả các trận đấu đã diễn ra gồm các cột: `MACLB1`, `MACLB2`, `NAM`, `VONG`, `SOBANTHANG`, `SOBANTHUA` *(tách từ `TRANDAU.KETQUA` dạng `a-b`)*.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v9 AS\nSELECT MACLB1, MACLB2, NAM, VONG,\n       CAST(SUBSTRING_INDEX(KETQUA, '-', 1) AS UNSIGNED) AS SOBANTHANG,\n       CAST(SUBSTRING_INDEX(KETQUA, '-', -1) AS UNSIGNED) AS SOBANTHUA\nFROM TRANDAU;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-9-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-9-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.9",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.9.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "Trong MySQL dùng `SUBSTRING_INDEX(KETQUA, '-', 1)` và `SUBSTRING_INDEX(KETQUA, '-', -1)` (thay cho `CHARINDEX`/`SUBSTRING` của T-SQL), ép kiểu `CAST(... AS UNSIGNED)`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view tách tỷ số trận thành bàn thắng và bàn thua hai đội.",
+      "patternIds": [
+        "create-view",
+        "string-functions",
+        "mysql-data-types"
+      ],
+      "stepByStep": [
+        "TRANDAU lưu MACLB1/MACLB2/NAM/VONG và KETQUA dạng a-b.",
+        "Dùng SUBSTRING_INDEX hai phía dấu gạch, CAST thành số nguyên, giữ thứ tự CLB1 rồi CLB2.",
+        "Tạo view với hai cột SOBANTHANG, SOBANTHUA theo ý nghĩa tỷ số."
+      ],
+      "commonMistakes": [
+        "Để kết quả là chuỗi có thể gây so sánh sai khi tổng hợp.",
+        "Đảo hai vế làm bàn thắng của chủ nhà thành bàn thua."
+      ],
+      "lookupKeywords": [
+        "SUBSTRING_INDEX",
+        "CAST score to integer",
+        "CREATE VIEW derived columns"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.10 — View kết quả các trận đấu trên sân nhà",
+    "prompt": "Tạo `VIEW` cho biết kết quả các trận đấu trên sân nhà gồm các cột: `MACLB`, `NAM`, `VONG`, `SOBANTHANG`, `SOBANTHUA` *(CLB1 là đội chủ nhà)*.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v10 AS\nSELECT MACLB1 AS MACLB, NAM, VONG,\n       CAST(SUBSTRING_INDEX(KETQUA, '-', 1) AS UNSIGNED) AS SOBANTHANG,\n       CAST(SUBSTRING_INDEX(KETQUA, '-', -1) AS UNSIGNED) AS SOBANTHUA\nFROM TRANDAU;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-10-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-10-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.10",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.10.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "Đổi tên `MACLB1 AS MACLB`, tách `SOBANTHANG` (vế trái) và `SOBANTHUA` (vế phải) từ `KETQUA`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view thống kê tỷ số theo phía chủ nhà.",
+      "patternIds": [
+        "create-view",
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Chỉ tạo dòng cho đội chủ nhà MACLB1.",
+        "Tách phần trước dấu gạch làm SOBANTHANG và phần sau làm SOBANTHUA.",
+        "Giữ MACLB, NAM, VONG và tạo view."
+      ],
+      "commonMistakes": [
+        "Bỏ phân biệt CLB1 sẽ trộn kết quả đội khách.",
+        "Tách vế sau thành bàn thắng sân nhà là đảo nghĩa."
+      ],
+      "lookupKeywords": [
+        "home score split",
+        "SUBSTRING_INDEX",
+        "view home matches"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-11",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.11 — View kết quả các trận đấu trên sân khách",
+    "prompt": "Tạo `VIEW` cho biết kết quả các trận đấu trên sân khách gồm các cột: `MACLB`, `NAM`, `VONG`, `SOBANTHANG`, `SOBANTHUA` *(CLB2 là đội khách — chú ý đảo ngược bàn thắng và bàn thua so với sân nhà)*.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v11 AS\nSELECT MACLB2 AS MACLB, NAM, VONG,\n       CAST(SUBSTRING_INDEX(KETQUA, '-', -1) AS UNSIGNED) AS SOBANTHANG,\n       CAST(SUBSTRING_INDEX(KETQUA, '-', 1) AS UNSIGNED) AS SOBANTHUA\nFROM TRANDAU;",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-11-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-11-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.11",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.11.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "Với đội khách `MACLB2 AS MACLB`, `SOBANTHANG` là vế sau dấu `-` và `SOBANTHUA` là vế trước dấu `-`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view thống kê tỷ số theo phía đội khách, đảo ý nghĩa hai vế.",
+      "patternIds": [
+        "create-view",
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Đội khách là MACLB2.",
+        "Với tỷ số lưu theo CLB1-CLB2, phần sau dấu gạch là bàn thắng của khách; phần trước là bàn thua.",
+        "Tạo view MACLB, NAM, VONG cùng hai cột đã đảo."
+      ],
+      "commonMistakes": [
+        "Tái sử dụng thứ tự cột sân nhà làm khách thắng/thua bị ngược.",
+        "Không đảo tỷ số trong dữ liệu gốc; chỉ ánh xạ cột khi tạo view."
+      ],
+      "lookupKeywords": [
+        "away score reverse",
+        "SUBSTRING_INDEX",
+        "MACLB2 view"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-12",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.12 — View trận đấu của CLB xếp hạng cao nhất vòng 3 năm 2009",
+    "prompt": "Tạo `VIEW` cho biết danh sách các trận đấu (`NGAYTD`, `TENSAN`, `TENCLB1`, `TENCLB2`, `KETQUA`) trong năm `2009` của câu lạc bộ đang xếp hạng cao nhất tính đến hết vòng `3` năm `2009`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v12 AS\nSELECT td.NGAYTD, svd.TENSAN, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\nFROM TRANDAU td\nJOIN SANVD svd ON td.MASAN = svd.MASAN\nJOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\nJOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\nWHERE td.NAM = 2009\n  AND (\n    td.MACLB1 IN (SELECT MACLB FROM BANGXH WHERE VONG = 3 AND NAM = 2009 AND HANG = (SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009))\n    OR td.MACLB2 IN (SELECT MACLB FROM BANGXH WHERE VONG = 3 AND NAM = 2009 AND HANG = (SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009))\n  );",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-12-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-12-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.12",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.12.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "Lưu ý key TVH cũ thiếu `VONG = 3 AND NAM = 2009` trong subquery; cần lọc đúng `VONG = 3 AND NAM = 2009` và `td.NAM = 2009`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view trận 2009 có CLB đang đứng đầu hết vòng 3.",
+      "patternIds": [
+        "create-view",
+        "top-n-ties",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Lấy mọi MACLB đạt MIN(HANG) tại BANGXH năm 2009 vòng 3.",
+        "Tìm trận năm 2009 mà mã CLB xuất hiện ở MACLB1 hoặc MACLB2.",
+        "Nối sân và tên hai CLB; tạo view gồm năm cột đề nêu."
+      ],
+      "commonMistakes": [
+        "Chỉ nối một phía của trận sẽ bỏ các trận sân khách.",
+        "Không lọc năm trận độc lập với năm trong bảng xếp hạng."
+      ],
+      "lookupKeywords": [
+        "CREATE VIEW top club matches",
+        "home away OR",
+        "rank ties"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab3-d-13",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-view"
+    ],
+    "section": "Lab 3.d",
+    "points": 1,
+    "title": "3.d.13 — View trận đấu của CLB xếp hạng thấp nhất vòng 3 năm 2009",
+    "prompt": "Tạo `VIEW` cho biết danh sách các trận đấu (`NGAYTD`, `TENSAN`, `TENCLB1`, `TENCLB2`, `KETQUA`) trong năm `2009` của câu lạc bộ có thứ hạng thấp nhất trong bảng xếp hạng vòng `3` năm `2009`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE VIEW v13 AS\nSELECT td.NGAYTD, svd.TENSAN, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\nFROM TRANDAU td\nJOIN SANVD svd ON td.MASAN = svd.MASAN\nJOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\nJOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\nWHERE td.NAM = 2009\n  AND (\n    td.MACLB1 IN (SELECT MACLB FROM BANGXH WHERE VONG = 3 AND NAM = 2009 AND HANG = (SELECT MAX(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009))\n    OR td.MACLB2 IN (SELECT MACLB FROM BANGXH WHERE VONG = 3 AND NAM = 2009 AND HANG = (SELECT MAX(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009))\n  );",
+    "testCaseIds": [
+      "tc-qlbongda-full",
+      "tc-qlbongda-edge-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab3-d-13-r1",
+        "criterion": "Tạo đúng 1 VIEW trong sandbox và truy vấn SELECT * FROM <view> trả về đúng tập dữ liệu."
+      },
+      {
+        "id": "lab3-d-13-r2",
+        "criterion": "Không dùng cú pháp T-SQL (TOP, CHARINDEX, ngoặc vuông [...], N'...')."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 3 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "3.d.13",
+      "isSynthetic": false,
+      "note": "Lab 3.d, câu 3.d.13.",
+      "materialId": "lab-baitapthuchanh-so3",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE VIEW <tên_view> AS SELECT ...;` (không cần `DELIMITER`).",
+      "level2": "Trong MySQL 8.4, dùng `SUBSTRING_INDEX` thay cho `CHARINDEX` và `LIMIT` hoặc subquery `MIN/MAX` thay cho `TOP 1`.",
+      "solution": "Thứ hạng thấp nhất tương ứng với `MAX(HANG)` tại `VONG = 3 AND NAM = 2009`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "viewSpec": {},
+    "openBookGuide": {
+      "patternSummary": "Tạo view trận 2009 có CLB xếp cuối ở vòng 3.",
+      "patternIds": [
+        "create-view",
+        "top-n-ties",
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Tìm MACLB đạt MAX(HANG) trong bảng xếp hạng năm 2009 vòng 3.",
+        "Chọn trận năm 2009 có đội cuối ở MACLB1 hoặc MACLB2.",
+        "Nối SANVD và tên hai CLB rồi tạo view kết quả."
+      ],
+      "commonMistakes": [
+        "Dùng MIN(HANG) sẽ chọn đội đầu bảng.",
+        "Bỏ xử lý đồng hạng làm view thiếu các đội cùng cuối."
+      ],
+      "lookupKeywords": [
+        "MAX rank ties",
+        "view lower ranked club matches",
+        "home away"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.1 — Stored Procedure in ra 'Xin chào'",
+    "prompt": "Viết Stored Procedure không tham số in ra dòng `'Xin chào'`.\n\n**Chuyển thể MySQL 8.4**: SQL Server dùng `PRINT N'Xin chào'`; MySQL không có lệnh `PRINT`, hãy dùng `SELECT 'Xin chào' AS ThongBao;`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE p1()\nBEGIN\n  SELECT 'Xin chào' AS ThongBao;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-1-r1",
+        "criterion": "Dùng DELIMITER đúng để tạo Stored Procedure có 0 tham số."
+      },
+      {
+        "id": "lab4-a-1-r2",
+        "criterion": "Trả về đúng chuỗi 'Xin chào' qua SELECT."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "ThongBao"
+      ],
+      "rows": [
+        [
+          "Xin chào"
+        ]
+      ],
+      "note": "Khi gọi CALL p1()."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.1",
+      "isSynthetic": false,
+      "note": "Chuyển thể PRINT (T-SQL) -> SELECT (MySQL 8.4).",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `DELIMITER //` trước `CREATE PROCEDURE p1() BEGIN ... END //`.",
+      "level2": "Thay `PRINT` của SQL Server bằng `SELECT 'Xin chào' AS ThongBao;`.",
+      "solution": "Tạo procedure 0 tham số thực hiện `SELECT 'Xin chào' AS ThongBao;`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 0,
+      "expectedOutParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi CALL p1()",
+          "callArgsSql": [],
+          "expectedResultSetSql": "SELECT 'Xin chào' AS ThongBao;"
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Procedure không tham số trả một result set lời chào.",
+      "patternIds": [
+        "stored-procedure",
+        "procedure-variables"
+      ],
+      "stepByStep": [
+        "Tạo procedure không khai báo danh sách tham số.",
+        "Trong BEGIN...END dùng SELECT 'Xin chào' AS ThongBao vì MySQL procedure không có PRINT.",
+        "Gọi CALL và xác nhận đúng một dòng kết quả."
+      ],
+      "commonMistakes": [
+        "Không thể chạy PRINT của SQL Server trong MySQL.",
+        "Đổi delimiter ở client để thân procedure có dấu chấm phẩy mà không kết thúc CREATE sớm."
+      ],
+      "lookupKeywords": [
+        "CREATE PROCEDURE no parameters",
+        "DELIMITER",
+        "CALL SELECT message"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.2 — Stored Procedure chào theo tham số đầu vào",
+    "prompt": "Viết Stored Procedure nhận tham số đầu vào `IN p_ten VARCHAR(100)` và in ra dòng `'Xin chào <tên>'` (ví dụ `'Xin chào An'`).\n\n**Chuyển thể MySQL 8.4**: Dùng `CONCAT('Xin chào ', p_ten)` thay cho `+`, và `SELECT` thay cho `PRINT`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE p2(IN p_ten VARCHAR(100))\nBEGIN\n  SELECT CONCAT('Xin chào ', p_ten) AS ThongBao;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-2-r1",
+        "criterion": "Khai báo 1 tham số IN kiểu chuỗi."
+      },
+      {
+        "id": "lab4-a-2-r2",
+        "criterion": "Dùng CONCAT thay cho dấu + để nối chuỗi."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "ThongBao"
+      ],
+      "rows": [
+        [
+          "Xin chào An"
+        ]
+      ],
+      "note": "Khi gọi CALL p2('An')."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.2",
+      "isSynthetic": false,
+      "note": "Chuyển thể + nối chuỗi và PRINT (T-SQL) -> CONCAT và SELECT (MySQL 8.4).",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khai báo tham số `(IN p_ten VARCHAR(100))`.",
+      "level2": "Dùng `SELECT CONCAT('Xin chào ', p_ten) AS ThongBao;` (toán tử `+` trong MySQL là cộng số, không nối chuỗi).",
+      "solution": "Tạo procedure 1 tham số IN dùng `CONCAT('Xin chào ', p_ten)`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 1,
+      "expectedOutParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi với 'An'",
+          "callArgsSql": [
+            "'An'"
+          ],
+          "expectedResultSetSql": "SELECT 'Xin chào An' AS ThongBao;"
+        },
+        {
+          "label": "Gọi với 'Bình'",
+          "callArgsSql": [
+            "'Bình'"
+          ],
+          "expectedResultSetSql": "SELECT 'Xin chào Bình' AS ThongBao;"
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Procedure IN p_ten ghép tên vào lời chào.",
+      "patternIds": [
+        "stored-procedure",
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Khai báo IN p_ten VARCHAR(100).",
+        "SELECT CONCAT('Xin chào ', p_ten) AS ThongBao để nối lời chào với tham số.",
+        "Gọi bằng tên thử như An và kiểm tra chuỗi đầu ra chính xác."
+      ],
+      "commonMistakes": [
+        "Dùng toán tử + của SQL Server không ghép chuỗi đúng trong MySQL.",
+        "Thiếu IN hoặc sai kiểu/độ dài tham số gây sai giao diện CALL."
+      ],
+      "lookupKeywords": [
+        "IN parameter",
+        "CONCAT MySQL",
+        "CALL procedure"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.3 — Stored Procedure tính tổng 2 số",
+    "prompt": "Nhập vào 2 số `IN s1 INT, IN s2 INT`. In ra câu `'tổng là : <tg>'` với `tg = s1 + s2` (ví dụ với `3, 5` trả về `'tổng là : 8'`).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE p3(IN s1 INT, IN s2 INT)\nBEGIN\n  DECLARE tg INT;\n  SET tg = s1 + s2;\n  SELECT CONCAT('tổng là : ', tg) AS KetQua;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-3-r1",
+        "criterion": "Khai báo 2 tham số IN và biến cục bộ DECLARE."
+      },
+      {
+        "id": "lab4-a-3-r2",
+        "criterion": "Trả về đúng định dạng 'tổng là : <giá trị>'."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "KetQua"
+      ],
+      "rows": [
+        [
+          "tổng là : 8"
+        ]
+      ],
+      "note": "Khi gọi CALL p3(3, 5)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.3",
+      "isSynthetic": false,
+      "note": "Chuyển thể CAST + PRINT (T-SQL) -> CONCAT + SELECT (MySQL 8.4).",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khai báo 2 tham số `IN s1 INT, IN s2 INT` và biến cục bộ `DECLARE tg INT;`.",
+      "level2": "Gán `SET tg = s1 + s2;` rồi trả về `SELECT CONCAT('tổng là : ', tg);`.",
+      "solution": "Dùng `DECLARE tg INT; SET tg = s1 + s2; SELECT CONCAT('tổng là : ', tg);`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 2,
+      "expectedOutParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi với (3, 5)",
+          "callArgsSql": [
+            "3",
+            "5"
+          ],
+          "expectedResultSetSql": "SELECT 'tổng là : 8' AS KetQua;"
+        },
+        {
+          "label": "Gọi với (10, 25) để loại lời giải hardcode",
+          "callArgsSql": [
+            "10",
+            "25"
+          ],
+          "expectedResultSetSql": "SELECT 'tổng là : 35' AS KetQua;"
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Procedure nhận hai số và trả tổng dưới dạng câu thông báo.",
+      "patternIds": [
+        "stored-procedure",
+        "procedure-variables",
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Khai báo hai tham số IN kiểu INT.",
+        "Tính s1+s2; ghép số vào chuỗi 'tổng là : ' bằng CONCAT.",
+        "SELECT biểu thức để trả result set, rồi CALL với 3 và 5 để đối chiếu."
+      ],
+      "commonMistakes": [
+        "Dùng SELECT tổng số không ghép thông báo như đề yêu cầu.",
+        "Cần CONCAT để ép/ghép chuỗi rõ ràng, không dùng dấu +."
+      ],
+      "lookupKeywords": [
+        "IN INT",
+        "CONCAT numeric",
+        "SELECT result set"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.4 — Xuất tổng qua tham số OUT và tìm số lớn nhất",
+    "prompt": "Nhập vào 2 số `IN s1 INT, IN s2 INT`.\n1. Xuất tổng `s1 + s2` ra tham số `OUT tong INT`.\n2. In ra câu `'Số lớn nhất của <s1> và <s2> là <max>'`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE p4(IN s1 INT, IN s2 INT, OUT tong INT)\nBEGIN\n  DECLARE v_max INT;\n  SET tong = s1 + s2;\n  IF s1 >= s2 THEN\n    SET v_max = s1;\n  ELSE\n    SET v_max = s2;\n  END IF;\n  SELECT CONCAT('Số lớn nhất của ', s1, ' và ', s2, ' là ', v_max) AS KetQua;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-4-r1",
+        "criterion": "Có đúng 2 tham số IN và 1 tham số OUT."
+      },
+      {
+        "id": "lab4-a-4-r2",
+        "criterion": "Gán đúng tổng vào tham số OUT và trả về câu thông báo max."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "KetQua"
+      ],
+      "rows": [
+        [
+          "Số lớn nhất của 3 và 7 là 7"
+        ]
+      ],
+      "note": "Khi gọi CALL p4(3, 7, @tong) -> @tong = 10."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.4",
+      "isSynthetic": false,
+      "note": "Chuyển thể OUTPUT param + PRINT (T-SQL) -> OUT param + SELECT (MySQL 8.4).",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khai báo 3 tham số: `(IN s1 INT, IN s2 INT, OUT tong INT)`.",
+      "level2": "Gán `SET tong = s1 + s2;`, dùng `IF ... THEN ... ELSE ... END IF;` tìm max và `SELECT CONCAT(...)`.",
+      "solution": "Dùng `OUT tong INT` và nhánh `IF s1 >= s2 THEN SET v_max = s1; ELSE SET v_max = s2; END IF;`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 2,
+      "expectedOutParams": 1,
+      "invocations": [
+        {
+          "label": "Gọi với (3, 7)",
+          "callArgsSql": [
+            "3",
+            "7"
+          ],
+          "outParamCount": 1,
+          "expectedOutValues": [
+            10
+          ],
+          "expectedResultSetSql": "SELECT 'Số lớn nhất của 3 và 7 là 7' AS KetQua;"
+        },
+        {
+          "label": "Gọi với (9, 4)",
+          "callArgsSql": [
+            "9",
+            "4"
+          ],
+          "outParamCount": 1,
+          "expectedOutValues": [
+            13
+          ],
+          "expectedResultSetSql": "SELECT 'Số lớn nhất của 9 và 4 là 9' AS KetQua;"
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Procedure OUT tổng và in ra giá trị lớn nhất của hai đầu vào.",
+      "patternIds": [
+        "procedure-out-inout",
+        "procedure-variables",
+        "case-when"
+      ],
+      "stepByStep": [
+        "Khai báo IN s1/s2 và OUT tong; gán tong = s1+s2 trong thân.",
+        "Dùng CASE hoặc IF để chọn MAX giữa hai số và SELECT thông báo.",
+        "CALL với biến phiên cho tham số OUT để quan sát cả tổng lẫn result set."
+      ],
+      "commonMistakes": [
+        "Chỉ SELECT tổng mà quên gán OUT tong không hoàn thành yêu cầu.",
+        "So sánh bằng cần xử lý được trường hợp s1=s2, dù hai nhánh cho cùng giá trị."
+      ],
+      "lookupKeywords": [
+        "OUT parameter MySQL",
+        "SET parameter",
+        "CASE maximum"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.5 — Xuất min và max qua tham số OUT",
+    "prompt": "Nhập vào 2 số `IN s1 INT, IN s2 INT`. Xuất giá trị nhỏ nhất và lớn nhất của chúng ra 2 tham số `OUT p_min INT, OUT p_max INT` *(chuẩn hóa từ đề gốc \"Xuất min và max của chúng ra tham số @max\")*.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE p5(IN s1 INT, IN s2 INT, OUT p_min INT, OUT p_max INT)\nBEGIN\n  IF s1 <= s2 THEN\n    SET p_min = s1;\n    SET p_max = s2;\n  ELSE\n    SET p_min = s2;\n    SET p_max = s1;\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-5-r1",
+        "criterion": "Khai báo 2 tham số IN và 2 tham số OUT (min trước, max sau)."
+      },
+      {
+        "id": "lab4-a-5-r2",
+        "criterion": "Kiểm tra lại bằng CALL p5(3, 7, @mn, @mx); SELECT @mn, @mx;."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "@min",
+        "@max"
+      ],
+      "rows": [
+        [
+          3,
+          7
+        ]
+      ],
+      "note": "Khi gọi CALL p5(3, 7, @min, @max)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.5",
+      "isSynthetic": false,
+      "note": "Chuẩn hóa tham số OUT (p_min, p_max) sang MySQL 8.4.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Khai báo `(IN s1 INT, IN s2 INT, OUT p_min INT, OUT p_max INT)`.",
+      "level2": "So sánh `s1 <= s2` bằng `IF ... THEN ... ELSE ... END IF;` để gán `p_min` và `p_max`.",
+      "solution": "Gán `p_min = s1; p_max = s2;` nếu `s1 <= s2`, ngược lại đảo lại."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 2,
+      "expectedOutParams": 2,
+      "invocations": [
+        {
+          "label": "Gọi với (3, 7)",
+          "callArgsSql": [
+            "3",
+            "7"
+          ],
+          "outParamCount": 2,
+          "expectedOutValues": [
+            3,
+            7
+          ]
+        },
+        {
+          "label": "Gọi với (12, 5)",
+          "callArgsSql": [
+            "12",
+            "5"
+          ],
+          "outParamCount": 2,
+          "expectedOutValues": [
+            5,
+            12
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Procedure xuất min và max qua hai tham số OUT.",
+      "patternIds": [
+        "procedure-out-inout",
+        "case-when",
+        "procedure-variables"
+      ],
+      "stepByStep": [
+        "Khai báo IN s1/s2 và OUT p_min/p_max.",
+        "Gán min/max bằng IF hoặc CASE theo so sánh hai đầu vào.",
+        "CALL truyền biến nhận OUT; thử cặp tăng dần và giảm dần để kiểm tra."
+      ],
+      "commonMistakes": [
+        "Đề chuẩn hóa có hai OUT rõ ràng; không gán cả hai kết quả vào một tham số.",
+        "Không truyền biến nhận OUT khi CALL thì khó xem giá trị sau gọi."
+      ],
+      "lookupKeywords": [
+        "OUT min max",
+        "CALL @variables",
+        "IF CASE comparison"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.6 — Vòng lặp WHILE in các số từ 1 đến n",
+    "prompt": "Nhập vào số nguyên `IN n INT`. In ra chuỗi các số từ `1` đến `n` cách nhau bởi khoảng trắng (ví dụ `n = 5` trả về `'1 2 3 4 5'`).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE p6(IN n INT)\nBEGIN\n  DECLARE i INT DEFAULT 1;\n  DECLARE kq VARCHAR(500) DEFAULT '';\n  WHILE i <= n DO\n    SET kq = TRIM(CONCAT(kq, ' ', i));\n    SET i = i + 1;\n  END WHILE;\n  SELECT kq AS DaySo;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-6-r1",
+        "criterion": "Sử dụng vòng lặp WHILE ... DO ... END WHILE trong MySQL."
+      },
+      {
+        "id": "lab4-a-6-r2",
+        "criterion": "Trả về đúng chuỗi '1 2 3 4 5' khi n = 5."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "DaySo"
+      ],
+      "rows": [
+        [
+          "1 2 3 4 5"
+        ]
+      ],
+      "note": "Khi gọi CALL p6(5)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.6",
+      "isSynthetic": false,
+      "note": "Lab 4.a, câu 4.a.6.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Trong MySQL dùng `WHILE i <= n DO ... END WHILE;`.",
+      "level2": "Khởi tạo `kq = ''`, mỗi bước nối `CONCAT(kq, ' ', i)` rồi `TRIM(kq)` khi xuất.",
+      "solution": "Dùng `WHILE i <= n DO` nối chuỗi và trả về qua `SELECT TRIM(kq);`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 1,
+      "expectedOutParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi với n = 5",
+          "callArgsSql": [
+            "5"
+          ],
+          "expectedResultSetSql": "SELECT '1 2 3 4 5' AS DaySo;"
+        },
+        {
+          "label": "Gọi với n = 1",
+          "callArgsSql": [
+            "1"
+          ],
+          "expectedResultSetSql": "SELECT '1' AS DaySo;"
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Procedure tạo chuỗi 1..n cách nhau bằng dấu cách.",
+      "patternIds": [
+        "procedure-control-flow",
+        "procedure-variables",
+        "string-functions"
+      ],
+      "stepByStep": [
+        "Khai báo IN n và biến đếm i khởi đầu 1, biến chuỗi kết quả.",
+        "WHILE i <= n: nối i vào chuỗi, chỉ thêm dấu cách giữa hai số, rồi tăng i.",
+        "SELECT chuỗi; xác định hành vi n<=0 theo đề/rubric và tránh dấu cách đầu/cuối không mong muốn."
+      ],
+      "commonMistakes": [
+        "Quên tăng i gây vòng lặp vô hạn.",
+        "Nối dấu cách sau mọi vòng tạo dấu cách cuối có thể làm sai chuỗi chính xác."
+      ],
+      "lookupKeywords": [
+        "WHILE stored procedure",
+        "CONCAT loop",
+        "delimiter"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.7 — Tổng các số chẵn từ 1 đến n",
+    "prompt": "Nhập vào số nguyên `IN n INT`. Tính và trả về tổng các số chẵn từ `1` đến `n` (`SELECT tong AS TongChan;`).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE p7(IN n INT)\nBEGIN\n  DECLARE i INT DEFAULT 1;\n  DECLARE tong INT DEFAULT 0;\n  WHILE i <= n DO\n    IF i % 2 = 0 THEN\n      SET tong = tong + i;\n    END IF;\n    SET i = i + 1;\n  END WHILE;\n  SELECT tong AS TongChan;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-7-r1",
+        "criterion": "Tính đúng tổng các số chẵn (n=10 -> 30, n=7 -> 12)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TongChan"
+      ],
+      "rows": [
+        [
+          30
+        ]
+      ],
+      "note": "Khi gọi CALL p7(10)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.7",
+      "isSynthetic": false,
+      "note": "Lab 4.a, câu 4.a.7.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `WHILE i <= n DO` và kiểm tra số chẵn bằng `IF i % 2 = 0 THEN`.",
+      "level2": "Cộng dồn `SET tong = tong + i;` và trả về `SELECT tong AS TongChan;`.",
+      "solution": "Dùng vòng lặp `WHILE` cộng các `i % 2 = 0` từ 1 đến `n` và `SELECT tong`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 1,
+      "expectedOutParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi với n = 10",
+          "callArgsSql": [
+            "10"
+          ],
+          "expectedResultSetSql": "SELECT 30 AS TongChan;"
+        },
+        {
+          "label": "Gọi với n = 7",
+          "callArgsSql": [
+            "7"
+          ],
+          "expectedResultSetSql": "SELECT 12 AS TongChan;"
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Procedure cộng các số chẵn từ 1 tới n.",
+      "patternIds": [
+        "procedure-control-flow",
+        "procedure-variables"
+      ],
+      "stepByStep": [
+        "Khai báo tổng bằng 0 và biến i bắt đầu 1.",
+        "Lặp tới n; nếu MOD(i,2)=0 thì cộng i, sau đó tăng i.",
+        "SELECT tổng dưới alias TongChan; thử n lẻ và n chẵn."
+      ],
+      "commonMistakes": [
+        "Chỉ cộng n nếu n chẵn sẽ bỏ các số chẵn trước đó.",
+        "Khởi tạo tổng NULL làm phép cộng giữ NULL; khởi tạo bằng 0."
+      ],
+      "lookupKeywords": [
+        "WHILE MOD even",
+        "accumulator variable",
+        "TongChan"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.8 — Tổng và số lượng các số chẵn từ 1 đến n",
+    "prompt": "Nhập vào số nguyên `IN n INT`. Trả về tổng và số lượng các số chẵn từ `1` đến `n` (`SELECT tong AS TongChan, dem AS SoLuongChan;`).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "ordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE PROCEDURE p8(IN n INT)\nBEGIN\n  DECLARE i INT DEFAULT 1;\n  DECLARE tong INT DEFAULT 0;\n  DECLARE dem INT DEFAULT 0;\n  WHILE i <= n DO\n    IF i % 2 = 0 THEN\n      SET tong = tong + i;\n      SET dem = dem + 1;\n    END IF;\n    SET i = i + 1;\n  END WHILE;\n  SELECT tong AS TongChan, dem AS SoLuongChan;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-8-r1",
+        "criterion": "Trả về 2 cột: tổng số chẵn trước, số lượng số chẵn sau (n=10 -> 30, 5)."
+      }
+    ],
+    "expectedPreview": {
+      "columns": [
+        "TongChan",
+        "SoLuongChan"
+      ],
+      "rows": [
+        [
+          30,
+          5
+        ]
+      ],
+      "note": "Khi gọi CALL p8(10)."
+    },
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.8",
+      "isSynthetic": false,
+      "note": "Lab 4.a, câu 4.a.8.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Tương tự 4.a.7, thêm biến `dem INT DEFAULT 0;`.",
+      "level2": "Khi `i % 2 = 0`, tăng cả `tong` và `dem`, cuối cùng `SELECT tong, dem;`.",
+      "solution": "Trả về 1 dòng 2 cột `(TongChan, SoLuongChan)`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "procedureSpec": {
+      "expectedInParams": 1,
+      "expectedOutParams": 0,
+      "invocations": [
+        {
+          "label": "Gọi với n = 10",
+          "callArgsSql": [
+            "10"
+          ],
+          "expectedResultSetSql": "SELECT 30 AS TongChan, 5 AS SoLuongChan;"
+        },
+        {
+          "label": "Gọi với n = 7",
+          "callArgsSql": [
+            "7"
+          ],
+          "expectedResultSetSql": "SELECT 12 AS TongChan, 3 AS SoLuongChan;"
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Procedure trả cả tổng và số lượng số chẵn từ 1 đến n.",
+      "patternIds": [
+        "procedure-control-flow",
+        "procedure-variables",
+        "aggregate-functions"
+      ],
+      "stepByStep": [
+        "Khởi tạo i=1, tổng=0, đếm=0.",
+        "Mỗi số chẵn tăng đếm và cộng i; số lẻ chỉ qua vòng lặp.",
+        "SELECT TongChan và SoLuongChan cùng một dòng."
+      ],
+      "commonMistakes": [
+        "Chỉ tính tổng nhưng không đếm số phần tử chẵn.",
+        "Đếm mọi vòng lặp thay vì chỉ nhánh số chẵn."
+      ],
+      "lookupKeywords": [
+        "WHILE even numbers",
+        "OUT versus SELECT",
+        "count accumulator"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.9 — Stored Procedure tương ứng các câu View (Self-Check)",
+    "prompt": "Viết Stored Procedure tương ứng với các câu ở phần View (`3.d.1` – `3.d.13`). Sau đó cho thực hiện (`CALL`) để kiểm tra kết quả.\n\n*Bài tổng hợp nhiều procedure (13 câu), dùng chế độ **Self-Check** — bạn có thể chạy thử trực tiếp trên MySQL Sandbox.*",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\n\nCREATE PROCEDURE p9_v1()\nBEGIN\n  SELECT ct.MACT, ct.HOTEN, ct.NGAYSINH, ct.DIACHI, ct.VITRI\n  FROM CAUTHU ct\n  JOIN CAULACBO clb ON ct.MACLB = clb.MACLB\n  JOIN QUOCGIA qg ON ct.MAQG = qg.MAQG\n  WHERE clb.TENCLB = 'SHB Đà Nẵng'\n    AND qg.TENQG = 'Bra-xin';\nEND //\n\nCREATE PROCEDURE p9_v2()\nBEGIN\n  SELECT td.MATRAN, td.NGAYTD, svd.TENSAN, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\n  FROM TRANDAU td\n  JOIN SANVD svd ON td.MASAN = svd.MASAN\n  JOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\n  JOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\n  WHERE td.VONG = 3\n    AND td.NAM = 2009;\nEND //\n\nCREATE PROCEDURE p9_v3()\nBEGIN\n  SELECT hlv.MAHLV, hlv.TENHLV, hlv.NGAYSINH, hlv.DIACHI, hc.VAITRO, clb.TENCLB\n  FROM HUANLUYENVIEN hlv\n  JOIN HLV_CLB hc ON hlv.MAHLV = hc.MAHLV\n  JOIN CAULACBO clb ON hc.MACLB = clb.MACLB\n  JOIN QUOCGIA qg ON hlv.MAQG = qg.MAQG\n  WHERE qg.TENQG = 'Việt Nam';\nEND //\n\nCREATE PROCEDURE p9_v4()\nBEGIN\n  SELECT clb.MACLB, clb.TENCLB, svd.TENSAN, svd.DIACHI, COUNT(ct.MACT) AS SoLuongCauThuNuocNgoai\n  FROM CAULACBO clb\n  JOIN SANVD svd ON clb.MASAN = svd.MASAN\n  JOIN CAUTHU ct ON clb.MACLB = ct.MACLB\n  JOIN QUOCGIA qg ON ct.MAQG = qg.MAQG\n  WHERE qg.TENQG <> 'Việt Nam'\n  GROUP BY clb.MACLB, clb.TENCLB, svd.TENSAN, svd.DIACHI\n  HAVING COUNT(ct.MACT) > 2;\nEND //\n\nCREATE PROCEDURE p9_v5()\nBEGIN\n  SELECT t.TENTINH, COUNT(ct.MACT) AS SoLuongTienDao\n  FROM TINH t\n  JOIN CAULACBO clb ON t.MATINH = clb.MATINH\n  JOIN CAUTHU ct ON clb.MACLB = ct.MACLB\n  WHERE ct.VITRI = 'Tiền đạo'\n  GROUP BY t.MATINH, t.TENTINH;\nEND //\n\nCREATE PROCEDURE p9_v6()\nBEGIN\n  SELECT clb.TENCLB, t.TENTINH\n  FROM CAULACBO clb\n  JOIN TINH t ON clb.MATINH = t.MATINH\n  JOIN BANGXH bxh ON clb.MACLB = bxh.MACLB\n  WHERE bxh.VONG = 3\n    AND bxh.NAM = 2009\n    AND bxh.HANG = (\n      SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009\n    );\nEND //\n\nCREATE PROCEDURE p9_v7()\nBEGIN\n  SELECT DISTINCT hlv.TENHLV\n  FROM HUANLUYENVIEN hlv\n  JOIN HLV_CLB hc ON hlv.MAHLV = hc.MAHLV\n  WHERE hlv.DIENTHOAI IS NULL;\nEND //\n\nCREATE PROCEDURE p9_v8()\nBEGIN\n  SELECT hlv.TENHLV\n  FROM HUANLUYENVIEN hlv\n  JOIN QUOCGIA qg ON hlv.MAQG = qg.MAQG\n  WHERE qg.TENQG = 'Việt Nam'\n    AND hlv.MAHLV NOT IN (SELECT MAHLV FROM HLV_CLB);\nEND //\n\nCREATE PROCEDURE p9_v9()\nBEGIN\n  SELECT MACLB1, MACLB2, NAM, VONG,\n         CAST(SUBSTRING_INDEX(KETQUA, '-', 1) AS UNSIGNED) AS SOBANTHANG,\n         CAST(SUBSTRING_INDEX(KETQUA, '-', -1) AS UNSIGNED) AS SOBANTHUA\n  FROM TRANDAU;\nEND //\n\nCREATE PROCEDURE p9_v10()\nBEGIN\n  SELECT MACLB1 AS MACLB, NAM, VONG,\n         CAST(SUBSTRING_INDEX(KETQUA, '-', 1) AS UNSIGNED) AS SOBANTHANG,\n         CAST(SUBSTRING_INDEX(KETQUA, '-', -1) AS UNSIGNED) AS SOBANTHUA\n  FROM TRANDAU;\nEND //\n\nCREATE PROCEDURE p9_v11()\nBEGIN\n  SELECT MACLB2 AS MACLB, NAM, VONG,\n         CAST(SUBSTRING_INDEX(KETQUA, '-', -1) AS UNSIGNED) AS SOBANTHANG,\n         CAST(SUBSTRING_INDEX(KETQUA, '-', 1) AS UNSIGNED) AS SOBANTHUA\n  FROM TRANDAU;\nEND //\n\nCREATE PROCEDURE p9_v12()\nBEGIN\n  SELECT td.NGAYTD, svd.TENSAN, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\n  FROM TRANDAU td\n  JOIN SANVD svd ON td.MASAN = svd.MASAN\n  JOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\n  JOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\n  WHERE td.NAM = 2009\n    AND (\n      td.MACLB1 IN (SELECT MACLB FROM BANGXH WHERE VONG = 3 AND NAM = 2009 AND HANG = (SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009))\n      OR td.MACLB2 IN (SELECT MACLB FROM BANGXH WHERE VONG = 3 AND NAM = 2009 AND HANG = (SELECT MIN(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009))\n    );\nEND //\n\nCREATE PROCEDURE p9_v13()\nBEGIN\n  SELECT td.NGAYTD, svd.TENSAN, clb1.TENCLB AS TENCLB1, clb2.TENCLB AS TENCLB2, td.KETQUA\n  FROM TRANDAU td\n  JOIN SANVD svd ON td.MASAN = svd.MASAN\n  JOIN CAULACBO clb1 ON td.MACLB1 = clb1.MACLB\n  JOIN CAULACBO clb2 ON td.MACLB2 = clb2.MACLB\n  WHERE td.NAM = 2009\n    AND (\n      td.MACLB1 IN (SELECT MACLB FROM BANGXH WHERE VONG = 3 AND NAM = 2009 AND HANG = (SELECT MAX(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009))\n      OR td.MACLB2 IN (SELECT MACLB FROM BANGXH WHERE VONG = 3 AND NAM = 2009 AND HANG = (SELECT MAX(HANG) FROM BANGXH WHERE VONG = 3 AND NAM = 2009))\n    );\nEND //\n\nDELIMITER ;\n\n\n-- Gọi kiểm tra:\nCALL p9_v1();\nCALL p9_v2();\nCALL p9_v3();\nCALL p9_v4();\nCALL p9_v5();\nCALL p9_v6();\nCALL p9_v7();\nCALL p9_v8();\nCALL p9_v9();\nCALL p9_v10();\nCALL p9_v11();\nCALL p9_v12();\nCALL p9_v13();",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-9-r1",
+        "criterion": "Mỗi procedure dùng đúng cú pháp MySQL 8.4 (DELIMITER // ... END // DELIMITER ;)."
+      },
+      {
+        "id": "lab4-a-9-r2",
+        "criterion": "Gọi CALL p9_vX() trả về kết quả khớp với các câu View 3.d.1–3.d.13."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.9",
+      "isSynthetic": false,
+      "note": "Lab 4.a, câu 4.a.9.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Bọc từng câu `SELECT` ở phần `Lab 3.d` vào khối `CREATE PROCEDURE p9_vX() BEGIN ... END` với `DELIMITER //`.",
+      "level2": "Gọi `CALL p9_vX();` (thay cho `EXEC p9_vX` trong SQL Server) để kiểm tra kết quả.",
+      "solution": "Xem mẫu `p9_v1` và áp dụng tương tự cho `v2`–`v13`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo 13 procedure để truy vấn tương đương các view 3.d.1–3.d.13.",
+      "patternIds": [
+        "stored-procedure",
+        "create-view",
+        "self-join",
+        "subqueries-basics"
+      ],
+      "stepByStep": [
+        "Lập danh sách 13 truy vấn theo đúng các view 3.d.1 tới 3.d.13: mỗi procedure ứng với một mục tiêu.",
+        "Giữ nguyên JOIN, bộ lọc, nhóm/tách tỷ số và xử lý đồng hạng của từng truy vấn gốc; chọn tên procedure riêng, không tham số nếu đề không yêu cầu.",
+        "CALL từng procedure để kiểm tra; bài là Self-Check nên đối chiếu đủ định nghĩa và kết quả thay vì một rubric tự động đơn lẻ."
+      ],
+      "commonMistakes": [
+        "Sao chép một truy vấn cho cả 13 procedure không đáp ứng 13 nghiệp vụ khác nhau.",
+        "Không thể tạo nhiều procedure cùng tên; đặt tên duy nhất và delimiter đúng."
+      ],
+      "lookupKeywords": [
+        "CREATE PROCEDURE multiple",
+        "view exercises 3.d",
+        "Self-Check QLBongDa"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-a-10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-procedure"
+    ],
+    "section": "Lab 4.a",
+    "points": 1,
+    "title": "4.a.10 — Bộ Stored Procedure CRUD cho mỗi bảng QLBongDa (Self-Check)",
+    "prompt": "Ứng với mỗi bảng trong CSDL `QLBongDa`, viết `4` Stored Procedure ứng với `Insert / Update / Delete / Select`. Trong đó Stored Procedure `Update` và `Delete` lấy khóa chính làm tham số.\n\n*Lưu ý MySQL 8.4*: Bảng `CAUTHU` và `TRANDAU` có khóa chính `AUTO_INCREMENT` (tương đương `IDENTITY(1,1)` ở SQL Server), nên procedure `INSERT` không cần truyền `MACT`/`MATRAN`. Bài tổng hợp 36 procedure dùng **Self-Check**.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\n\n-- ===== Bảng QUOCGIA (4 procedures: INSERT, UPDATE, DELETE, SELECT) =====\n\nCREATE PROCEDURE sp_QUOCGIA_INSERT(IN p_maqg VARCHAR(5), IN p_tenqg VARCHAR(60))\nBEGIN\n  INSERT INTO QUOCGIA (MAQG, TENQG)\n  VALUES (p_maqg, p_tenqg);\nEND //\n\nCREATE PROCEDURE sp_QUOCGIA_UPDATE(IN p_maqg VARCHAR(5), IN p_tenqg VARCHAR(60))\nBEGIN\n  UPDATE QUOCGIA\n  SET TENQG = p_tenqg\n  WHERE MAQG = p_maqg;\nEND //\n\nCREATE PROCEDURE sp_QUOCGIA_DELETE(IN p_maqg VARCHAR(5))\nBEGIN\n  DELETE FROM QUOCGIA WHERE MAQG = p_maqg;\nEND //\n\nCREATE PROCEDURE sp_QUOCGIA_SELECT()\nBEGIN\n  SELECT * FROM QUOCGIA;\nEND //\n\n-- ===== Bảng TINH (4 procedures: INSERT, UPDATE, DELETE, SELECT) =====\n\nCREATE PROCEDURE sp_TINH_INSERT(IN p_matinh VARCHAR(5), IN p_tentinh VARCHAR(100))\nBEGIN\n  INSERT INTO TINH (MATINH, TENTINH)\n  VALUES (p_matinh, p_tentinh);\nEND //\n\nCREATE PROCEDURE sp_TINH_UPDATE(IN p_matinh VARCHAR(5), IN p_tentinh VARCHAR(100))\nBEGIN\n  UPDATE TINH\n  SET TENTINH = p_tentinh\n  WHERE MATINH = p_matinh;\nEND //\n\nCREATE PROCEDURE sp_TINH_DELETE(IN p_matinh VARCHAR(5))\nBEGIN\n  DELETE FROM TINH WHERE MATINH = p_matinh;\nEND //\n\nCREATE PROCEDURE sp_TINH_SELECT()\nBEGIN\n  SELECT * FROM TINH;\nEND //\n\n-- ===== Bảng SANVD (4 procedures: INSERT, UPDATE, DELETE, SELECT) =====\n\nCREATE PROCEDURE sp_SANVD_INSERT(IN p_masan VARCHAR(5), IN p_tensan VARCHAR(100), IN p_diachi VARCHAR(200))\nBEGIN\n  INSERT INTO SANVD (MASAN, TENSAN, DIACHI)\n  VALUES (p_masan, p_tensan, p_diachi);\nEND //\n\nCREATE PROCEDURE sp_SANVD_UPDATE(IN p_masan VARCHAR(5), IN p_tensan VARCHAR(100), IN p_diachi VARCHAR(200))\nBEGIN\n  UPDATE SANVD\n  SET TENSAN = p_tensan, DIACHI = p_diachi\n  WHERE MASAN = p_masan;\nEND //\n\nCREATE PROCEDURE sp_SANVD_DELETE(IN p_masan VARCHAR(5))\nBEGIN\n  DELETE FROM SANVD WHERE MASAN = p_masan;\nEND //\n\nCREATE PROCEDURE sp_SANVD_SELECT()\nBEGIN\n  SELECT * FROM SANVD;\nEND //\n\n-- ===== Bảng CAULACBO (4 procedures: INSERT, UPDATE, DELETE, SELECT) =====\n\nCREATE PROCEDURE sp_CAULACBO_INSERT(IN p_maclb VARCHAR(5), IN p_tenclb VARCHAR(100), IN p_masan VARCHAR(5), IN p_matinh VARCHAR(5))\nBEGIN\n  INSERT INTO CAULACBO (MACLB, TENCLB, MASAN, MATINH)\n  VALUES (p_maclb, p_tenclb, p_masan, p_matinh);\nEND //\n\nCREATE PROCEDURE sp_CAULACBO_UPDATE(IN p_maclb VARCHAR(5), IN p_tenclb VARCHAR(100), IN p_masan VARCHAR(5), IN p_matinh VARCHAR(5))\nBEGIN\n  UPDATE CAULACBO\n  SET TENCLB = p_tenclb, MASAN = p_masan, MATINH = p_matinh\n  WHERE MACLB = p_maclb;\nEND //\n\nCREATE PROCEDURE sp_CAULACBO_DELETE(IN p_maclb VARCHAR(5))\nBEGIN\n  DELETE FROM CAULACBO WHERE MACLB = p_maclb;\nEND //\n\nCREATE PROCEDURE sp_CAULACBO_SELECT()\nBEGIN\n  SELECT * FROM CAULACBO;\nEND //\n\n-- ===== Bảng CAUTHU (4 procedures: INSERT, UPDATE, DELETE, SELECT) =====\n\nCREATE PROCEDURE sp_CAUTHU_INSERT(IN p_hoten VARCHAR(100), IN p_vitri VARCHAR(20), IN p_ngaysinh DATE, IN p_diachi VARCHAR(200), IN p_maclb VARCHAR(5), IN p_maqg VARCHAR(5), IN p_so INT)\nBEGIN\n  INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO)\n  VALUES (p_hoten, p_vitri, p_ngaysinh, p_diachi, p_maclb, p_maqg, p_so);\nEND //\n\nCREATE PROCEDURE sp_CAUTHU_UPDATE(IN p_mact INT, IN p_hoten VARCHAR(100), IN p_vitri VARCHAR(20), IN p_ngaysinh DATE, IN p_diachi VARCHAR(200), IN p_maclb VARCHAR(5), IN p_maqg VARCHAR(5), IN p_so INT)\nBEGIN\n  UPDATE CAUTHU\n  SET HOTEN = p_hoten, VITRI = p_vitri, NGAYSINH = p_ngaysinh, DIACHI = p_diachi, MACLB = p_maclb, MAQG = p_maqg, SO = p_so\n  WHERE MACT = p_mact;\nEND //\n\nCREATE PROCEDURE sp_CAUTHU_DELETE(IN p_mact INT)\nBEGIN\n  DELETE FROM CAUTHU WHERE MACT = p_mact;\nEND //\n\nCREATE PROCEDURE sp_CAUTHU_SELECT()\nBEGIN\n  SELECT * FROM CAUTHU;\nEND //\n\n-- ===== Bảng HUANLUYENVIEN (4 procedures: INSERT, UPDATE, DELETE, SELECT) =====\n\nCREATE PROCEDURE sp_HUANLUYENVIEN_INSERT(IN p_mahlv VARCHAR(5), IN p_tenhlv VARCHAR(100), IN p_ngaysinh DATE, IN p_diachi VARCHAR(200), IN p_dienthoai VARCHAR(20), IN p_maqg VARCHAR(5))\nBEGIN\n  INSERT INTO HUANLUYENVIEN (MAHLV, TENHLV, NGAYSINH, DIACHI, DIENTHOAI, MAQG)\n  VALUES (p_mahlv, p_tenhlv, p_ngaysinh, p_diachi, p_dienthoai, p_maqg);\nEND //\n\nCREATE PROCEDURE sp_HUANLUYENVIEN_UPDATE(IN p_mahlv VARCHAR(5), IN p_tenhlv VARCHAR(100), IN p_ngaysinh DATE, IN p_diachi VARCHAR(200), IN p_dienthoai VARCHAR(20), IN p_maqg VARCHAR(5))\nBEGIN\n  UPDATE HUANLUYENVIEN\n  SET TENHLV = p_tenhlv, NGAYSINH = p_ngaysinh, DIACHI = p_diachi, DIENTHOAI = p_dienthoai, MAQG = p_maqg\n  WHERE MAHLV = p_mahlv;\nEND //\n\nCREATE PROCEDURE sp_HUANLUYENVIEN_DELETE(IN p_mahlv VARCHAR(5))\nBEGIN\n  DELETE FROM HUANLUYENVIEN WHERE MAHLV = p_mahlv;\nEND //\n\nCREATE PROCEDURE sp_HUANLUYENVIEN_SELECT()\nBEGIN\n  SELECT * FROM HUANLUYENVIEN;\nEND //\n\n-- ===== Bảng HLV_CLB (4 procedures: INSERT, UPDATE, DELETE, SELECT) =====\n\nCREATE PROCEDURE sp_HLV_CLB_INSERT(IN p_mahlv VARCHAR(5), IN p_maclb VARCHAR(5), IN p_vaitro VARCHAR(100))\nBEGIN\n  INSERT INTO HLV_CLB (MAHLV, MACLB, VAITRO)\n  VALUES (p_mahlv, p_maclb, p_vaitro);\nEND //\n\nCREATE PROCEDURE sp_HLV_CLB_UPDATE(IN p_mahlv VARCHAR(5), IN p_maclb VARCHAR(5), IN p_vaitro VARCHAR(100))\nBEGIN\n  UPDATE HLV_CLB\n  SET VAITRO = p_vaitro\n  WHERE MAHLV = p_mahlv AND MACLB = p_maclb;\nEND //\n\nCREATE PROCEDURE sp_HLV_CLB_DELETE(IN p_mahlv VARCHAR(5), IN p_maclb VARCHAR(5))\nBEGIN\n  DELETE FROM HLV_CLB WHERE MAHLV = p_mahlv AND MACLB = p_maclb;\nEND //\n\nCREATE PROCEDURE sp_HLV_CLB_SELECT()\nBEGIN\n  SELECT * FROM HLV_CLB;\nEND //\n\n-- ===== Bảng TRANDAU (4 procedures: INSERT, UPDATE, DELETE, SELECT) =====\n\nCREATE PROCEDURE sp_TRANDAU_INSERT(IN p_nam INT, IN p_vong INT, IN p_ngaytd DATE, IN p_maclb1 VARCHAR(5), IN p_maclb2 VARCHAR(5), IN p_masan VARCHAR(5), IN p_ketqua VARCHAR(5))\nBEGIN\n  INSERT INTO TRANDAU (NAM, VONG, NGAYTD, MACLB1, MACLB2, MASAN, KETQUA)\n  VALUES (p_nam, p_vong, p_ngaytd, p_maclb1, p_maclb2, p_masan, p_ketqua);\nEND //\n\nCREATE PROCEDURE sp_TRANDAU_UPDATE(IN p_matran INT, IN p_nam INT, IN p_vong INT, IN p_ngaytd DATE, IN p_maclb1 VARCHAR(5), IN p_maclb2 VARCHAR(5), IN p_masan VARCHAR(5), IN p_ketqua VARCHAR(5))\nBEGIN\n  UPDATE TRANDAU\n  SET NAM = p_nam, VONG = p_vong, NGAYTD = p_ngaytd, MACLB1 = p_maclb1, MACLB2 = p_maclb2, MASAN = p_masan, KETQUA = p_ketqua\n  WHERE MATRAN = p_matran;\nEND //\n\nCREATE PROCEDURE sp_TRANDAU_DELETE(IN p_matran INT)\nBEGIN\n  DELETE FROM TRANDAU WHERE MATRAN = p_matran;\nEND //\n\nCREATE PROCEDURE sp_TRANDAU_SELECT()\nBEGIN\n  SELECT * FROM TRANDAU;\nEND //\n\n-- ===== Bảng BANGXH (4 procedures: INSERT, UPDATE, DELETE, SELECT) =====\n\nCREATE PROCEDURE sp_BANGXH_INSERT(IN p_maclb VARCHAR(5), IN p_nam INT, IN p_vong INT, IN p_sotran INT, IN p_thang INT, IN p_hoa INT, IN p_thua INT, IN p_hieuso VARCHAR(5), IN p_diem INT, IN p_hang INT)\nBEGIN\n  INSERT INTO BANGXH (MACLB, NAM, VONG, SOTRAN, THANG, HOA, THUA, HIEUSO, DIEM, HANG)\n  VALUES (p_maclb, p_nam, p_vong, p_sotran, p_thang, p_hoa, p_thua, p_hieuso, p_diem, p_hang);\nEND //\n\nCREATE PROCEDURE sp_BANGXH_UPDATE(IN p_maclb VARCHAR(5), IN p_nam INT, IN p_vong INT, IN p_sotran INT, IN p_thang INT, IN p_hoa INT, IN p_thua INT, IN p_hieuso VARCHAR(5), IN p_diem INT, IN p_hang INT)\nBEGIN\n  UPDATE BANGXH\n  SET SOTRAN = p_sotran, THANG = p_thang, HOA = p_hoa, THUA = p_thua, HIEUSO = p_hieuso, DIEM = p_diem, HANG = p_hang\n  WHERE MACLB = p_maclb AND NAM = p_nam AND VONG = p_vong;\nEND //\n\nCREATE PROCEDURE sp_BANGXH_DELETE(IN p_maclb VARCHAR(5), IN p_nam INT, IN p_vong INT)\nBEGIN\n  DELETE FROM BANGXH WHERE MACLB = p_maclb AND NAM = p_nam AND VONG = p_vong;\nEND //\n\nCREATE PROCEDURE sp_BANGXH_SELECT()\nBEGIN\n  SELECT * FROM BANGXH;\nEND //\n\nDELIMITER ;",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-a-10-r1",
+        "criterion": "Viết đủ 4 procedure Insert/Update/Delete/Select với tham số IN đúng kiểu dữ liệu MySQL."
+      },
+      {
+        "id": "lab4-a-10-r2",
+        "criterion": "Update và Delete lọc đúng theo khóa chính (kể cả khóa chính kép trên HLV_CLB và BANGXH)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.a.10",
+      "isSynthetic": false,
+      "note": "Lab 4.a, câu 4.a.10.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Nhớ khai báo `IN` cho mọi tham số và dùng `DELETE FROM <bảng> WHERE ...` (MySQL bắt buộc có từ khóa `FROM`).",
+      "level2": "Bảng khóa chính kép (`HLV_CLB`, `BANGXH`) cần đủ các cột khóa chính ở `UPDATE` và `DELETE`.",
+      "solution": "Xem bộ 4 procedure mẫu cho bảng `CAUTHU` và lặp lại cho 8 bảng còn lại."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo bộ CRUD procedure cho từng bảng QLBongDa.",
+      "patternIds": [
+        "stored-procedure",
+        "procedure-out-inout",
+        "update-delete-basics"
+      ],
+      "stepByStep": [
+        "Lập danh mục bảng, khóa chính và cột AUTO_INCREMENT; mỗi bảng cần Insert/Update/Delete/Select.",
+        "INSERT nhận giá trị cần thiết, bỏ MACT/MATRAN tự sinh; UPDATE/DELETE nhận khóa chính và dùng điều kiện khóa.",
+        "Tên procedure phải duy nhất; CALL thử mỗi thao tác trong sandbox, bài 36 procedure tự kiểm tra."
+      ],
+      "commonMistakes": [
+        "UPDATE/DELETE thiếu WHERE theo khóa có thể sửa/xóa cả bảng.",
+        "Cố truyền mã AUTO_INCREMENT khi không cần làm sai sinh mã hoặc giao diện đề."
+      ],
+      "lookupKeywords": [
+        "CRUD stored procedures",
+        "primary key parameter",
+        "AUTO_INCREMENT MySQL"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.1 — Trigger kiểm tra vị trí cầu thủ khi thêm mới",
+    "prompt": "Khi thêm cầu thủ mới vào `CAUTHU`, tạo `TRIGGER` kiểm tra vị trí trên sân (`VITRI`) chỉ thuộc một trong các vị trí sau: `Thủ môn`, `Tiền đạo`, `Tiền vệ`, `Trung vệ`, `Hậu vệ`.\n\n**Chuyển thể MySQL 8.4**: Dùng `BEFORE INSERT ON CAUTHU FOR EACH ROW`, truy cập `NEW.VITRI` (thay cho bảng `inserted`) và `SIGNAL SQLSTATE '45000'` (thay cho `ROLLBACK TRANSACTION`).",
+    "datasetId": "qlbongda-lab3c-unconstrained-v1",
+    "datasetName": "QLBongDa (Lab 3.c & Lab 4)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_cauthu_vitri\nBEFORE INSERT ON CAUTHU\nFOR EACH ROW\nBEGIN\n  IF NEW.VITRI NOT IN ('Thủ môn', 'Tiền đạo', 'Tiền vệ', 'Trung vệ', 'Hậu vệ') THEN\n    SIGNAL SQLSTATE '45000'\n      SET MESSAGE_TEXT = 'Vị trí cầu thủ không hợp lệ.';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-unconstrained-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-1-r1",
+        "criterion": "Dùng NEW.VITRI (không dùng inserted) và SIGNAL SQLSTATE '45000' (không dùng ROLLBACK trong trigger)."
+      },
+      {
+        "id": "lab4-b-1-r2",
+        "criterion": "Chấp nhận 5 vị trí hợp lệ và chặn vị trí sai."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.1",
+      "isSynthetic": false,
+      "note": "Chuyển thể Trigger T-SQL (inserted + ROLLBACK) sang MySQL 8.4 (BEFORE INSERT + NEW + SIGNAL).",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BEFORE INSERT ON CAUTHU FOR EACH ROW` và kiểm tra `NEW.VITRI`.",
+      "level2": "Nếu `NEW.VITRI NOT IN (...)` thì gọi `SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '...';`.",
+      "solution": "Tạo trigger `BEFORE INSERT ON CAUTHU` dùng `SIGNAL SQLSTATE '45000'` khi `NEW.VITRI` không hợp lệ."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "CAUTHU",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Thêm cầu thủ vị trí hợp lệ ('Tiền vệ')",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Trần Hợp Lệ', 'Tiền vệ', '2000-01-01', NULL, 'BBD', 'VN', 91);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) FROM CAUTHU WHERE HOTEN = 'Trần Hợp Lệ';",
+          "expectedDataSql": "SELECT 1;"
+        },
+        {
+          "label": "Từ chối cầu thủ vị trí sai ('HLV')",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Trần Sai Vị Trí', 'HLV', '2000-01-01', NULL, 'BBD', 'VN', 92);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1644
+          ],
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger BEFORE INSERT chỉ cho phép năm giá trị VITRI.",
+      "patternIds": [
+        "create-trigger",
+        "business-rule-check"
+      ],
+      "stepByStep": [
+        "Tạo BEFORE INSERT ON CAUTHU FOR EACH ROW.",
+        "Kiểm tra NEW.VITRI không thuộc danh sách; khi vi phạm SIGNAL SQLSTATE 45000.",
+        "Chèn thử một vị trí hợp lệ và một vị trí lạ; dùng NEW vì trigger xử lý dòng sắp thêm."
+      ],
+      "commonMistakes": [
+        "Dùng OLD trong INSERT là sai vì không có dòng cũ.",
+        "Trigger chỉ INSERT không ngăn UPDATE đổi VITRI; đúng phạm vi đề là thêm mới."
+      ],
+      "lookupKeywords": [
+        "BEFORE INSERT NEW.VITRI",
+        "SIGNAL SQLSTATE 45000",
+        "trigger allowed values"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.2 — Trigger kiểm tra số áo không trùng trong cùng CLB",
+    "prompt": "Khi thêm cầu thủ mới, tạo `TRIGGER` kiểm tra số áo (`SO`) của các cầu thủ thuộc cùng một câu lạc bộ (`MACLB`) phải khác nhau.",
+    "datasetId": "qlbongda-lab3c-unconstrained-v1",
+    "datasetName": "QLBongDa (Lab 3.c & Lab 4)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_cauthu_soao\nBEFORE INSERT ON CAUTHU\nFOR EACH ROW\nBEGIN\n  IF EXISTS (SELECT 1 FROM CAUTHU WHERE MACLB = NEW.MACLB AND SO = NEW.SO) THEN\n    SIGNAL SQLSTATE '45000'\n      SET MESSAGE_TEXT = 'Số áo này đã tồn tại trong câu lạc bộ.';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-unconstrained-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-2-r1",
+        "criterion": "Kiểm tra trùng (MACLB, SO) trong cùng CLB, vẫn cho phép trùng số áo ở CLB khác."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.2",
+      "isSynthetic": false,
+      "note": "Lab 4.b, câu 4.b.2.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Trong `BEFORE INSERT ON CAUTHU`, bản ghi mới chưa được chèn vào bảng nên kiểm tra `EXISTS (SELECT 1 FROM CAUTHU WHERE MACLB = NEW.MACLB AND SO = NEW.SO)`.",
+      "level2": "Nếu đã tồn tại thì `SIGNAL SQLSTATE '45000'`.",
+      "solution": "Dùng `BEFORE INSERT` kiểm tra `EXISTS (...)` theo `(NEW.MACLB, NEW.SO)`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "CAUTHU",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Thêm số áo mới trong BBD (SO=99)",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Cầu Thủ Mới', 'Hậu vệ', '2000-01-01', NULL, 'BBD', 'VN', 99);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) FROM CAUTHU WHERE HOTEN = 'Cầu Thủ Mới';",
+          "expectedDataSql": "SELECT 1;"
+        },
+        {
+          "label": "Cho phép trùng số áo 17 ở CLB khác (HAGL)",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Cầu Thủ HAGL', 'Hậu vệ', '2000-01-01', NULL, 'HAGL', 'VN', 17);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) FROM CAUTHU WHERE HOTEN = 'Cầu Thủ HAGL';",
+          "expectedDataSql": "SELECT 1;"
+        },
+        {
+          "label": "Từ chối trùng số áo 17 trong BBD",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Trùng Số BBD', 'Hậu vệ', '2000-01-01', NULL, 'BBD', 'VN', 17);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1644
+          ],
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger ngăn trùng số áo trong cùng CLB khi thêm cầu thủ.",
+      "patternIds": [
+        "create-trigger",
+        "unique-index",
+        "business-rule-check"
+      ],
+      "stepByStep": [
+        "Tạo BEFORE INSERT trên CAUTHU; kiểm tra đã có dòng cùng NEW.MACLB và NEW.SO chưa.",
+        "Nếu EXISTS thì SIGNAL; nếu không, cho phép INSERT.",
+        "Chỉ so trùng trong cùng MACLB; cùng số áo ở CLB khác vẫn được."
+      ],
+      "commonMistakes": [
+        "UNIQUE(SO) toàn bảng cấm nhầm cầu thủ khác CLB dùng cùng số.",
+        "Trigger INSERT không bao phủ UPDATE số áo; theo đề chỉ cần thêm mới."
+      ],
+      "lookupKeywords": [
+        "BEFORE INSERT duplicate check",
+        "MACLB SO composite",
+        "SIGNAL duplicate"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.3 — Trigger thông báo khi thêm cầu thủ mới (Chuyển thể — Self-Check)",
+    "prompt": "Khi thêm thông tin cầu thủ thì in ra câu thông báo bằng Tiếng Việt `'Đã thêm cầu thủ mới'`.\n\n**Bài tập chuyển thể MySQL 8.4**: Trong MySQL, `TRIGGER` **không được phép** dùng `PRINT` hay `SELECT` trả về result set (`ERROR 1415: Not allowed to return a result set from a trigger`). Cách chuyển thể chuẩn là gán biến phiên `SET @thong_bao = 'Đã thêm cầu thủ mới';` trong `AFTER INSERT` (hoặc ghi vào bảng log).",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_cauthu_thongbao\nAFTER INSERT ON CAUTHU\nFOR EACH ROW\nBEGIN\n  SET @thong_bao = 'Đã thêm cầu thủ mới';\nEND //\nDELIMITER ;",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-3-r1",
+        "criterion": "Hiểu rõ ERROR 1415: MySQL trigger không thể trả result set bằng SELECT."
+      },
+      {
+        "id": "lab4-b-3-r2",
+        "criterion": "Chạy thử INSERT hợp lệ rồi kiểm tra SELECT @thong_bao; trên Sandbox."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.3",
+      "isSynthetic": false,
+      "note": "Bài tập chuyển thể (Self-Check): MySQL trigger không hỗ trợ PRINT hay SELECT trả result set (ERROR 1415).",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "MySQL trigger cấm trả về result set (`ERROR 1415`).",
+      "level2": "Dùng `AFTER INSERT ON CAUTHU FOR EACH ROW` và gán `SET @thong_bao = 'Đã thêm cầu thủ mới';`, sau khi INSERT chạy `SELECT @thong_bao;` để kiểm tra.",
+      "solution": "Tạo trigger `AFTER INSERT` gán `@thong_bao` (Self-Check)."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger ghi thông báo bằng biến phiên sau khi thêm cầu thủ.",
+      "patternIds": [
+        "create-trigger",
+        "procedure-variables"
+      ],
+      "stepByStep": [
+        "Tạo AFTER INSERT ON CAUTHU; MySQL trigger không trả result set bằng SELECT/PRINT.",
+        "Gán biến phiên SET @thong_bao với thông điệp Đã thêm cầu thủ mới.",
+        "INSERT một cầu thủ và đọc biến phiên trong cùng kết nối sandbox để kiểm tra."
+      ],
+      "commonMistakes": [
+        "SELECT trong trigger gây lỗi 1415; dùng biến hoặc bảng log.",
+        "Biến phiên chỉ thấy trong cùng connection và không thay thế thông báo giao diện tự động."
+      ],
+      "lookupKeywords": [
+        "AFTER INSERT trigger",
+        "MySQL trigger no SELECT",
+        "session variable message"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.4 — Trigger giới hạn tối đa 8 cầu thủ nước ngoài mỗi CLB",
+    "prompt": "Khi thêm cầu thủ mới, tạo `TRIGGER` kiểm tra số lượng cầu thủ nước ngoài (`MAQG <> 'VN'`) ở mỗi câu lạc bộ chỉ được phép đăng ký tối đa `8` cầu thủ.",
+    "datasetId": "qlbongda-lab4-foreign8-v1",
+    "datasetName": "QLBongDa (Lab 3.c & Lab 4)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_cauthu_max_ngoai\nBEFORE INSERT ON CAUTHU\nFOR EACH ROW\nBEGIN\n  DECLARE so_ngoai INT DEFAULT 0;\n  IF NEW.MAQG <> 'VN' THEN\n    SELECT COUNT(*) INTO so_ngoai\n    FROM CAUTHU\n    WHERE MACLB = NEW.MACLB AND MAQG <> 'VN';\n    IF so_ngoai >= 8 THEN\n      SIGNAL SQLSTATE '45000'\n        SET MESSAGE_TEXT = 'Mỗi câu lạc bộ chỉ được đăng ký tối đa 8 cầu thủ nước ngoài.';\n    END IF;\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-foreign8-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-4-r1",
+        "criterion": "Chặn cầu thủ nước ngoài thứ 9 của CLB, nhưng vẫn cho phép thêm cầu thủ Việt Nam ('VN') và cầu thủ nước ngoài cho CLB chưa đủ 8."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.4",
+      "isSynthetic": false,
+      "note": "Lab 4.b, câu 4.b.4.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chỉ cần kiểm tra giới hạn khi `NEW.MAQG <> 'VN'` (cầu thủ Việt Nam không bị tính vào giới hạn ngoại binh).",
+      "level2": "Trong `BEFORE INSERT`, nếu CLB đã có `>= 8` cầu thủ `MAQG <> 'VN'` thì `SIGNAL SQLSTATE '45000'`.",
+      "solution": "Đếm `COUNT(*) INTO so_ngoai` với `MACLB = NEW.MACLB AND MAQG <> 'VN'`; nếu `so_ngoai >= 8` thì `SIGNAL`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "CAUTHU",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Cho phép thêm cầu thủ Việt Nam vào BBD (đã có 8 ngoại binh)",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Nội Binh BBD', 'Tiền vệ', '2000-01-01', NULL, 'BBD', 'VN', 90);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) FROM CAUTHU WHERE HOTEN = 'Nội Binh BBD';",
+          "expectedDataSql": "SELECT 1;"
+        },
+        {
+          "label": "Từ chối ngoại binh thứ 9 của BBD",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Ngoại Binh 9', 'Tiền đạo', '2000-01-01', NULL, 'BBD', 'BRA', 91);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1644
+          ],
+          "expectedSqlStates": [
+            "45000"
+          ]
+        },
+        {
+          "label": "Cho phép thêm ngoại binh thứ 3 cho SDN",
+          "sql": "INSERT INTO CAUTHU (HOTEN, VITRI, NGAYSINH, DIACHI, MACLB, MAQG, SO) VALUES ('Ngoại Binh SDN', 'Hậu vệ', '2000-01-01', NULL, 'SDN', 'BRA', 92);",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) FROM CAUTHU WHERE HOTEN = 'Ngoại Binh SDN';",
+          "expectedDataSql": "SELECT 1;"
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Giới hạn tối đa tám cầu thủ nước ngoài mỗi CLB khi thêm mới.",
+      "patternIds": [
+        "create-trigger",
+        "business-rule-check",
+        "aggregate-functions"
+      ],
+      "stepByStep": [
+        "Tạo BEFORE INSERT CAUTHU; chỉ cần đếm hiện có nếu NEW.MAQG khác VN.",
+        "Đếm dòng cùng NEW.MACLB với MAQG <> VN; chặn khi số hiện tại đã >= 8.",
+        "Dòng thứ tám vẫn được thêm khi trước đó có 7; dòng thứ chín bị SIGNAL."
+      ],
+      "commonMistakes": [
+        "Điều kiện > 8 trước INSERT sẽ cho phép vượt tới 9.",
+        "Đếm cầu thủ mọi CLB hoặc tính luôn cầu thủ Việt Nam làm sai giới hạn."
+      ],
+      "lookupKeywords": [
+        "foreign player cap 8",
+        "COUNT per MACLB",
+        "BEFORE INSERT NEW"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.5 — Trigger kiểm tra không trùng tên quốc gia",
+    "prompt": "Khi thêm tên quốc gia vào `QUOCGIA`, tạo `TRIGGER` kiểm tra `TENQG` không được trùng với tên quốc gia đã có.",
+    "datasetId": "qlbongda-lab3c-unconstrained-v1",
+    "datasetName": "QLBongDa (Lab 3.c & Lab 4)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_quocgia_ten\nBEFORE INSERT ON QUOCGIA\nFOR EACH ROW\nBEGIN\n  IF EXISTS (SELECT 1 FROM QUOCGIA WHERE TENQG = NEW.TENQG) THEN\n    SIGNAL SQLSTATE '45000'\n      SET MESSAGE_TEXT = 'Tên quốc gia đã tồn tại.';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-unconstrained-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-5-r1",
+        "criterion": "Chấp nhận quốc gia tên mới và từ chối tên đã có bằng SIGNAL SQLSTATE '45000'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.5",
+      "isSynthetic": false,
+      "note": "Lab 4.b, câu 4.b.5.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BEFORE INSERT ON QUOCGIA FOR EACH ROW`.",
+      "level2": "Kiểm tra `EXISTS (SELECT 1 FROM QUOCGIA WHERE TENQG = NEW.TENQG)` rồi `SIGNAL SQLSTATE '45000'`.",
+      "solution": "Chặn INSERT khi `NEW.TENQG` đã tồn tại trong `QUOCGIA`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "QUOCGIA",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Thêm quốc gia mới ('JPN', 'Nhật Bản')",
+          "sql": "INSERT INTO QUOCGIA (MAQG, TENQG) VALUES ('JPN', 'Nhật Bản');",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) FROM QUOCGIA WHERE MAQG = 'JPN';",
+          "expectedDataSql": "SELECT 1;"
+        },
+        {
+          "label": "Từ chối trùng tên quốc gia ('Việt Nam')",
+          "sql": "INSERT INTO QUOCGIA (MAQG, TENQG) VALUES ('VN2', 'Việt Nam');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1644
+          ],
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger ngăn TENQG trùng khi thêm quốc gia.",
+      "patternIds": [
+        "create-trigger",
+        "unique-index"
+      ],
+      "stepByStep": [
+        "Tạo BEFORE INSERT ON QUOCGIA.",
+        "Tìm dòng có TENQG bằng NEW.TENQG; nếu tồn tại thì SIGNAL, nếu không cho qua.",
+        "Xem xét collation không phân biệt hoa thường của MySQL khi so sánh tên."
+      ],
+      "commonMistakes": [
+        "Chỉ so MAQG bỏ sót trùng tên quốc gia.",
+        "Cách bền vững hơn là UNIQUE constraint; bài trigger cần tự thực hành đúng yêu cầu."
+      ],
+      "lookupKeywords": [
+        "QUOCGIA TENQG duplicate",
+        "BEFORE INSERT EXISTS",
+        "unique index alternative"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.6 — Trigger kiểm tra không trùng tên tỉnh thành",
+    "prompt": "Khi thêm tên tỉnh thành vào `TINH`, tạo `TRIGGER` kiểm tra `TENTINH` không được trùng với tên tỉnh thành đã có.",
+    "datasetId": "qlbongda-lab3c-unconstrained-v1",
+    "datasetName": "QLBongDa (Lab 3.c & Lab 4)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_tinh_ten\nBEFORE INSERT ON TINH\nFOR EACH ROW\nBEGIN\n  IF EXISTS (SELECT 1 FROM TINH WHERE TENTINH = NEW.TENTINH) THEN\n    SIGNAL SQLSTATE '45000'\n      SET MESSAGE_TEXT = 'Tên tỉnh thành đã tồn tại.';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-unconstrained-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-6-r1",
+        "criterion": "Chấp nhận tỉnh thành mới và từ chối tên tỉnh đã tồn tại bằng SIGNAL SQLSTATE '45000'."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.6",
+      "isSynthetic": false,
+      "note": "Lab 4.b, câu 4.b.6.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BEFORE INSERT ON TINH FOR EACH ROW`.",
+      "level2": "Kiểm tra `EXISTS (SELECT 1 FROM TINH WHERE TENTINH = NEW.TENTINH)` rồi `SIGNAL SQLSTATE '45000'`.",
+      "solution": "Chặn INSERT khi `NEW.TENTINH` đã tồn tại trong `TINH`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "TINH",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Thêm tỉnh mới ('HN', 'Hà Nội')",
+          "sql": "INSERT INTO TINH (MATINH, TENTINH) VALUES ('HN', 'Hà Nội');",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) FROM TINH WHERE MATINH = 'HN';",
+          "expectedDataSql": "SELECT 1;"
+        },
+        {
+          "label": "Từ chối trùng tên tỉnh ('Bình Dương')",
+          "sql": "INSERT INTO TINH (MATINH, TENTINH) VALUES ('BD2', 'Bình Dương');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1644
+          ],
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger ngăn TENTINH trùng khi thêm tỉnh/thành.",
+      "patternIds": [
+        "create-trigger",
+        "unique-index"
+      ],
+      "stepByStep": [
+        "Tạo BEFORE INSERT ON TINH.",
+        "So NEW.TENTINH với các tên đã có; nếu trùng thì SIGNAL 45000.",
+        "Kiểm thử tên mới và tên đã tồn tại."
+      ],
+      "commonMistakes": [
+        "Kiểm tra bảng QUOCGIA thay vì TINH là sai đối tượng.",
+        "So sánh có thể chịu ảnh hưởng collation; kiểm tra quy ước hoa thường của schema."
+      ],
+      "lookupKeywords": [
+        "TINH TENTINH duplicate",
+        "BEFORE INSERT SIGNAL",
+        "unique constraint"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.7 — Trigger không cho sửa kết quả các trận đã diễn ra",
+    "prompt": "Tạo `TRIGGER` trên bảng `TRANDAU` để **không cho sửa kết quả (`KETQUA`)** của các trận đã diễn ra (`NGAYTD < CURDATE()` hoặc có thay đổi `NEW.KETQUA <> OLD.KETQUA`), nhưng vẫn cho phép cập nhật các thông tin khác (như `MASAN`) nếu không đổi `KETQUA`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_trandau_no_update_ketqua\nBEFORE UPDATE ON TRANDAU\nFOR EACH ROW\nBEGIN\n  IF NEW.KETQUA <> OLD.KETQUA AND OLD.NGAYTD < CURDATE() THEN\n    SIGNAL SQLSTATE '45000'\n      SET MESSAGE_TEXT = 'Không được sửa kết quả trận đấu đã diễn ra.';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-7-r1",
+        "criterion": "Dùng OLD và NEW để phát hiện thay đổi cột KETQUA."
+      },
+      {
+        "id": "lab4-b-7-r2",
+        "criterion": "Từ chối sửa KETQUA trận đã diễn ra nhưng vẫn cho phép sửa cột khác (MASAN) khi giữ nguyên KETQUA."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.7",
+      "isSynthetic": false,
+      "note": "Lab 4.b, câu 4.b.7.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `BEFORE UPDATE ON TRANDAU FOR EACH ROW` và so sánh `NEW.KETQUA <> OLD.KETQUA`.",
+      "level2": "Kiểm tra `OLD.NGAYTD < CURDATE()` (hoặc `<= CURDATE()`), nếu đúng thì `SIGNAL SQLSTATE '45000'`.",
+      "solution": "Chặn `UPDATE TRANDAU` khi `NEW.KETQUA <> OLD.KETQUA AND OLD.NGAYTD < CURDATE()`."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "TRANDAU",
+      "expectedEvent": "UPDATE",
+      "probes": [
+        {
+          "label": "Cho phép sửa MASAN khi không đổi KETQUA",
+          "sql": "UPDATE TRANDAU SET MASAN = 'CL' WHERE MATRAN = 1;",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT MASAN FROM TRANDAU WHERE MATRAN = 1;",
+          "expectedDataSql": "SELECT 'CL' AS MASAN;"
+        },
+        {
+          "label": "Từ chối sửa KETQUA của trận đã diễn ra (MATRAN = 1)",
+          "sql": "UPDATE TRANDAU SET KETQUA = '9-9' WHERE MATRAN = 1;",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1644
+          ],
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger chỉ chặn đổi KETQUA của trận đã diễn ra, vẫn cho sửa cột khác.",
+      "patternIds": [
+        "create-trigger",
+        "business-rule-check"
+      ],
+      "stepByStep": [
+        "Tạo BEFORE UPDATE ON TRANDAU để so sánh OLD và NEW.",
+        "Trước khi UPDATE, kiểm tra OLD.NGAYTD < CURDATE() để xác định trận đã diễn ra; chỉ SIGNAL khi NEW.KETQUA khác OLD.KETQUA. Dùng OLD để dựa vào ngày lưu trước cập nhật, tránh để cùng một UPDATE đổi ngày và kết quả nhằm vượt quy tắc; dùng NULL-safe comparison nếu KETQUA nullable.",
+        "Thử đổi MASAN nhưng giữ tỷ số (được phép), rồi đổi tỷ số trận cũ (bị từ chối)."
+      ],
+      "commonMistakes": [
+        "Chặn mọi UPDATE của trận cũ làm cấm sửa MASAN trái yêu cầu.",
+        "Chỉ kiểm tra ngày mà không so NEW.KETQUA với OLD.KETQUA cũng chặn cập nhật không đổi tỷ số."
+      ],
+      "lookupKeywords": [
+        "BEFORE UPDATE OLD NEW",
+        "NULL-safe comparison",
+        "CURDATE match result"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-8",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.8 — Trigger kiểm tra vai trò và giới hạn tối đa 2 HLV chính",
+    "prompt": "Khi phân công huấn luyện viên cho câu lạc bộ (`INSERT INTO HLV_CLB`), tạo `TRIGGER` kiểm tra đồng thời:\n- `a.` Vai trò (`VAITRO`) chỉ thuộc một trong các vai trò: `HLV chính`, `HLV phụ`, `HLV thể lực`, `HLV thủ môn`.\n- `b.` Mỗi câu lạc bộ chỉ có tối đa `2` `HLV chính`.",
+    "datasetId": "qlbongda-lab4-foreign8-v1",
+    "datasetName": "QLBongDa (Lab 3.c & Lab 4)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "DELIMITER //\nCREATE TRIGGER trg_hlvclb_phancong\nBEFORE INSERT ON HLV_CLB\nFOR EACH ROW\nBEGIN\n  DECLARE so_hlv_chinh INT DEFAULT 0;\n  IF NEW.VAITRO NOT IN ('HLV chính', 'HLV phụ', 'HLV thể lực', 'HLV thủ môn') THEN\n    SIGNAL SQLSTATE '45000'\n      SET MESSAGE_TEXT = 'Vai trò huấn luyện viên không hợp lệ.';\n  END IF;\n  IF NEW.VAITRO = 'HLV chính' THEN\n    SELECT COUNT(*) INTO so_hlv_chinh\n    FROM HLV_CLB\n    WHERE MACLB = NEW.MACLB AND VAITRO = 'HLV chính';\n    IF so_hlv_chinh >= 2 THEN\n      SIGNAL SQLSTATE '45000'\n        SET MESSAGE_TEXT = 'Mỗi câu lạc bộ chỉ được có tối đa 2 HLV chính.';\n    END IF;\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [
+      "tc-qlbongda-foreign8-v1"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-8-r1",
+        "criterion": "Chặn vai trò không hợp lệ và chặn HLV chính thứ 3 của cùng CLB, đồng thời cho phép phân công hợp lệ."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.8",
+      "isSynthetic": false,
+      "note": "Lab 4.b, câu 4.b.8.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Gộp cả hai điều kiện vào một trigger `BEFORE INSERT ON HLV_CLB` (hoặc tạo 2 trigger trước khi thêm).",
+      "level2": "Kiểm tra `NEW.VAITRO NOT IN (...)` trước, sau đó nếu `NEW.VAITRO = 'HLV chính'` thì đếm số `'HLV chính'` hiện có của `NEW.MACLB`.",
+      "solution": "Dùng `SIGNAL SQLSTATE '45000'` cho cả trường hợp sai vai trò và trường hợp vượt quá 2 HLV chính."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "triggerSpec": {
+      "tableName": "HLV_CLB",
+      "expectedEvent": "INSERT",
+      "probes": [
+        {
+          "label": "Cho phép phân công vai trò hợp lệ ('HLV thủ môn' cho SDN)",
+          "sql": "INSERT INTO HLV_CLB (MAHLV, MACLB, VAITRO) VALUES ('HLV05', 'SDN', 'HLV thủ môn');",
+          "expectSuccess": true,
+          "verifyDataSql": "SELECT COUNT(*) FROM HLV_CLB WHERE MAHLV = 'HLV05' AND MACLB = 'SDN';",
+          "expectedDataSql": "SELECT 1;"
+        },
+        {
+          "label": "Từ chối vai trò không hợp lệ ('HLV trưởng')",
+          "sql": "INSERT INTO HLV_CLB (MAHLV, MACLB, VAITRO) VALUES ('HLV03', 'SDN', 'HLV trưởng');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1644
+          ],
+          "expectedSqlStates": [
+            "45000"
+          ]
+        },
+        {
+          "label": "Từ chối HLV chính thứ 3 cho BBD (đã có 2 HLV chính)",
+          "sql": "INSERT INTO HLV_CLB (MAHLV, MACLB, VAITRO) VALUES ('HLV05', 'BBD', 'HLV Chính');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            1644
+          ],
+          "expectedSqlStates": [
+            "45000"
+          ]
+        }
+      ]
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger phân công HLV: vai trò hợp lệ và tối đa hai HLV chính mỗi CLB.",
+      "patternIds": [
+        "create-trigger",
+        "business-rule-check",
+        "aggregate-functions"
+      ],
+      "stepByStep": [
+        "Tạo BEFORE INSERT trên HLV_CLB; kiểm tra NEW.VAITRO thuộc danh sách bốn giá trị.",
+        "Nếu NEW.VAITRO là HLV chính, đếm HLV chính hiện có cùng NEW.MACLB; chặn khi đã có 2.",
+        "Một IF/ELSEIF rõ ràng có thể báo lỗi vi phạm vai trò hoặc vượt giới hạn."
+      ],
+      "commonMistakes": [
+        "Đếm mọi vai trò thay vì chỉ HLV chính giới hạn sai các HLV khác.",
+        "Điều kiện hiện có >=2 phải áp dụng chỉ khi dòng mới cũng là HLV chính."
+      ],
+      "lookupKeywords": [
+        "HLV_CLB NEW.VAITRO",
+        "COUNT HLV chính per club",
+        "SIGNAL 45000"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-9",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.9 — Trigger kiểm tra trùng tên CLB (2 chế độ c & d — Self-Check)",
+    "prompt": "Khi thêm mới một câu lạc bộ (`CAULACBO`), kiểm tra xem đã có câu lạc bộ trùng tên (`TENCLB`) hay chưa:\n- `c.` Chỉ thông báo vẫn cho `INSERT` *(chuyển thể MySQL: gán `@canh_bao`)*.\n- `d.` Thông báo và không cho `INSERT` *(dùng `SIGNAL SQLSTATE '45000'`)*.\n\n*Do hai yêu cầu `c` và `d` đối lập hành vi trên cùng sự kiện `INSERT`, bài này dùng **Self-Check**.*",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "-- Lưu ý giới hạn MySQL 8.4: Trigger KHÔNG được dùng PRINT hoặc SELECT trả result set (lỗi ERROR 1415).\n-- Do đó phương án 9c (cảnh báo nhưng vẫn cho INSERT) được chuyển thể bằng biến phiên @canh_bao hoặc bảng log.\n\n-- Phương án 9c: Chỉ cảnh báo (gán @canh_bao), vẫn cho phép INSERT\nDELIMITER //\nCREATE TRIGGER trg_clb_trung_ten_canh_bao\nBEFORE INSERT ON CAULACBO\nFOR EACH ROW\nBEGIN\n  IF EXISTS (SELECT 1 FROM CAULACBO WHERE TENCLB = NEW.TENCLB) THEN\n    SET @canh_bao = CONCAT('Cảnh báo: Tên câu lạc bộ \"', NEW.TENCLB, '\" đã tồn tại.');\n  ELSE\n    SET @canh_bao = NULL;\n  END IF;\nEND //\nDELIMITER ;\n\n-- Phương án 9d: Thông báo và ngăn chặn INSERT (SIGNAL SQLSTATE '45000')\nDELIMITER //\nCREATE TRIGGER trg_clb_trung_ten_chan\nBEFORE INSERT ON CAULACBO\nFOR EACH ROW\nBEGIN\n  IF EXISTS (SELECT 1 FROM CAULACBO WHERE TENCLB = NEW.TENCLB) THEN\n    SIGNAL SQLSTATE '45000'\n      SET MESSAGE_TEXT = 'Tên câu lạc bộ đã tồn tại.';\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-9-r1",
+        "criterion": "Viết được trigger kiểm tra EXISTS (SELECT 1 FROM CAULACBO WHERE TENCLB = NEW.TENCLB)."
+      },
+      {
+        "id": "lab4-b-9-r2",
+        "criterion": "Thử nghiệm riêng hai phương án 9c (vẫn insert) và 9d (SIGNAL chặn insert) trên Sandbox."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.9",
+      "isSynthetic": false,
+      "note": "Bài tập chuyển thể (Self-Check): 9c và 9d đối lập nhau; MySQL không có PRINT trong trigger.",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Với `9c` (chỉ cảnh báo, vẫn cho INSERT), gán `SET @canh_bao = '...'` trong `BEFORE INSERT`.",
+      "level2": "Với `9d` (chặn INSERT), dùng `SIGNAL SQLSTATE '45000'`.",
+      "solution": "Phân biệt rõ `9c` (gán biến phiên) và `9d` (`SIGNAL SQLSTATE '45000'`)."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Hai biến thể trigger trùng TENCLB: cảnh báo cho qua hoặc báo lỗi chặn.",
+      "patternIds": [
+        "create-trigger",
+        "unique-index",
+        "business-rule-check"
+      ],
+      "stepByStep": [
+        "Với biến thể c, BEFORE INSERT tìm TENCLB trùng và gán @canh_bao nhưng không SIGNAL để INSERT tiếp tục.",
+        "Với biến thể d, cùng phép dò nhưng SIGNAL SQLSTATE 45000 khi trùng.",
+        "Do hành vi đối lập, kiểm tra từng biến thể độc lập; không cài đồng thời hai trigger chặn cùng một tình huống."
+      ],
+      "commonMistakes": [
+        "Biến thể c mà SIGNAL thì đã biến cảnh báo thành chặn.",
+        "Biến thể d chỉ gán biến mà không SIGNAL thì không ngăn dòng."
+      ],
+      "lookupKeywords": [
+        "CAULACBO TENCLB duplicate",
+        "session warning variable",
+        "SIGNAL versus allow"
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lab4-b-10",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "sql-trigger"
+    ],
+    "section": "Lab 4.b",
+    "points": 1,
+    "title": "4.b.10 — Trigger ghi nhận khi sửa tên cầu thủ (Chuyển thể — Self-Check)",
+    "prompt": "Khi sửa tên cầu thủ (`UPDATE CAUTHU`) cho một (hoặc nhiều) cầu thủ thì ghi nhận/in ra:\n- `e.` Danh sách mã cầu thủ vừa được sửa.\n- `f.` Mã cầu thủ + tên mới.\n- `g.` Mã cầu thủ + tên cũ.\n- `h.` Mã cầu thủ + tên cũ + tên mới.\n- `i.` Câu thông báo: `'Vừa sửa thông tin của cầu thủ có mã số xxx'`.\n\n**Bài tập chuyển thể MySQL 8.4**:\n1. SQL Server dùng trigger cấp statement (`inserted` / `deleted` chứa nhiều dòng); MySQL dùng trigger cấp dòng (`FOR EACH ROW` với `OLD` và `NEW`).\n2. MySQL trigger không được `PRINT` hay `SELECT` trả result set (`ERROR 1415`), nên chuyển thể bằng bảng log hoặc biến phiên `@log_sua_cauthu`.",
+    "datasetId": "qlbongda-full-v1",
+    "datasetName": "QLBongDa (Bản đầy đủ — Lab 1–3)",
+    "mysqlVersion": "8.4",
+    "gradingMode": "behavior",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE IF NOT EXISTS LOG_SUA_CAUTHU (\n  MACT INT,\n  TEN_CU VARCHAR(100),\n  TEN_MOI VARCHAR(100),\n  THONG_BAO VARCHAR(200)\n);\n\nDELIMITER //\nCREATE TRIGGER trg_cauthu_log_update\nAFTER UPDATE ON CAUTHU\nFOR EACH ROW\nBEGIN\n  IF NEW.HOTEN <> OLD.HOTEN THEN\n    INSERT INTO LOG_SUA_CAUTHU (MACT, TEN_CU, TEN_MOI, THONG_BAO)\n    VALUES (\n      OLD.MACT,\n      OLD.HOTEN,\n      NEW.HOTEN,\n      CONCAT('Vừa sửa thông tin của cầu thủ có mã số ', OLD.MACT)\n    );\n  END IF;\nEND //\nDELIMITER ;",
+    "testCaseIds": [],
+    "selfCheckRubric": [
+      {
+        "id": "lab4-b-10-r1",
+        "criterion": "Hiểu khác biệt statement-level (inserted/deleted) ở SQL Server vs row-level (FOR EACH ROW, OLD/NEW) ở MySQL."
+      },
+      {
+        "id": "lab4-b-10-r2",
+        "criterion": "Ghi nhận đủ MACT, tên cũ, tên mới và thông báo khi UPDATE nhiều dòng trên CAUTHU."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Bài thực hành số 4 — QLBongDa",
+      "year": null,
+      "shift": null,
+      "questionNumber": "4.b.10",
+      "isSynthetic": false,
+      "note": "Bài tập chuyển thể (Self-Check): Statement-level + PRINT (T-SQL) -> Row-level FOR EACH ROW + bảng log (MySQL 8.4).",
+      "materialId": "lab-baitapthuchanh-so4",
+      "page": "2-3",
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "MySQL không có bảng `inserted`/`deleted` cấp statement; dùng `AFTER UPDATE ON CAUTHU FOR EACH ROW` với `OLD.HOTEN` và `NEW.HOTEN`.",
+      "level2": "Tạo bảng `LOG_SUA_CAUTHU` để lưu `(MACT, TEN_CU, TEN_MOI, THONG_BAO)` rồi `SELECT * FROM LOG_SUA_CAUTHU;` sau khi `UPDATE`.",
+      "solution": "Dùng `AFTER UPDATE FOR EACH ROW` ghi nhận `OLD.MACT`, `OLD.HOTEN`, `NEW.HOTEN` vào bảng log."
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng trên MySQL 8.4.11."
+    },
+    "openBookGuide": {
+      "patternSummary": "Trigger UPDATE ghi lại mã cầu thủ và giá trị HOTEN cũ/mới theo dòng.",
+      "patternIds": [
+        "create-trigger",
+        "procedure-variables"
+      ],
+      "stepByStep": [
+        "Tạo AFTER UPDATE ON CAUTHU FOR EACH ROW; MySQL kích hoạt mỗi dòng thay đổi.",
+        "Dùng OLD.MACT/OLD.HOTEN và NEW.MACT/NEW.HOTEN; lưu thông tin cần thiết vào bảng log hoặc biến phiên phù hợp.",
+        "Thông báo gồm mã và tên cũ/mới; các mục e–i là biến thể cách ghi nhận, tự kiểm tra bằng cập nhật một và nhiều dòng."
+      ],
+      "commonMistakes": [
+        "MySQL trigger không có inserted/deleted dạng nhiều dòng; OLD/NEW chỉ biểu diễn một dòng mỗi lần gọi.",
+        "Không thể SELECT/PRINT result set trong trigger; dùng log/biến thay thế."
+      ],
+      "lookupKeywords": [
+        "AFTER UPDATE OLD NEW",
+        "row-level trigger MySQL",
+        "audit log changed name"
+      ]
+    }
+  }
+]

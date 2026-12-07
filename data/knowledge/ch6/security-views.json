@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch6-security-views",
+  "topicId": "k-ch6-security-views",
+  "chapterId": "ch6",
+  "chapterTitle": "Chương 6: Bảo mật, Toàn vẹn, Giao dịch & Lưu trữ",
+  "sectionGroup": "Bảo mật & Phân quyền",
+  "order": 1,
+  "examPriority": "core_exam",
+  "title": "Khung nhìn (View) & Phân quyền (GRANT / REVOKE)",
+  "summary": "Tạo/xóa View, điều kiện cập nhật View, lệnh GRANT ... WITH GRANT OPTION và REVOKE CASCADE/RESTRICT.",
+  "keywords": [
+    "view",
+    "khung nhin",
+    "grant",
+    "revoke",
+    "with grant option",
+    "bao mat"
+  ],
+  "learningObjectives": [
+    "Phân biệt bảng thực và khung nhìn (`VIEW` — bảng ảo lưu định nghĩa truy vấn).",
+    "Nắm cú pháp `GRANT <quyền> ON <đối tượng> TO <người dùng> [WITH GRANT OPTION]` và `REVOKE`."
+  ],
+  "prerequisites": [
+    "k-ch3-sql-ddl-dml"
+  ],
+  "intuitiveExplanation": "Khung nhìn (View) vừa giúp đơn giản hóa truy vấn phức tạp, vừa là cơ chế bảo mật che giấu các cột/dòng nhạy cảm. Cơ chế phân quyền DAC (Discretionary Access Control) trong SQL dùng `GRANT` để cấp quyền và `REVOKE` để thu hồi.",
+  "formalDefinition": {
+    "text": "- **Tạo View**: `CREATE VIEW V AS SELECT ...;` (không lưu dữ liệu vật lý trừ Materialized View).\n- **Cấp quyền**: `GRANT SELECT, UPDATE ON T TO U1 WITH GRANT OPTION;` (cho phép `U1` cấp tiếp quyền đó cho `U2`).\n- **Thu hồi quyền**: `REVOKE SELECT ON T FROM U1 CASCADE;` (thu hồi dây chuyền quyền mà `U1` đã cấp cho `U2`).",
+    "formulas": []
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch6-grant",
+      "title": "Ví dụ: Cấp quyền có chuyển tiếp",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Cú pháp `GRANT x ON y TO z WITH GRANT OPTION` có ý nghĩa gì?",
+      "steps": [
+        "`x` là quyền (như `SELECT`, `INSERT`), `y` là đối tượng (bảng/view), `z` là người nhận.",
+        "`WITH GRANT OPTION` cho phép `z` được quyền cấp lại quyền `x` trên `y` cho người khác."
+      ],
+      "conclusion": "Cấp quyền `x` trên `y` cho `z` kèm quyền chuyển tiếp cho người dùng khác.",
+      "verificationNote": "Đối chiếu 13_Security.pdf tr.17."
+    },
+    {
+      "id": "ex-ch6-grant-revoke-cascade",
+      "title": "Ví dụ: Cấp quyền và thu hồi quyền với WITH GRANT OPTION",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "DBA cấp `SELECT` trên `SinhVien` cho `U1` kèm `WITH GRANT OPTION`, sau đó `U1` cấp tiếp cho `U2`. Nếu DBA chạy `REVOKE SELECT ON SinhVien FROM U1 CASCADE`, điều gì xảy ra?",
+      "steps": [
+        "`U1` mất quyền `SELECT` trên `SinhVien`.",
+        "Do có `CASCADE`, quyền `SELECT` mà `U1` đã cấp cho `U2` cũng bị thu hồi theo."
+      ],
+      "conclusion": "Cả `U1` và `U2` đều mất quyền `SELECT` (trừ khi `U2` còn được một người dùng khác cấp độc lập).",
+      "verificationNote": "Đối chiếu 13_Security.pdf tr.15–20."
+    }
+  ],
+  "commonMistakes": [
+    "Nhầm lẫn thứ tự `ON <đối tượng> TO <người dùng>` thành `TO ... ON ...`.",
+    "Nghĩ rằng mọi View đều có thể `INSERT`/`UPDATE` được (View có `GROUP BY`, `DISTINCT`, `JOIN` nhiều bảng thường không cập nhật trực tiếp được).",
+    "Nhầm giữa `REVOKE ... FROM U1` (thu hồi quyền trực tiếp) với `REVOKE GRANT OPTION FOR ...` (chỉ thu hồi quyền cấp tiếp)."
+  ],
+  "quickRevision": {
+    "definition": "View là bảng ảo; GRANT ... ON ... TO ... [WITH GRANT OPTION]; REVOKE thu hồi quyền.",
+    "formulas": [],
+    "algorithmSteps": [],
+    "keyTips": [
+      "WITH GRANT OPTION cho phép người nhận cấp tiếp quyền.",
+      "REVOKE ... CASCADE thu hồi dây chuyền."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-it3090-13s",
+      "title": "13_Security.pdf",
+      "pages": [
+        5,
+        9,
+        17,
+        18
+      ],
+      "contentType": "slide_course"
+    },
+    {
+      "materialId": "slide-khang-c56",
+      "title": "Co so du lieu C5-6.pdf",
+      "pages": [
+        27,
+        30
+      ],
+      "contentType": "slide_course"
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch6-integrity-triggers"
+  ],
+  "relatedQuestionIds": [
+    "final-syn-short-04"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu 13_Security.pdf."
+  }
+}

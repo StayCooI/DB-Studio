@@ -3,11 +3,11 @@ import type { Chapter4Question } from '@/types/spec';
 import { CH4_COLLECTIONS } from '@/data/questionBank';
 import {
   DEFAULT_PRACTICE_FILTERS,
-  PRACTICE_TOPIC_LABELS,
   type PracticeFilterState,
   type PracticeSourceFilter,
   type PracticeStudyMode,
 } from '@/lib/practiceFilters';
+import { formatTopicLabel } from '@/lib/topicLabels';
 import type { PracticeFilterStatus } from '@/lib/demoGrader';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/FormControls';
@@ -89,84 +89,106 @@ export function PracticeFiltersBar({
               className={`library-filter-pill ${filters.studyMode === m.id ? 'library-filter-pill--active' : ''}`.trim()}
               onClick={() => handleSelectMode(m.id)}
             >
-              {m.id === 'all' ? `${m.label} (${totalCount})` : m.label}
+              {m.id === 'all' ? `Tất cả (${totalCount})` : m.label}
             </button>
           ))}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-          <StatusIndicator
-            tone={filteredCount === 0 ? 'warning' : 'info'}
-            label={`Hiển thị ${filteredCount}/${totalCount} câu`}
-            dot={false}
-          />
-          <Button
-            variant={expanded || hasExtraFilters ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={onToggleExpanded}
-            aria-expanded={expanded}
-          >
-            <Filter size={13} />
-            <span>Bộ lọc chi tiết</span>
-          </Button>
-          {hasExtraFilters && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() =>
-                onChangeFilters({
-                  ...DEFAULT_PRACTICE_FILTERS,
-                  studyMode: filters.studyMode,
-                  collectionId: filters.collectionId,
-                })
-              }
-            >
-              <RotateCcw size={13} />
-              <span>Xóa lọc</span>
-            </Button>
-          )}
-        </div>
-      </div>
-
-      {(expanded || filters.studyMode === 'by_exam' || filters.studyMode === 'by_topic') && (
-        <div className="practice-filter-grid">
+        <div className="practice-filter-controls">
           {filters.studyMode === 'by_exam' && (
-            <Select
+            <select
               id="filter-exam"
-              label="Đề thi / Bộ bài tập (giữ thứ tự gốc)"
+              aria-label="Đề thi / Bộ bài tập (giữ thứ tự gốc)"
+              className="ui-select"
+              style={{ width: 'auto', minWidth: 185, maxWidth: 270 }}
               value={filters.collectionId}
-              options={CH4_COLLECTIONS.filter((c) => c.id !== 'synthetic').map((c) => ({
-                value: c.id,
-                label: c.label,
-              }))}
               onChange={(e) =>
                 onChangeFilters({
                   ...filters,
                   collectionId: e.target.value as PracticeFilterState['collectionId'],
                 })
               }
-            />
+            >
+              {CH4_COLLECTIONS.filter((c) => c.id !== 'synthetic').map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
           )}
 
-          {(expanded || filters.studyMode === 'by_topic') && (
-            <Select
+          {filters.studyMode === 'by_topic' && (
+            <select
               id="filter-topic"
+              aria-label="Chủ đề"
+              className="ui-select"
+              style={{ width: 'auto', minWidth: 180, maxWidth: 260 }}
+              value={filters.topicId}
+              onChange={(e) => onChangeFilters({ ...filters, topicId: e.target.value })}
+            >
+              <option value="all">Tất cả chủ đề</option>
+              {availableTopics.map((tid) => (
+                <option key={tid} value={tid}>
+                  {formatTopicLabel(tid)}
+                </option>
+              ))}
+            </select>
+          )}
+
+          <div className="practice-filter-actions">
+            <Button
+              variant={expanded || hasExtraFilters ? 'primary' : 'secondary'}
+              size="sm"
+              onClick={onToggleExpanded}
+              aria-expanded={expanded}
+            >
+              <Filter size={13} />
+              <span>Bộ lọc chi tiết</span>
+            </Button>
+            {hasExtraFilters && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() =>
+                  onChangeFilters({
+                    ...DEFAULT_PRACTICE_FILTERS,
+                    studyMode: filters.studyMode,
+                    collectionId: filters.collectionId,
+                  })
+                }
+              >
+                <RotateCcw size={13} />
+                <span>Xóa lọc</span>
+              </Button>
+            )}
+            <StatusIndicator
+              tone={filteredCount === 0 ? 'warning' : 'info'}
+              label={`${filteredCount}/${totalCount} câu`}
+              dot={false}
+            />
+          </div>
+        </div>
+      </div>
+
+      {expanded && (
+        <div className="practice-filter-grid">
+          {filters.studyMode !== 'by_topic' && (
+            <Select
+              id="filter-topic-detail"
               label="Chủ đề"
               value={filters.topicId}
               options={[
                 { value: 'all', label: 'Tất cả chủ đề' },
                 ...availableTopics.map((tid) => ({
                   value: tid,
-                  label: PRACTICE_TOPIC_LABELS[tid] ?? tid,
+                  label: formatTopicLabel(tid),
                 })),
               ]}
               onChange={(e) => onChangeFilters({ ...filters, topicId: e.target.value })}
             />
           )}
 
-          {expanded && (
-            <>
-              <Select
+          <Select
                 id="filter-type"
                 label="Dạng bài"
                 value={filters.questionType}
@@ -241,8 +263,6 @@ export function PracticeFiltersBar({
                   })
                 }
               />
-            </>
-          )}
         </div>
       )}
     </div>

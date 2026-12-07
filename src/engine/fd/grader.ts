@@ -273,12 +273,12 @@ export function gradeFdQuestion(
           scoreRatio: matched ? 1 : 0,
           errorCode: matched ? null : 'MATHEMATICAL_MISMATCH',
           feedback: matched
-            ? `Chính xác: X⁺ = ${formatAttributeSet(actual.closure)}.`
-            : `Chưa khớp bao đóng X⁺ (bạn nhập ${parsed.value.length} thuộc tính). Hãy kiểm tra lại thứ tự áp dụng các phụ thuộc hàm.`,
+            ? `Chính xác: $X^+ = ${formatAttributeSet(actual.closure)}$.`
+            : `Chưa khớp bao đóng $X^+$ (bạn nhập ${parsed.value.length} thuộc tính). Hãy kiểm tra lại thứ tự áp dụng các phụ thuộc hàm.`,
           criteria: [
             {
               id: 'closure-equality',
-              label: 'Bao đóng X⁺ khớp tập thuộc tính đúng',
+              label: 'Bao đóng $X^+$ khớp tập thuộc tính đúng',
               passed: matched,
             },
           ],
@@ -338,7 +338,7 @@ export function gradeFdQuestion(
           errorCode: monotonic ? null : 'MATHEMATICAL_MISMATCH',
           feedback: monotonic
             ? `Chính xác: thứ tự ${submitted.join(', ')} thỏa mãn lực lượng ${question.order === 'desc' ? 'giảm dần' : 'tăng dần'} (chấp nhận hoán vị các tập cùng lực lượng).`
-            : `Thứ tự lực lượng bao đóng chưa đúng chiều ${question.order === 'desc' ? 'giảm dần' : 'tăng dần'}. Hãy tính lại từng bao đóng V_i.`,
+            : `Thứ tự lực lượng bao đóng chưa đúng chiều ${question.order === 'desc' ? 'giảm dần' : 'tăng dần'}. Hãy tính lại từng bao đóng $V_i$.`,
           criteria: [
             {
               id: 'cardinality-order',
