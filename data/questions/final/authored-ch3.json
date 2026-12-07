@@ -1,0 +1,1189 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-01",
+    "chapterId": "ch3",
+    "topic": "Đại số quan hệ — Phép chia",
+    "type": "single_choice",
+    "prompt": "Cho quan hệ $R(A, B)$ và $S(B)$. Biểu thức đại số quan hệ nào tương đương với phép chia $R \\div S$ (tìm các giá trị $A$ liên kết với **tất cả** các giá trị $B$ có trong $S$)?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$\\pi_A(R) - \\pi_A((\\pi_A(R) \\times S) - R)$"
+      },
+      {
+        "id": "opt-b",
+        "text": "$\\pi_A(R \\bowtie S)$"
+      },
+      {
+        "id": "opt-c",
+        "text": "$\\pi_A(R) - \\pi_A(R \\bowtie S)$"
+      },
+      {
+        "id": "opt-d",
+        "text": "$\\pi_A((\\pi_A(R) \\times S) - R)$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Ý tưởng: Lấy tất cả $A$ có thể có, trừ đi những $A$ bị thiếu ít nhất một $B \\in S$.",
+      "level2": "$(\\pi_A(R) \\times S) - R$ là tập các cặp $(a, b)$ đáng lẽ phải có nhưng lại thiếu trong $R$.",
+      "solution": "Phép chia $R \\div S$ được biểu diễn bằng các phép toán cơ bản là $\\pi_A(R) - \\pi_A((\\pi_A(R) \\times S) - R)$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-02",
+    "chapterId": "ch3",
+    "topic": "Đại số quan hệ — Kết nối tự nhiên",
+    "type": "numeric_answer",
+    "prompt": "Cho quan hệ $R(A, B)$ có $3$ bộ: $\\{(1, 10), (2, 20), (3, 30)\\}$ và quan hệ $S(B, C)$ có $3$ bộ: $\\{(10, 100), (10, 101), (40, 400)\\}$. Kết quả của phép kết nối tự nhiên $R \\bowtie S$ có bao nhiêu bộ?",
+    "answer": {
+      "value": 2,
+      "tolerance": 0,
+      "unit": "bộ"
+    },
+    "hints": {
+      "level1": "Kết nối tự nhiên $R \\bowtie S$ ghép các bộ có cùng giá trị trên thuộc tính chung $B$.",
+      "level2": "Chỉ có giá trị $B = 10$ xuất hiện ở cả $R$ (1 lần) và $S$ (2 lần).",
+      "solution": "Giá trị $B=10$ trong $R$ ghép với 2 bộ có $B=10$ trong $S$ tạo ra $(1, 10, 100)$ và $(1, 10, 101)$. Các giá trị $B=20, 30, 40$ không khớp. Vậy kết quả có **2 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-03",
+    "chapterId": "ch3",
+    "topic": "Đại số quan hệ — Phép hợp",
+    "type": "multiple_choice",
+    "prompt": "Chọn TẤT CẢ các điều kiện bắt buộc để hai quan hệ $R$ và $S$ có thể thực hiện được các phép toán tập hợp ($R \\cup S$, $R \\cap S$, $R - S$):",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "$R$ và $S$ phải có cùng bậc (cùng số lượng thuộc tính)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Các thuộc tính tương ứng theo vị trí của $R$ và $S$ phải có cùng miền giá trị (domain)"
+      },
+      {
+        "id": "opt-c",
+        "text": "$R$ và $S$ bắt buộc phải có cùng số lượng bộ (dòng)"
+      },
+      {
+        "id": "opt-d",
+        "text": "$R$ và $S$ bắt buộc phải có khóa chính giống hệt nhau"
+      }
+    ],
+    "answer": {
+      "correctOptionIds": [
+        "opt-a",
+        "opt-b"
+      ]
+    },
+    "hints": {
+      "level1": "Đây là điều kiện khả hợp (Union-Compatibility).",
+      "level2": "Hai bảng có thể có số dòng khác nhau và khóa chính khác nhau, miễn là số cột và kiểu dữ liệu từng cột tương thích.",
+      "solution": "Điều kiện khả hợp (Union-Compatibility) yêu cầu hai quan hệ có **cùng bậc** và **cùng miền giá trị tương ứng**. Số dòng và khóa chính không cần giống nhau."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Kiểm chứng từng lựa chọn."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-04",
+    "chapterId": "ch3",
+    "topic": "SQL — WHERE vs HAVING",
+    "type": "single_choice",
+    "prompt": "Trong câu lệnh `SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ...`, sự khác biệt chính xác giữa `WHERE` và `HAVING` là gì?",
+    "contentRevision": 2,
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`WHERE` lọc từng dòng trước khi gom nhóm (`GROUP BY`), còn `HAVING` lọc trên các nhóm sau khi gom nhóm"
+      },
+      {
+        "id": "opt-b",
+        "text": "`HAVING` luôn chạy trước `WHERE` để tối ưu hóa truy vấn"
+      },
+      {
+        "id": "opt-c",
+        "text": "`WHERE` được phép dùng hàm gộp như `COUNT(*)`, còn `HAVING` thì không"
+      },
+      {
+        "id": "opt-d",
+        "text": "`HAVING` chỉ dùng được trong lệnh `DELETE`/`UPDATE`, không dùng trong `SELECT`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Thứ tự thực thi logic SQL: `FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT`.",
+      "level2": "Hàm gộp (`COUNT`, `SUM`, `AVG`) chỉ dùng được ở `HAVING` hoặc `SELECT`, không dùng trực tiếp trong `WHERE`.",
+      "solution": "`WHERE` lọc các bản ghi đơn lẻ **trước** khi phân nhóm `GROUP BY`, còn `HAVING` lọc các nhóm **sau** khi đã gom nhóm và tính hàm gộp."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-05",
+    "chapterId": "ch3",
+    "topic": "SQL — Logic 3 giá trị (NULL)",
+    "type": "single_choice",
+    "prompt": "Trong SQL, biểu thức so sánh `NULL = NULL` trả về giá trị chân lý nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`UNKNOWN` (không phải `TRUE`)"
+      },
+      {
+        "id": "opt-b",
+        "text": "`TRUE`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`FALSE`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Báo lỗi cú pháp SQL"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "SQL dùng logic 3 giá trị: `TRUE`, `FALSE`, `UNKNOWN`.",
+      "level2": "Để kiểm tra giá trị rỗng phải dùng `IS NULL`, không dùng `= NULL`.",
+      "solution": "Vì `NULL` biểu thị giá trị chưa biết, mọi phép so sánh `=`, `<>`, `<` với `NULL` đều trả về `UNKNOWN` (bị loại bởi `WHERE`). Phải dùng `IS NULL`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-06",
+    "chapterId": "ch3",
+    "topic": "SQL — DDL (DELETE vs TRUNCATE vs DROP)",
+    "type": "single_choice",
+    "prompt": "Lệnh nào trong SQL xóa **toàn bộ cấu trúc bảng** (cột, ràng buộc, chỉ mục và dữ liệu) khỏi cơ sở dữ liệu?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`DROP TABLE`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`DELETE FROM`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`TRUNCATE TABLE`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`ALTER TABLE`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`DELETE` và `TRUNCATE` chỉ xóa dữ liệu bên trong bảng, vẫn giữ lại định nghĩa bảng.",
+      "level2": "Lệnh DDL dùng để hủy bỏ một đối tượng bảng là `DROP TABLE`.",
+      "solution": "`DROP TABLE <tên_bảng>` xóa hoàn toàn cả dữ liệu lẫn định nghĩa cấu trúc bảng khỏi lược đồ CSDL."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-ddl-dml"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-07",
+    "chapterId": "ch3",
+    "topic": "SQL — OUTER JOIN",
+    "type": "numeric_answer",
+    "prompt": "Cho bảng `A(id)` có 3 dòng `{1, 2, 3}` và bảng `B(id)` có 2 dòng `{2, 4}`. Kết quả của phép kết nối `A LEFT JOIN B ON A.id = B.id` có bao nhiêu dòng?",
+    "answer": {
+      "value": 3,
+      "tolerance": 0,
+      "unit": "dòng"
+    },
+    "hints": {
+      "level1": "`LEFT JOIN` giữ lại toàn bộ các dòng của bảng bên trái (`A`).",
+      "level2": "Dòng `1` và `3` của `A` không khớp với `B` vẫn được giữ lại với cột `B.id = NULL`.",
+      "solution": "`A LEFT JOIN B` giữ lại cả 3 dòng của `A`: `(1, NULL)`, `(2, 2)`, `(3, NULL)` → tổng cộng **3 dòng**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division",
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-08",
+    "chapterId": "ch3",
+    "topic": "SQL — Hàm gộp & NULL",
+    "type": "short_answer",
+    "prompt": "Trong SQL, để đếm số lượng giá trị **khác `NULL`** ở cột `Diem` (bỏ qua các dòng có `Diem IS NULL`), ta viết hàm gộp nào?",
+    "contentRevision": 2,
+    "answer": {
+      "acceptedAnswers": [
+        "COUNT(Diem)"
+      ],
+      "caseSensitive": false,
+      "semanticMatch": "sql_expr"
+    },
+    "hints": {
+      "level1": "`COUNT(*)` đếm số dòng bất kể cột có `NULL` hay không.",
+      "level2": "Hàm đếm theo tên cột cụ thể chỉ đếm các giá trị khác `NULL`.",
+      "solution": "`COUNT(TenCot)` chỉ đếm các dòng mà `TenCot IS NOT NULL`, còn `COUNT(*)` đếm tất cả các dòng."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-09",
+    "chapterId": "ch3",
+    "topic": "Đại số quan hệ — Phép kết nối tự nhiên",
+    "type": "single_choice",
+    "prompt": "Nếu hai quan hệ $R(A, B)$ và $S(C, D)$ **không có thuộc tính chung nào**, phép kết nối tự nhiên $R \\bowtie S$ tương đương với phép toán nào?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tích Đề-các $R \\times S$"
+      },
+      {
+        "id": "opt-b",
+        "text": "Quan hệ rỗng $\\emptyset$"
+      },
+      {
+        "id": "opt-c",
+        "text": "Phép hợp $R \\cup S$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Phép giao $R \\cap S$"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kết nối tự nhiên ghép các bộ có giá trị bằng nhau trên tập thuộc tính chung.",
+      "level2": "Khi tập thuộc tính chung là rỗng, điều kiện bằng nhau luôn đúng cho mọi cặp bộ.",
+      "solution": "Khi $R$ và $S$ không có thuộc tính chung, mọi cặp bộ $(r, s)$ đều thỏa mãn điều kiện kết nối tự nhiên (rỗng), do đó $R \\bowtie S \\equiv R \\times S$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-10",
+    "chapterId": "ch3",
+    "topic": "SQL — Truy vấn lồng & EXISTS",
+    "type": "structured_answer",
+    "prompt": "Cho lược đồ `SinhVien(MaSV, HoTen, MaLop)` và `DangKy(MaSV, MaMH, Diem)`. Hãy viết câu lệnh **SQL** tìm `MaSV, HoTen` của các sinh viên **chưa từng đăng ký bất kỳ môn học nào** (dùng `NOT EXISTS` hoặc `LEFT JOIN`).",
+    "answer": {
+      "referenceAnswer": "SELECT sv.MaSV, sv.HoTen FROM SinhVien sv WHERE NOT EXISTS (SELECT 1 FROM DangKy dk WHERE dk.MaSV = sv.MaSV);",
+      "rubric": [
+        "Chọn đúng MaSV, HoTen từ SinhVien.",
+        "Dùng NOT EXISTS với điều kiện tương quan dk.MaSV = sv.MaSV (hoặc LEFT JOIN ... WHERE dk.MaSV IS NULL).",
+        "Tránh dùng NOT IN nếu DangKy.MaSV có thể chứa NULL."
+      ]
+    },
+    "hints": {
+      "level1": "Dùng truy vấn con tương quan với `NOT EXISTS` để kiểm tra không tồn tại bản ghi nào trong `DangKy`.",
+      "level2": "`SELECT sv.MaSV, sv.HoTen FROM SinhVien sv WHERE NOT EXISTS (...)`.",
+      "solution": "```sql\nSELECT sv.MaSV, sv.HoTen\nFROM SinhVien sv\nWHERE NOT EXISTS (\n  SELECT 1 FROM DangKy dk WHERE dk.MaSV = sv.MaSV\n);\n```\n*(Hoặc dùng `LEFT JOIN DangKy dk ON sv.MaSV = dk.MaSV WHERE dk.MaSV IS NULL`)*."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập cho Self-Check."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-11",
+    "chapterId": "ch3",
+    "topic": "SQL — Thứ tự thực thi",
+    "type": "single_choice",
+    "prompt": "Thứ tự thực thi logic chuẩn của các mệnh đề trong một câu truy vấn `SELECT` là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`FROM` → `SELECT` → `WHERE` → `GROUP BY` → `ORDER BY` → `HAVING`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`WHERE` → `FROM` → `GROUP BY` → `SELECT` → `HAVING` → `ORDER BY`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Phải xác định bảng nguồn (`FROM`) trước khi lọc dòng (`WHERE`) và gom nhóm (`GROUP BY`).",
+      "level2": "`ORDER BY` luôn chạy cuối cùng để sắp xếp kết quả đã chọn.",
+      "solution": "Thứ tự thực thi logic trong SQL là: `FROM` (lấy bảng) → `WHERE` (lọc dòng) → `GROUP BY` (gom nhóm) → `HAVING` (lọc nhóm) → `SELECT` (chiếu cột/tính biểu thức) → `ORDER BY` (sắp xếp)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-12",
+    "chapterId": "ch3",
+    "topic": "Đại số quan hệ — Phép chiếu",
+    "type": "single_choice",
+    "prompt": "Phép chiếu $\\pi_L(R)$ trong đại số quan hệ thuần túy (mô hình tập hợp) có đặc điểm nào sau đây?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tự động loại bỏ các bộ trùng lặp trong kết quả (khác với `SELECT` mặc định trong SQL)"
+      },
+      {
+        "id": "opt-b",
+        "text": "Giữ nguyên toàn bộ các bộ trùng lặp giống `SELECT` không có `DISTINCT`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Luôn làm tăng số lượng bộ của quan hệ $R$"
+      },
+      {
+        "id": "opt-d",
+        "text": "Chỉ áp dụng được cho bảng có đúng 2 cột"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Đại số quan hệ dựa trên lý thuyết tập hợp (set), còn SQL dựa trên đa tập (bag/multiset).",
+      "level2": "Trong tập hợp không tồn tại hai phần tử giống hệt nhau.",
+      "solution": "Vì đại số quan hệ là mô hình tập hợp, phép chiếu $\\pi_L(R)$ **tự động loại bỏ các bộ trùng lặp**, tương đương `SELECT DISTINCT` trong SQL."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-13",
+    "chapterId": "ch3",
+    "topic": "SQL — Ràng buộc DML",
+    "type": "single_choice",
+    "prompt": "Khi xóa một dòng ở bảng cha (`PhongBan`) mà có dòng con ở bảng `NhanVien` đang tham chiếu tới qua khóa ngoài khai báo `ON DELETE CASCADE`, điều gì xảy ra?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Các dòng con tương ứng ở `NhanVien` cũng bị xóa tự động theo"
+      },
+      {
+        "id": "opt-b",
+        "text": "Hệ thống báo lỗi từ chối xóa dòng ở `PhongBan`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Khóa ngoài ở `NhanVien` tự động chuyển thành `NULL`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Toàn bộ bảng `NhanVien` bị `DROP` khỏi CSDL"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`CASCADE` nghĩa là lan truyền hành động xuống bảng con.",
+      "level2": "Phân biệt `RESTRICT` (từ chối), `SET NULL` (đặt rỗng) và `CASCADE` (xóa theo).",
+      "solution": "Tùy chọn `ON DELETE CASCADE` khiến DBMS **tự động xóa các bản ghi con** trong `NhanVien` tham chiếu đến bản ghi cha vừa bị xóa."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-ddl-dml"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-ddl-dml"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-14",
+    "chapterId": "ch3",
+    "topic": "Đại số quan hệ — Lực lượng phép chọn",
+    "type": "numeric_answer",
+    "prompt": "Cho quan hệ $R$ có $50$ bộ. Số bộ **tối đa** có thể có trong kết quả của $\\sigma_{P}(R)$ là bao nhiêu?",
+    "answer": {
+      "value": 50,
+      "tolerance": 0,
+      "unit": "bộ"
+    },
+    "hints": {
+      "level1": "Phép chọn $\\sigma_P(R)$ lọc ra các bộ thỏa mãn điều kiện $P$.",
+      "level2": "Trường hợp mọi bộ của $R$ đều thỏa mãn $P$, kết quả giữ nguyên toàn bộ $R$.",
+      "solution": "Phép chọn $\\sigma_P(R)$ không bao giờ sinh thêm bộ mới; số bộ kết quả nằm trong đoạn $[0, |R|]$, nên tối đa là **50 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương Ch.3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-15",
+    "chapterId": "ch3",
+    "topic": "Tính ĐSQH trên bảng cụ thể (Chọn + Chiếu + Join)",
+    "type": "numeric_answer",
+    "prompt": "Cho 2 bảng `R(A, B)` và `S(B, C)` dưới đây. Hỏi kết quả của biểu thức $\\pi_C(\\sigma_{A > 1}(R \\bowtie S))$ có bao nhiêu bộ?",
+    "tableData": [
+      {
+        "tableName": "R",
+        "columns": [
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "1",
+            "10"
+          ],
+          [
+            "2",
+            "10"
+          ],
+          [
+            "3",
+            "20"
+          ]
+        ]
+      },
+      {
+        "tableName": "S",
+        "columns": [
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "10",
+            "100"
+          ],
+          [
+            "20",
+            "200"
+          ],
+          [
+            "30",
+            "300"
+          ]
+        ]
+      }
+    ],
+    "answer": {
+      "value": 2,
+      "tolerance": 0,
+      "unit": "bộ"
+    },
+    "hints": {
+      "level1": "Lọc $A > 1$ trên $R$ trước, rồi kết nối tự nhiên với $S$ theo $B$, cuối cùng chiếu lấy $C$ (loại trùng).",
+      "level2": "$\\sigma_{A>1}(R) = \\{(2, 10), (3, 20)\\}$. Join với $S$ theo $B$ được $C \\in \\{100, 200, 100\\}$.",
+      "solution": "$\\sigma_{A>1}(R) = \\{(2, 10), (3, 20)\\}$. Kết nối với $S$ theo $B$ cho $(2,10,100)$ và $(3,20,200)$. Chiếu $\\pi_C$ còn $\\{100, 200\\}$ → **2 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics",
+      "k-ch3-ra-join-division"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-16",
+    "chapterId": "ch3",
+    "topic": "Tính ĐSQH trên bảng cụ thể (Phép trừ)",
+    "type": "numeric_answer",
+    "prompt": "Cho 2 quan hệ khả hợp $P(X, Y)$ và $Q(X, Y)$ dưới đây. Kết quả của phép hiệu $P - Q$ có bao nhiêu bộ?",
+    "tableData": [
+      {
+        "tableName": "P",
+        "columns": [
+          "X",
+          "Y"
+        ],
+        "rows": [
+          [
+            "1",
+            "a"
+          ],
+          [
+            "2",
+            "b"
+          ],
+          [
+            "3",
+            "c"
+          ]
+        ]
+      },
+      {
+        "tableName": "Q",
+        "columns": [
+          "X",
+          "Y"
+        ],
+        "rows": [
+          [
+            "1",
+            "a"
+          ],
+          [
+            "4",
+            "d"
+          ]
+        ]
+      }
+    ],
+    "answer": {
+      "value": 2,
+      "tolerance": 0,
+      "unit": "bộ"
+    },
+    "hints": {
+      "level1": "$P - Q$ gồm các bộ thuộc $P$ nhưng KHÔNG thuộc $Q$.",
+      "level2": "Bộ `(1, a)` có mặt trong cả $P$ và $Q$ nên bị loại.",
+      "solution": "$P$ có 3 bộ: `(1,a)`, `(2,b)`, `(3,c)`. Trong đó `(1,a)` nằm trong $Q$. Còn lại `(2,b)` và `(3,c)` → **2 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-17",
+    "chapterId": "ch3",
+    "topic": "Tính ĐSQH trên bảng cụ thể (Phép chia)",
+    "type": "short_answer",
+    "prompt": "Cho `Hoc(MaSV, MaMH)` và `Mon(MaMH)` dưới đây. Kết quả phép chia $\\text{Hoc} \\div \\text{Mon}$ chứa mã sinh viên nào?",
+    "tableData": [
+      {
+        "tableName": "Hoc",
+        "columns": [
+          "MaSV",
+          "MaMH"
+        ],
+        "rows": [
+          [
+            "SV1",
+            "M1"
+          ],
+          [
+            "SV1",
+            "M2"
+          ],
+          [
+            "SV2",
+            "M1"
+          ],
+          [
+            "SV3",
+            "M2"
+          ]
+        ]
+      },
+      {
+        "tableName": "Mon",
+        "columns": [
+          "MaMH"
+        ],
+        "rows": [
+          [
+            "M1"
+          ],
+          [
+            "M2"
+          ]
+        ]
+      }
+    ],
+    "contentRevision": 2,
+    "answer": {
+      "acceptedAnswers": [
+        "SV1",
+        "sv1",
+        "{SV1}"
+      ],
+      "caseSensitive": false
+    },
+    "hints": {
+      "level1": "Tìm `MaSV` học **tất cả** các môn có trong bảng `Mon` (`M1` và `M2`).",
+      "level2": "`SV1` học cả `M1, M2`; `SV2` chỉ học `M1`; `SV3` chỉ học `M2`.",
+      "solution": "Bảng `Mon` có `{M1, M2}`. Chỉ có `SV1` xuất hiện cùng cả `M1` và `M2` trong `Hoc`, nên $\\text{Hoc} \\div \\text{Mon} = \\{SV1\\}$."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-join-division"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-join-division"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-18",
+    "chapterId": "ch3",
+    "topic": "Tính ĐSQH trên bảng cụ thể (Phép giao)",
+    "type": "numeric_answer",
+    "prompt": "Cho 2 quan hệ khả hợp $U(K)$ và $V(K)$ với $U = \\{1, 2, 3, 4\\}$ và $V = \\{3, 4, 5\\}$. Kết quả của $U \\cap V$ có bao nhiêu bộ?",
+    "answer": {
+      "value": 2,
+      "tolerance": 0,
+      "unit": "bộ"
+    },
+    "hints": {
+      "level1": "Phép giao lấy các bộ xuất hiện đồng thời ở cả $U$ và $V$.",
+      "level2": "Các phần tử chung là $3$ và $4$.",
+      "solution": "Phép giao lấy các phần tử xuất hiện đồng thời ở cả hai tập hợp $U$ và $V$: $U \\cap V = \\{3, 4\\}$, gồm **2 bộ**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-ra-basics"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-khang-c3",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-ra-basics"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-19",
+    "chapterId": "ch3",
+    "topic": "SQL — Bẫy NOT IN với NULL",
+    "type": "single_choice",
+    "prompt": "Cho `A = {1, 2}` và `B = {2, NULL}`. Câu lệnh `SELECT x FROM A WHERE x NOT IN (SELECT y FROM B);` trả về kết quả gì trong SQL chuẩn?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Tập rỗng (0 dòng) do `NULL` làm biểu thức `NOT IN` thành `UNKNOWN`"
+      },
+      {
+        "id": "opt-b",
+        "text": "Trả về dòng `1`"
+      },
+      {
+        "id": "opt-c",
+        "text": "Trả về cả `1` và `2`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Báo lỗi chia cho 0"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`1 NOT IN (2, NULL)` tương đương `1 <> 2 AND 1 <> NULL`.",
+      "level2": "`TRUE AND UNKNOWN` cho kết quả `UNKNOWN`, nên bị `WHERE` loại bỏ.",
+      "solution": "Vì `B` chứa `NULL`, phép so sánh `1 <> NULL` trả về `UNKNOWN`, làm toàn bộ điều kiện `NOT IN` thành `UNKNOWN`. Kết quả trả về **0 dòng (rỗng)**."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-20",
+    "chapterId": "ch3",
+    "topic": "SQL — Quy tắc GROUP BY",
+    "type": "single_choice",
+    "prompt": "Trong SQL chuẩn (chế độ strict `ONLY_FULL_GROUP_BY`), câu lệnh `SELECT MaLop, HoTen, COUNT(*) FROM SinhVien GROUP BY MaLop;` bị lỗi vì sao?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`HoTen` không nằm trong `GROUP BY` và không nằm trong hàm gộp"
+      },
+      {
+        "id": "opt-b",
+        "text": "Không được dùng `COUNT(*)` chung với `GROUP BY`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`MaLop` không thể đứng đầu danh sách `SELECT`"
+      },
+      {
+        "id": "opt-d",
+        "text": "Thiếu mệnh đề `ORDER BY`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Mỗi cột trong `SELECT` không nằm trong hàm gộp phải xuất hiện ở `GROUP BY`.",
+      "level2": "`HoTen` không nằm trong `GROUP BY` và cũng không được bọc bởi hàm gộp.",
+      "solution": "Cột `HoTen` không nằm trong `GROUP BY` và không nằm trong hàm gộp (`COUNT`, `MAX`, ...), nên mỗi nhóm `MaLop` có nhiều `HoTen` khác nhau không xác định được."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-21",
+    "chapterId": "ch3",
+    "topic": "SQL — UNION vs UNION ALL",
+    "type": "single_choice",
+    "prompt": "Sự khác biệt giữa `UNION` và `UNION ALL` khi gộp kết quả của hai câu truy vấn `SELECT` khả hợp là gì?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`UNION` loại bỏ các dòng trùng lặp, còn `UNION ALL` giữ lại tất cả các dòng trùng lặp"
+      },
+      {
+        "id": "opt-b",
+        "text": "`UNION ALL` loại bỏ trùng lặp, còn `UNION` giữ lại"
+      },
+      {
+        "id": "opt-c",
+        "text": "`UNION ALL` chỉ dùng cho 2 bảng có khóa chính giống nhau"
+      },
+      {
+        "id": "opt-d",
+        "text": "Hai từ khóa này hoàn toàn giống nhau"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "`UNION` hoạt động như phép hợp tập hợp (loại trùng).",
+      "level2": "`UNION ALL` giữ nguyên mọi dòng kể cả dòng trùng lặp và không tốn chi phí sắp xếp/khử trùng.",
+      "solution": "`UNION` tự động **loại bỏ các dòng trùng lặp**, còn `UNION ALL` **giữ lại toàn bộ** các dòng trùng lặp (nhanh hơn)."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "final-auth-ch3-22",
+    "chapterId": "ch3",
+    "topic": "SQL — Biểu diễn phép chia bằng GROUP BY",
+    "type": "single_choice",
+    "contentRevision": 2,
+    "prompt": "Với bảng `DangKy(MaSV, MaMH)` (khóa `(MaSV, MaMH)`) và `MonBatBuoc(MaMH)` có $k \\ge 1$ môn, câu truy vấn SQL nào tìm đúng các `MaSV` đã đăng ký **đủ tất cả** $k$ môn bắt buộc?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "`SELECT dk.MaSV FROM DangKy dk JOIN MonBatBuoc m ON dk.MaMH = m.MaMH GROUP BY dk.MaSV HAVING COUNT(DISTINCT dk.MaMH) = (SELECT COUNT(*) FROM MonBatBuoc)`"
+      },
+      {
+        "id": "opt-b",
+        "text": "`SELECT MaSV FROM DangKy WHERE MaMH IN (SELECT MaMH FROM MonBatBuoc)`"
+      },
+      {
+        "id": "opt-c",
+        "text": "`SELECT DISTINCT MaSV FROM DangKy`"
+      },
+      {
+        "id": "opt-d",
+        "text": "`SELECT MaSV FROM DangKy GROUP BY MaSV HAVING COUNT(*) >= 1`"
+      }
+    ],
+    "answer": {
+      "correctOptionId": "opt-a"
+    },
+    "hints": {
+      "level1": "Kết nối `DangKy` với `MonBatBuoc`, gom nhóm theo `MaSV` và đếm số môn khớp.",
+      "level2": "Số môn khớp phải bằng `(SELECT COUNT(*) FROM MonBatBuoc)`.",
+      "solution": "Lọc các dòng đăng ký thuộc `MonBatBuoc`, gom nhóm theo `MaSV`, rồi kiểm tra `HAVING COUNT(DISTINCT dk.MaMH) = (SELECT COUNT(*) FROM MonBatBuoc)`."
+    },
+    "relatedKnowledgeIds": [
+      "k-ch3-sql-queries",
+      "k-ch3-ra-join-division"
+    ],
+    "source": {
+      "exam": null,
+      "year": null,
+      "shift": null,
+      "questionNumber": null,
+      "isSynthetic": true,
+      "note": "Câu tự biên soạn chuẩn hóa theo đề cương CH3.",
+      "materialId": "slide-it3090-05",
+      "page": null,
+      "derivedFrom": "syllabus:k-ch3-sql-queries"
+    },
+    "verification": {
+      "status": "verified",
+      "method": "manual",
+      "verifiedByEngine": false,
+      "notes": "Tự biên soạn độc lập."
+    }
+  }
+]

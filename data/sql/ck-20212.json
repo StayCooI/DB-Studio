@@ -1,0 +1,1794 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-pc-a1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.5,
+    "title": "A.1 — Tạo cấu trúc 4 bảng QL_PhiCo",
+    "prompt": "Tạo cấu trúc 4 bảng `PHICO`, `NHANVIEN`, `CHUYENBAY`, `CHITIET_CHUYENBAY` với đầy đủ khóa chính và khóa ngoại.",
+    "datasetId": "qlphico-20212-empty",
+    "datasetName": "QL_PhiCo (CK 20212)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE PHICO (\n  MAPC VARCHAR(10) NOT NULL, TENPHICO VARCHAR(50) NOT NULL, KHOANGCACHBAY INT NOT NULL,\n  CONSTRAINT pk_phico PRIMARY KEY (MAPC)\n);\nCREATE TABLE NHANVIEN (\n  MANV VARCHAR(10) NOT NULL, HOTENNV VARCHAR(60) NOT NULL, NGAYSINH DATE NOT NULL,\n  DIACHI VARCHAR(100) NOT NULL, LUONGCB INT NOT NULL,\n  CONSTRAINT pk_nv_pc PRIMARY KEY (MANV)\n);\nCREATE TABLE CHUYENBAY (\n  MACB VARCHAR(15) NOT NULL, MAPC VARCHAR(10) NOT NULL, NoiXP VARCHAR(40) NOT NULL,\n  NoiDen VARCHAR(40) NOT NULL, GioXP DATETIME NOT NULL, GioDen DATETIME NOT NULL,\n  CONSTRAINT pk_cb_pc PRIMARY KEY (MACB),\n  CONSTRAINT fk_cb_pc_pc FOREIGN KEY (MAPC) REFERENCES PHICO(MAPC)\n);\nCREATE TABLE CHITIET_CHUYENBAY (\n  MACB VARCHAR(15) NOT NULL, MANV VARCHAR(10) NOT NULL,\n  CONSTRAINT pk_ctcb_pc PRIMARY KEY (MACB, MANV),\n  CONSTRAINT fk_ctcb_pc_cb FOREIGN KEY (MACB) REFERENCES CHUYENBAY(MACB),\n  CONSTRAINT fk_ctcb_pc_nv FOREIGN KEY (MANV) REFERENCES NHANVIEN(MANV)\n);",
+    "testCaseIds": [
+      "tc-qlphico-20212-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-pc-a1-r1",
+        "criterion": "Tạo PHICO, NHANVIEN trước; CHUYENBAY và CHITIET_CHUYENBAY sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_PhiCo)",
+      "year": "2021",
+      "shift": "20212-QL_PhiCo",
+      "questionNumber": "A.1",
+      "isSynthetic": false,
+      "note": "60 phút, được phép sử dụng tài liệu. Canonical (trùng hoàn toàn với QLPhiCo.pdf).",
+      "materialId": "lab-ck-20212",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "Đủ PK đơn/kép và 3 FK.",
+      "solution": "Tạo 4 bảng `QL_PhiCo`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 4 bảng hàng không.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `PHICO` và `NHANVIEN`.",
+        "Tạo `CHUYENBAY` và `CHITIET_CHUYENBAY`."
+      ],
+      "commonMistakes": [
+        "Sai thứ tự tạo bảng gây lỗi FK."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "PHICO",
+          "pk": [
+            "MAPC"
+          ],
+          "columns": [
+            {
+              "name": "MAPC",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENPHICO",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "KHOANGCACHBAY",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MANV"
+          ],
+          "columns": [
+            {
+              "name": "MANV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "HOTENNV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NGAYSINH",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "DIACHI",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "LUONGCB",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CHUYENBAY",
+          "pk": [
+            "MACB"
+          ],
+          "columns": [
+            {
+              "name": "MACB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MAPC",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NoiXP",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NoiDen",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "GioXP",
+              "compatTypes": [
+                "datetime",
+                "timestamp"
+              ]
+            },
+            {
+              "name": "GioDen",
+              "compatTypes": [
+                "datetime",
+                "timestamp"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MAPC",
+              "refTable": "PHICO",
+              "refColumn": "MAPC"
+            }
+          ]
+        },
+        {
+          "name": "CHITIET_CHUYENBAY",
+          "pk": [
+            "MACB",
+            "MANV"
+          ],
+          "columns": [
+            {
+              "name": "MACB",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MANV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MACB",
+              "refTable": "CHUYENBAY",
+              "refColumn": "MACB"
+            },
+            {
+              "column": "MANV",
+              "refTable": "NHANVIEN",
+              "refColumn": "MANV"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-pc-a2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.5,
+    "title": "A.2 — Nhập dữ liệu mỗi bảng ít nhất 1 bản ghi",
+    "prompt": "Nhập dữ liệu vào 4 bảng `PHICO`, `NHANVIEN`, `CHUYENBAY`, `CHITIET_CHUYENBAY`, mỗi bảng ít nhất 1 bản ghi.",
+    "datasetId": "qlphico-20212-schema-only",
+    "datasetName": "QL_PhiCo (CK 20212)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO PHICO VALUES ('BL750', 'Airbus B320', 5000);\nINSERT INTO NHANVIEN VALUES ('MPC.001', 'Đào Duy Thịnh', '1985-05-15', '30, Võ Nguyên Giáp', 50000);\nINSERT INTO CHUYENBAY VALUES ('CBND.0001', 'BL750', 'HANOI', 'TPHCM', '2019-10-24 07:00:00', '2019-10-24 10:00:00');\nINSERT INTO CHITIET_CHUYENBAY VALUES ('CBND.0001', 'MPC.001');",
+    "testCaseIds": [
+      "tc-qlphico-20212-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-pc-a2-r1",
+        "criterion": "Chèn PHICO, NHANVIEN trước; CHUYENBAY và CHITIET_CHUYENBAY sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_PhiCo)",
+      "year": "2021",
+      "shift": "20212-QL_PhiCo",
+      "questionNumber": "A.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 2,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn bảng cha trước bảng con.",
+      "level2": "Định dạng `DATETIME`: `'YYYY-MM-DD HH:MM:SS'`.",
+      "solution": "Chèn mỗi bảng >= 1 dòng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập dữ liệu tuân thủ FK.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn `PHICO`, `NHANVIEN`.",
+        "Chèn `CHUYENBAY` rồi `CHITIET_CHUYENBAY`."
+      ],
+      "commonMistakes": [
+        "Sai định dạng `DATETIME`."
+      ],
+      "lookupKeywords": [
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "PHICO",
+          "pk": [
+            "MAPC"
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MANV"
+          ]
+        },
+        {
+          "name": "CHUYENBAY",
+          "pk": [
+            "MACB"
+          ]
+        },
+        {
+          "name": "CHITIET_CHUYENBAY",
+          "pk": [
+            "MACB",
+            "MANV"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-pc-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "where"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.1 — Phi cơ có khoảng cách bay 1000..5000 km",
+    "prompt": "Đưa ra danh sách các Phi cơ (`MAPC`, `TENPHICO`, `KHOANGCACHBAY`) có khoảng cách bay từ `1000` km đến `5000` km.",
+    "datasetId": "qlphico-20212-full",
+    "datasetName": "QL_PhiCo (CK 20212)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT MAPC, TENPHICO, KHOANGCACHBAY\nFROM PHICO\nWHERE KHOANGCACHBAY BETWEEN 1000 AND 5000;",
+    "testCaseIds": [
+      "tc-qlphico-20212-full",
+      "tc-qlphico-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-pc-b1-r1",
+        "criterion": "WHERE KHOANGCACHBAY BETWEEN 1000 AND 5000."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_PhiCo)",
+      "year": "2021",
+      "shift": "20212-QL_PhiCo",
+      "questionNumber": "B.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Truy vấn 1 bảng `PHICO` với `BETWEEN`.",
+      "level2": "Lấy đủ 3 cột `MAPC, TENPHICO, KHOANGCACHBAY`.",
+      "solution": "WHERE KHOANGCACHBAY BETWEEN 1000 AND 5000."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc khoảng giá trị số bằng `BETWEEN`.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Chọn bảng `PHICO`.",
+        "Lọc `KHOANGCACHBAY BETWEEN 1000 AND 5000`."
+      ],
+      "commonMistakes": [
+        "Thiếu biên 1000 hoặc 5000."
+      ],
+      "lookupKeywords": [
+        "where"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-pc-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.2 — Chuyến bay có số nhân viên nhiều nhất năm 2019",
+    "prompt": "Đưa ra danh sách các chuyến bay (`MaCB`, `NoiXP`, `NoiDen`, `GioXP`, `GioDen`, `TENPHICO`) có số nhân viên nhiều nhất trong năm `2019` (`YEAR(GioXP) = 2019`). *(Hỗ trợ đồng hạng)*.",
+    "datasetId": "qlphico-20212-full",
+    "datasetName": "QL_PhiCo (CK 20212)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT cb.MACB, cb.NoiXP, cb.NoiDen, cb.GioXP, cb.GioDen, pc.TENPHICO\nFROM CHUYENBAY cb\nJOIN PHICO pc ON cb.MAPC = pc.MAPC\nJOIN CHITIET_CHUYENBAY ct ON cb.MACB = ct.MACB\nWHERE YEAR(cb.GioXP) = 2019\nGROUP BY cb.MACB, cb.NoiXP, cb.NoiDen, cb.GioXP, cb.GioDen, pc.TENPHICO\nHAVING COUNT(ct.MANV) = (\n  SELECT MAX(t.SoNV) FROM (\n    SELECT COUNT(ct2.MANV) AS SoNV\n    FROM CHUYENBAY cb2\n    JOIN CHITIET_CHUYENBAY ct2 ON cb2.MACB = ct2.MACB\n    WHERE YEAR(cb2.GioXP) = 2019\n    GROUP BY cb2.MACB\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlphico-20212-full",
+      "tc-qlphico-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-pc-b2-r1",
+        "criterion": "Lọc YEAR(cb.GioXP) = 2019."
+      },
+      {
+        "id": "ck20212-pc-b2-r2",
+        "criterion": "Dùng HAVING COUNT(ct.MANV) = (SELECT MAX(...)) để giữ đủ đồng hạng."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_PhiCo)",
+      "year": "2021",
+      "shift": "20212-QL_PhiCo",
+      "questionNumber": "B.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `CHUYENBAY`, `PHICO`, `CHITIET_CHUYENBAY`.",
+      "level2": "Lọc `YEAR(GioXP) = 2019` và dùng `HAVING = MAX`.",
+      "solution": "Nhóm theo chuyến bay và lấy số nhân viên lớn nhất."
+    },
+    "openBookGuide": {
+      "patternSummary": "Top N đồng hạng có JOIN 3 bảng.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc `YEAR(GioXP) = 2019`.",
+        "Dùng `HAVING COUNT(ct.MANV) = (SELECT MAX(...))`."
+      ],
+      "commonMistakes": [
+        "Dùng `LIMIT 1` bỏ sót chuyến bay đồng hạng."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-pc-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "group-by",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.3 — Nhân viên tham gia bay và tổng lương 6 tháng đầu 2020",
+    "prompt": "Đưa ra thông tin nhân viên (`MANV`, `HOTENNV`, `DIACHI`), số lần tham gia bay, tổng lương trong `6` tháng đầu năm `2020` (`YEAR(GioXP) = 2020` và `MONTH(GioXP) BETWEEN 1 AND 6`, `TongLuong = SoLanBay * LUONGCB`).",
+    "datasetId": "qlphico-20212-full",
+    "datasetName": "QL_PhiCo (CK 20212)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV, nv.DIACHI,\n       COUNT(cb.MACB) AS SoLanBay,\n       (COUNT(cb.MACB) * nv.LUONGCB) AS TongLuong\nFROM NHANVIEN nv\nJOIN CHITIET_CHUYENBAY ct ON nv.MANV = ct.MANV\nJOIN CHUYENBAY cb ON ct.MACB = cb.MACB\nWHERE YEAR(cb.GioXP) = 2020 AND MONTH(cb.GioXP) BETWEEN 1 AND 6\nGROUP BY nv.MANV, nv.HOTENNV, nv.DIACHI, nv.LUONGCB;",
+    "testCaseIds": [
+      "tc-qlphico-20212-full",
+      "tc-qlphico-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-pc-b3-r1",
+        "criterion": "Lọc YEAR(cb.GioXP) = 2020 AND MONTH(cb.GioXP) BETWEEN 1 AND 6."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_PhiCo)",
+      "year": "2021",
+      "shift": "20212-QL_PhiCo",
+      "questionNumber": "B.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `NHANVIEN`, `CHITIET_CHUYENBAY`, `CHUYENBAY`.",
+      "level2": "Lọc 6 tháng đầu 2020.",
+      "solution": "GROUP BY `nv.MANV, nv.HOTENNV, nv.DIACHI, nv.LUONGCB`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê số lần bay và tính lương theo nhóm.",
+      "patternIds": [
+        "group-by-having",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc `YEAR = 2020` và `MONTH BETWEEN 1 AND 6`.",
+        "Nhóm theo nhân viên."
+      ],
+      "commonMistakes": [
+        "Quên đưa `nv.LUONGCB` vào `GROUP BY`."
+      ],
+      "lookupKeywords": [
+        "group-by",
+        "date-functions"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-pc-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "not-exists",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.4 — Phi cơ chưa thực hiện chuyến bay nào từ 2012 đến 2020",
+    "prompt": "Đưa ra danh sách các phi cơ chưa thực hiện chuyến bay nào từ năm `2012` đến `2020` (`YEAR(GioXP) BETWEEN 2012 AND 2020`).",
+    "datasetId": "qlphico-20212-full",
+    "datasetName": "QL_PhiCo (CK 20212)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT pc.MAPC, pc.TENPHICO, pc.KHOANGCACHBAY\nFROM PHICO pc\nWHERE NOT EXISTS (\n  SELECT 1 FROM CHUYENBAY cb\n  WHERE cb.MAPC = pc.MAPC\n    AND YEAR(cb.GioXP) BETWEEN 2012 AND 2020\n);",
+    "testCaseIds": [
+      "tc-qlphico-20212-full",
+      "tc-qlphico-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-pc-b4-r1",
+        "criterion": "Dùng NOT EXISTS kiểm tra CHUYENBAY trong khoảng 2012..2020."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_PhiCo)",
+      "year": "2021",
+      "shift": "20212-QL_PhiCo",
+      "questionNumber": "B.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `NOT EXISTS` trên `PHICO`.",
+      "level2": "Điều kiện `YEAR(cb.GioXP) BETWEEN 2012 AND 2020` đặt bên trong subquery.",
+      "solution": "SELECT từ `PHICO` với `WHERE NOT EXISTS (...)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Truy vấn phủ định có điều kiện thời gian.",
+      "patternIds": [
+        "not-exists",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Chọn ngoài `PHICO pc`.",
+        "Viết `WHERE NOT EXISTS` kiểm tra `CHUYENBAY` năm 2012..2020."
+      ],
+      "commonMistakes": [
+        "Đặt điều kiện năm ở truy vấn ngoài làm mất kết quả."
+      ],
+      "lookupKeywords": [
+        "not-exists"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-pc-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "relational-division",
+      "count-distinct"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.5 — Nhân viên tham gia tất cả chuyến bay khởi hành năm 2019",
+    "prompt": "Đưa ra danh sách các nhân viên (`MANV`, `HOTENNV`, `NGAYSINH`) tham gia tất cả các chuyến bay khởi hành năm `2019` (`YEAR(GioXP) = 2019`).",
+    "datasetId": "qlphico-20212-full",
+    "datasetName": "QL_PhiCo (CK 20212)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV, nv.NGAYSINH\nFROM NHANVIEN nv\nJOIN CHITIET_CHUYENBAY ct ON nv.MANV = ct.MANV\nJOIN CHUYENBAY cb ON ct.MACB = cb.MACB\nWHERE YEAR(cb.GioXP) = 2019\nGROUP BY nv.MANV, nv.HOTENNV, nv.NGAYSINH\nHAVING COUNT(DISTINCT cb.MACB) = (\n  SELECT COUNT(*) FROM CHUYENBAY WHERE YEAR(GioXP) = 2019\n);",
+    "testCaseIds": [
+      "tc-qlphico-20212-full",
+      "tc-qlphico-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-pc-b5-r1",
+        "criterion": "Phép chia SQL: HAVING COUNT(DISTINCT cb.MACB) = (SELECT COUNT(*) FROM CHUYENBAY WHERE YEAR(GioXP) = 2019)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_PhiCo)",
+      "year": "2021",
+      "shift": "20212-QL_PhiCo",
+      "questionNumber": "B.5",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng phép chia SQL với `COUNT(DISTINCT cb.MACB)`.",
+      "level2": "Tập đích là tất cả chuyến bay có `YEAR(GioXP) = 2019`.",
+      "solution": "GROUP BY nhân viên và so sánh `HAVING COUNT(DISTINCT cb.MACB) = (SELECT COUNT(*) ...)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Phép chia SQL lọc tập đích theo năm.",
+      "patternIds": [
+        "relational-division"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN`, `CHITIET_CHUYENBAY`, `CHUYENBAY`.",
+        "Lọc `YEAR(cb.GioXP) = 2019`.",
+        "So sánh `COUNT(DISTINCT)` với tổng số chuyến bay 2019."
+      ],
+      "commonMistakes": [
+        "Quên lọc `YEAR(GioXP) = 2019` ở subquery mẫu."
+      ],
+      "lookupKeywords": [
+        "relational-division"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-pc-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.6 — Nhân viên trẻ (1984–1989) ít chuyến nhất với khoảng cách >= 4000",
+    "prompt": "Đưa ra thông tin các nhân viên trẻ sinh năm từ `1984–1989` (`MANV`, `HOTENNV`, `Tuoi`, `SoChuyenBay`) tham gia ít chuyến bay nhất với khoảng cách bay `>= 4000`. *(Tính tuổi theo mốc 2022 của đề hoặc `YEAR(CURDATE()) - YEAR(NGAYSINH)`)*.",
+    "datasetId": "qlphico-20212-full",
+    "datasetName": "QL_PhiCo (CK 20212)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV,\n       (2022 - YEAR(nv.NGAYSINH)) AS Tuoi,\n       COUNT(cb.MACB) AS SoChuyenBay\nFROM NHANVIEN nv\nJOIN CHITIET_CHUYENBAY ct ON nv.MANV = ct.MANV\nJOIN CHUYENBAY cb ON ct.MACB = cb.MACB\nJOIN PHICO pc ON cb.MAPC = pc.MAPC\nWHERE YEAR(nv.NGAYSINH) BETWEEN 1984 AND 1989\n  AND pc.KHOANGCACHBAY >= 4000\nGROUP BY nv.MANV, nv.HOTENNV, nv.NGAYSINH\nHAVING COUNT(cb.MACB) = (\n  SELECT MIN(t.SoCB) FROM (\n    SELECT COUNT(cb2.MACB) AS SoCB\n    FROM NHANVIEN nv2\n    JOIN CHITIET_CHUYENBAY ct2 ON nv2.MANV = ct2.MANV\n    JOIN CHUYENBAY cb2 ON ct2.MACB = cb2.MACB\n    JOIN PHICO pc2 ON cb2.MAPC = pc2.MAPC\n    WHERE YEAR(nv2.NGAYSINH) BETWEEN 1984 AND 1989\n      AND pc2.KHOANGCACHBAY >= 4000\n    GROUP BY nv2.MANV\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlphico-20212-full",
+      "tc-qlphico-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-pc-b6-r1",
+        "criterion": "Lọc YEAR(NGAYSINH) BETWEEN 1984 AND 1989 và KHOANGCACHBAY >= 4000."
+      },
+      {
+        "id": "ck20212-pc-b6-r2",
+        "criterion": "Dùng HAVING = (SELECT MIN(...))."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_PhiCo)",
+      "year": "2021",
+      "shift": "20212-QL_PhiCo",
+      "questionNumber": "B.6",
+      "isSynthetic": false,
+      "note": "Lấy mốc năm 2022 (năm thi 20212) để tính tuổi ổn định.",
+      "materialId": "lab-ck-20212",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng, lọc năm sinh 1984..1989 và `KHOANGCACHBAY >= 4000`.",
+      "level2": "Dùng `HAVING = (SELECT MIN(...))`.",
+      "solution": "Nhóm theo nhân viên trẻ và tìm số chuyến bay ít nhất."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tìm giá trị nhỏ nhất theo nhóm có lọc điều kiện phụ.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 4 bảng.",
+        "Lọc năm sinh `1984..1989` và `KHOANGCACHBAY >= 4000`.",
+        "Lọc `HAVING = MIN`."
+      ],
+      "commonMistakes": [
+        "Quên điều kiện `KHOANGCACHBAY >= 4000` ở subquery `MIN`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-pc-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.7 — Ràng buộc khoảng cách >= 500km & GioXP < GioDen",
+    "prompt": "Tạo các Rule: (a) Kiểm tra khoảng cách bay `>= 500` km (0.5đ); (b) Kiểm tra giờ xuất phát phải trước giờ đến (`GioXP < GioDen`) (0.5đ).",
+    "datasetId": "qlphico-20212-full",
+    "datasetName": "QL_PhiCo (CK 20212)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE PHICO ADD CONSTRAINT chk_pc_kc CHECK (KHOANGCACHBAY >= 500);\nALTER TABLE CHUYENBAY ADD CONSTRAINT chk_cb_gio CHECK (GioXP < GioDen);",
+    "testCaseIds": [
+      "tc-qlphico-20212-full"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-pc-b7-r1",
+        "criterion": "CHECK (KHOANGCACHBAY >= 500) trên PHICO."
+      },
+      {
+        "id": "ck20212-pc-b7-r2",
+        "criterion": "CHECK (GioXP < GioDen) trên CHUYENBAY."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_PhiCo)",
+      "year": "2021",
+      "shift": "20212-QL_PhiCo",
+      "questionNumber": "B.7",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 1,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Thêm 2 ràng buộc `CHECK` trên `PHICO` và `CHUYENBAY`.",
+      "level2": "Dùng `GioXP < GioDen`.",
+      "solution": "Hai lệnh `ALTER TABLE ... ADD CONSTRAINT ... CHECK (...)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc miền giá trị và so sánh hai cột thời gian.",
+      "patternIds": [
+        "check-constraint"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK (KHOANGCACHBAY >= 500)` cho `PHICO`.",
+        "Thêm `CHECK (GioXP < GioDen)` cho `CHUYENBAY`."
+      ],
+      "commonMistakes": [
+        "Quên một trong hai bảng."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "CHUYENBAY",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "GioXP < GioDen hợp lệ",
+          "sql": "INSERT INTO CHUYENBAY VALUES ('C9','BL750','HN','SG','2020-01-01 07:00:00','2020-01-01 09:00:00');",
+          "expectSuccess": true
+        },
+        {
+          "label": "GioXP >= GioDen bị chặn",
+          "sql": "INSERT INTO CHUYENBAY VALUES ('C8','BL750','HN','SG','2020-01-01 09:00:00','2020-01-01 09:00:00');",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-da-a1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "create-table",
+      "primary-key",
+      "foreign-key"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.5,
+    "title": "A.1 — Tạo cấu trúc 4 bảng QL_Duan",
+    "prompt": "Tạo cấu trúc 4 bảng `CHUCVU`, `NHANVIEN`, `DUAN`, `PHANCONG` với đầy đủ khóa chính và khóa ngoại.",
+    "datasetId": "qlduan-20212-empty",
+    "datasetName": "QL_Duan (CK 20212)",
+    "questionDelimiterIndex": 1,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "CREATE TABLE CHUCVU (\n  MACHUCVU VARCHAR(10) NOT NULL, TENCHUCVU VARCHAR(50) NOT NULL, LUONGNC INT NOT NULL,\n  CONSTRAINT pk_cv_da PRIMARY KEY (MACHUCVU)\n);\nCREATE TABLE NHANVIEN (\n  MANV VARCHAR(15) NOT NULL, HOTENNV VARCHAR(60) NOT NULL, NGAYSINH DATE NOT NULL,\n  GIOITINH VARCHAR(10) NOT NULL, MACHUCVU VARCHAR(10) NOT NULL,\n  CONSTRAINT pk_nv_da PRIMARY KEY (MANV),\n  CONSTRAINT fk_nv_da_cv FOREIGN KEY (MACHUCVU) REFERENCES CHUCVU(MACHUCVU)\n);\nCREATE TABLE DUAN (\n  MADUAN VARCHAR(15) NOT NULL, TENDUAN VARCHAR(100) NOT NULL, KINHPHI INT NOT NULL,\n  TGBD DATE NOT NULL, TGKT DATE NOT NULL,\n  CONSTRAINT pk_da_da PRIMARY KEY (MADUAN)\n);\nCREATE TABLE PHANCONG (\n  MADUAN VARCHAR(15) NOT NULL, MANV VARCHAR(15) NOT NULL, SONGAYCONG INT NOT NULL,\n  CONSTRAINT pk_pc_da PRIMARY KEY (MADUAN, MANV),\n  CONSTRAINT fk_pc_da_da FOREIGN KEY (MADUAN) REFERENCES DUAN(MADUAN),\n  CONSTRAINT fk_pc_da_nv FOREIGN KEY (MANV) REFERENCES NHANVIEN(MANV)\n);",
+    "testCaseIds": [
+      "tc-qlduan-20212-empty"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-da-a1-r1",
+        "criterion": "Tạo CHUCVU, DUAN trước; NHANVIEN và PHANCONG sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_Duan)",
+      "year": "2021",
+      "shift": "20212-QL_Duan",
+      "questionNumber": "A.1",
+      "isSynthetic": false,
+      "note": "Đề CK 20212 trang 3-4. Được phép sử dụng tài liệu.",
+      "materialId": "lab-ck-20212",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `CREATE TABLE` theo thứ tự cha trước con sau.",
+      "level2": "Đủ PK đơn/kép và 3 FK.",
+      "solution": "Tạo 4 bảng `QL_Duan`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Tạo lược đồ 4 bảng dự án.",
+      "patternIds": [
+        "create-table"
+      ],
+      "stepByStep": [
+        "Tạo `CHUCVU`, `DUAN`.",
+        "Tạo `NHANVIEN` và `PHANCONG`."
+      ],
+      "commonMistakes": [
+        "Sai thứ tự tạo bảng gây lỗi FK."
+      ],
+      "lookupKeywords": [
+        "create-table"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "schemaSpec": {
+      "tables": [
+        {
+          "name": "CHUCVU",
+          "pk": [
+            "MACHUCVU"
+          ],
+          "columns": [
+            {
+              "name": "MACHUCVU",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENCHUCVU",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "LUONGNC",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MANV"
+          ],
+          "columns": [
+            {
+              "name": "MANV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "HOTENNV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "NGAYSINH",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "GIOITINH",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MACHUCVU",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MACHUCVU",
+              "refTable": "CHUCVU",
+              "refColumn": "MACHUCVU"
+            }
+          ]
+        },
+        {
+          "name": "DUAN",
+          "pk": [
+            "MADUAN"
+          ],
+          "columns": [
+            {
+              "name": "MADUAN",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "TENDUAN",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "KINHPHI",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            },
+            {
+              "name": "TGBD",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            },
+            {
+              "name": "TGKT",
+              "compatTypes": [
+                "date",
+                "datetime"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PHANCONG",
+          "pk": [
+            "MADUAN",
+            "MANV"
+          ],
+          "columns": [
+            {
+              "name": "MADUAN",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "MANV",
+              "compatTypes": [
+                "varchar",
+                "char"
+              ]
+            },
+            {
+              "name": "SONGAYCONG",
+              "compatTypes": [
+                "int",
+                "integer"
+              ]
+            }
+          ],
+          "fks": [
+            {
+              "column": "MADUAN",
+              "refTable": "DUAN",
+              "refColumn": "MADUAN"
+            },
+            {
+              "column": "MANV",
+              "refTable": "NHANVIEN",
+              "refColumn": "MANV"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-da-a2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "insert-into"
+    ],
+    "section": "Phần A — Tạo lập CSDL",
+    "points": 1.5,
+    "title": "A.2 — Nhập dữ liệu mỗi bảng ít nhất 1 bản ghi",
+    "prompt": "Nhập dữ liệu vào 4 bảng `CHUCVU`, `NHANVIEN`, `DUAN`, `PHANCONG`, mỗi bảng ít nhất 1 bản ghi.",
+    "datasetId": "qlduan-20212-schema-only",
+    "datasetName": "QL_Duan (CK 20212)",
+    "questionDelimiterIndex": 2,
+    "mysqlVersion": "8.4",
+    "gradingMode": "state",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "INSERT INTO CHUCVU VALUES ('CN', 'Chủ nhiệm', 750);\nINSERT INTO NHANVIEN VALUES ('GC.0001', 'Nguyễn Văn Nam', '1978-02-15', 'Nam', 'CN');\nINSERT INTO DUAN VALUES ('CB.001', 'Quốc lộ 1A - Ninh Bình', 50000, '2015-01-01', '2018-01-01');\nINSERT INTO PHANCONG VALUES ('CB.001', 'GC.0001', 120);",
+    "testCaseIds": [
+      "tc-qlduan-20212-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-da-a2-r1",
+        "criterion": "Chèn CHUCVU, DUAN trước; NHANVIEN và PHANCONG sau."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_Duan)",
+      "year": "2021",
+      "shift": "20212-QL_Duan",
+      "questionNumber": "A.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 4,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Chèn bảng cha trước bảng con.",
+      "level2": "Định dạng `DATE`: `'YYYY-MM-DD'`.",
+      "solution": "Chèn mỗi bảng >= 1 dòng."
+    },
+    "openBookGuide": {
+      "patternSummary": "Nhập dữ liệu tuân thủ FK.",
+      "patternIds": [
+        "insert-into"
+      ],
+      "stepByStep": [
+        "Chèn `CHUCVU`, `DUAN`.",
+        "Chèn `NHANVIEN` rồi `PHANCONG`."
+      ],
+      "commonMistakes": [
+        "Chèn sai thứ tự FK."
+      ],
+      "lookupKeywords": [
+        "insert-into"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "stateSpec": {
+      "mode": "min_rows",
+      "minRowsPerTable": 1,
+      "tables": [
+        {
+          "name": "CHUCVU",
+          "pk": [
+            "MACHUCVU"
+          ]
+        },
+        {
+          "name": "NHANVIEN",
+          "pk": [
+            "MANV"
+          ]
+        },
+        {
+          "name": "DUAN",
+          "pk": [
+            "MADUAN"
+          ]
+        },
+        {
+          "name": "PHANCONG",
+          "pk": [
+            "MADUAN",
+            "MANV"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-da-b1",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "where"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.1 — Dự án có kinh phí từ 5,000 đến 50,000",
+    "prompt": "Đưa ra danh sách các dự án (`MADUAN`, `TENDUAN`, `TGBD`, `TGKT`) có kinh phí từ `5,000` đến `50,000`.",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QL_Duan (CK 20212)",
+    "questionDelimiterIndex": 3,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT MADUAN, TENDUAN, TGBD, TGKT\nFROM DUAN\nWHERE KINHPHI BETWEEN 5000 AND 50000;",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-da-b1-r1",
+        "criterion": "WHERE KINHPHI BETWEEN 5000 AND 50000."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_Duan)",
+      "year": "2021",
+      "shift": "20212-QL_Duan",
+      "questionNumber": "B.1",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Truy vấn 1 bảng `DUAN` với `BETWEEN 5000 AND 50000`.",
+      "level2": "Chọn đúng 4 cột.",
+      "solution": "WHERE KINHPHI BETWEEN 5000 AND 50000."
+    },
+    "openBookGuide": {
+      "patternSummary": "Lọc khoảng giá trị số bằng `BETWEEN`.",
+      "patternIds": [
+        "inner-join"
+      ],
+      "stepByStep": [
+        "Chọn bảng `DUAN`.",
+        "Lọc `KINHPHI BETWEEN 5000 AND 50000`."
+      ],
+      "commonMistakes": [
+        "Nhầm dấu phẩy trong số `5000`."
+      ],
+      "lookupKeywords": [
+        "where"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-da-b2",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "left-join",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.2 — Thống kê số dự án, ngày công, tổng tiền mỗi nhân viên",
+    "prompt": "Đưa ra thông tin nhân viên (`MANV`, `HOTENNV`), số dự án thực hiện, tổng số ngày công thực hiện, tổng tiền được nhận (`TongSoNgayCong * LUONGNC`).",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QL_Duan (CK 20212)",
+    "questionDelimiterIndex": 4,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV,\n       COUNT(pc.MADUAN) AS SoDuAn,\n       COALESCE(SUM(pc.SONGAYCONG), 0) AS TongNgayCong,\n       COALESCE(SUM(pc.SONGAYCONG * cv.LUONGNC), 0) AS TongTien\nFROM NHANVIEN nv\nJOIN CHUCVU cv ON nv.MACHUCVU = cv.MACHUCVU\nLEFT JOIN PHANCONG pc ON nv.MANV = pc.MANV\nGROUP BY nv.MANV, nv.HOTENNV;",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-da-b2-r1",
+        "criterion": "Dùng LEFT JOIN PHANCONG để giữ cả nhân viên chưa tham gia dự án."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_Duan)",
+      "year": "2021",
+      "shift": "20212-QL_Duan",
+      "questionNumber": "B.2",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `NHANVIEN` với `CHUCVU` và `LEFT JOIN PHANCONG`.",
+      "level2": "Nhóm theo `nv.MANV, nv.HOTENNV`.",
+      "solution": "Dùng `COALESCE(SUM(...), 0)` cho nhân viên chưa có dự án."
+    },
+    "openBookGuide": {
+      "patternSummary": "Thống kê trên mỗi nhân viên (kể cả 0 dự án).",
+      "patternIds": [
+        "left-join-null",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN `CHUCVU` và `LEFT JOIN PHANCONG`.",
+        "Tính `COUNT`, `SUM(SONGAYCONG)`, `SUM(SONGAYCONG * LUONGNC)`."
+      ],
+      "commonMistakes": [
+        "Dùng `INNER JOIN` bỏ sót nhân viên 0 dự án."
+      ],
+      "lookupKeywords": [
+        "left-join",
+        "group-by"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-da-b3",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.3 — Nhân viên lương cao nhất từ dự án năm >= 2017",
+    "prompt": "Đưa ra danh sách nhân viên (`MANV`, `HOTENNV`, `TENCHUCVU`), tổng số ngày công, `LUONGNC`, có lương cao nhất thực hiện các dự án từ năm `2017` (`YEAR(TGBD) >= 2017`). *(Lương nhân viên = Tổng số ngày công * LUONGNC)*.",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QL_Duan (CK 20212)",
+    "questionDelimiterIndex": 5,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV, cv.TENCHUCVU,\n       SUM(pc.SONGAYCONG) AS TongNgayCong, cv.LUONGNC\nFROM NHANVIEN nv\nJOIN CHUCVU cv ON nv.MACHUCVU = cv.MACHUCVU\nJOIN PHANCONG pc ON nv.MANV = pc.MANV\nJOIN DUAN da ON pc.MADUAN = da.MADUAN\nWHERE YEAR(da.TGBD) >= 2017\nGROUP BY nv.MANV, nv.HOTENNV, cv.TENCHUCVU, cv.LUONGNC\nHAVING SUM(pc.SONGAYCONG * cv.LUONGNC) = (\n  SELECT MAX(t.LuongNV) FROM (\n    SELECT SUM(pc2.SONGAYCONG * cv2.LUONGNC) AS LuongNV\n    FROM NHANVIEN nv2\n    JOIN CHUCVU cv2 ON nv2.MACHUCVU = cv2.MACHUCVU\n    JOIN PHANCONG pc2 ON nv2.MANV = pc2.MANV\n    JOIN DUAN da2 ON pc2.MADUAN = da2.MADUAN\n    WHERE YEAR(da2.TGBD) >= 2017\n    GROUP BY nv2.MANV\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-da-b3-r1",
+        "criterion": "Lọc YEAR(da.TGBD) >= 2017."
+      },
+      {
+        "id": "ck20212-da-b3-r2",
+        "criterion": "Dùng HAVING = (SELECT MAX(...))."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_Duan)",
+      "year": "2021",
+      "shift": "20212-QL_Duan",
+      "questionNumber": "B.3",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN 4 bảng, lọc `YEAR(da.TGBD) >= 2017`.",
+      "level2": "Dùng `HAVING = MAX` xử lý đồng hạng.",
+      "solution": "Nhóm theo nhân viên và lấy người có tổng lương cao nhất."
+    },
+    "openBookGuide": {
+      "patternSummary": "Top N đồng hạng có JOIN 4 bảng.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 4 bảng.",
+        "Lọc `YEAR(TGBD) >= 2017`.",
+        "Lọc `HAVING SUM(SONGAYCONG * LUONGNC) = MAX`."
+      ],
+      "commonMistakes": [
+        "Quên lọc `YEAR(TGBD) >= 2017` ở subquery `MAX`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-da-b4",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.4 — Dự án thực hiện năm 2020 có thời gian thực hiện nhiều nhất",
+    "prompt": "Đưa ra danh sách các dự án có thực hiện vào năm `2020` (`YEAR(TGBD) <= 2020 AND YEAR(TGKT) >= 2020`), có thời gian thực hiện nhiều nhất (`DATEDIFF(TGKT, TGBD)`).",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QL_Duan (CK 20212)",
+    "questionDelimiterIndex": 6,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT MADUAN, TENDUAN, TGBD, TGKT\nFROM DUAN\nWHERE YEAR(TGBD) <= 2020 AND YEAR(TGKT) >= 2020\n  AND DATEDIFF(TGKT, TGBD) = (\n    SELECT MAX(DATEDIFF(TGKT, TGBD))\n    FROM DUAN\n    WHERE YEAR(TGBD) <= 2020 AND YEAR(TGKT) >= 2020\n  );",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-da-b4-r1",
+        "criterion": "Dùng DATEDIFF(TGKT, TGBD) để tính thời gian thực hiện."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_Duan)",
+      "year": "2021",
+      "shift": "20212-QL_Duan",
+      "questionNumber": "B.4",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Lọc `YEAR(TGBD) <= 2020 AND YEAR(TGKT) >= 2020`.",
+      "level2": "So sánh `DATEDIFF(TGKT, TGBD) = (SELECT MAX(...))`.",
+      "solution": "Tìm dự án năm 2020 có `DATEDIFF(TGKT, TGBD)` lớn nhất."
+    },
+    "openBookGuide": {
+      "patternSummary": "So sánh khoảng thời gian giữa 2 cột ngày bằng `DATEDIFF`.",
+      "patternIds": [
+        "top-n-ties",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Lọc năm 2020 nằm trong `[YEAR(TGBD), YEAR(TGKT)]`.",
+        "Tìm `MAX(DATEDIFF(TGKT, TGBD))`."
+      ],
+      "commonMistakes": [
+        "Viết `TGBD <= 2020 <= TGKT` sai cú pháp SQL."
+      ],
+      "lookupKeywords": [
+        "date-functions",
+        "top-n"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-da-b5",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "relational-division",
+      "count-distinct"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.5 — Nhân viên tham gia tất cả dự án bắt đầu năm 2012",
+    "prompt": "Đưa ra danh sách các nhân viên tham gia tất cả các dự án bắt đầu năm `2012` (`YEAR(TGBD) = 2012`). *(Lưu ý: trên dữ liệu gốc không có dự án 2012 nên kết quả rỗng; kiểm thử đầy đủ trên tập biên)*.",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QL_Duan (CK 20212)",
+    "questionDelimiterIndex": 7,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT nv.MANV, nv.HOTENNV\nFROM NHANVIEN nv\nJOIN PHANCONG pc ON nv.MANV = pc.MANV\nJOIN DUAN da ON pc.MADUAN = da.MADUAN\nWHERE YEAR(da.TGBD) = 2012\nGROUP BY nv.MANV, nv.HOTENNV\nHAVING COUNT(DISTINCT da.MADUAN) = (\n  SELECT COUNT(*) FROM DUAN WHERE YEAR(TGBD) = 2012\n);",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-da-b5-r1",
+        "criterion": "Phép chia SQL với tập đích YEAR(TGBD) = 2012."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_Duan)",
+      "year": "2021",
+      "shift": "20212-QL_Duan",
+      "questionNumber": "B.5",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng phép chia SQL (`HAVING COUNT(DISTINCT da.MADUAN) = (SELECT COUNT(*) ...)`).",
+      "level2": "Lọc `YEAR(TGBD) = 2012` ở cả trong và ngoài.",
+      "solution": "GROUP BY nhân viên và so sánh số dự án 2012 đã tham gia."
+    },
+    "openBookGuide": {
+      "patternSummary": "Phép chia SQL theo năm bắt đầu dự án.",
+      "patternIds": [
+        "relational-division"
+      ],
+      "stepByStep": [
+        "JOIN `NHANVIEN`, `PHANCONG`, `DUAN`.",
+        "Lọc `YEAR(TGBD) = 2012`.",
+        "So sánh `COUNT(DISTINCT)`."
+      ],
+      "commonMistakes": [
+        "Quên điều kiện `YEAR(TGBD) = 2012`."
+      ],
+      "lookupKeywords": [
+        "relational-division"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-da-b6",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "top-n",
+      "ties",
+      "group-by"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.6 — Dự án kinh phí >= 4,000 có nhiều nhân viên chức vụ TV nhất",
+    "prompt": "Đưa ra danh sách các dự án có kinh phí thực hiện `>= 4,000` mà có số lượng nhân viên thuộc chức vụ `TV` (`MACHUCVU = 'TV'`) lớn nhất.",
+    "datasetId": "qlduan-20212-full",
+    "datasetName": "QL_Duan (CK 20212)",
+    "questionDelimiterIndex": 8,
+    "mysqlVersion": "8.4",
+    "gradingMode": "result_set",
+    "columnNamePolicy": "ignore",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": 0.01,
+    "referenceSolution": "SELECT da.MADUAN, da.TENDUAN, COUNT(DISTINCT nv.MANV) AS SoNV_TV\nFROM DUAN da\nJOIN PHANCONG pc ON da.MADUAN = pc.MADUAN\nJOIN NHANVIEN nv ON pc.MANV = nv.MANV\nWHERE da.KINHPHI >= 4000 AND nv.MACHUCVU = 'TV'\nGROUP BY da.MADUAN, da.TENDUAN\nHAVING COUNT(DISTINCT nv.MANV) = (\n  SELECT MAX(t.Cnt) FROM (\n    SELECT COUNT(DISTINCT nv2.MANV) AS Cnt\n    FROM DUAN da2\n    JOIN PHANCONG pc2 ON da2.MADUAN = pc2.MADUAN\n    JOIN NHANVIEN nv2 ON pc2.MANV = nv2.MANV\n    WHERE da2.KINHPHI >= 4000 AND nv2.MACHUCVU = 'TV'\n    GROUP BY da2.MADUAN\n  ) t\n);",
+    "testCaseIds": [
+      "tc-qlduan-20212-full",
+      "tc-qlduan-20212-edge"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-da-b6-r1",
+        "criterion": "Lọc KINHPHI >= 4000 và MACHUCVU = 'TV'."
+      },
+      {
+        "id": "ck20212-da-b6-r2",
+        "criterion": "Dùng HAVING = (SELECT MAX(...))."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_Duan)",
+      "year": "2021",
+      "shift": "20212-QL_Duan",
+      "questionNumber": "B.6",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "JOIN `DUAN`, `PHANCONG`, `NHANVIEN`.",
+      "level2": "Lọc `KINHPHI >= 4000 AND MACHUCVU = 'TV'`.",
+      "solution": "Nhóm theo dự án và lọc `HAVING = MAX`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Top N đồng hạng có lọc theo chức vụ.",
+      "patternIds": [
+        "top-n-ties",
+        "group-by-having"
+      ],
+      "stepByStep": [
+        "JOIN 3 bảng.",
+        "Lọc `KINHPHI >= 4000` và `MACHUCVU = 'TV'`.",
+        "Dùng `HAVING = MAX`."
+      ],
+      "commonMistakes": [
+        "Quên lọc `KINHPHI >= 4000` ở subquery `MAX`."
+      ],
+      "lookupKeywords": [
+        "top-n",
+        "ties"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ck20212-da-b7",
+    "type": "sql",
+    "chapterId": "lab",
+    "topicIds": [
+      "check-constraint",
+      "date-functions"
+    ],
+    "section": "Phần B — Truy vấn & Ràng buộc",
+    "points": 1.0,
+    "title": "B.7 — Ràng buộc TGKT - TGBD <= 5 năm & LUONGNC 500..3000",
+    "prompt": "Tạo Rule: (a) Kiểm tra `TGKT` phải lớn hơn `TGBD` nhiều nhất `5` năm (0.5đ); (b) Kiểm tra `LUONGNC` phải nằm trong khoảng từ `500` đến `3000` (0.5đ).",
+    "datasetId": "qlduan-20212-schema-only",
+    "datasetName": "QL_Duan (CK 20212)",
+    "questionDelimiterIndex": 9,
+    "mysqlVersion": "8.4",
+    "gradingMode": "schema",
+    "columnNamePolicy": "case_insensitive",
+    "rowOrderPolicy": "unordered",
+    "numericTolerance": null,
+    "referenceSolution": "ALTER TABLE DUAN ADD CONSTRAINT chk_da_tg CHECK (TGKT > TGBD AND TGKT <= DATE_ADD(TGBD, INTERVAL 5 YEAR));\nALTER TABLE CHUCVU ADD CONSTRAINT chk_cv_luongnc CHECK (LUONGNC BETWEEN 500 AND 3000);",
+    "testCaseIds": [
+      "tc-qlduan-20212-schema-only"
+    ],
+    "selfCheckRubric": [
+      {
+        "id": "ck20212-da-b7-r1",
+        "criterion": "CHECK (TGKT > TGBD AND TGKT <= DATE_ADD(TGBD, INTERVAL 5 YEAR))."
+      },
+      {
+        "id": "ck20212-da-b7-r2",
+        "criterion": "CHECK (LUONGNC BETWEEN 500 AND 3000)."
+      }
+    ],
+    "expectedPreview": null,
+    "schema": [],
+    "source": {
+      "exam": "Đề CK Thực hành CSDL — Kỳ 20212 (QL_Duan)",
+      "year": "2021",
+      "shift": "20212-QL_Duan",
+      "questionNumber": "B.7",
+      "isSynthetic": false,
+      "note": null,
+      "materialId": "lab-ck-20212",
+      "page": 3,
+      "derivedFrom": null
+    },
+    "hints": {
+      "level1": "Dùng `DATE_ADD(TGBD, INTERVAL 5 YEAR)` cho `DUAN` và `BETWEEN 500 AND 3000` cho `CHUCVU`.",
+      "level2": "Thêm 2 `CHECK`.",
+      "solution": "Hai lệnh `ALTER TABLE ... ADD CONSTRAINT ... CHECK (...)`."
+    },
+    "openBookGuide": {
+      "patternSummary": "Ràng buộc khoảng ngày tối đa 5 năm và khoảng lương.",
+      "patternIds": [
+        "check-constraint",
+        "date-functions"
+      ],
+      "stepByStep": [
+        "Thêm `CHECK` trên `DUAN`.",
+        "Thêm `CHECK` trên `CHUCVU`."
+      ],
+      "commonMistakes": [
+        "Cho phép `TGKT <= TGBD`."
+      ],
+      "lookupKeywords": [
+        "check-constraint"
+      ]
+    },
+    "relatedKnowledgeIds": [],
+    "verification": {
+      "status": "verified",
+      "method": "mysql",
+      "notes": "Đã kiểm chứng thực tế trên MySQL 8.4.11."
+    },
+    "constraintSpec": {
+      "tableName": "CHUCVU",
+      "mustExistCheckMetadata": true,
+      "probes": [
+        {
+          "label": "LUONGNC = 500 hợp lệ",
+          "sql": "INSERT INTO CHUCVU VALUES ('C9','C9',500);",
+          "expectSuccess": true
+        },
+        {
+          "label": "LUONGNC = 499 bị chặn",
+          "sql": "INSERT INTO CHUCVU VALUES ('TV','TV',499);",
+          "expectSuccess": false,
+          "expectedErrnos": [
+            3819
+          ]
+        }
+      ]
+    }
+  }
+]

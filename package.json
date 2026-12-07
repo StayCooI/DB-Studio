@@ -1,41 +1,59 @@
 {
   "name": "db-studio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:local": "node scripts/start-local.mjs --dev",
-    "start": "node scripts/start-local.mjs",
-    "data-service": "node server/src/index.ts",
-    "serve:dist": "node scripts/serve-web.mjs",
+    "dev:sql": "vite --port 5174",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
-    "test": "vitest run --exclude \"**/_extracted/**\"",
-    "release:build": "node scripts/build-release.mjs"
+    "test": "vitest run",
+    "test:sql:unit": "vitest run tests/sql-runner-unit.test.ts",
+    "test:sql:concurrency": "vitest run tests/sql-runner-concurrency.test.ts",
+    "test:mysql": "vitest run --config vitest.mysql.config.ts",
+    "mysql:init": "node scripts/mysql-sandbox.mjs init",
+    "mysql:start": "node scripts/mysql-sandbox.mjs start",
+    "mysql:stop": "node scripts/mysql-sandbox.mjs stop",
+    "mysql:status": "node scripts/mysql-sandbox.mjs status",
+    "release:package": "node scripts/package-release.mjs",
+    "server": "node server/src/index.ts",
+    "test:release": "node --test tests/release-startup.test.mjs tests/windows-release.test.mjs tests/linux-release.test.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.2.5",
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/lora": "^5.2.5",
+    "@monaco-editor/react": "^4.7.0",
     "dexie": "^4.0.11",
-    "katex": "^0.16.21",
+    "dompurify": "3.5.1",
+    "fastify": "^5.12.8",
+    "katex": "0.18.2",
     "lucide-react": "^0.483.0",
+    "monaco-editor": "^0.58.0",
+    "mysql2": "^3.26.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.22.0",
     "@types/katex": "^0.16.7",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
     "eslint": "^9.22.0",
     "eslint-plugin-react-hooks": "^5.2.0",
+    "fake-indexeddb": "^6.2.8",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.26.1",
     "vitest": "^3.0.8"
+  },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "$dompurify"
+    }
   }
 }
