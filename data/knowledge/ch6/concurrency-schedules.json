@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch6-concurrency-schedules",
+  "topicId": "k-ch6-concurrency-schedules",
+  "chapterId": "ch6",
+  "chapterTitle": "Chương 6: Bảo mật, Toàn vẹn, Giao dịch & Lưu trữ",
+  "sectionGroup": "Điều khiển Đồng thời & Lịch biểu",
+  "order": 4,
+  "examPriority": "core_exam",
+  "title": "Lịch biểu, Đồ thị phụ thuộc (Precedence Graph) & Khóa 2 pha (2PL)",
+  "summary": "Xung đột thao tác (WW, WR, RW), kiểm tra khả tuần tự xung đột bằng đồ thị phụ thuộc, giao thức khóa 2 pha (2PL) và Deadlock.",
+  "keywords": [
+    "lich bieu",
+    "schedule",
+    "kha tuan tu",
+    "serializable",
+    "precedence graph",
+    "do thi phu thuoc",
+    "2pl",
+    "deadlock",
+    "ls",
+    "lx"
+  ],
+  "learningObjectives": [
+    "Xác định các cặp thao tác xung đột (WR, RW, WW) trên cùng mục dữ liệu giữa hai giao dịch khác nhau.",
+    "Dựng đồ thị phụ thuộc (Precedence Graph) và kết luận lịch biểu có khả tuần tự xung đột (Conflict-Serializable) hay không.",
+    "Áp dụng quy tắc khóa dùng chung (LS) / khóa độc quyền (LX), giao thức 2PL và nhận diện Deadlock."
+  ],
+  "prerequisites": [
+    "k-ch6-transactions-recovery"
+  ],
+  "intuitiveExplanation": "Khi hai giao dịch chạy xen kẽ, kết quả chỉ an toàn nếu tương đương với một thứ tự chạy nối tiếp (tuần tự) nào đó. Ta vẽ đồ thị có hướng: nếu có mũi tên $T_i \\to T_j$ nghĩa là $T_i$ phải đứng trước $T_j$. Nếu đồ thị **không có chu trình**, lịch biểu an toàn (khả tuần tự xung đột).",
+  "formalDefinition": {
+    "text": "- **Hai thao tác xung đột** khi thuộc **2 giao dịch khác nhau**, thao tác trên **cùng 1 mục dữ liệu $X$**, và **ít nhất 1 thao tác là Write (`W`)**:\n  - `R_i(X)` trước `W_j(X)` ($RW$)\n  - `W_i(X)` trước `R_j(X)` ($WR$)\n  - `W_i(X)` trước `W_j(X)` ($WW$)\n  - *(Lưu ý: `R_i(X)` và `R_j(X)` KHÔNG xung đột)*.\n- **Đồ thị phụ thuộc (Precedence Graph)**:\n  - Đỉnh là các giao dịch $T_1, T_2, \\dots, T_n$.\n  - Có cung có hướng $T_i \\to T_j$ nếu tồn tại thao tác của $T_i$ xung đột và đứng trước thao tác của $T_j$.\n  - **Định lý**: Lịch biểu $S$ **khả tuần tự xung đột** khi và chỉ khi đồ thị phụ thuộc **không có chu trình (acyclic)**.\n- **Giao thức Khóa 2 pha (2PL)**:\n  - Giai đoạn 1 (*Growing*): chỉ được xin khóa (`LS` hoặc `LX`), không được nhả khóa.\n  - Giai đoạn 2 (*Shrinking*): chỉ được nhả khóa (`Unlock`), không được xin thêm khóa mới.\n  - 2PL bảo đảm khả tuần tự xung đột nhưng **không** tự ngăn được Deadlock.",
+    "formulas": [
+      {
+        "label": "Điều kiện khả tuần tự xung đột",
+        "latex": "S \\text{ conflict-serializable} \\iff \\text{PrecedenceGraph}(S) \\text{ không có chu trình}"
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch6-precedence-cycle",
+      "title": "Ví dụ: Kiểm tra lịch biểu có chu trình",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Xét lịch biểu $S$: $R_1(A), W_2(A), R_2(B), W_1(B)$. Lịch biểu $S$ có khả tuần tự xung đột không?",
+      "steps": [
+        "Trên mục $A$: $R_1(A)$ đứng trước $W_2(A)$ $\\Rightarrow$ có cung $T_1 \\to T_2$.",
+        "Trên mục $B$: $R_2(B)$ đứng trước $W_1(B)$ $\\Rightarrow$ có cung $T_2 \\to T_1$.",
+        "Đồ thị có chu trình $T_1 \\to T_2 \\to T_1$."
+      ],
+      "conclusion": "$S$ **không** khả tuần tự xung đột.",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.68–72."
+    },
+    {
+      "id": "ex-ch6-precedence-acyclic",
+      "title": "Ví dụ: Lịch biểu khả tuần tự xung đột và thứ tự tương đương",
+      "origin": "slide_example",
+      "difficulty": "exam_level",
+      "problem": "Xét lịch biểu $S$: $R_1(A), W_1(A), R_2(A), W_2(A), R_2(B), W_1(B)$? Không, xét $S'$: $R_1(A), W_1(A), R_2(A), R_1(B), W_2(B)$. Tìm thứ tự tuần tự tương đương.",
+      "steps": [
+        "Trên $A$: $W_1(A)$ trước $R_2(A)$ $\\Rightarrow T_1 \\to T_2$.",
+        "Trên $B$: $R_1(B)$ trước $W_2(B)$ $\\Rightarrow T_1 \\to T_2$.",
+        "Đồ thị chỉ có cung $T_1 \\to T_2$, không có chu trình."
+      ],
+      "conclusion": "$S'$ khả tuần tự xung đột, tương đương lịch tuần tự $T_1 \\to T_2$.",
+      "verificationNote": "Đối chiếu Co so du lieu C5-6.pdf tr.68–72."
+    }
+  ],
+  "commonMistakes": [
+    "Vẽ cung $T_i \\to T_j$ cho cặp `R_i(X)` và `R_j(X)` (SAI vì hai phép đọc không xung đột).",
+    "Quên kiểm tra xung đột trên cả các mục dữ liệu khác nhau ($A$ và $B$) khi dựng đồ thị.",
+    "Nhầm rằng giao thức 2PL ngăn chặn được Deadlock (2PL đảm bảo khả tuần tự nhưng vẫn có thể xảy ra Deadlock nếu $T_1$ giữ $A$ chờ $B$, $T_2$ giữ $B$ chờ $A$)."
+  ],
+  "quickRevision": {
+    "definition": "Xung đột = khác giao dịch + cùng biến + có ít nhất 1 Write. Không chu trình => khả tuần tự xung đột. 2PL = Growing + Shrinking.",
+    "formulas": [],
+    "algorithmSteps": [
+      "Liệt kê các cặp thao tác (Ri/Wi, Rj/Wj) khác giao dịch trên cùng mục dữ liệu có ít nhất 1 Write.",
+      "Vẽ cung Ti -> Tj theo thứ tự xuất hiện trong lịch biểu.",
+      "Kiểm tra chu trình: có chu trình => không khả tuần tự; không chu trình => sắp xếp topo để ra lịch tuần tự tương đương."
+    ],
+    "keyTips": [
+      "Hai thao tác trên 2 mục dữ liệu khác nhau (ví dụ W1(A) và W2(B)) KHÔNG xung đột.",
+      "Deadlock xảy ra khi có chu trình chờ khóa (Wait-for Graph)."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c56",
+      "title": "Co so du lieu C5-6.pdf",
+      "pages": [
+        63,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "contentType": "slide_course"
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch6-transactions-recovery",
+    "k-ch6-logging-checkpoint"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch6-07",
+    "final-auth-ch6-08",
+    "final-auth-ch6-09",
+    "final-auth-ch6-10",
+    "final-auth-ch6-22",
+    "final-auth-ch6-23",
+    "final-auth-ch6-24",
+    "final-auth-ch6-25"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu Co so du lieu C5-6.pdf tr.63–73."
+  }
+}

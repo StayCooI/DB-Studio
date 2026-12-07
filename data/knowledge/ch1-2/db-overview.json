@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "k-ch12-db-overview",
+  "topicId": "k-ch12-db-overview",
+  "chapterId": "ch1-2",
+  "chapterTitle": "Chương 1–2: Tổng quan CSDL & Mô hình ER",
+  "sectionGroup": "Tổng quan CSDL",
+  "order": 1,
+  "examPriority": "supporting_knowledge",
+  "title": "Cơ sở dữ liệu, DBMS & Kiến trúc 3 mức trừu tượng",
+  "summary": "Khái niệm CSDL, Hệ quản trị CSDL (DBMS), 3 mức trừu tượng hóa (ngoài, khái niệm, vật lý) và độc lập dữ liệu.",
+  "keywords": [
+    "co so du lieu",
+    "dbms",
+    "3 muc truu tuong",
+    "doc lap du lieu",
+    "luoc do"
+  ],
+  "learningObjectives": [
+    "Phân biệt dữ liệu (data), thông tin (information), CSDL (database) và Hệ quản trị CSDL (DBMS).",
+    "Trình bày 3 mức trừu tượng hóa: mức ngoài (view), mức khái niệm (conceptual/logical) và mức vật lý (physical).",
+    "Phân biệt độc lập dữ liệu logic và độc lập dữ liệu vật lý."
+  ],
+  "prerequisites": [],
+  "intuitiveExplanation": "Trước khi có CSDL, các hệ thống xử lý tệp riêng lẻ gây dư thừa dữ liệu, không nhất quán và phụ thuộc chặt chẽ giữa chương trình với cấu trúc tệp. CSDL tập trung dữ liệu dùng chung, còn DBMS đóng vai trò phần mềm trung gian quản lý lưu trữ, truy vấn, bảo mật và đồng thời.",
+  "formalDefinition": {
+    "text": "Kiến trúc 3 mức ANSI/SPARC gồm:\n- **Mức ngoài (External/View)**: khung nhìn dữ liệu riêng cho từng nhóm người dùng.\n- **Mức khái niệm (Conceptual/Logical)**: mô tả toàn bộ cấu trúc logic của CSDL (các bảng, thuộc tính, ràng buộc).\n- **Mức vật lý (Physical/Internal)**: cách dữ liệu thực sự được lưu trên đĩa (tệp, chỉ mục, B-tree).\n\n**Độc lập dữ liệu**:\n- *Độc lập vật lý*: thay đổi cấu trúc lưu trữ vật lý không làm thay đổi lược đồ khái niệm.\n- *Độc lập logic*: thay đổi lược đồ khái niệm không làm hỏng các khung nhìn ngoài / ứng dụng.",
+    "formulas": [
+      {
+        "label": "3 mức trừu tượng",
+        "latex": "\\text{Mức ngoài (Views)} \\leftrightarrow \\text{Mức khái niệm (Schema)} \\leftrightarrow \\text{Mức vật lý (Files/Index)}"
+      }
+    ]
+  },
+  "workedExamples": [
+    {
+      "id": "ex-ch12-3levels",
+      "title": "Ví dụ: Phân biệt thay đổi vật lý và logic",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Khi quản trị viên tạo thêm chỉ mục B+Tree trên cột `MaSV` để tăng tốc tìm kiếm, mức nào thay đổi và mức nào giữ nguyên?",
+      "steps": [
+        "Việc thêm chỉ mục chỉ thay đổi cách tổ chức lưu trữ trên đĩa (mức vật lý).",
+        "Lược đồ quan hệ `SinhVien(MaSV, HoTen, ...)` ở mức khái niệm và các truy vấn ở mức ngoài không cần sửa đổi."
+      ],
+      "conclusion": "Đây là minh họa cho tính **độc lập dữ liệu vật lý**.",
+      "verificationNote": "Đối chiếu Slide C1-2.pdf tr.19–21."
+    },
+    {
+      "id": "ex-ch12-3schema",
+      "title": "Ví dụ: Phân biệt 3 mức kiến trúc trên hệ thống quản lý đào tạo",
+      "origin": "slide_example",
+      "difficulty": "basic",
+      "problem": "Khi DBA chuyển đổi kiểu lưu trữ của bảng `SinhVien` từ tệp tuần tự sang B+ Tree, ứng dụng xem điểm của sinh viên có cần sửa lại câu truy vấn SQL không?",
+      "steps": [
+        "Kiến trúc 3 mức tách biệt mức ngoài (External), mức khái niệm (Conceptual) và mức trong (Internal).",
+        "Thay đổi cấu trúc lưu trữ (chỉ mục, tệp vật lý) diễn ra ở mức trong.",
+        "Nhờ tính độc lập dữ liệu vật lý (Physical Data Independence), mức khái niệm và mức ngoài không bị ảnh hưởng."
+      ],
+      "conclusion": "Không cần sửa câu truy vấn SQL ở ứng dụng.",
+      "verificationNote": "Đối chiếu Co so du lieu C1-2.pdf tr.22–24."
+    }
+  ],
+  "commonMistakes": [
+    "Nhầm lẫn giữa CSDL (tập dữ liệu có cấu trúc) và Hệ quản trị CSDL (phần mềm DBMS như MySQL, PostgreSQL).",
+    "Nhầm chiều độc lập dữ liệu: thêm chỉ mục là độc lập vật lý, không phải độc lập logic.",
+    "Nhầm lẫn giữa độc lập dữ liệu logic (thay đổi lược đồ khái niệm không ảnh hưởng mức ngoài) và độc lập dữ liệu vật lý."
+  ],
+  "quickRevision": {
+    "definition": "DBMS quản lý CSDL qua 3 mức (Ngoài – Khái niệm – Vật lý), bảo đảm độc lập dữ liệu logic và vật lý.",
+    "formulas": [
+      {
+        "label": "3 mức trừu tượng",
+        "latex": "\\text{Mức ngoài (Views)} \\leftrightarrow \\text{Mức khái niệm (Schema)} \\leftrightarrow \\text{Mức vật lý (Files/Index)}"
+      }
+    ],
+    "algorithmSteps": [],
+    "keyTips": [
+      "DDL định nghĩa lược đồ; DML thao tác dữ liệu.",
+      "Thể hiện (instance) thay đổi theo thời gian; lược đồ (schema) ít thay đổi."
+    ]
+  },
+  "sourceReferences": [
+    {
+      "materialId": "slide-khang-c12",
+      "title": "Co so du lieu C1-2.pdf",
+      "pages": [
+        5,
+        12,
+        13,
+        19,
+        20
+      ],
+      "contentType": "slide_course"
+    }
+  ],
+  "relatedTopicIds": [
+    "k-ch12-data-models"
+  ],
+  "relatedQuestionIds": [
+    "final-auth-ch12-01",
+    "real-ck-20252-q20",
+    "final-auth-ch12-13"
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "manual",
+    "verifiedByEngine": false,
+    "notes": "Đối chiếu trực tiếp Co so du lieu C1-2.pdf tr.5–21."
+  }
+}
