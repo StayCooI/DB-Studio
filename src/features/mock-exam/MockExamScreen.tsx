@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
   CheckCircle2,
-  Clock,
   LogOut,
   Play,
   Plus,
+  RotateCcw,
   Send,
 } from 'lucide-react';
 import type {
@@ -21,6 +21,7 @@ import {
   computeOfficialScoringSummary,
   evaluateMockExamSubmission,
 } from '@/lib/mockExamScoring';
+import { buildGk2TopicBreakdownItems, summarizeOfficialGroupScores } from '@/lib/examSummaryHelpers';
 import { formatVietnameseDate, getLocalDateString } from '@/lib/dateUtils';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/FormControls';
@@ -29,7 +30,23 @@ import {
   SourceLabel,
   StatusIndicator,
 } from '@/components/ui/FeedbackAndNav';
+import { PageHeader } from '@/components/ui/PageHeader';
+import {
+  ExamAccessModeSelector,
+  ExamResultSummaryStrip,
+  ExamRetryWrongButton,
+  ExamSessionHeader,
+  ExamSetupLayout,
+  ExamSpecsGrid,
+} from '@/components/ui/ExamPrimitives';
+import { OriginalSourcePanel } from '@/components/ui/OriginalSourcePanel';
+import {
+  AnswerReviewCard,
+  QuestionReviewWorkspace,
+  type ReviewTileStatus,
+} from '@/components/ui/ExamReviewPrimitives';
 import { MathText } from '@/components/ui/MathText';
+import { resetScrollContainerToTop } from '@/lib/scrollRestoration';
 import { Dialog } from '@/components/ui/Overlay';
 import {
   CH4_TYPE_LABELS,
@@ -39,10 +56,14 @@ import {
 
 interface MockExamScreenProps {
   sessions: MockExamSession[];
-  onSaveSession: (session: MockExamSession, options?: { immediate?: boolean }) => void;
-  onAddMistakeFromExam: (question: Chapter4Question, answer: string, feedback: string) => void;
-  clientId?: string;
-  onClaimSession?: (sessionId: string) => Promise<void>;
+  onSaveSession: (session: MockExamSession) => void;
+  onAddMistakeFromExam: (
+    question: Chapter4Question,
+    answer: string,
+    feedback: string,
+    sessionId?: string,
+  ) => void;
+  onRetryQuestion?: (questionId: string) => void;
 }
 
 const FEATURED_EXAM_IDS = [
@@ -66,12 +87,112 @@ function formatDurationHuman(seconds: number): string {
   return `${m} phút ${s} giây`;
 }
 
+function formatMathToken(token: string): string {
+  const m = token.trim().match(/^([A-Za-z]+)_?(\d+)$/);
+  if (m) {
+    return `${m[1]}_{${m[2]}}`;
+  }
+  return token.trim();
+}
+
+export function formatGk2OfficialAnswer(q: Chapter4Question): string | null {
+  switch (q.type) {
+    case 'attribute_closure':
+      return `Bao đóng chuẩn: $\\{${q.answer.closure.join(', ')}\\}$`;
+    case 'closure_cardinality_order': {
+      const chain = q.answer.orderedLabels
+        .map((label, idx) => {
+          const texLabel = formatMathToken(label);
+          const card = q.answer.cardinalities[label];
+          const term = `|${texLabel}| = ${card ?? '?'}`;
+          if (idx === 0) return term;
+          const prevCard = q.answer.cardinalities[q.answer.orderedLabels[idx - 1]];
+          const cmp =
+            prevCard !== undefined && card !== undefined
+              ? prevCard === card
+                ? '='
+                : q.order === 'desc'
+                  ? '>'
+                  : '<'
+              : q.order === 'desc'
+                ? '>'
+                : '<';
+          return `${cmp} ${term}`;
+        })
+        .join(' ');
+      const orderedSeq = q.answer.orderedLabels.map((l) => formatMathToken(l)).join(', ');
+      return `$${chain}$ (Thứ tự ${q.order === 'desc' ? 'giảm dần' : 'tăng dần'}: $${orderedSeq}$)`;
+    }
+    case 'candidate_key':
+      return `Khóa mẫu tối tiểu: \`${q.answer.sampleMinimalKey.join('')}\`${
+        q.answer.validKeys.length > 1
+          ? ` (${q.answer.validKeys.length} khóa hợp lệ: ${q.answer.validKeys.map((k) => k.join('')).join(', ')})`
+          : ''
+      }`;
+    case 'candidate_keys':
+      return `Tập khóa ứng viên: ${q.answer.keys.map((k) => `\`${k.join('')}\``).join(', ')}`;
+    case 'fd_equivalence':
+      return q.answer.equivalent
+        ? 'Hai tập PTH tương đương ($F \\equiv G$).'
+        : `Không tương đương ($F \\not\\equiv G$)${
+            q.answer.counterexamples?.length ? ` · Phản ví dụ: ${q.answer.counterexamples.join('; ')})` : ''
+          }`;
+    case 'minimal_cover':
+      return q.answer.canonicalExamples[0]
+        ? q.answer.canonicalExamples[0]
+            .map((fd) => `$${fd.lhs.join('')} \\to ${fd.rhs.join('')}$`)
+            .join('; ')
+        : null;
+    case 'fd_projection':
+      return q.answer.projectedFds.length > 0
+        ? q.answer.projectedFds.map((fd) => `$${fd.lhs.join('')} \\to ${fd.rhs.join('')}$`).join('; ')
+        : '$\\varnothing$ (không có PTH không tầm thường trên tập con)';
+    case 'normal_form':
+      return `Dạng chuẩn cao nhất: **${q.answer.highestNf}**${
+        q.answer.candidateKeys.length > 0
+          ? ` (khóa ứng viên: ${q.answer.candidateKeys.map((k) => k.join('')).join(', ')})`
+          : ''
+      }`;
+    case 'lossless_join':
+      return `${
+        q.answer.isLossless ? 'Kết nối không mất thông tin (Lossless join)' : 'Mất thông tin (Lossy join)'
+      }${
+        q.answer.allARowNumbers1Based?.length
+          ? ` · Hàng toàn $a$: ${q.answer.allARowNumbers1Based.join(', ')}`
+          : ''
+      }`;
+    case 'dependency_preservation':
+      return `${
+        q.answer.isPreserving ? 'Bảo toàn phụ thuộc hàm' : 'Không bảo toàn phụ thuộc hàm'
+      }${
+        q.answer.missingFds?.length
+          ? ` · PTH không suy diễn được: ${q.answer.missingFds.map((fd) => `$${fd.lhs.join('')} \\to ${fd.rhs.join('')}$`).join('; ')}`
+          : ''
+      }`;
+    case 'single_choice': {
+      const idx = q.options.findIndex((opt) => opt.id === q.answer.correctOptionId);
+      return idx >= 0
+        ? `${String.fromCharCode(65 + idx)}. ${q.options[idx].text}`
+        : q.answer.correctOptionId;
+    }
+    case 'multiple_choice': {
+      const idSet = new Set(q.answer.correctOptionIds);
+      const matched = q.options
+        .map((opt, idx) => (idSet.has(opt.id) ? `- ${String.fromCharCode(65 + idx)}. ${opt.text}` : null))
+        .filter((item): item is string => item !== null);
+      return matched.length > 0 ? matched.join('\n') : q.answer.correctOptionIds.join(', ');
+    }
+    case 'decomposition':
+    case 'worked_solution':
+      return null;
+  }
+}
+
 export function MockExamScreen({
   sessions,
   onSaveSession,
   onAddMistakeFromExam,
-  clientId,
-  onClaimSession,
+  onRetryQuestion,
 }: MockExamScreenProps) {
   const orderedManifests = useMemo(() => {
     const byId = new Map(CH4_EXAM_MANIFESTS.map((m) => [m.examId, m]));
@@ -84,6 +205,7 @@ export function MockExamScreen({
     orderedManifests[0]?.examId ?? 'exam-khang-gk2-p04',
   );
   const [chosenDurationMin, setChosenDurationMin] = useState<number>(45);
+  const [accessMode, setAccessMode] = useState<'strict_exam' | 'practice_with_source'>('strict_exam');
   const [activeSessionId, setActiveSessionId] = useState<string | null>(() => {
     const inProg = sessions.find((s) => s.status === 'in_progress');
     return inProg?.sessionId ?? null;
@@ -92,7 +214,9 @@ export function MockExamScreen({
   const [confirmExitOpen, setConfirmExitOpen] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [reviewQuestionId, setReviewQuestionId] = useState<string | null>(null);
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'correct' | 'incorrect' | 'partial' | 'manual' | 'blank'>('all');
   const [addedMistakeIds, setAddedMistakeIds] = useState<Record<string, boolean>>({});
+  const scrollRootRef = useRef<HTMLDivElement | null>(null);
 
   // Auto-resume in-progress session on reload once IndexedDB loads
   useEffect(() => {
@@ -114,6 +238,20 @@ export function MockExamScreen({
       ) ?? orderedManifests[0],
     [orderedManifests, activeSession, selectedExamId],
   );
+
+  const viewKey = !activeSession
+    ? 'setup'
+    : activeSession.status === 'in_progress'
+      ? `active:${activeSession.sessionId}`
+      : `result:${activeSession.sessionId}`;
+
+  useEffect(() => {
+    resetScrollContainerToTop(scrollRootRef.current);
+  }, [viewKey]);
+
+  useEffect(() => {
+    setReviewFilter('all');
+  }, [activeSession?.sessionId]);
 
   const activeQuestions = useMemo(() => {
     if (!activeManifest) return [];
@@ -145,7 +283,7 @@ export function MockExamScreen({
       submittedAt,
       snapshot,
     };
-    onSaveSession(nextSession, { immediate: true });
+    onSaveSession(nextSession);
     setConfirmSubmitOpen(false);
     setReviewQuestionId(manifest.orderedQuestionIds[0] ?? null);
 
@@ -154,38 +292,19 @@ export function MockExamScreen({
       const snap = snapshot.perQuestion[qId];
       const q = CH4_BY_ID[qId];
       if (q && snap && snap.status === 'incorrect') {
-        onAddMistakeFromExam(q, snap.answerInput, snap.feedback);
+        onAddMistakeFromExam(q, snap.answerInput, snap.feedback, session.sessionId);
       }
     }
   };
 
-  const sessionOwnerClientId =
-    activeSession && 'ownerClientId' in activeSession
-      ? (activeSession as MockExamSession & { ownerClientId?: string }).ownerClientId
-      : undefined;
-  const isForeignActiveExam = Boolean(
-    activeSession &&
-      activeSession.status === 'in_progress' &&
-      clientId &&
-      sessionOwnerClientId &&
-      sessionOwnerClientId !== clientId,
-  );
-
-  // Auto-submit on deadline expiration (only by active owner browser to avoid race conditions)
+  // Auto-submit on deadline expiration
   useEffect(() => {
-    if (
-      !activeSession ||
-      activeSession.status !== 'in_progress' ||
-      !activeManifest ||
-      isForeignActiveExam
-    ) {
-      return;
-    }
+    if (!activeSession || activeSession.status !== 'in_progress' || !activeManifest) return;
     if (nowMs >= activeSession.deadlineAt) {
       submitSessionNow(activeSession, activeManifest);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nowMs, activeSession?.sessionId, activeSession?.status, isForeignActiveExam]);
+  }, [nowMs, activeSession?.sessionId, activeSession?.status]);
 
   const handleStartExam = (manifest: ExamManifest) => {
     const existingInProgress = sessions.find((s) => s.status === 'in_progress');
@@ -195,11 +314,12 @@ export function MockExamScreen({
     }
     const durationMin = manifest.durationMinutes ?? chosenDurationMin;
     const now = Date.now();
-    const session: MockExamSession & { ownerClientId?: string } = {
+    const session: MockExamSession = {
       sessionId: `exam-${manifest.examId}-${now}`,
       examId: manifest.examId,
       examTitle: manifest.title,
       isSynthetic: manifest.source.isSynthetic,
+      accessMode,
       status: 'in_progress',
       durationMinutes: durationMin,
       startedAt: now,
@@ -211,15 +331,14 @@ export function MockExamScreen({
       scratchpads: {},
       selfCheckedRubrics: {},
       selfAssessments: {},
-      ...(clientId ? { ownerClientId: clientId } : {}),
     };
-    onSaveSession(session, { immediate: true });
+    onSaveSession(session);
     setActiveSessionId(session.sessionId);
   };
 
   if (activeSession && activeSession.status === 'in_progress' && (!activeManifest || activeQuestions.length === 0)) {
     return (
-      <div className="workspace-scroll-page">
+      <div ref={scrollRootRef} className="workspace-scroll-page">
         <div className="page-container">
           <FeedbackMessage tone="warning">
             Không tìm thấy dữ liệu đề thi cho phiên hiện tại ({activeSession.examId}). Bấm nút dưới để
@@ -263,188 +382,162 @@ export function MockExamScreen({
     const submittedHistory = sessions.filter((s) => s.status === 'submitted');
 
     return (
-      <div className="workspace-scroll-page">
+      <div ref={scrollRootRef} className="workspace-scroll-page">
         <div className="page-container">
-        <div className="page-header">
-          <div>
-            <h1>Thi thử GK2 · Chương 4</h1>
-            <p className="page-subtitle">
-              Mô phỏng phòng thi đóng (ẩn gợi ý, ẩn ngăn kiến thức, ẩn công cụ giải và không chấm
-              tức thì trong lúc làm bài).
-            </p>
-          </div>
-          <StatusIndicator tone="info" label={`${orderedManifests.length} bộ đề GK2`} dot={false} />
-        </div>
+          <PageHeader
+            eyebrow="GK2 · CHƯƠNG 4"
+            title="Thi thử GK2 · Chương 4"
+            subtitle="Mô phỏng phòng thi đóng theo đề giữa kỳ hoặc luyện thi kèm slide lý thuyết, tự động đồng bộ câu sai vào Sổ tay lỗi sai."
+            actions={<StatusIndicator tone="info" label={`${orderedManifests.length} bộ đề GK2`} dot={false} />}
+          />
 
-        <div className="roadmap-main-grid">
-          <section className="section-block" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            <div className="section-label" style={{ marginBottom: 0 }}>
-              1. Chọn bộ đề thi thử
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              {orderedManifests.map((m) => {
-                const isSelected = m.examId === selectedManifest?.examId;
-                return (
-                  <button
-                    key={m.examId}
-                    type="button"
-                    onClick={() => setSelectedExamId(m.examId)}
-                    style={{
-                      textAlign: 'left',
-                      padding: '0.75rem 0.9rem',
-                      borderRadius: 'var(--radius-md)',
-                      border: `1px solid ${isSelected ? 'var(--accent)' : 'var(--border-default)'}`,
-                      backgroundColor: isSelected ? 'var(--accent-tint)' : 'var(--bg-canvas)',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.3rem',
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <strong style={{ fontSize: 'var(--text-sm)' }}>{m.title}</strong>
-                      <StatusIndicator
-                        tone={m.source.isSynthetic ? 'warning' : 'info'}
-                        label={m.source.isSynthetic ? 'Đề tự tạo' : m.source.year ? `Năm ${m.source.year}` : 'Đề gốc'}
-                        dot={false}
-                      />
-                    </div>
-                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                      {m.orderedQuestionIds.length} câu hỏi ·{' '}
-                      {m.source.pages.length > 0 ? `Trang ${m.source.pages.join(', ')}` : 'Tổng hợp biến thể'}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {selectedManifest && (
-            <section className="section-block" style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <div className="section-label" style={{ marginBottom: 0 }}>
-                  2. Thông tin đề & Quy tắc chấm
-                </div>
-                <StatusIndicator
-                  tone={selectedManifest.source.isSynthetic ? 'warning' : 'neutral'}
-                  label={selectedManifest.source.isSynthetic ? 'Đề tự tạo (không phải đề thi thật)' : 'Đề thi / Bài tập gốc'}
-                  dot={false}
-                />
-              </div>
-
-              <h2>{selectedManifest.title}</h2>
-              {selectedManifest.source.note && (
-                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-                  {selectedManifest.source.note}
-                </p>
-              )}
-
-              <div style={{ display: 'grid', gap: '0.45rem', fontSize: 'var(--text-sm)' }}>
-                <div>
-                  <strong>Nguồn:</strong> {selectedManifest.source.exam ?? 'Tự biên soạn'}
-                  {selectedManifest.source.year ? ` · Năm ${selectedManifest.source.year}` : ''}
-                  {selectedManifest.source.pages.length > 0
-                    ? ` · Trang ${selectedManifest.source.pages.join(', ')}`
-                    : ''}
-                </div>
-                <div>
-                  <strong>Số câu:</strong> {previewQuestions.length} yêu cầu ({uniqueTypes.join(', ')})
-                </div>
-                <div>
-                  <strong>Thời lượng chính thức:</strong>{' '}
-                  {selectedManifest.durationMinutes != null
-                    ? `${selectedManifest.durationMinutes} phút`
-                    : 'Đề gốc không ghi thời lượng — bạn tự chọn thời gian bên dưới'}
-                </div>
-                <div>
-                  <strong>Quy tắc chấm:</strong> Phần trắc nghiệm / điền biểu thức / Chase / phủ tối thiểu
-                  được chấm bằng FD Engine sau khi nộp.
-                  {manualCount > 0 && (
-                    <span>
-                      {' '}
-                      Có <strong>{manualCount} câu</strong> chứa phần tự luận / lập luận cần tự đối
-                      chiếu sau khi nộp (không cộng vào điểm máy chấm).
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {selectedManifest.durationMinutes == null && (
-                <Select
-                  id="mock-duration-select"
-                  label="Chọn thời lượng thi thử"
-                  value={String(chosenDurationMin)}
-                  options={[
-                    { value: '30', label: '30 phút (luyện tốc độ)' },
-                    { value: '45', label: '45 phút (tiêu chuẩn GK2)' },
-                    { value: '60', label: '60 phút (thong thả trình bày)' },
-                  ]}
-                  onChange={(e) => setChosenDurationMin(Number(e.target.value))}
-                />
-              )}
-
-              <FeedbackMessage tone="info">
-                Trong khi thi thử: hệ thống ẩn gợi ý, ẩn lời giải, ẩn ngăn kiến thức và khóa bộ đếm
-                theo thời gian thực (tải lại trình duyệt không reset đồng hồ).
-              </FeedbackMessage>
-
-              <div>
-                <Button variant="primary" onClick={() => handleStartExam(selectedManifest)}>
-                  <Play size={15} />
-                  <span>Bắt đầu làm đề ({selectedManifest.durationMinutes ?? chosenDurationMin} phút)</span>
-                </Button>
-              </div>
-            </section>
-          )}
-        </div>
-
-        {submittedHistory.length > 0 && (
-          <section className="section-block" style={{ marginTop: '1.25rem', display: 'grid', gap: '0.7rem' }}>
-            <div className="section-label" style={{ marginBottom: 0 }}>
-              Lịch sử các lần thi thử đã nộp (snapshot độc lập)
-            </div>
-            {submittedHistory.map((s) => (
-              <div
-                key={s.sessionId}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem',
-                  flexWrap: 'wrap',
-                  padding: '0.65rem 0.8rem',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--border-default)',
-                  backgroundColor: 'var(--bg-canvas)',
-                }}
-              >
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-                    <strong style={{ fontSize: 'var(--text-sm)' }}>{s.examTitle}</strong>
-                    {s.isSynthetic && (
-                      <StatusIndicator tone="warning" label="Đề tự tạo" dot={false} />
-                    )}
+          <ExamSetupLayout
+            selectorTitle="1. Chọn bộ đề thi thử GK2"
+            selectorCountLabel={`${orderedManifests.length} bộ đề`}
+            selectorList={orderedManifests.map((m) => {
+              const isSelected = m.examId === selectedManifest?.examId;
+              return (
+                <button
+                  key={m.examId}
+                  type="button"
+                  onClick={() => setSelectedExamId(m.examId)}
+                  className={`exam-selector-item ${isSelected ? 'exam-selector-item--active' : ''}`.trim()}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <strong style={{ fontSize: 'var(--text-sm)' }}>{m.title}</strong>
+                    <StatusIndicator
+                      tone={m.source.isSynthetic ? 'warning' : 'info'}
+                      label={m.source.isSynthetic ? 'Đề tự tạo' : m.source.year ? `Năm ${m.source.year}` : 'Đề gốc'}
+                      dot={false}
+                    />
                   </div>
                   <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                    Nộp lúc {new Date(s.submittedAt ?? s.startedAt).toLocaleString('vi-VN')} · Đúng{' '}
-                    {s.snapshot?.correctCount ?? 0} · Sai {s.snapshot?.incorrectCount ?? 0} · Bỏ trống{' '}
-                    {s.snapshot?.blankCount ?? 0}
+                    {m.orderedQuestionIds.length} câu hỏi ·{' '}
+                    {m.source.pages.length > 0 ? `Trang ${m.source.pages.join(', ')}` : 'Tổng hợp biến thể'}
                   </span>
-                </div>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    setActiveSessionId(s.sessionId);
-                    setReviewQuestionId(CH4_BY_ID[s.activeQuestionId]?.id ?? null);
-                  }}
-                >
-                  Xem lại kết quả
-                </Button>
-              </div>
-            ))}
-          </section>
-        )}
+                </button>
+              );
+            })}
+            detailPanel={
+              selectedManifest ? (
+                <>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <div className="section-label" style={{ marginBottom: 0 }}>
+                      2. Thông tin đề & Quy chế thi
+                    </div>
+                    <StatusIndicator
+                      tone={selectedManifest.source.isSynthetic ? 'warning' : 'neutral'}
+                      label={selectedManifest.source.isSynthetic ? 'Đề tự tạo' : 'Đề thi / Bài tập gốc'}
+                      dot={false}
+                    />
+                  </div>
+
+                  <h2 style={{ margin: 0 }}>{selectedManifest.title}</h2>
+                  {selectedManifest.source.note && (
+                    <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', margin: 0 }}>
+                      {selectedManifest.source.note}
+                    </p>
+                  )}
+
+                  <ExamSpecsGrid
+                    items={[
+                      {
+                        label: 'Nguồn tài liệu',
+                        value: `${selectedManifest.source.exam ?? 'Tự biên soạn'}${selectedManifest.source.year ? ` · ${selectedManifest.source.year}` : ''}${selectedManifest.source.pages.length > 0 ? ` · Tr. ${selectedManifest.source.pages.join(', ')}` : ''}`,
+                      },
+                      { label: 'Số yêu cầu', value: `${previewQuestions.length} câu (${uniqueTypes.slice(0, 3).join(', ')})` },
+                      {
+                        label: 'Thời lượng chính thức',
+                        value: selectedManifest.durationMinutes != null ? `${selectedManifest.durationMinutes} phút` : `${chosenDurationMin} phút (tùy chọn)`,
+                      },
+                      {
+                        label: 'Quy tắc chấm',
+                        value: manualCount > 0 ? `FD Engine + ${manualCount} câu tự đối chiếu` : 'Chấm tự động bằng FD Engine',
+                      },
+                    ]}
+                  />
+
+                  {selectedManifest.durationMinutes == null && (
+                    <Select
+                      id="mock-duration-select"
+                      label="Chọn thời lượng thi thử"
+                      value={String(chosenDurationMin)}
+                      options={[
+                        { value: '30', label: '30 phút (luyện tốc độ)' },
+                        { value: '45', label: '45 phút (tiêu chuẩn GK2)' },
+                        { value: '60', label: '60 phút (thong thả trình bày)' },
+                      ]}
+                      onChange={(e) => setChosenDurationMin(Number(e.target.value))}
+                    />
+                  )}
+
+                  <ExamAccessModeSelector
+                    value={accessMode}
+                    onChange={setAccessMode}
+                    options={[
+                      {
+                        value: 'strict_exam',
+                        title: 'Mô phỏng thi thật (Mở đề gốc, khóa slide)',
+                        description: 'Ẩn gợi ý, khóa slide kiến thức và khóa điều hướng; vẫn mở được đề thi gốc (đồng hồ tiếp tục chạy) đến khi nộp bài.',
+                        isOpen: false,
+                      },
+                      {
+                        value: 'practice_with_source',
+                        title: 'Luyện thi có xem slide Chương 4 (Vẫn bấm giờ)',
+                        description: 'Cho phép mở slide bài giảng đã nhập trong Kho cá nhân ở tab mới khi làm bài.',
+                        isOpen: true,
+                      },
+                    ]}
+                  />
+
+                  <div>
+                    <Button variant="primary" onClick={() => handleStartExam(selectedManifest)}>
+                      <Play size={15} />
+                      <span>Bắt đầu làm đề ({selectedManifest.durationMinutes ?? chosenDurationMin} phút)</span>
+                    </Button>
+                  </div>
+                </>
+              ) : null
+            }
+            historyPanel={
+              submittedHistory.length > 0 ? (
+                <section className="section-block" style={{ display: 'grid', gap: '0.7rem' }}>
+                  <div className="section-label" style={{ marginBottom: 0 }}>
+                    Lịch sử các lần thi thử GK2 đã nộp ({submittedHistory.length})
+                  </div>
+                  <div className="exam-history-list">
+                    {submittedHistory.map((s) => (
+                      <div key={s.sessionId} className="exam-history-item">
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                            <strong style={{ fontSize: 'var(--text-sm)' }}>{s.examTitle}</strong>
+                            {s.isSynthetic && (
+                              <StatusIndicator tone="warning" label="Đề tự tạo" dot={false} />
+                            )}
+                          </div>
+                          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                            Nộp lúc {new Date(s.submittedAt ?? s.startedAt).toLocaleString('vi-VN')} · Đúng{' '}
+                            {s.snapshot?.correctCount ?? 0} · Sai {s.snapshot?.incorrectCount ?? 0} · Bỏ trống{' '}
+                            {s.snapshot?.blankCount ?? 0}
+                          </span>
+                        </div>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => {
+                            setActiveSessionId(s.sessionId);
+                            setReviewQuestionId(CH4_BY_ID[s.activeQuestionId]?.id ?? null);
+                          }}
+                        >
+                          Xem kết quả
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ) : undefined
+            }
+          />
         </div>
       </div>
     );
@@ -456,40 +549,6 @@ export function MockExamScreen({
     const answeredCount = activeQuestions.filter(
       (q) => (activeSession.answers[q.id] ?? '').trim().length > 0,
     ).length;
-
-    if (isForeignActiveExam) {
-      return (
-        <div className="workspace-scroll-page">
-          <div className="page-container" style={{ maxWidth: 680 }}>
-            <section className="section-block" style={{ display: 'grid', gap: '0.85rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <StatusIndicator tone="warning" label="Phiên thi đang mở ở trình duyệt khác" />
-                <span className="font-mono" style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
-                  Còn lại: {formatTimer(secondsLeft)}
-                </span>
-              </div>
-              <h2>{activeSession.examTitle}</h2>
-              <FeedbackMessage tone="warning">
-                Phiên thi thử này đang được làm trên một trình duyệt khác cùng máy (đã nhập{' '}
-                {answeredCount}/{activeQuestions.length} câu). Để bảo vệ đồng hồ đếm ngược và không
-                ghi đè bài làm đồng thời, trình duyệt này tạm ở chế độ chỉ xem.
-              </FeedbackMessage>
-              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-                {onClaimSession && (
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    onClick={() => void onClaimSession(activeSession.sessionId)}
-                  >
-                    Tiếp tục phiên thi trên trình duyệt này
-                  </Button>
-                )}
-              </div>
-            </section>
-          </div>
-        </div>
-      );
-    }
 
     const sessionDrafts: Record<string, QuestionDraft> = Object.fromEntries(
       activeQuestions.map((q) => {
@@ -521,7 +580,7 @@ export function MockExamScreen({
           [updated.questionId]: updated.scratchpad,
         },
       };
-      onSaveSession(nextSession, { immediate: false });
+      onSaveSession(nextSession);
     };
 
     const handleToggleFlag = (qId: string) => {
@@ -529,83 +588,41 @@ export function MockExamScreen({
       const nextFlags = exists
         ? activeSession.flaggedQuestionIds.filter((id) => id !== qId)
         : [...activeSession.flaggedQuestionIds, qId];
-      onSaveSession(
-        {
-          ...activeSession,
-          flaggedQuestionIds: nextFlags,
-        },
-        { immediate: true },
-      );
+      onSaveSession({
+        ...activeSession,
+        flaggedQuestionIds: nextFlags,
+      });
     };
 
+    const sessionAccess = activeSession.accessMode ?? 'strict_exam';
+
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, width: '100%' }}>
-        <div
-          className="mock-exam-live-bar"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '0.75rem',
-            padding: '0.65rem 1.25rem',
-            borderBottom: '1px solid var(--border-default)',
-            backgroundColor: 'var(--bg-subtle)',
-            flexWrap: 'wrap',
-            flexShrink: 0,
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
-            <StatusIndicator
-              tone={activeSession.isSynthetic ? 'warning' : 'info'}
-              label={activeSession.examTitle}
-              dot={false}
-            />
-            <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-              Đã trả lời: {answeredCount}/{activeQuestions.length} · Xem lại:{' '}
-              {activeSession.flaggedQuestionIds.length}
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <span
-              className="font-mono"
-              aria-label="Thời gian còn lại"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                padding: '0.28rem 0.6rem',
-                borderRadius: 'var(--radius-sm)',
-                border: `1px solid ${secondsLeft <= 300 ? 'var(--error-border)' : 'var(--border-default)'}`,
-                backgroundColor: secondsLeft <= 300 ? 'var(--error-bg)' : 'var(--bg-surface)',
-                color: secondsLeft <= 300 ? 'var(--error-fg)' : 'var(--text-primary)',
-                fontSize: 'var(--text-sm)',
-                fontWeight: 600,
-              }}
-            >
-              <Clock size={14} />
-              <span>{formatTimer(secondsLeft)}</span>
-            </span>
-
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setConfirmExitOpen(true)}
-            >
-              <LogOut size={14} />
-              <span>Kết thúc phiên thi</span>
-            </Button>
-
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => setConfirmSubmitOpen(true)}
-            >
-              <Send size={14} />
-              <span>Nộp bài</span>
-            </Button>
-          </div>
-        </div>
+      <div ref={scrollRootRef} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, width: '100%' }}>
+        <ExamSessionHeader
+          title={activeSession.examTitle}
+          subtitle={`Đã trả lời ${answeredCount}/${activeQuestions.length} câu · Đánh dấu xem lại: ${activeSession.flaggedQuestionIds.length}`}
+          badges={[
+            ...(activeSession.isSynthetic ? [{ label: 'Đề tự tạo', tone: 'warning' as const }] : []),
+            {
+              label: sessionAccess === 'practice_with_source' ? 'Có xem slide' : 'Mô phỏng thi thật',
+              tone: sessionAccess === 'practice_with_source' ? 'info' : 'neutral',
+            },
+          ]}
+          timerText={formatTimer(secondsLeft)}
+          timerUrgency={secondsLeft <= 60 ? 'urgent' : secondsLeft <= 300 ? 'warning' : 'normal'}
+          actions={
+            <>
+              <Button variant="secondary" size="sm" onClick={() => setConfirmExitOpen(true)}>
+                <LogOut size={14} />
+                <span>Kết thúc phiên thi</span>
+              </Button>
+              <Button variant="primary" size="sm" onClick={() => setConfirmSubmitOpen(true)}>
+                <Send size={14} />
+                <span>Nộp bài</span>
+              </Button>
+            </>
+          }
+        />
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
           <TheoryWorkspace
@@ -613,12 +630,13 @@ export function MockExamScreen({
             knowledgeArticles={[]}
             activeQuestionId={activeSession.activeQuestionId || activeQuestions[0]?.id || ''}
             onSelectQuestion={(qId) =>
-              onSaveSession({ ...activeSession, activeQuestionId: qId }, { immediate: true })
+              onSaveSession({ ...activeSession, activeQuestionId: qId })
             }
             drafts={sessionDrafts}
             onUpdateDraft={handleSessionDraftUpdate}
             onOpenFullLesson={() => {}}
             examMode
+            examAccessMode={sessionAccess}
             flaggedQuestionIds={activeSession.flaggedQuestionIds}
             onToggleFlagQuestion={handleToggleFlag}
           />
@@ -703,332 +721,443 @@ export function MockExamScreen({
     };
   })();
 
-  const activeReviewQ =
-    activeQuestions.find((q) => q.id === reviewQuestionId) ?? activeQuestions[0];
-  const activeReviewSnap = activeReviewQ ? snapshot?.perQuestion[activeReviewQ.id] : undefined;
-
   const handleToggleSnapshotSelfAssess = (
     questionId: string,
     val: 'passed' | 'needs_review',
   ) => {
-    onSaveSession(
-      {
-        ...activeSession,
-        selfAssessments: {
-          ...(activeSession.selfAssessments ?? {}),
-          [questionId]: val,
-        },
+    onSaveSession({
+      ...activeSession,
+      selfAssessments: {
+        ...(activeSession.selfAssessments ?? {}),
+        [questionId]: val,
       },
-      { immediate: true },
-    );
+    });
   };
 
   return (
-    <div className="workspace-scroll-page">
-      <div className="page-container">
-        <div className="page-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.35rem' }}>
-            <Button variant="secondary" size="sm" onClick={() => setActiveSessionId(null)}>
-              <ArrowLeft size={14} />
-              <span>Chọn đề khác</span>
-            </Button>
-            {activeSession.isSynthetic && (
-              <StatusIndicator tone="warning" label="Đề tự tạo" dot={false} />
-            )}
-          </div>
-          <h1>Kết quả thi thử · {activeSession.examTitle}</h1>
-          <p className="page-subtitle">
-            Snapshot đã khóa lúc {formatVietnameseDate(getLocalDateString(new Date(activeSession.submittedAt ?? activeSession.startedAt)))} ·
-            Thời gian làm bài: {formatDurationHuman(snapshot?.elapsedSeconds ?? 0)}.
-          </p>
-        </div>
-      </div>
+    <div ref={scrollRootRef} className="workspace-scroll-page">
+      <div className="page-container page-container--review-wide">
+        <PageHeader
+          eyebrow="BÁO CÁO KẾT QUẢ · CHƯƠNG 4 (GK2)"
+          title={activeSession.examTitle}
+          subtitle={`Nộp lúc ${formatVietnameseDate(getLocalDateString(new Date(activeSession.submittedAt ?? activeSession.startedAt)))} · Thời gian làm bài: ${formatDurationHuman(snapshot?.elapsedSeconds ?? 0)}.`}
+          actions={
+            <>
+              {activeSession.isSynthetic && (
+                <StatusIndicator tone="warning" label="Đề tự tạo" dot={false} />
+              )}
+              {activeManifest && (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => {
+                    setActiveSessionId(null);
+                    handleStartExam(activeManifest);
+                  }}
+                >
+                  <RotateCcw size={14} />
+                  <span>Làm lại đề này</span>
+                </Button>
+              )}
+              <Button variant="secondary" size="sm" onClick={() => setActiveSessionId(null)}>
+                <ArrowLeft size={14} />
+                <span>Chọn đề khác</span>
+              </Button>
+            </>
+          }
+        />
 
       {snapshot && (
-        <div style={{ display: 'grid', gap: '1.15rem' }}>
+        <div style={{ display: 'grid', gap: '0.95rem' }}>
           {/* Summary KPI strip */}
-          <section className="section-block" style={{ display: 'grid', gap: '0.85rem' }}>
+          <section className="section-block" style={{ display: 'grid', gap: '0.7rem' }}>
             <div className="section-label" style={{ marginBottom: 0 }}>
-              Tổng hợp theo trạng thái (không cộng manual review vào điểm máy chấm)
+              Tổng quan kết quả (không cộng phần tự đối chiếu vào điểm máy chấm)
             </div>
-            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
-              <StatusIndicator tone="success" label={`Đúng: ${snapshot.correctCount}`} />
-              <StatusIndicator tone="error" label={`Sai: ${snapshot.incorrectCount}`} />
-              <StatusIndicator tone="warning" label={`Đúng một phần: ${snapshot.partialCount}`} />
-              <StatusIndicator tone="warning" label={`Cần tự đối chiếu: ${snapshot.manualReviewCount}`} />
-              <StatusIndicator tone="neutral" label={`Bỏ trống: ${snapshot.blankCount}`} />
-              {snapshot.invalidInputCount > 0 && (
+            <ExamResultSummaryStrip
+              items={[
+                { label: 'Đúng hoàn toàn', value: snapshot.correctCount, tone: 'success' },
+                { label: 'Làm sai', value: snapshot.incorrectCount, tone: 'error' },
+                { label: 'Đúng một phần', value: snapshot.partialCount, tone: 'warning' },
+                { label: 'Cần tự đối chiếu', value: snapshot.manualReviewCount, tone: 'warning' },
+                { label: 'Bỏ trống', value: snapshot.blankCount },
+              ]}
+            />
+            {snapshot.invalidInputCount > 0 && (
+              <div>
                 <StatusIndicator tone="warning" label={`Lỗi cú pháp: ${snapshot.invalidInputCount}`} />
-              )}
-            </div>
+              </div>
+            )}
 
             {officialDisplay && officialDisplay.recordedOfficialMaxPoints != null && (
-              <div style={{ display: 'grid', gap: '0.35rem', fontSize: 'var(--text-sm)' }}>
+              <div style={{ display: 'grid', gap: '0.25rem', fontSize: 'var(--text-sm)' }}>
                 <div>
-                  <strong>Tổng điểm xác nhận được (máy chấm các nhóm đủ căn cứ):</strong>{' '}
-                  <span className="font-mono" style={{ fontWeight: 700, color: 'var(--accent)' }}>
+                  <strong>Tổng điểm xác nhận được:</strong>{' '}
+                  <span className="font-mono" style={{ fontWeight: 700, color: 'var(--accent-text)' }}>
                     {officialDisplay.determinedEarnedPoints ?? 0} điểm
                   </span>
                   {officialDisplay.determinedMaxPoints != null &&
                     officialDisplay.determinedMaxPoints > 0 && (
                       <span style={{ color: 'var(--text-secondary)' }}>
                         {' '}
-                        (trên {officialDisplay.determinedMaxPoints} điểm đã xác định)
+                        (trên {officialDisplay.determinedMaxPoints} điểm xác định · đề gốc {officialDisplay.recordedOfficialMaxPoints}đ)
                       </span>
                     )}
                 </div>
-                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                  Tổng điểm có ghi trên đề gốc: {officialDisplay.recordedOfficialMaxPoints} điểm · Phần
-                  điểm còn lại:{' '}
-                  <strong>
-                    {officialDisplay.undeterminedNote ? 'chưa xác định' : 'đã xác định đầy đủ'}
-                  </strong>
-                </div>
                 {officialDisplay.isMigratedPolicyView && (
                   <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                    Đáp án snapshot cũ được giữ nguyên; phần điểm hiển thị theo chính sách Phase{' '}
-                    {OFFICIAL_SCORING_POLICY_VERSION}.
+                    Đáp án snapshot cũ được giữ nguyên; hiển thị theo chính sách Phase {OFFICIAL_SCORING_POLICY_VERSION}.
                   </div>
                 )}
               </div>
             )}
 
-            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-              <strong>Tỷ lệ khớp tự động (tham khảo, không phải điểm thi chính thức):</strong>{' '}
-              <span className="font-mono">
-                {snapshot.correctCount}/{snapshot.autoGradableTotal}
-              </span>{' '}
-              câu tự động đạt toàn phần.
-            </div>
+            {(() => {
+              const groupSummary = officialDisplay
+                ? summarizeOfficialGroupScores(officialDisplay.groupScores)
+                : null;
+              const allUnprinted = Boolean(groupSummary?.allUnprinted);
 
-            {officialDisplay?.undeterminedNote && (
-              <FeedbackMessage tone="info">{officialDisplay.undeterminedNote}</FeedbackMessage>
-            )}
-
-            {officialDisplay && officialDisplay.groupScores.length > 0 && (
-              <div style={{ display: 'grid', gap: '0.35rem', paddingTop: '0.45rem', borderTop: '1px solid var(--border-default)' }}>
-                <div className="section-label" style={{ marginBottom: 0 }}>
-                  Đối chiếu thang điểm đề gốc
-                </div>
-                {officialDisplay.groupScores.map((g) => (
-                  <div
-                    key={g.parentId}
-                    style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', fontSize: 'var(--text-xs)', flexWrap: 'wrap' }}
-                  >
-                    <strong>{g.questionNumber}</strong>
-                    <span style={{ color: 'var(--text-secondary)' }}>{g.statusLabel}</span>
+              return (
+                <>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                    <strong>Tỷ lệ khớp tự động:</strong>{' '}
+                    <span className="font-mono">
+                      {snapshot.correctCount}/{snapshot.autoGradableTotal}
+                    </span>{' '}
+                    câu tự động đạt toàn phần
+                    {allUnprinted
+                      ? ' · Đề gốc không quy định điểm thành phần cho các câu (không tự quy đổi điểm thi).'
+                      : ''}
                   </div>
-                ))}
-              </div>
-            )}
+
+                  {!allUnprinted && officialDisplay?.undeterminedNote && (
+                    <FeedbackMessage tone="info">{officialDisplay.undeterminedNote}</FeedbackMessage>
+                  )}
+
+                  {groupSummary && !allUnprinted && groupSummary.totalCount > 0 && (
+                    <details key={`rubric-${activeSession.sessionId}`} className="exam-detail-disclosure">
+                      <summary>
+                        Xem đối chiếu thang điểm đề gốc ({groupSummary.recordedGroups.length} nhóm có điểm · {groupSummary.unprintedGroups.length} nhóm chưa ghi điểm)
+                      </summary>
+                      <div style={{ display: 'grid', gap: '0.3rem', marginTop: '0.45rem' }}>
+                        {groupSummary.recordedGroups.map((g) => (
+                          <div
+                            key={g.parentId}
+                            style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}
+                          >
+                            <strong>{g.questionNumber}</strong>
+                            <span style={{ color: 'var(--text-secondary)' }}>{g.statusLabel}</span>
+                          </div>
+                        ))}
+                        {groupSummary.unprintedGroups.map((g) => (
+                          <div
+                            key={g.parentId}
+                            style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}
+                          >
+                            <strong>{g.questionNumber}</strong>
+                            <span style={{ color: 'var(--text-secondary)' }}>{g.statusLabel}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                </>
+              );
+            })()}
           </section>
 
-          {/* Breakdown by question type */}
-          <section className="section-block" style={{ display: 'grid', gap: '0.6rem' }}>
-            <div className="section-label" style={{ marginBottom: 0 }}>
-              Kết quả theo từng dạng bài
-            </div>
-            <div className="data-table-wrap">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Dạng bài</th>
-                    <th>Tổng</th>
-                    <th>Đúng</th>
-                    <th>Sai</th>
-                    <th>Một phần / Tự đối chiếu</th>
-                    <th>Bỏ trống</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.entries(snapshot.byType).map(([type, stats]) => (
-                    <tr key={type}>
-                      <td>{CH4_TYPE_LABELS[type as Chapter4Question['type']] ?? type}</td>
-                      <td className="font-mono">{stats.total}</td>
-                      <td className="font-mono">{stats.correct}</td>
-                      <td className="font-mono">{stats.incorrect}</td>
-                      <td className="font-mono">{stats.partial + stats.manual}</td>
-                      <td className="font-mono">{stats.blank}</td>
-                    </tr>
+          {/* Compact breakdown by question type with collapsed detailed table */}
+          {(() => {
+            const topicItems = buildGk2TopicBreakdownItems(snapshot.byType, CH4_TYPE_LABELS);
+            return (
+              <section className="section-block" style={{ display: 'grid', gap: '0.55rem' }}>
+                <div className="section-label" style={{ marginBottom: 0 }}>
+                  Phân tích theo dạng bài ({topicItems.length} dạng)
+                </div>
+                <div className="exam-compact-breakdown">
+                  {topicItems.map((item) => (
+                    <StatusIndicator
+                      key={item.type}
+                      tone={item.tone}
+                      label={item.compactLabel}
+                      dot={false}
+                    />
                   ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+                </div>
+                {topicItems.length > 0 && (
+                  <details key={`topic-table-${activeSession.sessionId}`} className="exam-detail-disclosure">
+                    <summary>Xem phân tích chi tiết</summary>
+                    <div className="data-table-wrap">
+                      <table className="data-table">
+                        <thead>
+                          <tr>
+                            <th>Dạng bài</th>
+                            <th>Tổng</th>
+                            <th>Đúng</th>
+                            <th>Sai</th>
+                            <th>Đúng một phần</th>
+                            <th>Tự đối chiếu</th>
+                            <th>Bỏ trống</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {topicItems.map((item) => (
+                            <tr key={item.type}>
+                              <td>{item.label}</td>
+                              <td className="font-mono">{item.total}</td>
+                              <td className="font-mono">{item.correct}</td>
+                              <td className="font-mono">{item.incorrect}</td>
+                              <td className="font-mono">{item.partial}</td>
+                              <td className="font-mono">{item.manual}</td>
+                              <td className="font-mono">{item.blank}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                )}
+              </section>
+            );
+          })()}
 
           {/* Per-question review */}
-          <div className="roadmap-main-grid">
-            <section className="section-block" style={{ display: 'grid', gap: '0.5rem' }}>
-              <div className="section-label" style={{ marginBottom: 0 }}>
-                Danh sách câu trong bài nộp
-              </div>
-              {activeQuestions.map((q, idx) => {
-                const snap = snapshot.perQuestion[q.id];
-                const isSel = activeReviewQ?.id === q.id;
-                const statusLabel =
-                  snap?.status === 'correct'
-                    ? 'Đúng'
-                    : snap?.status === 'incorrect'
-                      ? 'Sai'
-                      : snap?.status === 'partial'
-                        ? 'Đúng một phần'
-                        : snap?.status === 'manual_review'
-                          ? 'Cần tự đối chiếu'
-                          : snap?.status === 'invalid_input'
-                            ? 'Lỗi cú pháp'
-                            : 'Bỏ trống';
-                const tone =
-                  snap?.status === 'correct'
-                    ? 'success'
-                    : snap?.status === 'incorrect'
-                      ? 'error'
-                      : snap?.status === 'unanswered'
-                        ? 'neutral'
-                        : 'warning';
-                return (
-                  <button
-                    key={q.id}
-                    type="button"
-                    onClick={() => setReviewQuestionId(q.id)}
-                    style={{
-                      textAlign: 'left',
-                      padding: '0.65rem 0.75rem',
-                      borderRadius: 'var(--radius-md)',
-                      border: `1px solid ${isSel ? 'var(--accent)' : 'var(--border-default)'}`,
-                      backgroundColor: isSel ? 'var(--accent-tint)' : 'var(--bg-canvas)',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: '0.5rem',
-                    }}
-                  >
-                    <span style={{ fontSize: 'var(--text-sm)', fontWeight: 500 }}>
-                      Câu {idx + 1}: {q.title}
-                    </span>
-                    <StatusIndicator tone={tone} label={statusLabel} dot={false} />
-                  </button>
-                );
-              })}
-            </section>
+          {(() => {
+            const filterCounts = activeQuestions.reduce(
+              (acc, q) => {
+                const st = snapshot.perQuestion[q.id]?.status;
+                if (!st) return acc;
+                acc.all += 1;
+                if (st === 'correct') acc.correct += 1;
+                if (st === 'incorrect' || st === 'invalid_input') acc.incorrect += 1;
+                if (st === 'partial') acc.partial += 1;
+                if (st === 'manual_review') acc.manual += 1;
+                if (st === 'unanswered') acc.blank += 1;
+                return acc;
+              },
+              { all: 0, correct: 0, incorrect: 0, partial: 0, manual: 0, blank: 0 },
+            );
 
-            {activeReviewQ && activeReviewSnap && (
-              <section className="section-block" style={{ display: 'grid', gap: '0.85rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <SourceLabel source={activeReviewQ.source} />
-                  <StatusIndicator tone="info" label={CH4_TYPE_LABELS[activeReviewQ.type]} dot={false} />
-                </div>
+            const filteredReviewQuestions = activeQuestions.filter((q) => {
+              const st = snapshot.perQuestion[q.id]?.status;
+              if (!st) return false;
+              if (reviewFilter === 'correct') return st === 'correct';
+              if (reviewFilter === 'incorrect') return st === 'incorrect' || st === 'invalid_input';
+              if (reviewFilter === 'partial') return st === 'partial';
+              if (reviewFilter === 'manual') return st === 'manual_review';
+              if (reviewFilter === 'blank') return st === 'unanswered';
+              return true;
+            });
 
-                <h3>{activeReviewQ.title}</h3>
-                <MathText text={activeReviewQ.prompt} />
+            const navItems = filteredReviewQuestions.map((q) => {
+              const idx = activeQuestions.findIndex((item) => item.id === q.id);
+              const st = snapshot.perQuestion[q.id]?.status;
+              let tileStatus: ReviewTileStatus = 'incorrect';
+              if (st === 'correct') tileStatus = 'correct';
+              else if (st === 'partial') tileStatus = 'partial';
+              else if (st === 'manual_review') tileStatus = 'manual';
+              else if (st === 'unanswered') tileStatus = 'blank';
+              return {
+                id: q.id,
+                indexLabel: `Câu ${idx + 1}`,
+                title: q.title,
+                status: tileStatus,
+                flagged: activeSession.flaggedQuestionIds.includes(q.id),
+              };
+            });
 
-                <div
-                  style={{
-                    padding: '0.7rem 0.85rem',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--border-default)',
-                    backgroundColor: 'var(--bg-canvas)',
-                  }}
-                >
-                  <div className="section-label" style={{ marginBottom: 4 }}>
-                    Bài làm đã nộp (Snapshot cố định)
-                  </div>
-                  <div className="font-mono" style={{ fontSize: 'var(--text-sm)', whiteSpace: 'pre-wrap' }}>
-                    {activeReviewSnap.answerInput.trim() || '(Bỏ trống)'}
-                  </div>
-                </div>
-
-                <FeedbackMessage
-                  tone={
-                    activeReviewSnap.status === 'correct'
+            return (
+              <QuestionReviewWorkspace
+                title="Điều hướng câu hỏi trong bài nộp"
+                items={navItems}
+                activeId={reviewQuestionId}
+                onSelect={(qid) => setReviewQuestionId(qid)}
+                filter={reviewFilter}
+                filters={[
+                  { id: 'all', label: 'Tất cả', count: filterCounts.all },
+                  { id: 'incorrect', label: 'Làm sai', count: filterCounts.incorrect },
+                  { id: 'correct', label: 'Đúng', count: filterCounts.correct },
+                  { id: 'partial', label: 'Một phần', count: filterCounts.partial },
+                  { id: 'manual', label: 'Tự đối chiếu', count: filterCounts.manual },
+                  { id: 'blank', label: 'Bỏ trống', count: filterCounts.blank },
+                ]}
+                onFilterChange={(id) => setReviewFilter(id as typeof reviewFilter)}
+                renderActiveQuestion={(qid) => {
+                  const targetQ = activeQuestions.find((item) => item.id === qid) ?? filteredReviewQuestions[0];
+                  const targetSnap = targetQ ? snapshot.perQuestion[targetQ.id] : undefined;
+                  if (!targetQ || !targetSnap) return null;
+                  const targetIdx = activeQuestions.findIndex((item) => item.id === targetQ.id) + 1;
+                  const targetExpected = formatGk2OfficialAnswer(targetQ);
+                  const targetBadgeLabel =
+                    targetSnap.status === 'correct'
+                      ? 'Đúng'
+                      : targetSnap.status === 'incorrect'
+                        ? 'Sai'
+                        : targetSnap.status === 'partial'
+                          ? 'Đúng một phần'
+                          : targetSnap.status === 'manual_review'
+                            ? 'Cần tự đối chiếu'
+                            : targetSnap.status === 'invalid_input'
+                              ? 'Lỗi cú pháp'
+                              : 'Bỏ trống';
+                  const targetBadgeTone =
+                    targetSnap.status === 'correct'
                       ? 'success'
-                      : activeReviewSnap.status === 'incorrect'
+                      : targetSnap.status === 'incorrect'
                         ? 'error'
-                        : 'warning'
-                  }
-                >
-                  {activeReviewSnap.feedback}
-                </FeedbackMessage>
-
-                {(activeReviewSnap.status === 'incorrect' || activeReviewSnap.status === 'partial') && (
-                  <div>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      disabled={Boolean(addedMistakeIds[activeReviewQ.id])}
-                      onClick={() => {
-                        onAddMistakeFromExam(
-                          activeReviewQ,
-                          activeReviewSnap.answerInput,
-                          activeReviewSnap.feedback,
-                        );
-                        setAddedMistakeIds((prev) => ({ ...prev, [activeReviewQ.id]: true }));
-                      }}
-                    >
-                      {addedMistakeIds[activeReviewQ.id] ? (
-                        <CheckCircle2 size={14} />
-                      ) : (
-                        <Plus size={14} />
-                      )}
-                      <span>
-                        {addedMistakeIds[activeReviewQ.id]
-                          ? 'Đã lưu vào Sổ tay lỗi sai'
-                          : 'Thêm vào Sổ tay lỗi sai'}
-                      </span>
-                    </Button>
-                  </div>
-                )}
-
-                {activeReviewQ.rubric && activeReviewQ.rubric.length > 0 && (
-                  <div style={{ display: 'grid', gap: '0.4rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border-default)' }}>
-                    <div className="section-label" style={{ marginBottom: 0 }}>
-                      Rubric tự đối chiếu & tự đánh giá
-                    </div>
-                    <ul className="library-bullet-list" style={{ fontSize: 'var(--text-sm)' }}>
-                      {activeReviewQ.rubric.map((r) => (
-                        <li key={r.id}>
-                          <MathText text={r.description} />
-                        </li>
-                      ))}
-                    </ul>
-                    <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: 4 }}>
-                      <Button
-                        variant={
-                          activeSession.selfAssessments?.[activeReviewQ.id] === 'passed'
-                            ? 'primary'
-                            : 'secondary'
-                        }
-                        size="sm"
-                        onClick={() => handleToggleSnapshotSelfAssess(activeReviewQ.id, 'passed')}
-                      >
-                        Tự đối chiếu: Đạt
-                      </Button>
-                      <Button
-                        variant={
-                          activeSession.selfAssessments?.[activeReviewQ.id] === 'needs_review'
-                            ? 'primary'
-                            : 'secondary'
-                        }
-                        size="sm"
-                        onClick={() =>
-                          handleToggleSnapshotSelfAssess(activeReviewQ.id, 'needs_review')
-                        }
-                      >
-                        <AlertTriangle size={13} />
-                        <span>Cần ôn lại</span>
-                      </Button>
-                    </div>
-                  </div>
-                )}
-
-                <div style={{ paddingTop: '0.6rem', borderTop: '1px solid var(--border-default)' }}>
-                  <div className="section-label">Lời giải chi tiết</div>
-                  <MathText text={activeReviewQ.hints.solution} />
-                </div>
-              </section>
-            )}
-          </div>
+                        : targetSnap.status === 'unanswered'
+                          ? 'neutral'
+                          : 'warning';
+                  const targetUserTone =
+                    targetSnap.status === 'correct'
+                      ? 'correct'
+                      : targetSnap.status === 'incorrect' || targetSnap.status === 'invalid_input'
+                        ? 'incorrect'
+                        : targetSnap.status === 'unanswered'
+                          ? 'blank'
+                          : 'neutral';
+                  return (
+                    <AnswerReviewCard
+                    key={targetQ.id}
+                    questionLabel={`Câu ${targetIdx}`}
+                    title={targetQ.title}
+                    statusBadge={{ label: targetBadgeLabel, tone: targetBadgeTone }}
+                    sourceSlot={
+                      <>
+                        <SourceLabel source={targetQ.source} />
+                        <StatusIndicator
+                          tone="info"
+                          label={CH4_TYPE_LABELS[targetQ.type]}
+                          dot={false}
+                        />
+                      </>
+                    }
+                    actionsSlot={
+                      <>
+                        {(targetSnap.status === 'incorrect' || targetSnap.status === 'partial') && (
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            disabled={Boolean(addedMistakeIds[targetQ.id])}
+                            onClick={() => {
+                              onAddMistakeFromExam(
+                                targetQ,
+                                targetSnap.answerInput,
+                                targetSnap.feedback,
+                                activeSession.sessionId,
+                              );
+                              setAddedMistakeIds((prev) => ({ ...prev, [targetQ.id]: true }));
+                            }}
+                          >
+                            {addedMistakeIds[targetQ.id] ? (
+                              <CheckCircle2 size={14} />
+                            ) : (
+                              <Plus size={14} />
+                            )}
+                            <span>
+                              {addedMistakeIds[targetQ.id]
+                                ? 'Đã lưu vào Sổ tay lỗi sai'
+                                : 'Thêm vào Sổ tay lỗi sai'}
+                            </span>
+                          </Button>
+                        )}
+                        {onRetryQuestion &&
+                          (targetSnap.status === 'incorrect' ||
+                            targetSnap.status === 'partial' ||
+                            targetSnap.status === 'unanswered') && (
+                            <ExamRetryWrongButton onClick={() => onRetryQuestion(targetQ.id)} />
+                          )}
+                      </>
+                    }
+                    promptSlot={<MathText text={targetQ.prompt} />}
+                    userAnswerLabel="Bài làm đã nộp (Snapshot cố định)"
+                    userAnswerTone={targetUserTone}
+                    userAnswerSlot={
+                      <div className="font-mono" style={{ whiteSpace: 'pre-wrap' }}>
+                        {targetSnap.answerInput.trim() || '(Bỏ trống)'}
+                      </div>
+                    }
+                    officialAnswerLabel="Phản hồi kiểm định & Kết quả chuẩn"
+                    officialAnswerSlot={
+                      <div style={{ display: 'grid', gap: '0.55rem' }}>
+                        <FeedbackMessage
+                          tone={
+                            targetSnap.status === 'correct'
+                              ? 'success'
+                              : targetSnap.status === 'incorrect'
+                                ? 'error'
+                                : 'warning'
+                          }
+                        >
+                          <MathText text={targetSnap.feedback} />
+                        </FeedbackMessage>
+                        {targetExpected && (
+                          <div style={{ fontSize: 'var(--text-sm)' }}>
+                            <strong>Đáp án chuẩn:</strong> <MathText text={targetExpected} inline />
+                          </div>
+                        )}
+                      </div>
+                    }
+                    extraSlot={
+                      <div style={{ display: 'grid', gap: '0.75rem' }}>
+                        <OriginalSourcePanel
+                          key={targetQ.id}
+                          source={targetQ.source}
+                          discrepancyNote={targetQ.discrepancyNote}
+                          mode="mock_exam_review"
+                        />
+                        {targetQ.rubric && targetQ.rubric.length > 0 && (
+                          <div style={{ display: 'grid', gap: '0.4rem', paddingTop: '0.45rem', borderTop: '1px solid var(--border-default)' }}>
+                            <div className="section-label" style={{ marginBottom: 0 }}>
+                              Rubric tự đối chiếu &amp; tự đánh giá
+                            </div>
+                            <ul className="library-bullet-list" style={{ fontSize: 'var(--text-sm)' }}>
+                              {targetQ.rubric.map((r) => (
+                                <li key={r.id}>
+                                  <MathText text={r.description} />
+                                </li>
+                              ))}
+                            </ul>
+                            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: 4 }}>
+                              <Button
+                                variant={
+                                  activeSession.selfAssessments?.[targetQ.id] === 'passed'
+                                    ? 'primary'
+                                    : 'secondary'
+                                }
+                                size="sm"
+                                onClick={() => handleToggleSnapshotSelfAssess(targetQ.id, 'passed')}
+                              >
+                                Tự đối chiếu: Đạt
+                              </Button>
+                              <Button
+                                variant={
+                                  activeSession.selfAssessments?.[targetQ.id] === 'needs_review'
+                                    ? 'primary'
+                                    : 'secondary'
+                                }
+                                size="sm"
+                                onClick={() =>
+                                  handleToggleSnapshotSelfAssess(targetQ.id, 'needs_review')
+                                }
+                              >
+                                <AlertTriangle size={13} />
+                                <span>Cần ôn lại</span>
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    }
+                    explanationLabel="Lời giải chi tiết"
+                    explanationSlot={<MathText text={targetQ.hints.solution} />}
+                  />
+                  );
+                }}
+              />
+            );
+          })()}
         </div>
       )}
       </div>

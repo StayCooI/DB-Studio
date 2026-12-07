@@ -1,5 +1,5 @@
 # Raw study materials & extracted intermediates (never commit or ship)
-materials/
+materials
 _extracted/
 
 # OS metadata
@@ -8,6 +8,7 @@ Thumbs.db
 
 # Node / Frontend / Backend builds
 node_modules/
+.playwright-cli/
 dist/
 build/
 .vite/
@@ -27,6 +28,19 @@ secrets/
 __pycache__/
 *.pyc
 
+# Local MySQL isolated sandbox instance & runtime secrets (never commit)
+.local-mysql/
+.mysql-sandbox/
+dist-server/
+.release-output/
+*.secret
+
 # Logs
 *.log
 npm-debug.log*
+
+# Editor, root review archives, legacy Monaco copy & runtime logs
+.vscode/
+/*.zip
+public/monaco/
+logs/
