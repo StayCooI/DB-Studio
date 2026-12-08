@@ -69,6 +69,10 @@ try {
         }
         'Guard' {
             $statusPath = $env:DBSTUDIO_WIN_GUARD_STATUS
+            $statusOwnedByParent = ($env:DBSTUDIO_WIN_GUARD_STATUS_OWNED -eq '1')
+            $statusState = @{ initialized = $statusOwnedByParent }
+            $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+            $rwDeleteShare = [IO.FileShare]([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)
             $phases = New-Object System.Collections.Generic.List[string]
             $writeStatus = {
                 param([string]$Phase)
@@ -77,12 +81,43 @@ try {
                     if ($phases.Count -lt 16) { [void]$phases.Add($Phase) }
                     $trail = ($phases -join '>')
                     if ($trail.Length -gt 240) { $trail = $trail.Substring($trail.Length - 240) }
-                    if ([IO.File]::Exists($statusPath)) {
+                    $exists = [IO.File]::Exists($statusPath)
+                    if ($exists) {
                         if (([IO.File]::GetAttributes($statusPath) -band [IO.FileAttributes]::ReparsePoint) -ne 0) { return }
+                    } elseif ($statusState.initialized) {
+                        # Never recreate a diagnostic status file after parent ownership/cleanup removed it.
+                        return
                     }
-                    [IO.File]::WriteAllText($statusPath, $trail, (New-Object System.Text.UTF8Encoding($false)))
+                    $mode = if ($statusState.initialized) { [IO.FileMode]::Open } else { [IO.FileMode]::OpenOrCreate }
+                    $bytes = $utf8NoBom.GetBytes($trail)
+                    $sfs = [IO.FileStream]::new($statusPath, $mode, [IO.FileAccess]::Write, $rwDeleteShare)
+                    try {
+                        $sfs.Write($bytes, 0, $bytes.Length)
+                        $sfs.SetLength($bytes.Length)
+                        $sfs.Flush()
+                        $statusState.initialized = $true
+                    } finally {
+                        $sfs.Dispose()
+                    }
                 } catch {
                     [void]$_.Exception.Message
+                }
+            }
+            $writeMarker = {
+                param([string]$MarkerPath)
+                if ([string]::IsNullOrWhiteSpace($MarkerPath)) { return }
+                if ([IO.File]::Exists($MarkerPath)) {
+                    if (([IO.File]::GetAttributes($MarkerPath) -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+                        throw 'Reparse point in DB Studio guard marker.'
+                    }
+                }
+                $bytes = [Text.Encoding]::ASCII.GetBytes('1')
+                $mfs = [IO.FileStream]::new($MarkerPath, [IO.FileMode]::Create, [IO.FileAccess]::Write, $rwDeleteShare)
+                try {
+                    $mfs.Write($bytes, 0, $bytes.Length)
+                    $mfs.Flush()
+                } finally {
+                    $mfs.Dispose()
                 }
             }
             & $writeStatus 'started'
@@ -104,7 +139,7 @@ try {
                     & $writeStatus 'wait_timeout'
                     throw 'Timed out waiting for DB Studio instance lock.'
                 }
-                [IO.File]::WriteAllText($env:DBSTUDIO_WIN_READY, '1')
+                & $writeMarker $env:DBSTUDIO_WIN_READY
                 & $writeStatus 'ready_written'
                 [void][Console]::OpenStandardInput().ReadByte()
             } catch {
@@ -117,11 +152,15 @@ try {
                 throw $origErr
             } finally {
                 if ($locked) { & $writeStatus 'releasing' }
-                if ($locked -and $null -ne $mutex) { $mutex.ReleaseMutex() }
-                if ($null -ne $mutex) { $mutex.Dispose() }
+                if ($locked -and $null -ne $mutex) {
+                    try { $mutex.ReleaseMutex() } finally { $mutex.Dispose() }
+                } elseif ($null -ne $mutex) {
+                    $mutex.Dispose()
+                }
                 if ($locked) {
-                    [IO.File]::WriteAllText($env:DBSTUDIO_WIN_RELEASED, '1')
+                    # Flush final status strictly BEFORE signaling completion via DBSTUDIO_WIN_RELEASED.
                     & $writeStatus 'released'
+                    & $writeMarker $env:DBSTUDIO_WIN_RELEASED
                 }
             }
         }

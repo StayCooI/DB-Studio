@@ -113,8 +113,12 @@ my $write_status = sub {
   return if !defined($status_path) || $status_path eq '';
   push @phases, $p if scalar(@phases) < 16;
   my $trail = join('>', @phases);
-  if (sysopen(my $sf, $status_path, O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW, 0600)) {
-    print {$sf} $trail;
+  if (length($trail) > 240) {
+    $trail = substr($trail, length($trail) - 240);
+  }
+  # Parent pre-creates $status_path exclusively; omit O_CREAT so a deleted status file can never be recreated.
+  if (sysopen(my $sf, $status_path, O_WRONLY | O_TRUNC | O_NOFOLLOW)) {
+    syswrite($sf, $trail);
     close($sf);
   }
 };
@@ -130,13 +134,18 @@ my $cleanup = sub {
   $write_status->('releasing');
   flock($fh, LOCK_UN);
   close($fh);
+  # Flush final status strictly BEFORE signaling completion via $released_path.
+  $write_status->('released');
   if (sysopen(my $rel, $released_path, O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW, 0600)) {
-    print {$rel} "1\\n";
+    syswrite($rel, "1\\n");
     close($rel);
   }
-  $write_status->('released');
 };
-my $sig_handler = POSIX::SigAction->new(sub { $cleanup->(); exit(0); });
+my $sig_handler = POSIX::SigAction->new(sub {
+  return if $closing;
+  $cleanup->();
+  exit(0);
+});
 sigaction(SIGTERM, $sig_handler);
 sigaction(SIGINT,  $sig_handler);
 sigaction(SIGHUP,  $sig_handler);
@@ -520,14 +529,18 @@ export function runWithKernelGuardLock<T>(opts: KernelGuardRunOptions, fn: () =>
   let statusCreated = false;
   let stderrCreated = false;
 
+  const cleanupOpts: GuardMarkerRemoveOptions = windows
+    ? { windows, sleepFn, maxAttempts: 20, retryDelayMs: 25 }
+    : { windows, sleepFn };
+
   const cleanupAll = (): GuardCleanupSummary => ({
-    readyRemoved: removeGuardMarkerSafe(readyPath, { windows, sleepFn }).removed,
-    releasedRemoved: removeGuardMarkerSafe(releasedPath, { windows, sleepFn }).removed,
+    readyRemoved: removeGuardMarkerSafe(readyPath, cleanupOpts).removed,
+    releasedRemoved: removeGuardMarkerSafe(releasedPath, cleanupOpts).removed,
     statusRemoved: statusCreated
-      ? removeGuardMarkerSafe(statusPath, { windows, sleepFn }).removed
+      ? removeGuardMarkerSafe(statusPath, cleanupOpts).removed
       : true,
     stderrRemoved: stderrCreated
-      ? removeGuardMarkerSafe(stderrPath, { windows, sleepFn }).removed
+      ? removeGuardMarkerSafe(stderrPath, cleanupOpts).removed
       : true,
   });
 
@@ -582,6 +595,7 @@ export function runWithKernelGuardLock<T>(opts: KernelGuardRunOptions, fn: () =>
             DBSTUDIO_WIN_READY: readyPath,
             DBSTUDIO_WIN_RELEASED: releasedPath,
             DBSTUDIO_WIN_GUARD_STATUS: statusPath,
+            DBSTUDIO_WIN_GUARD_STATUS_OWNED: '1',
           },
         })
       : spawnFn(PERL_BIN, ['-e', PERL_GUARD_FLOCK_SCRIPT, guardPath, readyPath, releasedPath, statusPath], {
@@ -644,6 +658,13 @@ export function runWithKernelGuardLock<T>(opts: KernelGuardRunOptions, fn: () =>
       }
     }
     const releasedMarkerSeen = fs.existsSync(releasedPath);
+    if (releasedMarkerSeen && windows && child.exitCode === null && !isPidDeadFn(child.pid)) {
+      // Bounded synchronous poll (no event-loop callback wait) so powershell.exe releases inherited stderr handle before cleanupAll().
+      const exitWaitEnd = nowFn() + Math.min(releaseTimeoutMs, 500);
+      while (child.exitCode === null && !isPidDeadFn(child.pid) && nowFn() < exitWaitEnd) {
+        sleepFn(5);
+      }
+    }
     if (!releasedMarkerSeen && child.exitCode === null && !isPidDeadFn(child.pid)) {
       try {
         child.kill('SIGKILL');
@@ -652,7 +673,7 @@ export function runWithKernelGuardLock<T>(opts: KernelGuardRunOptions, fn: () =>
         // ignore
       }
       if (windows) {
-        const killWaitEnd = nowFn() + 250;
+        const killWaitEnd = nowFn() + 500;
         while (child.exitCode === null && !isPidDeadFn(child.pid) && nowFn() < killWaitEnd) {
           sleepFn(5);
         }

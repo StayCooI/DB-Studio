@@ -6,6 +6,7 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import mysql from 'mysql2/promise';
 import { makeBootstrap, windowsBootstrapSql, windowsMysqlFlags } from '../scripts/mysql-bootstrap.mjs';
 import { ProfileLock } from '../scripts/profile-lock.mjs';
@@ -2229,4 +2230,491 @@ test('Round 10 [PRODUCTION]: Windows offline helper/guard/service timeouts are b
   const invalid = getProcessIdentity(-1);
   assert.equal(invalid.alive, false);
   assert.equal(invalid.definitelyDead, true);
+});
+
+test('Hotfix H4-qual [STATIC + PROTOCOL]: Windows and Perl guard helpers release lock -> write released status -> signal completion last, and never recreate deleted status files', async () => {
+  const ps1 = await fs.readFile(path.join(projectRoot, 'scripts', 'windows-platform.ps1'), 'utf8');
+  const ts = await fs.readFile(path.join(projectRoot, 'server', 'src', 'sandbox', 'instanceLock.ts'), 'utf8');
+
+  // Windows Guard strict release ordering inside finally: ReleaseMutex -> writeStatus 'released' -> writeMarker DBSTUDIO_WIN_RELEASED
+  const psGuardStart = ps1.indexOf("'Guard' {");
+  const psGuardEnd = ps1.indexOf("'Launch' {", psGuardStart);
+  assert.ok(psGuardStart !== -1 && psGuardEnd > psGuardStart, 'Could not locate Guard block in windows-platform.ps1');
+  const psGuard = ps1.slice(psGuardStart, psGuardEnd);
+  const psFinally = psGuard.slice(psGuard.indexOf('} finally {'));
+  const psReleaseMutexIdx = psFinally.indexOf('$mutex.ReleaseMutex()');
+  const psStatusReleasedIdx = psFinally.indexOf("& $writeStatus 'released'");
+  const psMarkerReleasedIdx = psFinally.indexOf('& $writeMarker $env:DBSTUDIO_WIN_RELEASED');
+  assert.ok(psReleaseMutexIdx !== -1 && psStatusReleasedIdx !== -1 && psMarkerReleasedIdx !== -1);
+  assert.ok(psReleaseMutexIdx < psStatusReleasedIdx, 'Windows Guard must release mutex before writing released status');
+  assert.ok(psStatusReleasedIdx < psMarkerReleasedIdx, 'Windows Guard must flush released status strictly before DBSTUDIO_WIN_RELEASED');
+
+  // Windows Guard non-recreating status semantics + PS 5.1 safe hashtable state + FileShare.Delete + ReparsePoint protection
+  assert.match(psGuard, /DBSTUDIO_WIN_GUARD_STATUS_OWNED/);
+  assert.match(psGuard, /\$statusState\s*=\s*@\{\s*initialized\s*=\s*\$statusOwnedByParent\s*\}/);
+  assert.match(psGuard, /\[IO\.FileMode\]::Open\b/);
+  assert.match(psGuard, /\[IO\.FileShare\]\(\[IO\.FileShare\]::ReadWrite\s*-bor\s*\[IO\.FileShare\]::Delete\)/);
+  assert.match(psGuard, /ReparsePoint/);
+  assert.ok(!psGuard.includes('[IO.File]::WriteAllText($statusPath'), 'Windows Guard must not recreate deleted status files via WriteAllText');
+  assert.match(ts, /DBSTUDIO_WIN_GUARD_STATUS_OWNED:\s*'1'/);
+
+  // Embedded Perl Guard strict release ordering + no O_CREAT on status + reentrant signal protection
+  const perlMatch = ts.match(/const PERL_GUARD_FLOCK_SCRIPT = `([\s\S]*?)`;/);
+  assert.ok(perlMatch, 'Missing PERL_GUARD_FLOCK_SCRIPT');
+  const perlSrc = perlMatch[1];
+  const perlStatusOpen = perlSrc.match(/sysopen\(my \$sf, \$status_path,([^)]+)\)/);
+  assert.ok(perlStatusOpen, 'Missing Perl status sysopen');
+  assert.ok(!perlStatusOpen[1].includes('O_CREAT'), 'Perl status update must omit O_CREAT so deleted status files cannot be recreated');
+  assert.ok(perlStatusOpen[1].includes('O_NOFOLLOW'), 'Perl status update must preserve O_NOFOLLOW symlink protection');
+  assert.ok(perlStatusOpen[1].includes('O_WRONLY') && perlStatusOpen[1].includes('O_TRUNC'));
+
+  const perlFlockUnlockIdx = perlSrc.indexOf('flock($fh, LOCK_UN)');
+  const perlStatusReleasedIdx = perlSrc.indexOf("$write_status->('released')");
+  const perlMarkerReleasedIdx = perlSrc.indexOf('sysopen(my $rel, $released_path');
+  assert.ok(perlFlockUnlockIdx !== -1 && perlStatusReleasedIdx !== -1 && perlMarkerReleasedIdx !== -1);
+  assert.ok(perlFlockUnlockIdx < perlStatusReleasedIdx, 'Perl Guard must unlock flock before writing released status');
+  assert.ok(perlStatusReleasedIdx < perlMarkerReleasedIdx, 'Perl Guard must write released status strictly before $released_path');
+  assert.match(perlSrc, /POSIX::SigAction->new\(sub\s*\{\s*return if \$closing;/);
+
+  if (process.platform !== 'win32' && fsSync.existsSync('/usr/bin/perl')) {
+    const unescaped = perlSrc.replace(/\\\\n/g, '\\n');
+    execFileSync('/usr/bin/perl', ['-c', '-e', unescaped], { stdio: 'pipe' });
+  }
+});
+
+test('Hotfix H4-qual [PRODUCTION]: runWithKernelGuardLock observes released status before cleanup, bounds Windows exit wait without event-loop blocking, and preserves unrelated files', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'dbstudio-guard-h4-mock-'));
+  const unrelatedFile = path.join(tmpDir, 'keep-me-unrelated.json');
+  await fs.writeFile(unrelatedFile, JSON.stringify({ keep: true }), 'utf8');
+  const lockPath = path.join(tmpDir, 'profile.lock.json');
+
+  const guardArtifacts = async () =>
+    (await fs.readdir(tmpDir)).filter((f) => /\.(ready|released|status|stderr)\./.test(f));
+
+  try {
+    // 1. Controlled mock proving released status is visible at onGuardComplete and unrelated files remain intact
+    let completed = null;
+    const ret = runWithKernelGuardLock(
+      {
+        kind: 'profile',
+        lockPath,
+        mutexPrefix: 'Global\\DBStudio-Profile-',
+        platform: 'win32',
+        releaseTimeoutMs: 1200,
+        helperExistsFn: () => true,
+        isPidDeadFn: () => true,
+        spawnFn: (_cmd, _args, spawnOpts) => {
+          assert.equal(spawnOpts?.env?.DBSTUDIO_WIN_GUARD_STATUS_OWNED, '1');
+          const ready = spawnOpts.env.DBSTUDIO_WIN_READY;
+          const rel = spawnOpts.env.DBSTUDIO_WIN_RELEASED;
+          const stat = spawnOpts.env.DBSTUDIO_WIN_GUARD_STATUS;
+          // Parent must already have pre-created statusPath before spawning helper
+          assert.equal(fsSync.existsSync(stat), true);
+          fsSync.writeFileSync(stat, 'started>mutex_created>wait_acquired>ready_written');
+          fsSync.writeFileSync(ready, '1');
+          return {
+            pid: 424242,
+            exitCode: null,
+            stdin: {
+              destroy() {
+                fsSync.writeFileSync(stat, 'started>mutex_created>wait_acquired>ready_written>releasing>released');
+                fsSync.writeFileSync(rel, '1');
+              },
+            },
+            on() {},
+            kill() {},
+          };
+        },
+        onGuardError: (code, message) => Object.assign(new Error(message), { code }),
+        onGuardComplete: (info) => { completed = info; },
+      },
+      () => 'ok-guard',
+    );
+    assert.equal(ret, 'ok-guard');
+    assert.ok(completed?.phaseTrail.includes('released'), `Expected released in phaseTrail: ${JSON.stringify(completed)}`);
+    assert.deepEqual(completed?.cleanup, {
+      readyRemoved: true,
+      releasedRemoved: true,
+      statusRemoved: true,
+      stderrRemoved: true,
+    });
+    assert.deepEqual(await guardArtifacts(), []);
+    assert.deepEqual(JSON.parse(await fs.readFile(unrelatedFile, 'utf8')), { keep: true });
+
+    // 2. Bounded synchronous Windows post-release child-exit poll caps cleanly if PID stays alive (never hangs on event loop)
+    let fakeNow = 1000;
+    let sleepCalls = 0;
+    let pollCalls = 0;
+    runWithKernelGuardLock(
+      {
+        kind: 'instance',
+        lockPath: path.join(tmpDir, 'bounded.lock.json'),
+        mutexPrefix: 'Global\\DBStudio-',
+        platform: 'win32',
+        releaseTimeoutMs: 2500,
+        helperExistsFn: () => true,
+        nowFn: () => fakeNow,
+        sleepFn: (ms) => { sleepCalls += 1; fakeNow += ms; },
+        isPidDeadFn: () => { pollCalls += 1; return false; },
+        spawnFn: (_cmd, _args, spawnOpts) => {
+          fsSync.writeFileSync(spawnOpts.env.DBSTUDIO_WIN_READY, '1');
+          return {
+            pid: 424243,
+            exitCode: null,
+            stdin: {
+              destroy() {
+                fsSync.writeFileSync(spawnOpts.env.DBSTUDIO_WIN_RELEASED, '1');
+              },
+            },
+            on() {},
+            kill() {},
+          };
+        },
+        onGuardError: (code, message) => Object.assign(new Error(message), { code }),
+      },
+      () => 'bounded-ok',
+    );
+    assert.ok(pollCalls > 0 && sleepCalls <= 105, `Expected bounded exit poll <= 500ms/5ms, got sleeps=${sleepCalls}`);
+    assert.equal(fakeNow - 1000, 500, `Expected cap at exactly 500ms, got ${fakeNow - 1000}ms`);
+    assert.deepEqual(await guardArtifacts(), []);
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+});
+
+test('Hotfix H4-qual [POSIX PERL DETERMINISTIC]: no late status recreation, symlink rejected, SIGTERM safe, repeated cycles & contention leave zero artifacts', async (t) => {
+  if (process.platform === 'win32' || !fsSync.existsSync('/usr/bin/perl')) {
+    t.skip('POSIX Perl flock deterministic test runs on darwin/linux');
+    return;
+  }
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'dbstudio-guard-h4-perl-'));
+  const unrelated = path.join(tmpDir, 'unrelated.txt');
+  await fs.writeFile(unrelated, 'preserve-me', 'utf8');
+  const guardArtifacts = async () =>
+    (await fs.readdir(tmpDir)).filter((f) => /\.(ready|released|status|stderr)\./.test(f));
+
+  try {
+    const ts = await fs.readFile(path.join(projectRoot, 'server', 'src', 'sandbox', 'instanceLock.ts'), 'utf8');
+    const perlSrc = ts.match(/const PERL_GUARD_FLOCK_SCRIPT = `([\s\S]*?)`;/)[1].replace(/\\\\n/g, '\\n');
+
+    const waitExists = (p, ms = 4000) =>
+      new Promise((resolve, reject) => {
+        const end = Date.now() + ms;
+        const timer = setInterval(() => {
+          if (fsSync.existsSync(p)) { clearInterval(timer); resolve(); }
+          else if (Date.now() > end) { clearInterval(timer); reject(new Error(`Timeout waiting for ${p}`)); }
+        }, 5);
+      });
+    const waitExit = (child, ms = 4000) => {
+      if (child.exitCode !== null || child.signalCode !== null) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(`Timeout waiting for child ${child.pid} exit`)), ms);
+        child.once('exit', () => { clearTimeout(timer); resolve(); });
+      });
+    };
+
+    // 1. Mid-flight status deletion cannot be recreated during release (O_CREAT omitted) AND status ends with 'released' before $released_path
+    {
+      const g = path.join(tmpDir, 'p1.lock.json.guard');
+      const rdy = path.join(tmpDir, 'p1.lock.json.ready.1');
+      const rel = path.join(tmpDir, 'p1.lock.json.released.1');
+      const stat = path.join(tmpDir, 'p1.lock.json.status.1');
+      fsSync.writeFileSync(stat, '', { mode: 0o600 });
+      const child = spawn('/usr/bin/perl', ['-e', perlSrc, g, rdy, rel, stat], { stdio: ['pipe', 'ignore', 'pipe'] });
+      await waitExists(rdy);
+      child.stdin.destroy();
+      await waitExists(rel);
+      // At the exact instant rel appears, status MUST already contain 'released'
+      const snap = fsSync.readFileSync(stat, 'utf8');
+      assert.match(snap, /releasing>released$/, `Expected releasing>released before rel marker, got: ${snap}`);
+      fsSync.rmSync(rdy, { force: true });
+      fsSync.rmSync(rel, { force: true });
+      fsSync.rmSync(stat, { force: true });
+      await waitExit(child);
+      assert.equal(fsSync.existsSync(stat), false, 'Status file must NEVER be recreated after cleanup');
+    }
+
+    // 2. Delete status file BEFORE release -> releasing/released updates must NOT recreate it
+    {
+      const g = path.join(tmpDir, 'p2.lock.json.guard');
+      const rdy = path.join(tmpDir, 'p2.lock.json.ready.2');
+      const rel = path.join(tmpDir, 'p2.lock.json.released.2');
+      const stat = path.join(tmpDir, 'p2.lock.json.status.2');
+      fsSync.writeFileSync(stat, '', { mode: 0o600 });
+      const child = spawn('/usr/bin/perl', ['-e', perlSrc, g, rdy, rel, stat], { stdio: ['pipe', 'ignore', 'pipe'] });
+      await waitExists(rdy);
+      fsSync.rmSync(stat, { force: true });
+      child.stdin.destroy();
+      child.kill('SIGTERM'); // Also test simultaneous STDIN EOF + SIGTERM
+      await waitExists(rel);
+      await waitExit(child);
+      assert.equal(fsSync.existsSync(stat), false, 'Deleted status file was recreated during release!');
+      fsSync.rmSync(rdy, { force: true });
+      fsSync.rmSync(rel, { force: true });
+    }
+
+    // 3. Symlink status path rejected by O_NOFOLLOW (target file stays untouched)
+    {
+      const victim = path.join(tmpDir, 'symlink-victim.txt');
+      fsSync.writeFileSync(victim, 'ORIGINAL_SECRET_CONTENT', 'utf8');
+      const g = path.join(tmpDir, 'p3.lock.json.guard');
+      const rdy = path.join(tmpDir, 'p3.lock.json.ready.3');
+      const rel = path.join(tmpDir, 'p3.lock.json.released.3');
+      const statLink = path.join(tmpDir, 'p3.lock.json.status.3');
+      fsSync.symlinkSync(victim, statLink);
+      const child = spawn('/usr/bin/perl', ['-e', perlSrc, g, rdy, rel, statLink], { stdio: ['pipe', 'ignore', 'pipe'] });
+      await waitExists(rdy);
+      child.stdin.destroy();
+      await waitExists(rel);
+      await waitExit(child);
+      assert.equal(fsSync.readFileSync(victim, 'utf8'), 'ORIGINAL_SECRET_CONTENT');
+      fsSync.rmSync(rdy, { force: true });
+      fsSync.rmSync(rel, { force: true });
+      fsSync.rmSync(statLink, { force: true });
+      fsSync.rmSync(victim, { force: true });
+    }
+
+    // 4. Unexpected helper SIGKILL during hold releases kernel flock & allows immediate reacquisition
+    {
+      const g = path.join(tmpDir, 'p4.lock.json.guard');
+      const rdy = path.join(tmpDir, 'p4.lock.json.ready.4');
+      const rel = path.join(tmpDir, 'p4.lock.json.released.4');
+      const stat = path.join(tmpDir, 'p4.lock.json.status.4');
+      fsSync.writeFileSync(stat, '', { mode: 0o600 });
+      const child = spawn('/usr/bin/perl', ['-e', perlSrc, g, rdy, rel, stat], { stdio: ['pipe', 'ignore', 'pipe'] });
+      await waitExists(rdy);
+      child.kill('SIGKILL');
+      await waitExit(child);
+      fsSync.rmSync(rdy, { force: true });
+      fsSync.rmSync(rel, { force: true });
+      fsSync.rmSync(stat, { force: true });
+
+      const reacquired = runWithKernelGuardLock(
+        {
+          kind: 'instance',
+          lockPath: path.join(tmpDir, 'p4.lock.json'),
+          mutexPrefix: 'Global\\DBStudio-',
+          onGuardError: (code, msg) => Object.assign(new Error(msg), { code }),
+        },
+        () => 'reacquired-ok',
+      );
+      assert.equal(reacquired, 'reacquired-ok');
+    }
+
+    // 5. Bounded 20-cycle repeated ProfileLock + InstanceLock acquire/release + immediate reacquisition
+    for (let i = 0; i < 20; i += 1) {
+      const pLock = new ProfileLock({
+        userDataHome: tmpDir,
+        ownerMeta: { version: '1.0.0', dbPort: 33086, webPort: 4286 },
+        isProcessAlive: (pid) => pid === process.pid,
+      });
+      pLock.acquire();
+      pLock.release();
+      const iLock = new InstanceLock({
+        lockPath: path.join(tmpDir, 'launcher.lock.json'),
+        dbPort: 33086,
+        httpPort: 3186,
+      });
+      iLock.acquire();
+      iLock.release();
+    }
+    assert.deepEqual(await guardArtifacts(), []);
+    assert.equal(await fs.readFile(unrelated, 'utf8'), 'preserve-me');
+
+    // 6. Concurrent flock exclusivity across 2 OS processes (no overlapping critical sections, zero leftover files)
+    const lockTarget = path.join(tmpDir, 'contention.lock.json');
+    const traceFile = path.join(tmpDir, 'trace.log');
+    const workerCode = `
+      import fs from 'node:fs';
+      import { runWithKernelGuardLock } from ${JSON.stringify(pathToFileURL(path.join(projectRoot, 'server', 'src', 'sandbox', 'instanceLock.ts')).href)};
+      const [lockPath, traceFile, id] = process.argv.slice(1);
+      for (let i = 0; i < 4; i += 1) {
+        runWithKernelGuardLock(
+          {
+            kind: 'profile',
+            lockPath,
+            mutexPrefix: 'Global\\\\DBStudio-Profile-',
+            onGuardError: (code, msg) => Object.assign(new Error(msg), { code }),
+          },
+          () => {
+            fs.appendFileSync(traceFile, 'ENTER:' + id + ':' + i + '\\n');
+            Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 15);
+            fs.appendFileSync(traceFile, 'EXIT:' + id + ':' + i + '\\n');
+          },
+        );
+      }
+    `;
+    const runWorker = (id) =>
+      new Promise((resolve, reject) => {
+        const w = spawn(process.execPath, ['--input-type=module', '-e', workerCode, lockTarget, traceFile, id], {
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+        let stderr = '';
+        w.stderr.on('data', (d) => { stderr += d.toString(); });
+        w.once('exit', (code) => (code === 0 ? resolve() : reject(new Error(`worker ${id} exit ${code}: ${stderr}`))));
+      });
+    await Promise.all([runWorker('A'), runWorker('B')]);
+    const events = (await fs.readFile(traceFile, 'utf8')).trim().split('\n');
+    assert.equal(events.length, 16);
+    let depth = 0;
+    for (const ev of events) {
+      if (ev.startsWith('ENTER:')) depth += 1;
+      else if (ev.startsWith('EXIT:')) depth -= 1;
+      assert.ok(depth === 0 || depth === 1, `Overlapping critical section detected: ${events.join(', ')}`);
+    }
+    assert.equal(depth, 0);
+    assert.deepEqual(await guardArtifacts(), []);
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+});
+
+test('Hotfix H4-qual [NATIVE WINDOWS PS 5.1]: strict release ordering, non-recreation of owned/standalone status files, and repeated cycles leave zero artifacts', async (t) => {
+  if (process.platform !== 'win32') {
+    t.skip('Native Windows PowerShell 5.1 guard release race regression runs on win32');
+    return;
+  }
+  const ps51 = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+  const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'dbstudio-guard-h4-win-'));
+  const unrelated = path.join(tmpRoot, 'unrelated-keep.json');
+  await fs.writeFile(unrelated, '{"ok":true}', 'utf8');
+  const harnessPath = path.join(tmpRoot, 'verify-guard-h4.ps1');
+  const mutexBase = `Global\\DBStudio-H4-Race-${process.pid}-${Date.now()}`;
+
+  const psScript = [
+    "$ErrorActionPreference = 'Stop'",
+    '[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)',
+    '$platPath = $env:DBSTUDIO_H4_PLAT',
+    '$workDir = $env:DBSTUDIO_H4_WORK',
+    '$psExe = $env:DBSTUDIO_H4_PS51',
+    '$mutexBase = $env:DBSTUDIO_H4_MUTEX',
+    '',
+    '# 1. Strict PS 5.1 parse',
+    '$tokens = $null; $parseErrors = $null',
+    '[void][System.Management.Automation.Language.Parser]::ParseFile($platPath, [ref]$tokens, [ref]$parseErrors)',
+    'if ($parseErrors -and $parseErrors.Count -gt 0) { throw ("PS 5.1 parse error: " + (($parseErrors | ForEach-Object { $_.Message }) -join "; ")) }',
+    '',
+    'function Start-GuardChild([string]$Suffix, [bool]$Owned, [bool]$PrecreateStat) {',
+    '  $ready = Join-Path $workDir "$Suffix.ready"',
+    '  $rel = Join-Path $workDir "$Suffix.rel"',
+    '  $stat = Join-Path $workDir "$Suffix.stat"',
+    '  if ($PrecreateStat) { [IO.File]::WriteAllText($stat, "") }',
+    '  $psi = New-Object Diagnostics.ProcessStartInfo($psExe, "-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$platPath`" Guard")',
+    '  $psi.UseShellExecute = $false; $psi.RedirectStandardInput = $true; $psi.RedirectStandardError = $true; $psi.CreateNoWindow = $true',
+    '  $psi.EnvironmentVariables["DBSTUDIO_WIN_MUTEX"] = "$mutexBase-$Suffix"',
+    '  $psi.EnvironmentVariables["DBSTUDIO_WIN_READY"] = $ready',
+    '  $psi.EnvironmentVariables["DBSTUDIO_WIN_RELEASED"] = $rel',
+    '  $psi.EnvironmentVariables["DBSTUDIO_WIN_GUARD_STATUS"] = $stat',
+    '  if ($Owned) { $psi.EnvironmentVariables["DBSTUDIO_WIN_GUARD_STATUS_OWNED"] = "1" } else { [void]$psi.EnvironmentVariables.Remove("DBSTUDIO_WIN_GUARD_STATUS_OWNED") }',
+    '  $proc = [Diagnostics.Process]::Start($psi)',
+    '  $dl = [DateTime]::UtcNow.AddSeconds(15)',
+    '  while (-not [IO.File]::Exists($ready) -and [DateTime]::UtcNow -lt $dl) { Start-Sleep -Milliseconds 10 }',
+    '  if (-not [IO.File]::Exists($ready)) { if (-not $proc.HasExited) { $proc.Kill() }; throw "Guard $Suffix not ready: $($proc.StandardError.ReadToEnd())" }',
+    '  return @{ proc = $proc; ready = $ready; rel = $rel; stat = $stat }',
+    '}',
+    '',
+    '# 2. Owned mode with MISSING status file -> must NEVER create it',
+    '$g1 = Start-GuardChild "owned-missing" $true $false',
+    '$g1.proc.StandardInput.Close()',
+    'if (-not $g1.proc.WaitForExit(10000)) { $g1.proc.Kill(); throw "g1 did not exit" }',
+    'if (-not [IO.File]::Exists($g1.rel)) { throw "g1 missing rel" }',
+    'if ([IO.File]::Exists($g1.stat)) { throw "Owned mode created missing status file!" }',
+    '$g1.proc.Dispose()',
+    '',
+    'function Wait-TrailReady([string]$StatPath) {',
+    '  $dl = [DateTime]::UtcNow.AddSeconds(5)',
+    '  while ([DateTime]::UtcNow -lt $dl) {',
+    '    try { if ([IO.File]::Exists($StatPath) -and ([IO.File]::ReadAllText($StatPath) -match "ready_written")) { return } } catch { [void]$_.Exception.Message }',
+    '    Start-Sleep -Milliseconds 10',
+    '  }',
+    '  throw "Timed out waiting for ready_written in $StatPath"',
+    '}',
+    'function Remove-FileRetry([string]$FilePath) {',
+    '  for ($a = 0; $a -lt 20; $a++) {',
+    '    if (-not [IO.File]::Exists($FilePath)) { return }',
+    '    try { [IO.File]::Delete($FilePath); return } catch { Start-Sleep -Milliseconds 25 }',
+    '  }',
+    '  [IO.File]::Delete($FilePath)',
+    '}',
+    '',
+    '# 3. Owned mode with pre-created status -> status ALREADY ends with >released when rel appears, immediate delete NEVER recreated',
+    '$g2 = Start-GuardChild "owned-order" $true $true',
+    'Wait-TrailReady $g2.stat',
+    '$g2.proc.StandardInput.Close()',
+    '$dl2 = [DateTime]::UtcNow.AddSeconds(10)',
+    'while (-not [IO.File]::Exists($g2.rel) -and [DateTime]::UtcNow -lt $dl2) { Start-Sleep -Milliseconds 1 }',
+    'if (-not [IO.File]::Exists($g2.rel)) { $g2.proc.Kill(); throw "g2 missing rel" }',
+    '$snap2 = [IO.File]::ReadAllText($g2.stat)',
+    'if ($snap2 -notmatch "releasing>released$") { $g2.proc.WaitForExit(5000) | Out-Null; throw "Status missing releasing>released when rel appeared: $snap2" }',
+    'Remove-FileRetry $g2.stat',
+    'if (-not $g2.proc.WaitForExit(10000)) { $g2.proc.Kill(); throw "g2 did not exit" }',
+    'if ([IO.File]::Exists($g2.stat)) { throw "g2 recreated deleted status file after rel!" }',
+    '$g2.proc.Dispose()',
+    '',
+    '# 4. Owned mode with mid-flight delete BEFORE release -> releasing/released must NOT recreate it',
+    '$g3 = Start-GuardChild "owned-midflight" $true $true',
+    'Wait-TrailReady $g3.stat',
+    'Remove-FileRetry $g3.stat',
+    '$g3.proc.StandardInput.Close()',
+    'if (-not $g3.proc.WaitForExit(10000)) { $g3.proc.Kill(); throw "g3 did not exit" }',
+    'if (-not [IO.File]::Exists($g3.rel)) { throw "g3 missing rel" }',
+    'if ([IO.File]::Exists($g3.stat)) { throw "g3 recreated status file deleted mid-flight!" }',
+    '$g3.proc.Dispose()',
+    '',
+    '# 5. Standalone mode (no OWNED env): initial write creates file, mid-flight delete NEVER recreated on release',
+    '$g4 = Start-GuardChild "standalone-norecreate" $false $false',
+    'Wait-TrailReady $g4.stat',
+    'Remove-FileRetry $g4.stat',
+    '$g4.proc.StandardInput.Close()',
+    'if (-not $g4.proc.WaitForExit(10000)) { $g4.proc.Kill(); throw "g4 did not exit" }',
+    'if ([IO.File]::Exists($g4.stat)) { throw "g4 standalone recreated deleted status file!" }',
+    '$g4.proc.Dispose()',
+    'Write-Output "H4_WIN_GUARD_PS51_OK"',
+  ].join('\r\n');
+
+  try {
+    await fs.writeFile(harnessPath, psScript, 'utf8');
+    const out = execFileSync(
+      ps51,
+      ['-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', harnessPath],
+      {
+        encoding: 'utf8',
+        timeout: 60_000,
+        windowsHide: true,
+        env: {
+          ...process.env,
+          DBSTUDIO_H4_PLAT: path.join(projectRoot, 'scripts', 'windows-platform.ps1'),
+          DBSTUDIO_H4_WORK: tmpRoot,
+          DBSTUDIO_H4_PS51: ps51,
+          DBSTUDIO_H4_MUTEX: mutexBase,
+        },
+      },
+    );
+    assert.match(out, /H4_WIN_GUARD_PS51_OK/);
+
+    // 6. Bounded 10-cycle real ProfileLock + InstanceLock stress with immediate reacquisition -> 0 leaked guard artifacts
+    const stressDir = path.join(tmpRoot, 'stress');
+    await fs.mkdir(stressDir, { recursive: true });
+    for (let i = 0; i < 10; i += 1) {
+      const pLock = new ProfileLock({
+        userDataHome: stressDir,
+        ownerMeta: { version: '1.0.0', dbPort: 33086, webPort: 4286 },
+        isProcessAlive: (pid) => pid === process.pid,
+      });
+      pLock.acquire();
+      pLock.release();
+      const iLock = new InstanceLock({
+        lockPath: path.join(stressDir, 'launcher.lock.json'),
+        dbPort: 33086,
+        httpPort: 3186,
+      });
+      iLock.acquire();
+      iLock.release();
+    }
+    const leftovers = (await fs.readdir(stressDir)).filter((f) => /\.(ready|released|status|stderr)\./.test(f));
+    assert.deepEqual(leftovers, [], `Leaked Windows guard artifacts after 10 cycles: ${JSON.stringify(leftovers)}`);
+    assert.equal(await fs.readFile(unrelated, 'utf8'), '{"ok":true}');
+  } finally {
+    await fs.rm(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
 });

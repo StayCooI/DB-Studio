@@ -520,7 +520,7 @@ jobs:
           mkdir -p ci-logs
           node --test tests/wp1-setup-lock-race.test.mjs 2>&1 | tee ci-logs/concurrency-tests.log
           node --test tests/wp2-download-recovery.test.mjs 2>&1 | tee ci-logs/download-recovery.log
-          node --test tests/ci-artifact-transport.test.mjs tests/ci-remediation.test.mjs 2>&1 | tee ci-logs/ci-artifact-transport.log
+          node --test tests/ci-artifact-transport.test.mjs tests/ci-remediation.test.mjs tests/hotfix-aggregate-gate.test.mjs 2>&1 | tee ci-logs/ci-artifact-transport.log
           node --test tests/windows-diagnostics-retention.test.mjs 2>&1 | tee ci-logs/windows-diagnostics-retention.log
           for req_test in \
             tests/wp1-setup-bootstrap.test.mjs \
@@ -1415,6 +1415,65 @@ jobs:
         with:
           name: db-studio-qualification-summary
           path: gate-logs/qualification-summary.json
+          retention-days: 14
+          if-no-files-found: warn
+          include-hidden-files: false
+
+  hotfix-aggregate-qualification-gate:
+    needs: [prepare-matrix, build-and-verify, clean-machine-bootstrap, upgrade-compatibility, qualification-gate]
+    if: always() && needs.prepare-matrix.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout verification scripts
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Prepare aggregate gate directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p agg-artifacts agg-logs
+
+      - name: Download all uploaded CI artifacts for aggregate hotfix evaluation
+        uses: actions/download-artifact@v4
+        with:
+          pattern: db-studio-*
+          path: agg-artifacts
+          merge-multiple: false
+
+      - name: Evaluate fail-closed hotfix aggregate qualification gate
+        shell: bash
+        env:
+          EXPECTED_TARGETS: ${{ needs.prepare-matrix.outputs.expected_targets }}
+          EXPECTED_SHA: ${{ github.sha }}
+          BUILD_RESULT: ${{ needs.build-and-verify.result }}
+          CLEAN_MACHINE_RESULT: ${{ needs.clean-machine-bootstrap.result }}
+          UPGRADE_RESULT: ${{ needs.upgrade-compatibility.result }}
+          BASE_GATE_RESULT: ${{ needs.qualification-gate.result }}
+        run: |
+          set -euo pipefail
+          node scripts/verify-hotfix-aggregate-gate.mjs \
+            --expected-targets "$EXPECTED_TARGETS" \
+            --expected-sha "$EXPECTED_SHA" \
+            --build-result "$BUILD_RESULT" \
+            --clean-machine-result "$CLEAN_MACHINE_RESULT" \
+            --upgrade-result "$UPGRADE_RESULT" \
+            --base-gate-result "$BASE_GATE_RESULT" \
+            --artifacts-root agg-artifacts \
+            --report-json agg-logs/hotfix-aggregate-summary.json \
+            --step-summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload hotfix aggregate qualification summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-studio-hotfix-aggregate-summary
+          path: agg-logs/hotfix-aggregate-summary.json
           retention-days: 14
           if-no-files-found: warn
           include-hidden-files: false
