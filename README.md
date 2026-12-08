@@ -1,6 +1,6 @@
 # DB Studio — Complete Exam Edition (`v1.0.0`)
 
-**Phiên bản:** [`v1.0.0`](https://github.com/yuhmad/DB-Studio/releases/tag/v1.0.0) · **Nền tảng:** `macOS ARM64` | `Windows x64` | `Linux x64` · **Kiểm chứng CI:** [Run `47934727634` — 3/3 OS Qualified](https://github.com/yuhmad/DB-Studio/actions/runs/47934727634)
+**Phiên bản:** [`v1.0.0`](https://github.com/yuhmad/DB-Studio/releases/tag/v1.0.0) · **Nền tảng:** `macOS ARM64` | `Windows x64` | `Linux x64` · **Kiểm chứng CI:** [Run `48040986544` — 3/3 OS Qualified (12/12 jobs)](https://github.com/yuhmad/DB-Studio/actions/runs/48040986544)
 
 Ứng dụng học tập và luyện thi **Cơ sở dữ liệu (IT3090 / IT3290E)** chạy **cục bộ trên máy tính cá nhân**, tích hợp lộ trình ôn thi 30 ngày, lý thuyết Chương 1–6, ngân hàng câu hỏi thi thật, **SQL Lab chạy MySQL 8.4 thật trong sandbox cô lập với chấm bài tự động**, thi thử, **56 học liệu gốc** và lưu tiến độ bền vững — **dùng hoàn toàn offline sau lần thiết lập đầu tiên**.
 
@@ -63,18 +63,18 @@ Toàn bộ giao diện, SQL Runner, MySQL sandbox và dữ liệu học tập ch
 
 | Hệ điều hành | Tệp tải xuống chính thức | Định dạng | Dung lượng (bytes / MB) | Trình khởi chạy |
 | :--- | :--- | :--- | ---: | :--- |
-| **Windows x64** | [DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64.zip](https://github.com/yuhmad/DB-Studio/releases/download/v1.0.0/DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64.zip) | `.zip` | `150,243,273` (~150.2 MB) | `START-DB-STUDIO.cmd` |
-| **macOS ARM64** *(Apple Silicon M1–M4)* | [DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64.zip](https://github.com/yuhmad/DB-Studio/releases/download/v1.0.0/DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64.zip) | `.zip` | `150,577,444` (~150.6 MB) | `START-DB-STUDIO.command` |
-| **Linux x64** *(Ubuntu 24.04 LTS)* | [DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64.tar.gz](https://github.com/yuhmad/DB-Studio/releases/download/v1.0.0/DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64.tar.gz) | `.tar.gz` | `148,394,282` (~148.4 MB) | `START-DB-STUDIO.sh` |
+| **Windows x64** | [DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64.zip](https://github.com/yuhmad/DB-Studio/releases/download/v1.0.0/DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64.zip) | `.zip` | `150,245,956` (~150.2 MB) | `START-DB-STUDIO.cmd` |
+| **macOS ARM64** *(Apple Silicon M1–M4)* | [DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64.zip](https://github.com/yuhmad/DB-Studio/releases/download/v1.0.0/DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64.zip) | `.zip` | `150,579,683` (~150.6 MB) | `START-DB-STUDIO.command` |
+| **Linux x64** *(Ubuntu 24.04 LTS)* | [DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64.tar.gz](https://github.com/yuhmad/DB-Studio/releases/download/v1.0.0/DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64.tar.gz) | `.tar.gz` | `148,420,830` (~148.4 MB) | `START-DB-STUDIO.sh` |
 | **Bảng mã SHA-256** | [SHA256SUMS.txt](https://github.com/yuhmad/DB-Studio/releases/download/v1.0.0/SHA256SUMS.txt) | `.txt` | `364` bytes | Kiểm tra toàn vẹn |
 
 <details>
 <summary>Xem mã SHA-256 chính thức để đối chiếu</summary>
 
 ```text
-0e48dc18d7188bd627caf8cbe4b4907dca3e0fb174f2693331be566cf8146fc5  DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64.zip
-c2b2804a80230fe8b26fc1fb05c37b1c02b7e3593d95f05ec711a8fb1d850aa8  DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64.zip
-1242806d73492819616f09ca53d887ee41e15c9f4abe70c8ce595b8c7134cd33  DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64.tar.gz
+6e6e4818c12f77b664abeaa1ee84baed90fc2e8db383c8ae92e1e6af4e50a50d  DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64.zip
+44ec9323bc2a78784cd7c74661436f17584d73945740f7027f969a55f8224c1e  DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64.zip
+92f1080315650255646cf2eb34afcafc2148622f7b7dc2bb11e955d1280365bc  DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64.tar.gz
 ```
 
 </details>
@@ -163,7 +163,7 @@ Dưới đây là tóm tắt nhanh các luồng học chính (toàn bộ ảnh b
 1. Vào **Luyện tập → SQL Lab**, chọn bộ đề (ví dụ *Đề CK 20242 — DangKyHoc*) và câu hỏi (ví dụ *B.2*).
 2. Nhấn **Khởi tạo sandbox** để cấp cơ sở dữ liệu MySQL 8.4 riêng cho câu đó.
 3. Viết truy vấn trong **Monaco Editor**, nhấn **Run SQL** để xem bảng kết quả MySQL thực tế.
-4. Nhấn **Chấm bài** để hệ thống chạy tự động toàn bộ test case ẩn/hiện và phản hồi điểm chi tiết.
+4. Nhấn **Chấm bài** để hệ thống chạy tự động toàn bộ test case ẩn/hiện và phản hồi điểm chi tiết. Trình soạn thảo giữ nguyên chiều cao đầy đủ để cuộn mượt; bạn có thể nhấn **`Thu gọn` / `Mở rộng`**, đóng tạm khung kết quả bằng **`×`** (*Đóng kết quả chấm bài*), và mở lại tức thì bằng **`Xem kết quả chấm bài`** trên thanh công cụ (không gửi lại request chấm).
 
 ![SQL Lab hiển thị Monaco Editor với truy vấn mẫu và bảng kết quả MySQL 8.4](docs/screenshots/v1.0.0/sql-practice.webp)
 *Chạy truy vấn trực tiếp trên MySQL 8.4.11 sandbox cô lập, xem đồng thời lược đồ bảng, mã SQL và kết quả trả về.*
@@ -197,7 +197,7 @@ Nhấn nút chuyển giao diện ở thanh công cụ để chuyển nhanh giữ
   - **Linux x64:** `$XDG_DATA_HOME/db-studio` hoặc `~/.local/share/db-studio`
   - Gồm các thư mục con độc lập: `runtime/` (Node/MySQL do DB Studio quản lý), `mysql-p<cổng>/` (sandbox MySQL riêng), `progress/` (`user-progress.json` + tối đa 5 bản sao lưu xoay vòng), `personal-docs/blobs/` (tài liệu PDF cá nhân) và `profile.lock.json`.
 - **Bảo toàn dữ liệu & một phiên ghi duy nhất:** Trình duyệt lưu cache tại IndexedDB (`dbstudio_phase1`, gắn theo origin `http://127.0.0.1:4273`) và đồng bộ về `<USER_DATA_HOME>/progress/`. DB Studio chỉ cho phép **1 cửa sổ launcher** ghi vào cùng một hồ sơ tại một thời điểm (khóa cấp kernel) để tránh hỏng dữ liệu. Trước khi đổi máy hoặc cài lại hệ điều hành, hãy vào **Cài đặt → Xuất sao lưu JSON**.
-- **Nâng cấp / gỡ cài đặt an toàn:** Đóng bản cũ bằng **`Ctrl+C`**, thay thư mục ứng dụng đã giải nén bằng bản mới — `<USER_DATA_HOME>/runtime/` và `progress/` được giữ nguyên và tái sử dụng. Nếu gỡ cài đặt, chỉ xóa thư mục ứng dụng (và tùy chọn `runtime/`, `mysql-p*/`); giữ lại `progress/` và `personal-docs/` nếu muốn bảo toàn lịch sử học tập. *(Chuyển dữ liệu từ `v0.1.0` ở cổng khác: mở bản cũ, xuất sao lưu JSON rồi nhập sang bản mới.)*
+- **Nâng cấp / gỡ cài đặt an toàn (không có auto-updater):** Các bản đã tải không tự cập nhật. Để cập nhật từ bản `v1.0.0` gốc, hãy đóng bản cũ bằng **`Ctrl+C`**, tải lại gói phân phối đầy đủ từ cùng trang Release `v1.0.0` và giải nén vào **thư mục ứng dụng riêng**. Khi runtime Node.js `24.23.0` / MySQL `8.4.11` và hồ sơ `<USER_DATA_HOME>` còn hợp lệ (cùng tài khoản thường & origin `http://127.0.0.1:4273`), toàn bộ dữ liệu học tập và runtime được giữ nguyên và tái sử dụng offline — đã kiểm chứng trên 3/3 OS (Run `48040986544`). Giữ tạm thư mục ứng dụng cũ cho đến khi kiểm tra xong; nếu runtime bị hỏng, thiếu hoặc không tương thích, trình thiết lập có thể yêu cầu cài lại. Nếu gỡ cài đặt, chỉ xóa thư mục ứng dụng (và tùy chọn `runtime/`, `mysql-p*/`); giữ lại `progress/` và `personal-docs/` nếu muốn bảo toàn lịch sử học tập. *(Chuyển dữ liệu từ `v0.1.0` ở cổng khác: mở bản cũ, xuất sao lưu JSON rồi nhập sang bản mới.)*
 
 ---
 
@@ -268,13 +268,13 @@ Luôn nhấn **`Ctrl+C`** trong cửa sổ terminal launcher và chờ thông b�
 
 ## Tương thích & Kiểm chứng
 
-| Nền tảng | Môi trường CI đã kiểm chứng | Kết quả Run [`47934727634`](https://github.com/yuhmad/DB-Studio/actions/runs/47934727634) | Ghi chú phạm vi |
+| Nền tảng | Môi trường CI đã kiểm chứng | Kết quả Run [`48040986544`](https://github.com/yuhmad/DB-Studio/actions/runs/48040986544) | Ghi chú phạm vi |
 | :--- | :--- | :--- | :--- |
-| **macOS ARM64** | `macos-15` (Darwin 24.6.0 ARM64) | **`QUALIFIED`** (`318/318` Vitest, Browser Smoke `11/11`, Zero-Node `42.86s`, `sandbox-exec` offline `11.68s`) | Chỉ dành cho Apple Silicon; **chưa hỗ trợ macOS Intel**. |
-| **Windows x64** | `windows-latest` (Windows NT 10.0.26100.0 x64) | **`QUALIFIED`** (`318/318` Vitest, `26/26` Win release tests, Browser Smoke `11/11`, Zero-Node `134.26s`, Firewall offline `30.44s`) | Đã kiểm chứng trên runner CI; **chưa kiểm chứng mọi phiên bản Windows 10/11**. Chưa hỗ trợ Windows ARM64. |
-| **Linux x64** | `ubuntu-24.04` x64 | **`QUALIFIED`** (`318/318` Vitest, Browser Smoke `11/11`, Zero-Node `46.89s`, `unshare -n` offline `8.85s`) | Đã kiểm chứng trên Ubuntu 24.04 LTS x64; distro khác có thể cần thư viện tương đương (`libaio`, `libnuma`, `curl`, `xz-utils`). |
+| **macOS ARM64** | `macos-15` (Darwin 24.6.0 ARM64) | **`QUALIFIED`** (`324/324` Vitest, `40/40` active release/guard tests, Browser Smoke `11/11`, H1 UX Chromium `16/16` + WebKit `16/16`, Zero-Node `33.07s`, `sandbox-exec` offline `6.20s`, Upgrade+Rollback PASS `2.75s`/`4.31s`) | Chỉ dành cho Apple Silicon; **chưa hỗ trợ macOS Intel**. |
+| **Windows x64** | `windows-latest` (Windows NT 10.0.26100.0 x64) | **`QUALIFIED`** (`324/324` Vitest, `29/29` active Win release/guard PS5.1 tests, Browser Smoke `11/11`, H1 UX Chromium `16/16`, Zero-Node `127.49s`, Firewall offline `30.93s`, Upgrade+Rollback PASS `15.05s`/`13.36s`) | Đã kiểm chứng trên runner CI; **chưa kiểm chứng mọi phiên bản Windows 10/11**. Chưa hỗ trợ Windows ARM64. |
+| **Linux x64** | `ubuntu-24.04` x64 | **`QUALIFIED`** (`324/324` Vitest, `40/40` active release/guard tests, Browser Smoke `11/11`, H1 UX Chromium `16/16`, Zero-Node `39.55s`, `unshare -n` offline `5.83s`, Upgrade+Rollback PASS `1.55s`/`3.64s`) | Đã kiểm chứng trên Ubuntu 24.04 LTS x64; distro khác có thể cần thư viện tương đương (`libaio`, `libnuma`, `curl`, `xz-utils`). |
 
-- **Commit phát hành (tag `v1.0.0`):** `1c2c0a71eb42980d3815443bfdcf4f60fc10f8cb`
+- **Commit phát hành (tag `v1.0.0`):** `10c6359e0da895555b62b3d44cbdeb1dd10184ac` *(thay thế tại chỗ bản gốc `1c2c0a71eb42980d3815443bfdcf4f60fc10f8cb` / Run `47934727634`)*
 - **Giới hạn đã công bố minh bạch:**
   - Trên Windows, đường dẫn có dấu tiếng Việt yêu cầu ổ NTFS hỗ trợ bí danh ngắn ASCII (8.3 short alias) do giới hạn code-page cũ của MySQL; nếu môi trường tắt 8.3 short name, hãy dùng đường dẫn không dấu.
   - Kết quả kiểm định CI là kiểm định phát hành trên các môi trường runner nêu trên, không bảo đảm bao phủ mọi cấu hình phần cứng/OS hay kịch bản bảo mật; `0` cảnh báo `npm audit` tại thời điểm build không đồng nghĩa với bảo mật tuyệt đối.

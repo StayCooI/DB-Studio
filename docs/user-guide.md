@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng DB Studio v1.0.0 — Từng bước có ảnh minh họa
 
-Tài liệu này hướng dẫn đầy đủ từng bước cách cài đặt và sử dụng **DB Studio v1.0.0 — Complete Exam Edition** trên máy cá nhân. Toàn bộ **16 ảnh màn hình** bên dưới được chụp trực tiếp ở chiều rộng `1440px` (`1440×900`, riêng 4 màn hình SQL Lab chụp `1440×1050`) từ bản phát hành **macOS ARM64 v1.0.0** đã kiểm định (dữ liệu học tập minh họa tổng hợp; giao diện web trên Windows x64 và Linux x64 sử dụng cùng mã nguồn ứng dụng).
+Tài liệu này hướng dẫn đầy đủ từng bước cách cài đặt và sử dụng **DB Studio v1.0.0 — Complete Exam Edition** trên máy cá nhân. Toàn bộ **16 ảnh màn hình** bên dưới được chụp trực tiếp ở chiều rộng `1440px` (`1440×900`, riêng 4 màn hình SQL Lab chụp `1440×1050`) từ bản phát hành **macOS ARM64 v1.0.0** đã kiểm định (riêng 3 ảnh SQL Lab cập nhật `sql-grading-pass.webp`, `sql-grading-fail.webp`, `dark-mode.webp` được chụp từ gói CI `macos-arm64` ứng viên `737e297c` có mã nguồn giao diện `src/` giống hệt từng byte với bản phát hành cuối `10c6359e` — Run `48040986544`; dữ liệu học tập minh họa tổng hợp).
 
 - Quay lại trang chính: [README.md](../README.md)
 - Trang tải bộ cài chính thức `v1.0.0`: https://github.com/yuhmad/DB-Studio/releases/tag/v1.0.0
@@ -130,6 +130,11 @@ Tài liệu này hướng dẫn đầy đủ từng bước cách cài đặt v�
 1. Sau khi thử truy vấn bằng **Run SQL**, nhấn nút **Chấm bài**.
 2. **Khi đạt (`Đạt`):** khung xanh hiển thị số test case đạt (ví dụ `Đạt 2/2 test case · 1/1 điểm`), thời gian thực thi từng test case và đánh dấu câu hỏi đã hoàn thành (`✓`).
 3. **Khi chưa đạt (`Chưa chính xác`):** khung đỏ chỉ rõ sự chênh lệch giữa kết quả của bạn và kỳ vọng (ví dụ *thiếu cột*, *sai số dòng*, *sai thứ tự hoặc giá trị*) để bạn tự sửa ngay trong editor và bấm **Chấm bài** lại.
+4. **Quản lý khung kết quả chấm bài (cập nhật Hotfix H1):**
+   - **Cuộn tự do:** trình soạn thảo **Monaco Editor** giữ nguyên chiều cao đầy đủ sau khi chấm bài; cuộn khung bên phải để xem đồng thời mã SQL, kết quả chấm và bảng kết quả MySQL.
+   - **Thu gọn / Mở rộng:** nhấn nút **`Thu gọn`** ở góc phải thanh tiêu đề khung kết quả để rút gọn còn một dòng tóm tắt trạng thái và điểm số; nhấn **`Mở rộng`** để xem lại chi tiết từng test case.
+   - **Đóng tạm khung kết quả (`×`):** nhấn nút **`×`** (*Đóng kết quả chấm bài*) để ẩn hoàn toàn khung kết quả và giải phóng toàn bộ chiều cao cho trình soạn thảo SQL. Kết quả chấm gần nhất **vẫn được giữ lại trong phiên làm việc** riêng cho từng câu hỏi.
+   - **Mở lại kết quả tức thì:** sau khi đóng, nút **`Xem kết quả chấm bài`** sẽ xuất hiện trên thanh công cụ hành động — nhấn vào để mở lại ngay kết quả gần nhất **mà không cần gửi lại truy vấn chấm bài**. Khi bạn nhấn **Chấm bài** lần mới, khung kết quả sẽ tự động mở rộng để hiển thị phản hồi mới nhất.
 
 ![Kết quả chấm bài SQL Đạt 2/2 test case](screenshots/v1.0.0/sql-grading-pass.webp)
 *Hình 6a — Truy vấn đúng đạt **2/2 test case (1/1 điểm)** trên cả dữ liệu gốc lẫn bộ kiểm thử trường hợp biên.*
@@ -215,7 +220,8 @@ Tài liệu này hướng dẫn đầy đủ từng bước cách cài đặt v�
 2. Vào **Cài đặt** để kiểm tra **Chẩn đoán hệ thống thực tế** (trạng thái Runner, MySQL 8.4, hồ sơ) và sử dụng **Xuất sao lưu JSON** định kỳ (hoặc trước khi nâng cấp / cài lại máy). Khi cần khôi phục, nhấn **Nhập sao lưu JSON**.
 3. **Đóng ứng dụng an toàn:** quay lại cửa sổ terminal launcher và nhấn **`Ctrl+C`**, chờ ứng dụng in thông báo đã dừng sạch trước khi tắt máy.
 4. **Mở lại khi không có Internet:** chỉ cần mở lại `START-DB-STUDIO.cmd` (Windows), `START-DB-STUDIO.command` (macOS) hoặc `./START-DB-STUDIO.sh` (Linux). Toàn bộ dữ liệu tiến độ, Sổ tay lỗi sai, SQL Lab (MySQL 8.4) và 56 học liệu gốc hoạt động offline bình thường.
-5. **Không mở 2 launcher trên cùng 1 hồ sơ cùng lúc:** DB Studio khóa hồ sơ cấp kernel để tránh ghi đè dữ liệu. Nếu muốn thử nghiệm riêng, dùng chế độ xem thử `DBSTUDIO_PREVIEW=1` (xem mục FAQ trong [README.md](../README.md#faq--khắc-phục-sự-cố)).
+5. **Nâng cấp từ bản `v1.0.0` gốc (cập nhật tại chỗ, không có auto-updater):** (1) xuất sao lưu JSON nếu muốn; (2) đóng bản cũ an toàn bằng **`Ctrl+C`**; (3) tải lại gói đầy đủ qua **cùng link `v1.0.0`** và đối chiếu `SHA256SUMS.txt`; (4) giải nén vào **thư mục ứng dụng mới** *(không xóa `<USER_DATA_HOME>`)*; (5) khởi chạy bằng cùng tài khoản thường và cổng `4273`; (6) xác nhận tiến độ, bài SQL đã lưu và tài liệu PDF cá nhân còn nguyên; (7) giữ tạm thư mục cũ cho đến khi kiểm tra xong. Node.js `24.23.0` và MySQL `8.4.11` hợp lệ được tái sử dụng offline (đã kiểm chứng trên macOS ARM64, Windows x64 và Linux x64, Run `48040986544`); runtime bị hỏng, thiếu hoặc không tương thích có thể cần chạy thiết lập lại.
+6. **Không mở 2 launcher trên cùng 1 hồ sơ cùng lúc:** DB Studio khóa hồ sơ cấp kernel để tránh ghi đè dữ liệu. Nếu muốn thử nghiệm riêng, dùng chế độ xem thử `DBSTUDIO_PREVIEW=1` (xem mục FAQ trong [README.md](../README.md#faq--khắc-phục-sự-cố)).
 
 ![Màn hình Cài đặt hiển thị chẩn đoán hệ thống thực tế và khu vực sao lưu JSON](screenshots/v1.0.0/progress-tracking.webp)
 *Hình 11 — Khu vực **Cài đặt** cung cấp công cụ kiểm tra trạng thái hệ thống cục bộ, cấu hình và sao lưu/khôi phục dữ liệu tiến độ.*
