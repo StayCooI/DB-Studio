@@ -585,6 +585,10 @@
   gap: 0.95rem;
 }
 
+.answer-pane-frame__scroll > * {
+  flex-shrink: 0;
+}
+
 .workspace-action-toolbar {
   display: flex;
   flex-direction: column;

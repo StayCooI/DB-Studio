@@ -1,6 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertCircle,
+  AlertTriangle,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Database,
   ExternalLink,
   Filter,
@@ -10,6 +14,7 @@ import {
   Table2,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import {
   type CreateSandboxResponse,
@@ -46,6 +51,16 @@ import { AnswerPaneFrame, WorkspaceActionToolbar } from '@/components/ui/Workspa
 import { ProgressiveHints } from '@/features/practice/ProgressiveHints';
 import { Tabs } from '@/components/ui/Tabs';
 import { SqlExecutionResults, SqlResultCell } from './SqlExecutionResults';
+import {
+  getActiveQuestionGrade,
+  getGradeVerdictMeta,
+  recordGradeError,
+  recordGradeSuccess,
+  setGradePanelMode,
+  shouldCommitAsyncGrade,
+  toggleGradePanelCollapse,
+  type GradeStateMap,
+} from './sqlGradePanelState';
 const SqlEditor = lazy(async () => {
   const module = await import('@/features/sql/SqlEditor');
   return { default: module.SqlEditor };
@@ -197,6 +212,13 @@ export function SqlWorkspace({
   const [isGrading, setIsGrading] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
   const rightScrollRef = useRef<HTMLDivElement>(null);
+  const editorShellRef = useRef<HTMLDivElement>(null);
+  const gradePanelRef = useRef<HTMLElement>(null);
+  const reopenGradeBtnRef = useRef<HTMLButtonElement>(null);
+  const collapseGradeBtnRef = useRef<HTMLButtonElement>(null);
+  const pendingFocusAfterRevealRef = useRef(false);
+  const latestDraftRef = useRef<SqlDraft>(draft);
+  latestDraftRef.current = draft;
   const activeSandboxIdRef = useRef<string | null>(null);
   activeSandboxIdRef.current = sandbox?.sandboxId ?? null;
   const activeQuestionIdRef = useRef<string>(question.id);
@@ -204,12 +226,18 @@ export function SqlWorkspace({
   const runRequestIdRef = useRef<number>(0);
   const gradeRequestIdRef = useRef<number>(0);
   const [execResult, setExecResult] = useState<SqlExecutionResult | null>(null);
-  const [gradeResult, setGradeResult] = useState<GradeSqlResponse | null>(null);
-  const [gradeError, setGradeError] = useState<string | null>(null);
+  const [gradeStateByQuestion, setGradeStateByQuestion] = useState<GradeStateMap>({});
+  const [gradeRevealSeq, setGradeRevealSeq] = useState(0);
   const [statusNotice, setStatusNotice] = useState<{
     tone: 'info' | 'success' | 'warning' | 'error';
     text: string;
   } | null>(null);
+
+  const activeGrade = useMemo(
+    () => getActiveQuestionGrade(gradeStateByQuestion, question.id),
+    [gradeStateByQuestion, question.id],
+  );
+  const gradePanelBodyId = `sql-grade-panel-body-${question.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
 
   const canAutoGrade =
     ['result_set', 'schema', 'state', 'behavior'].includes(question.gradingMode) &&
@@ -257,11 +285,10 @@ export function SqlWorkspace({
   useEffect(() => {
     runRequestIdRef.current += 1;
     gradeRequestIdRef.current += 1;
+    pendingFocusAfterRevealRef.current = false;
     setIsRunning(false);
     setIsGrading(false);
     setExecResult(null);
-    setGradeResult(null);
-    setGradeError(null);
     setStatusNotice(null);
     if (!liveSchema && question.schema[0]) {
       setSelectedTableName(question.schema[0].name);
@@ -269,7 +296,38 @@ export function SqlWorkspace({
       setSelectedTableName('');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeQuestionId]);
+  }, [question.id]);
+
+  useEffect(() => {
+    if (gradeRevealSeq === 0) return;
+    const shouldFocusPanel = pendingFocusAfterRevealRef.current;
+    pendingFocusAfterRevealRef.current = false;
+    const frameId = requestAnimationFrame(() => {
+      const panelEl = gradePanelRef.current;
+      const scrollEl = rightScrollRef.current;
+      if (panelEl && scrollEl) {
+        const overflowY = getComputedStyle(scrollEl).overflowY;
+        const panelRect = panelEl.getBoundingClientRect();
+        if (overflowY === 'auto' || overflowY === 'scroll') {
+          const scrollRect = scrollEl.getBoundingClientRect();
+          if (scrollEl.scrollHeight > scrollEl.clientHeight && panelRect.top > scrollRect.bottom - 120) {
+            const panelTopRel = panelRect.top - scrollRect.top + scrollEl.scrollTop;
+            const panelBottomRel = panelTopRel + panelRect.height;
+            const fitBottomTop = panelBottomRel - scrollEl.clientHeight + 16;
+            const alignedTop = Math.min(panelTopRel - 32, fitBottomTop);
+            const maxTop = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
+            scrollEl.scrollTo({ top: Math.max(0, Math.min(maxTop, alignedTop)), behavior: 'auto' });
+          }
+        } else if (panelRect.top > window.innerHeight - 120) {
+          panelEl.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+        }
+      }
+      if (shouldFocusPanel) {
+        collapseGradeBtnRef.current?.focus({ preventScroll: true });
+      }
+    });
+    return () => cancelAnimationFrame(frameId);
+  }, [gradeRevealSeq]);
 
   const isDatasetMismatch = Boolean(sandbox && sandbox.datasetId !== targetDatasetId);
   const isCurrentLiveSchema = Boolean(
@@ -409,19 +467,25 @@ export function SqlWorkspace({
     const submittedSql = draft.code;
     const reqId = ++gradeRequestIdRef.current;
     setIsGrading(true);
-    setGradeError(null);
     setRightTab('execution');
     try {
       const response = await client.gradeSql(targetQuestionId, submittedSql);
       if (
-        activeQuestionIdRef.current !== targetQuestionId ||
-        gradeRequestIdRef.current !== reqId
+        !shouldCommitAsyncGrade(
+          activeQuestionIdRef.current,
+          targetQuestionId,
+          gradeRequestIdRef.current,
+          reqId,
+        )
       ) {
         return;
       }
-      setGradeResult(response);
+      setGradeStateByQuestion((prev) => recordGradeSuccess(prev, targetQuestionId, response));
+      setGradeRevealSeq((seq) => seq + 1);
+      const currentDraft =
+        latestDraftRef.current.questionId === targetQuestionId ? latestDraftRef.current : draft;
       onUpdateDraft({
-        ...draft,
+        ...currentDraft,
         updatedAt: Date.now(),
         lastGradePassed: response.passed,
         lastGradeStatus: response.passed
@@ -436,8 +500,12 @@ export function SqlWorkspace({
       onGradedSqlAttempt?.(gradedQuestion, submittedSql, response);
     } catch (err) {
       if (
-        activeQuestionIdRef.current !== targetQuestionId ||
-        gradeRequestIdRef.current !== reqId
+        !shouldCommitAsyncGrade(
+          activeQuestionIdRef.current,
+          targetQuestionId,
+          gradeRequestIdRef.current,
+          reqId,
+        )
       ) {
         return;
       }
@@ -450,15 +518,58 @@ export function SqlWorkspace({
         } else if (err.code === 'MYSQL_UNAVAILABLE' || err.code === 'MYSQL_SANDBOX_NOT_INITIALIZED') {
           syncRunnerState('mysql_unavailable');
         }
-        setGradeError(err.message);
+        setGradeStateByQuestion((prev) => recordGradeError(prev, targetQuestionId, err.message));
       } else {
-        setGradeError('Lỗi hệ thống chấm bài khi kết nối tới SQL Runner.');
+        setGradeStateByQuestion((prev) =>
+          recordGradeError(prev, targetQuestionId, 'Lỗi hệ thống chấm bài khi kết nối tới SQL Runner.'),
+        );
       }
+      setGradeRevealSeq((seq) => seq + 1);
     } finally {
       if (gradeRequestIdRef.current === reqId) {
         setIsGrading(false);
       }
     }
+  };
+
+  const handleCloseGradePanel = (viaKeyboard: boolean) => {
+    const scrollEl = rightScrollRef.current;
+    const editorEl = editorShellRef.current;
+    const panelEl = gradePanelRef.current;
+    const removedHeight = panelEl ? panelEl.getBoundingClientRect().height : 0;
+    const prevScrollTop = scrollEl ? scrollEl.scrollTop : 0;
+    const shouldRestoreEditorView = Boolean(
+      scrollEl &&
+        editorEl &&
+        prevScrollTop > 0 &&
+        (getComputedStyle(scrollEl).overflowY === 'auto' ||
+          getComputedStyle(scrollEl).overflowY === 'scroll') &&
+        editorEl.getBoundingClientRect().top < scrollEl.getBoundingClientRect().top,
+    );
+    setGradeStateByQuestion((prev) => setGradePanelMode(prev, question.id, 'closed'));
+    requestAnimationFrame(() => {
+      if (shouldRestoreEditorView && rightScrollRef.current) {
+        const nextTop = !execResult
+          ? 0
+          : Math.max(0, prevScrollTop - (removedHeight > 0 ? removedHeight + 12 : 0));
+        rightScrollRef.current.scrollTop = nextTop;
+      }
+      if (viaKeyboard) {
+        reopenGradeBtnRef.current?.focus({ preventScroll: true });
+      }
+    });
+  };
+
+  const handleReopenGradePanel = (viaKeyboard: boolean) => {
+    if (!activeGrade.hasStoredOutcome) return;
+    pendingFocusAfterRevealRef.current = viaKeyboard;
+    setRightTab('execution');
+    setGradeStateByQuestion((prev) => setGradePanelMode(prev, question.id, 'expanded'));
+    setGradeRevealSeq((seq) => seq + 1);
+  };
+
+  const handleToggleGradePanelCollapse = () => {
+    setGradeStateByQuestion((prev) => toggleGradePanelCollapse(prev, question.id));
   };
 
   const handleResetSandbox = async () => {
@@ -1356,6 +1467,26 @@ export function SqlWorkspace({
                   <span>{isGrading ? 'Đang chấm...' : 'Chấm bài'}</span>
                 </Button>
               )}
+              {!isGrading && activeGrade.canReopen && (() => {
+                const reopenMeta = activeGrade.result
+                  ? getGradeVerdictMeta(activeGrade.result.status)
+                  : { label: 'Lỗi hệ thống chấm', tone: 'error' as const };
+                const reopenTitle = activeGrade.result
+                  ? `Mở lại kết quả chấm bài gần nhất: ${reopenMeta.label} (${activeGrade.result.passedTestCases}/${activeGrade.result.totalTestCases} test case · ${activeGrade.result.earnedPoints}/${activeGrade.result.maxPoints} điểm)`
+                  : 'Mở lại thông báo lỗi chấm bài gần nhất';
+                return (
+                  <button
+                    ref={reopenGradeBtnRef}
+                    type="button"
+                    className={`ui-btn ui-btn--secondary ui-btn--sm sql-grade-reopen-btn sql-grade-reopen-btn--${reopenMeta.tone}`}
+                    onClick={(e) => handleReopenGradePanel(e.detail === 0)}
+                    title={reopenTitle}
+                  >
+                    <span className="ui-status-dot" aria-hidden="true" />
+                    <span>Xem kết quả chấm bài</span>
+                  </button>
+                );
+              })()}
               <Button
                 variant="secondary"
                 size="sm"
@@ -1396,7 +1527,7 @@ export function SqlWorkspace({
         style={{ display: 'none' }}
       />
 
-      <div className="sql-editor-shell">
+      <div ref={editorShellRef} className="sql-editor-shell">
         <div className="sql-editor-bar">
           <span className="font-mono">
             MySQL 8.4 Sandbox Editor {sandbox ? `· ${sandbox.datasetId}` : '· Chế độ nháp'}
@@ -1526,102 +1657,117 @@ export function SqlWorkspace({
             </FeedbackMessage>
           )}
 
-          {!isGrading && gradeError && (
-            <FeedbackMessage tone="error">
-              <strong>Lỗi hệ thống chấm:</strong> {gradeError}
-            </FeedbackMessage>
-          )}
-
-          {!isGrading && gradeResult && gradeResult.questionId === question.id && (
-            <div className="section-block" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              <FeedbackMessage
-                tone={
-                  gradeResult.status === 'correct'
-                    ? 'success'
-                    : gradeResult.status === 'grader_error'
-                      ? 'error'
-                      : gradeResult.status === 'policy_rejected' || gradeResult.status === 'resource_limit' || gradeResult.status === 'truncated'
-                        ? 'warning'
-                        : 'error'
-                }
+          {!isGrading && activeGrade.isPanelVisible && (() => {
+            const currentResult = activeGrade.result;
+            const currentError = activeGrade.error;
+            const meta = currentResult
+              ? getGradeVerdictMeta(currentResult.status)
+              : { label: 'Lỗi hệ thống chấm', tone: 'error' as const };
+            const VerdictIcon =
+              meta.tone === 'success'
+                ? CheckCircle2
+                : meta.tone === 'warning'
+                  ? AlertTriangle
+                  : AlertCircle;
+            const isCollapsed = activeGrade.isCollapsed;
+            return (
+              <section
+                ref={gradePanelRef}
+                className={`sql-grade-panel ${isCollapsed ? 'sql-grade-panel--collapsed' : ''}`.trim()}
+                aria-label="Kết quả chấm bài"
+                data-grade-panel-state={activeGrade.panelMode}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <strong>
-                    {gradeResult.status === 'correct'
-                      ? 'Chính xác'
-                      : gradeResult.status === 'incorrect'
-                        ? 'Chưa chính xác'
-                        : gradeResult.status === 'sql_error'
-                          ? 'Lỗi SQL'
-                          : gradeResult.status === 'grader_error'
-                            ? 'Lỗi hệ thống chấm'
-                            : gradeResult.status === 'timeout'
-                              ? 'Quá thời gian thực thi'
-                              : gradeResult.status === 'truncated'
-                                ? 'Kết quả bị cắt bớt'
-                                : 'Bị từ chối thực thi'}
-                  </strong>
-                  <span className="font-mono" style={{ fontSize: 'var(--text-xs)' }}>
-                    Đạt {gradeResult.passedTestCases}/{gradeResult.totalTestCases} test case ·{' '}
-                    {gradeResult.earnedPoints}/{gradeResult.maxPoints} điểm
-                  </span>
-                </div>
-                <div style={{ marginTop: '0.25rem', fontSize: 'var(--text-xs)' }}>
-                  {gradeResult.summaryMessage}
-                </div>
-              </FeedbackMessage>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                {gradeResult.testCaseResults.map((tc) => (
-                  <div
-                    key={tc.testCaseId}
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.2rem',
-                      padding: '0.5rem 0.65rem',
-                      borderRadius: 'var(--radius-sm)',
-                      border: '1px solid var(--border-default)',
-                      backgroundColor: 'var(--bg-surface)',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <StatusIndicator
-                        tone={tc.passed ? 'success' : tc.status === 'grader_error' ? 'warning' : 'error'}
-                        label={`${tc.label}${tc.passed ? ' · Đạt' : ' · Chưa đạt'}`}
-                        dot={true}
-                      />
-                      <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                        {tc.durationMs} ms
+                <div className={`sql-grade-panel__header sql-grade-panel__header--${meta.tone}`} role="status">
+                  <div className="sql-grade-panel__summary">
+                    <VerdictIcon size={16} style={{ flexShrink: 0 }} aria-hidden="true" />
+                    <strong>{meta.label}</strong>
+                    {currentResult && (
+                      <span className="sql-grade-panel__score font-mono">
+                        Đạt {currentResult.passedTestCases}/{currentResult.totalTestCases} test case ·{' '}
+                        {currentResult.earnedPoints}/{currentResult.maxPoints} điểm
                       </span>
-                    </div>
-                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                      {tc.message}
-                    </div>
-                    {tc.diffSummary?.columnMismatch && (
-                      <div className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-primary)' }}>
-                        Cột: {tc.diffSummary.columnMismatch}
-                      </div>
-                    )}
-                    {tc.diffSummary?.rowMismatchHint && (
-                      <div className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-primary)' }}>
-                        Dòng: {tc.diffSummary.rowMismatchHint}
-                      </div>
                     )}
                   </div>
-                ))}
-              </div>
+                  <div className="sql-grade-panel__actions">
+                    <button
+                      ref={collapseGradeBtnRef}
+                      type="button"
+                      className="sql-grade-panel__action-btn"
+                      aria-expanded={!isCollapsed}
+                      aria-controls={gradePanelBodyId}
+                      aria-label={isCollapsed ? 'Mở rộng kết quả chấm bài' : 'Thu gọn kết quả chấm bài'}
+                      onClick={handleToggleGradePanelCollapse}
+                    >
+                      {isCollapsed ? (
+                        <ChevronDown size={14} aria-hidden="true" />
+                      ) : (
+                        <ChevronUp size={14} aria-hidden="true" />
+                      )}
+                      <span>{isCollapsed ? 'Mở rộng' : 'Thu gọn'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="sql-grade-panel__close-btn"
+                      aria-label="Đóng kết quả chấm bài"
+                      title="Đóng kết quả chấm bài (vẫn giữ bài làm và kết quả gần nhất)"
+                      onClick={(e) => handleCloseGradePanel(e.detail === 0)}
+                    >
+                      <X size={14} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
 
-              {question.id === 'lab-ege-a1' && (
-                <FeedbackMessage tone="info">
-                  <strong>Phạm vi chấm tự động (A.1):</strong> Hệ thống chỉ chấm cấu trúc 4 bảng, cột,
-                  kiểu dữ liệu, khóa chính và khóa ngoại trong MySQL. Phần{' '}
-                  <strong>sơ đồ quan hệ (ER/EER Diagram)</strong> chưa có trình biên tập trên SQL Lab
-                  nên cần sinh viên tự kiểm tra ở tab <strong>Tự kiểm tra &amp; Mẫu</strong>.
-                </FeedbackMessage>
-              )}
-            </div>
-          )}
+                {!isCollapsed && (
+                  <div id={gradePanelBodyId} className="sql-grade-panel__body">
+                    {currentResult ? (
+                      <>
+                        <div className="sql-grade-panel__message">{currentResult.summaryMessage}</div>
+
+                        <div className="sql-grade-panel__cases">
+                          {currentResult.testCaseResults.map((tc) => (
+                            <div key={tc.testCaseId} className="sql-grade-panel__case">
+                              <div className="sql-grade-panel__case-head">
+                                <StatusIndicator
+                                  tone={tc.passed ? 'success' : tc.status === 'grader_error' ? 'warning' : 'error'}
+                                  label={`${tc.label}${tc.passed ? ' · Đạt' : ' · Chưa đạt'}`}
+                                  dot={true}
+                                />
+                                <span className="font-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                                  {tc.durationMs} ms
+                                </span>
+                              </div>
+                              <div className="sql-grade-panel__case-msg">{tc.message}</div>
+                              {tc.diffSummary?.columnMismatch && (
+                                <div className="sql-grade-panel__case-diff font-mono">
+                                  Cột: {tc.diffSummary.columnMismatch}
+                                </div>
+                              )}
+                              {tc.diffSummary?.rowMismatchHint && (
+                                <div className="sql-grade-panel__case-diff font-mono">
+                                  Dòng: {tc.diffSummary.rowMismatchHint}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+
+                        {question.id === 'lab-ege-a1' && (
+                          <FeedbackMessage tone="info">
+                            <strong>Phạm vi chấm tự động (A.1):</strong> Hệ thống chỉ chấm cấu trúc 4 bảng, cột,
+                            kiểu dữ liệu, khóa chính và khóa ngoại trong MySQL. Phần{' '}
+                            <strong>sơ đồ quan hệ (ER/EER Diagram)</strong> chưa có trình biên tập trên SQL Lab
+                            nên cần sinh viên tự kiểm tra ở tab <strong>Tự kiểm tra &amp; Mẫu</strong>.
+                          </FeedbackMessage>
+                        )}
+                      </>
+                    ) : (
+                      <div className="sql-grade-panel__message">{currentError}</div>
+                    )}
+                  </div>
+                )}
+              </section>
+            );
+          })()}
 
           {isRunning && (
             <FeedbackMessage tone="info">
@@ -1778,7 +1924,7 @@ export function SqlWorkspace({
             }
           }}
         />
-        <div style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
+        <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex' }}>
           <ResizablePanels
             left={leftPane}
             right={rightPane}

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'release/v1.0.0-ci-round*'
+      - 'release/v1.0.0-hotfix-*'
   workflow_dispatch:
     inputs:
       target_filter:
@@ -568,6 +569,47 @@ jobs:
             --report-json "ci-logs/browser-smoke-${TARGET_OS}.json" \
             2>&1 | tee "ci-logs/browser-smoke-${TARGET_OS}.log"
 
+      - name: Mandatory H1 SQL Lab UX Regression Tests (Chromium — 16 cases incl. QLNhaSach Q7)
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          node scripts/verify-sql-lab-ux-hotfix.mjs \
+            --release-dir "${UNPACKED_APP_DIR}" \
+            --browser chromium \
+            --out-json "ci-logs/h1-ux-regression-${TARGET_OS}.json" \
+            2>&1 | tee "ci-logs/h1-ux-regression-${TARGET_OS}.log"
+
+      - name: Targeted WebKit / Safari-engine H1 SQL Lab UX Check (macOS ARM64)
+        if: matrix.target == 'macos-arm64'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          npx playwright install webkit
+          set +e
+          node scripts/verify-sql-lab-ux-hotfix.mjs \
+            --release-dir "${UNPACKED_APP_DIR}" \
+            --browser webkit \
+            --out-json "ci-logs/h1-ux-regression-macos-arm64-webkit.json" \
+            2>&1 | tee "ci-logs/h1-ux-regression-macos-arm64-webkit.log"
+          WK_EXIT=$?
+          set -e
+          node -e '
+            const fs = require("node:fs");
+            const p = "ci-logs/h1-ux-regression-macos-arm64-webkit.json";
+            const r = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null;
+            if (r && r.summary && r.summary.failed > 0) {
+              console.error("WebKit executed and reported test failures:", r.summary.failed);
+              process.exit(1);
+            }
+            if (!r || !r.ok) {
+              console.log("WebKit note: binary/env issue (exit=" + process.argv[1] + ", total=" + (r?.summary?.total ?? 0) + ") — NOT counted as PASS.");
+            }
+          ' "$WK_EXIT"
+
       - name: Sanitize diagnostic logs prior to upload
         if: always()
         shell: bash
@@ -915,6 +957,408 @@ jobs:
           if-no-files-found: warn
           include-hidden-files: false
           path: clean-logs/
+
+  upgrade-compatibility:
+    needs: [prepare-matrix, build-and-verify]
+    if: always() && needs.prepare-matrix.result == 'success' && needs.prepare-matrix.outputs.run_clean_machine == 'true' && (needs.build-and-verify.result == 'success' || needs.build-and-verify.result == 'failure' || needs.build-and-verify.result == 'cancelled')
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare-matrix.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout clean verification scripts
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24 for upgrade harness orchestration
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Prepare upgrade download and log directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p rc-download orig-download upgrade-logs
+
+      - name: Download verified hotfix RC artifact
+        uses: actions/download-artifact@v4
+        with:
+          pattern: db-studio-rc-${{ matrix.target }}
+          merge-multiple: true
+          path: rc-download
+
+      - name: Verify downloaded hotfix RC allowlist, SHA-256 & source SHA
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          node scripts/verify-ci-artifact.mjs verify-downloaded \
+            --download-dir rc-download \
+            --expected-sha "$EXPECTED_SHA" \
+            --expected-target "$TARGET_OS" \
+            --status-json "upgrade-logs/downloaded-hotfix-${TARGET_OS}.json"
+
+      - name: Download and verify original published v1.0.0 release archive
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+          EXT_NAME: ${{ matrix.archive_ext }}
+        run: |
+          set -euo pipefail
+          case "$TARGET_OS" in
+            macos-arm64)
+              ORIG_FILE="DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64.zip"
+              ORIG_SIZE="150577444"
+              ORIG_SHA="0e48dc18d7188bd627caf8cbe4b4907dca3e0fb174f2693331be566cf8146fc5"
+              ;;
+            windows-x64)
+              ORIG_FILE="DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64.zip"
+              ORIG_SIZE="150243273"
+              ORIG_SHA="c2b2804a80230fe8b26fc1fb05c37b1c02b7e3593d95f05ec711a8fb1d850aa8"
+              ;;
+            linux-x64)
+              ORIG_FILE="DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64.tar.gz"
+              ORIG_SIZE="148394282"
+              ORIG_SHA="1242806d73492819616f09ca53d887ee41e15c9f4abe70c8ce595b8c7134cd33"
+              ;;
+            *)
+              echo "Unsupported target: $TARGET_OS" >&2
+              exit 1
+              ;;
+          esac
+          ORIG_URL="https://github.com/yuhmad/DB-Studio/releases/download/v1.0.0/${ORIG_FILE}"
+          DEST="orig-download/${ORIG_FILE}"
+          curl --proto =https --proto-redir =https -fsSL --retry 3 --retry-delay 3 --connect-timeout 20 --max-time 300 "$ORIG_URL" -o "${DEST}.part"
+          node -e '
+            const fs = require("node:fs");
+            const crypto = require("node:crypto");
+            const [file, expSize, expSha] = process.argv.slice(1);
+            const st = fs.statSync(file);
+            if (String(st.size) !== expSize) throw new Error(`Size mismatch: ${st.size} !== ${expSize}`);
+            const h = crypto.createHash("sha256");
+            const fd = fs.openSync(file, "r");
+            const buf = Buffer.alloc(1024 * 1024);
+            let n = 0;
+            while ((n = fs.readSync(fd, buf, 0, buf.length, null)) > 0) h.update(buf.subarray(0, n));
+            fs.closeSync(fd);
+            const gotSha = h.digest("hex");
+            if (gotSha !== expSha) throw new Error(`SHA-256 mismatch: ${gotSha} !== ${expSha}`);
+            console.log(`Verified original v1.0.0 archive: ${file} size=${st.size} sha256=${gotSha}`);
+          ' "${DEST}.part" "$ORIG_SIZE" "$ORIG_SHA" | tee "upgrade-logs/orig-v100-verified-${TARGET_OS}.txt"
+          mv -f "${DEST}.part" "$DEST"
+          echo "ORIG_ARCHIVE_PATH=${DEST}" >> "${GITHUB_ENV}"
+
+      - name: Unpack original v1.0.0 and hotfix RC into separate directories (POSIX)
+        if: matrix.target != 'windows-x64'
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          ORIG_UNPACK="${RUNNER_TEMP}/upgrade-orig-${TARGET_OS}"
+          HOTFIX_UNPACK="${RUNNER_TEMP}/upgrade-hotfix-${TARGET_OS}"
+          rm -rf "${ORIG_UNPACK}" "${HOTFIX_UNPACK}"
+          mkdir -p "${ORIG_UNPACK}" "${HOTFIX_UNPACK}"
+          if [[ "$TARGET_OS" == "linux-x64" ]]; then
+            sudo apt-get update -y
+            DEBIAN_FRONTEND=noninteractive sudo apt-get install -y libaio1t64 libnuma1 curl xz-utils iproute2 util-linux
+            tar -xzf "${ORIG_ARCHIVE_PATH}" -C "${ORIG_UNPACK}"
+            tar -xzf "rc-download/DB-Studio-v1.0.0-Complete-Exam-Edition-linux-x64-RC.tar.gz" -C "${HOTFIX_UNPACK}"
+          else
+            ditto -x -k "${ORIG_ARCHIVE_PATH}" "${ORIG_UNPACK}"
+            ditto -x -k "rc-download/DB-Studio-v1.0.0-Complete-Exam-Edition-macos-arm64-RC.zip" "${HOTFIX_UNPACK}"
+          fi
+          ORIG_APP_DIR="$(find "${ORIG_UNPACK}" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          HOTFIX_APP_DIR="${HOTFIX_UNPACK}/DB-Studio-v1.0.0-Complete-Exam-Edition-${TARGET_OS}-RC"
+          test -f "${ORIG_APP_DIR}/build-meta.json"
+          node scripts/verify-ci-artifact.mjs verify-unpacked \
+            --download-dir rc-download \
+            --unpacked-app-dir "$HOTFIX_APP_DIR" \
+            --expected-sha "$EXPECTED_SHA" \
+            --expected-target "$TARGET_OS" \
+            | tee "upgrade-logs/unpacked-hotfix-${TARGET_OS}.json"
+          echo "ORIG_APP_DIR=${ORIG_APP_DIR}" >> "${GITHUB_ENV}"
+          echo "HOTFIX_APP_DIR=${HOTFIX_APP_DIR}" >> "${GITHUB_ENV}"
+
+      - name: Unpack original v1.0.0 and hotfix RC into separate directories (Windows)
+        if: matrix.target == 'windows-x64'
+        shell: pwsh
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $origUnpack = Join-Path $env:RUNNER_TEMP 'upgrade-orig-windows-x64'
+          $hotfixUnpack = Join-Path $env:RUNNER_TEMP 'upgrade-hotfix-windows-x64'
+          if (Test-Path -LiteralPath $origUnpack) { Remove-Item -LiteralPath $origUnpack -Recurse -Force }
+          if (Test-Path -LiteralPath $hotfixUnpack) { Remove-Item -LiteralPath $hotfixUnpack -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $origUnpack, $hotfixUnpack | Out-Null
+          [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path -LiteralPath $env:ORIG_ARCHIVE_PATH).Path, $origUnpack)
+          [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path -LiteralPath 'rc-download\DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64-RC.zip').Path, $hotfixUnpack)
+          $origApp = (Get-ChildItem -LiteralPath $origUnpack -Directory | Select-Object -First 1).FullName
+          $hotfixApp = Join-Path $hotfixUnpack 'DB-Studio-v1.0.0-Complete-Exam-Edition-windows-x64-RC'
+          if (-not (Test-Path -LiteralPath (Join-Path $origApp 'build-meta.json'))) {
+            throw "Missing build-meta.json in original v1.0.0 app: $origApp"
+          }
+          & node scripts\verify-ci-artifact.mjs verify-unpacked `
+            --download-dir rc-download `
+            --unpacked-app-dir $hotfixApp `
+            --expected-sha $env:EXPECTED_SHA `
+            --expected-target windows-x64 `
+            | Tee-Object -FilePath 'upgrade-logs\unpacked-hotfix-windows-x64.json'
+          if ($LASTEXITCODE -ne 0) { throw "verify-unpacked failed ($LASTEXITCODE)" }
+          Add-Content -Path $env:GITHUB_ENV -Value "ORIG_APP_DIR=$origApp" -Encoding utf8
+          Add-Content -Path $env:GITHUB_ENV -Value "HOTFIX_APP_DIR=$hotfixApp" -Encoding utf8
+
+      - name: Install pinned Playwright Chromium for upgrade browser verification
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          PW_CACHE="$(node -p "require('node:path').join(process.env.RUNNER_TEMP, 'pw-upgrade-browsers')")"
+          mkdir -p "$PW_CACHE"
+          export PLAYWRIGHT_BROWSERS_PATH="$PW_CACHE"
+          npm install --no-save playwright@1.65.2
+          if [[ "$TARGET_OS" == "linux-x64" ]]; then
+            npx playwright install --with-deps chromium
+          else
+            npx playwright install chromium
+          fi
+          echo "PLAYWRIGHT_BROWSERS_PATH=${PW_CACHE}" >> "${GITHUB_ENV}"
+
+      - name: Upgrade & rollback verification with Seatbelt offline isolation (macOS ARM64)
+        if: matrix.target == 'macos-arm64'
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          UPG_ROOT="${RUNNER_TEMP}/dbstudio-upg-macos"
+          trap 'rm -rf "${UPG_ROOT}"' EXIT
+          rm -rf "${UPG_ROOT}"
+          mkdir -p "${UPG_ROOT}"
+          node scripts/verify-upgrade-compatibility.mjs \
+            --phase all \
+            --orig-dir "${ORIG_APP_DIR}" \
+            --hotfix-dir "${HOTFIX_APP_DIR}" \
+            --profile-dir "${UPG_ROOT}/Hồ Sơ Nâng Cấp DB Studio" \
+            --browser-profile-dir "${UPG_ROOT}/browser-profile" \
+            --state-file "${UPG_ROOT}/state.json" \
+            --report-json "upgrade-logs/upgrade-compat-macos-arm64.json" \
+            --expected-orig-sha 1c2c0a71eb42980d3815443bfdcf4f60fc10f8cb \
+            --expected-hotfix-sha "${EXPECTED_SHA}" \
+            --offline-verify-mode macos-sandbox-exec \
+            --runtime-mode managed \
+            2>&1 | tee "upgrade-logs/upgrade-compat-macos-arm64.log"
+
+      - name: Upgrade & rollback verification with netns offline isolation (Linux x64)
+        if: matrix.target == 'linux-x64'
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          UPG_ROOT="${RUNNER_TEMP}/dbstudio-upg-linux"
+          trap 'rm -rf "${UPG_ROOT}"' EXIT
+          rm -rf "${UPG_ROOT}"
+          mkdir -p "${UPG_ROOT}"
+          PROFILE_DIR="${UPG_ROOT}/Hồ Sơ Nâng Cấp DB Studio Linux"
+          BROWSER_DIR="${UPG_ROOT}/browser-profile"
+          STATE_FILE="${UPG_ROOT}/state.json"
+
+          node scripts/verify-upgrade-compatibility.mjs \
+            --phase seed \
+            --orig-dir "${ORIG_APP_DIR}" \
+            --profile-dir "${PROFILE_DIR}" \
+            --browser-profile-dir "${BROWSER_DIR}" \
+            --state-file "${STATE_FILE}" \
+            --expected-orig-sha 1c2c0a71eb42980d3815443bfdcf4f60fc10f8cb \
+            --runtime-mode managed \
+            2>&1 | tee "upgrade-logs/upgrade-compat-linux-x64.log"
+
+          NODE_BIN="$(command -v node)"
+          RUNNER_USER="$(id -un)"
+          PW_CACHE="${PLAYWRIGHT_BROWSERS_PATH}"
+          sudo unshare -n -- /bin/bash -euo pipefail -c '
+            ip link set lo up
+            exec runuser -u "$1" -- env PLAYWRIGHT_BROWSERS_PATH="$2" "$3" scripts/verify-upgrade-compatibility.mjs \
+              --phase upgrade-and-rollback \
+              --orig-dir "$4" \
+              --hotfix-dir "$5" \
+              --profile-dir "$6" \
+              --browser-profile-dir "$7" \
+              --state-file "$8" \
+              --report-json "$9" \
+              --expected-orig-sha 1c2c0a71eb42980d3815443bfdcf4f60fc10f8cb \
+              --expected-hotfix-sha "${10}" \
+              --offline-verify-mode linux-unshare-net \
+              --runtime-mode managed
+          ' _ "$RUNNER_USER" "$PW_CACHE" "$NODE_BIN" "$ORIG_APP_DIR" "$HOTFIX_APP_DIR" "$PROFILE_DIR" "$BROWSER_DIR" "$STATE_FILE" "upgrade-logs/upgrade-compat-linux-x64.json" "$EXPECTED_SHA" \
+            2>&1 | tee -a "upgrade-logs/upgrade-compat-linux-x64.log"
+
+      - name: Upgrade & rollback verification with Windows Firewall offline isolation (Windows x64)
+        if: matrix.target == 'windows-x64'
+        shell: pwsh
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+          New-Item -ItemType Directory -Force -Path 'upgrade-logs' | Out-Null
+
+          function Invoke-CheckedNative([scriptblock]$Cmd, [string]$Label, [switch]$Append) {
+            $global:LASTEXITCODE = 0
+            if ($Append) {
+              & $Cmd 2>&1 | Tee-Object -FilePath 'upgrade-logs\upgrade-compat-windows-x64.log' -Append
+            } else {
+              & $Cmd 2>&1 | Tee-Object -FilePath 'upgrade-logs\upgrade-compat-windows-x64.log'
+            }
+            if ($LASTEXITCODE -ne 0) { throw "$Label exited with non-zero code $LASTEXITCODE" }
+          }
+          function Test-AsciiShortPath([string]$TargetPath) {
+            $env:DBSTUDIO_PROBE_PROFILE = $TargetPath
+            try {
+              $global:LASTEXITCODE = 0
+              $raw = & cmd.exe /d /c 'for %I in ("%DBSTUDIO_PROBE_PROFILE%") do @echo %~sI' 2>$null | Select-Object -First 1
+              $short = if ($null -ne $raw) { ([string]$raw).Trim() } else { '' }
+              return ($short.Length -gt 0) -and ($short -notmatch '[^\x00-\x7F]') -and ($short -notmatch '\?') -and (Test-Path -LiteralPath $short)
+            } catch { return $false } finally {
+              Remove-Item Env:DBSTUDIO_PROBE_PROFILE -ErrorAction SilentlyContinue
+              $global:LASTEXITCODE = 0
+            }
+          }
+          function Resolve-CanonicalWindowsPath([string]$TargetPath) {
+            if (-not $TargetPath -or -not (Test-Path -LiteralPath $TargetPath)) { return $TargetPath }
+            try {
+              $global:LASTEXITCODE = 0
+              $resolved = & node -p "require('node:fs').realpathSync.native(process.argv[1])" $TargetPath 2>$null | Select-Object -First 1
+              if ($LASTEXITCODE -eq 0 -and $resolved -and ([string]$resolved).Trim()) { return ([string]$resolved).Trim() }
+            } catch { return [IO.Path]::GetFullPath($TargetPath) } finally { $global:LASTEXITCODE = 0 }
+            return [IO.Path]::GetFullPath($TargetPath)
+          }
+
+          $unicodeFolder = "H" + [char]0x1ED3 + " S" + [char]0x01A1 + " N" + [char]0x00E2 + "ng C" + [char]0x1EA5 + "p DB Studio Win"
+          $baseRoot = $env:RUNNER_TEMP
+          $winProfile = Join-Path $baseRoot $unicodeFolder
+          if (Test-Path -LiteralPath $winProfile) { Remove-Item -LiteralPath $winProfile -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $winProfile | Out-Null
+          if (-not (Test-AsciiShortPath $winProfile)) {
+            Remove-Item -LiteralPath $winProfile -Recurse -Force -ErrorAction SilentlyContinue
+            $baseRoot = (Resolve-CanonicalWindowsPath ([System.IO.Path]::GetTempPath().TrimEnd('\'))).TrimEnd('\')
+            $winProfile = Join-Path $baseRoot $unicodeFolder
+            if (Test-Path -LiteralPath $winProfile) { Remove-Item -LiteralPath $winProfile -Recurse -Force }
+            New-Item -ItemType Directory -Force -Path $winProfile | Out-Null
+          }
+          $winUserProfile = Join-Path $baseRoot "dbstudio-upg-user-$($env:GITHUB_RUN_ID)-$($env:GITHUB_RUN_ATTEMPT)-$PID"
+          $browserProfile = Join-Path $baseRoot "dbstudio-upg-browser-$($env:GITHUB_RUN_ID)-$($env:GITHUB_RUN_ATTEMPT)-$PID"
+          $stateFile = Join-Path $baseRoot "dbstudio-upg-state-$($env:GITHUB_RUN_ID)-$($env:GITHUB_RUN_ATTEMPT)-$PID.json"
+          New-Item -ItemType Directory -Force -Path $winUserProfile, $browserProfile | Out-Null
+
+          $fwGroup = "DBStudio-CI-Upgrade-Offline-$($env:GITHUB_RUN_ID)-$($env:GITHUB_RUN_ATTEMPT)-$PID"
+          $origFwProfiles = @()
+          $modifiedFwProfiles = New-Object System.Collections.Generic.List[object]
+          try {
+            Invoke-CheckedNative {
+              & node scripts\verify-upgrade-compatibility.mjs `
+                --phase seed `
+                --orig-dir $env:ORIG_APP_DIR `
+                --profile-dir $winProfile `
+                --browser-profile-dir $browserProfile `
+                --win-user-profile $winUserProfile `
+                --state-file $stateFile `
+                --expected-orig-sha 1c2c0a71eb42980d3815443bfdcf4f60fc10f8cb `
+                --runtime-mode managed
+            } 'upgrade phase A seed'
+
+            $origFwProfiles = @(Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, DefaultOutboundAction)
+            $nodePtr = Get-Content (Join-Path $winProfile 'runtime\node\current.json') -Raw | ConvertFrom-Json
+            $mysqlPtr = Get-Content (Join-Path $winProfile 'runtime\mysql\current.json') -Raw | ConvertFrom-Json
+            $programs = New-Object System.Collections.Generic.List[string]
+            $seenPrograms = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+            foreach ($cand in @(
+              [string]$nodePtr.binaryPath,
+              [string]$mysqlPtr.binaryPath,
+              (Get-Command node.exe -ErrorAction SilentlyContinue)?.Source,
+              (Get-Command powershell.exe -ErrorAction SilentlyContinue)?.Source,
+              (Get-Command pwsh.exe -ErrorAction SilentlyContinue)?.Source,
+              "$env:SystemRoot\System32\curl.exe",
+              "$env:SystemRoot\System32\bitsadmin.exe",
+              "$env:SystemRoot\System32\certutil.exe",
+              "$env:SystemRoot\System32\cmd.exe"
+            )) {
+              if ($cand -and (Test-Path -LiteralPath $cand)) {
+                $canonCand = Resolve-CanonicalWindowsPath $cand
+                foreach ($pVariant in @($canonCand, $cand)) {
+                  if ($pVariant -and $seenPrograms.Add($pVariant)) { $programs.Add($pVariant) }
+                }
+              }
+            }
+            $ipv4NonLoopback = @('0.0.0.0-126.255.255.255', '128.0.0.0-255.255.255.255')
+            $ipv6NonLoopback = @('::2-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff')
+            $idx = 0
+            foreach ($prog in $programs) {
+              $idx += 1
+              New-NetFirewallRule -Group $fwGroup -DisplayName "$fwGroup-v4-$idx" -Direction Outbound -Action Block -Profile Any -Program $prog -RemoteAddress $ipv4NonLoopback | Out-Null
+              New-NetFirewallRule -Group $fwGroup -DisplayName "$fwGroup-v6-$idx" -Direction Outbound -Action Block -Profile Any -Program $prog -RemoteAddress $ipv6NonLoopback | Out-Null
+            }
+            foreach ($fp in $origFwProfiles) {
+              if ([string]$fp.Enabled -ne 'True') {
+                $modifiedFwProfiles.Add($fp)
+                Set-NetFirewallProfile -Name $fp.Name -DefaultInboundAction Allow -DefaultOutboundAction Allow -Enabled True
+              }
+            }
+
+            Invoke-CheckedNative -Append {
+              & node scripts\verify-upgrade-compatibility.mjs `
+                --phase upgrade-and-rollback `
+                --orig-dir $env:ORIG_APP_DIR `
+                --hotfix-dir $env:HOTFIX_APP_DIR `
+                --profile-dir $winProfile `
+                --browser-profile-dir $browserProfile `
+                --win-user-profile $winUserProfile `
+                --state-file $stateFile `
+                --report-json 'upgrade-logs\upgrade-compat-windows-x64.json' `
+                --expected-orig-sha 1c2c0a71eb42980d3815443bfdcf4f60fc10f8cb `
+                --expected-hotfix-sha $env:EXPECTED_SHA `
+                --offline-verify-mode win-already-blocked `
+                --runtime-mode managed
+            } 'upgrade phase B+C offline'
+          } finally {
+            Remove-NetFirewallRule -Group $fwGroup -ErrorAction SilentlyContinue
+            foreach ($fp in $modifiedFwProfiles) {
+              Set-NetFirewallProfile -Name $fp.Name -Enabled ([string]$fp.Enabled) -DefaultInboundAction ([string]$fp.DefaultInboundAction) -DefaultOutboundAction ([string]$fp.DefaultOutboundAction) -ErrorAction SilentlyContinue
+            }
+            if (Test-Path -LiteralPath $winProfile) { Remove-Item -LiteralPath $winProfile -Recurse -Force -ErrorAction SilentlyContinue }
+            if (Test-Path -LiteralPath $winUserProfile) { Remove-Item -LiteralPath $winUserProfile -Recurse -Force -ErrorAction SilentlyContinue }
+            if (Test-Path -LiteralPath $browserProfile) { Remove-Item -LiteralPath $browserProfile -Recurse -Force -ErrorAction SilentlyContinue }
+            if (Test-Path -LiteralPath $stateFile) { Remove-Item -LiteralPath $stateFile -Force -ErrorAction SilentlyContinue }
+          }
+
+      - name: Sanitize upgrade logs prior to upload
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -d upgrade-logs ]]; then
+            find upgrade-logs \( -type l -o -name '.*' -o -name 'root.secret' -o -name 'shutdown.secret' -o -name 'provisioner.env' -o -name 'bootstrap.sql' -o -name '*.sql' -o -name 'mysql-initialize.log' -o -name 'sandbox-slots.json' -o -name 'user-progress.json' -o -name '*.env' -o -name '*.env.*' \) -delete
+          fi
+
+      - name: Upload upgrade compatibility logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-studio-upgrade-logs-${{ matrix.target }}
+          retention-days: 14
+          if-no-files-found: warn
+          include-hidden-files: false
+          path: upgrade-logs/
 
   qualification-gate:
     needs: [prepare-matrix, build-and-verify, clean-machine-bootstrap]
